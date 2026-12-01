@@ -122,6 +122,7 @@ EXPECTED_OPS_TABLES = (
     "ops_dashboard_settings",
     "ops_tasks",
     "scrape_result_cache",
+    "year_requests",
 )
 
 
