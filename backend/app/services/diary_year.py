@@ -33,6 +33,7 @@ PAGE_DELAY_SECONDS = 0.25
 MAX_PAGES = 40
 CACHE_TTL_SECONDS = 60 * 60
 HIGHLIGHT_LIMIT = 8
+TEASER_TTL_SECONDS = 10 * 60
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
@@ -50,6 +51,7 @@ _cache: dict[str, tuple[float, dict[str, Any]]] = {}
 _inflight: dict[str, threading.Event] = {}
 _inflight_box: dict[str, Any] = {}
 _film_cache: dict[tuple[str, Optional[int]], dict[str, Any]] = {}
+_teaser_cache: dict[str, tuple[float, dict[str, Any]]] = {}
 _session_lock = threading.Lock()
 _safari: Any = None
 _fetcher_name = "urllib"
@@ -80,6 +82,7 @@ def clear_diary_year_state() -> None:
         _inflight.clear()
         _inflight_box.clear()
         _film_cache.clear()
+        _teaser_cache.clear()
 
 
 def store_root() -> Path:
@@ -801,3 +804,54 @@ def get_year_wrapped(
         event.set()
         with _lock:
             _inflight.pop(key, None)
+
+
+def get_year_teaser(username: str, year: int = WRAPPED_YEAR, *, fetch: Optional[Fetch] = None) -> dict[str, Any]:
+    """Count this year's diary logs for the waitlist teaser, from the profile RSS only.
+
+    RSS is a short preview: it holds the latest ~50 logs, so a heavy logger gets
+    capped=True ("50+"). The full year comes later from the residential worker.
+    A stored full diary, when one exists, gives the exact count instead.
+    """
+    stored = load_stored_year(username, year)
+    if stored is not None:
+        count = int((stored.get("stats") or {}).get("entry_count") or len(stored.get("entries") or []))
+        return {"ok": True, "username": username, "year": year, "film_count": count, "capped": False, "source": "stored"}
+    key = f"{username}:{year}"
+    with _lock:
+        cached = _teaser_cache.get(key)
+        if cached and time.time() - cached[0] < TEASER_TTL_SECONDS:
+            return dict(cached[1])
+
+    fetch = fetch or _default_fetch
+    page = fetch(f"{BASE_URL}/{username}/rss/", PAGE_TIMEOUT_SECONDS)
+    kind = _classify(page)
+    if kind == "not_found":
+        raise DiaryYearError("user_not_found", f"Letterboxd has no profile named @{username}.", {"attempts": [evidence_for(page)]})
+    if kind != "ok" or not (page.text or "").lstrip().startswith("<?xml"):
+        raise DiaryYearError(
+            "teaser_unavailable",
+            "Letterboxd did not return this profile's feed right now.",
+            {"attempts": [evidence_for(page)]},
+        )
+    entries, coverage = parse_rss(page.text, year)
+    # The count is exact when the full feed already reaches back past January 1.
+    # If every dated log in a full feed is from this year, older ones may be cut off.
+    watched = [
+        (item.findtext(f"{LB_NS}watchedDate") or "").strip()
+        for item in ET.fromstring(page.text).findall("./channel/item")
+    ]
+    reaches_back = any(w[:4].isdigit() and int(w[:4]) < year for w in watched)
+    capped = coverage["feed_items"] >= RSS_FEED_CAP and not reaches_back
+    result = {
+        "ok": True,
+        "username": username,
+        "year": year,
+        "film_count": len(entries),
+        "capped": capped,
+        "newest_watch": coverage["newest_watch"],
+        "source": "rss",
+    }
+    with _lock:
+        _teaser_cache[key] = (time.time(), result)
+    return dict(result)
