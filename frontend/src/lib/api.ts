@@ -478,6 +478,63 @@ export async function fetchYearWrapped(username: string, signal?: AbortSignal, y
   return unavailableYear(handle, year);
 }
 
+export type YearTeaser = {
+  ok: true;
+  username: string;
+  year: number;
+  film_count: number;
+  capped: boolean;
+  newest_watch?: string | null;
+  source: 'rss' | 'stored';
+};
+
+export type WaitlistJoin = {
+  ok: true;
+  on_list: true;
+  already_joined: boolean;
+  position: number | null;
+  username: string;
+  film_count: number | null;
+  capped: boolean;
+};
+
+type ApiFailure = { error_code?: string; message?: string; detail?: { error_code?: string; message?: string } };
+
+async function failWith(response: Response, data: ApiFailure | null, context: string): Promise<never> {
+  const info = data?.detail ?? data ?? {};
+  const error = new Error(info.message || `${context} ${response.status}`) as Error & { code?: string };
+  error.code = info.error_code || (response.status === 429 ? 'rate_limited' : 'request_failed');
+  throw error;
+}
+
+export async function fetchYearTeaser(username: string, signal?: AbortSignal): Promise<YearTeaser> {
+  const params = new URLSearchParams({ username });
+  const response = await fetch(`${API_BASE}/api/year-teaser?${params.toString()}`, {
+    signal,
+    headers: { Accept: 'application/json' },
+  });
+  const data = (await response.json().catch(() => null)) as (YearTeaser & ApiFailure) | null;
+  if (!response.ok || !data || data.ok !== true) return failWith(response, data, 'year-teaser');
+  return data;
+}
+
+export async function joinWaitlist(body: {
+  username: string;
+  email: string;
+  consent: boolean;
+  source?: string | null;
+  locale?: string;
+}): Promise<WaitlistJoin> {
+  const response = await fetch(`${API_BASE}/api/waitlist`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify(body),
+  });
+  const data = (await response.json().catch(() => null)) as (WaitlistJoin & ApiFailure) | null;
+  if (!response.ok || !data || data.ok !== true) return failWith(response, data, 'waitlist');
+  return data;
+}
+
 export async function testBackend(retries = 2, delayMs = 1000) {
   const url = `${API_BASE}/`;
   for (let attempt = 1; attempt <= retries; attempt++) {
