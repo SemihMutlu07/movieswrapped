@@ -109,6 +109,47 @@ async def upsert(table: str, row: dict[str, Any], *, on_conflict: str) -> bool:
         return False
 
 
+async def insert_new(table: str, row: dict[str, Any], *, on_conflict: str) -> bool | None:
+    """Insert one row unless it already exists. Unlike upsert, an existing row is kept as is.
+
+    Returns True when inserted, False when a row with the same `on_conflict` key
+    was already there, None when Supabase is off or the request failed.
+    """
+    if not settings.supabase_enabled:
+        return None
+    try:
+        async with await _client() as client:
+            resp = await client.post(
+                f"{settings.supabase_url}/rest/v1/{table}",
+                headers={"Prefer": "resolution=ignore-duplicates,return=representation"},
+                params={"on_conflict": on_conflict},
+                json=row,
+            )
+            resp.raise_for_status()
+            return bool(resp.json())
+    except Exception as exc:
+        logger.warning("Failed to insert row into %s: %s", table, exc)
+        return None
+
+
+async def count(table: str) -> int | None:
+    """Exact row count of `table`, or None when Supabase is off or the request failed."""
+    if not settings.supabase_enabled:
+        return None
+    try:
+        async with await _client() as client:
+            resp = await client.get(
+                f"{settings.supabase_url}/rest/v1/{table}",
+                headers={"Prefer": "count=exact", "Range": "0-0"},
+                params={"select": "id"},
+            )
+            resp.raise_for_status()
+            return int(resp.headers.get("content-range", "").rsplit("/", 1)[-1])
+    except Exception as exc:
+        logger.warning("Failed to count rows in %s: %s", table, exc)
+        return None
+
+
 # Tables the backend actually writes to via insert/upsert/select above.
 # Migrations (backend/migrations/*.sql) are applied by hand in the Supabase
 # dashboard, so nothing guarantees a given environment has all of them —

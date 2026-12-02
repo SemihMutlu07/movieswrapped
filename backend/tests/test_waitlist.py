@@ -1,0 +1,210 @@
+"""POST /api/waitlist and the two Supabase helpers it uses."""
+
+from __future__ import annotations
+
+from unittest.mock import AsyncMock, patch
+
+import pytest
+from httpx import ASGITransport, AsyncClient
+
+from app import supabase_ops
+from app.config import settings
+from app.services.diary_year import DiaryYearError
+
+GOOD = {"username": "@SomeOne", "email": " Fan@Example.com ", "consent": True, "source": "x", "locale": "tr"}
+TEASER = {"ok": True, "username": "someone", "year": 2026, "film_count": 47, "capped": False, "source": "rss"}
+
+
+@pytest.fixture
+def supabase_on(monkeypatch):
+    monkeypatch.setattr(settings, "supabase_url", "https://example.supabase.co")
+    monkeypatch.setattr(settings, "supabase_anon_key", "anon")
+
+
+@pytest.fixture
+async def client():
+    with patch.dict("os.environ", {"TMDB_API_KEY": "test-key"}):
+        from app.main import create_app
+
+        transport = ASGITransport(app=create_app())
+        async with AsyncClient(transport=transport, base_url="http://test") as ac:
+            yield ac
+
+
+def _patches(*, teaser=TEASER, inserted=True, total=12):
+    teaser_mock = patch("app.routes.waitlist.get_year_teaser", side_effect=teaser) if isinstance(teaser, Exception) \
+        else patch("app.routes.waitlist.get_year_teaser", return_value=teaser)
+    return (
+        teaser_mock,
+        patch.object(supabase_ops, "insert_new", AsyncMock(return_value=inserted)),
+        patch.object(supabase_ops, "count", AsyncMock(return_value=total)),
+    )
+
+
+@pytest.mark.asyncio
+async def test_join_saves_a_clean_row_and_hides_small_positions(client, supabase_on):
+    t, ins, cnt = _patches(total=12)
+    with t, ins as insert_mock, cnt:
+        resp = await client.post("/api/waitlist", json=GOOD)
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["on_list"] is True and body["already_joined"] is False
+    assert body["position"] is None
+    assert body["film_count"] == 47
+    table, row = insert_mock.await_args.args
+    assert table == "year_requests"
+    assert insert_mock.await_args.kwargs == {"on_conflict": "username,email"}
+    assert row["username"] == "someone"
+    assert row["email"] == "fan@example.com"
+    assert row["source"] == "x" and row["locale"] == "tr"
+    assert row["teaser_count"] == 47 and row["teaser_capped"] is False
+    assert row["consent_at"]
+
+
+@pytest.mark.asyncio
+async def test_position_shows_from_one_hundred(client, supabase_on):
+    t, ins, cnt = _patches(total=143)
+    with t, ins, cnt:
+        resp = await client.post("/api/waitlist", json=GOOD)
+    assert resp.json()["position"] == 143
+
+
+@pytest.mark.asyncio
+async def test_joining_twice_is_not_an_error(client, supabase_on):
+    t, ins, cnt = _patches(inserted=False)
+    with t, ins, cnt as count_mock:
+        resp = await client.post("/api/waitlist", json=GOOD)
+    assert resp.status_code == 200
+    assert resp.json()["already_joined"] is True
+    assert resp.json()["position"] is None
+    count_mock.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("change,code", [
+    ({"consent": False}, "consent_required"),
+    ({"email": "not-an-email"}, "invalid_email"),
+    ({"email": "a@b"}, "invalid_email"),
+    ({"username": "bad name!"}, "invalid_username"),
+])
+async def test_bad_input_is_rejected_before_anything_is_saved(client, supabase_on, change, code):
+    t, ins, cnt = _patches()
+    with t as teaser_mock, ins as insert_mock, cnt:
+        resp = await client.post("/api/waitlist", json={**GOOD, **change})
+    assert resp.status_code == 400
+    assert resp.json()["detail"]["error_code"] == code
+    teaser_mock.assert_not_called()
+    insert_mock.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+async def test_unknown_letterboxd_profile_is_404(client, supabase_on):
+    t, ins, cnt = _patches(teaser=DiaryYearError("user_not_found", "nope"))
+    with t, ins as insert_mock, cnt:
+        resp = await client.post("/api/waitlist", json=GOOD)
+    assert resp.status_code == 404
+    assert resp.json()["detail"]["error_code"] == "user_not_found"
+    insert_mock.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+async def test_blocked_feed_still_lets_a_person_join(client, supabase_on):
+    t, ins, cnt = _patches(teaser=DiaryYearError("teaser_unavailable", "blocked"))
+    with t, ins as insert_mock, cnt:
+        resp = await client.post("/api/waitlist", json=GOOD)
+    assert resp.status_code == 200
+    assert resp.json()["film_count"] is None
+    assert insert_mock.await_args.args[1]["teaser_count"] is None
+
+
+@pytest.mark.asyncio
+async def test_unknown_source_and_locale_fall_back(client, supabase_on):
+    t, ins, cnt = _patches()
+    with t, ins as insert_mock, cnt:
+        await client.post("/api/waitlist", json={**GOOD, "source": "<script>", "locale": "de"})
+    row = insert_mock.await_args.args[1]
+    assert row["source"] == "direct" and row["locale"] == "en"
+
+
+@pytest.mark.asyncio
+async def test_without_supabase_the_waitlist_says_unavailable(client):
+    t, ins, cnt = _patches()
+    with t as teaser_mock, ins, cnt:
+        resp = await client.post("/api/waitlist", json=GOOD)
+    assert resp.status_code == 503
+    assert resp.json()["detail"]["error_code"] == "waitlist_unavailable"
+    teaser_mock.assert_not_called()
+
+
+@pytest.mark.asyncio
+async def test_failed_save_is_503_not_a_false_yes(client, supabase_on):
+    t, ins, cnt = _patches(inserted=None)
+    with t, ins, cnt:
+        resp = await client.post("/api/waitlist", json=GOOD)
+    assert resp.status_code == 503
+
+
+@pytest.mark.asyncio
+async def test_join_is_rate_limited(client, supabase_on):
+    t, ins, cnt = _patches()
+    with t, ins, cnt:
+        codes = [(await client.post("/api/waitlist", json=GOOD)).status_code for _ in range(6)]
+    assert codes == [200] * 5 + [429]
+
+
+class _FakeResponse:
+    def __init__(self, body, headers=None):
+        self._body = body
+        self.headers = headers or {}
+
+    def raise_for_status(self):
+        return None
+
+    def json(self):
+        return self._body
+
+
+class _FakeClient:
+    def __init__(self, response):
+        self.response = response
+        self.calls = []
+
+    async def __aenter__(self):
+        return self
+
+    async def __aexit__(self, *_):
+        return None
+
+    async def post(self, url, **kwargs):
+        self.calls.append(("post", url, kwargs))
+        return self.response
+
+    async def get(self, url, **kwargs):
+        self.calls.append(("get", url, kwargs))
+        return self.response
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("body,expected", [([{"id": 1}], True), ([], False)])
+async def test_insert_new_keeps_existing_rows(supabase_on, body, expected):
+    fake = _FakeClient(_FakeResponse(body))
+    with patch.object(supabase_ops, "_client", AsyncMock(return_value=fake)):
+        result = await supabase_ops.insert_new("year_requests", {"username": "a"}, on_conflict="username,email")
+    assert result is expected
+    _, url, kwargs = fake.calls[0]
+    assert url.endswith("/rest/v1/year_requests")
+    assert "ignore-duplicates" in kwargs["headers"]["Prefer"]
+    assert kwargs["params"] == {"on_conflict": "username,email"}
+
+
+@pytest.mark.asyncio
+async def test_count_reads_the_content_range_total(supabase_on):
+    fake = _FakeClient(_FakeResponse([{"id": 1}], {"content-range": "0-0/143"}))
+    with patch.object(supabase_ops, "_client", AsyncMock(return_value=fake)):
+        assert await supabase_ops.count("year_requests") == 143
+
+
+@pytest.mark.asyncio
+async def test_helpers_return_none_when_supabase_is_off():
+    assert await supabase_ops.insert_new("year_requests", {}, on_conflict="username,email") is None
+    assert await supabase_ops.count("year_requests") is None
