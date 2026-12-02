@@ -14,37 +14,44 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 STORE = ROOT.parent / "backend" / "data" / "year_wrapped" / "2026"
 OUT = ROOT / "public" / "year-og"
-FONT = Path("/usr/share/fonts/truetype/macos/Inter-Regular.ttf")
-FONT_BOLD = Path("/usr/share/fonts/truetype/macos/Inter-Bold.ttf")
-BG = (20, 24, 28)
+SANS = Path("/usr/share/fonts/truetype/macos/Inter-Bold.ttf")
+SANS_REG = Path("/usr/share/fonts/truetype/macos/Inter-Regular.ttf")
+SERIF = Path("/usr/share/fonts/truetype/noto/NotoSerifDisplay-BoldItalic.ttf")
+BG = (13, 13, 13)
+ORANGE = (255, 128, 0)
 GREEN = (0, 224, 84)
-MUTED = (176, 184, 192)
+MUTED = (163, 163, 163)
 WHITE = (255, 255, 255)
+
+
+def rounded(draw: ImageDraw.ImageDraw, box: tuple[int, int, int, int], fill: tuple[int, int, int]) -> None:
+    draw.rounded_rectangle(box, radius=28, fill=fill)
 
 
 def card(username: str, stats: dict) -> Image.Image:
     image = Image.new("RGB", (1200, 630), BG)
     draw = ImageDraw.Draw(image)
-    regular = ImageFont.truetype(str(FONT), 36)
-    small = ImageFont.truetype(str(FONT), 32)
-    bold = ImageFont.truetype(str(FONT_BOLD), 148)
-    draw.text((72, 64), "MOVIES WRAPPED  ·  2026", font=regular, fill=GREEN)
+    draw.rectangle((0, 0, 1200, 14), fill=ORANGE)
+    kicker = ImageFont.truetype(str(SANS), 28)
+    serif = ImageFont.truetype(str(SERIF), 168)
+    body = ImageFont.truetype(str(SANS), 36)
+    small = ImageFont.truetype(str(SANS_REG), 28)
+    label = ImageFont.truetype(str(SANS), 22)
+    draw.text((72, 48), "2026  ·  A YEAR IN FILM", font=kicker, fill=MUTED)
     count = int(stats.get("entry_count") or 0)
-    draw.text((72, 150), str(count), font=bold, fill=WHITE)
+    draw.text((72, 96), str(count), font=serif, fill=WHITE)
     films = "film" if count == 1 else "films"
-    draw.text((72, 330), f"@{username}  ·  {count} {films}", font=regular, fill=WHITE)
-    if count == 0:
-        line = "No 2026 diary entries in the prepared diary"
-    else:
-        parts = []
-        if stats.get("first_watch") and stats.get("last_watch"):
-            parts.append(f"{stats['first_watch']} to {stats['last_watch']}")
-        if stats.get("average_rating") is not None:
-            parts.append(f"Average {stats['average_rating']}")
-        if stats.get("busiest_month"):
-            parts.append(f"Busiest {stats['busiest_month']}")
-        line = "   ·   ".join(parts)
-    draw.text((72, 400), line, font=small, fill=MUTED)
+    draw.text((72, 290), f"@{username}", font=body, fill=WHITE)
+    draw.text((72, 340), f"{count} {films}", font=small, fill=MUTED)
+    rounded(draw, (72, 430, 520, 560), (0, 0, 0))
+    rounded(draw, (548, 430, 1128, 560), (0, 0, 0))
+    draw.text((96, 448), "AVERAGE", font=label, fill=MUTED)
+    draw.text((572, 448), "BUSIEST MONTH", font=label, fill=MUTED)
+    average = "—" if stats.get("average_rating") is None else str(stats["average_rating"])
+    busiest = stats.get("busiest_month") or "—"
+    value = ImageFont.truetype(str(SANS), 42)
+    draw.text((96, 484), average, font=value, fill=GREEN)
+    draw.text((572, 484), busiest, font=value, fill=ORANGE)
     return image
 
 
