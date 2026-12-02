@@ -150,3 +150,16 @@ async def test_route_is_rate_limited(client):
         codes = [(await client.get("/api/year-teaser", params={"username": "someone"})).status_code for _ in range(21)]
     assert codes[:20] == [200] * 20
     assert codes[20] == 429
+
+
+@pytest.mark.asyncio
+async def test_route_reports_what_letterboxd_answered(client):
+    def explode(*_args, **_kwargs):
+        raise DiaryYearError("teaser_unavailable", "nope", {"attempts": [{"http_status": 403, "page_title": "Just a moment..."}]})
+
+    with patch("app.routes.diary_year.get_year_teaser", side_effect=explode):
+        resp = await client.get("/api/year-teaser", params={"username": "someone"})
+    body = resp.json()
+    assert resp.status_code == 503
+    assert body["letterboxd_status"] == 403
+    assert body["letterboxd_title"] == "Just a moment..."

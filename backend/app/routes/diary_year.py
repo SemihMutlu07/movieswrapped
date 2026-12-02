@@ -76,6 +76,10 @@ async def year_teaser(request: Request, username: str = Query("")):
         return await asyncio.to_thread(get_year_teaser, handle, WRAPPED_YEAR)
     except DiaryYearError as exc:
         status = 404 if exc.code == "user_not_found" else 503
+        # What Letterboxd actually answered, so an odd profile can be diagnosed from the reply.
+        first = (exc.evidence.get("attempts") or [{}])[0]
         return JSONResponse(status_code=status, content={
             "ok": False, "error_code": exc.code, "message": exc.message, "username": handle,
+            "letterboxd_status": first.get("http_status"),
+            "letterboxd_title": first.get("page_title"),
         })
