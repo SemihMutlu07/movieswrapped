@@ -1,0 +1,191 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "yarenology",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 1818,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 11
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 11,
+    "unique_films": 11,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 11,
+    "average_rating": 4.09,
+    "busiest_month": "2026-02",
+    "first_watch": "2026-02-03",
+    "last_watch": "2026-10-25",
+    "top_rated": [
+      {
+        "title": "All That's Left of You",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-04-22",
+        "film_url": "https://letterboxd.com/film/all-thats-left-of-you/",
+        "poster_url": null
+      },
+      {
+        "title": "In the Mood for Love",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-10-25",
+        "film_url": "https://letterboxd.com/film/in-the-mood-for-love/",
+        "poster_url": null
+      },
+      {
+        "title": "La Haine",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-02-03",
+        "film_url": "https://letterboxd.com/film/la-haine/",
+        "poster_url": null
+      },
+      {
+        "title": "Where Do We Go Now?",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-02-20",
+        "film_url": "https://letterboxd.com/film/where-do-we-go-now/",
+        "poster_url": null
+      },
+      {
+        "title": "Hilda Hurricane",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-10-08",
+        "film_url": "https://letterboxd.com/film/hilda-hurricane/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "In the Mood for Love",
+      "release_year": null,
+      "watch_date": "2026-10-25",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/in-the-mood-for-love/",
+      "slug": "in-the-mood-for-love",
+      "viewing_url": "https://letterboxd.com/yarenology/film/in-the-mood-for-love/"
+    },
+    {
+      "title": "Hilda Hurricane",
+      "release_year": null,
+      "watch_date": "2026-10-08",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hilda-hurricane/",
+      "slug": "hilda-hurricane",
+      "viewing_url": "https://letterboxd.com/yarenology/film/hilda-hurricane/"
+    },
+    {
+      "title": "Metropolis",
+      "release_year": null,
+      "watch_date": "2026-09-27",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/metropolis/",
+      "slug": "metropolis",
+      "viewing_url": "https://letterboxd.com/yarenology/film/metropolis/"
+    },
+    {
+      "title": "The Storm",
+      "release_year": null,
+      "watch_date": "2026-04-22",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-storm-2008/",
+      "slug": "the-storm-2008",
+      "viewing_url": "https://letterboxd.com/yarenology/film/the-storm-2008/"
+    },
+    {
+      "title": "All That's Left of You",
+      "release_year": null,
+      "watch_date": "2026-04-22",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/all-thats-left-of-you/",
+      "slug": "all-thats-left-of-you",
+      "viewing_url": "https://letterboxd.com/yarenology/film/all-thats-left-of-you/"
+    },
+    {
+      "title": "Nosferatu the Vampyre",
+      "release_year": null,
+      "watch_date": "2026-02-25",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/nosferatu-the-vampyre/",
+      "slug": "nosferatu-the-vampyre",
+      "viewing_url": "https://letterboxd.com/yarenology/film/nosferatu-the-vampyre/"
+    },
+    {
+      "title": "Where Do We Go Now?",
+      "release_year": null,
+      "watch_date": "2026-02-20",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/where-do-we-go-now/",
+      "slug": "where-do-we-go-now",
+      "viewing_url": "https://letterboxd.com/yarenology/film/where-do-we-go-now/"
+    },
+    {
+      "title": "Wuthering Heights",
+      "release_year": null,
+      "watch_date": "2026-02-13",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/wuthering-heights-2026/",
+      "slug": "wuthering-heights-2026",
+      "viewing_url": "https://letterboxd.com/yarenology/film/wuthering-heights-2026/"
+    },
+    {
+      "title": "Hit the Road",
+      "release_year": null,
+      "watch_date": "2026-02-09",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hit-the-road-2021/",
+      "slug": "hit-the-road-2021",
+      "viewing_url": "https://letterboxd.com/yarenology/film/hit-the-road-2021/"
+    },
+    {
+      "title": "La Haine",
+      "release_year": null,
+      "watch_date": "2026-02-03",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/la-haine/",
+      "slug": "la-haine",
+      "viewing_url": "https://letterboxd.com/yarenology/film/la-haine/"
+    },
+    {
+      "title": "The Human Condition I: No Greater Love",
+      "release_year": null,
+      "watch_date": "2026-02-03",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-human-condition-i-no-greater-love/",
+      "slug": "the-human-condition-i-no-greater-love",
+      "viewing_url": "https://letterboxd.com/yarenology/film/the-human-condition-i-no-greater-love/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 11,
+    "oldest_watch": "2026-02-03",
+    "newest_watch": "2026-10-25",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

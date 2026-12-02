@@ -1,0 +1,881 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "usbi3",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 2095,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 80
+    }
+  ],
+  "page_count": 2,
+  "stats": {
+    "entry_count": 80,
+    "unique_films": 80,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 76,
+    "average_rating": 3.39,
+    "busiest_month": "2026-03",
+    "first_watch": "2026-01-03",
+    "last_watch": "2026-11-25",
+    "top_rated": [
+      {
+        "title": "Buena Vista Social Club",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-04-24",
+        "film_url": "https://letterboxd.com/film/buena-vista-social-club/",
+        "poster_url": null
+      },
+      {
+        "title": "Hereditary",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-01-26",
+        "film_url": "https://letterboxd.com/film/hereditary/",
+        "poster_url": null
+      },
+      {
+        "title": "Dead Poets Society",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-09-07",
+        "film_url": "https://letterboxd.com/film/dead-poets-society/",
+        "poster_url": null
+      },
+      {
+        "title": "Fake Gangster",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-02-08",
+        "film_url": "https://letterboxd.com/film/fake-gangster/",
+        "poster_url": null
+      },
+      {
+        "title": "Ford v Ferrari",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-05-21",
+        "film_url": "https://letterboxd.com/film/ford-v-ferrari/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "Cobra",
+      "release_year": null,
+      "watch_date": "2026-11-25",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/cobra-1986/",
+      "slug": "cobra-1986",
+      "viewing_url": "https://letterboxd.com/usbi3/film/cobra-1986/"
+    },
+    {
+      "title": "Resident Evil",
+      "release_year": null,
+      "watch_date": "2026-11-22",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/resident-evil-2026/",
+      "slug": "resident-evil-2026",
+      "viewing_url": "https://letterboxd.com/usbi3/film/resident-evil-2026/"
+    },
+    {
+      "title": "Don't Ever Change",
+      "release_year": null,
+      "watch_date": "2026-11-21",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dont-ever-change/",
+      "slug": "dont-ever-change",
+      "viewing_url": "https://letterboxd.com/usbi3/film/dont-ever-change/"
+    },
+    {
+      "title": "Point Break",
+      "release_year": null,
+      "watch_date": "2026-11-18",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/point-break/",
+      "slug": "point-break",
+      "viewing_url": "https://letterboxd.com/usbi3/film/point-break/"
+    },
+    {
+      "title": "Normal",
+      "release_year": null,
+      "watch_date": "2026-11-01",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/normal-2025/",
+      "slug": "normal-2025",
+      "viewing_url": "https://letterboxd.com/usbi3/film/normal-2025/"
+    },
+    {
+      "title": "Remain Calm",
+      "release_year": null,
+      "watch_date": "2026-10-19",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/remain-calm-2026/",
+      "slug": "remain-calm-2026",
+      "viewing_url": "https://letterboxd.com/usbi3/film/remain-calm-2026/"
+    },
+    {
+      "title": "Project Hail Mary",
+      "release_year": null,
+      "watch_date": "2026-10-11",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/project-hail-mary/",
+      "slug": "project-hail-mary",
+      "viewing_url": "https://letterboxd.com/usbi3/film/project-hail-mary/"
+    },
+    {
+      "title": "Possum",
+      "release_year": null,
+      "watch_date": "2026-10-04",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/possum/",
+      "slug": "possum",
+      "viewing_url": "https://letterboxd.com/usbi3/film/possum/"
+    },
+    {
+      "title": "The Ugly Stepsister",
+      "release_year": null,
+      "watch_date": "2026-09-25",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-ugly-stepsister/",
+      "slug": "the-ugly-stepsister",
+      "viewing_url": "https://letterboxd.com/usbi3/film/the-ugly-stepsister/"
+    },
+    {
+      "title": "Closing Dynasty",
+      "release_year": null,
+      "watch_date": "2026-09-10",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/closing-dynasty/",
+      "slug": "closing-dynasty",
+      "viewing_url": "https://letterboxd.com/usbi3/film/closing-dynasty/"
+    },
+    {
+      "title": "The Blue Drum",
+      "release_year": null,
+      "watch_date": "2026-09-10",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-blue-drum/",
+      "slug": "the-blue-drum",
+      "viewing_url": "https://letterboxd.com/usbi3/film/the-blue-drum/"
+    },
+    {
+      "title": "Dead Poets Society",
+      "release_year": null,
+      "watch_date": "2026-09-07",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dead-poets-society/",
+      "slug": "dead-poets-society",
+      "viewing_url": "https://letterboxd.com/usbi3/film/dead-poets-society/"
+    },
+    {
+      "title": "ERSATZ Short | \"Trench Dogs\"",
+      "release_year": null,
+      "watch_date": "2026-08-29",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/ersatz-short-trench-dogs/",
+      "slug": "ersatz-short-trench-dogs",
+      "viewing_url": "https://letterboxd.com/usbi3/film/ersatz-short-trench-dogs/"
+    },
+    {
+      "title": "Grand Theft Auto VI: An Extended Look",
+      "release_year": null,
+      "watch_date": "2026-08-28",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/grand-theft-auto-vi-an-extended-look/",
+      "slug": "grand-theft-auto-vi-an-extended-look",
+      "viewing_url": "https://letterboxd.com/usbi3/film/grand-theft-auto-vi-an-extended-look/"
+    },
+    {
+      "title": "Lucky People Center International",
+      "release_year": null,
+      "watch_date": "2026-08-08",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/lucky-people-center-international/",
+      "slug": "lucky-people-center-international",
+      "viewing_url": "https://letterboxd.com/usbi3/film/lucky-people-center-international/"
+    },
+    {
+      "title": "Suddenly",
+      "release_year": null,
+      "watch_date": "2026-08-04",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/suddenly/",
+      "slug": "suddenly",
+      "viewing_url": "https://letterboxd.com/usbi3/film/suddenly/"
+    },
+    {
+      "title": "The Substance",
+      "release_year": null,
+      "watch_date": "2026-07-27",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-substance/",
+      "slug": "the-substance",
+      "viewing_url": "https://letterboxd.com/usbi3/film/the-substance/"
+    },
+    {
+      "title": "Backrooms",
+      "release_year": null,
+      "watch_date": "2026-07-19",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/backrooms-2026/",
+      "slug": "backrooms-2026",
+      "viewing_url": "https://letterboxd.com/usbi3/film/backrooms-2026/"
+    },
+    {
+      "title": "Obsession",
+      "release_year": null,
+      "watch_date": "2026-07-19",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/obsession-2025/",
+      "slug": "obsession-2025",
+      "viewing_url": "https://letterboxd.com/usbi3/film/obsession-2025/"
+    },
+    {
+      "title": "Citizen Vigilante",
+      "release_year": null,
+      "watch_date": "2026-07-19",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/citizen-vigilante/",
+      "slug": "citizen-vigilante",
+      "viewing_url": "https://letterboxd.com/usbi3/film/citizen-vigilante/"
+    },
+    {
+      "title": "Wristcutters: A Love Story",
+      "release_year": null,
+      "watch_date": "2026-07-16",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/wristcutters-a-love-story/",
+      "slug": "wristcutters-a-love-story",
+      "viewing_url": "https://letterboxd.com/usbi3/film/wristcutters-a-love-story/"
+    },
+    {
+      "title": "From Russia with Love",
+      "release_year": null,
+      "watch_date": "2026-07-12",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/from-russia-with-love/",
+      "slug": "from-russia-with-love",
+      "viewing_url": "https://letterboxd.com/usbi3/film/from-russia-with-love/"
+    },
+    {
+      "title": "The Hangover",
+      "release_year": null,
+      "watch_date": "2026-07-09",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-hangover/",
+      "slug": "the-hangover",
+      "viewing_url": "https://letterboxd.com/usbi3/film/the-hangover/1/"
+    },
+    {
+      "title": "The Elixir",
+      "release_year": null,
+      "watch_date": "2026-07-09",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-elixir-2025/",
+      "slug": "the-elixir-2025",
+      "viewing_url": "https://letterboxd.com/usbi3/film/the-elixir-2025/"
+    },
+    {
+      "title": "Hamnet",
+      "release_year": null,
+      "watch_date": "2026-07-06",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hamnet/",
+      "slug": "hamnet",
+      "viewing_url": "https://letterboxd.com/usbi3/film/hamnet/"
+    },
+    {
+      "title": "Phone Booth",
+      "release_year": null,
+      "watch_date": "2026-06-23",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/phone-booth/",
+      "slug": "phone-booth",
+      "viewing_url": "https://letterboxd.com/usbi3/film/phone-booth/"
+    },
+    {
+      "title": "Quest",
+      "release_year": null,
+      "watch_date": "2026-06-18",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/quest-1984/",
+      "slug": "quest-1984",
+      "viewing_url": "https://letterboxd.com/usbi3/film/quest-1984/"
+    },
+    {
+      "title": "Primer",
+      "release_year": null,
+      "watch_date": "2026-06-17",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/primer/",
+      "slug": "primer",
+      "viewing_url": "https://letterboxd.com/usbi3/film/primer/"
+    },
+    {
+      "title": "Rampage",
+      "release_year": null,
+      "watch_date": "2026-06-16",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/rampage/",
+      "slug": "rampage",
+      "viewing_url": "https://letterboxd.com/usbi3/film/rampage/"
+    },
+    {
+      "title": "Caveat",
+      "release_year": null,
+      "watch_date": "2026-06-14",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/caveat-2020/",
+      "slug": "caveat-2020",
+      "viewing_url": "https://letterboxd.com/usbi3/film/caveat-2020/"
+    },
+    {
+      "title": "Hokum",
+      "release_year": null,
+      "watch_date": "2026-06-12",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hokum/",
+      "slug": "hokum",
+      "viewing_url": "https://letterboxd.com/usbi3/film/hokum/"
+    },
+    {
+      "title": "Michael",
+      "release_year": null,
+      "watch_date": "2026-06-09",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/michael-2026/",
+      "slug": "michael-2026",
+      "viewing_url": "https://letterboxd.com/usbi3/film/michael-2026/"
+    },
+    {
+      "title": "The Punisher: One Last Kill",
+      "release_year": null,
+      "watch_date": "2026-06-04",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-punisher-one-last-kill/",
+      "slug": "the-punisher-one-last-kill",
+      "viewing_url": "https://letterboxd.com/usbi3/film/the-punisher-one-last-kill/"
+    },
+    {
+      "title": "Limitless",
+      "release_year": null,
+      "watch_date": "2026-05-31",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/limitless/",
+      "slug": "limitless",
+      "viewing_url": "https://letterboxd.com/usbi3/film/limitless/"
+    },
+    {
+      "title": "Ford v Ferrari",
+      "release_year": null,
+      "watch_date": "2026-05-21",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/ford-v-ferrari/",
+      "slug": "ford-v-ferrari",
+      "viewing_url": "https://letterboxd.com/usbi3/film/ford-v-ferrari/"
+    },
+    {
+      "title": "Dante 01",
+      "release_year": null,
+      "watch_date": "2026-05-10",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dante-01/",
+      "slug": "dante-01",
+      "viewing_url": "https://letterboxd.com/usbi3/film/dante-01/"
+    },
+    {
+      "title": "Parents",
+      "release_year": null,
+      "watch_date": "2026-05-01",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/parents/",
+      "slug": "parents",
+      "viewing_url": "https://letterboxd.com/usbi3/film/parents/"
+    },
+    {
+      "title": "Buena Vista Social Club",
+      "release_year": null,
+      "watch_date": "2026-04-24",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/buena-vista-social-club/",
+      "slug": "buena-vista-social-club",
+      "viewing_url": "https://letterboxd.com/usbi3/film/buena-vista-social-club/"
+    },
+    {
+      "title": "undertone",
+      "release_year": null,
+      "watch_date": "2026-04-23",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/undertone-2025/",
+      "slug": "undertone-2025",
+      "viewing_url": "https://letterboxd.com/usbi3/film/undertone-2025/"
+    },
+    {
+      "title": "Jonah Hex",
+      "release_year": null,
+      "watch_date": "2026-04-17",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/jonah-hex/",
+      "slug": "jonah-hex",
+      "viewing_url": "https://letterboxd.com/usbi3/film/jonah-hex/"
+    },
+    {
+      "title": "1408",
+      "release_year": null,
+      "watch_date": "2026-04-13",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/1408/",
+      "slug": "1408",
+      "viewing_url": "https://letterboxd.com/usbi3/film/1408/"
+    },
+    {
+      "title": "Send Help",
+      "release_year": null,
+      "watch_date": "2026-04-10",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/send-help/",
+      "slug": "send-help",
+      "viewing_url": "https://letterboxd.com/usbi3/film/send-help/"
+    },
+    {
+      "title": "Our Hospitality",
+      "release_year": null,
+      "watch_date": "2026-04-07",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/our-hospitality/",
+      "slug": "our-hospitality",
+      "viewing_url": "https://letterboxd.com/usbi3/film/our-hospitality/"
+    },
+    {
+      "title": "Filth",
+      "release_year": null,
+      "watch_date": "2026-04-06",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/filth/",
+      "slug": "filth",
+      "viewing_url": "https://letterboxd.com/usbi3/film/filth/"
+    },
+    {
+      "title": "Resident Evil: Apocalypse",
+      "release_year": null,
+      "watch_date": "2026-03-30",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/resident-evil-apocalypse/",
+      "slug": "resident-evil-apocalypse",
+      "viewing_url": "https://letterboxd.com/usbi3/film/resident-evil-apocalypse/"
+    },
+    {
+      "title": "Resident Evil",
+      "release_year": null,
+      "watch_date": "2026-03-29",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/resident-evil/",
+      "slug": "resident-evil",
+      "viewing_url": "https://letterboxd.com/usbi3/film/resident-evil/"
+    },
+    {
+      "title": "future",
+      "release_year": null,
+      "watch_date": "2026-03-24",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/future-2018/",
+      "slug": "future-2018",
+      "viewing_url": "https://letterboxd.com/usbi3/film/future-2018/"
+    },
+    {
+      "title": "Lonely But Not Alone",
+      "release_year": null,
+      "watch_date": "2026-03-24",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/lonely-but-not-alone/",
+      "slug": "lonely-but-not-alone",
+      "viewing_url": "https://letterboxd.com/usbi3/film/lonely-but-not-alone/"
+    },
+    {
+      "title": "Plan Bee",
+      "release_year": null,
+      "watch_date": "2026-03-24",
+      "rating": 1.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/plan-bee/",
+      "slug": "plan-bee",
+      "viewing_url": "https://letterboxd.com/usbi3/film/plan-bee/"
+    },
+    {
+      "title": "Sharkenstein",
+      "release_year": null,
+      "watch_date": "2026-03-24",
+      "rating": 1.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sharkenstein/",
+      "slug": "sharkenstein",
+      "viewing_url": "https://letterboxd.com/usbi3/film/sharkenstein/"
+    },
+    {
+      "title": "It's What's Inside",
+      "release_year": null,
+      "watch_date": "2026-03-23",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/its-whats-inside/",
+      "slug": "its-whats-inside",
+      "viewing_url": "https://letterboxd.com/usbi3/film/its-whats-inside/"
+    },
+    {
+      "title": "Freaky Friday",
+      "release_year": null,
+      "watch_date": "2026-03-22",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/freaky-friday/",
+      "slug": "freaky-friday",
+      "viewing_url": "https://letterboxd.com/usbi3/film/freaky-friday/1/"
+    },
+    {
+      "title": "Amulet",
+      "release_year": null,
+      "watch_date": "2026-03-22",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/amulet/",
+      "slug": "amulet",
+      "viewing_url": "https://letterboxd.com/usbi3/film/amulet/"
+    },
+    {
+      "title": "Relic",
+      "release_year": null,
+      "watch_date": "2026-03-22",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/relic/",
+      "slug": "relic",
+      "viewing_url": "https://letterboxd.com/usbi3/film/relic/"
+    },
+    {
+      "title": "Talking Doctor Who",
+      "release_year": null,
+      "watch_date": "2026-03-22",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/talking-doctor-who/",
+      "slug": "talking-doctor-who",
+      "viewing_url": "https://letterboxd.com/usbi3/film/talking-doctor-who/"
+    },
+    {
+      "title": "The Soccer Football Movie",
+      "release_year": null,
+      "watch_date": "2026-03-21",
+      "rating": 1.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-soccer-football-movie/",
+      "slug": "the-soccer-football-movie",
+      "viewing_url": "https://letterboxd.com/usbi3/film/the-soccer-football-movie/"
+    },
+    {
+      "title": "Route 666",
+      "release_year": null,
+      "watch_date": "2026-03-21",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/route-666/",
+      "slug": "route-666",
+      "viewing_url": "https://letterboxd.com/usbi3/film/route-666/"
+    },
+    {
+      "title": "Last Summer",
+      "release_year": null,
+      "watch_date": "2026-03-21",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/last-summer-2023/",
+      "slug": "last-summer-2023",
+      "viewing_url": "https://letterboxd.com/usbi3/film/last-summer-2023/"
+    },
+    {
+      "title": "Fitna",
+      "release_year": null,
+      "watch_date": "2026-03-01",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/fitna/",
+      "slug": "fitna",
+      "viewing_url": "https://letterboxd.com/usbi3/film/fitna/"
+    },
+    {
+      "title": "The Singers",
+      "release_year": null,
+      "watch_date": "2026-02-27",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-singers-2025/",
+      "slug": "the-singers-2025",
+      "viewing_url": "https://letterboxd.com/usbi3/film/the-singers-2025/"
+    },
+    {
+      "title": "The Dead Can't Talk",
+      "release_year": null,
+      "watch_date": "2026-02-26",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-dead-cant-talk/",
+      "slug": "the-dead-cant-talk",
+      "viewing_url": "https://letterboxd.com/usbi3/film/the-dead-cant-talk/"
+    },
+    {
+      "title": "Copper Mountain",
+      "release_year": null,
+      "watch_date": "2026-02-22",
+      "rating": 1.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/copper-mountain/",
+      "slug": "copper-mountain",
+      "viewing_url": "https://letterboxd.com/usbi3/film/copper-mountain/"
+    },
+    {
+      "title": "10.0 Earthquake",
+      "release_year": null,
+      "watch_date": "2026-02-22",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/100-earthquake/",
+      "slug": "100-earthquake",
+      "viewing_url": "https://letterboxd.com/usbi3/film/100-earthquake/"
+    },
+    {
+      "title": "The Night Eats the World",
+      "release_year": null,
+      "watch_date": "2026-02-22",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-night-eats-the-world/",
+      "slug": "the-night-eats-the-world",
+      "viewing_url": "https://letterboxd.com/usbi3/film/the-night-eats-the-world/"
+    },
+    {
+      "title": "What You Wish For",
+      "release_year": null,
+      "watch_date": "2026-02-13",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/what-you-wish-for/",
+      "slug": "what-you-wish-for",
+      "viewing_url": "https://letterboxd.com/usbi3/film/what-you-wish-for/"
+    },
+    {
+      "title": "Fear",
+      "release_year": null,
+      "watch_date": "2026-02-12",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/fear-1996/",
+      "slug": "fear-1996",
+      "viewing_url": "https://letterboxd.com/usbi3/film/fear-1996/"
+    },
+    {
+      "title": "Exit 8",
+      "release_year": null,
+      "watch_date": "2026-02-10",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/exit-8/",
+      "slug": "exit-8",
+      "viewing_url": "https://letterboxd.com/usbi3/film/exit-8/"
+    },
+    {
+      "title": "Fake Gangster",
+      "release_year": null,
+      "watch_date": "2026-02-08",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/fake-gangster/",
+      "slug": "fake-gangster",
+      "viewing_url": "https://letterboxd.com/usbi3/film/fake-gangster/"
+    },
+    {
+      "title": "Boss Wants a Happy Ending",
+      "release_year": null,
+      "watch_date": "2026-02-08",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/boss-wants-a-happy-ending/",
+      "slug": "boss-wants-a-happy-ending",
+      "viewing_url": "https://letterboxd.com/usbi3/film/boss-wants-a-happy-ending/"
+    },
+    {
+      "title": "The Translators",
+      "release_year": null,
+      "watch_date": "2026-02-06",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-translators/",
+      "slug": "the-translators",
+      "viewing_url": "https://letterboxd.com/usbi3/film/the-translators/"
+    },
+    {
+      "title": "The Game",
+      "release_year": null,
+      "watch_date": "2026-02-03",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-game/",
+      "slug": "the-game",
+      "viewing_url": "https://letterboxd.com/usbi3/film/the-game/"
+    },
+    {
+      "title": "The Ring",
+      "release_year": null,
+      "watch_date": "2026-01-30",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-ring-2002/",
+      "slug": "the-ring-2002",
+      "viewing_url": "https://letterboxd.com/usbi3/film/the-ring-2002/"
+    },
+    {
+      "title": "It Could Happen to You",
+      "release_year": null,
+      "watch_date": "2026-01-29",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/it-could-happen-to-you/",
+      "slug": "it-could-happen-to-you",
+      "viewing_url": "https://letterboxd.com/usbi3/film/it-could-happen-to-you/1/"
+    },
+    {
+      "title": "Terrifier",
+      "release_year": null,
+      "watch_date": "2026-01-28",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/terrifier-2016/",
+      "slug": "terrifier-2016",
+      "viewing_url": "https://letterboxd.com/usbi3/film/terrifier-2016/1/"
+    },
+    {
+      "title": "D@bbe 4: The Possession",
+      "release_year": null,
+      "watch_date": "2026-01-27",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dbbe-4-the-possession/",
+      "slug": "dbbe-4-the-possession",
+      "viewing_url": "https://letterboxd.com/usbi3/film/dbbe-4-the-possession/"
+    },
+    {
+      "title": "Hereditary",
+      "release_year": null,
+      "watch_date": "2026-01-26",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hereditary/",
+      "slug": "hereditary",
+      "viewing_url": "https://letterboxd.com/usbi3/film/hereditary/1/"
+    },
+    {
+      "title": "Journey to the Center of the Earth",
+      "release_year": null,
+      "watch_date": "2026-01-23",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/journey-to-the-center-of-the-earth-2008/",
+      "slug": "journey-to-the-center-of-the-earth-2008",
+      "viewing_url": "https://letterboxd.com/usbi3/film/journey-to-the-center-of-the-earth-2008/"
+    },
+    {
+      "title": "Dante's Inferno",
+      "release_year": null,
+      "watch_date": "2026-01-04",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dantes-inferno-1911/",
+      "slug": "dantes-inferno-1911",
+      "viewing_url": "https://letterboxd.com/usbi3/film/dantes-inferno-1911/"
+    },
+    {
+      "title": "Nekromantik",
+      "release_year": null,
+      "watch_date": "2026-01-04",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/nekromantik/",
+      "slug": "nekromantik",
+      "viewing_url": "https://letterboxd.com/usbi3/film/nekromantik/"
+    },
+    {
+      "title": "Miracles Still Happen",
+      "release_year": null,
+      "watch_date": "2026-01-03",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/miracles-still-happen/",
+      "slug": "miracles-still-happen",
+      "viewing_url": "https://letterboxd.com/usbi3/film/miracles-still-happen/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 80,
+    "oldest_watch": "2026-01-03",
+    "newest_watch": "2026-11-25",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

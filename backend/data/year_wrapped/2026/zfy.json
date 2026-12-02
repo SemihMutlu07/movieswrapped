@@ -1,0 +1,151 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "zfy",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 1044,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 7
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 7,
+    "unique_films": 7,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 7,
+    "average_rating": 4.14,
+    "busiest_month": "2026-07",
+    "first_watch": "2026-02-06",
+    "last_watch": "2026-11-25",
+    "top_rated": [
+      {
+        "title": "Ticket",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-02-06",
+        "film_url": "https://letterboxd.com/film/ticket-2026/",
+        "poster_url": null
+      },
+      {
+        "title": "Esirgenenler",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-03-27",
+        "film_url": "https://letterboxd.com/film/esirgenenler/",
+        "poster_url": null
+      },
+      {
+        "title": "Finding Dory",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-07-03",
+        "film_url": "https://letterboxd.com/film/finding-dory/",
+        "poster_url": null
+      },
+      {
+        "title": "Spider-Man: Brand New Day",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-08-04",
+        "film_url": "https://letterboxd.com/film/spider-man-brand-new-day/",
+        "poster_url": null
+      },
+      {
+        "title": "Toy Story 5",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-07-03",
+        "film_url": "https://letterboxd.com/film/toy-story-5/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "What Remains",
+      "release_year": null,
+      "watch_date": "2026-11-25",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/what-remains-2026-3/",
+      "slug": "what-remains-2026-3",
+      "viewing_url": "https://letterboxd.com/zfy/film/what-remains-2026-3/"
+    },
+    {
+      "title": "Minions & Monsters",
+      "release_year": null,
+      "watch_date": "2026-08-04",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/minions-monsters-2026/",
+      "slug": "minions-monsters-2026",
+      "viewing_url": "https://letterboxd.com/zfy/film/minions-monsters-2026/"
+    },
+    {
+      "title": "Spider-Man: Brand New Day",
+      "release_year": null,
+      "watch_date": "2026-08-04",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/spider-man-brand-new-day/",
+      "slug": "spider-man-brand-new-day",
+      "viewing_url": "https://letterboxd.com/zfy/film/spider-man-brand-new-day/"
+    },
+    {
+      "title": "Finding Dory",
+      "release_year": null,
+      "watch_date": "2026-07-03",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/finding-dory/",
+      "slug": "finding-dory",
+      "viewing_url": "https://letterboxd.com/zfy/film/finding-dory/"
+    },
+    {
+      "title": "Toy Story 5",
+      "release_year": null,
+      "watch_date": "2026-07-03",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/toy-story-5/",
+      "slug": "toy-story-5",
+      "viewing_url": "https://letterboxd.com/zfy/film/toy-story-5/"
+    },
+    {
+      "title": "Esirgenenler",
+      "release_year": null,
+      "watch_date": "2026-03-27",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/esirgenenler/",
+      "slug": "esirgenenler",
+      "viewing_url": "https://letterboxd.com/zfy/film/esirgenenler/"
+    },
+    {
+      "title": "Ticket",
+      "release_year": null,
+      "watch_date": "2026-02-06",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/ticket-2026/",
+      "slug": "ticket-2026",
+      "viewing_url": "https://letterboxd.com/zfy/film/ticket-2026/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 7,
+    "oldest_watch": "2026-02-06",
+    "newest_watch": "2026-11-25",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

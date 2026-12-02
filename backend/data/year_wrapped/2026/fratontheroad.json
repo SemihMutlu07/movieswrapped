@@ -1,0 +1,1071 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "fratontheroad",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 1450,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 99
+    }
+  ],
+  "page_count": 2,
+  "stats": {
+    "entry_count": 99,
+    "unique_films": 99,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 72,
+    "average_rating": 3.84,
+    "busiest_month": "2026-01",
+    "first_watch": "2026-01-04",
+    "last_watch": "2026-11-30",
+    "top_rated": [
+      {
+        "title": "House M.D.: The Doctor Directs",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-01-15",
+        "film_url": "https://letterboxd.com/film/house-md-the-doctor-directs/",
+        "poster_url": null
+      },
+      {
+        "title": "Paterson",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-09-08",
+        "film_url": "https://letterboxd.com/film/paterson/",
+        "poster_url": null
+      },
+      {
+        "title": "Pierrot le Fou",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-03-12",
+        "film_url": "https://letterboxd.com/film/pierrot-le-fou/",
+        "poster_url": null
+      },
+      {
+        "title": "The Dirt",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-08-22",
+        "film_url": "https://letterboxd.com/film/the-dirt/",
+        "poster_url": null
+      },
+      {
+        "title": "The Fall",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-03-22",
+        "film_url": "https://letterboxd.com/film/the-fall/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "The Lair of the White Worm",
+      "release_year": null,
+      "watch_date": "2026-11-30",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-lair-of-the-white-worm/",
+      "slug": "the-lair-of-the-white-worm",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/the-lair-of-the-white-worm/"
+    },
+    {
+      "title": "Twin Peaks",
+      "release_year": null,
+      "watch_date": "2026-11-22",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/twin-peaks/",
+      "slug": "twin-peaks",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/twin-peaks/"
+    },
+    {
+      "title": "Lupin",
+      "release_year": null,
+      "watch_date": "2026-11-14",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/lupin-2021-1/",
+      "slug": "lupin-2021-1",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/lupin-2021-1/"
+    },
+    {
+      "title": "Contempt",
+      "release_year": null,
+      "watch_date": "2026-11-14",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/contempt/",
+      "slug": "contempt",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/contempt/"
+    },
+    {
+      "title": "The Hangover Part II",
+      "release_year": null,
+      "watch_date": "2026-11-06",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-hangover-part-ii/",
+      "slug": "the-hangover-part-ii",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/the-hangover-part-ii/"
+    },
+    {
+      "title": "Arab Blues",
+      "release_year": null,
+      "watch_date": "2026-10-31",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/arab-blues/",
+      "slug": "arab-blues",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/arab-blues/"
+    },
+    {
+      "title": "Body Double",
+      "release_year": null,
+      "watch_date": "2026-10-25",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/body-double/",
+      "slug": "body-double",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/body-double/"
+    },
+    {
+      "title": "The Brood",
+      "release_year": null,
+      "watch_date": "2026-10-25",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-brood/",
+      "slug": "the-brood",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/the-brood/"
+    },
+    {
+      "title": "Dear Diary",
+      "release_year": null,
+      "watch_date": "2026-10-19",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dear-diary-1993/",
+      "slug": "dear-diary-1993",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/dear-diary-1993/"
+    },
+    {
+      "title": "Rough Night",
+      "release_year": null,
+      "watch_date": "2026-10-18",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/rough-night/",
+      "slug": "rough-night",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/rough-night/"
+    },
+    {
+      "title": "The Hangover",
+      "release_year": null,
+      "watch_date": "2026-10-17",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-hangover/",
+      "slug": "the-hangover",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/the-hangover/"
+    },
+    {
+      "title": "Pi",
+      "release_year": null,
+      "watch_date": "2026-10-15",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/pi/",
+      "slug": "pi",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/pi/"
+    },
+    {
+      "title": "Good Bye, Lenin!",
+      "release_year": null,
+      "watch_date": "2026-10-10",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/good-bye-lenin/",
+      "slug": "good-bye-lenin",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/good-bye-lenin/"
+    },
+    {
+      "title": "Coming Soon",
+      "release_year": null,
+      "watch_date": "2026-10-08",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/coming-soon-2014/",
+      "slug": "coming-soon-2014",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/coming-soon-2014/"
+    },
+    {
+      "title": "Prozac Nation",
+      "release_year": null,
+      "watch_date": "2026-10-05",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/prozac-nation/",
+      "slug": "prozac-nation",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/prozac-nation/"
+    },
+    {
+      "title": "Saw II",
+      "release_year": null,
+      "watch_date": "2026-10-04",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/saw-ii/",
+      "slug": "saw-ii",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/saw-ii/"
+    },
+    {
+      "title": "The Mad Women's Ball",
+      "release_year": null,
+      "watch_date": "2026-10-02",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-mad-womens-ball/",
+      "slug": "the-mad-womens-ball",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/the-mad-womens-ball/"
+    },
+    {
+      "title": "Scott Pilgrim vs. the World",
+      "release_year": null,
+      "watch_date": "2026-09-27",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/scott-pilgrim-vs-the-world/",
+      "slug": "scott-pilgrim-vs-the-world",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/scott-pilgrim-vs-the-world/"
+    },
+    {
+      "title": "Tony",
+      "release_year": null,
+      "watch_date": "2026-09-20",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/tony-2026/",
+      "slug": "tony-2026",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/tony-2026/"
+    },
+    {
+      "title": "The Others",
+      "release_year": null,
+      "watch_date": "2026-09-19",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-others/",
+      "slug": "the-others",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/the-others/"
+    },
+    {
+      "title": "I Want Your Sex",
+      "release_year": null,
+      "watch_date": "2026-09-15",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/i-want-your-sex/",
+      "slug": "i-want-your-sex",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/i-want-your-sex/"
+    },
+    {
+      "title": "The Addams Family",
+      "release_year": null,
+      "watch_date": "2026-09-13",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-addams-family/",
+      "slug": "the-addams-family",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/the-addams-family/"
+    },
+    {
+      "title": "Peeping Tom",
+      "release_year": null,
+      "watch_date": "2026-09-11",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/peeping-tom/",
+      "slug": "peeping-tom",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/peeping-tom/"
+    },
+    {
+      "title": "Where's Firuze?",
+      "release_year": null,
+      "watch_date": "2026-09-08",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/wheres-firuze/",
+      "slug": "wheres-firuze",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/wheres-firuze/"
+    },
+    {
+      "title": "Paterson",
+      "release_year": null,
+      "watch_date": "2026-09-08",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/paterson/",
+      "slug": "paterson",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/paterson/1/"
+    },
+    {
+      "title": "Friday the 13th",
+      "release_year": null,
+      "watch_date": "2026-09-03",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/friday-the-13th/",
+      "slug": "friday-the-13th",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/friday-the-13th/"
+    },
+    {
+      "title": "Father Mother Sister Brother",
+      "release_year": null,
+      "watch_date": "2026-09-02",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/father-mother-sister-brother/",
+      "slug": "father-mother-sister-brother",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/father-mother-sister-brother/"
+    },
+    {
+      "title": "Apocalypse Now",
+      "release_year": null,
+      "watch_date": "2026-08-30",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/apocalypse-now/",
+      "slug": "apocalypse-now",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/apocalypse-now/1/"
+    },
+    {
+      "title": "Nothing to Hide",
+      "release_year": null,
+      "watch_date": "2026-08-29",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/nothing-to-hide-2018/",
+      "slug": "nothing-to-hide-2018",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/nothing-to-hide-2018/"
+    },
+    {
+      "title": "Dawn of the Dead",
+      "release_year": null,
+      "watch_date": "2026-08-26",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dawn-of-the-dead-2004/",
+      "slug": "dawn-of-the-dead-2004",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/dawn-of-the-dead-2004/"
+    },
+    {
+      "title": "The Invite",
+      "release_year": null,
+      "watch_date": "2026-08-24",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-invite-2026/",
+      "slug": "the-invite-2026",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/the-invite-2026/"
+    },
+    {
+      "title": "Losers' Club",
+      "release_year": null,
+      "watch_date": "2026-08-23",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/losers-club/",
+      "slug": "losers-club",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/losers-club/"
+    },
+    {
+      "title": "The Dirt",
+      "release_year": null,
+      "watch_date": "2026-08-22",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-dirt/",
+      "slug": "the-dirt",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/the-dirt/"
+    },
+    {
+      "title": "Amélie",
+      "release_year": null,
+      "watch_date": "2026-08-16",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/amelie/",
+      "slug": "amelie",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/amelie/"
+    },
+    {
+      "title": "Funny Games",
+      "release_year": null,
+      "watch_date": "2026-08-14",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/funny-games/",
+      "slug": "funny-games",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/funny-games/"
+    },
+    {
+      "title": "Saw",
+      "release_year": null,
+      "watch_date": "2026-08-11",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/saw-2003/",
+      "slug": "saw-2003",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/saw-2003/"
+    },
+    {
+      "title": "Saw",
+      "release_year": null,
+      "watch_date": "2026-08-10",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/saw/",
+      "slug": "saw",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/saw/"
+    },
+    {
+      "title": "Spider-Man: Homecoming",
+      "release_year": null,
+      "watch_date": "2026-08-10",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/spider-man-homecoming/",
+      "slug": "spider-man-homecoming",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/spider-man-homecoming/"
+    },
+    {
+      "title": "Christiane F.",
+      "release_year": null,
+      "watch_date": "2026-08-06",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/christiane-f/",
+      "slug": "christiane-f",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/christiane-f/"
+    },
+    {
+      "title": "Crash",
+      "release_year": null,
+      "watch_date": "2026-07-28",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/crash/",
+      "slug": "crash",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/crash/1/"
+    },
+    {
+      "title": "The Sixth Sense",
+      "release_year": null,
+      "watch_date": "2026-07-26",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-sixth-sense/",
+      "slug": "the-sixth-sense",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/the-sixth-sense/"
+    },
+    {
+      "title": "Thief",
+      "release_year": null,
+      "watch_date": "2026-07-19",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/thief/",
+      "slug": "thief",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/thief/"
+    },
+    {
+      "title": "Don't Look Up",
+      "release_year": null,
+      "watch_date": "2026-07-17",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dont-look-up-2021/",
+      "slug": "dont-look-up-2021",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/dont-look-up-2021/"
+    },
+    {
+      "title": "The Addiction",
+      "release_year": null,
+      "watch_date": "2026-07-16",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-addiction/",
+      "slug": "the-addiction",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/the-addiction/"
+    },
+    {
+      "title": "Amateur",
+      "release_year": null,
+      "watch_date": "2026-07-15",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/amateur/",
+      "slug": "amateur",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/amateur/"
+    },
+    {
+      "title": "Severance",
+      "release_year": null,
+      "watch_date": "2026-07-14",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/severance/",
+      "slug": "severance",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/severance/"
+    },
+    {
+      "title": "Obsession",
+      "release_year": null,
+      "watch_date": "2026-07-06",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/obsession-2025/",
+      "slug": "obsession-2025",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/obsession-2025/"
+    },
+    {
+      "title": "Wild Abandon",
+      "release_year": null,
+      "watch_date": "2026-07-05",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/wild-abandon/",
+      "slug": "wild-abandon",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/wild-abandon/"
+    },
+    {
+      "title": "Suspiria",
+      "release_year": null,
+      "watch_date": "2026-07-04",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/suspiria-2018/",
+      "slug": "suspiria-2018",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/suspiria-2018/1/"
+    },
+    {
+      "title": "The Summit of the Gods",
+      "release_year": null,
+      "watch_date": "2026-07-02",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-summit-of-the-gods/",
+      "slug": "the-summit-of-the-gods",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/the-summit-of-the-gods/"
+    },
+    {
+      "title": "Deniz Göktaş: Ölü Deniz",
+      "release_year": null,
+      "watch_date": "2026-06-29",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/deniz-goktas-olu-deniz/",
+      "slug": "deniz-goktas-olu-deniz",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/deniz-goktas-olu-deniz/"
+    },
+    {
+      "title": "Thesis",
+      "release_year": null,
+      "watch_date": "2026-06-28",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/thesis/",
+      "slug": "thesis",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/thesis/"
+    },
+    {
+      "title": "Roadrunner: A Film About Anthony Bourdain",
+      "release_year": null,
+      "watch_date": "2026-06-23",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/roadrunner-a-film-about-anthony-bourdain/",
+      "slug": "roadrunner-a-film-about-anthony-bourdain",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/roadrunner-a-film-about-anthony-bourdain/"
+    },
+    {
+      "title": "Egon Schiele: Death and the Maiden",
+      "release_year": null,
+      "watch_date": "2026-06-14",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/egon-schiele-death-and-the-maiden/",
+      "slug": "egon-schiele-death-and-the-maiden",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/egon-schiele-death-and-the-maiden/"
+    },
+    {
+      "title": "Analyze This",
+      "release_year": null,
+      "watch_date": "2026-06-13",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/analyze-this/",
+      "slug": "analyze-this",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/analyze-this/"
+    },
+    {
+      "title": "City of Women",
+      "release_year": null,
+      "watch_date": "2026-06-12",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/city-of-women/",
+      "slug": "city-of-women",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/city-of-women/"
+    },
+    {
+      "title": "Dead Man's Wire",
+      "release_year": null,
+      "watch_date": "2026-06-11",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dead-mans-wire/",
+      "slug": "dead-mans-wire",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/dead-mans-wire/"
+    },
+    {
+      "title": "The Invisible Man",
+      "release_year": null,
+      "watch_date": "2026-06-10",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-invisible-man/",
+      "slug": "the-invisible-man",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/the-invisible-man/"
+    },
+    {
+      "title": "Vampire's Kiss",
+      "release_year": null,
+      "watch_date": "2026-05-21",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/vampires-kiss/",
+      "slug": "vampires-kiss",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/vampires-kiss/"
+    },
+    {
+      "title": "The Duke of Burgundy",
+      "release_year": null,
+      "watch_date": "2026-05-17",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-duke-of-burgundy/",
+      "slug": "the-duke-of-burgundy",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/the-duke-of-burgundy/"
+    },
+    {
+      "title": "Bad Lieutenant",
+      "release_year": null,
+      "watch_date": "2026-05-14",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/bad-lieutenant/",
+      "slug": "bad-lieutenant",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/bad-lieutenant/"
+    },
+    {
+      "title": "Honey Don't!",
+      "release_year": null,
+      "watch_date": "2026-05-13",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/honey-dont/",
+      "slug": "honey-dont",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/honey-dont/"
+    },
+    {
+      "title": "The Stendhal Syndrome",
+      "release_year": null,
+      "watch_date": "2026-05-11",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-stendhal-syndrome/",
+      "slug": "the-stendhal-syndrome",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/the-stendhal-syndrome/"
+    },
+    {
+      "title": "The Birdcage",
+      "release_year": null,
+      "watch_date": "2026-05-07",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-birdcage/",
+      "slug": "the-birdcage",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/the-birdcage/"
+    },
+    {
+      "title": "Queer",
+      "release_year": null,
+      "watch_date": "2026-04-25",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/queer-2024/",
+      "slug": "queer-2024",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/queer-2024/"
+    },
+    {
+      "title": "Before Sunset",
+      "release_year": null,
+      "watch_date": "2026-04-20",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/before-sunset/",
+      "slug": "before-sunset",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/before-sunset/1/"
+    },
+    {
+      "title": "303",
+      "release_year": null,
+      "watch_date": "2026-04-16",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/303-2018/",
+      "slug": "303-2018",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/303-2018/"
+    },
+    {
+      "title": "Dressed to Kill",
+      "release_year": null,
+      "watch_date": "2026-04-13",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dressed-to-kill-1980/",
+      "slug": "dressed-to-kill-1980",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/dressed-to-kill-1980/"
+    },
+    {
+      "title": "Pearl",
+      "release_year": null,
+      "watch_date": "2026-04-01",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/pearl-2022/",
+      "slug": "pearl-2022",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/pearl-2022/"
+    },
+    {
+      "title": "Airplane!",
+      "release_year": null,
+      "watch_date": "2026-03-26",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/airplane/",
+      "slug": "airplane",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/airplane/"
+    },
+    {
+      "title": "Halloween",
+      "release_year": null,
+      "watch_date": "2026-03-26",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/halloween-1978/",
+      "slug": "halloween-1978",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/halloween-1978/"
+    },
+    {
+      "title": "The Fall",
+      "release_year": null,
+      "watch_date": "2026-03-22",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-fall/",
+      "slug": "the-fall",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/the-fall/2/"
+    },
+    {
+      "title": "The Thing",
+      "release_year": null,
+      "watch_date": "2026-03-18",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-thing/",
+      "slug": "the-thing",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/the-thing/1/"
+    },
+    {
+      "title": "Pierrot le Fou",
+      "release_year": null,
+      "watch_date": "2026-03-12",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/pierrot-le-fou/",
+      "slug": "pierrot-le-fou",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/pierrot-le-fou/1/"
+    },
+    {
+      "title": "The Lovers on the Bridge",
+      "release_year": null,
+      "watch_date": "2026-03-11",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-lovers-on-the-bridge/",
+      "slug": "the-lovers-on-the-bridge",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/the-lovers-on-the-bridge/"
+    },
+    {
+      "title": "The Match Factory Girl",
+      "release_year": null,
+      "watch_date": "2026-02-27",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-match-factory-girl/",
+      "slug": "the-match-factory-girl",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/the-match-factory-girl/"
+    },
+    {
+      "title": "Lost Highway",
+      "release_year": null,
+      "watch_date": "2026-02-18",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/lost-highway/",
+      "slug": "lost-highway",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/lost-highway/"
+    },
+    {
+      "title": "The Cook, the Thief, His Wife & Her Lover",
+      "release_year": null,
+      "watch_date": "2026-02-13",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-cook-the-thief-his-wife-her-lover/",
+      "slug": "the-cook-the-thief-his-wife-her-lover",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/the-cook-the-thief-his-wife-her-lover/"
+    },
+    {
+      "title": "Nuremberg",
+      "release_year": null,
+      "watch_date": "2026-02-11",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/nuremberg-2025/",
+      "slug": "nuremberg-2025",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/nuremberg-2025/"
+    },
+    {
+      "title": "Holy Motors",
+      "release_year": null,
+      "watch_date": "2026-02-10",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/holy-motors/",
+      "slug": "holy-motors",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/holy-motors/"
+    },
+    {
+      "title": "Shaun of the Dead",
+      "release_year": null,
+      "watch_date": "2026-02-09",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/shaun-of-the-dead/",
+      "slug": "shaun-of-the-dead",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/shaun-of-the-dead/"
+    },
+    {
+      "title": "Superbad",
+      "release_year": null,
+      "watch_date": "2026-02-09",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/superbad/",
+      "slug": "superbad",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/superbad/"
+    },
+    {
+      "title": "Inside",
+      "release_year": null,
+      "watch_date": "2026-02-06",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/inside-2023/",
+      "slug": "inside-2023",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/inside-2023/"
+    },
+    {
+      "title": "Daisies",
+      "release_year": null,
+      "watch_date": "2026-02-05",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/daisies/",
+      "slug": "daisies",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/daisies/"
+    },
+    {
+      "title": "The Zone of Interest",
+      "release_year": null,
+      "watch_date": "2026-02-03",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-zone-of-interest/",
+      "slug": "the-zone-of-interest",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/the-zone-of-interest/"
+    },
+    {
+      "title": "Die My Love",
+      "release_year": null,
+      "watch_date": "2026-01-31",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/die-my-love/",
+      "slug": "die-my-love",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/die-my-love/"
+    },
+    {
+      "title": "Strangers on a Train",
+      "release_year": null,
+      "watch_date": "2026-01-29",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/strangers-on-a-train/",
+      "slug": "strangers-on-a-train",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/strangers-on-a-train/"
+    },
+    {
+      "title": "Frankenstein",
+      "release_year": null,
+      "watch_date": "2026-01-23",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/frankenstein-2025/",
+      "slug": "frankenstein-2025",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/frankenstein-2025/"
+    },
+    {
+      "title": "The Crow",
+      "release_year": null,
+      "watch_date": "2026-01-22",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-crow/",
+      "slug": "the-crow",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/the-crow/"
+    },
+    {
+      "title": "Metropolitan",
+      "release_year": null,
+      "watch_date": "2026-01-20",
+      "rating": 1.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/metropolitan/",
+      "slug": "metropolitan",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/metropolitan/"
+    },
+    {
+      "title": "Monty Python's The Meaning of Life",
+      "release_year": null,
+      "watch_date": "2026-01-18",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/monty-pythons-the-meaning-of-life/",
+      "slug": "monty-pythons-the-meaning-of-life",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/monty-pythons-the-meaning-of-life/"
+    },
+    {
+      "title": "House M.D.: The Doctor Directs",
+      "release_year": null,
+      "watch_date": "2026-01-15",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/house-md-the-doctor-directs/",
+      "slug": "house-md-the-doctor-directs",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/house-md-the-doctor-directs/"
+    },
+    {
+      "title": "Sentimental Value",
+      "release_year": null,
+      "watch_date": "2026-01-13",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sentimental-value-2025/",
+      "slug": "sentimental-value-2025",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/sentimental-value-2025/"
+    },
+    {
+      "title": "Full Metal Jacket",
+      "release_year": null,
+      "watch_date": "2026-01-13",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/full-metal-jacket/",
+      "slug": "full-metal-jacket",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/full-metal-jacket/"
+    },
+    {
+      "title": "A Trip to the Moon",
+      "release_year": null,
+      "watch_date": "2026-01-11",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/a-trip-to-the-moon/",
+      "slug": "a-trip-to-the-moon",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/a-trip-to-the-moon/"
+    },
+    {
+      "title": "The Devil, Probably",
+      "release_year": null,
+      "watch_date": "2026-01-10",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-devil-probably/",
+      "slug": "the-devil-probably",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/the-devil-probably/"
+    },
+    {
+      "title": "CMXXIV",
+      "release_year": null,
+      "watch_date": "2026-01-07",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/cmxxiv/",
+      "slug": "cmxxiv",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/cmxxiv/"
+    },
+    {
+      "title": "Trans-Europ-Express",
+      "release_year": null,
+      "watch_date": "2026-01-05",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/trans-europ-express/",
+      "slug": "trans-europ-express",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/trans-europ-express/"
+    },
+    {
+      "title": "World of Glory",
+      "release_year": null,
+      "watch_date": "2026-01-04",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/world-of-glory/",
+      "slug": "world-of-glory",
+      "viewing_url": "https://letterboxd.com/fratontheroad/film/world-of-glory/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 99,
+    "oldest_watch": "2026-01-04",
+    "newest_watch": "2026-11-30",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

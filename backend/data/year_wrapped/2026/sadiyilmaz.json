@@ -1,0 +1,321 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "sadiyilmaz",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 682,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 24
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 24,
+    "unique_films": 24,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 24,
+    "average_rating": 3.4,
+    "busiest_month": "2026-04",
+    "first_watch": "2026-01-02",
+    "last_watch": "2026-09-29",
+    "top_rated": [
+      {
+        "title": "Do the Right Thing",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-03-28",
+        "film_url": "https://letterboxd.com/film/do-the-right-thing/",
+        "poster_url": null
+      },
+      {
+        "title": "Downtown '81",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-03-11",
+        "film_url": "https://letterboxd.com/film/downtown-81/",
+        "poster_url": null
+      },
+      {
+        "title": "Yelkovan",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-01-02",
+        "film_url": "https://letterboxd.com/film/yelkovan/",
+        "poster_url": null
+      },
+      {
+        "title": "Living in Oblivion",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-01-26",
+        "film_url": "https://letterboxd.com/film/living-in-oblivion/",
+        "poster_url": null
+      },
+      {
+        "title": "Night on Earth",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-04-03",
+        "film_url": "https://letterboxd.com/film/night-on-earth/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "Zoolander",
+      "release_year": null,
+      "watch_date": "2026-09-29",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/zoolander/",
+      "slug": "zoolander",
+      "viewing_url": "https://letterboxd.com/sadiyilmaz/film/zoolander/"
+    },
+    {
+      "title": "Meet the Parents",
+      "release_year": null,
+      "watch_date": "2026-09-29",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/meet-the-parents/",
+      "slug": "meet-the-parents",
+      "viewing_url": "https://letterboxd.com/sadiyilmaz/film/meet-the-parents/"
+    },
+    {
+      "title": "Caramel",
+      "release_year": null,
+      "watch_date": "2026-09-29",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/caramel/",
+      "slug": "caramel",
+      "viewing_url": "https://letterboxd.com/sadiyilmaz/film/caramel/"
+    },
+    {
+      "title": "Spider-Man: Brand New Day",
+      "release_year": null,
+      "watch_date": "2026-09-29",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/spider-man-brand-new-day/",
+      "slug": "spider-man-brand-new-day",
+      "viewing_url": "https://letterboxd.com/sadiyilmaz/film/spider-man-brand-new-day/"
+    },
+    {
+      "title": "Anora",
+      "release_year": null,
+      "watch_date": "2026-07-29",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/anora/",
+      "slug": "anora",
+      "viewing_url": "https://letterboxd.com/sadiyilmaz/film/anora/"
+    },
+    {
+      "title": "The Fall",
+      "release_year": null,
+      "watch_date": "2026-07-29",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-fall/",
+      "slug": "the-fall",
+      "viewing_url": "https://letterboxd.com/sadiyilmaz/film/the-fall/"
+    },
+    {
+      "title": "Kiss Kiss Bang Bang",
+      "release_year": null,
+      "watch_date": "2026-04-12",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/kiss-kiss-bang-bang-2005/",
+      "slug": "kiss-kiss-bang-bang-2005",
+      "viewing_url": "https://letterboxd.com/sadiyilmaz/film/kiss-kiss-bang-bang-2005/"
+    },
+    {
+      "title": "Horrible Bosses",
+      "release_year": null,
+      "watch_date": "2026-04-12",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/horrible-bosses/",
+      "slug": "horrible-bosses",
+      "viewing_url": "https://letterboxd.com/sadiyilmaz/film/horrible-bosses/"
+    },
+    {
+      "title": "Happy Gilmore",
+      "release_year": null,
+      "watch_date": "2026-04-09",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/happy-gilmore/",
+      "slug": "happy-gilmore",
+      "viewing_url": "https://letterboxd.com/sadiyilmaz/film/happy-gilmore/"
+    },
+    {
+      "title": "The Meyerowitz Stories (New and Selected)",
+      "release_year": null,
+      "watch_date": "2026-04-09",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-meyerowitz-stories-new-and-selected/",
+      "slug": "the-meyerowitz-stories-new-and-selected",
+      "viewing_url": "https://letterboxd.com/sadiyilmaz/film/the-meyerowitz-stories-new-and-selected/"
+    },
+    {
+      "title": "Just Go with It",
+      "release_year": null,
+      "watch_date": "2026-04-08",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/just-go-with-it/",
+      "slug": "just-go-with-it",
+      "viewing_url": "https://letterboxd.com/sadiyilmaz/film/just-go-with-it/"
+    },
+    {
+      "title": "Due Date",
+      "release_year": null,
+      "watch_date": "2026-04-07",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/due-date/",
+      "slug": "due-date",
+      "viewing_url": "https://letterboxd.com/sadiyilmaz/film/due-date/"
+    },
+    {
+      "title": "Grown Ups 2",
+      "release_year": null,
+      "watch_date": "2026-04-06",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/grown-ups-2/",
+      "slug": "grown-ups-2",
+      "viewing_url": "https://letterboxd.com/sadiyilmaz/film/grown-ups-2/"
+    },
+    {
+      "title": "Grown Ups",
+      "release_year": null,
+      "watch_date": "2026-04-06",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/grown-ups/",
+      "slug": "grown-ups",
+      "viewing_url": "https://letterboxd.com/sadiyilmaz/film/grown-ups/"
+    },
+    {
+      "title": "The Nice Guys",
+      "release_year": null,
+      "watch_date": "2026-04-04",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-nice-guys/",
+      "slug": "the-nice-guys",
+      "viewing_url": "https://letterboxd.com/sadiyilmaz/film/the-nice-guys/"
+    },
+    {
+      "title": "Night on Earth",
+      "release_year": null,
+      "watch_date": "2026-04-03",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/night-on-earth/",
+      "slug": "night-on-earth",
+      "viewing_url": "https://letterboxd.com/sadiyilmaz/film/night-on-earth/"
+    },
+    {
+      "title": "Do the Right Thing",
+      "release_year": null,
+      "watch_date": "2026-03-28",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/do-the-right-thing/",
+      "slug": "do-the-right-thing",
+      "viewing_url": "https://letterboxd.com/sadiyilmaz/film/do-the-right-thing/"
+    },
+    {
+      "title": "The Secret Life of Walter Mitty",
+      "release_year": null,
+      "watch_date": "2026-03-19",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-secret-life-of-walter-mitty-2013/",
+      "slug": "the-secret-life-of-walter-mitty-2013",
+      "viewing_url": "https://letterboxd.com/sadiyilmaz/film/the-secret-life-of-walter-mitty-2013/"
+    },
+    {
+      "title": "Downtown '81",
+      "release_year": null,
+      "watch_date": "2026-03-11",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/downtown-81/",
+      "slug": "downtown-81",
+      "viewing_url": "https://letterboxd.com/sadiyilmaz/film/downtown-81/"
+    },
+    {
+      "title": "Nine Queens",
+      "release_year": null,
+      "watch_date": "2026-03-04",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/nine-queens/",
+      "slug": "nine-queens",
+      "viewing_url": "https://letterboxd.com/sadiyilmaz/film/nine-queens/"
+    },
+    {
+      "title": "Living in Oblivion",
+      "release_year": null,
+      "watch_date": "2026-01-26",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/living-in-oblivion/",
+      "slug": "living-in-oblivion",
+      "viewing_url": "https://letterboxd.com/sadiyilmaz/film/living-in-oblivion/"
+    },
+    {
+      "title": "Blue Valentine",
+      "release_year": null,
+      "watch_date": "2026-01-13",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/blue-valentine/",
+      "slug": "blue-valentine",
+      "viewing_url": "https://letterboxd.com/sadiyilmaz/film/blue-valentine/"
+    },
+    {
+      "title": "A Single Man",
+      "release_year": null,
+      "watch_date": "2026-01-03",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/a-single-man/",
+      "slug": "a-single-man",
+      "viewing_url": "https://letterboxd.com/sadiyilmaz/film/a-single-man/"
+    },
+    {
+      "title": "Yelkovan",
+      "release_year": null,
+      "watch_date": "2026-01-02",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/yelkovan/",
+      "slug": "yelkovan",
+      "viewing_url": "https://letterboxd.com/sadiyilmaz/film/yelkovan/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 24,
+    "oldest_watch": "2026-01-02",
+    "newest_watch": "2026-09-29",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

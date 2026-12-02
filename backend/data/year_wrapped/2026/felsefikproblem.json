@@ -1,0 +1,1381 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "felsefikproblem",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 3098,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 130
+    }
+  ],
+  "page_count": 3,
+  "stats": {
+    "entry_count": 130,
+    "unique_films": 129,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 119,
+    "average_rating": 3.67,
+    "busiest_month": "2026-04",
+    "first_watch": "2026-01-06",
+    "last_watch": "2026-11-28",
+    "top_rated": [
+      {
+        "title": "G.O.R.A.",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-11-13",
+        "film_url": "https://letterboxd.com/film/gora/",
+        "poster_url": null
+      },
+      {
+        "title": "High Heels",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-03-14",
+        "film_url": "https://letterboxd.com/film/high-heels/",
+        "poster_url": null
+      },
+      {
+        "title": "Kill Bill: Vol. 1",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-10-12",
+        "film_url": "https://letterboxd.com/film/kill-bill-vol-1/",
+        "poster_url": null
+      },
+      {
+        "title": "Pieces of April",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-06-16",
+        "film_url": "https://letterboxd.com/film/pieces-of-april/",
+        "poster_url": null
+      },
+      {
+        "title": "The Fly",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-06-05",
+        "film_url": "https://letterboxd.com/film/the-fly-1986/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "Dogs Don't Wear Pants",
+      "release_year": null,
+      "watch_date": "2026-11-28",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dogs-dont-wear-pants/",
+      "slug": "dogs-dont-wear-pants",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/dogs-dont-wear-pants/"
+    },
+    {
+      "title": "Amores Perros",
+      "release_year": null,
+      "watch_date": "2026-11-28",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/amores-perros/",
+      "slug": "amores-perros",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/amores-perros/"
+    },
+    {
+      "title": "Crossing",
+      "release_year": null,
+      "watch_date": "2026-11-21",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/crossing-2024/",
+      "slug": "crossing-2024",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/crossing-2024/"
+    },
+    {
+      "title": "SLC Punk",
+      "release_year": null,
+      "watch_date": "2026-11-21",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/slc-punk/",
+      "slug": "slc-punk",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/slc-punk/"
+    },
+    {
+      "title": "G.O.R.A.",
+      "release_year": null,
+      "watch_date": "2026-11-13",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/gora/",
+      "slug": "gora",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/gora/1/"
+    },
+    {
+      "title": "Dumplings",
+      "release_year": null,
+      "watch_date": "2026-11-05",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dumplings/",
+      "slug": "dumplings",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/dumplings/"
+    },
+    {
+      "title": "Strange Circus",
+      "release_year": null,
+      "watch_date": "2026-11-04",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/strange-circus/",
+      "slug": "strange-circus",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/strange-circus/"
+    },
+    {
+      "title": "The Phoenician Scheme",
+      "release_year": null,
+      "watch_date": "2026-10-20",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-phoenician-scheme/",
+      "slug": "the-phoenician-scheme",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/the-phoenician-scheme/"
+    },
+    {
+      "title": "The French Dispatch of the Liberty, Kansas Evening Sun",
+      "release_year": null,
+      "watch_date": "2026-10-19",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-french-dispatch-of-the-liberty-kansas/",
+      "slug": "the-french-dispatch-of-the-liberty-kansas",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/the-french-dispatch-of-the-liberty-kansas/"
+    },
+    {
+      "title": "Kill Bill: Vol. 1",
+      "release_year": null,
+      "watch_date": "2026-10-12",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/kill-bill-vol-1/",
+      "slug": "kill-bill-vol-1",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/kill-bill-vol-1/1/"
+    },
+    {
+      "title": "Get Over It",
+      "release_year": null,
+      "watch_date": "2026-10-09",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/get-over-it/",
+      "slug": "get-over-it",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/get-over-it/"
+    },
+    {
+      "title": "Triangle of Sadness",
+      "release_year": null,
+      "watch_date": "2026-10-06",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/triangle-of-sadness/",
+      "slug": "triangle-of-sadness",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/triangle-of-sadness/"
+    },
+    {
+      "title": "The Loved Ones",
+      "release_year": null,
+      "watch_date": "2026-10-05",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-loved-ones/",
+      "slug": "the-loved-ones",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/the-loved-ones/"
+    },
+    {
+      "title": "EuroTrip",
+      "release_year": null,
+      "watch_date": "2026-10-04",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/eurotrip/",
+      "slug": "eurotrip",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/eurotrip/"
+    },
+    {
+      "title": "American Mary",
+      "release_year": null,
+      "watch_date": "2026-10-04",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/american-mary/",
+      "slug": "american-mary",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/american-mary/"
+    },
+    {
+      "title": "Pepi, Luci, Bom",
+      "release_year": null,
+      "watch_date": "2026-10-01",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/pepi-luci-bom/",
+      "slug": "pepi-luci-bom",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/pepi-luci-bom/"
+    },
+    {
+      "title": "Ill Fortune",
+      "release_year": null,
+      "watch_date": "2026-09-28",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/ill-fortune/",
+      "slug": "ill-fortune",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/ill-fortune/"
+    },
+    {
+      "title": "Oslo, August 31st",
+      "release_year": null,
+      "watch_date": "2026-09-14",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/oslo-august-31st/",
+      "slug": "oslo-august-31st",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/oslo-august-31st/"
+    },
+    {
+      "title": "Noriko's Dinner Table",
+      "release_year": null,
+      "watch_date": "2026-09-13",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/norikos-dinner-table/",
+      "slug": "norikos-dinner-table",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/norikos-dinner-table/"
+    },
+    {
+      "title": "Thesis",
+      "release_year": null,
+      "watch_date": "2026-09-01",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/thesis/",
+      "slug": "thesis",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/thesis/"
+    },
+    {
+      "title": "Meet the Parents",
+      "release_year": null,
+      "watch_date": "2026-08-10",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/meet-the-parents/",
+      "slug": "meet-the-parents",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/meet-the-parents/"
+    },
+    {
+      "title": "Deliha 2",
+      "release_year": null,
+      "watch_date": "2026-08-07",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/deliha-2/",
+      "slug": "deliha-2",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/deliha-2/"
+    },
+    {
+      "title": "Love Exposure",
+      "release_year": null,
+      "watch_date": "2026-06-19",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/love-exposure/",
+      "slug": "love-exposure",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/love-exposure/"
+    },
+    {
+      "title": "Pieces of April",
+      "release_year": null,
+      "watch_date": "2026-06-16",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/pieces-of-april/",
+      "slug": "pieces-of-april",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/pieces-of-april/"
+    },
+    {
+      "title": "Camera",
+      "release_year": null,
+      "watch_date": "2026-06-07",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/camera/",
+      "slug": "camera",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/camera/"
+    },
+    {
+      "title": "The Death of David Cronenberg",
+      "release_year": null,
+      "watch_date": "2026-06-07",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-death-of-david-cronenberg/",
+      "slug": "the-death-of-david-cronenberg",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/the-death-of-david-cronenberg/"
+    },
+    {
+      "title": "Crimes of the Future",
+      "release_year": null,
+      "watch_date": "2026-06-07",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/crimes-of-the-future-2022/",
+      "slug": "crimes-of-the-future-2022",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/crimes-of-the-future-2022/"
+    },
+    {
+      "title": "The Brood",
+      "release_year": null,
+      "watch_date": "2026-06-06",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-brood/",
+      "slug": "the-brood",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/the-brood/"
+    },
+    {
+      "title": "Secret Weapons",
+      "release_year": null,
+      "watch_date": "2026-06-06",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/secret-weapons-1972/",
+      "slug": "secret-weapons-1972",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/secret-weapons-1972/"
+    },
+    {
+      "title": "eXistenZ",
+      "release_year": null,
+      "watch_date": "2026-06-06",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/existenz/",
+      "slug": "existenz",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/existenz/"
+    },
+    {
+      "title": "Dead Ringers",
+      "release_year": null,
+      "watch_date": "2026-06-05",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dead-ringers/",
+      "slug": "dead-ringers",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/dead-ringers/"
+    },
+    {
+      "title": "The Fly",
+      "release_year": null,
+      "watch_date": "2026-06-05",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-fly-1986/",
+      "slug": "the-fly-1986",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/the-fly-1986/"
+    },
+    {
+      "title": "Everything You Always Wanted to Know About Sex *But Were Afraid to Ask",
+      "release_year": null,
+      "watch_date": "2026-06-04",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/everything-you-always-wanted-to-know-about-sex-but-were-afraid-to-ask/",
+      "slug": "everything-you-always-wanted-to-know-about-sex-but-were-afraid-to-ask",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/everything-you-always-wanted-to-know-about-sex-but-were-afraid-to-ask/"
+    },
+    {
+      "title": "The House Bunny",
+      "release_year": null,
+      "watch_date": "2026-06-03",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-house-bunny/",
+      "slug": "the-house-bunny",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/the-house-bunny/"
+    },
+    {
+      "title": "Guilty of Romance",
+      "release_year": null,
+      "watch_date": "2026-06-01",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/guilty-of-romance/",
+      "slug": "guilty-of-romance",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/guilty-of-romance/"
+    },
+    {
+      "title": "Mermaids",
+      "release_year": null,
+      "watch_date": "2026-05-31",
+      "rating": 1.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/mermaids/",
+      "slug": "mermaids",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/mermaids/"
+    },
+    {
+      "title": "A.R.O.G",
+      "release_year": null,
+      "watch_date": "2026-05-28",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/arog/",
+      "slug": "arog",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/arog/"
+    },
+    {
+      "title": "G.O.R.A.",
+      "release_year": null,
+      "watch_date": "2026-05-28",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/gora/",
+      "slug": "gora",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/gora/"
+    },
+    {
+      "title": "A History of Violence",
+      "release_year": null,
+      "watch_date": "2026-05-28",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/a-history-of-violence/",
+      "slug": "a-history-of-violence",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/a-history-of-violence/"
+    },
+    {
+      "title": "Shivers",
+      "release_year": null,
+      "watch_date": "2026-05-27",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/shivers/",
+      "slug": "shivers",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/shivers/"
+    },
+    {
+      "title": "City Island",
+      "release_year": null,
+      "watch_date": "2026-05-27",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/city-island/",
+      "slug": "city-island",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/city-island/"
+    },
+    {
+      "title": "The Ugly Stepsister",
+      "release_year": null,
+      "watch_date": "2026-05-26",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-ugly-stepsister/",
+      "slug": "the-ugly-stepsister",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/the-ugly-stepsister/"
+    },
+    {
+      "title": "Humanist Vampire Seeking Consenting Suicidal Person",
+      "release_year": null,
+      "watch_date": "2026-05-25",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/humanist-vampire-seeking-consenting-suicidal-person/",
+      "slug": "humanist-vampire-seeking-consenting-suicidal-person",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/humanist-vampire-seeking-consenting-suicidal-person/"
+    },
+    {
+      "title": "Thoroughbreds",
+      "release_year": null,
+      "watch_date": "2026-05-24",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/thoroughbreds-2017/",
+      "slug": "thoroughbreds-2017",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/thoroughbreds-2017/"
+    },
+    {
+      "title": "Gayniggers from Outer Space",
+      "release_year": null,
+      "watch_date": "2026-05-23",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/gayniggers-from-outer-space/",
+      "slug": "gayniggers-from-outer-space",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/gayniggers-from-outer-space/"
+    },
+    {
+      "title": "Elvira: Mistress of the Dark",
+      "release_year": null,
+      "watch_date": "2026-05-23",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/elvira-mistress-of-the-dark/",
+      "slug": "elvira-mistress-of-the-dark",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/elvira-mistress-of-the-dark/"
+    },
+    {
+      "title": "Frankenhooker",
+      "release_year": null,
+      "watch_date": "2026-05-21",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/frankenhooker/",
+      "slug": "frankenhooker",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/frankenhooker/"
+    },
+    {
+      "title": "Rabid",
+      "release_year": null,
+      "watch_date": "2026-05-20",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/rabid/",
+      "slug": "rabid",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/rabid/1/"
+    },
+    {
+      "title": "Rabid",
+      "release_year": null,
+      "watch_date": "2026-05-20",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/rabid-2019/",
+      "slug": "rabid-2019",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/rabid-2019/"
+    },
+    {
+      "title": "Just Like Heaven",
+      "release_year": null,
+      "watch_date": "2026-05-19",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/just-like-heaven/",
+      "slug": "just-like-heaven",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/just-like-heaven/"
+    },
+    {
+      "title": "House",
+      "release_year": null,
+      "watch_date": "2026-05-18",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/house/",
+      "slug": "house",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/house/"
+    },
+    {
+      "title": "Say Anything...",
+      "release_year": null,
+      "watch_date": "2026-05-17",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/say-anything/",
+      "slug": "say-anything",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/say-anything/"
+    },
+    {
+      "title": "Society",
+      "release_year": null,
+      "watch_date": "2026-05-16",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/society/",
+      "slug": "society",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/society/"
+    },
+    {
+      "title": "Edward Scissorhands",
+      "release_year": null,
+      "watch_date": "2026-05-14",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/edward-scissorhands/",
+      "slug": "edward-scissorhands",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/edward-scissorhands/"
+    },
+    {
+      "title": "The Hobbit: The Battle of the Five Armies",
+      "release_year": null,
+      "watch_date": "2026-05-13",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-hobbit-the-battle-of-the-five-armies/",
+      "slug": "the-hobbit-the-battle-of-the-five-armies",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/the-hobbit-the-battle-of-the-five-armies/"
+    },
+    {
+      "title": "The Hobbit: The Desolation of Smaug",
+      "release_year": null,
+      "watch_date": "2026-05-12",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-hobbit-the-desolation-of-smaug/",
+      "slug": "the-hobbit-the-desolation-of-smaug",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/the-hobbit-the-desolation-of-smaug/"
+    },
+    {
+      "title": "Accepted",
+      "release_year": null,
+      "watch_date": "2026-05-10",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/accepted/",
+      "slug": "accepted",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/accepted/"
+    },
+    {
+      "title": "Burlesque",
+      "release_year": null,
+      "watch_date": "2026-05-08",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/burlesque/",
+      "slug": "burlesque",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/burlesque/"
+    },
+    {
+      "title": "Angus, Thongs and Perfect Snogging",
+      "release_year": null,
+      "watch_date": "2026-05-08",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/angus-thongs-and-perfect-snogging/",
+      "slug": "angus-thongs-and-perfect-snogging",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/angus-thongs-and-perfect-snogging/"
+    },
+    {
+      "title": "Eighth Grade",
+      "release_year": null,
+      "watch_date": "2026-05-06",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/eighth-grade/",
+      "slug": "eighth-grade",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/eighth-grade/"
+    },
+    {
+      "title": "Dancer in the Dark",
+      "release_year": null,
+      "watch_date": "2026-05-04",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dancer-in-the-dark/",
+      "slug": "dancer-in-the-dark",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/dancer-in-the-dark/"
+    },
+    {
+      "title": "964 Pinocchio",
+      "release_year": null,
+      "watch_date": "2026-05-03",
+      "rating": 1.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/964-pinocchio/",
+      "slug": "964-pinocchio",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/964-pinocchio/"
+    },
+    {
+      "title": "Watching the Detectives",
+      "release_year": null,
+      "watch_date": "2026-05-01",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/watching-the-detectives/",
+      "slug": "watching-the-detectives",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/watching-the-detectives/"
+    },
+    {
+      "title": "Beetlejuice",
+      "release_year": null,
+      "watch_date": "2026-04-30",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/beetlejuice/",
+      "slug": "beetlejuice",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/beetlejuice/"
+    },
+    {
+      "title": "Corpse Bride",
+      "release_year": null,
+      "watch_date": "2026-04-28",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/corpse-bride/",
+      "slug": "corpse-bride",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/corpse-bride/"
+    },
+    {
+      "title": "The Twilight Saga: Breaking Dawn – Part 2",
+      "release_year": null,
+      "watch_date": "2026-04-28",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-twilight-saga-breaking-dawn-part-2/",
+      "slug": "the-twilight-saga-breaking-dawn-part-2",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/the-twilight-saga-breaking-dawn-part-2/"
+    },
+    {
+      "title": "The Twilight Saga: Breaking Dawn – Part 1",
+      "release_year": null,
+      "watch_date": "2026-04-27",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-twilight-saga-breaking-dawn-part-1/",
+      "slug": "the-twilight-saga-breaking-dawn-part-1",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/the-twilight-saga-breaking-dawn-part-1/"
+    },
+    {
+      "title": "The Twilight Saga: Eclipse",
+      "release_year": null,
+      "watch_date": "2026-04-25",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-twilight-saga-eclipse/",
+      "slug": "the-twilight-saga-eclipse",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/the-twilight-saga-eclipse/"
+    },
+    {
+      "title": "The Twilight Saga: New Moon",
+      "release_year": null,
+      "watch_date": "2026-04-25",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-twilight-saga-new-moon/",
+      "slug": "the-twilight-saga-new-moon",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/the-twilight-saga-new-moon/"
+    },
+    {
+      "title": "Twilight",
+      "release_year": null,
+      "watch_date": "2026-04-24",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/twilight-2008/",
+      "slug": "twilight-2008",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/twilight-2008/"
+    },
+    {
+      "title": "A Ghost Story",
+      "release_year": null,
+      "watch_date": "2026-04-21",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/a-ghost-story-2017/",
+      "slug": "a-ghost-story-2017",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/a-ghost-story-2017/"
+    },
+    {
+      "title": "The Blair Witch Project",
+      "release_year": null,
+      "watch_date": "2026-04-21",
+      "rating": 1.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-blair-witch-project/",
+      "slug": "the-blair-witch-project",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/the-blair-witch-project/"
+    },
+    {
+      "title": "The Craft",
+      "release_year": null,
+      "watch_date": "2026-04-20",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-craft/",
+      "slug": "the-craft",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/the-craft/"
+    },
+    {
+      "title": "Miss Congeniality",
+      "release_year": null,
+      "watch_date": "2026-04-19",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/miss-congeniality/",
+      "slug": "miss-congeniality",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/miss-congeniality/"
+    },
+    {
+      "title": "Party Monster",
+      "release_year": null,
+      "watch_date": "2026-04-19",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/party-monster/",
+      "slug": "party-monster",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/party-monster/"
+    },
+    {
+      "title": "Kissing Jessica Stein",
+      "release_year": null,
+      "watch_date": "2026-04-15",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/kissing-jessica-stein/",
+      "slug": "kissing-jessica-stein",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/kissing-jessica-stein/"
+    },
+    {
+      "title": "The Addiction",
+      "release_year": null,
+      "watch_date": "2026-04-14",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-addiction/",
+      "slug": "the-addiction",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/the-addiction/"
+    },
+    {
+      "title": "Nights and Weekends",
+      "release_year": null,
+      "watch_date": "2026-04-13",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/nights-and-weekends/",
+      "slug": "nights-and-weekends",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/nights-and-weekends/"
+    },
+    {
+      "title": "How to Be Single",
+      "release_year": null,
+      "watch_date": "2026-04-12",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/how-to-be-single/",
+      "slug": "how-to-be-single",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/how-to-be-single/"
+    },
+    {
+      "title": "Absent-Minded Giovanni",
+      "release_year": null,
+      "watch_date": "2026-04-11",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/absent-minded-giovanni/",
+      "slug": "absent-minded-giovanni",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/absent-minded-giovanni/"
+    },
+    {
+      "title": "Decalogue X",
+      "release_year": null,
+      "watch_date": "2026-04-11",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/decalogue-x/",
+      "slug": "decalogue-x",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/decalogue-x/"
+    },
+    {
+      "title": "Decalogue IX",
+      "release_year": null,
+      "watch_date": "2026-04-11",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/decalogue-ix/",
+      "slug": "decalogue-ix",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/decalogue-ix/"
+    },
+    {
+      "title": "Decalogue VIII",
+      "release_year": null,
+      "watch_date": "2026-04-11",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/decalogue-viii/",
+      "slug": "decalogue-viii",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/decalogue-viii/"
+    },
+    {
+      "title": "Decalogue VII",
+      "release_year": null,
+      "watch_date": "2026-04-10",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/decalogue-vii/",
+      "slug": "decalogue-vii",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/decalogue-vii/"
+    },
+    {
+      "title": "Decalogue VI",
+      "release_year": null,
+      "watch_date": "2026-04-10",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/decalogue-vi/",
+      "slug": "decalogue-vi",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/decalogue-vi/"
+    },
+    {
+      "title": "Decalogue V",
+      "release_year": null,
+      "watch_date": "2026-04-10",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/decalogue-v/",
+      "slug": "decalogue-v",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/decalogue-v/"
+    },
+    {
+      "title": "Decalogue IV",
+      "release_year": null,
+      "watch_date": "2026-04-10",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/decalogue-iv/",
+      "slug": "decalogue-iv",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/decalogue-iv/"
+    },
+    {
+      "title": "Decalogue III",
+      "release_year": null,
+      "watch_date": "2026-04-10",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/decalogue-iii/",
+      "slug": "decalogue-iii",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/decalogue-iii/"
+    },
+    {
+      "title": "Decalogue II",
+      "release_year": null,
+      "watch_date": "2026-04-10",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/decalogue-ii/",
+      "slug": "decalogue-ii",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/decalogue-ii/"
+    },
+    {
+      "title": "Decalogue I",
+      "release_year": null,
+      "watch_date": "2026-04-08",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/decalogue-i/",
+      "slug": "decalogue-i",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/decalogue-i/"
+    },
+    {
+      "title": "Dick",
+      "release_year": null,
+      "watch_date": "2026-04-08",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dick/",
+      "slug": "dick",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/dick/"
+    },
+    {
+      "title": "Water Drops on Burning Rocks",
+      "release_year": null,
+      "watch_date": "2026-04-07",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/water-drops-on-burning-rocks/",
+      "slug": "water-drops-on-burning-rocks",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/water-drops-on-burning-rocks/"
+    },
+    {
+      "title": "The Heat",
+      "release_year": null,
+      "watch_date": "2026-04-06",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-heat/",
+      "slug": "the-heat",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/the-heat/"
+    },
+    {
+      "title": "Obvious Child",
+      "release_year": null,
+      "watch_date": "2026-04-05",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/obvious-child/",
+      "slug": "obvious-child",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/obvious-child/"
+    },
+    {
+      "title": "Gia",
+      "release_year": null,
+      "watch_date": "2026-04-03",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/gia/",
+      "slug": "gia",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/gia/"
+    },
+    {
+      "title": "Tram",
+      "release_year": null,
+      "watch_date": "2026-04-03",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/tram/",
+      "slug": "tram",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/tram/"
+    },
+    {
+      "title": "Dead Knot",
+      "release_year": null,
+      "watch_date": "2026-04-03",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dead-knot/",
+      "slug": "dead-knot",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/dead-knot/"
+    },
+    {
+      "title": "For a Good Time, Call...",
+      "release_year": null,
+      "watch_date": "2026-04-02",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/for-a-good-time-call/",
+      "slug": "for-a-good-time-call",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/for-a-good-time-call/"
+    },
+    {
+      "title": "D.E.B.S.",
+      "release_year": null,
+      "watch_date": "2026-04-01",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/debs/",
+      "slug": "debs",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/debs/"
+    },
+    {
+      "title": "Untitled 77-A",
+      "release_year": null,
+      "watch_date": "2026-03-30",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/untitled-77-a/",
+      "slug": "untitled-77-a",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/untitled-77-a/"
+    },
+    {
+      "title": "Babyteeth",
+      "release_year": null,
+      "watch_date": "2026-03-29",
+      "rating": 1.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/babyteeth/",
+      "slug": "babyteeth",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/babyteeth/"
+    },
+    {
+      "title": "Zelig",
+      "release_year": null,
+      "watch_date": "2026-03-28",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/zelig/",
+      "slug": "zelig",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/zelig/"
+    },
+    {
+      "title": "Take the Money and Run",
+      "release_year": null,
+      "watch_date": "2026-03-26",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/take-the-money-and-run/",
+      "slug": "take-the-money-and-run",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/take-the-money-and-run/"
+    },
+    {
+      "title": "Bleeder",
+      "release_year": null,
+      "watch_date": "2026-03-25",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/bleeder/",
+      "slug": "bleeder",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/bleeder/"
+    },
+    {
+      "title": "Stolen Kisses",
+      "release_year": null,
+      "watch_date": "2026-03-25",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/stolen-kisses/",
+      "slug": "stolen-kisses",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/stolen-kisses/"
+    },
+    {
+      "title": "Barbarian",
+      "release_year": null,
+      "watch_date": "2026-03-16",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/barbarian-2022/",
+      "slug": "barbarian-2022",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/barbarian-2022/"
+    },
+    {
+      "title": "Louder Than Bombs",
+      "release_year": null,
+      "watch_date": "2026-03-15",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/louder-than-bombs/",
+      "slug": "louder-than-bombs",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/louder-than-bombs/"
+    },
+    {
+      "title": "High Heels",
+      "release_year": null,
+      "watch_date": "2026-03-14",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/high-heels/",
+      "slug": "high-heels",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/high-heels/"
+    },
+    {
+      "title": "Why Don't You Play in Hell?",
+      "release_year": null,
+      "watch_date": "2026-03-13",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/why-dont-you-play-in-hell/",
+      "slug": "why-dont-you-play-in-hell",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/why-dont-you-play-in-hell/"
+    },
+    {
+      "title": "Kamikaze Girls",
+      "release_year": null,
+      "watch_date": "2026-03-08",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/kamikaze-girls/",
+      "slug": "kamikaze-girls",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/kamikaze-girls/"
+    },
+    {
+      "title": "What Happened to Monday",
+      "release_year": null,
+      "watch_date": "2026-02-07",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/what-happened-to-monday/",
+      "slug": "what-happened-to-monday",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/what-happened-to-monday/"
+    },
+    {
+      "title": "Kotoko",
+      "release_year": null,
+      "watch_date": "2026-02-06",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/kotoko/",
+      "slug": "kotoko",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/kotoko/"
+    },
+    {
+      "title": "Sorry, Baby",
+      "release_year": null,
+      "watch_date": "2026-01-26",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sorry-baby-2025/",
+      "slug": "sorry-baby-2025",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/sorry-baby-2025/"
+    },
+    {
+      "title": "X",
+      "release_year": null,
+      "watch_date": "2026-01-26",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/x-2022/",
+      "slug": "x-2022",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/x-2022/"
+    },
+    {
+      "title": "Pearl",
+      "release_year": null,
+      "watch_date": "2026-01-25",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/pearl-2022/",
+      "slug": "pearl-2022",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/pearl-2022/"
+    },
+    {
+      "title": "Victoria",
+      "release_year": null,
+      "watch_date": "2026-01-23",
+      "rating": 1.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/victoria-2015/",
+      "slug": "victoria-2015",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/victoria-2015/"
+    },
+    {
+      "title": "Two Days, One Night",
+      "release_year": null,
+      "watch_date": "2026-01-23",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/two-days-one-night/",
+      "slug": "two-days-one-night",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/two-days-one-night/"
+    },
+    {
+      "title": "Tully",
+      "release_year": null,
+      "watch_date": "2026-01-22",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/tully-2018/",
+      "slug": "tully-2018",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/tully-2018/"
+    },
+    {
+      "title": "Chicago",
+      "release_year": null,
+      "watch_date": "2026-01-22",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/chicago/",
+      "slug": "chicago",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/chicago/"
+    },
+    {
+      "title": "To Die For",
+      "release_year": null,
+      "watch_date": "2026-01-21",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/to-die-for/",
+      "slug": "to-die-for",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/to-die-for/"
+    },
+    {
+      "title": "Show Me Love",
+      "release_year": null,
+      "watch_date": "2026-01-18",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/show-me-love/",
+      "slug": "show-me-love",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/show-me-love/"
+    },
+    {
+      "title": "The Kids Are All Right",
+      "release_year": null,
+      "watch_date": "2026-01-12",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-kids-are-all-right/",
+      "slug": "the-kids-are-all-right",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/the-kids-are-all-right/"
+    },
+    {
+      "title": "Rushmore",
+      "release_year": null,
+      "watch_date": "2026-01-11",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/rushmore/",
+      "slug": "rushmore",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/rushmore/"
+    },
+    {
+      "title": "The Squid and the Whale",
+      "release_year": null,
+      "watch_date": "2026-01-10",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-squid-and-the-whale/",
+      "slug": "the-squid-and-the-whale",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/the-squid-and-the-whale/"
+    },
+    {
+      "title": "Kajillionaire",
+      "release_year": null,
+      "watch_date": "2026-01-09",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/kajillionaire/",
+      "slug": "kajillionaire",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/kajillionaire/"
+    },
+    {
+      "title": "Skin Flick",
+      "release_year": null,
+      "watch_date": "2026-01-07",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/skin-flick-2025/",
+      "slug": "skin-flick-2025",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/skin-flick-2025/"
+    },
+    {
+      "title": "Human Traffic",
+      "release_year": null,
+      "watch_date": "2026-01-07",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/human-traffic/",
+      "slug": "human-traffic",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/human-traffic/"
+    },
+    {
+      "title": "Lady Jellyfish",
+      "release_year": null,
+      "watch_date": "2026-01-07",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/lady-jellyfish/",
+      "slug": "lady-jellyfish",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/lady-jellyfish/"
+    },
+    {
+      "title": "Influenced",
+      "release_year": null,
+      "watch_date": "2026-01-06",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/influenced-2024/",
+      "slug": "influenced-2024",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/influenced-2024/"
+    },
+    {
+      "title": "20th Century Women",
+      "release_year": null,
+      "watch_date": "2026-01-06",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/20th-century-women/",
+      "slug": "20th-century-women",
+      "viewing_url": "https://letterboxd.com/felsefikproblem/film/20th-century-women/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 130,
+    "oldest_watch": "2026-01-06",
+    "newest_watch": "2026-11-28",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

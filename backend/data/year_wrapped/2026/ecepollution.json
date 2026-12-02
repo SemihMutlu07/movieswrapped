@@ -1,0 +1,321 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "ecepollution",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 543,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 24
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 24,
+    "unique_films": 24,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 23,
+    "average_rating": 4.46,
+    "busiest_month": "2026-07",
+    "first_watch": "2026-01-06",
+    "last_watch": "2026-09-17",
+    "top_rated": [
+      {
+        "title": "Avatar Aang: The Last Airbender",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-09-17",
+        "film_url": "https://letterboxd.com/film/avatar-aang-the-last-airbender/",
+        "poster_url": null
+      },
+      {
+        "title": "Gladiator",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-03-18",
+        "film_url": "https://letterboxd.com/film/gladiator-2000/",
+        "poster_url": null
+      },
+      {
+        "title": "Green Book",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-06-01",
+        "film_url": "https://letterboxd.com/film/green-book/",
+        "poster_url": null
+      },
+      {
+        "title": "Hamnet",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-02-21",
+        "film_url": "https://letterboxd.com/film/hamnet/",
+        "poster_url": null
+      },
+      {
+        "title": "Korkusuz Korkak",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-07-14",
+        "film_url": "https://letterboxd.com/film/korkusuz-korkak/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "Avatar Aang: The Last Airbender",
+      "release_year": null,
+      "watch_date": "2026-09-17",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/avatar-aang-the-last-airbender/",
+      "slug": "avatar-aang-the-last-airbender",
+      "viewing_url": "https://letterboxd.com/ecepollution/film/avatar-aang-the-last-airbender/"
+    },
+    {
+      "title": "The Postman",
+      "release_year": null,
+      "watch_date": "2026-08-21",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-postman-1984/",
+      "slug": "the-postman-1984",
+      "viewing_url": "https://letterboxd.com/ecepollution/film/the-postman-1984/"
+    },
+    {
+      "title": "Troy",
+      "release_year": null,
+      "watch_date": "2026-07-27",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/troy/",
+      "slug": "troy",
+      "viewing_url": "https://letterboxd.com/ecepollution/film/troy/"
+    },
+    {
+      "title": "Philomena",
+      "release_year": null,
+      "watch_date": "2026-07-17",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/philomena/",
+      "slug": "philomena",
+      "viewing_url": "https://letterboxd.com/ecepollution/film/philomena/"
+    },
+    {
+      "title": "The Boy and the Heron",
+      "release_year": null,
+      "watch_date": "2026-07-14",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-boy-and-the-heron/",
+      "slug": "the-boy-and-the-heron",
+      "viewing_url": "https://letterboxd.com/ecepollution/film/the-boy-and-the-heron/"
+    },
+    {
+      "title": "Korkusuz Korkak",
+      "release_year": null,
+      "watch_date": "2026-07-14",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/korkusuz-korkak/",
+      "slug": "korkusuz-korkak",
+      "viewing_url": "https://letterboxd.com/ecepollution/film/korkusuz-korkak/"
+    },
+    {
+      "title": "The Big Bad Fox and Other Tales",
+      "release_year": null,
+      "watch_date": "2026-07-08",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-big-bad-fox-and-other-tales/",
+      "slug": "the-big-bad-fox-and-other-tales",
+      "viewing_url": "https://letterboxd.com/ecepollution/film/the-big-bad-fox-and-other-tales/"
+    },
+    {
+      "title": "Tokatçı",
+      "release_year": null,
+      "watch_date": "2026-07-07",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/tokatc/",
+      "slug": "tokatc",
+      "viewing_url": "https://letterboxd.com/ecepollution/film/tokatc/"
+    },
+    {
+      "title": "Saban, Son of Saban",
+      "release_year": null,
+      "watch_date": "2026-07-05",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/saban-son-of-saban/",
+      "slug": "saban-son-of-saban",
+      "viewing_url": "https://letterboxd.com/ecepollution/film/saban-son-of-saban/"
+    },
+    {
+      "title": "Neşeli Günler",
+      "release_year": null,
+      "watch_date": "2026-07-04",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/neseli-gunler/",
+      "slug": "neseli-gunler",
+      "viewing_url": "https://letterboxd.com/ecepollution/film/neseli-gunler/"
+    },
+    {
+      "title": "Smiling Eyes",
+      "release_year": null,
+      "watch_date": "2026-07-04",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/smiling-eyes/",
+      "slug": "smiling-eyes",
+      "viewing_url": "https://letterboxd.com/ecepollution/film/smiling-eyes/"
+    },
+    {
+      "title": "The Foster Brothers",
+      "release_year": null,
+      "watch_date": "2026-07-01",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-foster-brothers/",
+      "slug": "the-foster-brothers",
+      "viewing_url": "https://letterboxd.com/ecepollution/film/the-foster-brothers/"
+    },
+    {
+      "title": "Revenge of the Snakes",
+      "release_year": null,
+      "watch_date": "2026-06-29",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/revenge-of-the-snakes/",
+      "slug": "revenge-of-the-snakes",
+      "viewing_url": "https://letterboxd.com/ecepollution/film/revenge-of-the-snakes/"
+    },
+    {
+      "title": "The Lobster",
+      "release_year": null,
+      "watch_date": "2026-06-24",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-lobster/",
+      "slug": "the-lobster",
+      "viewing_url": "https://letterboxd.com/ecepollution/film/the-lobster/"
+    },
+    {
+      "title": "Green Book",
+      "release_year": null,
+      "watch_date": "2026-06-01",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/green-book/",
+      "slug": "green-book",
+      "viewing_url": "https://letterboxd.com/ecepollution/film/green-book/"
+    },
+    {
+      "title": "Tetris",
+      "release_year": null,
+      "watch_date": "2026-05-15",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/tetris/",
+      "slug": "tetris",
+      "viewing_url": "https://letterboxd.com/ecepollution/film/tetris/"
+    },
+    {
+      "title": "Recep Ivedik 3",
+      "release_year": null,
+      "watch_date": "2026-05-15",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/recep-ivedik-3/",
+      "slug": "recep-ivedik-3",
+      "viewing_url": "https://letterboxd.com/ecepollution/film/recep-ivedik-3/"
+    },
+    {
+      "title": "Bee Movie",
+      "release_year": null,
+      "watch_date": "2026-05-14",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/bee-movie/",
+      "slug": "bee-movie",
+      "viewing_url": "https://letterboxd.com/ecepollution/film/bee-movie/"
+    },
+    {
+      "title": "Anatomy of a Fall",
+      "release_year": null,
+      "watch_date": "2026-04-20",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/anatomy-of-a-fall/",
+      "slug": "anatomy-of-a-fall",
+      "viewing_url": "https://letterboxd.com/ecepollution/film/anatomy-of-a-fall/"
+    },
+    {
+      "title": "Project Hail Mary",
+      "release_year": null,
+      "watch_date": "2026-03-28",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/project-hail-mary/",
+      "slug": "project-hail-mary",
+      "viewing_url": "https://letterboxd.com/ecepollution/film/project-hail-mary/"
+    },
+    {
+      "title": "Gladiator",
+      "release_year": null,
+      "watch_date": "2026-03-18",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/gladiator-2000/",
+      "slug": "gladiator-2000",
+      "viewing_url": "https://letterboxd.com/ecepollution/film/gladiator-2000/"
+    },
+    {
+      "title": "21",
+      "release_year": null,
+      "watch_date": "2026-03-15",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/21/",
+      "slug": "21",
+      "viewing_url": "https://letterboxd.com/ecepollution/film/21/"
+    },
+    {
+      "title": "Hamnet",
+      "release_year": null,
+      "watch_date": "2026-02-21",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hamnet/",
+      "slug": "hamnet",
+      "viewing_url": "https://letterboxd.com/ecepollution/film/hamnet/"
+    },
+    {
+      "title": "Marty Supreme",
+      "release_year": null,
+      "watch_date": "2026-01-06",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/marty-supreme/",
+      "slug": "marty-supreme",
+      "viewing_url": "https://letterboxd.com/ecepollution/film/marty-supreme/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 24,
+    "oldest_watch": "2026-01-06",
+    "newest_watch": "2026-09-17",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

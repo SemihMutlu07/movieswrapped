@@ -1,0 +1,39 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "aa_rrr11",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 585,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 0
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 0,
+    "unique_films": 0,
+    "rewatch_known": true,
+    "rewatch_count": 0,
+    "rated_count": 0,
+    "average_rating": null,
+    "busiest_month": null,
+    "first_watch": null,
+    "last_watch": null,
+    "top_rated": []
+  },
+  "entries": [],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 0,
+    "oldest_watch": null,
+    "newest_watch": null,
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

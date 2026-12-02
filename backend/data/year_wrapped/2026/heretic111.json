@@ -1,0 +1,561 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "heretic111",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 759,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 48
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 48,
+    "unique_films": 44,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 48,
+    "average_rating": 4.08,
+    "busiest_month": "2026-07",
+    "first_watch": "2026-01-21",
+    "last_watch": "2026-11-25",
+    "top_rated": [
+      {
+        "title": "Apocalypse Now",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-11-17",
+        "film_url": "https://letterboxd.com/film/apocalypse-now/",
+        "poster_url": null
+      },
+      {
+        "title": "Barry Lyndon",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-07-21",
+        "film_url": "https://letterboxd.com/film/barry-lyndon/",
+        "poster_url": null
+      },
+      {
+        "title": "Chopin, a Sonata in Paris",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-02-24",
+        "film_url": "https://letterboxd.com/film/chopin-a-sonata-in-paris/",
+        "poster_url": null
+      },
+      {
+        "title": "Climax",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-09-18",
+        "film_url": "https://letterboxd.com/film/climax-2018/",
+        "poster_url": null
+      },
+      {
+        "title": "Contempt",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-08-04",
+        "film_url": "https://letterboxd.com/film/contempt/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "Mulholland Drive",
+      "release_year": null,
+      "watch_date": "2026-11-25",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/mulholland-drive/",
+      "slug": "mulholland-drive",
+      "viewing_url": "https://letterboxd.com/heretic111/film/mulholland-drive/"
+    },
+    {
+      "title": "Enter the Void",
+      "release_year": null,
+      "watch_date": "2026-11-19",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/enter-the-void/",
+      "slug": "enter-the-void",
+      "viewing_url": "https://letterboxd.com/heretic111/film/enter-the-void/2/"
+    },
+    {
+      "title": "Apocalypse Now",
+      "release_year": null,
+      "watch_date": "2026-11-17",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/apocalypse-now/",
+      "slug": "apocalypse-now",
+      "viewing_url": "https://letterboxd.com/heretic111/film/apocalypse-now/"
+    },
+    {
+      "title": "Love",
+      "release_year": null,
+      "watch_date": "2026-11-10",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/love-2015/",
+      "slug": "love-2015",
+      "viewing_url": "https://letterboxd.com/heretic111/film/love-2015/"
+    },
+    {
+      "title": "Eyes Wide Shut",
+      "release_year": null,
+      "watch_date": "2026-11-10",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/eyes-wide-shut/",
+      "slug": "eyes-wide-shut",
+      "viewing_url": "https://letterboxd.com/heretic111/film/eyes-wide-shut/"
+    },
+    {
+      "title": "Full Metal Jacket",
+      "release_year": null,
+      "watch_date": "2026-11-10",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/full-metal-jacket/",
+      "slug": "full-metal-jacket",
+      "viewing_url": "https://letterboxd.com/heretic111/film/full-metal-jacket/"
+    },
+    {
+      "title": "Akira",
+      "release_year": null,
+      "watch_date": "2026-10-29",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/akira/",
+      "slug": "akira",
+      "viewing_url": "https://letterboxd.com/heretic111/film/akira/"
+    },
+    {
+      "title": "John Lennon: His Life, Legacy, Last Days",
+      "release_year": null,
+      "watch_date": "2026-10-10",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/john-lennon-his-life-legacy-last-days/",
+      "slug": "john-lennon-his-life-legacy-last-days",
+      "viewing_url": "https://letterboxd.com/heretic111/film/john-lennon-his-life-legacy-last-days/"
+    },
+    {
+      "title": "Zero Zone",
+      "release_year": null,
+      "watch_date": "2026-10-10",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/zero-zone/",
+      "slug": "zero-zone",
+      "viewing_url": "https://letterboxd.com/heretic111/film/zero-zone/"
+    },
+    {
+      "title": "Twin Peaks",
+      "release_year": null,
+      "watch_date": "2026-10-09",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/twin-peaks/",
+      "slug": "twin-peaks",
+      "viewing_url": "https://letterboxd.com/heretic111/film/twin-peaks/"
+    },
+    {
+      "title": "Enter the Void",
+      "release_year": null,
+      "watch_date": "2026-09-24",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/enter-the-void/",
+      "slug": "enter-the-void",
+      "viewing_url": "https://letterboxd.com/heretic111/film/enter-the-void/1/"
+    },
+    {
+      "title": "Lux Æterna",
+      "release_year": null,
+      "watch_date": "2026-09-21",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/lux-aeterna-2019/",
+      "slug": "lux-aeterna-2019",
+      "viewing_url": "https://letterboxd.com/heretic111/film/lux-aeterna-2019/"
+    },
+    {
+      "title": "Climax",
+      "release_year": null,
+      "watch_date": "2026-09-18",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/climax-2018/",
+      "slug": "climax-2018",
+      "viewing_url": "https://letterboxd.com/heretic111/film/climax-2018/1/"
+    },
+    {
+      "title": "Irreversible",
+      "release_year": null,
+      "watch_date": "2026-09-17",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/irreversible/",
+      "slug": "irreversible",
+      "viewing_url": "https://letterboxd.com/heretic111/film/irreversible/1/"
+    },
+    {
+      "title": "The Wolf of Wall Street",
+      "release_year": null,
+      "watch_date": "2026-09-15",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-wolf-of-wall-street/",
+      "slug": "the-wolf-of-wall-street",
+      "viewing_url": "https://letterboxd.com/heretic111/film/the-wolf-of-wall-street/"
+    },
+    {
+      "title": "Time of the Gypsies",
+      "release_year": null,
+      "watch_date": "2026-09-14",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/time-of-the-gypsies/",
+      "slug": "time-of-the-gypsies",
+      "viewing_url": "https://letterboxd.com/heretic111/film/time-of-the-gypsies/"
+    },
+    {
+      "title": "Neon Genesis Evangelion: The End of Evangelion",
+      "release_year": null,
+      "watch_date": "2026-08-31",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/neon-genesis-evangelion-the-end-of-evangelion/",
+      "slug": "neon-genesis-evangelion-the-end-of-evangelion",
+      "viewing_url": "https://letterboxd.com/heretic111/film/neon-genesis-evangelion-the-end-of-evangelion/"
+    },
+    {
+      "title": "Midas Man",
+      "release_year": null,
+      "watch_date": "2026-08-21",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/midas-man/",
+      "slug": "midas-man",
+      "viewing_url": "https://letterboxd.com/heretic111/film/midas-man/"
+    },
+    {
+      "title": "Pistol",
+      "release_year": null,
+      "watch_date": "2026-08-18",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/pistol-2022/",
+      "slug": "pistol-2022",
+      "viewing_url": "https://letterboxd.com/heretic111/film/pistol-2022/"
+    },
+    {
+      "title": "Don Juan or If Don Juan Were a Woman",
+      "release_year": null,
+      "watch_date": "2026-08-12",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/don-juan-or-if-don-juan-were-a-woman/",
+      "slug": "don-juan-or-if-don-juan-were-a-woman",
+      "viewing_url": "https://letterboxd.com/heretic111/film/don-juan-or-if-don-juan-were-a-woman/"
+    },
+    {
+      "title": "Green Street Hooligans",
+      "release_year": null,
+      "watch_date": "2026-08-08",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/green-street-hooligans/",
+      "slug": "green-street-hooligans",
+      "viewing_url": "https://letterboxd.com/heretic111/film/green-street-hooligans/"
+    },
+    {
+      "title": "Freud's Last Session",
+      "release_year": null,
+      "watch_date": "2026-08-08",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/freuds-last-session/",
+      "slug": "freuds-last-session",
+      "viewing_url": "https://letterboxd.com/heretic111/film/freuds-last-session/"
+    },
+    {
+      "title": "The Metamorphosis of Birds",
+      "release_year": null,
+      "watch_date": "2026-08-08",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-metamorphosis-of-birds/",
+      "slug": "the-metamorphosis-of-birds",
+      "viewing_url": "https://letterboxd.com/heretic111/film/the-metamorphosis-of-birds/"
+    },
+    {
+      "title": "The Elephant Man",
+      "release_year": null,
+      "watch_date": "2026-08-08",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-elephant-man/",
+      "slug": "the-elephant-man",
+      "viewing_url": "https://letterboxd.com/heretic111/film/the-elephant-man/"
+    },
+    {
+      "title": "Once",
+      "release_year": null,
+      "watch_date": "2026-08-07",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/once/",
+      "slug": "once",
+      "viewing_url": "https://letterboxd.com/heretic111/film/once/"
+    },
+    {
+      "title": "The Married Woman",
+      "release_year": null,
+      "watch_date": "2026-08-06",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-married-woman/",
+      "slug": "the-married-woman",
+      "viewing_url": "https://letterboxd.com/heretic111/film/the-married-woman/"
+    },
+    {
+      "title": "Spider-Man: Brand New Day",
+      "release_year": null,
+      "watch_date": "2026-08-05",
+      "rating": 1.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/spider-man-brand-new-day/",
+      "slug": "spider-man-brand-new-day",
+      "viewing_url": "https://letterboxd.com/heretic111/film/spider-man-brand-new-day/"
+    },
+    {
+      "title": "Contempt",
+      "release_year": null,
+      "watch_date": "2026-08-04",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/contempt/",
+      "slug": "contempt",
+      "viewing_url": "https://letterboxd.com/heretic111/film/contempt/"
+    },
+    {
+      "title": "Reis",
+      "release_year": null,
+      "watch_date": "2026-08-02",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/reis/",
+      "slug": "reis",
+      "viewing_url": "https://letterboxd.com/heretic111/film/reis/"
+    },
+    {
+      "title": "2001: A Space Odyssey",
+      "release_year": null,
+      "watch_date": "2026-07-30",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/2001-a-space-odyssey/",
+      "slug": "2001-a-space-odyssey",
+      "viewing_url": "https://letterboxd.com/heretic111/film/2001-a-space-odyssey/"
+    },
+    {
+      "title": "Bonnie and Clyde",
+      "release_year": null,
+      "watch_date": "2026-07-26",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/bonnie-and-clyde/",
+      "slug": "bonnie-and-clyde",
+      "viewing_url": "https://letterboxd.com/heretic111/film/bonnie-and-clyde/"
+    },
+    {
+      "title": "Barry Lyndon",
+      "release_year": null,
+      "watch_date": "2026-07-21",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/barry-lyndon/",
+      "slug": "barry-lyndon",
+      "viewing_url": "https://letterboxd.com/heretic111/film/barry-lyndon/"
+    },
+    {
+      "title": "The Odyssey",
+      "release_year": null,
+      "watch_date": "2026-07-20",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+      "slug": "the-odyssey-2026",
+      "viewing_url": "https://letterboxd.com/heretic111/film/the-odyssey-2026/"
+    },
+    {
+      "title": "Star Wars: The Force Awakens",
+      "release_year": null,
+      "watch_date": "2026-07-16",
+      "rating": 1.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/star-wars-the-force-awakens/",
+      "slug": "star-wars-the-force-awakens",
+      "viewing_url": "https://letterboxd.com/heretic111/film/star-wars-the-force-awakens/"
+    },
+    {
+      "title": "Enter the Void",
+      "release_year": null,
+      "watch_date": "2026-07-15",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/enter-the-void/",
+      "slug": "enter-the-void",
+      "viewing_url": "https://letterboxd.com/heretic111/film/enter-the-void/"
+    },
+    {
+      "title": "Man on the Run",
+      "release_year": null,
+      "watch_date": "2026-07-09",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/man-on-the-run-2025/",
+      "slug": "man-on-the-run-2025",
+      "viewing_url": "https://letterboxd.com/heretic111/film/man-on-the-run-2025/"
+    },
+    {
+      "title": "The Batman",
+      "release_year": null,
+      "watch_date": "2026-07-04",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-batman/",
+      "slug": "the-batman",
+      "viewing_url": "https://letterboxd.com/heretic111/film/the-batman/"
+    },
+    {
+      "title": "Obsession",
+      "release_year": null,
+      "watch_date": "2026-07-02",
+      "rating": 1.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/obsession-2025/",
+      "slug": "obsession-2025",
+      "viewing_url": "https://letterboxd.com/heretic111/film/obsession-2025/"
+    },
+    {
+      "title": "Michael",
+      "release_year": null,
+      "watch_date": "2026-07-02",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/michael-2026/",
+      "slug": "michael-2026",
+      "viewing_url": "https://letterboxd.com/heretic111/film/michael-2026/"
+    },
+    {
+      "title": "İstanbul'u Satıyorum",
+      "release_year": null,
+      "watch_date": "2026-07-01",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/istanbulu-satyorum/",
+      "slug": "istanbulu-satyorum",
+      "viewing_url": "https://letterboxd.com/heretic111/film/istanbulu-satyorum/"
+    },
+    {
+      "title": "Salò, or the 120 Days of Sodom",
+      "release_year": null,
+      "watch_date": "2026-07-01",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/salo-or-the-120-days-of-sodom/",
+      "slug": "salo-or-the-120-days-of-sodom",
+      "viewing_url": "https://letterboxd.com/heretic111/film/salo-or-the-120-days-of-sodom/"
+    },
+    {
+      "title": "Head-On",
+      "release_year": null,
+      "watch_date": "2026-07-01",
+      "rating": 0.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/head-on-2004/",
+      "slug": "head-on-2004",
+      "viewing_url": "https://letterboxd.com/heretic111/film/head-on-2004/"
+    },
+    {
+      "title": "Persona",
+      "release_year": null,
+      "watch_date": "2026-06-28",
+      "rating": 0.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/persona/",
+      "slug": "persona",
+      "viewing_url": "https://letterboxd.com/heretic111/film/persona/1/"
+    },
+    {
+      "title": "Star Wars: Episode III – Revenge of the Sith",
+      "release_year": null,
+      "watch_date": "2026-06-27",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/star-wars-episode-iii-revenge-of-the-sith/",
+      "slug": "star-wars-episode-iii-revenge-of-the-sith",
+      "viewing_url": "https://letterboxd.com/heretic111/film/star-wars-episode-iii-revenge-of-the-sith/"
+    },
+    {
+      "title": "Irreversible",
+      "release_year": null,
+      "watch_date": "2026-06-24",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/irreversible/",
+      "slug": "irreversible",
+      "viewing_url": "https://letterboxd.com/heretic111/film/irreversible/"
+    },
+    {
+      "title": "Climax",
+      "release_year": null,
+      "watch_date": "2026-06-24",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/climax-2018/",
+      "slug": "climax-2018",
+      "viewing_url": "https://letterboxd.com/heretic111/film/climax-2018/"
+    },
+    {
+      "title": "Chopin, a Sonata in Paris",
+      "release_year": null,
+      "watch_date": "2026-02-24",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/chopin-a-sonata-in-paris/",
+      "slug": "chopin-a-sonata-in-paris",
+      "viewing_url": "https://letterboxd.com/heretic111/film/chopin-a-sonata-in-paris/"
+    },
+    {
+      "title": "The Man Who Fell to Earth",
+      "release_year": null,
+      "watch_date": "2026-01-21",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-man-who-fell-to-earth/",
+      "slug": "the-man-who-fell-to-earth",
+      "viewing_url": "https://letterboxd.com/heretic111/film/the-man-who-fell-to-earth/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 48,
+    "oldest_watch": "2026-01-21",
+    "newest_watch": "2026-11-25",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

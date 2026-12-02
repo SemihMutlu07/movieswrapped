@@ -1,0 +1,181 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "tankleus",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 1159,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 10
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 10,
+    "unique_films": 10,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 9,
+    "average_rating": 2.89,
+    "busiest_month": "2026-03",
+    "first_watch": "2026-03-16",
+    "last_watch": "2026-05-21",
+    "top_rated": [
+      {
+        "title": "Paths of Glory",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-05-21",
+        "film_url": "https://letterboxd.com/film/paths-of-glory/",
+        "poster_url": null
+      },
+      {
+        "title": "Inglourious Basterds",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-03-16",
+        "film_url": "https://letterboxd.com/film/inglourious-basterds/",
+        "poster_url": null
+      },
+      {
+        "title": "American History X",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-03-16",
+        "film_url": "https://letterboxd.com/film/american-history-x/",
+        "poster_url": null
+      },
+      {
+        "title": "GoodFellas",
+        "release_year": null,
+        "rating": 3.5,
+        "watch_date": "2026-05-17",
+        "film_url": "https://letterboxd.com/film/goodfellas/",
+        "poster_url": null
+      },
+      {
+        "title": "One Battle After Another",
+        "release_year": null,
+        "rating": 3.5,
+        "watch_date": "2026-03-28",
+        "film_url": "https://letterboxd.com/film/one-battle-after-another/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "Paths of Glory",
+      "release_year": null,
+      "watch_date": "2026-05-21",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/paths-of-glory/",
+      "slug": "paths-of-glory",
+      "viewing_url": "https://letterboxd.com/tankleus/film/paths-of-glory/"
+    },
+    {
+      "title": "Mortal Kombat II",
+      "release_year": null,
+      "watch_date": "2026-05-18",
+      "rating": 1.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/mortal-kombat-ii/",
+      "slug": "mortal-kombat-ii",
+      "viewing_url": "https://letterboxd.com/tankleus/film/mortal-kombat-ii/"
+    },
+    {
+      "title": "GoodFellas",
+      "release_year": null,
+      "watch_date": "2026-05-17",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/goodfellas/",
+      "slug": "goodfellas",
+      "viewing_url": "https://letterboxd.com/tankleus/film/goodfellas/"
+    },
+    {
+      "title": "I Spit on Your Grave",
+      "release_year": null,
+      "watch_date": "2026-05-17",
+      "rating": 0.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/i-spit-on-your-grave-2010/",
+      "slug": "i-spit-on-your-grave-2010",
+      "viewing_url": "https://letterboxd.com/tankleus/film/i-spit-on-your-grave-2010/"
+    },
+    {
+      "title": "Me Before You",
+      "release_year": null,
+      "watch_date": "2026-03-29",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/me-before-you/",
+      "slug": "me-before-you",
+      "viewing_url": "https://letterboxd.com/tankleus/film/me-before-you/"
+    },
+    {
+      "title": "One Battle After Another",
+      "release_year": null,
+      "watch_date": "2026-03-28",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/one-battle-after-another/",
+      "slug": "one-battle-after-another",
+      "viewing_url": "https://letterboxd.com/tankleus/film/one-battle-after-another/"
+    },
+    {
+      "title": "964 Pinocchio",
+      "release_year": null,
+      "watch_date": "2026-03-22",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/964-pinocchio/",
+      "slug": "964-pinocchio",
+      "viewing_url": "https://letterboxd.com/tankleus/film/964-pinocchio/"
+    },
+    {
+      "title": "American History X",
+      "release_year": null,
+      "watch_date": "2026-03-16",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/american-history-x/",
+      "slug": "american-history-x",
+      "viewing_url": "https://letterboxd.com/tankleus/film/american-history-x/"
+    },
+    {
+      "title": "Inglourious Basterds",
+      "release_year": null,
+      "watch_date": "2026-03-16",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/inglourious-basterds/",
+      "slug": "inglourious-basterds",
+      "viewing_url": "https://letterboxd.com/tankleus/film/inglourious-basterds/"
+    },
+    {
+      "title": "Hitler: The Rise of Evil",
+      "release_year": null,
+      "watch_date": "2026-03-16",
+      "rating": 1.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hitler-the-rise-of-evil/",
+      "slug": "hitler-the-rise-of-evil",
+      "viewing_url": "https://letterboxd.com/tankleus/film/hitler-the-rise-of-evil/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 10,
+    "oldest_watch": "2026-03-16",
+    "newest_watch": "2026-05-21",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

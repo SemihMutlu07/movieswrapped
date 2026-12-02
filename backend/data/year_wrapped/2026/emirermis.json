@@ -1,0 +1,411 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "emirermis",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 1279,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 33
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 33,
+    "unique_films": 33,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 32,
+    "average_rating": 3.75,
+    "busiest_month": "2026-02",
+    "first_watch": "2026-01-31",
+    "last_watch": "2026-11-27",
+    "top_rated": [
+      {
+        "title": "Alone",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-04-14",
+        "film_url": "https://letterboxd.com/film/alone-2008/",
+        "poster_url": null
+      },
+      {
+        "title": "Heat",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-05-03",
+        "film_url": "https://letterboxd.com/film/heat-1995/",
+        "poster_url": null
+      },
+      {
+        "title": "The Criminals",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-05-10",
+        "film_url": "https://letterboxd.com/film/the-criminals-2022/",
+        "poster_url": null
+      },
+      {
+        "title": "Amores Perros",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-08-03",
+        "film_url": "https://letterboxd.com/film/amores-perros/",
+        "poster_url": null
+      },
+      {
+        "title": "Eyes Wide Shut",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-02-04",
+        "film_url": "https://letterboxd.com/film/eyes-wide-shut/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "Thelma & Louise",
+      "release_year": null,
+      "watch_date": "2026-11-27",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/thelma-louise/",
+      "slug": "thelma-louise",
+      "viewing_url": "https://letterboxd.com/emirermis/film/thelma-louise/"
+    },
+    {
+      "title": "Takva: A Man's Fear of God",
+      "release_year": null,
+      "watch_date": "2026-11-06",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/takva-a-mans-fear-of-god/",
+      "slug": "takva-a-mans-fear-of-god",
+      "viewing_url": "https://letterboxd.com/emirermis/film/takva-a-mans-fear-of-god/"
+    },
+    {
+      "title": "Nine Queens",
+      "release_year": null,
+      "watch_date": "2026-11-04",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/nine-queens/",
+      "slug": "nine-queens",
+      "viewing_url": "https://letterboxd.com/emirermis/film/nine-queens/"
+    },
+    {
+      "title": "Irreversible",
+      "release_year": null,
+      "watch_date": "2026-09-17",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/irreversible/",
+      "slug": "irreversible",
+      "viewing_url": "https://letterboxd.com/emirermis/film/irreversible/"
+    },
+    {
+      "title": "The Odyssey",
+      "release_year": null,
+      "watch_date": "2026-08-12",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+      "slug": "the-odyssey-2026",
+      "viewing_url": "https://letterboxd.com/emirermis/film/the-odyssey-2026/"
+    },
+    {
+      "title": "Raw",
+      "release_year": null,
+      "watch_date": "2026-08-07",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/raw-2016/",
+      "slug": "raw-2016",
+      "viewing_url": "https://letterboxd.com/emirermis/film/raw-2016/"
+    },
+    {
+      "title": "The Small Town",
+      "release_year": null,
+      "watch_date": "2026-08-05",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-small-town/",
+      "slug": "the-small-town",
+      "viewing_url": "https://letterboxd.com/emirermis/film/the-small-town/"
+    },
+    {
+      "title": "Amores Perros",
+      "release_year": null,
+      "watch_date": "2026-08-03",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/amores-perros/",
+      "slug": "amores-perros",
+      "viewing_url": "https://letterboxd.com/emirermis/film/amores-perros/"
+    },
+    {
+      "title": "Seven Samurai",
+      "release_year": null,
+      "watch_date": "2026-07-26",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/seven-samurai/",
+      "slug": "seven-samurai",
+      "viewing_url": "https://letterboxd.com/emirermis/film/seven-samurai/"
+    },
+    {
+      "title": "Troy",
+      "release_year": null,
+      "watch_date": "2026-07-25",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/troy/",
+      "slug": "troy",
+      "viewing_url": "https://letterboxd.com/emirermis/film/troy/"
+    },
+    {
+      "title": "Parasite",
+      "release_year": null,
+      "watch_date": "2026-06-29",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/parasite-2019/",
+      "slug": "parasite-2019",
+      "viewing_url": "https://letterboxd.com/emirermis/film/parasite-2019/"
+    },
+    {
+      "title": "The Worst Person in the World",
+      "release_year": null,
+      "watch_date": "2026-05-30",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-worst-person-in-the-world/",
+      "slug": "the-worst-person-in-the-world",
+      "viewing_url": "https://letterboxd.com/emirermis/film/the-worst-person-in-the-world/"
+    },
+    {
+      "title": "A Short Film About Love",
+      "release_year": null,
+      "watch_date": "2026-05-28",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/a-short-film-about-love/",
+      "slug": "a-short-film-about-love",
+      "viewing_url": "https://letterboxd.com/emirermis/film/a-short-film-about-love/"
+    },
+    {
+      "title": "Enemy",
+      "release_year": null,
+      "watch_date": "2026-05-26",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/enemy/",
+      "slug": "enemy",
+      "viewing_url": "https://letterboxd.com/emirermis/film/enemy/"
+    },
+    {
+      "title": "The Criminals",
+      "release_year": null,
+      "watch_date": "2026-05-10",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-criminals-2022/",
+      "slug": "the-criminals-2022",
+      "viewing_url": "https://letterboxd.com/emirermis/film/the-criminals-2022/"
+    },
+    {
+      "title": "Heat",
+      "release_year": null,
+      "watch_date": "2026-05-03",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/heat-1995/",
+      "slug": "heat-1995",
+      "viewing_url": "https://letterboxd.com/emirermis/film/heat-1995/"
+    },
+    {
+      "title": "Polytechnique",
+      "release_year": null,
+      "watch_date": "2026-04-29",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/polytechnique/",
+      "slug": "polytechnique",
+      "viewing_url": "https://letterboxd.com/emirermis/film/polytechnique/"
+    },
+    {
+      "title": "Kill Bill: Vol. 2",
+      "release_year": null,
+      "watch_date": "2026-04-27",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/kill-bill-vol-2/",
+      "slug": "kill-bill-vol-2",
+      "viewing_url": "https://letterboxd.com/emirermis/film/kill-bill-vol-2/"
+    },
+    {
+      "title": "Kill Bill: Vol. 1",
+      "release_year": null,
+      "watch_date": "2026-04-25",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/kill-bill-vol-1/",
+      "slug": "kill-bill-vol-1",
+      "viewing_url": "https://letterboxd.com/emirermis/film/kill-bill-vol-1/"
+    },
+    {
+      "title": "GoodFellas",
+      "release_year": null,
+      "watch_date": "2026-04-21",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/goodfellas/",
+      "slug": "goodfellas",
+      "viewing_url": "https://letterboxd.com/emirermis/film/goodfellas/"
+    },
+    {
+      "title": "Alone",
+      "release_year": null,
+      "watch_date": "2026-04-14",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/alone-2008/",
+      "slug": "alone-2008",
+      "viewing_url": "https://letterboxd.com/emirermis/film/alone-2008/"
+    },
+    {
+      "title": "Cocoon",
+      "release_year": null,
+      "watch_date": "2026-04-06",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/cocoon-1995/",
+      "slug": "cocoon-1995",
+      "viewing_url": "https://letterboxd.com/emirermis/film/cocoon-1995/"
+    },
+    {
+      "title": "One Battle After Another",
+      "release_year": null,
+      "watch_date": "2026-04-03",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/one-battle-after-another/",
+      "slug": "one-battle-after-another",
+      "viewing_url": "https://letterboxd.com/emirermis/film/one-battle-after-another/"
+    },
+    {
+      "title": "Esirgenenler",
+      "release_year": null,
+      "watch_date": "2026-03-24",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/esirgenenler/",
+      "slug": "esirgenenler",
+      "viewing_url": "https://letterboxd.com/emirermis/film/esirgenenler/"
+    },
+    {
+      "title": "Together",
+      "release_year": null,
+      "watch_date": "2026-03-22",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/together-2025/",
+      "slug": "together-2025",
+      "viewing_url": "https://letterboxd.com/emirermis/film/together-2025/"
+    },
+    {
+      "title": "Licorice Pizza",
+      "release_year": null,
+      "watch_date": "2026-02-23",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/licorice-pizza/",
+      "slug": "licorice-pizza",
+      "viewing_url": "https://letterboxd.com/emirermis/film/licorice-pizza/"
+    },
+    {
+      "title": "Time to Love",
+      "release_year": null,
+      "watch_date": "2026-02-10",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/time-to-love/",
+      "slug": "time-to-love",
+      "viewing_url": "https://letterboxd.com/emirermis/film/time-to-love/"
+    },
+    {
+      "title": "The Motorcycle Diaries",
+      "release_year": null,
+      "watch_date": "2026-02-09",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-motorcycle-diaries/",
+      "slug": "the-motorcycle-diaries",
+      "viewing_url": "https://letterboxd.com/emirermis/film/the-motorcycle-diaries/"
+    },
+    {
+      "title": "In July",
+      "release_year": null,
+      "watch_date": "2026-02-08",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/in-july/",
+      "slug": "in-july",
+      "viewing_url": "https://letterboxd.com/emirermis/film/in-july/"
+    },
+    {
+      "title": "Ticket",
+      "release_year": null,
+      "watch_date": "2026-02-07",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/ticket-2026/",
+      "slug": "ticket-2026",
+      "viewing_url": "https://letterboxd.com/emirermis/film/ticket-2026/"
+    },
+    {
+      "title": "Eyes Wide Shut",
+      "release_year": null,
+      "watch_date": "2026-02-04",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/eyes-wide-shut/",
+      "slug": "eyes-wide-shut",
+      "viewing_url": "https://letterboxd.com/emirermis/film/eyes-wide-shut/"
+    },
+    {
+      "title": "Martin Eden",
+      "release_year": null,
+      "watch_date": "2026-02-01",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/martin-eden-2019/",
+      "slug": "martin-eden-2019",
+      "viewing_url": "https://letterboxd.com/emirermis/film/martin-eden-2019/"
+    },
+    {
+      "title": "Lovelorn",
+      "release_year": null,
+      "watch_date": "2026-01-31",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/lovelorn/",
+      "slug": "lovelorn",
+      "viewing_url": "https://letterboxd.com/emirermis/film/lovelorn/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 33,
+    "oldest_watch": "2026-01-31",
+    "newest_watch": "2026-11-27",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

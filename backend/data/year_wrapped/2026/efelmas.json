@@ -1,0 +1,421 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "efelmas",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 662,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 34
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 34,
+    "unique_films": 34,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 30,
+    "average_rating": 3.55,
+    "busiest_month": "2026-01",
+    "first_watch": "2026-01-01",
+    "last_watch": "2026-07-01",
+    "top_rated": [
+      {
+        "title": "Hamnet",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-02-11",
+        "film_url": "https://letterboxd.com/film/hamnet/",
+        "poster_url": null
+      },
+      {
+        "title": "How to Save Asiye",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-01-26",
+        "film_url": "https://letterboxd.com/film/how-to-save-asiye/",
+        "poster_url": null
+      },
+      {
+        "title": "Marty Supreme",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-01-07",
+        "film_url": "https://letterboxd.com/film/marty-supreme/",
+        "poster_url": null
+      },
+      {
+        "title": "Obsession",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-05-20",
+        "film_url": "https://letterboxd.com/film/obsession-2025/",
+        "poster_url": null
+      },
+      {
+        "title": "Sinners",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-01-22",
+        "film_url": "https://letterboxd.com/film/sinners-2025/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "Urchin",
+      "release_year": null,
+      "watch_date": "2026-07-01",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/urchin-2025/",
+      "slug": "urchin-2025",
+      "viewing_url": "https://letterboxd.com/efelmas/film/urchin-2025/"
+    },
+    {
+      "title": "Toy Story 5",
+      "release_year": null,
+      "watch_date": "2026-06-29",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/toy-story-5/",
+      "slug": "toy-story-5",
+      "viewing_url": "https://letterboxd.com/efelmas/film/toy-story-5/"
+    },
+    {
+      "title": "Backrooms",
+      "release_year": null,
+      "watch_date": "2026-05-30",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/backrooms-2026/",
+      "slug": "backrooms-2026",
+      "viewing_url": "https://letterboxd.com/efelmas/film/backrooms-2026/"
+    },
+    {
+      "title": "The Devil Wears Prada 2",
+      "release_year": null,
+      "watch_date": "2026-05-24",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-devil-wears-prada-2/",
+      "slug": "the-devil-wears-prada-2",
+      "viewing_url": "https://letterboxd.com/efelmas/film/the-devil-wears-prada-2/"
+    },
+    {
+      "title": "The Devil Wears Prada",
+      "release_year": null,
+      "watch_date": "2026-05-24",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-devil-wears-prada/",
+      "slug": "the-devil-wears-prada",
+      "viewing_url": "https://letterboxd.com/efelmas/film/the-devil-wears-prada/"
+    },
+    {
+      "title": "Iron Maiden: Burning Ambition",
+      "release_year": null,
+      "watch_date": "2026-05-24",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/iron-maiden-burning-ambition/",
+      "slug": "iron-maiden-burning-ambition",
+      "viewing_url": "https://letterboxd.com/efelmas/film/iron-maiden-burning-ambition/"
+    },
+    {
+      "title": "Obsession",
+      "release_year": null,
+      "watch_date": "2026-05-20",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/obsession-2025/",
+      "slug": "obsession-2025",
+      "viewing_url": "https://letterboxd.com/efelmas/film/obsession-2025/"
+    },
+    {
+      "title": "Paradise",
+      "release_year": null,
+      "watch_date": "2026-04-28",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/paradise-2026/",
+      "slug": "paradise-2026",
+      "viewing_url": "https://letterboxd.com/efelmas/film/paradise-2026/"
+    },
+    {
+      "title": "Hearts on Fire",
+      "release_year": null,
+      "watch_date": "2026-04-28",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hearts-on-fire/",
+      "slug": "hearts-on-fire",
+      "viewing_url": "https://letterboxd.com/efelmas/film/hearts-on-fire/"
+    },
+    {
+      "title": "KPop Demon Hunters",
+      "release_year": null,
+      "watch_date": "2026-04-28",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/kpop-demon-hunters/",
+      "slug": "kpop-demon-hunters",
+      "viewing_url": "https://letterboxd.com/efelmas/film/kpop-demon-hunters/"
+    },
+    {
+      "title": "Those Who Whistle After Dark",
+      "release_year": null,
+      "watch_date": "2026-04-17",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/those-who-whistle-after-dark/",
+      "slug": "those-who-whistle-after-dark",
+      "viewing_url": "https://letterboxd.com/efelmas/film/those-who-whistle-after-dark/"
+    },
+    {
+      "title": "Rose of Nevada",
+      "release_year": null,
+      "watch_date": "2026-04-14",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/rose-of-nevada/",
+      "slug": "rose-of-nevada",
+      "viewing_url": "https://letterboxd.com/efelmas/film/rose-of-nevada/"
+    },
+    {
+      "title": "Matador",
+      "release_year": null,
+      "watch_date": "2026-04-13",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/matador/",
+      "slug": "matador",
+      "viewing_url": "https://letterboxd.com/efelmas/film/matador/"
+    },
+    {
+      "title": "The Drama",
+      "release_year": null,
+      "watch_date": "2026-04-11",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-drama/",
+      "slug": "the-drama",
+      "viewing_url": "https://letterboxd.com/efelmas/film/the-drama/"
+    },
+    {
+      "title": "Little Fish",
+      "release_year": null,
+      "watch_date": "2026-03-30",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/little-fish-2020/",
+      "slug": "little-fish-2020",
+      "viewing_url": "https://letterboxd.com/efelmas/film/little-fish-2020/"
+    },
+    {
+      "title": "Hannah Montana 20th Anniversary Special",
+      "release_year": null,
+      "watch_date": "2026-03-29",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hannah-montana-20th-anniversary-special/",
+      "slug": "hannah-montana-20th-anniversary-special",
+      "viewing_url": "https://letterboxd.com/efelmas/film/hannah-montana-20th-anniversary-special/"
+    },
+    {
+      "title": "Sirāt",
+      "release_year": null,
+      "watch_date": "2026-03-23",
+      "rating": 1.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sirat-2025/",
+      "slug": "sirat-2025",
+      "viewing_url": "https://letterboxd.com/efelmas/film/sirat-2025/"
+    },
+    {
+      "title": "The Secret Agent",
+      "release_year": null,
+      "watch_date": "2026-03-15",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-secret-agent-2025/",
+      "slug": "the-secret-agent-2025",
+      "viewing_url": "https://letterboxd.com/efelmas/film/the-secret-agent-2025/"
+    },
+    {
+      "title": "The Bride!",
+      "release_year": null,
+      "watch_date": "2026-03-08",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-bride-2026/",
+      "slug": "the-bride-2026",
+      "viewing_url": "https://letterboxd.com/efelmas/film/the-bride-2026/"
+    },
+    {
+      "title": "Train Dreams",
+      "release_year": null,
+      "watch_date": "2026-03-04",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/train-dreams/",
+      "slug": "train-dreams",
+      "viewing_url": "https://letterboxd.com/efelmas/film/train-dreams/"
+    },
+    {
+      "title": "Wuthering Heights",
+      "release_year": null,
+      "watch_date": "2026-02-14",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/wuthering-heights-2026/",
+      "slug": "wuthering-heights-2026",
+      "viewing_url": "https://letterboxd.com/efelmas/film/wuthering-heights-2026/"
+    },
+    {
+      "title": "Hamnet",
+      "release_year": null,
+      "watch_date": "2026-02-11",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hamnet/",
+      "slug": "hamnet",
+      "viewing_url": "https://letterboxd.com/efelmas/film/hamnet/"
+    },
+    {
+      "title": "But Muzeyyen That's the Deepest Desire",
+      "release_year": null,
+      "watch_date": "2026-01-27",
+      "rating": 0.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/but-muzeyyen-thats-the-deepest-desire/",
+      "slug": "but-muzeyyen-thats-the-deepest-desire",
+      "viewing_url": "https://letterboxd.com/efelmas/film/but-muzeyyen-thats-the-deepest-desire/"
+    },
+    {
+      "title": "How to Save Asiye",
+      "release_year": null,
+      "watch_date": "2026-01-26",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/how-to-save-asiye/",
+      "slug": "how-to-save-asiye",
+      "viewing_url": "https://letterboxd.com/efelmas/film/how-to-save-asiye/"
+    },
+    {
+      "title": "Eddington",
+      "release_year": null,
+      "watch_date": "2026-01-23",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/eddington/",
+      "slug": "eddington",
+      "viewing_url": "https://letterboxd.com/efelmas/film/eddington/"
+    },
+    {
+      "title": "Sinners",
+      "release_year": null,
+      "watch_date": "2026-01-22",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sinners-2025/",
+      "slug": "sinners-2025",
+      "viewing_url": "https://letterboxd.com/efelmas/film/sinners-2025/"
+    },
+    {
+      "title": "Despicable Me 4",
+      "release_year": null,
+      "watch_date": "2026-01-22",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/despicable-me-4/",
+      "slug": "despicable-me-4",
+      "viewing_url": "https://letterboxd.com/efelmas/film/despicable-me-4/"
+    },
+    {
+      "title": "Wake Up Dead Man",
+      "release_year": null,
+      "watch_date": "2026-01-21",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/wake-up-dead-man/",
+      "slug": "wake-up-dead-man",
+      "viewing_url": "https://letterboxd.com/efelmas/film/wake-up-dead-man/"
+    },
+    {
+      "title": "28 Years Later: The Bone Temple",
+      "release_year": null,
+      "watch_date": "2026-01-21",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/28-years-later-the-bone-temple/",
+      "slug": "28-years-later-the-bone-temple",
+      "viewing_url": "https://letterboxd.com/efelmas/film/28-years-later-the-bone-temple/"
+    },
+    {
+      "title": "Sentimental Value",
+      "release_year": null,
+      "watch_date": "2026-01-07",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sentimental-value-2025/",
+      "slug": "sentimental-value-2025",
+      "viewing_url": "https://letterboxd.com/efelmas/film/sentimental-value-2025/"
+    },
+    {
+      "title": "Marty Supreme",
+      "release_year": null,
+      "watch_date": "2026-01-07",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/marty-supreme/",
+      "slug": "marty-supreme",
+      "viewing_url": "https://letterboxd.com/efelmas/film/marty-supreme/"
+    },
+    {
+      "title": "Hello My Dear",
+      "release_year": null,
+      "watch_date": "2026-01-04",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hello-my-dear/",
+      "slug": "hello-my-dear",
+      "viewing_url": "https://letterboxd.com/efelmas/film/hello-my-dear/"
+    },
+    {
+      "title": "The Phoenician Scheme",
+      "release_year": null,
+      "watch_date": "2026-01-03",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-phoenician-scheme/",
+      "slug": "the-phoenician-scheme",
+      "viewing_url": "https://letterboxd.com/efelmas/film/the-phoenician-scheme/"
+    },
+    {
+      "title": "Stranger Things 5: The Finale",
+      "release_year": null,
+      "watch_date": "2026-01-01",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/stranger-things-5-the-finale/",
+      "slug": "stranger-things-5-the-finale",
+      "viewing_url": "https://letterboxd.com/efelmas/film/stranger-things-5-the-finale/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 34,
+    "oldest_watch": "2026-01-01",
+    "newest_watch": "2026-07-01",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

@@ -1,0 +1,231 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "nilswhoo",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 588,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 15
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 15,
+    "unique_films": 15,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 15,
+    "average_rating": 3.47,
+    "busiest_month": "2026-01",
+    "first_watch": "2026-01-23",
+    "last_watch": "2026-10-10",
+    "top_rated": [
+      {
+        "title": "Frankenstein",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-01-23",
+        "film_url": "https://letterboxd.com/film/frankenstein-2025/",
+        "poster_url": null
+      },
+      {
+        "title": "The Drama",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-04-24",
+        "film_url": "https://letterboxd.com/film/the-drama/",
+        "poster_url": null
+      },
+      {
+        "title": "The Odyssey",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-07-26",
+        "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+        "poster_url": null
+      },
+      {
+        "title": "Backrooms",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-06-17",
+        "film_url": "https://letterboxd.com/film/backrooms-2026/",
+        "poster_url": null
+      },
+      {
+        "title": "Bugonia",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-10-10",
+        "film_url": "https://letterboxd.com/film/bugonia/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "Bugonia",
+      "release_year": null,
+      "watch_date": "2026-10-10",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/bugonia/",
+      "slug": "bugonia",
+      "viewing_url": "https://letterboxd.com/nilswhoo/film/bugonia/"
+    },
+    {
+      "title": "Julie & Julia",
+      "release_year": null,
+      "watch_date": "2026-08-22",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/julie-julia/",
+      "slug": "julie-julia",
+      "viewing_url": "https://letterboxd.com/nilswhoo/film/julie-julia/"
+    },
+    {
+      "title": "Dream Scenario",
+      "release_year": null,
+      "watch_date": "2026-08-08",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dream-scenario/",
+      "slug": "dream-scenario",
+      "viewing_url": "https://letterboxd.com/nilswhoo/film/dream-scenario/"
+    },
+    {
+      "title": "The Odyssey",
+      "release_year": null,
+      "watch_date": "2026-07-26",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+      "slug": "the-odyssey-2026",
+      "viewing_url": "https://letterboxd.com/nilswhoo/film/the-odyssey-2026/"
+    },
+    {
+      "title": "Obsession",
+      "release_year": null,
+      "watch_date": "2026-06-18",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/obsession-2025/",
+      "slug": "obsession-2025",
+      "viewing_url": "https://letterboxd.com/nilswhoo/film/obsession-2025/"
+    },
+    {
+      "title": "Backrooms",
+      "release_year": null,
+      "watch_date": "2026-06-17",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/backrooms-2026/",
+      "slug": "backrooms-2026",
+      "viewing_url": "https://letterboxd.com/nilswhoo/film/backrooms-2026/"
+    },
+    {
+      "title": "The Drama",
+      "release_year": null,
+      "watch_date": "2026-04-24",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-drama/",
+      "slug": "the-drama",
+      "viewing_url": "https://letterboxd.com/nilswhoo/film/the-drama/"
+    },
+    {
+      "title": "27 Dresses",
+      "release_year": null,
+      "watch_date": "2026-03-21",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/27-dresses/",
+      "slug": "27-dresses",
+      "viewing_url": "https://letterboxd.com/nilswhoo/film/27-dresses/"
+    },
+    {
+      "title": "Hamnet",
+      "release_year": null,
+      "watch_date": "2026-02-28",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hamnet/",
+      "slug": "hamnet",
+      "viewing_url": "https://letterboxd.com/nilswhoo/film/hamnet/"
+    },
+    {
+      "title": "Wuthering Heights",
+      "release_year": null,
+      "watch_date": "2026-02-18",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/wuthering-heights-2026/",
+      "slug": "wuthering-heights-2026",
+      "viewing_url": "https://letterboxd.com/nilswhoo/film/wuthering-heights-2026/"
+    },
+    {
+      "title": "Die My Love",
+      "release_year": null,
+      "watch_date": "2026-02-07",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/die-my-love/",
+      "slug": "die-my-love",
+      "viewing_url": "https://letterboxd.com/nilswhoo/film/die-my-love/"
+    },
+    {
+      "title": "Creep",
+      "release_year": null,
+      "watch_date": "2026-01-24",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/creep-2014/",
+      "slug": "creep-2014",
+      "viewing_url": "https://letterboxd.com/nilswhoo/film/creep-2014/"
+    },
+    {
+      "title": "Be My Cat: A Film for Anne",
+      "release_year": null,
+      "watch_date": "2026-01-24",
+      "rating": 0.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/be-my-cat-a-film-for-anne/",
+      "slug": "be-my-cat-a-film-for-anne",
+      "viewing_url": "https://letterboxd.com/nilswhoo/film/be-my-cat-a-film-for-anne/"
+    },
+    {
+      "title": "Frankenstein",
+      "release_year": null,
+      "watch_date": "2026-01-23",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/frankenstein-2025/",
+      "slug": "frankenstein-2025",
+      "viewing_url": "https://letterboxd.com/nilswhoo/film/frankenstein-2025/"
+    },
+    {
+      "title": "Marty Supreme",
+      "release_year": null,
+      "watch_date": "2026-01-23",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/marty-supreme/",
+      "slug": "marty-supreme",
+      "viewing_url": "https://letterboxd.com/nilswhoo/film/marty-supreme/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 15,
+    "oldest_watch": "2026-01-23",
+    "newest_watch": "2026-10-10",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

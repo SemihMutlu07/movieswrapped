@@ -1,0 +1,171 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "hakankerimpakca",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 617,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 9
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 9,
+    "unique_films": 9,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 8,
+    "average_rating": 3.62,
+    "busiest_month": "2026-05",
+    "first_watch": "2026-05-04",
+    "last_watch": "2026-06-11",
+    "top_rated": [
+      {
+        "title": "Send Help",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-05-04",
+        "film_url": "https://letterboxd.com/film/send-help/",
+        "poster_url": null
+      },
+      {
+        "title": "The Weary Hours of Two Lab Assistants",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-05-04",
+        "film_url": "https://letterboxd.com/film/the-weary-hours-of-two-lab-assistants/",
+        "poster_url": null
+      },
+      {
+        "title": "Zi",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-05-04",
+        "film_url": "https://letterboxd.com/film/zi-2026/",
+        "poster_url": null
+      },
+      {
+        "title": "Nuisance Bear",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-05-04",
+        "film_url": "https://letterboxd.com/film/nuisance-bear-2026/",
+        "poster_url": null
+      },
+      {
+        "title": "Bedford Park",
+        "release_year": null,
+        "rating": 3.5,
+        "watch_date": "2026-05-04",
+        "film_url": "https://letterboxd.com/film/bedford-park/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "Yellow Letters",
+      "release_year": null,
+      "watch_date": "2026-06-11",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/yellow-letters/",
+      "slug": "yellow-letters",
+      "viewing_url": "https://letterboxd.com/hakankerimpakca/film/yellow-letters/"
+    },
+    {
+      "title": "Rental Family",
+      "release_year": null,
+      "watch_date": "2026-05-04",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/rental-family-2025/",
+      "slug": "rental-family-2025",
+      "viewing_url": "https://letterboxd.com/hakankerimpakca/film/rental-family-2025/"
+    },
+    {
+      "title": "Send Help",
+      "release_year": null,
+      "watch_date": "2026-05-04",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/send-help/",
+      "slug": "send-help",
+      "viewing_url": "https://letterboxd.com/hakankerimpakca/film/send-help/"
+    },
+    {
+      "title": "Nuisance Bear",
+      "release_year": null,
+      "watch_date": "2026-05-04",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/nuisance-bear-2026/",
+      "slug": "nuisance-bear-2026",
+      "viewing_url": "https://letterboxd.com/hakankerimpakca/film/nuisance-bear-2026/"
+    },
+    {
+      "title": "Bedford Park",
+      "release_year": null,
+      "watch_date": "2026-05-04",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/bedford-park/",
+      "slug": "bedford-park",
+      "viewing_url": "https://letterboxd.com/hakankerimpakca/film/bedford-park/"
+    },
+    {
+      "title": "Zi",
+      "release_year": null,
+      "watch_date": "2026-05-04",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/zi-2026/",
+      "slug": "zi-2026",
+      "viewing_url": "https://letterboxd.com/hakankerimpakca/film/zi-2026/"
+    },
+    {
+      "title": "The Weary Hours of Two Lab Assistants",
+      "release_year": null,
+      "watch_date": "2026-05-04",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-weary-hours-of-two-lab-assistants/",
+      "slug": "the-weary-hours-of-two-lab-assistants",
+      "viewing_url": "https://letterboxd.com/hakankerimpakca/film/the-weary-hours-of-two-lab-assistants/"
+    },
+    {
+      "title": "Sultana",
+      "release_year": null,
+      "watch_date": "2026-05-04",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sultana-2026/",
+      "slug": "sultana-2026",
+      "viewing_url": "https://letterboxd.com/hakankerimpakca/film/sultana-2026/"
+    },
+    {
+      "title": "The Farm",
+      "release_year": null,
+      "watch_date": "2026-05-04",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-farm-2026/",
+      "slug": "the-farm-2026",
+      "viewing_url": "https://letterboxd.com/hakankerimpakca/film/the-farm-2026/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 9,
+    "oldest_watch": "2026-05-04",
+    "newest_watch": "2026-06-11",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

@@ -1,0 +1,331 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "asb66",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 618,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 25
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 25,
+    "unique_films": 25,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 11,
+    "average_rating": 3.0,
+    "busiest_month": "2026-03",
+    "first_watch": "2026-01-03",
+    "last_watch": "2026-11-22",
+    "top_rated": [
+      {
+        "title": "WALL·E",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-08-13",
+        "film_url": "https://letterboxd.com/film/walle/",
+        "poster_url": null
+      },
+      {
+        "title": "Betty Blue",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-01-30",
+        "film_url": "https://letterboxd.com/film/betty-blue/",
+        "poster_url": null
+      },
+      {
+        "title": "Museum of Innocence",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-02-18",
+        "film_url": "https://letterboxd.com/film/museum-of-innocence/",
+        "poster_url": null
+      },
+      {
+        "title": "CMXXIV",
+        "release_year": null,
+        "rating": 3.0,
+        "watch_date": "2026-01-03",
+        "film_url": "https://letterboxd.com/film/cmxxiv/",
+        "poster_url": null
+      },
+      {
+        "title": "Flashdance",
+        "release_year": null,
+        "rating": 3.0,
+        "watch_date": "2026-02-01",
+        "film_url": "https://letterboxd.com/film/flashdance/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "[REC]",
+      "release_year": null,
+      "watch_date": "2026-11-22",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/rec/",
+      "slug": "rec",
+      "viewing_url": "https://letterboxd.com/asb66/film/rec/"
+    },
+    {
+      "title": "Sweet November",
+      "release_year": null,
+      "watch_date": "2026-11-09",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sweet-november/",
+      "slug": "sweet-november",
+      "viewing_url": "https://letterboxd.com/asb66/film/sweet-november/"
+    },
+    {
+      "title": "Spirited Away",
+      "release_year": null,
+      "watch_date": "2026-10-27",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/spirited-away/",
+      "slug": "spirited-away",
+      "viewing_url": "https://letterboxd.com/asb66/film/spirited-away/"
+    },
+    {
+      "title": "The Working Class Goes to Heaven",
+      "release_year": null,
+      "watch_date": "2026-09-30",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-working-class-goes-to-heaven/",
+      "slug": "the-working-class-goes-to-heaven",
+      "viewing_url": "https://letterboxd.com/asb66/film/the-working-class-goes-to-heaven/"
+    },
+    {
+      "title": "Michael",
+      "release_year": null,
+      "watch_date": "2026-09-28",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/michael-2026/",
+      "slug": "michael-2026",
+      "viewing_url": "https://letterboxd.com/asb66/film/michael-2026/"
+    },
+    {
+      "title": "Irreversible",
+      "release_year": null,
+      "watch_date": "2026-09-26",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/irreversible/",
+      "slug": "irreversible",
+      "viewing_url": "https://letterboxd.com/asb66/film/irreversible/"
+    },
+    {
+      "title": "The Sixth Sense",
+      "release_year": null,
+      "watch_date": "2026-09-08",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-sixth-sense/",
+      "slug": "the-sixth-sense",
+      "viewing_url": "https://letterboxd.com/asb66/film/the-sixth-sense/"
+    },
+    {
+      "title": "Thrash",
+      "release_year": null,
+      "watch_date": "2026-09-08",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/thrash-2026/",
+      "slug": "thrash-2026",
+      "viewing_url": "https://letterboxd.com/asb66/film/thrash-2026/"
+    },
+    {
+      "title": "In the Family",
+      "release_year": null,
+      "watch_date": "2026-08-13",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/in-the-family-2017/",
+      "slug": "in-the-family-2017",
+      "viewing_url": "https://letterboxd.com/asb66/film/in-the-family-2017/"
+    },
+    {
+      "title": "D.I.S.C.O.",
+      "release_year": null,
+      "watch_date": "2026-08-13",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/disco-2026/",
+      "slug": "disco-2026",
+      "viewing_url": "https://letterboxd.com/asb66/film/disco-2026/"
+    },
+    {
+      "title": "WALL·E",
+      "release_year": null,
+      "watch_date": "2026-08-13",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/walle/",
+      "slug": "walle",
+      "viewing_url": "https://letterboxd.com/asb66/film/walle/"
+    },
+    {
+      "title": "Obsession",
+      "release_year": null,
+      "watch_date": "2026-07-30",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/obsession-2025/",
+      "slug": "obsession-2025",
+      "viewing_url": "https://letterboxd.com/asb66/film/obsession-2025/"
+    },
+    {
+      "title": "Climax",
+      "release_year": null,
+      "watch_date": "2026-04-09",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/climax-2018/",
+      "slug": "climax-2018",
+      "viewing_url": "https://letterboxd.com/asb66/film/climax-2018/"
+    },
+    {
+      "title": "Child's Play",
+      "release_year": null,
+      "watch_date": "2026-04-08",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/childs-play/",
+      "slug": "childs-play",
+      "viewing_url": "https://letterboxd.com/asb66/film/childs-play/"
+    },
+    {
+      "title": "Mad Max: Fury Road",
+      "release_year": null,
+      "watch_date": "2026-03-14",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/mad-max-fury-road/",
+      "slug": "mad-max-fury-road",
+      "viewing_url": "https://letterboxd.com/asb66/film/mad-max-fury-road/"
+    },
+    {
+      "title": "La La Land",
+      "release_year": null,
+      "watch_date": "2026-03-14",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/la-la-land/",
+      "slug": "la-la-land",
+      "viewing_url": "https://letterboxd.com/asb66/film/la-la-land/"
+    },
+    {
+      "title": "If I Had Legs I'd Kick You",
+      "release_year": null,
+      "watch_date": "2026-03-13",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/if-i-had-legs-id-kick-you/",
+      "slug": "if-i-had-legs-id-kick-you",
+      "viewing_url": "https://letterboxd.com/asb66/film/if-i-had-legs-id-kick-you/"
+    },
+    {
+      "title": "An American in Paris",
+      "release_year": null,
+      "watch_date": "2026-03-08",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/an-american-in-paris/",
+      "slug": "an-american-in-paris",
+      "viewing_url": "https://letterboxd.com/asb66/film/an-american-in-paris/"
+    },
+    {
+      "title": "G.O.R.A.",
+      "release_year": null,
+      "watch_date": "2026-03-06",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/gora/",
+      "slug": "gora",
+      "viewing_url": "https://letterboxd.com/asb66/film/gora/"
+    },
+    {
+      "title": "Block C",
+      "release_year": null,
+      "watch_date": "2026-02-22",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/block-c/",
+      "slug": "block-c",
+      "viewing_url": "https://letterboxd.com/asb66/film/block-c/"
+    },
+    {
+      "title": "The Magician",
+      "release_year": null,
+      "watch_date": "2026-02-21",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-magician-2006/",
+      "slug": "the-magician-2006",
+      "viewing_url": "https://letterboxd.com/asb66/film/the-magician-2006/"
+    },
+    {
+      "title": "Museum of Innocence",
+      "release_year": null,
+      "watch_date": "2026-02-18",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/museum-of-innocence/",
+      "slug": "museum-of-innocence",
+      "viewing_url": "https://letterboxd.com/asb66/film/museum-of-innocence/"
+    },
+    {
+      "title": "Flashdance",
+      "release_year": null,
+      "watch_date": "2026-02-01",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/flashdance/",
+      "slug": "flashdance",
+      "viewing_url": "https://letterboxd.com/asb66/film/flashdance/"
+    },
+    {
+      "title": "Betty Blue",
+      "release_year": null,
+      "watch_date": "2026-01-30",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/betty-blue/",
+      "slug": "betty-blue",
+      "viewing_url": "https://letterboxd.com/asb66/film/betty-blue/"
+    },
+    {
+      "title": "CMXXIV",
+      "release_year": null,
+      "watch_date": "2026-01-03",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/cmxxiv/",
+      "slug": "cmxxiv",
+      "viewing_url": "https://letterboxd.com/asb66/film/cmxxiv/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 25,
+    "oldest_watch": "2026-01-03",
+    "newest_watch": "2026-11-22",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

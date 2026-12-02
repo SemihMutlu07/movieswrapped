@@ -1,0 +1,171 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "miskomen",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 914,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 9
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 9,
+    "unique_films": 9,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 8,
+    "average_rating": 4.19,
+    "busiest_month": "2026-07",
+    "first_watch": "2026-03-14",
+    "last_watch": "2026-08-04",
+    "top_rated": [
+      {
+        "title": "Society of the Snow",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-08-04",
+        "film_url": "https://letterboxd.com/film/society-of-the-snow/",
+        "poster_url": null
+      },
+      {
+        "title": "La La Land",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-07-24",
+        "film_url": "https://letterboxd.com/film/la-la-land/",
+        "poster_url": null
+      },
+      {
+        "title": "The Fall",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-07-28",
+        "film_url": "https://letterboxd.com/film/the-fall/",
+        "poster_url": null
+      },
+      {
+        "title": "Before Sunrise",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-08-02",
+        "film_url": "https://letterboxd.com/film/before-sunrise/",
+        "poster_url": null
+      },
+      {
+        "title": "Lilya 4-ever",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-07-25",
+        "film_url": "https://letterboxd.com/film/lilya-4-ever/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "Society of the Snow",
+      "release_year": null,
+      "watch_date": "2026-08-04",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/society-of-the-snow/",
+      "slug": "society-of-the-snow",
+      "viewing_url": "https://letterboxd.com/miskomen/film/society-of-the-snow/"
+    },
+    {
+      "title": "Before Sunrise",
+      "release_year": null,
+      "watch_date": "2026-08-02",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/before-sunrise/",
+      "slug": "before-sunrise",
+      "viewing_url": "https://letterboxd.com/miskomen/film/before-sunrise/"
+    },
+    {
+      "title": "The Fall",
+      "release_year": null,
+      "watch_date": "2026-07-28",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-fall/",
+      "slug": "the-fall",
+      "viewing_url": "https://letterboxd.com/miskomen/film/the-fall/"
+    },
+    {
+      "title": "Lilya 4-ever",
+      "release_year": null,
+      "watch_date": "2026-07-25",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/lilya-4-ever/",
+      "slug": "lilya-4-ever",
+      "viewing_url": "https://letterboxd.com/miskomen/film/lilya-4-ever/"
+    },
+    {
+      "title": "La La Land",
+      "release_year": null,
+      "watch_date": "2026-07-24",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/la-la-land/",
+      "slug": "la-la-land",
+      "viewing_url": "https://letterboxd.com/miskomen/film/la-la-land/"
+    },
+    {
+      "title": "The 400 Blows",
+      "release_year": null,
+      "watch_date": "2026-07-18",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-400-blows/",
+      "slug": "the-400-blows",
+      "viewing_url": "https://letterboxd.com/miskomen/film/the-400-blows/"
+    },
+    {
+      "title": "The Grand Budapest Hotel",
+      "release_year": null,
+      "watch_date": "2026-05-03",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-grand-budapest-hotel/",
+      "slug": "the-grand-budapest-hotel",
+      "viewing_url": "https://letterboxd.com/miskomen/film/the-grand-budapest-hotel/"
+    },
+    {
+      "title": "The Shawshank Redemption",
+      "release_year": null,
+      "watch_date": "2026-04-30",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-shawshank-redemption/",
+      "slug": "the-shawshank-redemption",
+      "viewing_url": "https://letterboxd.com/miskomen/film/the-shawshank-redemption/"
+    },
+    {
+      "title": "One Piece Fan Letter",
+      "release_year": null,
+      "watch_date": "2026-03-14",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/one-piece-fan-letter/",
+      "slug": "one-piece-fan-letter",
+      "viewing_url": "https://letterboxd.com/miskomen/film/one-piece-fan-letter/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 9,
+    "oldest_watch": "2026-03-14",
+    "newest_watch": "2026-08-04",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

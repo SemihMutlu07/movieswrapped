@@ -1,0 +1,77 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "zgezkan",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 1302,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 2
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 2,
+    "unique_films": 2,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 2,
+    "average_rating": 4.75,
+    "busiest_month": "2026-01",
+    "first_watch": "2026-01-14",
+    "last_watch": "2026-01-19",
+    "top_rated": [
+      {
+        "title": "10DANCE",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-01-19",
+        "film_url": "https://letterboxd.com/film/10dance/",
+        "poster_url": null
+      },
+      {
+        "title": "Sorry, Baby",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-01-14",
+        "film_url": "https://letterboxd.com/film/sorry-baby-2025/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "10DANCE",
+      "release_year": null,
+      "watch_date": "2026-01-19",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/10dance/",
+      "slug": "10dance",
+      "viewing_url": "https://letterboxd.com/zgezkan/film/10dance/"
+    },
+    {
+      "title": "Sorry, Baby",
+      "release_year": null,
+      "watch_date": "2026-01-14",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sorry-baby-2025/",
+      "slug": "sorry-baby-2025",
+      "viewing_url": "https://letterboxd.com/zgezkan/film/sorry-baby-2025/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 2,
+    "oldest_watch": "2026-01-14",
+    "newest_watch": "2026-01-19",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

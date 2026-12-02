@@ -1,0 +1,331 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "selimozdemir07",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 631,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 25
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 25,
+    "unique_films": 24,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 24,
+    "average_rating": 3.81,
+    "busiest_month": "2026-02",
+    "first_watch": "2026-01-23",
+    "last_watch": "2026-10-26",
+    "top_rated": [
+      {
+        "title": "Hamnet",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-02-07",
+        "film_url": "https://letterboxd.com/film/hamnet/",
+        "poster_url": null
+      },
+      {
+        "title": "Arrival",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-09-01",
+        "film_url": "https://letterboxd.com/film/arrival-2016/",
+        "poster_url": null
+      },
+      {
+        "title": "Deniz Göktaş: Ölü Deniz",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-06-26",
+        "film_url": "https://letterboxd.com/film/deniz-goktas-olu-deniz/",
+        "poster_url": null
+      },
+      {
+        "title": "Marty Supreme",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-02-13",
+        "film_url": "https://letterboxd.com/film/marty-supreme/",
+        "poster_url": null
+      },
+      {
+        "title": "Project Hail Mary",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-04-22",
+        "film_url": "https://letterboxd.com/film/project-hail-mary/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "The Royal Tenenbaums",
+      "release_year": null,
+      "watch_date": "2026-10-26",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-royal-tenenbaums/",
+      "slug": "the-royal-tenenbaums",
+      "viewing_url": "https://letterboxd.com/selimozdemir07/film/the-royal-tenenbaums/"
+    },
+    {
+      "title": "14 Peaks: Nothing Is Impossible",
+      "release_year": null,
+      "watch_date": "2026-09-02",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/14-peaks-nothing-is-impossible/",
+      "slug": "14-peaks-nothing-is-impossible",
+      "viewing_url": "https://letterboxd.com/selimozdemir07/film/14-peaks-nothing-is-impossible/"
+    },
+    {
+      "title": "Grand Theft Auto VI: An Extended Look",
+      "release_year": null,
+      "watch_date": "2026-09-02",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/grand-theft-auto-vi-an-extended-look/",
+      "slug": "grand-theft-auto-vi-an-extended-look",
+      "viewing_url": "https://letterboxd.com/selimozdemir07/film/grand-theft-auto-vi-an-extended-look/"
+    },
+    {
+      "title": "Novak Djokovic: The Wolf in Winter",
+      "release_year": null,
+      "watch_date": "2026-09-02",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/novak-djokovic-the-wolf-in-winter/",
+      "slug": "novak-djokovic-the-wolf-in-winter",
+      "viewing_url": "https://letterboxd.com/selimozdemir07/film/novak-djokovic-the-wolf-in-winter/"
+    },
+    {
+      "title": "Arrival",
+      "release_year": null,
+      "watch_date": "2026-09-01",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/arrival-2016/",
+      "slug": "arrival-2016",
+      "viewing_url": "https://letterboxd.com/selimozdemir07/film/arrival-2016/"
+    },
+    {
+      "title": "The Odyssey",
+      "release_year": null,
+      "watch_date": "2026-08-26",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+      "slug": "the-odyssey-2026",
+      "viewing_url": "https://letterboxd.com/selimozdemir07/film/the-odyssey-2026/1/"
+    },
+    {
+      "title": "Spider-Man: Brand New Day",
+      "release_year": null,
+      "watch_date": "2026-08-22",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/spider-man-brand-new-day/",
+      "slug": "spider-man-brand-new-day",
+      "viewing_url": "https://letterboxd.com/selimozdemir07/film/spider-man-brand-new-day/"
+    },
+    {
+      "title": "Casino Royale",
+      "release_year": null,
+      "watch_date": "2026-08-22",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/casino-royale-2006/",
+      "slug": "casino-royale-2006",
+      "viewing_url": "https://letterboxd.com/selimozdemir07/film/casino-royale-2006/"
+    },
+    {
+      "title": "Sirāt",
+      "release_year": null,
+      "watch_date": "2026-08-07",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sirat-2025/",
+      "slug": "sirat-2025",
+      "viewing_url": "https://letterboxd.com/selimozdemir07/film/sirat-2025/"
+    },
+    {
+      "title": "The Menu",
+      "release_year": null,
+      "watch_date": "2026-08-06",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-menu-2022/",
+      "slug": "the-menu-2022",
+      "viewing_url": "https://letterboxd.com/selimozdemir07/film/the-menu-2022/"
+    },
+    {
+      "title": "The Odyssey",
+      "release_year": null,
+      "watch_date": "2026-07-18",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+      "slug": "the-odyssey-2026",
+      "viewing_url": "https://letterboxd.com/selimozdemir07/film/the-odyssey-2026/"
+    },
+    {
+      "title": "Soyut Dışavurumcu Bir Dostluğun Anatomisi Veyahut Yan Yana",
+      "release_year": null,
+      "watch_date": "2026-07-18",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/soyut-dsavurumcu-bir-dostlugun-anatomisi/",
+      "slug": "soyut-dsavurumcu-bir-dostlugun-anatomisi",
+      "viewing_url": "https://letterboxd.com/selimozdemir07/film/soyut-dsavurumcu-bir-dostlugun-anatomisi/"
+    },
+    {
+      "title": "Deniz Göktaş: Ölü Deniz",
+      "release_year": null,
+      "watch_date": "2026-06-26",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/deniz-goktas-olu-deniz/",
+      "slug": "deniz-goktas-olu-deniz",
+      "viewing_url": "https://letterboxd.com/selimozdemir07/film/deniz-goktas-olu-deniz/"
+    },
+    {
+      "title": "Obsession",
+      "release_year": null,
+      "watch_date": "2026-06-17",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/obsession-2025/",
+      "slug": "obsession-2025",
+      "viewing_url": "https://letterboxd.com/selimozdemir07/film/obsession-2025/"
+    },
+    {
+      "title": "Project Hail Mary",
+      "release_year": null,
+      "watch_date": "2026-04-22",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/project-hail-mary/",
+      "slug": "project-hail-mary",
+      "viewing_url": "https://letterboxd.com/selimozdemir07/film/project-hail-mary/"
+    },
+    {
+      "title": "Mamma Mia!",
+      "release_year": null,
+      "watch_date": "2026-03-05",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/mamma-mia/",
+      "slug": "mamma-mia",
+      "viewing_url": "https://letterboxd.com/selimozdemir07/film/mamma-mia/"
+    },
+    {
+      "title": "Amadeus",
+      "release_year": null,
+      "watch_date": "2026-02-14",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/amadeus/",
+      "slug": "amadeus",
+      "viewing_url": "https://letterboxd.com/selimozdemir07/film/amadeus/"
+    },
+    {
+      "title": "Marty Supreme",
+      "release_year": null,
+      "watch_date": "2026-02-13",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/marty-supreme/",
+      "slug": "marty-supreme",
+      "viewing_url": "https://letterboxd.com/selimozdemir07/film/marty-supreme/"
+    },
+    {
+      "title": "Frankenstein",
+      "release_year": null,
+      "watch_date": "2026-02-10",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/frankenstein-2025/",
+      "slug": "frankenstein-2025",
+      "viewing_url": "https://letterboxd.com/selimozdemir07/film/frankenstein-2025/"
+    },
+    {
+      "title": "Hamnet",
+      "release_year": null,
+      "watch_date": "2026-02-07",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hamnet/",
+      "slug": "hamnet",
+      "viewing_url": "https://letterboxd.com/selimozdemir07/film/hamnet/"
+    },
+    {
+      "title": "The Favourite",
+      "release_year": null,
+      "watch_date": "2026-02-06",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-favourite/",
+      "slug": "the-favourite",
+      "viewing_url": "https://letterboxd.com/selimozdemir07/film/the-favourite/"
+    },
+    {
+      "title": "The Brutalist",
+      "release_year": null,
+      "watch_date": "2026-02-02",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-brutalist/",
+      "slug": "the-brutalist",
+      "viewing_url": "https://letterboxd.com/selimozdemir07/film/the-brutalist/"
+    },
+    {
+      "title": "One Battle After Another",
+      "release_year": null,
+      "watch_date": "2026-02-01",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/one-battle-after-another/",
+      "slug": "one-battle-after-another",
+      "viewing_url": "https://letterboxd.com/selimozdemir07/film/one-battle-after-another/"
+    },
+    {
+      "title": "Nosferatu",
+      "release_year": null,
+      "watch_date": "2026-01-23",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/nosferatu-2024/",
+      "slug": "nosferatu-2024",
+      "viewing_url": "https://letterboxd.com/selimozdemir07/film/nosferatu-2024/"
+    },
+    {
+      "title": "Sinners",
+      "release_year": null,
+      "watch_date": "2026-01-23",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sinners-2025/",
+      "slug": "sinners-2025",
+      "viewing_url": "https://letterboxd.com/selimozdemir07/film/sinners-2025/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 25,
+    "oldest_watch": "2026-01-23",
+    "newest_watch": "2026-10-26",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

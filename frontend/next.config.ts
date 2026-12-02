@@ -28,6 +28,8 @@ const nextConfig: NextConfig = {
     // Note: rewrites are ignored with output: 'export'. 
     // They are kept here for local development if not using export.
     return [
+      { source: '/u/:username', destination: '/en/year?u=:username' },
+      { source: '/tr/u/:username', destination: '/tr/year?u=:username' },
       { source: '/tmdb-proxy/:path*',    destination: `${apiBase.replace(/\/$/, '')}/tmdb-proxy/:path*` },
       { source: '/ingest/array/:path*', destination: 'https://us-assets.i.posthog.com/array/:path*' },
       { source: '/ingest/:path*',        destination: 'https://us.i.posthog.com/:path*' },

@@ -1,0 +1,191 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "ahmetoq",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 734,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 11
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 11,
+    "unique_films": 11,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 8,
+    "average_rating": 3.69,
+    "busiest_month": "2026-06",
+    "first_watch": "2026-01-27",
+    "last_watch": "2026-10-07",
+    "top_rated": [
+      {
+        "title": "Biutiful",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-05-18",
+        "film_url": "https://letterboxd.com/film/biutiful/",
+        "poster_url": null
+      },
+      {
+        "title": "Lilya 4-ever",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-06-20",
+        "film_url": "https://letterboxd.com/film/lilya-4-ever/",
+        "poster_url": null
+      },
+      {
+        "title": "Love",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-10-07",
+        "film_url": "https://letterboxd.com/film/love-2015/",
+        "poster_url": null
+      },
+      {
+        "title": "Jaws",
+        "release_year": null,
+        "rating": 3.5,
+        "watch_date": "2026-07-29",
+        "film_url": "https://letterboxd.com/film/jaws/",
+        "poster_url": null
+      },
+      {
+        "title": "Sinners",
+        "release_year": null,
+        "rating": 3.5,
+        "watch_date": "2026-01-27",
+        "film_url": "https://letterboxd.com/film/sinners-2025/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "Love",
+      "release_year": null,
+      "watch_date": "2026-10-07",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/love-2015/",
+      "slug": "love-2015",
+      "viewing_url": "https://letterboxd.com/ahmetoq/film/love-2015/"
+    },
+    {
+      "title": "Jaws",
+      "release_year": null,
+      "watch_date": "2026-07-29",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/jaws/",
+      "slug": "jaws",
+      "viewing_url": "https://letterboxd.com/ahmetoq/film/jaws/"
+    },
+    {
+      "title": "Deniz Göktaş: Ölü Deniz",
+      "release_year": null,
+      "watch_date": "2026-06-26",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/deniz-goktas-olu-deniz/",
+      "slug": "deniz-goktas-olu-deniz",
+      "viewing_url": "https://letterboxd.com/ahmetoq/film/deniz-goktas-olu-deniz/"
+    },
+    {
+      "title": "Lilya 4-ever",
+      "release_year": null,
+      "watch_date": "2026-06-20",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/lilya-4-ever/",
+      "slug": "lilya-4-ever",
+      "viewing_url": "https://letterboxd.com/ahmetoq/film/lilya-4-ever/"
+    },
+    {
+      "title": "The Fabulous Time Machine",
+      "release_year": null,
+      "watch_date": "2026-06-03",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-fabulous-time-machine/",
+      "slug": "the-fabulous-time-machine",
+      "viewing_url": "https://letterboxd.com/ahmetoq/film/the-fabulous-time-machine/"
+    },
+    {
+      "title": "Biutiful",
+      "release_year": null,
+      "watch_date": "2026-05-18",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/biutiful/",
+      "slug": "biutiful",
+      "viewing_url": "https://letterboxd.com/ahmetoq/film/biutiful/"
+    },
+    {
+      "title": "The Menu",
+      "release_year": null,
+      "watch_date": "2026-05-12",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-menu-2022/",
+      "slug": "the-menu-2022",
+      "viewing_url": "https://letterboxd.com/ahmetoq/film/the-menu-2022/"
+    },
+    {
+      "title": "Esirgenenler",
+      "release_year": null,
+      "watch_date": "2026-03-28",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/esirgenenler/",
+      "slug": "esirgenenler",
+      "viewing_url": "https://letterboxd.com/ahmetoq/film/esirgenenler/"
+    },
+    {
+      "title": "Hamnet",
+      "release_year": null,
+      "watch_date": "2026-02-25",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hamnet/",
+      "slug": "hamnet",
+      "viewing_url": "https://letterboxd.com/ahmetoq/film/hamnet/"
+    },
+    {
+      "title": "Wuthering Heights",
+      "release_year": null,
+      "watch_date": "2026-02-18",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/wuthering-heights-2026/",
+      "slug": "wuthering-heights-2026",
+      "viewing_url": "https://letterboxd.com/ahmetoq/film/wuthering-heights-2026/"
+    },
+    {
+      "title": "Sinners",
+      "release_year": null,
+      "watch_date": "2026-01-27",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sinners-2025/",
+      "slug": "sinners-2025",
+      "viewing_url": "https://letterboxd.com/ahmetoq/film/sinners-2025/1/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 11,
+    "oldest_watch": "2026-01-27",
+    "newest_watch": "2026-10-07",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

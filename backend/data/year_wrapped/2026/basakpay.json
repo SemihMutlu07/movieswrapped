@@ -1,0 +1,621 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "basakpay",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 1370,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 54
+    }
+  ],
+  "page_count": 2,
+  "stats": {
+    "entry_count": 54,
+    "unique_films": 54,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 52,
+    "average_rating": 3.48,
+    "busiest_month": "2026-09",
+    "first_watch": "2026-01-17",
+    "last_watch": "2026-11-26",
+    "top_rated": [
+      {
+        "title": "Black Swan",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-07-01",
+        "film_url": "https://letterboxd.com/film/black-swan/",
+        "poster_url": null
+      },
+      {
+        "title": "Blue Valentine",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-01-17",
+        "film_url": "https://letterboxd.com/film/blue-valentine/",
+        "poster_url": null
+      },
+      {
+        "title": "Coraline",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-11-19",
+        "film_url": "https://letterboxd.com/film/coraline/",
+        "poster_url": null
+      },
+      {
+        "title": "Hamnet",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-02-15",
+        "film_url": "https://letterboxd.com/film/hamnet/",
+        "poster_url": null
+      },
+      {
+        "title": "Parasite",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-02-06",
+        "film_url": "https://letterboxd.com/film/parasite-2019/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "Good Will Hunting",
+      "release_year": null,
+      "watch_date": "2026-11-26",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/good-will-hunting/",
+      "slug": "good-will-hunting",
+      "viewing_url": "https://letterboxd.com/basakpay/film/good-will-hunting/"
+    },
+    {
+      "title": "The Martian",
+      "release_year": null,
+      "watch_date": "2026-11-19",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-martian/",
+      "slug": "the-martian",
+      "viewing_url": "https://letterboxd.com/basakpay/film/the-martian/"
+    },
+    {
+      "title": "Coraline",
+      "release_year": null,
+      "watch_date": "2026-11-19",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/coraline/",
+      "slug": "coraline",
+      "viewing_url": "https://letterboxd.com/basakpay/film/coraline/"
+    },
+    {
+      "title": "The Nightmare Before Christmas",
+      "release_year": null,
+      "watch_date": "2026-10-27",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-nightmare-before-christmas/",
+      "slug": "the-nightmare-before-christmas",
+      "viewing_url": "https://letterboxd.com/basakpay/film/the-nightmare-before-christmas/"
+    },
+    {
+      "title": "Ice Age",
+      "release_year": null,
+      "watch_date": "2026-10-19",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/ice-age/",
+      "slug": "ice-age",
+      "viewing_url": "https://letterboxd.com/basakpay/film/ice-age/"
+    },
+    {
+      "title": "Other Mommy",
+      "release_year": null,
+      "watch_date": "2026-10-14",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/other-mommy/",
+      "slug": "other-mommy",
+      "viewing_url": "https://letterboxd.com/basakpay/film/other-mommy/"
+    },
+    {
+      "title": "Red Shoes and the Seven Dwarfs",
+      "release_year": null,
+      "watch_date": "2026-10-06",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/red-shoes-and-the-seven-dwarfs/",
+      "slug": "red-shoes-and-the-seven-dwarfs",
+      "viewing_url": "https://letterboxd.com/basakpay/film/red-shoes-and-the-seven-dwarfs/"
+    },
+    {
+      "title": "Weapons",
+      "release_year": null,
+      "watch_date": "2026-10-02",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/weapons-2025/",
+      "slug": "weapons-2025",
+      "viewing_url": "https://letterboxd.com/basakpay/film/weapons-2025/1/"
+    },
+    {
+      "title": "Nightcrawler",
+      "release_year": null,
+      "watch_date": "2026-10-01",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/nightcrawler/",
+      "slug": "nightcrawler",
+      "viewing_url": "https://letterboxd.com/basakpay/film/nightcrawler/"
+    },
+    {
+      "title": "Colony",
+      "release_year": null,
+      "watch_date": "2026-09-20",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/colony-2026/",
+      "slug": "colony-2026",
+      "viewing_url": "https://letterboxd.com/basakpay/film/colony-2026/"
+    },
+    {
+      "title": "Alvin and the Chipmunks",
+      "release_year": null,
+      "watch_date": "2026-09-19",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/alvin-and-the-chipmunks/",
+      "slug": "alvin-and-the-chipmunks",
+      "viewing_url": "https://letterboxd.com/basakpay/film/alvin-and-the-chipmunks/"
+    },
+    {
+      "title": "Creep",
+      "release_year": null,
+      "watch_date": "2026-09-18",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/creep-2014/",
+      "slug": "creep-2014",
+      "viewing_url": "https://letterboxd.com/basakpay/film/creep-2014/"
+    },
+    {
+      "title": "Project Hail Mary",
+      "release_year": null,
+      "watch_date": "2026-09-15",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/project-hail-mary/",
+      "slug": "project-hail-mary",
+      "viewing_url": "https://letterboxd.com/basakpay/film/project-hail-mary/"
+    },
+    {
+      "title": "Winx Club: The Secret of the Lost Kingdom",
+      "release_year": null,
+      "watch_date": "2026-09-11",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/winx-club-the-secret-of-the-lost-kingdom/",
+      "slug": "winx-club-the-secret-of-the-lost-kingdom",
+      "viewing_url": "https://letterboxd.com/basakpay/film/winx-club-the-secret-of-the-lost-kingdom/"
+    },
+    {
+      "title": "The Slumber Party Massacre",
+      "release_year": null,
+      "watch_date": "2026-09-06",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-slumber-party-massacre/",
+      "slug": "the-slumber-party-massacre",
+      "viewing_url": "https://letterboxd.com/basakpay/film/the-slumber-party-massacre/"
+    },
+    {
+      "title": "Lemonade",
+      "release_year": null,
+      "watch_date": "2026-09-06",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/lemonade-2015-1/",
+      "slug": "lemonade-2015-1",
+      "viewing_url": "https://letterboxd.com/basakpay/film/lemonade-2015-1/"
+    },
+    {
+      "title": "It",
+      "release_year": null,
+      "watch_date": "2026-09-05",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/it-2017/",
+      "slug": "it-2017",
+      "viewing_url": "https://letterboxd.com/basakpay/film/it-2017/"
+    },
+    {
+      "title": "Love Likes Coincidences",
+      "release_year": null,
+      "watch_date": "2026-09-04",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/love-likes-coincidences/",
+      "slug": "love-likes-coincidences",
+      "viewing_url": "https://letterboxd.com/basakpay/film/love-likes-coincidences/"
+    },
+    {
+      "title": "The Call",
+      "release_year": null,
+      "watch_date": "2026-09-03",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-call-2020-3/",
+      "slug": "the-call-2020-3",
+      "viewing_url": "https://letterboxd.com/basakpay/film/the-call-2020-3/"
+    },
+    {
+      "title": "Knives Out",
+      "release_year": null,
+      "watch_date": "2026-09-03",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/knives-out-2019/",
+      "slug": "knives-out-2019",
+      "viewing_url": "https://letterboxd.com/basakpay/film/knives-out-2019/"
+    },
+    {
+      "title": "Game Night",
+      "release_year": null,
+      "watch_date": "2026-08-30",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/game-night/",
+      "slug": "game-night",
+      "viewing_url": "https://letterboxd.com/basakpay/film/game-night/"
+    },
+    {
+      "title": "It's What's Inside",
+      "release_year": null,
+      "watch_date": "2026-08-28",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/its-whats-inside/",
+      "slug": "its-whats-inside",
+      "viewing_url": "https://letterboxd.com/basakpay/film/its-whats-inside/"
+    },
+    {
+      "title": "The Last House",
+      "release_year": null,
+      "watch_date": "2026-08-25",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-last-house-2026/",
+      "slug": "the-last-house-2026",
+      "viewing_url": "https://letterboxd.com/basakpay/film/the-last-house-2026/"
+    },
+    {
+      "title": "Zodiac",
+      "release_year": null,
+      "watch_date": "2026-08-11",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/zodiac/",
+      "slug": "zodiac",
+      "viewing_url": "https://letterboxd.com/basakpay/film/zodiac/"
+    },
+    {
+      "title": "Fresh",
+      "release_year": null,
+      "watch_date": "2026-08-10",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/fresh-2022/",
+      "slug": "fresh-2022",
+      "viewing_url": "https://letterboxd.com/basakpay/film/fresh-2022/"
+    },
+    {
+      "title": "Shutter Island",
+      "release_year": null,
+      "watch_date": "2026-08-08",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/shutter-island/",
+      "slug": "shutter-island",
+      "viewing_url": "https://letterboxd.com/basakpay/film/shutter-island/"
+    },
+    {
+      "title": "Spider-Man: Brand New Day",
+      "release_year": null,
+      "watch_date": "2026-08-05",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/spider-man-brand-new-day/",
+      "slug": "spider-man-brand-new-day",
+      "viewing_url": "https://letterboxd.com/basakpay/film/spider-man-brand-new-day/1/"
+    },
+    {
+      "title": "Leviticus",
+      "release_year": null,
+      "watch_date": "2026-08-04",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/leviticus-2026/",
+      "slug": "leviticus-2026",
+      "viewing_url": "https://letterboxd.com/basakpay/film/leviticus-2026/"
+    },
+    {
+      "title": "No Reservations",
+      "release_year": null,
+      "watch_date": "2026-07-28",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/no-reservations/",
+      "slug": "no-reservations",
+      "viewing_url": "https://letterboxd.com/basakpay/film/no-reservations/"
+    },
+    {
+      "title": "Friends with Benefits",
+      "release_year": null,
+      "watch_date": "2026-07-28",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/friends-with-benefits/",
+      "slug": "friends-with-benefits",
+      "viewing_url": "https://letterboxd.com/basakpay/film/friends-with-benefits/"
+    },
+    {
+      "title": "I Want to Eat Your Pancreas",
+      "release_year": null,
+      "watch_date": "2026-07-25",
+      "rating": 1.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/i-want-to-eat-your-pancreas/",
+      "slug": "i-want-to-eat-your-pancreas",
+      "viewing_url": "https://letterboxd.com/basakpay/film/i-want-to-eat-your-pancreas/"
+    },
+    {
+      "title": "Island: Wedding of the Zombies",
+      "release_year": null,
+      "watch_date": "2026-07-24",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/island-wedding-of-the-zombies/",
+      "slug": "island-wedding-of-the-zombies",
+      "viewing_url": "https://letterboxd.com/basakpay/film/island-wedding-of-the-zombies/"
+    },
+    {
+      "title": "Madagascar",
+      "release_year": null,
+      "watch_date": "2026-07-21",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/madagascar/",
+      "slug": "madagascar",
+      "viewing_url": "https://letterboxd.com/basakpay/film/madagascar/"
+    },
+    {
+      "title": "No Hard Feelings",
+      "release_year": null,
+      "watch_date": "2026-07-13",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/no-hard-feelings-2023/",
+      "slug": "no-hard-feelings-2023",
+      "viewing_url": "https://letterboxd.com/basakpay/film/no-hard-feelings-2023/"
+    },
+    {
+      "title": "Babygirl",
+      "release_year": null,
+      "watch_date": "2026-07-03",
+      "rating": 1.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/babygirl-2024/",
+      "slug": "babygirl-2024",
+      "viewing_url": "https://letterboxd.com/basakpay/film/babygirl-2024/"
+    },
+    {
+      "title": "Delibal",
+      "release_year": null,
+      "watch_date": "2026-07-02",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/delibal/",
+      "slug": "delibal",
+      "viewing_url": "https://letterboxd.com/basakpay/film/delibal/1/"
+    },
+    {
+      "title": "Black Swan",
+      "release_year": null,
+      "watch_date": "2026-07-01",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/black-swan/",
+      "slug": "black-swan",
+      "viewing_url": "https://letterboxd.com/basakpay/film/black-swan/"
+    },
+    {
+      "title": "Michael",
+      "release_year": null,
+      "watch_date": "2026-07-01",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/michael-2026/",
+      "slug": "michael-2026",
+      "viewing_url": "https://letterboxd.com/basakpay/film/michael-2026/"
+    },
+    {
+      "title": "Pretty Lethal",
+      "release_year": null,
+      "watch_date": "2026-06-04",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/pretty-lethal/",
+      "slug": "pretty-lethal",
+      "viewing_url": "https://letterboxd.com/basakpay/film/pretty-lethal/"
+    },
+    {
+      "title": "Obsession",
+      "release_year": null,
+      "watch_date": "2026-05-28",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/obsession-2025/",
+      "slug": "obsession-2025",
+      "viewing_url": "https://letterboxd.com/basakpay/film/obsession-2025/"
+    },
+    {
+      "title": "Bride Squad 2",
+      "release_year": null,
+      "watch_date": "2026-04-10",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/bride-squad-2/",
+      "slug": "bride-squad-2",
+      "viewing_url": "https://letterboxd.com/basakpay/film/bride-squad-2/"
+    },
+    {
+      "title": "Marty Supreme",
+      "release_year": null,
+      "watch_date": "2026-03-08",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/marty-supreme/",
+      "slug": "marty-supreme",
+      "viewing_url": "https://letterboxd.com/basakpay/film/marty-supreme/"
+    },
+    {
+      "title": "Scream 7",
+      "release_year": null,
+      "watch_date": "2026-03-02",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/scream-7/",
+      "slug": "scream-7",
+      "viewing_url": "https://letterboxd.com/basakpay/film/scream-7/"
+    },
+    {
+      "title": "Abominable",
+      "release_year": null,
+      "watch_date": "2026-02-15",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/abominable-2019/",
+      "slug": "abominable-2019",
+      "viewing_url": "https://letterboxd.com/basakpay/film/abominable-2019/"
+    },
+    {
+      "title": "Hamnet",
+      "release_year": null,
+      "watch_date": "2026-02-15",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hamnet/",
+      "slug": "hamnet",
+      "viewing_url": "https://letterboxd.com/basakpay/film/hamnet/"
+    },
+    {
+      "title": "Valentine's Day",
+      "release_year": null,
+      "watch_date": "2026-02-08",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/valentines-day/",
+      "slug": "valentines-day",
+      "viewing_url": "https://letterboxd.com/basakpay/film/valentines-day/"
+    },
+    {
+      "title": "Parasite",
+      "release_year": null,
+      "watch_date": "2026-02-06",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/parasite-2019/",
+      "slug": "parasite-2019",
+      "viewing_url": "https://letterboxd.com/basakpay/film/parasite-2019/"
+    },
+    {
+      "title": "Even If This Love Disappears Tonight",
+      "release_year": null,
+      "watch_date": "2026-02-05",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/even-if-this-love-disappears-tonight/",
+      "slug": "even-if-this-love-disappears-tonight",
+      "viewing_url": "https://letterboxd.com/basakpay/film/even-if-this-love-disappears-tonight/"
+    },
+    {
+      "title": "Train to Busan",
+      "release_year": null,
+      "watch_date": "2026-02-04",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/train-to-busan/",
+      "slug": "train-to-busan",
+      "viewing_url": "https://letterboxd.com/basakpay/film/train-to-busan/"
+    },
+    {
+      "title": "The Silence of the Lambs",
+      "release_year": null,
+      "watch_date": "2026-02-04",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-silence-of-the-lambs/",
+      "slug": "the-silence-of-the-lambs",
+      "viewing_url": "https://letterboxd.com/basakpay/film/the-silence-of-the-lambs/"
+    },
+    {
+      "title": "Letters to Juliet",
+      "release_year": null,
+      "watch_date": "2026-02-04",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/letters-to-juliet/",
+      "slug": "letters-to-juliet",
+      "viewing_url": "https://letterboxd.com/basakpay/film/letters-to-juliet/"
+    },
+    {
+      "title": "Don't Worry Darling",
+      "release_year": null,
+      "watch_date": "2026-02-02",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dont-worry-darling/",
+      "slug": "dont-worry-darling",
+      "viewing_url": "https://letterboxd.com/basakpay/film/dont-worry-darling/"
+    },
+    {
+      "title": "Dear X",
+      "release_year": null,
+      "watch_date": "2026-01-30",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dear-x/",
+      "slug": "dear-x",
+      "viewing_url": "https://letterboxd.com/basakpay/film/dear-x/"
+    },
+    {
+      "title": "Blue Valentine",
+      "release_year": null,
+      "watch_date": "2026-01-17",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/blue-valentine/",
+      "slug": "blue-valentine",
+      "viewing_url": "https://letterboxd.com/basakpay/film/blue-valentine/1/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 54,
+    "oldest_watch": "2026-01-17",
+    "newest_watch": "2026-11-26",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

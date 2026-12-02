@@ -1,0 +1,251 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "dialmformuse",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 627,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 17
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 17,
+    "unique_films": 16,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 10,
+    "average_rating": 4.2,
+    "busiest_month": "2026-01",
+    "first_watch": "2026-01-04",
+    "last_watch": "2026-11-22",
+    "top_rated": [
+      {
+        "title": "At Eternity's Gate",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-08-27",
+        "film_url": "https://letterboxd.com/film/at-eternitys-gate/",
+        "poster_url": null
+      },
+      {
+        "title": "Boogie Nights",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-06-14",
+        "film_url": "https://letterboxd.com/film/boogie-nights/",
+        "poster_url": null
+      },
+      {
+        "title": "When Harry Met Sally...",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-01-17",
+        "film_url": "https://letterboxd.com/film/when-harry-met-sally/",
+        "poster_url": null
+      },
+      {
+        "title": "Autumn Sonata",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-02-25",
+        "film_url": "https://letterboxd.com/film/autumn-sonata/",
+        "poster_url": null
+      },
+      {
+        "title": "Ivy",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-02-20",
+        "film_url": "https://letterboxd.com/film/ivy-2015/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "What Remains",
+      "release_year": null,
+      "watch_date": "2026-11-22",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/what-remains-2026-3/",
+      "slug": "what-remains-2026-3",
+      "viewing_url": "https://letterboxd.com/dialmformuse/film/what-remains-2026-3/"
+    },
+    {
+      "title": "The Last Knit",
+      "release_year": null,
+      "watch_date": "2026-09-19",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-last-knit/",
+      "slug": "the-last-knit",
+      "viewing_url": "https://letterboxd.com/dialmformuse/film/the-last-knit/"
+    },
+    {
+      "title": "At Eternity's Gate",
+      "release_year": null,
+      "watch_date": "2026-08-27",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/at-eternitys-gate/",
+      "slug": "at-eternitys-gate",
+      "viewing_url": "https://letterboxd.com/dialmformuse/film/at-eternitys-gate/"
+    },
+    {
+      "title": "Persona",
+      "release_year": null,
+      "watch_date": "2026-08-23",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/persona/",
+      "slug": "persona",
+      "viewing_url": "https://letterboxd.com/dialmformuse/film/persona/1/"
+    },
+    {
+      "title": "The Odyssey",
+      "release_year": null,
+      "watch_date": "2026-07-30",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+      "slug": "the-odyssey-2026",
+      "viewing_url": "https://letterboxd.com/dialmformuse/film/the-odyssey-2026/"
+    },
+    {
+      "title": "The Invite",
+      "release_year": null,
+      "watch_date": "2026-07-05",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-invite-2026/",
+      "slug": "the-invite-2026",
+      "viewing_url": "https://letterboxd.com/dialmformuse/film/the-invite-2026/"
+    },
+    {
+      "title": "The Last Viking",
+      "release_year": null,
+      "watch_date": "2026-06-29",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-last-viking-2025/",
+      "slug": "the-last-viking-2025",
+      "viewing_url": "https://letterboxd.com/dialmformuse/film/the-last-viking-2025/"
+    },
+    {
+      "title": "Nino",
+      "release_year": null,
+      "watch_date": "2026-06-22",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/nino-2025/",
+      "slug": "nino-2025",
+      "viewing_url": "https://letterboxd.com/dialmformuse/film/nino-2025/"
+    },
+    {
+      "title": "Boogie Nights",
+      "release_year": null,
+      "watch_date": "2026-06-14",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/boogie-nights/",
+      "slug": "boogie-nights",
+      "viewing_url": "https://letterboxd.com/dialmformuse/film/boogie-nights/1/"
+    },
+    {
+      "title": "Hamnet",
+      "release_year": null,
+      "watch_date": "2026-03-06",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hamnet/",
+      "slug": "hamnet",
+      "viewing_url": "https://letterboxd.com/dialmformuse/film/hamnet/1/"
+    },
+    {
+      "title": "Autumn Sonata",
+      "release_year": null,
+      "watch_date": "2026-02-25",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/autumn-sonata/",
+      "slug": "autumn-sonata",
+      "viewing_url": "https://letterboxd.com/dialmformuse/film/autumn-sonata/1/"
+    },
+    {
+      "title": "Ivy",
+      "release_year": null,
+      "watch_date": "2026-02-20",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/ivy-2015/",
+      "slug": "ivy-2015",
+      "viewing_url": "https://letterboxd.com/dialmformuse/film/ivy-2015/"
+    },
+    {
+      "title": "Eraserhead",
+      "release_year": null,
+      "watch_date": "2026-01-28",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/eraserhead/",
+      "slug": "eraserhead",
+      "viewing_url": "https://letterboxd.com/dialmformuse/film/eraserhead/1/"
+    },
+    {
+      "title": "When Harry Met Sally...",
+      "release_year": null,
+      "watch_date": "2026-01-17",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/when-harry-met-sally/",
+      "slug": "when-harry-met-sally",
+      "viewing_url": "https://letterboxd.com/dialmformuse/film/when-harry-met-sally/"
+    },
+    {
+      "title": "Shrek 2",
+      "release_year": null,
+      "watch_date": "2026-01-10",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/shrek-2/",
+      "slug": "shrek-2",
+      "viewing_url": "https://letterboxd.com/dialmformuse/film/shrek-2/"
+    },
+    {
+      "title": "Shrek",
+      "release_year": null,
+      "watch_date": "2026-01-10",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/shrek/",
+      "slug": "shrek",
+      "viewing_url": "https://letterboxd.com/dialmformuse/film/shrek/"
+    },
+    {
+      "title": "Hamnet",
+      "release_year": null,
+      "watch_date": "2026-01-04",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hamnet/",
+      "slug": "hamnet",
+      "viewing_url": "https://letterboxd.com/dialmformuse/film/hamnet/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 17,
+    "oldest_watch": "2026-01-04",
+    "newest_watch": "2026-11-22",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

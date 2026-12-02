@@ -29,6 +29,15 @@ export function storyPath(username: string | null | undefined, locale?: Locale):
   return withLocale(isValidRouteUsername(clean) ? `/story?u=${encodeURIComponent(clean)}` : '/story', locale);
 }
 
+export function yearPath(username: string | null | undefined, locale?: Locale): string {
+  const clean = cleanRouteUsername(username);
+  return withLocale(isValidRouteUsername(clean) ? `/year?u=${encodeURIComponent(clean)}` : '/year', locale);
+}
+
+export function shareUsernamePath(username: string): string {
+  return `/u/${cleanRouteUsername(username)}`;
+}
+
 export function readResultUsernameFromLocation(): string {
   if (typeof window === 'undefined') return '';
   const match = window.location.pathname.match(/^\/(?:en\/|tr\/)?results\/([^/?#]+)/);

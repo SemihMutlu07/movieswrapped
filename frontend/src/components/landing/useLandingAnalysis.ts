@@ -12,12 +12,11 @@ import {
   fileLooksLikeZip,
   isLetterboxdExportFilename,
   parseLetterboxdUsername,
-  scrapeProfile,
   testBackend,
   type ScrapeProgress,
 } from '@/lib/api';
 import { needsZipFallback, normalizeError, type NormalizedError } from '@/lib/errors';
-import { storyPath } from '@/lib/routes';
+import { storyPath, yearPath } from '@/lib/routes';
 import { persistStats } from '@/lib/stats-storage';
 import {
   buildSummaryForPersistence,
@@ -447,135 +446,9 @@ export function useLandingAnalysis({
       return;
     }
 
-    lastActionRef.current = 'scrape';
     setError(null);
-    analysisGeneration.current += 1;
-    const generation = analysisGeneration.current;
-    abortRef.current?.abort();
-    const controller = new AbortController();
-    abortRef.current = controller;
-    const stillCurrent = () => generation === analysisGeneration.current && !controller.signal.aborted;
-
-    const sessionId = ensureSessionId();
-    setActiveScrapeUsername(username);
-    setIsScraping(true);
-    setScrapeProgress(null);
-    setScrapeResultReady(false);
-
-    trackEvent('analyze_started', { method: 'scrape', analysis_period: 'lifetime' });
-    trackEvent('scrape_started', { method: 'scrape' });
-    const destination = storyPath(username, locale);
-    storyDestinationRef.current = destination;
-    router.prefetch(destination);
-
-    const hasPersistenceConsent = getConsent() === 'accept';
-    let analysisRun: { id: string } | null = null;
-    let startedAt = 0;
-
-    try {
-      if (hasPersistenceConsent) {
-        try {
-          const runId = crypto?.randomUUID?.();
-          analysisRun = await startAnalysis({ id: runId, session_id: sessionId, username });
-        } catch {
-          /* analytics failure is non-fatal */
-        }
-      }
-
-      if (!stillCurrent()) return;
-      startedAt = performance.now();
-      const result = await scrapeProfile(username, 'lifetime', controller.signal, (p) => {
-        if (stillCurrent()) {
-          setScrapeProgress(p);
-        }
-      });
-      const durationMs = performance.now() - startedAt;
-      if (!stillCurrent()) return;
-
-      const returnedUsername = result.stats.scraped_username?.trim().toLowerCase();
-      if (returnedUsername && returnedUsername !== username) {
-        throw new Error(`Username mismatch: requested @${username}, got @${returnedUsername}`);
-      }
-
-      setUsername(username);
-      const { dropped } = persistStats(result.stats);
-      if (dropped.length > 0) {
-        trackEvent('stats_storage_degraded', {
-          dropped_count: dropped.length,
-          dropped_fields: dropped.join(','),
-        });
-      }
-
-      trackEvent('scrape_done', {
-        duration_ms: Math.round(durationMs),
-        films: Number(result.stats.scraped_film_count ?? result.stats.total_films ?? 0),
-        diary: Number(result.stats.scraped_diary_count ?? 0),
-        queue_wait_ms: Number(result.queue_wait_ms ?? 0),
-        method: 'scrape',
-      });
-      trackConsentedEvent('analyze_succeeded', {
-        total_films: result.stats.total_films,
-        duration_ms: Math.round(durationMs),
-        method: 'scrape',
-      });
-      trackFilmStats({
-        total_films: result.stats.total_films,
-        total_countries: result.stats.total_countries,
-        average_rating: result.stats.average_rating,
-      });
-
-      if (analysisRun) {
-        void (async () => {
-          try {
-            await finishAnalysis({
-              id: analysisRun.id,
-              ok: true,
-              task_id: result.task_id ?? null,
-              summary: buildSummaryForPersistence(result.stats as Record<string, unknown>),
-            });
-            await upsertUserSession({
-              session_id: sessionId,
-              username,
-              consent: 'accept',
-              film_count: result.stats.total_films || null,
-              favorite_genre: result.stats.favorite_genre?.name || null,
-            });
-          } catch {
-            /* analytics failure is non-fatal */
-          }
-        })();
-      }
-
-      if (!stillCurrent()) return;
-      setScrapeResultReady(true);
-    } catch (err) {
-      if (!stillCurrent() || (err instanceof DOMException && err.name === 'AbortError') || (err instanceof Error && err.name === 'AbortError')) {
-        return;
-      }
-      console.error('[scrape] analysis failed:', err);
-      const normalized = normalizeError(err);
-      if (analysisRun) {
-        try {
-          await finishAnalysis({
-            id: analysisRun.id,
-            ok: false,
-            error_message: normalized.message,
-            error_code: normalized.reason,
-          });
-        } catch {
-          /* silent */
-        }
-      }
-      trackEvent('scrape_failed', { reason: normalized.reason, method: 'scrape' });
-      trackEvent('analyze_failed', {
-        reason: normalized.reason,
-        duration_ms: startedAt > 0 ? Math.round(performance.now() - startedAt) : 0,
-        method: 'scrape',
-      });
-      setError(normalized);
-      setIsScraping(false);
-      setActiveScrapeUsername('');
-    }
+    trackEvent('analyze_started', { method: 'year_diary', year: 2026 });
+    router.push(yearPath(username, locale));
   }, [locale, router, usernameInput]);
 
   const handleStoryReady = useCallback(() => {

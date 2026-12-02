@@ -1,0 +1,135 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "nehirneyir",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 575,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 7
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 7,
+    "unique_films": 7,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 3,
+    "average_rating": 4.5,
+    "busiest_month": "2026-08",
+    "first_watch": "2026-06-27",
+    "last_watch": "2026-10-14",
+    "top_rated": [
+      {
+        "title": "Inside Out 2",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-09-07",
+        "film_url": "https://letterboxd.com/film/inside-out-2-2024/",
+        "poster_url": null
+      },
+      {
+        "title": "Niu Lai",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-08-25",
+        "film_url": "https://letterboxd.com/film/niu-lai/",
+        "poster_url": null
+      },
+      {
+        "title": "Recep Ivedik",
+        "release_year": null,
+        "rating": 3.5,
+        "watch_date": "2026-10-03",
+        "film_url": "https://letterboxd.com/film/recep-ivedik/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "Recep Ivedik 2",
+      "release_year": null,
+      "watch_date": "2026-10-14",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/recep-ivedik-2/",
+      "slug": "recep-ivedik-2",
+      "viewing_url": "https://letterboxd.com/nehirneyir/film/recep-ivedik-2/"
+    },
+    {
+      "title": "Recep Ivedik",
+      "release_year": null,
+      "watch_date": "2026-10-03",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/recep-ivedik/",
+      "slug": "recep-ivedik",
+      "viewing_url": "https://letterboxd.com/nehirneyir/film/recep-ivedik/"
+    },
+    {
+      "title": "Dunkirk",
+      "release_year": null,
+      "watch_date": "2026-09-07",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dunkirk-2017/",
+      "slug": "dunkirk-2017",
+      "viewing_url": "https://letterboxd.com/nehirneyir/film/dunkirk-2017/"
+    },
+    {
+      "title": "Inside Out 2",
+      "release_year": null,
+      "watch_date": "2026-09-07",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/inside-out-2-2024/",
+      "slug": "inside-out-2-2024",
+      "viewing_url": "https://letterboxd.com/nehirneyir/film/inside-out-2-2024/"
+    },
+    {
+      "title": "Niu Lai",
+      "release_year": null,
+      "watch_date": "2026-08-25",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/niu-lai/",
+      "slug": "niu-lai",
+      "viewing_url": "https://letterboxd.com/nehirneyir/film/niu-lai/"
+    },
+    {
+      "title": "In the Family",
+      "release_year": null,
+      "watch_date": "2026-08-07",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/in-the-family-2017/",
+      "slug": "in-the-family-2017",
+      "viewing_url": "https://letterboxd.com/nehirneyir/film/in-the-family-2017/"
+    },
+    {
+      "title": "Obsession",
+      "release_year": null,
+      "watch_date": "2026-06-27",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/obsession-2025/",
+      "slug": "obsession-2025",
+      "viewing_url": "https://letterboxd.com/nehirneyir/film/obsession-2025/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 7,
+    "oldest_watch": "2026-06-27",
+    "newest_watch": "2026-10-14",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

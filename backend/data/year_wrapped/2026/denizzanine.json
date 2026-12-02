@@ -1,0 +1,311 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "denizzanine",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 848,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 23
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 23,
+    "unique_films": 23,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 21,
+    "average_rating": 3.93,
+    "busiest_month": "2026-01",
+    "first_watch": "2026-01-03",
+    "last_watch": "2026-11-02",
+    "top_rated": [
+      {
+        "title": "Neon Genesis Evangelion",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-01-14",
+        "film_url": "https://letterboxd.com/film/neon-genesis-evangelion/",
+        "poster_url": null
+      },
+      {
+        "title": "Neon Genesis Evangelion: The End of Evangelion",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-01-14",
+        "film_url": "https://letterboxd.com/film/neon-genesis-evangelion-the-end-of-evangelion/",
+        "poster_url": null
+      },
+      {
+        "title": "Project Hail Mary",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-04-29",
+        "film_url": "https://letterboxd.com/film/project-hail-mary/",
+        "poster_url": null
+      },
+      {
+        "title": "Scream",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-10-30",
+        "film_url": "https://letterboxd.com/film/scream/",
+        "poster_url": null
+      },
+      {
+        "title": "The Odyssey",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-07-25",
+        "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "Primetime",
+      "release_year": null,
+      "watch_date": "2026-11-02",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/primetime-2026/",
+      "slug": "primetime-2026",
+      "viewing_url": "https://letterboxd.com/denizzanine/film/primetime-2026/"
+    },
+    {
+      "title": "Scream",
+      "release_year": null,
+      "watch_date": "2026-10-30",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/scream/",
+      "slug": "scream",
+      "viewing_url": "https://letterboxd.com/denizzanine/film/scream/"
+    },
+    {
+      "title": "Clayface",
+      "release_year": null,
+      "watch_date": "2026-10-28",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/clayface/",
+      "slug": "clayface",
+      "viewing_url": "https://letterboxd.com/denizzanine/film/clayface/"
+    },
+    {
+      "title": "Resident Evil",
+      "release_year": null,
+      "watch_date": "2026-09-19",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/resident-evil-2026/",
+      "slug": "resident-evil-2026",
+      "viewing_url": "https://letterboxd.com/denizzanine/film/resident-evil-2026/"
+    },
+    {
+      "title": "Dune: Part Two",
+      "release_year": null,
+      "watch_date": "2026-09-07",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dune-part-two/",
+      "slug": "dune-part-two",
+      "viewing_url": "https://letterboxd.com/denizzanine/film/dune-part-two/"
+    },
+    {
+      "title": "Dune",
+      "release_year": null,
+      "watch_date": "2026-09-06",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dune-2021/",
+      "slug": "dune-2021",
+      "viewing_url": "https://letterboxd.com/denizzanine/film/dune-2021/"
+    },
+    {
+      "title": "Ken Park",
+      "release_year": null,
+      "watch_date": "2026-09-05",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/ken-park/",
+      "slug": "ken-park",
+      "viewing_url": "https://letterboxd.com/denizzanine/film/ken-park/"
+    },
+    {
+      "title": "Obsession",
+      "release_year": null,
+      "watch_date": "2026-08-23",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/obsession-2025/",
+      "slug": "obsession-2025",
+      "viewing_url": "https://letterboxd.com/denizzanine/film/obsession-2025/"
+    },
+    {
+      "title": "Spider-Man: Brand New Day",
+      "release_year": null,
+      "watch_date": "2026-08-08",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/spider-man-brand-new-day/",
+      "slug": "spider-man-brand-new-day",
+      "viewing_url": "https://letterboxd.com/denizzanine/film/spider-man-brand-new-day/"
+    },
+    {
+      "title": "The Odyssey",
+      "release_year": null,
+      "watch_date": "2026-07-25",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+      "slug": "the-odyssey-2026",
+      "viewing_url": "https://letterboxd.com/denizzanine/film/the-odyssey-2026/"
+    },
+    {
+      "title": "Backrooms",
+      "release_year": null,
+      "watch_date": "2026-06-04",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/backrooms-2026/",
+      "slug": "backrooms-2026",
+      "viewing_url": "https://letterboxd.com/denizzanine/film/backrooms-2026/"
+    },
+    {
+      "title": "The Drama",
+      "release_year": null,
+      "watch_date": "2026-05-20",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-drama/",
+      "slug": "the-drama",
+      "viewing_url": "https://letterboxd.com/denizzanine/film/the-drama/"
+    },
+    {
+      "title": "Project Hail Mary",
+      "release_year": null,
+      "watch_date": "2026-04-29",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/project-hail-mary/",
+      "slug": "project-hail-mary",
+      "viewing_url": "https://letterboxd.com/denizzanine/film/project-hail-mary/"
+    },
+    {
+      "title": "The Man Who Sleeps",
+      "release_year": null,
+      "watch_date": "2026-02-06",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-man-who-sleeps/",
+      "slug": "the-man-who-sleeps",
+      "viewing_url": "https://letterboxd.com/denizzanine/film/the-man-who-sleeps/"
+    },
+    {
+      "title": "Cléo from 5 to 7",
+      "release_year": null,
+      "watch_date": "2026-02-02",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/cleo-from-5-to-7/",
+      "slug": "cleo-from-5-to-7",
+      "viewing_url": "https://letterboxd.com/denizzanine/film/cleo-from-5-to-7/"
+    },
+    {
+      "title": "The Lighthouse",
+      "release_year": null,
+      "watch_date": "2026-01-27",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-lighthouse-2019/",
+      "slug": "the-lighthouse-2019",
+      "viewing_url": "https://letterboxd.com/denizzanine/film/the-lighthouse-2019/"
+    },
+    {
+      "title": "Neon Genesis Evangelion: The End of Evangelion",
+      "release_year": null,
+      "watch_date": "2026-01-14",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/neon-genesis-evangelion-the-end-of-evangelion/",
+      "slug": "neon-genesis-evangelion-the-end-of-evangelion",
+      "viewing_url": "https://letterboxd.com/denizzanine/film/neon-genesis-evangelion-the-end-of-evangelion/"
+    },
+    {
+      "title": "Neon Genesis Evangelion",
+      "release_year": null,
+      "watch_date": "2026-01-14",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/neon-genesis-evangelion/",
+      "slug": "neon-genesis-evangelion",
+      "viewing_url": "https://letterboxd.com/denizzanine/film/neon-genesis-evangelion/"
+    },
+    {
+      "title": "The Conformist",
+      "release_year": null,
+      "watch_date": "2026-01-14",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-conformist/",
+      "slug": "the-conformist",
+      "viewing_url": "https://letterboxd.com/denizzanine/film/the-conformist/"
+    },
+    {
+      "title": "Together",
+      "release_year": null,
+      "watch_date": "2026-01-10",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/together-2025/",
+      "slug": "together-2025",
+      "viewing_url": "https://letterboxd.com/denizzanine/film/together-2025/"
+    },
+    {
+      "title": "Wake Up Dead Man",
+      "release_year": null,
+      "watch_date": "2026-01-07",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/wake-up-dead-man/",
+      "slug": "wake-up-dead-man",
+      "viewing_url": "https://letterboxd.com/denizzanine/film/wake-up-dead-man/"
+    },
+    {
+      "title": "Marty Supreme",
+      "release_year": null,
+      "watch_date": "2026-01-06",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/marty-supreme/",
+      "slug": "marty-supreme",
+      "viewing_url": "https://letterboxd.com/denizzanine/film/marty-supreme/"
+    },
+    {
+      "title": "Bugonia",
+      "release_year": null,
+      "watch_date": "2026-01-03",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/bugonia/",
+      "slug": "bugonia",
+      "viewing_url": "https://letterboxd.com/denizzanine/film/bugonia/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 23,
+    "oldest_watch": "2026-01-03",
+    "newest_watch": "2026-11-02",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

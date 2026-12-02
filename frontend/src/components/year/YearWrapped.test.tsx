@@ -1,0 +1,204 @@
+import { render, screen, waitFor } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { I18nProvider } from '@/i18n/I18nProvider';
+import YearWrapped from './YearWrapped';
+
+const fetchYearWrapped = vi.hoisted(() => vi.fn());
+
+vi.mock('@/lib/api', () => ({
+  fetchYearWrapped,
+}));
+
+describe('YearWrapped', () => {
+  beforeEach(() => {
+    fetchYearWrapped.mockReset();
+  });
+
+  it('shows diary stats from the fetched payload', async () => {
+    fetchYearWrapped.mockResolvedValue({
+      ok: true,
+      cached: false,
+      username: 'semihmutsuz',
+      year: 2026,
+      fetch_ms: 840,
+      page_count: 2,
+      stats: {
+        entry_count: 3,
+        rewatch_count: 1,
+        average_rating: 4.5,
+        busiest_month: '2026-03',
+        top_rated: [{ title: 'Heat', rating: 5, watch_date: '2026-01-02', film_url: 'https://letterboxd.com/film/heat/' }],
+      },
+      entries: [],
+    });
+
+    render(
+      <I18nProvider locale="en">
+        <YearWrapped locale="en" initialUsername="semihmutsuz" />
+      </I18nProvider>,
+    );
+
+    expect(screen.getByRole('status')).toHaveTextContent(/reading your 2026 diary/i);
+    const heading = await screen.findByRole('heading', { name: /diary entries/i });
+    expect(heading).toHaveTextContent('3');
+    expect(heading).toHaveTextContent('@semihmutsuz');
+    expect(screen.getByText('Heat')).toBeInTheDocument();
+    expect(screen.getByText('4.5')).toBeInTheDocument();
+    expect(screen.getByText('2026-03')).toBeInTheDocument();
+    expect(fetchYearWrapped.mock.calls[0][0]).toBe('semihmutsuz');
+    expect(fetchYearWrapped.mock.calls[0][1].aborted).toBe(false);
+  });
+
+  it('shows an empty diary without inventing films', async () => {
+    fetchYearWrapped.mockResolvedValue({
+      ok: true,
+      username: 'quiet',
+      year: 2026,
+      stats: { entry_count: 0, top_rated: [] },
+    });
+    render(
+      <I18nProvider locale="en">
+        <YearWrapped locale="en" initialUsername="quiet" />
+      </I18nProvider>,
+    );
+    expect(await screen.findByText(/no 2026 diary entries/i)).toBeInTheDocument();
+    expect(screen.queryByText('Heat')).not.toBeInTheDocument();
+  });
+
+  it('shows a Cloudflare block with the server evidence', async () => {
+    const error = new Error('blocked') as Error & { code: string; evidence: unknown };
+    error.code = 'scrape_blocked';
+    error.evidence = {
+      blocked: [{
+        url: 'https://letterboxd.com/semihmutsuz/diary/films/for/2026/',
+        http_status: 403,
+        cf_ray: 'abc123-CMH',
+        cf_mitigated: 'challenge',
+        page_title: 'Just a moment...',
+        fetcher: 'curl_cffi:safari',
+      }],
+    };
+    fetchYearWrapped.mockRejectedValue(error);
+
+    render(
+      <I18nProvider locale="en">
+        <YearWrapped locale="en" initialUsername="semihmutsuz" />
+      </I18nProvider>,
+    );
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(/letterboxd blocked this server/i);
+    expect(screen.getByText(/abc123-CMH/)).toBeInTheDocument();
+    expect(screen.getByText(/Just a moment/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /upload a zip instead/i })).toHaveAttribute('href', '/en');
+    await waitFor(() => expect(screen.queryByRole('status')).not.toBeInTheDocument());
+  });
+
+  it('shows a partial RSS note and the ZIP fallback', async () => {
+    fetchYearWrapped.mockResolvedValue({
+      ok: true,
+      username: 'semihmutsuz',
+      year: 2026,
+      source: 'rss',
+      fetch_ms: 220,
+      coverage: { partial: true, oldest_watch: '2026-08-09', newest_watch: '2026-11-29', feed_items: 54 },
+      stats: {
+        entry_count: 50,
+        rewatch_count: 6,
+        average_rating: 3.6,
+        busiest_month: '2026-11',
+        top_rated: [],
+      },
+    });
+    render(
+      <I18nProvider locale="en">
+        <YearWrapped locale="en" initialUsername="semihmutsuz" />
+      </I18nProvider>,
+    );
+    expect(await screen.findByRole('note')).toHaveTextContent(/latest 50 diary entries/i);
+    expect(screen.getByRole('note')).toHaveTextContent('2026-08-09');
+    expect(screen.getByRole('link', { name: /upload a zip instead/i })).toHaveAttribute('href', '/en');
+  });
+
+  it('labels a prepared full diary without the RSS note', async () => {
+    fetchYearWrapped.mockResolvedValue({
+      ok: true,
+      username: 'ada',
+      year: 2026,
+      source: 'diary_html',
+      stored: true,
+      fetch_ms: 0,
+      coverage: { partial: false, diary_entries: 2 },
+      stats: {
+        entry_count: 2,
+        rewatch_count: 0,
+        average_rating: 4,
+        busiest_month: '2026-01',
+        top_rated: [],
+      },
+    });
+    render(
+      <I18nProvider locale="en">
+        <YearWrapped locale="en" initialUsername="ada" />
+      </I18nProvider>,
+    );
+    expect(await screen.findByText(/prepared full 2026 diary/i)).toBeInTheDocument();
+    expect(screen.queryByRole('note')).not.toBeInTheDocument();
+  });
+
+  it('hides rewatch when the diary pages did not say', async () => {
+    fetchYearWrapped.mockResolvedValue({
+      ok: true,
+      username: 'semihmutsuz',
+      year: 2026,
+      source: 'diary_html',
+      stored: true,
+      stats: {
+        entry_count: 165,
+        rewatch_count: null,
+        rewatch_known: false,
+        average_rating: 3.12,
+        busiest_month: '2026-08',
+        top_rated: [],
+      },
+    });
+    render(
+      <I18nProvider locale="en">
+        <YearWrapped locale="en" initialUsername="semihmutsuz" />
+      </I18nProvider>,
+    );
+    expect(await screen.findByText('165')).toBeInTheDocument();
+    expect(screen.queryByText(/rewatches/i)).not.toBeInTheDocument();
+  });
+
+  it('explains a missing diary instead of showing a scrape error', async () => {
+    fetchYearWrapped.mockResolvedValue({
+      ok: true,
+      username: 'nobody',
+      year: 2026,
+      source: 'unavailable',
+      message: 'No prepared 2026 diary for @nobody, and the public RSS could not be read. Upload a Letterboxd ZIP for the full year.',
+      stats: { entry_count: 0, top_rated: [] },
+    });
+    render(
+      <I18nProvider locale="en">
+        <YearWrapped locale="en" initialUsername="nobody" />
+      </I18nProvider>,
+    );
+    expect(await screen.findByRole('note')).toHaveTextContent(/no prepared diary/i);
+    expect(screen.getByRole('note')).toHaveTextContent(/upload a letterboxd zip/i);
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
+  it('names an unknown username', async () => {
+    const error = new Error('missing') as Error & { code: string };
+    error.code = 'user_not_found';
+    fetchYearWrapped.mockRejectedValue(error);
+    render(
+      <I18nProvider locale="en">
+        <YearWrapped locale="en" initialUsername="not_a_person" />
+      </I18nProvider>,
+    );
+    expect(await screen.findByRole('alert')).toHaveTextContent(/username not found/i);
+  });
+});

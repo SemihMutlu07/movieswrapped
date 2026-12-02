@@ -1,0 +1,321 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "yelda_",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 651,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 24
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 24,
+    "unique_films": 24,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 23,
+    "average_rating": 2.8,
+    "busiest_month": "2026-06",
+    "first_watch": "2026-01-17",
+    "last_watch": "2026-10-19",
+    "top_rated": [
+      {
+        "title": "Return to Seoul",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-01-27",
+        "film_url": "https://letterboxd.com/film/return-to-seoul/",
+        "poster_url": null
+      },
+      {
+        "title": "Blue Valentine",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-09-12",
+        "film_url": "https://letterboxd.com/film/blue-valentine/",
+        "poster_url": null
+      },
+      {
+        "title": "Bugonia",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-01-17",
+        "film_url": "https://letterboxd.com/film/bugonia/",
+        "poster_url": null
+      },
+      {
+        "title": "Good Bye, Lenin!",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-01-19",
+        "film_url": "https://letterboxd.com/film/good-bye-lenin/",
+        "poster_url": null
+      },
+      {
+        "title": "Hysteria",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-06-23",
+        "film_url": "https://letterboxd.com/film/hysteria-2025-1/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "The Housemaid",
+      "release_year": null,
+      "watch_date": "2026-10-19",
+      "rating": 0.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-housemaid-2025/",
+      "slug": "the-housemaid-2025",
+      "viewing_url": "https://letterboxd.com/yelda_/film/the-housemaid-2025/"
+    },
+    {
+      "title": "It Was Just an Accident",
+      "release_year": null,
+      "watch_date": "2026-10-08",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/it-was-just-an-accident/",
+      "slug": "it-was-just-an-accident",
+      "viewing_url": "https://letterboxd.com/yelda_/film/it-was-just-an-accident/"
+    },
+    {
+      "title": "Blue Valentine",
+      "release_year": null,
+      "watch_date": "2026-09-12",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/blue-valentine/",
+      "slug": "blue-valentine",
+      "viewing_url": "https://letterboxd.com/yelda_/film/blue-valentine/"
+    },
+    {
+      "title": "Cici",
+      "release_year": null,
+      "watch_date": "2026-08-18",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/cici-2022/",
+      "slug": "cici-2022",
+      "viewing_url": "https://letterboxd.com/yelda_/film/cici-2022/"
+    },
+    {
+      "title": "Oray",
+      "release_year": null,
+      "watch_date": "2026-06-30",
+      "rating": 1.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/oray/",
+      "slug": "oray",
+      "viewing_url": "https://letterboxd.com/yelda_/film/oray/"
+    },
+    {
+      "title": "Marty Supreme",
+      "release_year": null,
+      "watch_date": "2026-06-23",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/marty-supreme/",
+      "slug": "marty-supreme",
+      "viewing_url": "https://letterboxd.com/yelda_/film/marty-supreme/"
+    },
+    {
+      "title": "Mother Mary",
+      "release_year": null,
+      "watch_date": "2026-06-23",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/mother-mary-2026/",
+      "slug": "mother-mary-2026",
+      "viewing_url": "https://letterboxd.com/yelda_/film/mother-mary-2026/"
+    },
+    {
+      "title": "Sirāt",
+      "release_year": null,
+      "watch_date": "2026-06-23",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sirat-2025/",
+      "slug": "sirat-2025",
+      "viewing_url": "https://letterboxd.com/yelda_/film/sirat-2025/"
+    },
+    {
+      "title": "The Fall",
+      "release_year": null,
+      "watch_date": "2026-06-23",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-fall/",
+      "slug": "the-fall",
+      "viewing_url": "https://letterboxd.com/yelda_/film/the-fall/"
+    },
+    {
+      "title": "Dream Scenario",
+      "release_year": null,
+      "watch_date": "2026-06-23",
+      "rating": 1.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dream-scenario/",
+      "slug": "dream-scenario",
+      "viewing_url": "https://letterboxd.com/yelda_/film/dream-scenario/"
+    },
+    {
+      "title": "Women Talking",
+      "release_year": null,
+      "watch_date": "2026-06-23",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/women-talking/",
+      "slug": "women-talking",
+      "viewing_url": "https://letterboxd.com/yelda_/film/women-talking/"
+    },
+    {
+      "title": "We Need to Talk About Kevin",
+      "release_year": null,
+      "watch_date": "2026-06-23",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/we-need-to-talk-about-kevin/",
+      "slug": "we-need-to-talk-about-kevin",
+      "viewing_url": "https://letterboxd.com/yelda_/film/we-need-to-talk-about-kevin/"
+    },
+    {
+      "title": "Hysteria",
+      "release_year": null,
+      "watch_date": "2026-06-23",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hysteria-2025-1/",
+      "slug": "hysteria-2025-1",
+      "viewing_url": "https://letterboxd.com/yelda_/film/hysteria-2025-1/"
+    },
+    {
+      "title": "Taxi Driver",
+      "release_year": null,
+      "watch_date": "2026-05-26",
+      "rating": 0.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/taxi-driver/",
+      "slug": "taxi-driver",
+      "viewing_url": "https://letterboxd.com/yelda_/film/taxi-driver/"
+    },
+    {
+      "title": "Apollon by Day Athena by Night",
+      "release_year": null,
+      "watch_date": "2026-05-07",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/apollon-by-day-athena-by-night/",
+      "slug": "apollon-by-day-athena-by-night",
+      "viewing_url": "https://letterboxd.com/yelda_/film/apollon-by-day-athena-by-night/"
+    },
+    {
+      "title": "When Harry Met Sally...",
+      "release_year": null,
+      "watch_date": "2026-05-07",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/when-harry-met-sally/",
+      "slug": "when-harry-met-sally",
+      "viewing_url": "https://letterboxd.com/yelda_/film/when-harry-met-sally/"
+    },
+    {
+      "title": "Decalogue I",
+      "release_year": null,
+      "watch_date": "2026-04-09",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/decalogue-i/",
+      "slug": "decalogue-i",
+      "viewing_url": "https://letterboxd.com/yelda_/film/decalogue-i/"
+    },
+    {
+      "title": "Die My Love",
+      "release_year": null,
+      "watch_date": "2026-01-29",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/die-my-love/",
+      "slug": "die-my-love",
+      "viewing_url": "https://letterboxd.com/yelda_/film/die-my-love/"
+    },
+    {
+      "title": "Paris, Texas",
+      "release_year": null,
+      "watch_date": "2026-01-27",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/paris-texas/",
+      "slug": "paris-texas",
+      "viewing_url": "https://letterboxd.com/yelda_/film/paris-texas/"
+    },
+    {
+      "title": "Return to Seoul",
+      "release_year": null,
+      "watch_date": "2026-01-27",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/return-to-seoul/",
+      "slug": "return-to-seoul",
+      "viewing_url": "https://letterboxd.com/yelda_/film/return-to-seoul/1/"
+    },
+    {
+      "title": "Amrum",
+      "release_year": null,
+      "watch_date": "2026-01-27",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/amrum/",
+      "slug": "amrum",
+      "viewing_url": "https://letterboxd.com/yelda_/film/amrum/"
+    },
+    {
+      "title": "Sidewalls",
+      "release_year": null,
+      "watch_date": "2026-01-19",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sidewalls/",
+      "slug": "sidewalls",
+      "viewing_url": "https://letterboxd.com/yelda_/film/sidewalls/"
+    },
+    {
+      "title": "Good Bye, Lenin!",
+      "release_year": null,
+      "watch_date": "2026-01-19",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/good-bye-lenin/",
+      "slug": "good-bye-lenin",
+      "viewing_url": "https://letterboxd.com/yelda_/film/good-bye-lenin/"
+    },
+    {
+      "title": "Bugonia",
+      "release_year": null,
+      "watch_date": "2026-01-17",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/bugonia/",
+      "slug": "bugonia",
+      "viewing_url": "https://letterboxd.com/yelda_/film/bugonia/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 24,
+    "oldest_watch": "2026-01-17",
+    "newest_watch": "2026-10-19",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

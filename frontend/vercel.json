@@ -1,10 +1,15 @@
 {
-  "framework": "nextjs",
+  "framework": null,
+  "cleanUrls": true,
   "buildCommand": "npm run build",
-  "outputDirectory": ".next",
+  "outputDirectory": "out",
   "env": {
     "NEXT_PUBLIC_API_BASE": "https://your-backend.onrender.com"
   },
+  "rewrites": [
+    { "source": "/u/:username", "destination": "/en/year?u=:username" },
+    { "source": "/tr/u/:username", "destination": "/tr/year?u=:username" }
+  ],
   "headers": [
     {
       "source": "/(.*)",

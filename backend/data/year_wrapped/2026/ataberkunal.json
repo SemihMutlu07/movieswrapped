@@ -1,0 +1,621 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "ataberkunal",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 12186,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 54
+    }
+  ],
+  "page_count": 2,
+  "stats": {
+    "entry_count": 54,
+    "unique_films": 53,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 37,
+    "average_rating": 3.99,
+    "busiest_month": "2026-09",
+    "first_watch": "2026-01-08",
+    "last_watch": "2026-11-20",
+    "top_rated": [
+      {
+        "title": "Black Swan",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-08-15",
+        "film_url": "https://letterboxd.com/film/black-swan/",
+        "poster_url": null
+      },
+      {
+        "title": "City of God",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-02-28",
+        "film_url": "https://letterboxd.com/film/city-of-god/",
+        "poster_url": null
+      },
+      {
+        "title": "Deniz Göktaş: Ölü Deniz",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-06-30",
+        "film_url": "https://letterboxd.com/film/deniz-goktas-olu-deniz/",
+        "poster_url": null
+      },
+      {
+        "title": "The Grand Budapest Hotel",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-09-11",
+        "film_url": "https://letterboxd.com/film/the-grand-budapest-hotel/",
+        "poster_url": null
+      },
+      {
+        "title": "The Hunger Games: Catching Fire",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-08-16",
+        "film_url": "https://letterboxd.com/film/the-hunger-games-catching-fire/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "The Hunger Games: Sunrise on the Reaping",
+      "release_year": null,
+      "watch_date": "2026-11-20",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/",
+      "slug": "the-hunger-games-sunrise-on-the-reaping",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/the-hunger-games-sunrise-on-the-reaping/"
+    },
+    {
+      "title": "Challengers",
+      "release_year": null,
+      "watch_date": "2026-11-18",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/challengers/",
+      "slug": "challengers",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/challengers/"
+    },
+    {
+      "title": "Not Another Teen Movie",
+      "release_year": null,
+      "watch_date": "2026-11-15",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/not-another-teen-movie/",
+      "slug": "not-another-teen-movie",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/not-another-teen-movie/"
+    },
+    {
+      "title": "The Lord of the Rings: The Two Towers",
+      "release_year": null,
+      "watch_date": "2026-11-05",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-lord-of-the-rings-the-two-towers/",
+      "slug": "the-lord-of-the-rings-the-two-towers",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/the-lord-of-the-rings-the-two-towers/"
+    },
+    {
+      "title": "You Can See Everything",
+      "release_year": null,
+      "watch_date": "2026-11-01",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/you-can-see-everything/",
+      "slug": "you-can-see-everything",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/you-can-see-everything/"
+    },
+    {
+      "title": "Primetime",
+      "release_year": null,
+      "watch_date": "2026-10-28",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/primetime-2026/",
+      "slug": "primetime-2026",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/primetime-2026/"
+    },
+    {
+      "title": "Resident Evil",
+      "release_year": null,
+      "watch_date": "2026-10-25",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/resident-evil-2026/",
+      "slug": "resident-evil-2026",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/resident-evil-2026/"
+    },
+    {
+      "title": "The Lord of the Rings: The Fellowship of the Ring",
+      "release_year": null,
+      "watch_date": "2026-10-18",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-lord-of-the-rings-the-fellowship-of-the-ring/",
+      "slug": "the-lord-of-the-rings-the-fellowship-of-the-ring",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/the-lord-of-the-rings-the-fellowship-of-the-ring/"
+    },
+    {
+      "title": "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",
+      "release_year": null,
+      "watch_date": "2026-10-13",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-chronicles-of-narnia-the-lion-the-witch-and-the-wardrobe/",
+      "slug": "the-chronicles-of-narnia-the-lion-the-witch-and-the-wardrobe",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/the-chronicles-of-narnia-the-lion-the-witch-and-the-wardrobe/"
+    },
+    {
+      "title": "Fantastic Planet",
+      "release_year": null,
+      "watch_date": "2026-10-09",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/fantastic-planet/",
+      "slug": "fantastic-planet",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/fantastic-planet/"
+    },
+    {
+      "title": "Teenage Sex and Death at Camp Miasma",
+      "release_year": null,
+      "watch_date": "2026-10-04",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/teenage-sex-and-death-at-camp-miasma/",
+      "slug": "teenage-sex-and-death-at-camp-miasma",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/teenage-sex-and-death-at-camp-miasma/"
+    },
+    {
+      "title": "Harry Potter and the Deathly Hallows: Part 2",
+      "release_year": null,
+      "watch_date": "2026-09-27",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/harry-potter-and-the-deathly-hallows-part-2/",
+      "slug": "harry-potter-and-the-deathly-hallows-part-2",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/harry-potter-and-the-deathly-hallows-part-2/"
+    },
+    {
+      "title": "Harry Potter and the Deathly Hallows: Part 1",
+      "release_year": null,
+      "watch_date": "2026-09-26",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/harry-potter-and-the-deathly-hallows-part-1/",
+      "slug": "harry-potter-and-the-deathly-hallows-part-1",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/harry-potter-and-the-deathly-hallows-part-1/"
+    },
+    {
+      "title": "Harry Potter and the Half-Blood Prince",
+      "release_year": null,
+      "watch_date": "2026-09-20",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/harry-potter-and-the-half-blood-prince/",
+      "slug": "harry-potter-and-the-half-blood-prince",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/harry-potter-and-the-half-blood-prince/"
+    },
+    {
+      "title": "Harry Potter and the Order of the Phoenix",
+      "release_year": null,
+      "watch_date": "2026-09-19",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/harry-potter-and-the-order-of-the-phoenix/",
+      "slug": "harry-potter-and-the-order-of-the-phoenix",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/harry-potter-and-the-order-of-the-phoenix/"
+    },
+    {
+      "title": "The Twilight Saga: New Moon",
+      "release_year": null,
+      "watch_date": "2026-09-15",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-twilight-saga-new-moon/",
+      "slug": "the-twilight-saga-new-moon",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/the-twilight-saga-new-moon/"
+    },
+    {
+      "title": "Twilight",
+      "release_year": null,
+      "watch_date": "2026-09-15",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/twilight-2008/",
+      "slug": "twilight-2008",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/twilight-2008/"
+    },
+    {
+      "title": "The Grand Budapest Hotel",
+      "release_year": null,
+      "watch_date": "2026-09-11",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-grand-budapest-hotel/",
+      "slug": "the-grand-budapest-hotel",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/the-grand-budapest-hotel/"
+    },
+    {
+      "title": "Harry Potter and the Goblet of Fire",
+      "release_year": null,
+      "watch_date": "2026-09-11",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/harry-potter-and-the-goblet-of-fire/",
+      "slug": "harry-potter-and-the-goblet-of-fire",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/harry-potter-and-the-goblet-of-fire/"
+    },
+    {
+      "title": "Harry Potter and the Prisoner of Azkaban",
+      "release_year": null,
+      "watch_date": "2026-09-10",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/harry-potter-and-the-prisoner-of-azkaban/",
+      "slug": "harry-potter-and-the-prisoner-of-azkaban",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/harry-potter-and-the-prisoner-of-azkaban/"
+    },
+    {
+      "title": "Harry Potter and the Chamber of Secrets",
+      "release_year": null,
+      "watch_date": "2026-09-10",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/harry-potter-and-the-chamber-of-secrets/",
+      "slug": "harry-potter-and-the-chamber-of-secrets",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/harry-potter-and-the-chamber-of-secrets/"
+    },
+    {
+      "title": "Harry Potter and the Philosopher's Stone",
+      "release_year": null,
+      "watch_date": "2026-09-09",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/harry-potter-and-the-philosophers-stone/",
+      "slug": "harry-potter-and-the-philosophers-stone",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/harry-potter-and-the-philosophers-stone/"
+    },
+    {
+      "title": "The Invite",
+      "release_year": null,
+      "watch_date": "2026-08-21",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-invite-2026/",
+      "slug": "the-invite-2026",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/the-invite-2026/"
+    },
+    {
+      "title": "The Hunger Games: The Ballad of Songbirds & Snakes",
+      "release_year": null,
+      "watch_date": "2026-08-20",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-hunger-games-the-ballad-of-songbirds-snakes/",
+      "slug": "the-hunger-games-the-ballad-of-songbirds-snakes",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/the-hunger-games-the-ballad-of-songbirds-snakes/"
+    },
+    {
+      "title": "The Hunger Games: Mockingjay – Part 2",
+      "release_year": null,
+      "watch_date": "2026-08-18",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-hunger-games-mockingjay-part-2/",
+      "slug": "the-hunger-games-mockingjay-part-2",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/the-hunger-games-mockingjay-part-2/"
+    },
+    {
+      "title": "The Hunger Games: Mockingjay – Part 1",
+      "release_year": null,
+      "watch_date": "2026-08-17",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-hunger-games-mockingjay-part-1/",
+      "slug": "the-hunger-games-mockingjay-part-1",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/the-hunger-games-mockingjay-part-1/"
+    },
+    {
+      "title": "The Hunger Games: Catching Fire",
+      "release_year": null,
+      "watch_date": "2026-08-16",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-hunger-games-catching-fire/",
+      "slug": "the-hunger-games-catching-fire",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/the-hunger-games-catching-fire/"
+    },
+    {
+      "title": "Black Swan",
+      "release_year": null,
+      "watch_date": "2026-08-15",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/black-swan/",
+      "slug": "black-swan",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/black-swan/"
+    },
+    {
+      "title": "Before Sunrise",
+      "release_year": null,
+      "watch_date": "2026-07-26",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/before-sunrise/",
+      "slug": "before-sunrise",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/before-sunrise/"
+    },
+    {
+      "title": "The Odyssey",
+      "release_year": null,
+      "watch_date": "2026-07-17",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+      "slug": "the-odyssey-2026",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/the-odyssey-2026/"
+    },
+    {
+      "title": "Deniz Göktaş: Ölü Deniz",
+      "release_year": null,
+      "watch_date": "2026-06-30",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/deniz-goktas-olu-deniz/",
+      "slug": "deniz-goktas-olu-deniz",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/deniz-goktas-olu-deniz/1/"
+    },
+    {
+      "title": "Deniz Göktaş: Ölü Deniz",
+      "release_year": null,
+      "watch_date": "2026-06-28",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/deniz-goktas-olu-deniz/",
+      "slug": "deniz-goktas-olu-deniz",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/deniz-goktas-olu-deniz/"
+    },
+    {
+      "title": "No Good Men",
+      "release_year": null,
+      "watch_date": "2026-06-24",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/no-good-men-2026/",
+      "slug": "no-good-men-2026",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/no-good-men-2026/"
+    },
+    {
+      "title": "Obsession",
+      "release_year": null,
+      "watch_date": "2026-06-06",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/obsession-2025/",
+      "slug": "obsession-2025",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/obsession-2025/"
+    },
+    {
+      "title": "Crossing the Bridge: The Sound of Istanbul",
+      "release_year": null,
+      "watch_date": "2026-05-23",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/crossing-the-bridge-the-sound-of-istanbul/",
+      "slug": "crossing-the-bridge-the-sound-of-istanbul",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/crossing-the-bridge-the-sound-of-istanbul/"
+    },
+    {
+      "title": "The Devil Wears Prada",
+      "release_year": null,
+      "watch_date": "2026-05-07",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-devil-wears-prada/",
+      "slug": "the-devil-wears-prada",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/the-devil-wears-prada/"
+    },
+    {
+      "title": "People We Meet on Vacation",
+      "release_year": null,
+      "watch_date": "2026-04-25",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/people-we-meet-on-vacation/",
+      "slug": "people-we-meet-on-vacation",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/people-we-meet-on-vacation/"
+    },
+    {
+      "title": "Project Hail Mary",
+      "release_year": null,
+      "watch_date": "2026-04-16",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/project-hail-mary/",
+      "slug": "project-hail-mary",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/project-hail-mary/"
+    },
+    {
+      "title": "Oldboy",
+      "release_year": null,
+      "watch_date": "2026-04-04",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/oldboy/",
+      "slug": "oldboy",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/oldboy/"
+    },
+    {
+      "title": "Esirgenenler",
+      "release_year": null,
+      "watch_date": "2026-03-28",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/esirgenenler/",
+      "slug": "esirgenenler",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/esirgenenler/"
+    },
+    {
+      "title": "The Hunger Games",
+      "release_year": null,
+      "watch_date": "2026-03-07",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-hunger-games/",
+      "slug": "the-hunger-games",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/the-hunger-games/"
+    },
+    {
+      "title": "Hereditary",
+      "release_year": null,
+      "watch_date": "2026-03-01",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hereditary/",
+      "slug": "hereditary",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/hereditary/"
+    },
+    {
+      "title": "City of God",
+      "release_year": null,
+      "watch_date": "2026-02-28",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/city-of-god/",
+      "slug": "city-of-god",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/city-of-god/"
+    },
+    {
+      "title": "Gerçek Kesit: Manyak",
+      "release_year": null,
+      "watch_date": "2026-02-24",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/gercek-kesit-manyak/",
+      "slug": "gercek-kesit-manyak",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/gercek-kesit-manyak/"
+    },
+    {
+      "title": "Poor Things",
+      "release_year": null,
+      "watch_date": "2026-02-22",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/poor-things-2023/",
+      "slug": "poor-things-2023",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/poor-things-2023/"
+    },
+    {
+      "title": "Under the Skin",
+      "release_year": null,
+      "watch_date": "2026-02-21",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/under-the-skin-2013/",
+      "slug": "under-the-skin-2013",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/under-the-skin-2013/"
+    },
+    {
+      "title": "Thou Gild'st the Even",
+      "release_year": null,
+      "watch_date": "2026-02-21",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/thou-gildst-the-even/",
+      "slug": "thou-gildst-the-even",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/thou-gildst-the-even/"
+    },
+    {
+      "title": "Mulholland Drive",
+      "release_year": null,
+      "watch_date": "2026-02-16",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/mulholland-drive/",
+      "slug": "mulholland-drive",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/mulholland-drive/"
+    },
+    {
+      "title": "Ticket",
+      "release_year": null,
+      "watch_date": "2026-02-04",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/ticket-2026/",
+      "slug": "ticket-2026",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/ticket-2026/"
+    },
+    {
+      "title": "Moneyball",
+      "release_year": null,
+      "watch_date": "2026-01-26",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/moneyball/",
+      "slug": "moneyball",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/moneyball/"
+    },
+    {
+      "title": "Flow",
+      "release_year": null,
+      "watch_date": "2026-01-24",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/flow-2024/",
+      "slug": "flow-2024",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/flow-2024/"
+    },
+    {
+      "title": "Late Night with the Devil",
+      "release_year": null,
+      "watch_date": "2026-01-23",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/late-night-with-the-devil/",
+      "slug": "late-night-with-the-devil",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/late-night-with-the-devil/2/"
+    },
+    {
+      "title": "The Gentlemen",
+      "release_year": null,
+      "watch_date": "2026-01-17",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-gentlemen/",
+      "slug": "the-gentlemen",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/the-gentlemen/"
+    },
+    {
+      "title": "All Quiet on the Western Front",
+      "release_year": null,
+      "watch_date": "2026-01-08",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/all-quiet-on-the-western-front-2022/",
+      "slug": "all-quiet-on-the-western-front-2022",
+      "viewing_url": "https://letterboxd.com/ataberkunal/film/all-quiet-on-the-western-front-2022/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 54,
+    "oldest_watch": "2026-01-08",
+    "newest_watch": "2026-11-20",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

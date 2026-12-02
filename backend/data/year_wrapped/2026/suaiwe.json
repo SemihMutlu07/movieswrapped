@@ -1,0 +1,451 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "suaiwe",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 668,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 37
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 37,
+    "unique_films": 35,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 32,
+    "average_rating": 3.52,
+    "busiest_month": "2026-07",
+    "first_watch": "2026-01-18",
+    "last_watch": "2026-11-23",
+    "top_rated": [
+      {
+        "title": "12 Angry Men",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-01-28",
+        "film_url": "https://letterboxd.com/film/12-angry-men/",
+        "poster_url": null
+      },
+      {
+        "title": "Ponyo",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-11-23",
+        "film_url": "https://letterboxd.com/film/ponyo/",
+        "poster_url": null
+      },
+      {
+        "title": "Smiling Eyes",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-02-04",
+        "film_url": "https://letterboxd.com/film/smiling-eyes/",
+        "poster_url": null
+      },
+      {
+        "title": "After Hours",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-09-11",
+        "film_url": "https://letterboxd.com/film/after-hours/",
+        "poster_url": null
+      },
+      {
+        "title": "Hit the Road",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-03-08",
+        "film_url": "https://letterboxd.com/film/hit-the-road-2021/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "Ponyo",
+      "release_year": null,
+      "watch_date": "2026-11-23",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/ponyo/",
+      "slug": "ponyo",
+      "viewing_url": "https://letterboxd.com/suaiwe/film/ponyo/2/"
+    },
+    {
+      "title": "The Sixth Sense",
+      "release_year": null,
+      "watch_date": "2026-11-17",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-sixth-sense/",
+      "slug": "the-sixth-sense",
+      "viewing_url": "https://letterboxd.com/suaiwe/film/the-sixth-sense/"
+    },
+    {
+      "title": "Sound of Metal",
+      "release_year": null,
+      "watch_date": "2026-11-12",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sound-of-metal/",
+      "slug": "sound-of-metal",
+      "viewing_url": "https://letterboxd.com/suaiwe/film/sound-of-metal/"
+    },
+    {
+      "title": "After Hours",
+      "release_year": null,
+      "watch_date": "2026-09-11",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/after-hours/",
+      "slug": "after-hours",
+      "viewing_url": "https://letterboxd.com/suaiwe/film/after-hours/"
+    },
+    {
+      "title": "Taxi Driver",
+      "release_year": null,
+      "watch_date": "2026-09-10",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/taxi-driver/",
+      "slug": "taxi-driver",
+      "viewing_url": "https://letterboxd.com/suaiwe/film/taxi-driver/"
+    },
+    {
+      "title": "Memento",
+      "release_year": null,
+      "watch_date": "2026-09-09",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/memento/",
+      "slug": "memento",
+      "viewing_url": "https://letterboxd.com/suaiwe/film/memento/"
+    },
+    {
+      "title": "Stand by Me",
+      "release_year": null,
+      "watch_date": "2026-09-05",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/stand-by-me/",
+      "slug": "stand-by-me",
+      "viewing_url": "https://letterboxd.com/suaiwe/film/stand-by-me/"
+    },
+    {
+      "title": "Hamnet",
+      "release_year": null,
+      "watch_date": "2026-08-16",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hamnet/",
+      "slug": "hamnet",
+      "viewing_url": "https://letterboxd.com/suaiwe/film/hamnet/1/"
+    },
+    {
+      "title": "The Talented Mr. Ripley",
+      "release_year": null,
+      "watch_date": "2026-08-10",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-talented-mr-ripley/",
+      "slug": "the-talented-mr-ripley",
+      "viewing_url": "https://letterboxd.com/suaiwe/film/the-talented-mr-ripley/"
+    },
+    {
+      "title": "Spider-Man: Brand New Day",
+      "release_year": null,
+      "watch_date": "2026-08-05",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/spider-man-brand-new-day/",
+      "slug": "spider-man-brand-new-day",
+      "viewing_url": "https://letterboxd.com/suaiwe/film/spider-man-brand-new-day/"
+    },
+    {
+      "title": "The Non-Actor",
+      "release_year": null,
+      "watch_date": "2026-07-30",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-non-actor/",
+      "slug": "the-non-actor",
+      "viewing_url": "https://letterboxd.com/suaiwe/film/the-non-actor/"
+    },
+    {
+      "title": "La Vie de Bohème",
+      "release_year": null,
+      "watch_date": "2026-07-28",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/la-vie-de-boheme/",
+      "slug": "la-vie-de-boheme",
+      "viewing_url": "https://letterboxd.com/suaiwe/film/la-vie-de-boheme/"
+    },
+    {
+      "title": "The Odyssey",
+      "release_year": null,
+      "watch_date": "2026-07-23",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+      "slug": "the-odyssey-2026",
+      "viewing_url": "https://letterboxd.com/suaiwe/film/the-odyssey-2026/"
+    },
+    {
+      "title": "Backrooms",
+      "release_year": null,
+      "watch_date": "2026-07-10",
+      "rating": 1.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/backrooms-2026/",
+      "slug": "backrooms-2026",
+      "viewing_url": "https://letterboxd.com/suaiwe/film/backrooms-2026/1/"
+    },
+    {
+      "title": "Being John Malkovich",
+      "release_year": null,
+      "watch_date": "2026-07-07",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/being-john-malkovich/",
+      "slug": "being-john-malkovich",
+      "viewing_url": "https://letterboxd.com/suaiwe/film/being-john-malkovich/"
+    },
+    {
+      "title": "Deniz Göktaş: Ölü Deniz",
+      "release_year": null,
+      "watch_date": "2026-07-04",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/deniz-goktas-olu-deniz/",
+      "slug": "deniz-goktas-olu-deniz",
+      "viewing_url": "https://letterboxd.com/suaiwe/film/deniz-goktas-olu-deniz/"
+    },
+    {
+      "title": "Kes",
+      "release_year": null,
+      "watch_date": "2026-07-02",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/kes/",
+      "slug": "kes",
+      "viewing_url": "https://letterboxd.com/suaiwe/film/kes/"
+    },
+    {
+      "title": "The Truman Show",
+      "release_year": null,
+      "watch_date": "2026-06-11",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-truman-show/",
+      "slug": "the-truman-show",
+      "viewing_url": "https://letterboxd.com/suaiwe/film/the-truman-show/"
+    },
+    {
+      "title": "Backrooms",
+      "release_year": null,
+      "watch_date": "2026-06-11",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/backrooms-2026/",
+      "slug": "backrooms-2026",
+      "viewing_url": "https://letterboxd.com/suaiwe/film/backrooms-2026/"
+    },
+    {
+      "title": "The Devil Wears Prada 2",
+      "release_year": null,
+      "watch_date": "2026-05-07",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-devil-wears-prada-2/",
+      "slug": "the-devil-wears-prada-2",
+      "viewing_url": "https://letterboxd.com/suaiwe/film/the-devil-wears-prada-2/"
+    },
+    {
+      "title": "The Drama",
+      "release_year": null,
+      "watch_date": "2026-04-08",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-drama/",
+      "slug": "the-drama",
+      "viewing_url": "https://letterboxd.com/suaiwe/film/the-drama/"
+    },
+    {
+      "title": "Killing in Istanbul",
+      "release_year": null,
+      "watch_date": "2026-04-04",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/killing-in-istanbul/",
+      "slug": "killing-in-istanbul",
+      "viewing_url": "https://letterboxd.com/suaiwe/film/killing-in-istanbul/"
+    },
+    {
+      "title": "Phantom Thread",
+      "release_year": null,
+      "watch_date": "2026-03-30",
+      "rating": 1.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/phantom-thread/",
+      "slug": "phantom-thread",
+      "viewing_url": "https://letterboxd.com/suaiwe/film/phantom-thread/"
+    },
+    {
+      "title": "40.000 Steps in the Grand Bazaar",
+      "release_year": null,
+      "watch_date": "2026-03-28",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/40000-steps-in-the-grand-bazaar/",
+      "slug": "40000-steps-in-the-grand-bazaar",
+      "viewing_url": "https://letterboxd.com/suaiwe/film/40000-steps-in-the-grand-bazaar/"
+    },
+    {
+      "title": "Hamnet",
+      "release_year": null,
+      "watch_date": "2026-03-20",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hamnet/",
+      "slug": "hamnet",
+      "viewing_url": "https://letterboxd.com/suaiwe/film/hamnet/"
+    },
+    {
+      "title": "Hit the Road",
+      "release_year": null,
+      "watch_date": "2026-03-08",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hit-the-road-2021/",
+      "slug": "hit-the-road-2021",
+      "viewing_url": "https://letterboxd.com/suaiwe/film/hit-the-road-2021/"
+    },
+    {
+      "title": "Pepi, Luci, Bom",
+      "release_year": null,
+      "watch_date": "2026-03-07",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/pepi-luci-bom/",
+      "slug": "pepi-luci-bom",
+      "viewing_url": "https://letterboxd.com/suaiwe/film/pepi-luci-bom/"
+    },
+    {
+      "title": "Mouchette",
+      "release_year": null,
+      "watch_date": "2026-03-06",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/mouchette/",
+      "slug": "mouchette",
+      "viewing_url": "https://letterboxd.com/suaiwe/film/mouchette/"
+    },
+    {
+      "title": "The Matrix Revolutions",
+      "release_year": null,
+      "watch_date": "2026-02-27",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-matrix-revolutions/",
+      "slug": "the-matrix-revolutions",
+      "viewing_url": "https://letterboxd.com/suaiwe/film/the-matrix-revolutions/"
+    },
+    {
+      "title": "Smiling Eyes",
+      "release_year": null,
+      "watch_date": "2026-02-04",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/smiling-eyes/",
+      "slug": "smiling-eyes",
+      "viewing_url": "https://letterboxd.com/suaiwe/film/smiling-eyes/"
+    },
+    {
+      "title": "Time to Love",
+      "release_year": null,
+      "watch_date": "2026-02-03",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/time-to-love/",
+      "slug": "time-to-love",
+      "viewing_url": "https://letterboxd.com/suaiwe/film/time-to-love/2/"
+    },
+    {
+      "title": "Shrek",
+      "release_year": null,
+      "watch_date": "2026-02-03",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/shrek/",
+      "slug": "shrek",
+      "viewing_url": "https://letterboxd.com/suaiwe/film/shrek/"
+    },
+    {
+      "title": "Die My Love",
+      "release_year": null,
+      "watch_date": "2026-01-30",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/die-my-love/",
+      "slug": "die-my-love",
+      "viewing_url": "https://letterboxd.com/suaiwe/film/die-my-love/"
+    },
+    {
+      "title": "12 Angry Men",
+      "release_year": null,
+      "watch_date": "2026-01-28",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/12-angry-men/",
+      "slug": "12-angry-men",
+      "viewing_url": "https://letterboxd.com/suaiwe/film/12-angry-men/"
+    },
+    {
+      "title": "Sentimental Value",
+      "release_year": null,
+      "watch_date": "2026-01-21",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sentimental-value-2025/",
+      "slug": "sentimental-value-2025",
+      "viewing_url": "https://letterboxd.com/suaiwe/film/sentimental-value-2025/1/"
+    },
+    {
+      "title": "Everything's Gonna Be Great",
+      "release_year": null,
+      "watch_date": "2026-01-21",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/everythings-gonna-be-great/",
+      "slug": "everythings-gonna-be-great",
+      "viewing_url": "https://letterboxd.com/suaiwe/film/everythings-gonna-be-great/"
+    },
+    {
+      "title": "Ran",
+      "release_year": null,
+      "watch_date": "2026-01-18",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/ran/",
+      "slug": "ran",
+      "viewing_url": "https://letterboxd.com/suaiwe/film/ran/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 37,
+    "oldest_watch": "2026-01-18",
+    "newest_watch": "2026-11-23",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

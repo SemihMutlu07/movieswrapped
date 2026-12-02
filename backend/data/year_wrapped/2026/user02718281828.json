@@ -1,0 +1,79 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "user02718281828",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 716,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 3
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 3,
+    "unique_films": 3,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 1,
+    "average_rating": 0.5,
+    "busiest_month": "2026-07",
+    "first_watch": "2026-07-06",
+    "last_watch": "2026-08-31",
+    "top_rated": [
+      {
+        "title": "The Odyssey",
+        "release_year": null,
+        "rating": 0.5,
+        "watch_date": "2026-07-18",
+        "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "Oslo, August 31st",
+      "release_year": null,
+      "watch_date": "2026-08-31",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/oslo-august-31st/",
+      "slug": "oslo-august-31st",
+      "viewing_url": "https://letterboxd.com/user02718281828/film/oslo-august-31st/"
+    },
+    {
+      "title": "The Odyssey",
+      "release_year": null,
+      "watch_date": "2026-07-18",
+      "rating": 0.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+      "slug": "the-odyssey-2026",
+      "viewing_url": "https://letterboxd.com/user02718281828/film/the-odyssey-2026/"
+    },
+    {
+      "title": "Obsession",
+      "release_year": null,
+      "watch_date": "2026-07-06",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/obsession-2025/",
+      "slug": "obsession-2025",
+      "viewing_url": "https://letterboxd.com/user02718281828/film/obsession-2025/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 3,
+    "oldest_watch": "2026-07-06",
+    "newest_watch": "2026-08-31",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

@@ -1,0 +1,161 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "emrepadir",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 705,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 8
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 8,
+    "unique_films": 8,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 7,
+    "average_rating": 4.0,
+    "busiest_month": "2026-09",
+    "first_watch": "2026-02-05",
+    "last_watch": "2026-09-26",
+    "top_rated": [
+      {
+        "title": "The Supplement",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-02-18",
+        "film_url": "https://letterboxd.com/film/the-supplement-2026/",
+        "poster_url": null
+      },
+      {
+        "title": "28 Days Later",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-09-26",
+        "film_url": "https://letterboxd.com/film/28-days-later/",
+        "poster_url": null
+      },
+      {
+        "title": "Memories of Murder",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-09-17",
+        "film_url": "https://letterboxd.com/film/memories-of-murder/",
+        "poster_url": null
+      },
+      {
+        "title": "Prisoners",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-09-16",
+        "film_url": "https://letterboxd.com/film/prisoners/",
+        "poster_url": null
+      },
+      {
+        "title": "The Shining",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-09-19",
+        "film_url": "https://letterboxd.com/film/the-shining/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "28 Days Later",
+      "release_year": null,
+      "watch_date": "2026-09-26",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/28-days-later/",
+      "slug": "28-days-later",
+      "viewing_url": "https://letterboxd.com/emrepadir/film/28-days-later/"
+    },
+    {
+      "title": "Train to Busan",
+      "release_year": null,
+      "watch_date": "2026-09-25",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/train-to-busan/",
+      "slug": "train-to-busan",
+      "viewing_url": "https://letterboxd.com/emrepadir/film/train-to-busan/"
+    },
+    {
+      "title": "Pan's Labyrinth",
+      "release_year": null,
+      "watch_date": "2026-09-23",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/pans-labyrinth/",
+      "slug": "pans-labyrinth",
+      "viewing_url": "https://letterboxd.com/emrepadir/film/pans-labyrinth/"
+    },
+    {
+      "title": "The Shining",
+      "release_year": null,
+      "watch_date": "2026-09-19",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-shining/",
+      "slug": "the-shining",
+      "viewing_url": "https://letterboxd.com/emrepadir/film/the-shining/"
+    },
+    {
+      "title": "Memories of Murder",
+      "release_year": null,
+      "watch_date": "2026-09-17",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/memories-of-murder/",
+      "slug": "memories-of-murder",
+      "viewing_url": "https://letterboxd.com/emrepadir/film/memories-of-murder/"
+    },
+    {
+      "title": "Prisoners",
+      "release_year": null,
+      "watch_date": "2026-09-16",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/prisoners/",
+      "slug": "prisoners",
+      "viewing_url": "https://letterboxd.com/emrepadir/film/prisoners/"
+    },
+    {
+      "title": "The Supplement",
+      "release_year": null,
+      "watch_date": "2026-02-18",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-supplement-2026/",
+      "slug": "the-supplement-2026",
+      "viewing_url": "https://letterboxd.com/emrepadir/film/the-supplement-2026/"
+    },
+    {
+      "title": "Ticket",
+      "release_year": null,
+      "watch_date": "2026-02-05",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/ticket-2026/",
+      "slug": "ticket-2026",
+      "viewing_url": "https://letterboxd.com/emrepadir/film/ticket-2026/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 8,
+    "oldest_watch": "2026-02-05",
+    "newest_watch": "2026-09-26",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

@@ -1,0 +1,291 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "famelif",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 690,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 21
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 21,
+    "unique_films": 21,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 10,
+    "average_rating": 3.5,
+    "busiest_month": "2026-03",
+    "first_watch": "2026-01-23",
+    "last_watch": "2026-10-24",
+    "top_rated": [
+      {
+        "title": "Red Beard",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-05-21",
+        "film_url": "https://letterboxd.com/film/red-beard/",
+        "poster_url": null
+      },
+      {
+        "title": "Shoplifters",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-10-24",
+        "film_url": "https://letterboxd.com/film/shoplifters/",
+        "poster_url": null
+      },
+      {
+        "title": "The Big Short",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-03-21",
+        "film_url": "https://letterboxd.com/film/the-big-short/",
+        "poster_url": null
+      },
+      {
+        "title": "Time to Love",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-03-02",
+        "film_url": "https://letterboxd.com/film/time-to-love/",
+        "poster_url": null
+      },
+      {
+        "title": "Vavien",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-10-08",
+        "film_url": "https://letterboxd.com/film/vavien/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "Shoplifters",
+      "release_year": null,
+      "watch_date": "2026-10-24",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/shoplifters/",
+      "slug": "shoplifters",
+      "viewing_url": "https://letterboxd.com/famelif/film/shoplifters/"
+    },
+    {
+      "title": "Incendies",
+      "release_year": null,
+      "watch_date": "2026-10-22",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/incendies/",
+      "slug": "incendies",
+      "viewing_url": "https://letterboxd.com/famelif/film/incendies/"
+    },
+    {
+      "title": "Mississippi Burning",
+      "release_year": null,
+      "watch_date": "2026-10-16",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/mississippi-burning/",
+      "slug": "mississippi-burning",
+      "viewing_url": "https://letterboxd.com/famelif/film/mississippi-burning/"
+    },
+    {
+      "title": "Vavien",
+      "release_year": null,
+      "watch_date": "2026-10-08",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/vavien/",
+      "slug": "vavien",
+      "viewing_url": "https://letterboxd.com/famelif/film/vavien/"
+    },
+    {
+      "title": "The Drama",
+      "release_year": null,
+      "watch_date": "2026-09-26",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-drama/",
+      "slug": "the-drama",
+      "viewing_url": "https://letterboxd.com/famelif/film/the-drama/"
+    },
+    {
+      "title": "Little Trouble Girls",
+      "release_year": null,
+      "watch_date": "2026-08-23",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/little-trouble-girls/",
+      "slug": "little-trouble-girls",
+      "viewing_url": "https://letterboxd.com/famelif/film/little-trouble-girls/"
+    },
+    {
+      "title": "Bottoms",
+      "release_year": null,
+      "watch_date": "2026-08-11",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/bottoms/",
+      "slug": "bottoms",
+      "viewing_url": "https://letterboxd.com/famelif/film/bottoms/"
+    },
+    {
+      "title": "Eternity",
+      "release_year": null,
+      "watch_date": "2026-05-21",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/eternity-2025-1/",
+      "slug": "eternity-2025-1",
+      "viewing_url": "https://letterboxd.com/famelif/film/eternity-2025-1/1/"
+    },
+    {
+      "title": "Red Beard",
+      "release_year": null,
+      "watch_date": "2026-05-21",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/red-beard/",
+      "slug": "red-beard",
+      "viewing_url": "https://letterboxd.com/famelif/film/red-beard/"
+    },
+    {
+      "title": "The Return of Superman",
+      "release_year": null,
+      "watch_date": "2026-05-14",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-return-of-superman/",
+      "slug": "the-return-of-superman",
+      "viewing_url": "https://letterboxd.com/famelif/film/the-return-of-superman/"
+    },
+    {
+      "title": "Vice",
+      "release_year": null,
+      "watch_date": "2026-05-04",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/vice-2018/",
+      "slug": "vice-2018",
+      "viewing_url": "https://letterboxd.com/famelif/film/vice-2018/"
+    },
+    {
+      "title": "Bad Boys",
+      "release_year": null,
+      "watch_date": "2026-05-03",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/bad-boys-1995/",
+      "slug": "bad-boys-1995",
+      "viewing_url": "https://letterboxd.com/famelif/film/bad-boys-1995/"
+    },
+    {
+      "title": "Wuthering Heights",
+      "release_year": null,
+      "watch_date": "2026-03-27",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/wuthering-heights-2026/",
+      "slug": "wuthering-heights-2026",
+      "viewing_url": "https://letterboxd.com/famelif/film/wuthering-heights-2026/"
+    },
+    {
+      "title": "The Big Short",
+      "release_year": null,
+      "watch_date": "2026-03-21",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-big-short/",
+      "slug": "the-big-short",
+      "viewing_url": "https://letterboxd.com/famelif/film/the-big-short/"
+    },
+    {
+      "title": "After Hours",
+      "release_year": null,
+      "watch_date": "2026-03-21",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/after-hours/",
+      "slug": "after-hours",
+      "viewing_url": "https://letterboxd.com/famelif/film/after-hours/"
+    },
+    {
+      "title": "Marty Supreme",
+      "release_year": null,
+      "watch_date": "2026-03-04",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/marty-supreme/",
+      "slug": "marty-supreme",
+      "viewing_url": "https://letterboxd.com/famelif/film/marty-supreme/"
+    },
+    {
+      "title": "Time to Love",
+      "release_year": null,
+      "watch_date": "2026-03-02",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/time-to-love/",
+      "slug": "time-to-love",
+      "viewing_url": "https://letterboxd.com/famelif/film/time-to-love/"
+    },
+    {
+      "title": "Duvarlar-Mauern-Walls",
+      "release_year": null,
+      "watch_date": "2026-02-19",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/duvarlar-mauern-walls/",
+      "slug": "duvarlar-mauern-walls",
+      "viewing_url": "https://letterboxd.com/famelif/film/duvarlar-mauern-walls/"
+    },
+    {
+      "title": "And The Rest Will Follow",
+      "release_year": null,
+      "watch_date": "2026-02-12",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/and-the-rest-will-follow/",
+      "slug": "and-the-rest-will-follow",
+      "viewing_url": "https://letterboxd.com/famelif/film/and-the-rest-will-follow/"
+    },
+    {
+      "title": "8 Women",
+      "release_year": null,
+      "watch_date": "2026-02-04",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/8-women/",
+      "slug": "8-women",
+      "viewing_url": "https://letterboxd.com/famelif/film/8-women/"
+    },
+    {
+      "title": "The Voice of Hind Rajab",
+      "release_year": null,
+      "watch_date": "2026-01-23",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-voice-of-hind-rajab/",
+      "slug": "the-voice-of-hind-rajab",
+      "viewing_url": "https://letterboxd.com/famelif/film/the-voice-of-hind-rajab/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 21,
+    "oldest_watch": "2026-01-23",
+    "newest_watch": "2026-10-24",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

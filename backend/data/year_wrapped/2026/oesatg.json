@@ -1,0 +1,431 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "oesatg",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 711,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 35
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 35,
+    "unique_films": 33,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 35,
+    "average_rating": 3.57,
+    "busiest_month": "2026-03",
+    "first_watch": "2026-03-05",
+    "last_watch": "2026-11-22",
+    "top_rated": [
+      {
+        "title": "Howl's Moving Castle",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-06-16",
+        "film_url": "https://letterboxd.com/film/howls-moving-castle/",
+        "poster_url": null
+      },
+      {
+        "title": "Interstellar",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-06-14",
+        "film_url": "https://letterboxd.com/film/interstellar/",
+        "poster_url": null
+      },
+      {
+        "title": "Princess Mononoke",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-06-21",
+        "film_url": "https://letterboxd.com/film/princess-mononoke/",
+        "poster_url": null
+      },
+      {
+        "title": "Requiem for a Dream",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-04-20",
+        "film_url": "https://letterboxd.com/film/requiem-for-a-dream/",
+        "poster_url": null
+      },
+      {
+        "title": "Blood Diamond",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-04-10",
+        "film_url": "https://letterboxd.com/film/blood-diamond/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "The Grand Budapest Hotel",
+      "release_year": null,
+      "watch_date": "2026-11-22",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-grand-budapest-hotel/",
+      "slug": "the-grand-budapest-hotel",
+      "viewing_url": "https://letterboxd.com/oesatg/film/the-grand-budapest-hotel/"
+    },
+    {
+      "title": "Inception",
+      "release_year": null,
+      "watch_date": "2026-11-15",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/inception/",
+      "slug": "inception",
+      "viewing_url": "https://letterboxd.com/oesatg/film/inception/"
+    },
+    {
+      "title": "Troy",
+      "release_year": null,
+      "watch_date": "2026-08-01",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/troy/",
+      "slug": "troy",
+      "viewing_url": "https://letterboxd.com/oesatg/film/troy/"
+    },
+    {
+      "title": "The Odyssey",
+      "release_year": null,
+      "watch_date": "2026-07-29",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+      "slug": "the-odyssey-2026",
+      "viewing_url": "https://letterboxd.com/oesatg/film/the-odyssey-2026/"
+    },
+    {
+      "title": "The Fall",
+      "release_year": null,
+      "watch_date": "2026-07-26",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-fall/",
+      "slug": "the-fall",
+      "viewing_url": "https://letterboxd.com/oesatg/film/the-fall/1/"
+    },
+    {
+      "title": "Rounders",
+      "release_year": null,
+      "watch_date": "2026-07-25",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/rounders/",
+      "slug": "rounders",
+      "viewing_url": "https://letterboxd.com/oesatg/film/rounders/"
+    },
+    {
+      "title": "The Fall",
+      "release_year": null,
+      "watch_date": "2026-07-25",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-fall/",
+      "slug": "the-fall",
+      "viewing_url": "https://letterboxd.com/oesatg/film/the-fall/"
+    },
+    {
+      "title": "Gone Baby Gone",
+      "release_year": null,
+      "watch_date": "2026-07-18",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/gone-baby-gone/",
+      "slug": "gone-baby-gone",
+      "viewing_url": "https://letterboxd.com/oesatg/film/gone-baby-gone/"
+    },
+    {
+      "title": "Mystic River",
+      "release_year": null,
+      "watch_date": "2026-07-17",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/mystic-river/",
+      "slug": "mystic-river",
+      "viewing_url": "https://letterboxd.com/oesatg/film/mystic-river/"
+    },
+    {
+      "title": "Princess Mononoke",
+      "release_year": null,
+      "watch_date": "2026-06-21",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/princess-mononoke/",
+      "slug": "princess-mononoke",
+      "viewing_url": "https://letterboxd.com/oesatg/film/princess-mononoke/"
+    },
+    {
+      "title": "Howl's Moving Castle",
+      "release_year": null,
+      "watch_date": "2026-06-16",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/howls-moving-castle/",
+      "slug": "howls-moving-castle",
+      "viewing_url": "https://letterboxd.com/oesatg/film/howls-moving-castle/"
+    },
+    {
+      "title": "Interstellar",
+      "release_year": null,
+      "watch_date": "2026-06-14",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/interstellar/",
+      "slug": "interstellar",
+      "viewing_url": "https://letterboxd.com/oesatg/film/interstellar/"
+    },
+    {
+      "title": "Casino Royale",
+      "release_year": null,
+      "watch_date": "2026-05-28",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/casino-royale-2006/",
+      "slug": "casino-royale-2006",
+      "viewing_url": "https://letterboxd.com/oesatg/film/casino-royale-2006/"
+    },
+    {
+      "title": "The Lord of the Rings: The Fellowship of the Ring",
+      "release_year": null,
+      "watch_date": "2026-05-28",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-lord-of-the-rings-the-fellowship-of-the-ring/",
+      "slug": "the-lord-of-the-rings-the-fellowship-of-the-ring",
+      "viewing_url": "https://letterboxd.com/oesatg/film/the-lord-of-the-rings-the-fellowship-of-the-ring/"
+    },
+    {
+      "title": "Uncut Gems",
+      "release_year": null,
+      "watch_date": "2026-05-09",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/uncut-gems/",
+      "slug": "uncut-gems",
+      "viewing_url": "https://letterboxd.com/oesatg/film/uncut-gems/"
+    },
+    {
+      "title": "Memories of Underdevelopment",
+      "release_year": null,
+      "watch_date": "2026-05-05",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/memories-of-underdevelopment/",
+      "slug": "memories-of-underdevelopment",
+      "viewing_url": "https://letterboxd.com/oesatg/film/memories-of-underdevelopment/"
+    },
+    {
+      "title": "Caught Stealing",
+      "release_year": null,
+      "watch_date": "2026-04-26",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/caught-stealing/",
+      "slug": "caught-stealing",
+      "viewing_url": "https://letterboxd.com/oesatg/film/caught-stealing/2/"
+    },
+    {
+      "title": "Requiem for a Dream",
+      "release_year": null,
+      "watch_date": "2026-04-20",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/requiem-for-a-dream/",
+      "slug": "requiem-for-a-dream",
+      "viewing_url": "https://letterboxd.com/oesatg/film/requiem-for-a-dream/"
+    },
+    {
+      "title": "The Wild Pear Tree",
+      "release_year": null,
+      "watch_date": "2026-04-20",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-wild-pear-tree/",
+      "slug": "the-wild-pear-tree",
+      "viewing_url": "https://letterboxd.com/oesatg/film/the-wild-pear-tree/"
+    },
+    {
+      "title": "Once Upon a Time in Anatolia",
+      "release_year": null,
+      "watch_date": "2026-04-20",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/once-upon-a-time-in-anatolia/",
+      "slug": "once-upon-a-time-in-anatolia",
+      "viewing_url": "https://letterboxd.com/oesatg/film/once-upon-a-time-in-anatolia/"
+    },
+    {
+      "title": "Donnie Darko",
+      "release_year": null,
+      "watch_date": "2026-04-15",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/donnie-darko/",
+      "slug": "donnie-darko",
+      "viewing_url": "https://letterboxd.com/oesatg/film/donnie-darko/"
+    },
+    {
+      "title": "Pirates of the Caribbean: At World's End",
+      "release_year": null,
+      "watch_date": "2026-04-12",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/pirates-of-the-caribbean-at-worlds-end/",
+      "slug": "pirates-of-the-caribbean-at-worlds-end",
+      "viewing_url": "https://letterboxd.com/oesatg/film/pirates-of-the-caribbean-at-worlds-end/"
+    },
+    {
+      "title": "Pirates of the Caribbean: Dead Man's Chest",
+      "release_year": null,
+      "watch_date": "2026-04-12",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/pirates-of-the-caribbean-dead-mans-chest/",
+      "slug": "pirates-of-the-caribbean-dead-mans-chest",
+      "viewing_url": "https://letterboxd.com/oesatg/film/pirates-of-the-caribbean-dead-mans-chest/"
+    },
+    {
+      "title": "Pirates of the Caribbean: The Curse of the Black Pearl",
+      "release_year": null,
+      "watch_date": "2026-04-11",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/pirates-of-the-caribbean-the-curse-of-the-black-pearl/",
+      "slug": "pirates-of-the-caribbean-the-curse-of-the-black-pearl",
+      "viewing_url": "https://letterboxd.com/oesatg/film/pirates-of-the-caribbean-the-curse-of-the-black-pearl/"
+    },
+    {
+      "title": "Blood Diamond",
+      "release_year": null,
+      "watch_date": "2026-04-10",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/blood-diamond/",
+      "slug": "blood-diamond",
+      "viewing_url": "https://letterboxd.com/oesatg/film/blood-diamond/"
+    },
+    {
+      "title": "Kramer vs. Kramer",
+      "release_year": null,
+      "watch_date": "2026-03-30",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/kramer-vs-kramer/",
+      "slug": "kramer-vs-kramer",
+      "viewing_url": "https://letterboxd.com/oesatg/film/kramer-vs-kramer/1/"
+    },
+    {
+      "title": "Skyfall",
+      "release_year": null,
+      "watch_date": "2026-03-20",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/skyfall/",
+      "slug": "skyfall",
+      "viewing_url": "https://letterboxd.com/oesatg/film/skyfall/"
+    },
+    {
+      "title": "Funny Games",
+      "release_year": null,
+      "watch_date": "2026-03-19",
+      "rating": 1.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/funny-games/",
+      "slug": "funny-games",
+      "viewing_url": "https://letterboxd.com/oesatg/film/funny-games/"
+    },
+    {
+      "title": "Kramer vs. Kramer",
+      "release_year": null,
+      "watch_date": "2026-03-16",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/kramer-vs-kramer/",
+      "slug": "kramer-vs-kramer",
+      "viewing_url": "https://letterboxd.com/oesatg/film/kramer-vs-kramer/"
+    },
+    {
+      "title": "Dead Poets Society",
+      "release_year": null,
+      "watch_date": "2026-03-10",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dead-poets-society/",
+      "slug": "dead-poets-society",
+      "viewing_url": "https://letterboxd.com/oesatg/film/dead-poets-society/"
+    },
+    {
+      "title": "Ocean's Eleven",
+      "release_year": null,
+      "watch_date": "2026-03-09",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/oceans-eleven-2001/",
+      "slug": "oceans-eleven-2001",
+      "viewing_url": "https://letterboxd.com/oesatg/film/oceans-eleven-2001/"
+    },
+    {
+      "title": "The Hangover Part III",
+      "release_year": null,
+      "watch_date": "2026-03-07",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-hangover-part-iii/",
+      "slug": "the-hangover-part-iii",
+      "viewing_url": "https://letterboxd.com/oesatg/film/the-hangover-part-iii/"
+    },
+    {
+      "title": "The Hangover Part II",
+      "release_year": null,
+      "watch_date": "2026-03-06",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-hangover-part-ii/",
+      "slug": "the-hangover-part-ii",
+      "viewing_url": "https://letterboxd.com/oesatg/film/the-hangover-part-ii/"
+    },
+    {
+      "title": "The Hangover",
+      "release_year": null,
+      "watch_date": "2026-03-06",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-hangover/",
+      "slug": "the-hangover",
+      "viewing_url": "https://letterboxd.com/oesatg/film/the-hangover/"
+    },
+    {
+      "title": "Bleeder",
+      "release_year": null,
+      "watch_date": "2026-03-05",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/bleeder/",
+      "slug": "bleeder",
+      "viewing_url": "https://letterboxd.com/oesatg/film/bleeder/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 35,
+    "oldest_watch": "2026-03-05",
+    "newest_watch": "2026-11-22",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

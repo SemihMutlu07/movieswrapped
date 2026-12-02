@@ -1,0 +1,511 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "recu22",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 821,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 43
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 43,
+    "unique_films": 43,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 43,
+    "average_rating": 3.65,
+    "busiest_month": "2026-07",
+    "first_watch": "2026-04-08",
+    "last_watch": "2026-11-28",
+    "top_rated": [
+      {
+        "title": "Rocky",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-11-24",
+        "film_url": "https://letterboxd.com/film/rocky/",
+        "poster_url": null
+      },
+      {
+        "title": "Rocky II",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-11-28",
+        "film_url": "https://letterboxd.com/film/rocky-ii/",
+        "poster_url": null
+      },
+      {
+        "title": "Terminator 2: Judgment Day",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-09-03",
+        "film_url": "https://letterboxd.com/film/terminator-2-judgment-day/",
+        "poster_url": null
+      },
+      {
+        "title": "The Odyssey",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-07-19",
+        "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+        "poster_url": null
+      },
+      {
+        "title": "Aliens",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-04-28",
+        "film_url": "https://letterboxd.com/film/aliens/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "Rocky II",
+      "release_year": null,
+      "watch_date": "2026-11-28",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/rocky-ii/",
+      "slug": "rocky-ii",
+      "viewing_url": "https://letterboxd.com/recu22/film/rocky-ii/"
+    },
+    {
+      "title": "Southpaw",
+      "release_year": null,
+      "watch_date": "2026-11-26",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/southpaw-2015/",
+      "slug": "southpaw-2015",
+      "viewing_url": "https://letterboxd.com/recu22/film/southpaw-2015/"
+    },
+    {
+      "title": "Rocky",
+      "release_year": null,
+      "watch_date": "2026-11-24",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/rocky/",
+      "slug": "rocky",
+      "viewing_url": "https://letterboxd.com/recu22/film/rocky/"
+    },
+    {
+      "title": "The Drama",
+      "release_year": null,
+      "watch_date": "2026-11-06",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-drama/",
+      "slug": "the-drama",
+      "viewing_url": "https://letterboxd.com/recu22/film/the-drama/"
+    },
+    {
+      "title": "Primetime",
+      "release_year": null,
+      "watch_date": "2026-10-23",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/primetime-2026/",
+      "slug": "primetime-2026",
+      "viewing_url": "https://letterboxd.com/recu22/film/primetime-2026/"
+    },
+    {
+      "title": "Mandıra Filozofu",
+      "release_year": null,
+      "watch_date": "2026-10-21",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/mandra-filozofu/",
+      "slug": "mandra-filozofu",
+      "viewing_url": "https://letterboxd.com/recu22/film/mandra-filozofu/"
+    },
+    {
+      "title": "Yahşi Batı",
+      "release_year": null,
+      "watch_date": "2026-10-19",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/yahsi-bat/",
+      "slug": "yahsi-bat",
+      "viewing_url": "https://letterboxd.com/recu22/film/yahsi-bat/"
+    },
+    {
+      "title": "Until Dawn",
+      "release_year": null,
+      "watch_date": "2026-10-10",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/until-dawn-2025/",
+      "slug": "until-dawn-2025",
+      "viewing_url": "https://letterboxd.com/recu22/film/until-dawn-2025/"
+    },
+    {
+      "title": "Resident Evil",
+      "release_year": null,
+      "watch_date": "2026-10-07",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/resident-evil-2026/",
+      "slug": "resident-evil-2026",
+      "viewing_url": "https://letterboxd.com/recu22/film/resident-evil-2026/"
+    },
+    {
+      "title": "Whiplash",
+      "release_year": null,
+      "watch_date": "2026-10-02",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/whiplash-2014/",
+      "slug": "whiplash-2014",
+      "viewing_url": "https://letterboxd.com/recu22/film/whiplash-2014/"
+    },
+    {
+      "title": "Pardon",
+      "release_year": null,
+      "watch_date": "2026-10-01",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/pardon/",
+      "slug": "pardon",
+      "viewing_url": "https://letterboxd.com/recu22/film/pardon/"
+    },
+    {
+      "title": "Shutter Island",
+      "release_year": null,
+      "watch_date": "2026-09-20",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/shutter-island/",
+      "slug": "shutter-island",
+      "viewing_url": "https://letterboxd.com/recu22/film/shutter-island/"
+    },
+    {
+      "title": "The Shining",
+      "release_year": null,
+      "watch_date": "2026-09-20",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-shining/",
+      "slug": "the-shining",
+      "viewing_url": "https://letterboxd.com/recu22/film/the-shining/"
+    },
+    {
+      "title": "Bad Cat",
+      "release_year": null,
+      "watch_date": "2026-09-13",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/bad-cat/",
+      "slug": "bad-cat",
+      "viewing_url": "https://letterboxd.com/recu22/film/bad-cat/"
+    },
+    {
+      "title": "Get Out",
+      "release_year": null,
+      "watch_date": "2026-09-09",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/get-out-2017/",
+      "slug": "get-out-2017",
+      "viewing_url": "https://letterboxd.com/recu22/film/get-out-2017/"
+    },
+    {
+      "title": "Sirāt",
+      "release_year": null,
+      "watch_date": "2026-09-05",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sirat-2025/",
+      "slug": "sirat-2025",
+      "viewing_url": "https://letterboxd.com/recu22/film/sirat-2025/"
+    },
+    {
+      "title": "Terminator 2: Judgment Day",
+      "release_year": null,
+      "watch_date": "2026-09-03",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/terminator-2-judgment-day/",
+      "slug": "terminator-2-judgment-day",
+      "viewing_url": "https://letterboxd.com/recu22/film/terminator-2-judgment-day/"
+    },
+    {
+      "title": "Backrooms",
+      "release_year": null,
+      "watch_date": "2026-08-31",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/backrooms-2026/",
+      "slug": "backrooms-2026",
+      "viewing_url": "https://letterboxd.com/recu22/film/backrooms-2026/"
+    },
+    {
+      "title": "Love & Other Drugs",
+      "release_year": null,
+      "watch_date": "2026-08-23",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/love-other-drugs/",
+      "slug": "love-other-drugs",
+      "viewing_url": "https://letterboxd.com/recu22/film/love-other-drugs/"
+    },
+    {
+      "title": "Hereditary",
+      "release_year": null,
+      "watch_date": "2026-08-23",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hereditary/",
+      "slug": "hereditary",
+      "viewing_url": "https://letterboxd.com/recu22/film/hereditary/"
+    },
+    {
+      "title": "Dune: Part Two",
+      "release_year": null,
+      "watch_date": "2026-08-22",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dune-part-two/",
+      "slug": "dune-part-two",
+      "viewing_url": "https://letterboxd.com/recu22/film/dune-part-two/"
+    },
+    {
+      "title": "The Water Diviner",
+      "release_year": null,
+      "watch_date": "2026-08-08",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-water-diviner/",
+      "slug": "the-water-diviner",
+      "viewing_url": "https://letterboxd.com/recu22/film/the-water-diviner/"
+    },
+    {
+      "title": "Spider-Man: Brand New Day",
+      "release_year": null,
+      "watch_date": "2026-08-01",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/spider-man-brand-new-day/",
+      "slug": "spider-man-brand-new-day",
+      "viewing_url": "https://letterboxd.com/recu22/film/spider-man-brand-new-day/"
+    },
+    {
+      "title": "Obsession",
+      "release_year": null,
+      "watch_date": "2026-07-30",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/obsession-2025/",
+      "slug": "obsession-2025",
+      "viewing_url": "https://letterboxd.com/recu22/film/obsession-2025/"
+    },
+    {
+      "title": "Everything's Gonna Be Great",
+      "release_year": null,
+      "watch_date": "2026-07-25",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/everythings-gonna-be-great/",
+      "slug": "everythings-gonna-be-great",
+      "viewing_url": "https://letterboxd.com/recu22/film/everythings-gonna-be-great/"
+    },
+    {
+      "title": "The Odyssey",
+      "release_year": null,
+      "watch_date": "2026-07-19",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+      "slug": "the-odyssey-2026",
+      "viewing_url": "https://letterboxd.com/recu22/film/the-odyssey-2026/"
+    },
+    {
+      "title": "The Terminator",
+      "release_year": null,
+      "watch_date": "2026-07-19",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-terminator/",
+      "slug": "the-terminator",
+      "viewing_url": "https://letterboxd.com/recu22/film/the-terminator/"
+    },
+    {
+      "title": "The Silence of the Lambs",
+      "release_year": null,
+      "watch_date": "2026-07-18",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-silence-of-the-lambs/",
+      "slug": "the-silence-of-the-lambs",
+      "viewing_url": "https://letterboxd.com/recu22/film/the-silence-of-the-lambs/"
+    },
+    {
+      "title": "Dune",
+      "release_year": null,
+      "watch_date": "2026-07-15",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dune-2021/",
+      "slug": "dune-2021",
+      "viewing_url": "https://letterboxd.com/recu22/film/dune-2021/"
+    },
+    {
+      "title": "The Condemned",
+      "release_year": null,
+      "watch_date": "2026-07-14",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-condemned/",
+      "slug": "the-condemned",
+      "viewing_url": "https://letterboxd.com/recu22/film/the-condemned/"
+    },
+    {
+      "title": "The Nun",
+      "release_year": null,
+      "watch_date": "2026-07-13",
+      "rating": 1.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-nun-2018/",
+      "slug": "the-nun-2018",
+      "viewing_url": "https://letterboxd.com/recu22/film/the-nun-2018/"
+    },
+    {
+      "title": "A Serbian Film",
+      "release_year": null,
+      "watch_date": "2026-07-06",
+      "rating": 1.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/a-serbian-film/",
+      "slug": "a-serbian-film",
+      "viewing_url": "https://letterboxd.com/recu22/film/a-serbian-film/"
+    },
+    {
+      "title": "The Blair Witch Project",
+      "release_year": null,
+      "watch_date": "2026-07-05",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-blair-witch-project/",
+      "slug": "the-blair-witch-project",
+      "viewing_url": "https://letterboxd.com/recu22/film/the-blair-witch-project/"
+    },
+    {
+      "title": "I Saw the Sun",
+      "release_year": null,
+      "watch_date": "2026-06-21",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/i-saw-the-sun/",
+      "slug": "i-saw-the-sun",
+      "viewing_url": "https://letterboxd.com/recu22/film/i-saw-the-sun/"
+    },
+    {
+      "title": "Source Code",
+      "release_year": null,
+      "watch_date": "2026-06-15",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/source-code/",
+      "slug": "source-code",
+      "viewing_url": "https://letterboxd.com/recu22/film/source-code/"
+    },
+    {
+      "title": "The Conjuring",
+      "release_year": null,
+      "watch_date": "2026-05-29",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-conjuring/",
+      "slug": "the-conjuring",
+      "viewing_url": "https://letterboxd.com/recu22/film/the-conjuring/"
+    },
+    {
+      "title": "The Lighthouse",
+      "release_year": null,
+      "watch_date": "2026-05-29",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-lighthouse-2019/",
+      "slug": "the-lighthouse-2019",
+      "viewing_url": "https://letterboxd.com/recu22/film/the-lighthouse-2019/"
+    },
+    {
+      "title": "Alien³",
+      "release_year": null,
+      "watch_date": "2026-04-29",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/alien-3/",
+      "slug": "alien-3",
+      "viewing_url": "https://letterboxd.com/recu22/film/alien-3/"
+    },
+    {
+      "title": "Aliens",
+      "release_year": null,
+      "watch_date": "2026-04-28",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/aliens/",
+      "slug": "aliens",
+      "viewing_url": "https://letterboxd.com/recu22/film/aliens/"
+    },
+    {
+      "title": "Alien",
+      "release_year": null,
+      "watch_date": "2026-04-27",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/alien/",
+      "slug": "alien",
+      "viewing_url": "https://letterboxd.com/recu22/film/alien/"
+    },
+    {
+      "title": "The Ritual",
+      "release_year": null,
+      "watch_date": "2026-04-26",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-ritual-2017/",
+      "slug": "the-ritual-2017",
+      "viewing_url": "https://letterboxd.com/recu22/film/the-ritual-2017/"
+    },
+    {
+      "title": "It Chapter Two",
+      "release_year": null,
+      "watch_date": "2026-04-23",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/it-chapter-two/",
+      "slug": "it-chapter-two",
+      "viewing_url": "https://letterboxd.com/recu22/film/it-chapter-two/"
+    },
+    {
+      "title": "It",
+      "release_year": null,
+      "watch_date": "2026-04-08",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/it-2017/",
+      "slug": "it-2017",
+      "viewing_url": "https://letterboxd.com/recu22/film/it-2017/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 43,
+    "oldest_watch": "2026-04-08",
+    "newest_watch": "2026-11-28",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

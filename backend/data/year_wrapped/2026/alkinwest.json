@@ -1,0 +1,131 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "alkinwest",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 656,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 5
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 5,
+    "unique_films": 5,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 5,
+    "average_rating": 4.5,
+    "busiest_month": "2026-11",
+    "first_watch": "2026-11-15",
+    "last_watch": "2026-11-16",
+    "top_rated": [
+      {
+        "title": "Transformers",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-11-15",
+        "film_url": "https://letterboxd.com/film/transformers/",
+        "poster_url": null
+      },
+      {
+        "title": "Transformers: Dark of the Moon",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-11-16",
+        "film_url": "https://letterboxd.com/film/transformers-dark-of-the-moon/",
+        "poster_url": null
+      },
+      {
+        "title": "Transformers: Revenge of the Fallen",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-11-15",
+        "film_url": "https://letterboxd.com/film/transformers-revenge-of-the-fallen/",
+        "poster_url": null
+      },
+      {
+        "title": "In Whose Name?",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-11-15",
+        "film_url": "https://letterboxd.com/film/in-whose-name/",
+        "poster_url": null
+      },
+      {
+        "title": "War Dogs",
+        "release_year": null,
+        "rating": 3.0,
+        "watch_date": "2026-11-15",
+        "film_url": "https://letterboxd.com/film/war-dogs-2016/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "Transformers: Dark of the Moon",
+      "release_year": null,
+      "watch_date": "2026-11-16",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/transformers-dark-of-the-moon/",
+      "slug": "transformers-dark-of-the-moon",
+      "viewing_url": "https://letterboxd.com/alkinwest/film/transformers-dark-of-the-moon/"
+    },
+    {
+      "title": "In Whose Name?",
+      "release_year": null,
+      "watch_date": "2026-11-15",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/in-whose-name/",
+      "slug": "in-whose-name",
+      "viewing_url": "https://letterboxd.com/alkinwest/film/in-whose-name/"
+    },
+    {
+      "title": "War Dogs",
+      "release_year": null,
+      "watch_date": "2026-11-15",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/war-dogs-2016/",
+      "slug": "war-dogs-2016",
+      "viewing_url": "https://letterboxd.com/alkinwest/film/war-dogs-2016/"
+    },
+    {
+      "title": "Transformers: Revenge of the Fallen",
+      "release_year": null,
+      "watch_date": "2026-11-15",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/transformers-revenge-of-the-fallen/",
+      "slug": "transformers-revenge-of-the-fallen",
+      "viewing_url": "https://letterboxd.com/alkinwest/film/transformers-revenge-of-the-fallen/"
+    },
+    {
+      "title": "Transformers",
+      "release_year": null,
+      "watch_date": "2026-11-15",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/transformers/",
+      "slug": "transformers",
+      "viewing_url": "https://letterboxd.com/alkinwest/film/transformers/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 5,
+    "oldest_watch": "2026-11-15",
+    "newest_watch": "2026-11-16",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

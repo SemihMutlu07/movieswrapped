@@ -1,0 +1,87 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "su888eda",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 558,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 3
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 3,
+    "unique_films": 3,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 2,
+    "average_rating": 4.0,
+    "busiest_month": "2026-11",
+    "first_watch": "2026-08-08",
+    "last_watch": "2026-11-01",
+    "top_rated": [
+      {
+        "title": "My Father and My Son",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-11-01",
+        "film_url": "https://letterboxd.com/film/my-father-and-my-son/",
+        "poster_url": null
+      },
+      {
+        "title": "A Small September Affair",
+        "release_year": null,
+        "rating": 3.5,
+        "watch_date": "2026-08-08",
+        "film_url": "https://letterboxd.com/film/a-small-september-affair/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "Hilda Hurricane",
+      "release_year": null,
+      "watch_date": "2026-11-01",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hilda-hurricane/",
+      "slug": "hilda-hurricane",
+      "viewing_url": "https://letterboxd.com/su888eda/film/hilda-hurricane/"
+    },
+    {
+      "title": "My Father and My Son",
+      "release_year": null,
+      "watch_date": "2026-11-01",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/my-father-and-my-son/",
+      "slug": "my-father-and-my-son",
+      "viewing_url": "https://letterboxd.com/su888eda/film/my-father-and-my-son/"
+    },
+    {
+      "title": "A Small September Affair",
+      "release_year": null,
+      "watch_date": "2026-08-08",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/a-small-september-affair/",
+      "slug": "a-small-september-affair",
+      "viewing_url": "https://letterboxd.com/su888eda/film/a-small-september-affair/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 3,
+    "oldest_watch": "2026-08-08",
+    "newest_watch": "2026-11-01",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

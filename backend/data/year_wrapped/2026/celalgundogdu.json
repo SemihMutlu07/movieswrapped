@@ -1,0 +1,411 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "celalgundogdu",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 520,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 33
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 33,
+    "unique_films": 29,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 33,
+    "average_rating": 2.91,
+    "busiest_month": "2026-10",
+    "first_watch": "2026-01-11",
+    "last_watch": "2026-11-30",
+    "top_rated": [
+      {
+        "title": "A Bronx Tale",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-09-24",
+        "film_url": "https://letterboxd.com/film/a-bronx-tale/",
+        "poster_url": null
+      },
+      {
+        "title": "Casino Royale",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-11-30",
+        "film_url": "https://letterboxd.com/film/casino-royale-2006/",
+        "poster_url": null
+      },
+      {
+        "title": "A Separation",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-10-18",
+        "film_url": "https://letterboxd.com/film/a-separation/",
+        "poster_url": null
+      },
+      {
+        "title": "All About My Mother",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-10-22",
+        "film_url": "https://letterboxd.com/film/all-about-my-mother/",
+        "poster_url": null
+      },
+      {
+        "title": "Prisoners",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-10-16",
+        "film_url": "https://letterboxd.com/film/prisoners/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "Skyfall",
+      "release_year": null,
+      "watch_date": "2026-11-30",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/skyfall/",
+      "slug": "skyfall",
+      "viewing_url": "https://letterboxd.com/celalgundogdu/film/skyfall/1/"
+    },
+    {
+      "title": "Spectre",
+      "release_year": null,
+      "watch_date": "2026-11-30",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/spectre-2015/",
+      "slug": "spectre-2015",
+      "viewing_url": "https://letterboxd.com/celalgundogdu/film/spectre-2015/"
+    },
+    {
+      "title": "Skyfall",
+      "release_year": null,
+      "watch_date": "2026-11-30",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/skyfall/",
+      "slug": "skyfall",
+      "viewing_url": "https://letterboxd.com/celalgundogdu/film/skyfall/"
+    },
+    {
+      "title": "Quantum of Solace",
+      "release_year": null,
+      "watch_date": "2026-11-30",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/quantum-of-solace/",
+      "slug": "quantum-of-solace",
+      "viewing_url": "https://letterboxd.com/celalgundogdu/film/quantum-of-solace/"
+    },
+    {
+      "title": "Casino Royale",
+      "release_year": null,
+      "watch_date": "2026-11-30",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/casino-royale-2006/",
+      "slug": "casino-royale-2006",
+      "viewing_url": "https://letterboxd.com/celalgundogdu/film/casino-royale-2006/"
+    },
+    {
+      "title": "The Hangover Part II",
+      "release_year": null,
+      "watch_date": "2026-11-20",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-hangover-part-ii/",
+      "slug": "the-hangover-part-ii",
+      "viewing_url": "https://letterboxd.com/celalgundogdu/film/the-hangover-part-ii/"
+    },
+    {
+      "title": "Brave",
+      "release_year": null,
+      "watch_date": "2026-11-06",
+      "rating": 1.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/brave-2012/",
+      "slug": "brave-2012",
+      "viewing_url": "https://letterboxd.com/celalgundogdu/film/brave-2012/"
+    },
+    {
+      "title": "The Salesman",
+      "release_year": null,
+      "watch_date": "2026-11-03",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-salesman-2016/",
+      "slug": "the-salesman-2016",
+      "viewing_url": "https://letterboxd.com/celalgundogdu/film/the-salesman-2016/"
+    },
+    {
+      "title": "No Hard Feelings",
+      "release_year": null,
+      "watch_date": "2026-10-27",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/no-hard-feelings-2023/",
+      "slug": "no-hard-feelings-2023",
+      "viewing_url": "https://letterboxd.com/celalgundogdu/film/no-hard-feelings-2023/"
+    },
+    {
+      "title": "At the Bar",
+      "release_year": null,
+      "watch_date": "2026-10-22",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/at-the-bar/",
+      "slug": "at-the-bar",
+      "viewing_url": "https://letterboxd.com/celalgundogdu/film/at-the-bar/"
+    },
+    {
+      "title": "All About My Mother",
+      "release_year": null,
+      "watch_date": "2026-10-22",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/all-about-my-mother/",
+      "slug": "all-about-my-mother",
+      "viewing_url": "https://letterboxd.com/celalgundogdu/film/all-about-my-mother/"
+    },
+    {
+      "title": "Heart of the Beast",
+      "release_year": null,
+      "watch_date": "2026-10-21",
+      "rating": 1.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/heart-of-the-beast-2026/",
+      "slug": "heart-of-the-beast-2026",
+      "viewing_url": "https://letterboxd.com/celalgundogdu/film/heart-of-the-beast-2026/"
+    },
+    {
+      "title": "Easy A",
+      "release_year": null,
+      "watch_date": "2026-10-21",
+      "rating": 0.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/easy-a/",
+      "slug": "easy-a",
+      "viewing_url": "https://letterboxd.com/celalgundogdu/film/easy-a/"
+    },
+    {
+      "title": "A Separation",
+      "release_year": null,
+      "watch_date": "2026-10-18",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/a-separation/",
+      "slug": "a-separation",
+      "viewing_url": "https://letterboxd.com/celalgundogdu/film/a-separation/"
+    },
+    {
+      "title": "The 40 Year Old Virgin",
+      "release_year": null,
+      "watch_date": "2026-10-17",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-40-year-old-virgin/",
+      "slug": "the-40-year-old-virgin",
+      "viewing_url": "https://letterboxd.com/celalgundogdu/film/the-40-year-old-virgin/"
+    },
+    {
+      "title": "About Dry Grasses",
+      "release_year": null,
+      "watch_date": "2026-10-17",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/about-dry-grasses/",
+      "slug": "about-dry-grasses",
+      "viewing_url": "https://letterboxd.com/celalgundogdu/film/about-dry-grasses/"
+    },
+    {
+      "title": "The Proposal",
+      "release_year": null,
+      "watch_date": "2026-10-17",
+      "rating": 0.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-proposal-2009/",
+      "slug": "the-proposal-2009",
+      "viewing_url": "https://letterboxd.com/celalgundogdu/film/the-proposal-2009/"
+    },
+    {
+      "title": "Ford v Ferrari",
+      "release_year": null,
+      "watch_date": "2026-10-16",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/ford-v-ferrari/",
+      "slug": "ford-v-ferrari",
+      "viewing_url": "https://letterboxd.com/celalgundogdu/film/ford-v-ferrari/"
+    },
+    {
+      "title": "Taksim Hold'em",
+      "release_year": null,
+      "watch_date": "2026-10-16",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/taksim-holdem/",
+      "slug": "taksim-holdem",
+      "viewing_url": "https://letterboxd.com/celalgundogdu/film/taksim-holdem/"
+    },
+    {
+      "title": "Prisoners",
+      "release_year": null,
+      "watch_date": "2026-10-16",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/prisoners/",
+      "slug": "prisoners",
+      "viewing_url": "https://letterboxd.com/celalgundogdu/film/prisoners/"
+    },
+    {
+      "title": "The Bandit",
+      "release_year": null,
+      "watch_date": "2026-10-15",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-bandit/",
+      "slug": "the-bandit",
+      "viewing_url": "https://letterboxd.com/celalgundogdu/film/the-bandit/"
+    },
+    {
+      "title": "Guy Ritchie's The Covenant",
+      "release_year": null,
+      "watch_date": "2026-10-14",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/guy-ritchies-the-covenant/",
+      "slug": "guy-ritchies-the-covenant",
+      "viewing_url": "https://letterboxd.com/celalgundogdu/film/guy-ritchies-the-covenant/"
+    },
+    {
+      "title": "Souleymane's Story",
+      "release_year": null,
+      "watch_date": "2026-10-14",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/souleymanes-story/",
+      "slug": "souleymanes-story",
+      "viewing_url": "https://letterboxd.com/celalgundogdu/film/souleymanes-story/"
+    },
+    {
+      "title": "Inside",
+      "release_year": null,
+      "watch_date": "2026-10-14",
+      "rating": 1.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/inside-2012/",
+      "slug": "inside-2012",
+      "viewing_url": "https://letterboxd.com/celalgundogdu/film/inside-2012/2/"
+    },
+    {
+      "title": "Inside",
+      "release_year": null,
+      "watch_date": "2026-10-13",
+      "rating": 1.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/inside-2012/",
+      "slug": "inside-2012",
+      "viewing_url": "https://letterboxd.com/celalgundogdu/film/inside-2012/1/"
+    },
+    {
+      "title": "Inside",
+      "release_year": null,
+      "watch_date": "2026-10-13",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/inside-2012/",
+      "slug": "inside-2012",
+      "viewing_url": "https://letterboxd.com/celalgundogdu/film/inside-2012/"
+    },
+    {
+      "title": "Thursday",
+      "release_year": null,
+      "watch_date": "2026-10-10",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/thursday/",
+      "slug": "thursday",
+      "viewing_url": "https://letterboxd.com/celalgundogdu/film/thursday/"
+    },
+    {
+      "title": "A Bronx Tale",
+      "release_year": null,
+      "watch_date": "2026-09-24",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/a-bronx-tale/",
+      "slug": "a-bronx-tale",
+      "viewing_url": "https://letterboxd.com/celalgundogdu/film/a-bronx-tale/"
+    },
+    {
+      "title": "Spider-Man: Brand New Day",
+      "release_year": null,
+      "watch_date": "2026-09-20",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/spider-man-brand-new-day/",
+      "slug": "spider-man-brand-new-day",
+      "viewing_url": "https://letterboxd.com/celalgundogdu/film/spider-man-brand-new-day/"
+    },
+    {
+      "title": "Perfect Sense",
+      "release_year": null,
+      "watch_date": "2026-01-11",
+      "rating": 1.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/perfect-sense/",
+      "slug": "perfect-sense",
+      "viewing_url": "https://letterboxd.com/celalgundogdu/film/perfect-sense/1/"
+    },
+    {
+      "title": "How to Lose a Guy in 10 Days",
+      "release_year": null,
+      "watch_date": "2026-01-11",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/how-to-lose-a-guy-in-10-days/",
+      "slug": "how-to-lose-a-guy-in-10-days",
+      "viewing_url": "https://letterboxd.com/celalgundogdu/film/how-to-lose-a-guy-in-10-days/"
+    },
+    {
+      "title": "Soyut Dışavurumcu Bir Dostluğun Anatomisi Veyahut Yan Yana",
+      "release_year": null,
+      "watch_date": "2026-01-11",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/soyut-dsavurumcu-bir-dostlugun-anatomisi/",
+      "slug": "soyut-dsavurumcu-bir-dostlugun-anatomisi",
+      "viewing_url": "https://letterboxd.com/celalgundogdu/film/soyut-dsavurumcu-bir-dostlugun-anatomisi/"
+    },
+    {
+      "title": "Perfect Sense",
+      "release_year": null,
+      "watch_date": "2026-01-11",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/perfect-sense/",
+      "slug": "perfect-sense",
+      "viewing_url": "https://letterboxd.com/celalgundogdu/film/perfect-sense/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 33,
+    "oldest_watch": "2026-01-11",
+    "newest_watch": "2026-11-30",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

@@ -1,0 +1,551 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "bertonghen",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 1057,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 47
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 47,
+    "unique_films": 47,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 42,
+    "average_rating": 4.06,
+    "busiest_month": "2026-10",
+    "first_watch": "2026-01-02",
+    "last_watch": "2026-11-22",
+    "top_rated": [
+      {
+        "title": "Braveheart",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-04-11",
+        "film_url": "https://letterboxd.com/film/braveheart/",
+        "poster_url": null
+      },
+      {
+        "title": "Chernobyl",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-10-24",
+        "film_url": "https://letterboxd.com/film/chernobyl/",
+        "poster_url": null
+      },
+      {
+        "title": "Good Will Hunting",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-10-19",
+        "film_url": "https://letterboxd.com/film/good-will-hunting/",
+        "poster_url": null
+      },
+      {
+        "title": "Hamnet",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-02-09",
+        "film_url": "https://letterboxd.com/film/hamnet/",
+        "poster_url": null
+      },
+      {
+        "title": "Harry Potter and the Goblet of Fire",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-10-30",
+        "film_url": "https://letterboxd.com/film/harry-potter-and-the-goblet-of-fire/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "Closer",
+      "release_year": null,
+      "watch_date": "2026-11-22",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/closer/",
+      "slug": "closer",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/closer/"
+    },
+    {
+      "title": "Steve",
+      "release_year": null,
+      "watch_date": "2026-11-20",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/steve-2025/",
+      "slug": "steve-2025",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/steve-2025/"
+    },
+    {
+      "title": "The Fall",
+      "release_year": null,
+      "watch_date": "2026-11-01",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-fall/",
+      "slug": "the-fall",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/the-fall/1/"
+    },
+    {
+      "title": "The Thing",
+      "release_year": null,
+      "watch_date": "2026-10-30",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-thing/",
+      "slug": "the-thing",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/the-thing/"
+    },
+    {
+      "title": "Harry Potter and the Order of the Phoenix",
+      "release_year": null,
+      "watch_date": "2026-10-30",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/harry-potter-and-the-order-of-the-phoenix/",
+      "slug": "harry-potter-and-the-order-of-the-phoenix",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/harry-potter-and-the-order-of-the-phoenix/"
+    },
+    {
+      "title": "Harry Potter and the Goblet of Fire",
+      "release_year": null,
+      "watch_date": "2026-10-30",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/harry-potter-and-the-goblet-of-fire/",
+      "slug": "harry-potter-and-the-goblet-of-fire",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/harry-potter-and-the-goblet-of-fire/1/"
+    },
+    {
+      "title": "There Will Be Blood",
+      "release_year": null,
+      "watch_date": "2026-10-29",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/there-will-be-blood/",
+      "slug": "there-will-be-blood",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/there-will-be-blood/"
+    },
+    {
+      "title": "Harry Potter and the Prisoner of Azkaban",
+      "release_year": null,
+      "watch_date": "2026-10-29",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/harry-potter-and-the-prisoner-of-azkaban/",
+      "slug": "harry-potter-and-the-prisoner-of-azkaban",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/harry-potter-and-the-prisoner-of-azkaban/1/"
+    },
+    {
+      "title": "Chernobyl",
+      "release_year": null,
+      "watch_date": "2026-10-24",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/chernobyl/",
+      "slug": "chernobyl",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/chernobyl/"
+    },
+    {
+      "title": "Good Will Hunting",
+      "release_year": null,
+      "watch_date": "2026-10-19",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/good-will-hunting/",
+      "slug": "good-will-hunting",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/good-will-hunting/"
+    },
+    {
+      "title": "Stand by Me",
+      "release_year": null,
+      "watch_date": "2026-10-18",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/stand-by-me/",
+      "slug": "stand-by-me",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/stand-by-me/"
+    },
+    {
+      "title": "Close",
+      "release_year": null,
+      "watch_date": "2026-10-18",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/close-2022/",
+      "slug": "close-2022",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/close-2022/"
+    },
+    {
+      "title": "No Other Choice",
+      "release_year": null,
+      "watch_date": "2026-10-12",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/no-other-choice-2025/",
+      "slug": "no-other-choice-2025",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/no-other-choice-2025/"
+    },
+    {
+      "title": "Paris, Texas",
+      "release_year": null,
+      "watch_date": "2026-10-12",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/paris-texas/",
+      "slug": "paris-texas",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/paris-texas/"
+    },
+    {
+      "title": "Collateral",
+      "release_year": null,
+      "watch_date": "2026-10-09",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/collateral/",
+      "slug": "collateral",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/collateral/"
+    },
+    {
+      "title": "Primal Fear",
+      "release_year": null,
+      "watch_date": "2026-10-04",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/primal-fear/",
+      "slug": "primal-fear",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/primal-fear/"
+    },
+    {
+      "title": "Prisoners",
+      "release_year": null,
+      "watch_date": "2026-09-07",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/prisoners/",
+      "slug": "prisoners",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/prisoners/"
+    },
+    {
+      "title": "The Meg",
+      "release_year": null,
+      "watch_date": "2026-08-24",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-meg/",
+      "slug": "the-meg",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/the-meg/1/"
+    },
+    {
+      "title": "Speak No Evil",
+      "release_year": null,
+      "watch_date": "2026-08-21",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/speak-no-evil-2024/",
+      "slug": "speak-no-evil-2024",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/speak-no-evil-2024/"
+    },
+    {
+      "title": "Spider-Man 2",
+      "release_year": null,
+      "watch_date": "2026-07-09",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/spider-man-2/",
+      "slug": "spider-man-2",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/spider-man-2/"
+    },
+    {
+      "title": "Spider-Man",
+      "release_year": null,
+      "watch_date": "2026-07-09",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/spider-man/",
+      "slug": "spider-man",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/spider-man/"
+    },
+    {
+      "title": "War of the Worlds",
+      "release_year": null,
+      "watch_date": "2026-06-19",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/war-of-the-worlds/",
+      "slug": "war-of-the-worlds",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/war-of-the-worlds/"
+    },
+    {
+      "title": "La Grazia",
+      "release_year": null,
+      "watch_date": "2026-05-25",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/la-grazia/",
+      "slug": "la-grazia",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/la-grazia/"
+    },
+    {
+      "title": "Life, and Nothing More…",
+      "release_year": null,
+      "watch_date": "2026-05-14",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/life-and-nothing-more/",
+      "slug": "life-and-nothing-more",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/life-and-nothing-more/"
+    },
+    {
+      "title": "Hiroshima Mon Amour",
+      "release_year": null,
+      "watch_date": "2026-05-12",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hiroshima-mon-amour/",
+      "slug": "hiroshima-mon-amour",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/hiroshima-mon-amour/"
+    },
+    {
+      "title": "No Hard Feelings",
+      "release_year": null,
+      "watch_date": "2026-05-12",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/no-hard-feelings-2023/",
+      "slug": "no-hard-feelings-2023",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/no-hard-feelings-2023/"
+    },
+    {
+      "title": "Reprise",
+      "release_year": null,
+      "watch_date": "2026-05-11",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/reprise/",
+      "slug": "reprise",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/reprise/"
+    },
+    {
+      "title": "The Perks of Being a Wallflower",
+      "release_year": null,
+      "watch_date": "2026-05-08",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-perks-of-being-a-wallflower/",
+      "slug": "the-perks-of-being-a-wallflower",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/the-perks-of-being-a-wallflower/1/"
+    },
+    {
+      "title": "Incendies",
+      "release_year": null,
+      "watch_date": "2026-04-29",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/incendies/",
+      "slug": "incendies",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/incendies/"
+    },
+    {
+      "title": "A Useful Ghost",
+      "release_year": null,
+      "watch_date": "2026-04-17",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/a-useful-ghost/",
+      "slug": "a-useful-ghost",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/a-useful-ghost/"
+    },
+    {
+      "title": "The Last Viking",
+      "release_year": null,
+      "watch_date": "2026-04-13",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-last-viking-2025/",
+      "slug": "the-last-viking-2025",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/the-last-viking-2025/"
+    },
+    {
+      "title": "Hold onto Me",
+      "release_year": null,
+      "watch_date": "2026-04-12",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hold-onto-me/",
+      "slug": "hold-onto-me",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/hold-onto-me/"
+    },
+    {
+      "title": "Braveheart",
+      "release_year": null,
+      "watch_date": "2026-04-11",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/braveheart/",
+      "slug": "braveheart",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/braveheart/"
+    },
+    {
+      "title": "Short Summer",
+      "release_year": null,
+      "watch_date": "2026-04-11",
+      "rating": 0.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/short-summer-2025/",
+      "slug": "short-summer-2025",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/short-summer-2025/"
+    },
+    {
+      "title": "Project Hail Mary",
+      "release_year": null,
+      "watch_date": "2026-04-10",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/project-hail-mary/",
+      "slug": "project-hail-mary",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/project-hail-mary/"
+    },
+    {
+      "title": "Parasite",
+      "release_year": null,
+      "watch_date": "2026-04-10",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/parasite-2019/",
+      "slug": "parasite-2019",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/parasite-2019/"
+    },
+    {
+      "title": "Masayume",
+      "release_year": null,
+      "watch_date": "2026-04-09",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/masayume/",
+      "slug": "masayume",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/masayume/"
+    },
+    {
+      "title": "The Backrooms (Found Footage)",
+      "release_year": null,
+      "watch_date": "2026-04-04",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-backrooms-found-footage/",
+      "slug": "the-backrooms-found-footage",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/the-backrooms-found-footage/"
+    },
+    {
+      "title": "A Bittersweet Life",
+      "release_year": null,
+      "watch_date": "2026-03-05",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/a-bittersweet-life/",
+      "slug": "a-bittersweet-life",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/a-bittersweet-life/"
+    },
+    {
+      "title": "The Roses",
+      "release_year": null,
+      "watch_date": "2026-03-01",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-roses-2025/",
+      "slug": "the-roses-2025",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/the-roses-2025/"
+    },
+    {
+      "title": "Fargo",
+      "release_year": null,
+      "watch_date": "2026-02-27",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/fargo/",
+      "slug": "fargo",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/fargo/"
+    },
+    {
+      "title": "Sirāt",
+      "release_year": null,
+      "watch_date": "2026-02-27",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sirat-2025/",
+      "slug": "sirat-2025",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/sirat-2025/"
+    },
+    {
+      "title": "One Battle After Another",
+      "release_year": null,
+      "watch_date": "2026-02-20",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/one-battle-after-another/",
+      "slug": "one-battle-after-another",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/one-battle-after-another/"
+    },
+    {
+      "title": "Bugonia",
+      "release_year": null,
+      "watch_date": "2026-02-17",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/bugonia/",
+      "slug": "bugonia",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/bugonia/"
+    },
+    {
+      "title": "Hamnet",
+      "release_year": null,
+      "watch_date": "2026-02-09",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hamnet/",
+      "slug": "hamnet",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/hamnet/"
+    },
+    {
+      "title": "Sentimental Value",
+      "release_year": null,
+      "watch_date": "2026-01-04",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sentimental-value-2025/",
+      "slug": "sentimental-value-2025",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/sentimental-value-2025/"
+    },
+    {
+      "title": "The Bourne Identity",
+      "release_year": null,
+      "watch_date": "2026-01-02",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-bourne-identity-2002/",
+      "slug": "the-bourne-identity-2002",
+      "viewing_url": "https://letterboxd.com/bertonghen/film/the-bourne-identity-2002/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 47,
+    "oldest_watch": "2026-01-02",
+    "newest_watch": "2026-11-22",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

@@ -1,0 +1,411 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "enesakyol",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 988,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 33
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 33,
+    "unique_films": 33,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 32,
+    "average_rating": 3.52,
+    "busiest_month": "2026-06",
+    "first_watch": "2026-04-11",
+    "last_watch": "2026-11-21",
+    "top_rated": [
+      {
+        "title": "Inside Out 2",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-06-21",
+        "film_url": "https://letterboxd.com/film/inside-out-2-2024/",
+        "poster_url": null
+      },
+      {
+        "title": "Scott Pilgrim vs. the World",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-09-27",
+        "film_url": "https://letterboxd.com/film/scott-pilgrim-vs-the-world/",
+        "poster_url": null
+      },
+      {
+        "title": "Braveheart",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-06-01",
+        "film_url": "https://letterboxd.com/film/braveheart/",
+        "poster_url": null
+      },
+      {
+        "title": "Climax",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-09-13",
+        "film_url": "https://letterboxd.com/film/climax-2018/",
+        "poster_url": null
+      },
+      {
+        "title": "Enter the Void",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-09-23",
+        "film_url": "https://letterboxd.com/film/enter-the-void/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "You Can See Everything",
+      "release_year": null,
+      "watch_date": "2026-11-21",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/you-can-see-everything/",
+      "slug": "you-can-see-everything",
+      "viewing_url": "https://letterboxd.com/enesakyol/film/you-can-see-everything/"
+    },
+    {
+      "title": "Wild Horse Nine",
+      "release_year": null,
+      "watch_date": "2026-11-21",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/wild-horse-nine/",
+      "slug": "wild-horse-nine",
+      "viewing_url": "https://letterboxd.com/enesakyol/film/wild-horse-nine/"
+    },
+    {
+      "title": "Invasion",
+      "release_year": null,
+      "watch_date": "2026-10-31",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/invasion-1969/",
+      "slug": "invasion-1969",
+      "viewing_url": "https://letterboxd.com/enesakyol/film/invasion-1969/"
+    },
+    {
+      "title": "Scott Pilgrim vs. the World",
+      "release_year": null,
+      "watch_date": "2026-09-27",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/scott-pilgrim-vs-the-world/",
+      "slug": "scott-pilgrim-vs-the-world",
+      "viewing_url": "https://letterboxd.com/enesakyol/film/scott-pilgrim-vs-the-world/"
+    },
+    {
+      "title": "Superbad",
+      "release_year": null,
+      "watch_date": "2026-09-27",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/superbad/",
+      "slug": "superbad",
+      "viewing_url": "https://letterboxd.com/enesakyol/film/superbad/"
+    },
+    {
+      "title": "Enter the Void",
+      "release_year": null,
+      "watch_date": "2026-09-23",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/enter-the-void/",
+      "slug": "enter-the-void",
+      "viewing_url": "https://letterboxd.com/enesakyol/film/enter-the-void/"
+    },
+    {
+      "title": "Backrooms",
+      "release_year": null,
+      "watch_date": "2026-09-16",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/backrooms-2026/",
+      "slug": "backrooms-2026",
+      "viewing_url": "https://letterboxd.com/enesakyol/film/backrooms-2026/"
+    },
+    {
+      "title": "Climax",
+      "release_year": null,
+      "watch_date": "2026-09-13",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/climax-2018/",
+      "slug": "climax-2018",
+      "viewing_url": "https://letterboxd.com/enesakyol/film/climax-2018/"
+    },
+    {
+      "title": "Pardon",
+      "release_year": null,
+      "watch_date": "2026-07-27",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/pardon/",
+      "slug": "pardon",
+      "viewing_url": "https://letterboxd.com/enesakyol/film/pardon/"
+    },
+    {
+      "title": "The Odyssey",
+      "release_year": null,
+      "watch_date": "2026-07-27",
+      "rating": 1.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+      "slug": "the-odyssey-2026",
+      "viewing_url": "https://letterboxd.com/enesakyol/film/the-odyssey-2026/"
+    },
+    {
+      "title": "La Haine",
+      "release_year": null,
+      "watch_date": "2026-07-24",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/la-haine/",
+      "slug": "la-haine",
+      "viewing_url": "https://letterboxd.com/enesakyol/film/la-haine/"
+    },
+    {
+      "title": "Obsession",
+      "release_year": null,
+      "watch_date": "2026-07-20",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/obsession-2025/",
+      "slug": "obsession-2025",
+      "viewing_url": "https://letterboxd.com/enesakyol/film/obsession-2025/"
+    },
+    {
+      "title": "Citizen Kane",
+      "release_year": null,
+      "watch_date": "2026-07-06",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/citizen-kane/",
+      "slug": "citizen-kane",
+      "viewing_url": "https://letterboxd.com/enesakyol/film/citizen-kane/"
+    },
+    {
+      "title": "Midnight in Paris",
+      "release_year": null,
+      "watch_date": "2026-07-02",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/midnight-in-paris/",
+      "slug": "midnight-in-paris",
+      "viewing_url": "https://letterboxd.com/enesakyol/film/midnight-in-paris/"
+    },
+    {
+      "title": "Soul",
+      "release_year": null,
+      "watch_date": "2026-06-29",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/soul-2020/",
+      "slug": "soul-2020",
+      "viewing_url": "https://letterboxd.com/enesakyol/film/soul-2020/"
+    },
+    {
+      "title": "The Killing of a Sacred Deer",
+      "release_year": null,
+      "watch_date": "2026-06-28",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-killing-of-a-sacred-deer/",
+      "slug": "the-killing-of-a-sacred-deer",
+      "viewing_url": "https://letterboxd.com/enesakyol/film/the-killing-of-a-sacred-deer/"
+    },
+    {
+      "title": "Inside Out 2",
+      "release_year": null,
+      "watch_date": "2026-06-21",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/inside-out-2-2024/",
+      "slug": "inside-out-2-2024",
+      "viewing_url": "https://letterboxd.com/enesakyol/film/inside-out-2-2024/"
+    },
+    {
+      "title": "Toy Story 5",
+      "release_year": null,
+      "watch_date": "2026-06-19",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/toy-story-5/",
+      "slug": "toy-story-5",
+      "viewing_url": "https://letterboxd.com/enesakyol/film/toy-story-5/"
+    },
+    {
+      "title": "Toy Story 4",
+      "release_year": null,
+      "watch_date": "2026-06-12",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/toy-story-4/",
+      "slug": "toy-story-4",
+      "viewing_url": "https://letterboxd.com/enesakyol/film/toy-story-4/"
+    },
+    {
+      "title": "Gravity",
+      "release_year": null,
+      "watch_date": "2026-06-11",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/gravity-2013/",
+      "slug": "gravity-2013",
+      "viewing_url": "https://letterboxd.com/enesakyol/film/gravity-2013/"
+    },
+    {
+      "title": "Ad Astra",
+      "release_year": null,
+      "watch_date": "2026-06-11",
+      "rating": 1.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/ad-astra-2019/",
+      "slug": "ad-astra-2019",
+      "viewing_url": "https://letterboxd.com/enesakyol/film/ad-astra-2019/"
+    },
+    {
+      "title": "Toy Story 3",
+      "release_year": null,
+      "watch_date": "2026-06-10",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/toy-story-3/",
+      "slug": "toy-story-3",
+      "viewing_url": "https://letterboxd.com/enesakyol/film/toy-story-3/"
+    },
+    {
+      "title": "Project Hail Mary",
+      "release_year": null,
+      "watch_date": "2026-06-10",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/project-hail-mary/",
+      "slug": "project-hail-mary",
+      "viewing_url": "https://letterboxd.com/enesakyol/film/project-hail-mary/1/"
+    },
+    {
+      "title": "Toy Story 2",
+      "release_year": null,
+      "watch_date": "2026-06-09",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/toy-story-2/",
+      "slug": "toy-story-2",
+      "viewing_url": "https://letterboxd.com/enesakyol/film/toy-story-2/"
+    },
+    {
+      "title": "Toy Story",
+      "release_year": null,
+      "watch_date": "2026-06-08",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/toy-story/",
+      "slug": "toy-story",
+      "viewing_url": "https://letterboxd.com/enesakyol/film/toy-story/"
+    },
+    {
+      "title": "Braveheart",
+      "release_year": null,
+      "watch_date": "2026-06-01",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/braveheart/",
+      "slug": "braveheart",
+      "viewing_url": "https://letterboxd.com/enesakyol/film/braveheart/"
+    },
+    {
+      "title": "Kingdom of Heaven",
+      "release_year": null,
+      "watch_date": "2026-05-31",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/kingdom-of-heaven/",
+      "slug": "kingdom-of-heaven",
+      "viewing_url": "https://letterboxd.com/enesakyol/film/kingdom-of-heaven/"
+    },
+    {
+      "title": "Gladiator",
+      "release_year": null,
+      "watch_date": "2026-05-28",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/gladiator-2000/",
+      "slug": "gladiator-2000",
+      "viewing_url": "https://letterboxd.com/enesakyol/film/gladiator-2000/"
+    },
+    {
+      "title": "Troy",
+      "release_year": null,
+      "watch_date": "2026-05-27",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/troy/",
+      "slug": "troy",
+      "viewing_url": "https://letterboxd.com/enesakyol/film/troy/"
+    },
+    {
+      "title": "The Drama",
+      "release_year": null,
+      "watch_date": "2026-05-15",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-drama/",
+      "slug": "the-drama",
+      "viewing_url": "https://letterboxd.com/enesakyol/film/the-drama/"
+    },
+    {
+      "title": "Michael",
+      "release_year": null,
+      "watch_date": "2026-05-13",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/michael-2026/",
+      "slug": "michael-2026",
+      "viewing_url": "https://letterboxd.com/enesakyol/film/michael-2026/"
+    },
+    {
+      "title": "Zoolander",
+      "release_year": null,
+      "watch_date": "2026-05-11",
+      "rating": 1.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/zoolander/",
+      "slug": "zoolander",
+      "viewing_url": "https://letterboxd.com/enesakyol/film/zoolander/"
+    },
+    {
+      "title": "The Double Life of Véronique",
+      "release_year": null,
+      "watch_date": "2026-04-11",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-double-life-of-veronique/",
+      "slug": "the-double-life-of-veronique",
+      "viewing_url": "https://letterboxd.com/enesakyol/film/the-double-life-of-veronique/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 33,
+    "oldest_watch": "2026-04-11",
+    "newest_watch": "2026-11-21",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

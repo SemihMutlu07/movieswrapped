@@ -1,0 +1,181 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "acilmat",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 882,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 10
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 10,
+    "unique_films": 10,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 10,
+    "average_rating": 3.7,
+    "busiest_month": "2026-02",
+    "first_watch": "2026-01-03",
+    "last_watch": "2026-11-21",
+    "top_rated": [
+      {
+        "title": "Her",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-02-14",
+        "film_url": "https://letterboxd.com/film/her/",
+        "poster_url": null
+      },
+      {
+        "title": "21 Grams",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-02-22",
+        "film_url": "https://letterboxd.com/film/21-grams/",
+        "poster_url": null
+      },
+      {
+        "title": "You Can See Everything",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-11-21",
+        "film_url": "https://letterboxd.com/film/you-can-see-everything/",
+        "poster_url": null
+      },
+      {
+        "title": "I Stand Alone",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-02-19",
+        "film_url": "https://letterboxd.com/film/i-stand-alone/",
+        "poster_url": null
+      },
+      {
+        "title": "Irreversible",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-01-03",
+        "film_url": "https://letterboxd.com/film/irreversible/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "You Can See Everything",
+      "release_year": null,
+      "watch_date": "2026-11-21",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/you-can-see-everything/",
+      "slug": "you-can-see-everything",
+      "viewing_url": "https://letterboxd.com/acilmat/film/you-can-see-everything/"
+    },
+    {
+      "title": "Donnie Darko",
+      "release_year": null,
+      "watch_date": "2026-02-24",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/donnie-darko/",
+      "slug": "donnie-darko",
+      "viewing_url": "https://letterboxd.com/acilmat/film/donnie-darko/"
+    },
+    {
+      "title": "21 Grams",
+      "release_year": null,
+      "watch_date": "2026-02-22",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/21-grams/",
+      "slug": "21-grams",
+      "viewing_url": "https://letterboxd.com/acilmat/film/21-grams/"
+    },
+    {
+      "title": "I Stand Alone",
+      "release_year": null,
+      "watch_date": "2026-02-19",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/i-stand-alone/",
+      "slug": "i-stand-alone",
+      "viewing_url": "https://letterboxd.com/acilmat/film/i-stand-alone/"
+    },
+    {
+      "title": "The Killing of a Sacred Deer",
+      "release_year": null,
+      "watch_date": "2026-02-19",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-killing-of-a-sacred-deer/",
+      "slug": "the-killing-of-a-sacred-deer",
+      "viewing_url": "https://letterboxd.com/acilmat/film/the-killing-of-a-sacred-deer/"
+    },
+    {
+      "title": "Her",
+      "release_year": null,
+      "watch_date": "2026-02-14",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/her/",
+      "slug": "her",
+      "viewing_url": "https://letterboxd.com/acilmat/film/her/"
+    },
+    {
+      "title": "The Thing",
+      "release_year": null,
+      "watch_date": "2026-02-12",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-thing/",
+      "slug": "the-thing",
+      "viewing_url": "https://letterboxd.com/acilmat/film/the-thing/"
+    },
+    {
+      "title": "Fallen Angels",
+      "release_year": null,
+      "watch_date": "2026-02-11",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/fallen-angels/",
+      "slug": "fallen-angels",
+      "viewing_url": "https://letterboxd.com/acilmat/film/fallen-angels/2/"
+    },
+    {
+      "title": "Raw",
+      "release_year": null,
+      "watch_date": "2026-01-23",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/raw-2016/",
+      "slug": "raw-2016",
+      "viewing_url": "https://letterboxd.com/acilmat/film/raw-2016/"
+    },
+    {
+      "title": "Irreversible",
+      "release_year": null,
+      "watch_date": "2026-01-03",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/irreversible/",
+      "slug": "irreversible",
+      "viewing_url": "https://letterboxd.com/acilmat/film/irreversible/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 10,
+    "oldest_watch": "2026-01-03",
+    "newest_watch": "2026-11-21",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

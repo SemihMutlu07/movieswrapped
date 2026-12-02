@@ -1,0 +1,191 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "kutercan",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 630,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 11
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 11,
+    "unique_films": 11,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 10,
+    "average_rating": 3.5,
+    "busiest_month": "2026-04",
+    "first_watch": "2026-01-04",
+    "last_watch": "2026-11-03",
+    "top_rated": [
+      {
+        "title": "You Can See Everything",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-11-03",
+        "film_url": "https://letterboxd.com/film/you-can-see-everything/",
+        "poster_url": null
+      },
+      {
+        "title": "Hamnet",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-02-28",
+        "film_url": "https://letterboxd.com/film/hamnet/",
+        "poster_url": null
+      },
+      {
+        "title": "Obsession",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-04-14",
+        "film_url": "https://letterboxd.com/film/obsession-2025/",
+        "poster_url": null
+      },
+      {
+        "title": "Project Hail Mary",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-04-23",
+        "film_url": "https://letterboxd.com/film/project-hail-mary/",
+        "poster_url": null
+      },
+      {
+        "title": "The Odyssey",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-07-30",
+        "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "You Can See Everything",
+      "release_year": null,
+      "watch_date": "2026-11-03",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/you-can-see-everything/",
+      "slug": "you-can-see-everything",
+      "viewing_url": "https://letterboxd.com/kutercan/film/you-can-see-everything/"
+    },
+    {
+      "title": "The Odyssey",
+      "release_year": null,
+      "watch_date": "2026-07-30",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+      "slug": "the-odyssey-2026",
+      "viewing_url": "https://letterboxd.com/kutercan/film/the-odyssey-2026/"
+    },
+    {
+      "title": "Toy Story 5",
+      "release_year": null,
+      "watch_date": "2026-07-05",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/toy-story-5/",
+      "slug": "toy-story-5",
+      "viewing_url": "https://letterboxd.com/kutercan/film/toy-story-5/"
+    },
+    {
+      "title": "Backrooms",
+      "release_year": null,
+      "watch_date": "2026-06-14",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/backrooms-2026/",
+      "slug": "backrooms-2026",
+      "viewing_url": "https://letterboxd.com/kutercan/film/backrooms-2026/"
+    },
+    {
+      "title": "Project Hail Mary",
+      "release_year": null,
+      "watch_date": "2026-04-23",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/project-hail-mary/",
+      "slug": "project-hail-mary",
+      "viewing_url": "https://letterboxd.com/kutercan/film/project-hail-mary/"
+    },
+    {
+      "title": "The Drama",
+      "release_year": null,
+      "watch_date": "2026-04-22",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-drama/",
+      "slug": "the-drama",
+      "viewing_url": "https://letterboxd.com/kutercan/film/the-drama/"
+    },
+    {
+      "title": "Obsession",
+      "release_year": null,
+      "watch_date": "2026-04-14",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/obsession-2025/",
+      "slug": "obsession-2025",
+      "viewing_url": "https://letterboxd.com/kutercan/film/obsession-2025/"
+    },
+    {
+      "title": "At Work",
+      "release_year": null,
+      "watch_date": "2026-04-13",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/at-work-2025/",
+      "slug": "at-work-2025",
+      "viewing_url": "https://letterboxd.com/kutercan/film/at-work-2025/"
+    },
+    {
+      "title": "Scream 7",
+      "release_year": null,
+      "watch_date": "2026-03-17",
+      "rating": 1.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/scream-7/",
+      "slug": "scream-7",
+      "viewing_url": "https://letterboxd.com/kutercan/film/scream-7/"
+    },
+    {
+      "title": "Hamnet",
+      "release_year": null,
+      "watch_date": "2026-02-28",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hamnet/",
+      "slug": "hamnet",
+      "viewing_url": "https://letterboxd.com/kutercan/film/hamnet/"
+    },
+    {
+      "title": "Marty Supreme",
+      "release_year": null,
+      "watch_date": "2026-01-04",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/marty-supreme/",
+      "slug": "marty-supreme",
+      "viewing_url": "https://letterboxd.com/kutercan/film/marty-supreme/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 11,
+    "oldest_watch": "2026-01-04",
+    "newest_watch": "2026-11-03",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

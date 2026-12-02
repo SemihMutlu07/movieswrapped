@@ -1,0 +1,671 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "glutnfreebrowni",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 1401,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 59
+    }
+  ],
+  "page_count": 2,
+  "stats": {
+    "entry_count": 59,
+    "unique_films": 59,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 58,
+    "average_rating": 3.53,
+    "busiest_month": "2026-08",
+    "first_watch": "2026-01-02",
+    "last_watch": "2026-10-30",
+    "top_rated": [
+      {
+        "title": "Aftersun",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-10-30",
+        "film_url": "https://letterboxd.com/film/aftersun/",
+        "poster_url": null
+      },
+      {
+        "title": "Autumn Sonata",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-08-26",
+        "film_url": "https://letterboxd.com/film/autumn-sonata/",
+        "poster_url": null
+      },
+      {
+        "title": "Backrooms",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-06-30",
+        "film_url": "https://letterboxd.com/film/backrooms-2026/",
+        "poster_url": null
+      },
+      {
+        "title": "It's Such a Beautiful Day",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-09-13",
+        "film_url": "https://letterboxd.com/film/its-such-a-beautiful-day/",
+        "poster_url": null
+      },
+      {
+        "title": "The Piano Teacher",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-05-08",
+        "film_url": "https://letterboxd.com/film/the-piano-teacher/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "Aftersun",
+      "release_year": null,
+      "watch_date": "2026-10-30",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/aftersun/",
+      "slug": "aftersun",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/aftersun/1/"
+    },
+    {
+      "title": "No Hard Feelings",
+      "release_year": null,
+      "watch_date": "2026-10-04",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/no-hard-feelings-2023/",
+      "slug": "no-hard-feelings-2023",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/no-hard-feelings-2023/"
+    },
+    {
+      "title": "No Reservations",
+      "release_year": null,
+      "watch_date": "2026-10-01",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/no-reservations/",
+      "slug": "no-reservations",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/no-reservations/"
+    },
+    {
+      "title": "Akira",
+      "release_year": null,
+      "watch_date": "2026-09-26",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/akira/",
+      "slug": "akira",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/akira/"
+    },
+    {
+      "title": "Zodiac",
+      "release_year": null,
+      "watch_date": "2026-09-23",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/zodiac/",
+      "slug": "zodiac",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/zodiac/"
+    },
+    {
+      "title": "It's Such a Beautiful Day",
+      "release_year": null,
+      "watch_date": "2026-09-13",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/its-such-a-beautiful-day/",
+      "slug": "its-such-a-beautiful-day",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/its-such-a-beautiful-day/"
+    },
+    {
+      "title": "Die My Love",
+      "release_year": null,
+      "watch_date": "2026-09-03",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/die-my-love/",
+      "slug": "die-my-love",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/die-my-love/"
+    },
+    {
+      "title": "The Drama",
+      "release_year": null,
+      "watch_date": "2026-09-03",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-drama/",
+      "slug": "the-drama",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/the-drama/"
+    },
+    {
+      "title": "Babygirl",
+      "release_year": null,
+      "watch_date": "2026-08-30",
+      "rating": 1.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/babygirl-2024/",
+      "slug": "babygirl-2024",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/babygirl-2024/"
+    },
+    {
+      "title": "The Twilight Saga: Breaking Dawn – Part 2",
+      "release_year": null,
+      "watch_date": "2026-08-29",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-twilight-saga-breaking-dawn-part-2/",
+      "slug": "the-twilight-saga-breaking-dawn-part-2",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/the-twilight-saga-breaking-dawn-part-2/"
+    },
+    {
+      "title": "Autumn Sonata",
+      "release_year": null,
+      "watch_date": "2026-08-26",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/autumn-sonata/",
+      "slug": "autumn-sonata",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/autumn-sonata/"
+    },
+    {
+      "title": "Blue Valentine",
+      "release_year": null,
+      "watch_date": "2026-08-24",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/blue-valentine/",
+      "slug": "blue-valentine",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/blue-valentine/"
+    },
+    {
+      "title": "Poor Things",
+      "release_year": null,
+      "watch_date": "2026-08-19",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/poor-things-2023/",
+      "slug": "poor-things-2023",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/poor-things-2023/"
+    },
+    {
+      "title": "The Dreamers",
+      "release_year": null,
+      "watch_date": "2026-08-07",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-dreamers/",
+      "slug": "the-dreamers",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/the-dreamers/"
+    },
+    {
+      "title": "District 9",
+      "release_year": null,
+      "watch_date": "2026-08-05",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/district-9/",
+      "slug": "district-9",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/district-9/"
+    },
+    {
+      "title": "Masculin Féminin",
+      "release_year": null,
+      "watch_date": "2026-08-04",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/masculin-feminin/",
+      "slug": "masculin-feminin",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/masculin-feminin/"
+    },
+    {
+      "title": "Transformers One",
+      "release_year": null,
+      "watch_date": "2026-08-03",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/transformers-one/",
+      "slug": "transformers-one",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/transformers-one/"
+    },
+    {
+      "title": "The Vanishing",
+      "release_year": null,
+      "watch_date": "2026-08-02",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-vanishing/",
+      "slug": "the-vanishing",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/the-vanishing/"
+    },
+    {
+      "title": "Crash",
+      "release_year": null,
+      "watch_date": "2026-08-02",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/crash/",
+      "slug": "crash",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/crash/"
+    },
+    {
+      "title": "Memento",
+      "release_year": null,
+      "watch_date": "2026-07-27",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/memento/",
+      "slug": "memento",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/memento/"
+    },
+    {
+      "title": "Thunderbolts*",
+      "release_year": null,
+      "watch_date": "2026-07-26",
+      "rating": 1.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/thunderbolts/",
+      "slug": "thunderbolts",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/thunderbolts/"
+    },
+    {
+      "title": "The Odyssey",
+      "release_year": null,
+      "watch_date": "2026-07-19",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+      "slug": "the-odyssey-2026",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/the-odyssey-2026/"
+    },
+    {
+      "title": "The Skin I Live In",
+      "release_year": null,
+      "watch_date": "2026-07-17",
+      "rating": 1.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-skin-i-live-in/",
+      "slug": "the-skin-i-live-in",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/the-skin-i-live-in/"
+    },
+    {
+      "title": "Memories",
+      "release_year": null,
+      "watch_date": "2026-07-17",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/memories/",
+      "slug": "memories",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/memories/"
+    },
+    {
+      "title": "Jin-Roh: The Wolf Brigade",
+      "release_year": null,
+      "watch_date": "2026-07-13",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/jin-roh-the-wolf-brigade/",
+      "slug": "jin-roh-the-wolf-brigade",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/jin-roh-the-wolf-brigade/"
+    },
+    {
+      "title": "Backrooms",
+      "release_year": null,
+      "watch_date": "2026-06-30",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/backrooms-2026/",
+      "slug": "backrooms-2026",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/backrooms-2026/"
+    },
+    {
+      "title": "Manchester by the Sea",
+      "release_year": null,
+      "watch_date": "2026-06-29",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/manchester-by-the-sea/",
+      "slug": "manchester-by-the-sea",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/manchester-by-the-sea/"
+    },
+    {
+      "title": "Black Swan",
+      "release_year": null,
+      "watch_date": "2026-06-27",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/black-swan/",
+      "slug": "black-swan",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/black-swan/"
+    },
+    {
+      "title": "Buffalo '66",
+      "release_year": null,
+      "watch_date": "2026-06-26",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/buffalo-66/",
+      "slug": "buffalo-66",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/buffalo-66/"
+    },
+    {
+      "title": "Coco",
+      "release_year": null,
+      "watch_date": "2026-06-24",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/coco-2017/",
+      "slug": "coco-2017",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/coco-2017/"
+    },
+    {
+      "title": "The Big Lebowski",
+      "release_year": null,
+      "watch_date": "2026-06-21",
+      "rating": 1.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-big-lebowski/",
+      "slug": "the-big-lebowski",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/the-big-lebowski/"
+    },
+    {
+      "title": "The Hunt",
+      "release_year": null,
+      "watch_date": "2026-06-16",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-hunt-2012/",
+      "slug": "the-hunt-2012",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/the-hunt-2012/"
+    },
+    {
+      "title": "Obsession",
+      "release_year": null,
+      "watch_date": "2026-06-15",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/obsession-2025/",
+      "slug": "obsession-2025",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/obsession-2025/"
+    },
+    {
+      "title": "BlacKkKlansman",
+      "release_year": null,
+      "watch_date": "2026-06-14",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/blackkklansman/",
+      "slug": "blackkklansman",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/blackkklansman/"
+    },
+    {
+      "title": "Grave of the Fireflies",
+      "release_year": null,
+      "watch_date": "2026-05-29",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/grave-of-the-fireflies/",
+      "slug": "grave-of-the-fireflies",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/grave-of-the-fireflies/"
+    },
+    {
+      "title": "The Piano Teacher",
+      "release_year": null,
+      "watch_date": "2026-05-08",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-piano-teacher/",
+      "slug": "the-piano-teacher",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/the-piano-teacher/"
+    },
+    {
+      "title": "Titane",
+      "release_year": null,
+      "watch_date": "2026-05-02",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/titane/",
+      "slug": "titane",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/titane/"
+    },
+    {
+      "title": "Me Before You",
+      "release_year": null,
+      "watch_date": "2026-04-21",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/me-before-you/",
+      "slug": "me-before-you",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/me-before-you/"
+    },
+    {
+      "title": "Paprika",
+      "release_year": null,
+      "watch_date": "2026-04-19",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/paprika-2006/",
+      "slug": "paprika-2006",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/paprika-2006/"
+    },
+    {
+      "title": "Possession",
+      "release_year": null,
+      "watch_date": "2026-04-18",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/possession/",
+      "slug": "possession",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/possession/"
+    },
+    {
+      "title": "Whisper If I Forget",
+      "release_year": null,
+      "watch_date": "2026-04-18",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/whisper-if-i-forget/",
+      "slug": "whisper-if-i-forget",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/whisper-if-i-forget/"
+    },
+    {
+      "title": "A Trip to the Moon",
+      "release_year": null,
+      "watch_date": "2026-04-05",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/a-trip-to-the-moon/",
+      "slug": "a-trip-to-the-moon",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/a-trip-to-the-moon/"
+    },
+    {
+      "title": "Project Hail Mary",
+      "release_year": null,
+      "watch_date": "2026-04-04",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/project-hail-mary/",
+      "slug": "project-hail-mary",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/project-hail-mary/"
+    },
+    {
+      "title": "Lady Bird",
+      "release_year": null,
+      "watch_date": "2026-03-14",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/lady-bird/",
+      "slug": "lady-bird",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/lady-bird/"
+    },
+    {
+      "title": "28 Weeks Later",
+      "release_year": null,
+      "watch_date": "2026-02-28",
+      "rating": 1.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/28-weeks-later/",
+      "slug": "28-weeks-later",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/28-weeks-later/1/"
+    },
+    {
+      "title": "Hamnet",
+      "release_year": null,
+      "watch_date": "2026-02-21",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hamnet/",
+      "slug": "hamnet",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/hamnet/"
+    },
+    {
+      "title": "Isle of Dogs",
+      "release_year": null,
+      "watch_date": "2026-02-04",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/isle-of-dogs-2018/",
+      "slug": "isle-of-dogs-2018",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/isle-of-dogs-2018/"
+    },
+    {
+      "title": "Good Time",
+      "release_year": null,
+      "watch_date": "2026-02-02",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/good-time/",
+      "slug": "good-time",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/good-time/"
+    },
+    {
+      "title": "Wonka",
+      "release_year": null,
+      "watch_date": "2026-02-02",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/wonka/",
+      "slug": "wonka",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/wonka/"
+    },
+    {
+      "title": "High and Low",
+      "release_year": null,
+      "watch_date": "2026-01-27",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/high-and-low/",
+      "slug": "high-and-low",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/high-and-low/"
+    },
+    {
+      "title": "The Devil Wears Prada",
+      "release_year": null,
+      "watch_date": "2026-01-21",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-devil-wears-prada/",
+      "slug": "the-devil-wears-prada",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/the-devil-wears-prada/"
+    },
+    {
+      "title": "Boiling Point",
+      "release_year": null,
+      "watch_date": "2026-01-15",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/boiling-point-2021/",
+      "slug": "boiling-point-2021",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/boiling-point-2021/"
+    },
+    {
+      "title": "The Apartment",
+      "release_year": null,
+      "watch_date": "2026-01-14",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-apartment/",
+      "slug": "the-apartment",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/the-apartment/"
+    },
+    {
+      "title": "It's a Wonderful Life",
+      "release_year": null,
+      "watch_date": "2026-01-13",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/its-a-wonderful-life/",
+      "slug": "its-a-wonderful-life",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/its-a-wonderful-life/"
+    },
+    {
+      "title": "The King",
+      "release_year": null,
+      "watch_date": "2026-01-13",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-king-2019/",
+      "slug": "the-king-2019",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/the-king-2019/"
+    },
+    {
+      "title": "Love & Other Drugs",
+      "release_year": null,
+      "watch_date": "2026-01-09",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/love-other-drugs/",
+      "slug": "love-other-drugs",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/love-other-drugs/"
+    },
+    {
+      "title": "Before Midnight",
+      "release_year": null,
+      "watch_date": "2026-01-03",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/before-midnight/",
+      "slug": "before-midnight",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/before-midnight/"
+    },
+    {
+      "title": "The Whale",
+      "release_year": null,
+      "watch_date": "2026-01-02",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-whale-2022/",
+      "slug": "the-whale-2022",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/the-whale-2022/"
+    },
+    {
+      "title": "Saw",
+      "release_year": null,
+      "watch_date": "2026-01-02",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/saw/",
+      "slug": "saw",
+      "viewing_url": "https://letterboxd.com/glutnfreebrowni/film/saw/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 59,
+    "oldest_watch": "2026-01-02",
+    "newest_watch": "2026-10-30",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

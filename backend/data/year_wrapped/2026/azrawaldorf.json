@@ -1,0 +1,481 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "azrawaldorf",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 676,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 40
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 40,
+    "unique_films": 39,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 37,
+    "average_rating": 3.45,
+    "busiest_month": "2026-03",
+    "first_watch": "2026-01-28",
+    "last_watch": "2026-09-22",
+    "top_rated": [
+      {
+        "title": "Arif V 216",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-07-25",
+        "film_url": "https://letterboxd.com/film/arif-v-216/",
+        "poster_url": null
+      },
+      {
+        "title": "Balans ve Manevra",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-05-09",
+        "film_url": "https://letterboxd.com/film/balans-ve-manevra/",
+        "poster_url": null
+      },
+      {
+        "title": "Behzat Ç.: Ankara Is on Fire",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-02-07",
+        "film_url": "https://letterboxd.com/film/behzat-c-ankara-is-on-fire/",
+        "poster_url": null
+      },
+      {
+        "title": "Behzat Ç.: I Buried You in My Heart",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-02-01",
+        "film_url": "https://letterboxd.com/film/behzat-c-i-buried-you-in-my-heart/",
+        "poster_url": null
+      },
+      {
+        "title": "Deliha",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-01-28",
+        "film_url": "https://letterboxd.com/film/deliha/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "Night of Knots",
+      "release_year": null,
+      "watch_date": "2026-09-22",
+      "rating": 1.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/night-of-knots/",
+      "slug": "night-of-knots",
+      "viewing_url": "https://letterboxd.com/azrawaldorf/film/night-of-knots/"
+    },
+    {
+      "title": "RSVP (Please Respond)",
+      "release_year": null,
+      "watch_date": "2026-09-12",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/rsvp-please-respond/",
+      "slug": "rsvp-please-respond",
+      "viewing_url": "https://letterboxd.com/azrawaldorf/film/rsvp-please-respond/"
+    },
+    {
+      "title": "Şöhret Sandalı",
+      "release_year": null,
+      "watch_date": "2026-09-06",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sohret-sandal/",
+      "slug": "sohret-sandal",
+      "viewing_url": "https://letterboxd.com/azrawaldorf/film/sohret-sandal/"
+    },
+    {
+      "title": "Hızır Dede",
+      "release_year": null,
+      "watch_date": "2026-09-02",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hzr-dede/",
+      "slug": "hzr-dede",
+      "viewing_url": "https://letterboxd.com/azrawaldorf/film/hzr-dede/"
+    },
+    {
+      "title": "Coming Soon",
+      "release_year": null,
+      "watch_date": "2026-09-02",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/coming-soon-2014/",
+      "slug": "coming-soon-2014",
+      "viewing_url": "https://letterboxd.com/azrawaldorf/film/coming-soon-2014/"
+    },
+    {
+      "title": "Tears of Cem Karaca",
+      "release_year": null,
+      "watch_date": "2026-09-01",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/tears-of-cem-karaca/",
+      "slug": "tears-of-cem-karaca",
+      "viewing_url": "https://letterboxd.com/azrawaldorf/film/tears-of-cem-karaca/"
+    },
+    {
+      "title": "G.O.R.A.",
+      "release_year": null,
+      "watch_date": "2026-08-31",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/gora/",
+      "slug": "gora",
+      "viewing_url": "https://letterboxd.com/azrawaldorf/film/gora/"
+    },
+    {
+      "title": "Adile Naşit",
+      "release_year": null,
+      "watch_date": "2026-08-12",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/adile-nasit/",
+      "slug": "adile-nasit",
+      "viewing_url": "https://letterboxd.com/azrawaldorf/film/adile-nasit/"
+    },
+    {
+      "title": "Miracles Of Love",
+      "release_year": null,
+      "watch_date": "2026-07-26",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/miracles-of-love/",
+      "slug": "miracles-of-love",
+      "viewing_url": "https://letterboxd.com/azrawaldorf/film/miracles-of-love/"
+    },
+    {
+      "title": "Arif V 216",
+      "release_year": null,
+      "watch_date": "2026-07-25",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/arif-v-216/",
+      "slug": "arif-v-216",
+      "viewing_url": "https://letterboxd.com/azrawaldorf/film/arif-v-216/1/"
+    },
+    {
+      "title": "Mustang",
+      "release_year": null,
+      "watch_date": "2026-06-28",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/mustang-2015/",
+      "slug": "mustang-2015",
+      "viewing_url": "https://letterboxd.com/azrawaldorf/film/mustang-2015/"
+    },
+    {
+      "title": "The Virgin Suicides",
+      "release_year": null,
+      "watch_date": "2026-06-28",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-virgin-suicides/",
+      "slug": "the-virgin-suicides",
+      "viewing_url": "https://letterboxd.com/azrawaldorf/film/the-virgin-suicides/"
+    },
+    {
+      "title": "Siccîn 9",
+      "release_year": null,
+      "watch_date": "2026-06-20",
+      "rating": 1.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/siccin-9/",
+      "slug": "siccin-9",
+      "viewing_url": "https://letterboxd.com/azrawaldorf/film/siccin-9/"
+    },
+    {
+      "title": "Time Machine 1973",
+      "release_year": null,
+      "watch_date": "2026-05-23",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/time-machine-1973/",
+      "slug": "time-machine-1973",
+      "viewing_url": "https://letterboxd.com/azrawaldorf/film/time-machine-1973/"
+    },
+    {
+      "title": "Balans ve Manevra",
+      "release_year": null,
+      "watch_date": "2026-05-09",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/balans-ve-manevra/",
+      "slug": "balans-ve-manevra",
+      "viewing_url": "https://letterboxd.com/azrawaldorf/film/balans-ve-manevra/"
+    },
+    {
+      "title": "Let This Be The Last",
+      "release_year": null,
+      "watch_date": "2026-03-10",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/let-this-be-the-last/",
+      "slug": "let-this-be-the-last",
+      "viewing_url": "https://letterboxd.com/azrawaldorf/film/let-this-be-the-last/"
+    },
+    {
+      "title": "Kutsal Damacana 4",
+      "release_year": null,
+      "watch_date": "2026-03-02",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/kutsal-damacana-4/",
+      "slug": "kutsal-damacana-4",
+      "viewing_url": "https://letterboxd.com/azrawaldorf/film/kutsal-damacana-4/"
+    },
+    {
+      "title": "But Muzeyyen That's the Deepest Desire",
+      "release_year": null,
+      "watch_date": "2026-03-02",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/but-muzeyyen-thats-the-deepest-desire/",
+      "slug": "but-muzeyyen-thats-the-deepest-desire",
+      "viewing_url": "https://letterboxd.com/azrawaldorf/film/but-muzeyyen-thats-the-deepest-desire/"
+    },
+    {
+      "title": "Wife as Gramophone",
+      "release_year": null,
+      "watch_date": "2026-03-02",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/wife-as-gramophone/",
+      "slug": "wife-as-gramophone",
+      "viewing_url": "https://letterboxd.com/azrawaldorf/film/wife-as-gramophone/1/"
+    },
+    {
+      "title": "Wuthering Heights",
+      "release_year": null,
+      "watch_date": "2026-03-02",
+      "rating": 0.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/wuthering-heights-2026/",
+      "slug": "wuthering-heights-2026",
+      "viewing_url": "https://letterboxd.com/azrawaldorf/film/wuthering-heights-2026/"
+    },
+    {
+      "title": "Arkadaşım Max",
+      "release_year": null,
+      "watch_date": "2026-03-02",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/arkadasm-max/",
+      "slug": "arkadasm-max",
+      "viewing_url": "https://letterboxd.com/azrawaldorf/film/arkadasm-max/"
+    },
+    {
+      "title": "Museum of Innocence",
+      "release_year": null,
+      "watch_date": "2026-03-02",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/museum-of-innocence/",
+      "slug": "museum-of-innocence",
+      "viewing_url": "https://letterboxd.com/azrawaldorf/film/museum-of-innocence/"
+    },
+    {
+      "title": "Aşk Sadece Bir An",
+      "release_year": null,
+      "watch_date": "2026-03-02",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/ask-sadece-bir-an/",
+      "slug": "ask-sadece-bir-an",
+      "viewing_url": "https://letterboxd.com/azrawaldorf/film/ask-sadece-bir-an/"
+    },
+    {
+      "title": "Teoman Live At Zorlu PSM",
+      "release_year": null,
+      "watch_date": "2026-03-02",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/teoman-live-at-zorlu-psm/",
+      "slug": "teoman-live-at-zorlu-psm",
+      "viewing_url": "https://letterboxd.com/azrawaldorf/film/teoman-live-at-zorlu-psm/"
+    },
+    {
+      "title": "To All the Boys: P.S. I Still Love You",
+      "release_year": null,
+      "watch_date": "2026-03-01",
+      "rating": 1.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/to-all-the-boys-ps-i-still-love-you/",
+      "slug": "to-all-the-boys-ps-i-still-love-you",
+      "viewing_url": "https://letterboxd.com/azrawaldorf/film/to-all-the-boys-ps-i-still-love-you/"
+    },
+    {
+      "title": "To All the Boys I've Loved Before",
+      "release_year": null,
+      "watch_date": "2026-03-01",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/to-all-the-boys-ive-loved-before/",
+      "slug": "to-all-the-boys-ive-loved-before",
+      "viewing_url": "https://letterboxd.com/azrawaldorf/film/to-all-the-boys-ive-loved-before/"
+    },
+    {
+      "title": "Another You",
+      "release_year": null,
+      "watch_date": "2026-03-01",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/another-you-2025/",
+      "slug": "another-you-2025",
+      "viewing_url": "https://letterboxd.com/azrawaldorf/film/another-you-2025/"
+    },
+    {
+      "title": "Deliha 2",
+      "release_year": null,
+      "watch_date": "2026-02-07",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/deliha-2/",
+      "slug": "deliha-2",
+      "viewing_url": "https://letterboxd.com/azrawaldorf/film/deliha-2/"
+    },
+    {
+      "title": "Sinekli Bakkal",
+      "release_year": null,
+      "watch_date": "2026-02-07",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sinekli-bakkal/",
+      "slug": "sinekli-bakkal",
+      "viewing_url": "https://letterboxd.com/azrawaldorf/film/sinekli-bakkal/"
+    },
+    {
+      "title": "Yusuf of Kuyucak",
+      "release_year": null,
+      "watch_date": "2026-02-07",
+      "rating": 1.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/yusuf-of-kuyucak/",
+      "slug": "yusuf-of-kuyucak",
+      "viewing_url": "https://letterboxd.com/azrawaldorf/film/yusuf-of-kuyucak/"
+    },
+    {
+      "title": "Vali",
+      "release_year": null,
+      "watch_date": "2026-02-07",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/vali-2009/",
+      "slug": "vali-2009",
+      "viewing_url": "https://letterboxd.com/azrawaldorf/film/vali-2009/"
+    },
+    {
+      "title": "Hamlet",
+      "release_year": null,
+      "watch_date": "2026-02-07",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hamlet-2021-1/",
+      "slug": "hamlet-2021-1",
+      "viewing_url": "https://letterboxd.com/azrawaldorf/film/hamlet-2021-1/"
+    },
+    {
+      "title": "Erdal and Ece",
+      "release_year": null,
+      "watch_date": "2026-02-07",
+      "rating": 1.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/erdal-and-ece/",
+      "slug": "erdal-and-ece",
+      "viewing_url": "https://letterboxd.com/azrawaldorf/film/erdal-and-ece/"
+    },
+    {
+      "title": "Legally Blonde 2: Red, White & Blonde",
+      "release_year": null,
+      "watch_date": "2026-02-07",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/legally-blonde-2-red-white-blonde/",
+      "slug": "legally-blonde-2-red-white-blonde",
+      "viewing_url": "https://letterboxd.com/azrawaldorf/film/legally-blonde-2-red-white-blonde/"
+    },
+    {
+      "title": "Behzat Ç.: Ankara Is on Fire",
+      "release_year": null,
+      "watch_date": "2026-02-07",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/behzat-c-ankara-is-on-fire/",
+      "slug": "behzat-c-ankara-is-on-fire",
+      "viewing_url": "https://letterboxd.com/azrawaldorf/film/behzat-c-ankara-is-on-fire/"
+    },
+    {
+      "title": "Arif V 216",
+      "release_year": null,
+      "watch_date": "2026-02-07",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/arif-v-216/",
+      "slug": "arif-v-216",
+      "viewing_url": "https://letterboxd.com/azrawaldorf/film/arif-v-216/"
+    },
+    {
+      "title": "Kral Şakir: Korsanlar Diyarı",
+      "release_year": null,
+      "watch_date": "2026-02-07",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/kral-sakir-korsanlar-diyar/",
+      "slug": "kral-sakir-korsanlar-diyar",
+      "viewing_url": "https://letterboxd.com/azrawaldorf/film/kral-sakir-korsanlar-diyar/"
+    },
+    {
+      "title": "Behzat Ç.: I Buried You in My Heart",
+      "release_year": null,
+      "watch_date": "2026-02-01",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/behzat-c-i-buried-you-in-my-heart/",
+      "slug": "behzat-c-i-buried-you-in-my-heart",
+      "viewing_url": "https://letterboxd.com/azrawaldorf/film/behzat-c-i-buried-you-in-my-heart/"
+    },
+    {
+      "title": "Deliha",
+      "release_year": null,
+      "watch_date": "2026-01-28",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/deliha/",
+      "slug": "deliha",
+      "viewing_url": "https://letterboxd.com/azrawaldorf/film/deliha/1/"
+    },
+    {
+      "title": "Titanic",
+      "release_year": null,
+      "watch_date": "2026-01-28",
+      "rating": 1.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/titanic-1997/",
+      "slug": "titanic-1997",
+      "viewing_url": "https://letterboxd.com/azrawaldorf/film/titanic-1997/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 40,
+    "oldest_watch": "2026-01-28",
+    "newest_watch": "2026-09-22",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

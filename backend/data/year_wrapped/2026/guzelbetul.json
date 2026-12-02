@@ -1,0 +1,411 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "guzelbetul",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 679,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 33
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 33,
+    "unique_films": 33,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 33,
+    "average_rating": 3.88,
+    "busiest_month": "2026-02",
+    "first_watch": "2026-02-03",
+    "last_watch": "2026-09-27",
+    "top_rated": [
+      {
+        "title": "Batman Begins",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-02-16",
+        "film_url": "https://letterboxd.com/film/batman-begins/",
+        "poster_url": null
+      },
+      {
+        "title": "One Battle After Another",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-02-07",
+        "film_url": "https://letterboxd.com/film/one-battle-after-another/",
+        "poster_url": null
+      },
+      {
+        "title": "The Dark Knight",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-02-17",
+        "film_url": "https://letterboxd.com/film/the-dark-knight/",
+        "poster_url": null
+      },
+      {
+        "title": "The Dark Knight Rises",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-02-18",
+        "film_url": "https://letterboxd.com/film/the-dark-knight-rises/",
+        "poster_url": null
+      },
+      {
+        "title": "The Truman Show",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-05-05",
+        "film_url": "https://letterboxd.com/film/the-truman-show/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "Spider-Man: Brand New Day",
+      "release_year": null,
+      "watch_date": "2026-09-27",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/spider-man-brand-new-day/",
+      "slug": "spider-man-brand-new-day",
+      "viewing_url": "https://letterboxd.com/guzelbetul/film/spider-man-brand-new-day/"
+    },
+    {
+      "title": "The Odyssey",
+      "release_year": null,
+      "watch_date": "2026-08-26",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+      "slug": "the-odyssey-2026",
+      "viewing_url": "https://letterboxd.com/guzelbetul/film/the-odyssey-2026/"
+    },
+    {
+      "title": "The Drama",
+      "release_year": null,
+      "watch_date": "2026-08-03",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-drama/",
+      "slug": "the-drama",
+      "viewing_url": "https://letterboxd.com/guzelbetul/film/the-drama/"
+    },
+    {
+      "title": "A Man Called Otto",
+      "release_year": null,
+      "watch_date": "2026-08-02",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/a-man-called-otto/",
+      "slug": "a-man-called-otto",
+      "viewing_url": "https://letterboxd.com/guzelbetul/film/a-man-called-otto/"
+    },
+    {
+      "title": "Aftersun",
+      "release_year": null,
+      "watch_date": "2026-08-01",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/aftersun/",
+      "slug": "aftersun",
+      "viewing_url": "https://letterboxd.com/guzelbetul/film/aftersun/"
+    },
+    {
+      "title": "Manchester by the Sea",
+      "release_year": null,
+      "watch_date": "2026-07-31",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/manchester-by-the-sea/",
+      "slug": "manchester-by-the-sea",
+      "viewing_url": "https://letterboxd.com/guzelbetul/film/manchester-by-the-sea/"
+    },
+    {
+      "title": "One Flew Over the Cuckoo's Nest",
+      "release_year": null,
+      "watch_date": "2026-07-30",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/one-flew-over-the-cuckoos-nest/",
+      "slug": "one-flew-over-the-cuckoos-nest",
+      "viewing_url": "https://letterboxd.com/guzelbetul/film/one-flew-over-the-cuckoos-nest/"
+    },
+    {
+      "title": "Pulp Fiction",
+      "release_year": null,
+      "watch_date": "2026-07-29",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/pulp-fiction/",
+      "slug": "pulp-fiction",
+      "viewing_url": "https://letterboxd.com/guzelbetul/film/pulp-fiction/"
+    },
+    {
+      "title": "Memento",
+      "release_year": null,
+      "watch_date": "2026-07-27",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/memento/",
+      "slug": "memento",
+      "viewing_url": "https://letterboxd.com/guzelbetul/film/memento/"
+    },
+    {
+      "title": "Me Before You",
+      "release_year": null,
+      "watch_date": "2026-07-19",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/me-before-you/",
+      "slug": "me-before-you",
+      "viewing_url": "https://letterboxd.com/guzelbetul/film/me-before-you/"
+    },
+    {
+      "title": "The Devil Wears Prada 2",
+      "release_year": null,
+      "watch_date": "2026-05-23",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-devil-wears-prada-2/",
+      "slug": "the-devil-wears-prada-2",
+      "viewing_url": "https://letterboxd.com/guzelbetul/film/the-devil-wears-prada-2/"
+    },
+    {
+      "title": "Dogtooth",
+      "release_year": null,
+      "watch_date": "2026-05-19",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dogtooth/",
+      "slug": "dogtooth",
+      "viewing_url": "https://letterboxd.com/guzelbetul/film/dogtooth/"
+    },
+    {
+      "title": "The Truman Show",
+      "release_year": null,
+      "watch_date": "2026-05-05",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-truman-show/",
+      "slug": "the-truman-show",
+      "viewing_url": "https://letterboxd.com/guzelbetul/film/the-truman-show/"
+    },
+    {
+      "title": "Mortal World",
+      "release_year": null,
+      "watch_date": "2026-05-04",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/mortal-world/",
+      "slug": "mortal-world",
+      "viewing_url": "https://letterboxd.com/guzelbetul/film/mortal-world/"
+    },
+    {
+      "title": "Sentimental Value",
+      "release_year": null,
+      "watch_date": "2026-04-19",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sentimental-value-2025/",
+      "slug": "sentimental-value-2025",
+      "viewing_url": "https://letterboxd.com/guzelbetul/film/sentimental-value-2025/"
+    },
+    {
+      "title": "Esirgenenler",
+      "release_year": null,
+      "watch_date": "2026-03-28",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/esirgenenler/",
+      "slug": "esirgenenler",
+      "viewing_url": "https://letterboxd.com/guzelbetul/film/esirgenenler/"
+    },
+    {
+      "title": "12 Angry Men",
+      "release_year": null,
+      "watch_date": "2026-03-24",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/12-angry-men/",
+      "slug": "12-angry-men",
+      "viewing_url": "https://letterboxd.com/guzelbetul/film/12-angry-men/"
+    },
+    {
+      "title": "Sinners",
+      "release_year": null,
+      "watch_date": "2026-03-14",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sinners-2025/",
+      "slug": "sinners-2025",
+      "viewing_url": "https://letterboxd.com/guzelbetul/film/sinners-2025/"
+    },
+    {
+      "title": "Hamnet",
+      "release_year": null,
+      "watch_date": "2026-03-04",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hamnet/",
+      "slug": "hamnet",
+      "viewing_url": "https://letterboxd.com/guzelbetul/film/hamnet/"
+    },
+    {
+      "title": "Brother in Love 2",
+      "release_year": null,
+      "watch_date": "2026-02-20",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/brother-in-love-2/",
+      "slug": "brother-in-love-2",
+      "viewing_url": "https://letterboxd.com/guzelbetul/film/brother-in-love-2/"
+    },
+    {
+      "title": "The Dark Knight Rises",
+      "release_year": null,
+      "watch_date": "2026-02-18",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-dark-knight-rises/",
+      "slug": "the-dark-knight-rises",
+      "viewing_url": "https://letterboxd.com/guzelbetul/film/the-dark-knight-rises/"
+    },
+    {
+      "title": "The Dark Knight",
+      "release_year": null,
+      "watch_date": "2026-02-17",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-dark-knight/",
+      "slug": "the-dark-knight",
+      "viewing_url": "https://letterboxd.com/guzelbetul/film/the-dark-knight/"
+    },
+    {
+      "title": "Batman Begins",
+      "release_year": null,
+      "watch_date": "2026-02-16",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/batman-begins/",
+      "slug": "batman-begins",
+      "viewing_url": "https://letterboxd.com/guzelbetul/film/batman-begins/"
+    },
+    {
+      "title": "American Psycho",
+      "release_year": null,
+      "watch_date": "2026-02-13",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/american-psycho/",
+      "slug": "american-psycho",
+      "viewing_url": "https://letterboxd.com/guzelbetul/film/american-psycho/"
+    },
+    {
+      "title": "The Killing of a Sacred Deer",
+      "release_year": null,
+      "watch_date": "2026-02-12",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-killing-of-a-sacred-deer/",
+      "slug": "the-killing-of-a-sacred-deer",
+      "viewing_url": "https://letterboxd.com/guzelbetul/film/the-killing-of-a-sacred-deer/"
+    },
+    {
+      "title": "Eyes Wide Shut",
+      "release_year": null,
+      "watch_date": "2026-02-11",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/eyes-wide-shut/",
+      "slug": "eyes-wide-shut",
+      "viewing_url": "https://letterboxd.com/guzelbetul/film/eyes-wide-shut/"
+    },
+    {
+      "title": "Bugonia",
+      "release_year": null,
+      "watch_date": "2026-02-10",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/bugonia/",
+      "slug": "bugonia",
+      "viewing_url": "https://letterboxd.com/guzelbetul/film/bugonia/"
+    },
+    {
+      "title": "Se7en",
+      "release_year": null,
+      "watch_date": "2026-02-08",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/se7en/",
+      "slug": "se7en",
+      "viewing_url": "https://letterboxd.com/guzelbetul/film/se7en/"
+    },
+    {
+      "title": "One Battle After Another",
+      "release_year": null,
+      "watch_date": "2026-02-07",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/one-battle-after-another/",
+      "slug": "one-battle-after-another",
+      "viewing_url": "https://letterboxd.com/guzelbetul/film/one-battle-after-another/"
+    },
+    {
+      "title": "The Worst Person in the World",
+      "release_year": null,
+      "watch_date": "2026-02-06",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-worst-person-in-the-world/",
+      "slug": "the-worst-person-in-the-world",
+      "viewing_url": "https://letterboxd.com/guzelbetul/film/the-worst-person-in-the-world/1/"
+    },
+    {
+      "title": "Little Miss Sunshine",
+      "release_year": null,
+      "watch_date": "2026-02-05",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/little-miss-sunshine/",
+      "slug": "little-miss-sunshine",
+      "viewing_url": "https://letterboxd.com/guzelbetul/film/little-miss-sunshine/"
+    },
+    {
+      "title": "La La Land",
+      "release_year": null,
+      "watch_date": "2026-02-04",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/la-la-land/",
+      "slug": "la-la-land",
+      "viewing_url": "https://letterboxd.com/guzelbetul/film/la-la-land/"
+    },
+    {
+      "title": "Requiem for a Dream",
+      "release_year": null,
+      "watch_date": "2026-02-03",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/requiem-for-a-dream/",
+      "slug": "requiem-for-a-dream",
+      "viewing_url": "https://letterboxd.com/guzelbetul/film/requiem-for-a-dream/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 33,
+    "oldest_watch": "2026-02-03",
+    "newest_watch": "2026-09-27",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

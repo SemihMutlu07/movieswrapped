@@ -1,0 +1,351 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "bdrnwav",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 726,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 27
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 27,
+    "unique_films": 27,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 24,
+    "average_rating": 3.48,
+    "busiest_month": "2026-03",
+    "first_watch": "2026-01-02",
+    "last_watch": "2026-09-27",
+    "top_rated": [
+      {
+        "title": "10 Things I Hate About You",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-03-15",
+        "film_url": "https://letterboxd.com/film/10-things-i-hate-about-you/",
+        "poster_url": null
+      },
+      {
+        "title": "Spider-Man: Brand New Day",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-08-10",
+        "film_url": "https://letterboxd.com/film/spider-man-brand-new-day/",
+        "poster_url": null
+      },
+      {
+        "title": "Avatar: Fire and Ash",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-01-02",
+        "film_url": "https://letterboxd.com/film/avatar-fire-and-ash/",
+        "poster_url": null
+      },
+      {
+        "title": "Booksmart",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-03-01",
+        "film_url": "https://letterboxd.com/film/booksmart/",
+        "poster_url": null
+      },
+      {
+        "title": "Creep 2",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-07-30",
+        "film_url": "https://letterboxd.com/film/creep-2/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "The Invite",
+      "release_year": null,
+      "watch_date": "2026-09-27",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-invite-2026/",
+      "slug": "the-invite-2026",
+      "viewing_url": "https://letterboxd.com/bdrnwav/film/the-invite-2026/"
+    },
+    {
+      "title": "Spider-Man: Brand New Day",
+      "release_year": null,
+      "watch_date": "2026-08-10",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/spider-man-brand-new-day/",
+      "slug": "spider-man-brand-new-day",
+      "viewing_url": "https://letterboxd.com/bdrnwav/film/spider-man-brand-new-day/"
+    },
+    {
+      "title": "Creep 2",
+      "release_year": null,
+      "watch_date": "2026-07-30",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/creep-2/",
+      "slug": "creep-2",
+      "viewing_url": "https://letterboxd.com/bdrnwav/film/creep-2/"
+    },
+    {
+      "title": "Curtain",
+      "release_year": null,
+      "watch_date": "2026-07-26",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/curtain-2025-1/",
+      "slug": "curtain-2025-1",
+      "viewing_url": "https://letterboxd.com/bdrnwav/film/curtain-2025-1/"
+    },
+    {
+      "title": "Toy Story 5",
+      "release_year": null,
+      "watch_date": "2026-07-03",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/toy-story-5/",
+      "slug": "toy-story-5",
+      "viewing_url": "https://letterboxd.com/bdrnwav/film/toy-story-5/"
+    },
+    {
+      "title": "Beginners",
+      "release_year": null,
+      "watch_date": "2026-05-25",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/beginners/",
+      "slug": "beginners",
+      "viewing_url": "https://letterboxd.com/bdrnwav/film/beginners/"
+    },
+    {
+      "title": "The Drama",
+      "release_year": null,
+      "watch_date": "2026-05-15",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-drama/",
+      "slug": "the-drama",
+      "viewing_url": "https://letterboxd.com/bdrnwav/film/the-drama/"
+    },
+    {
+      "title": "Rise of the Planet of the Apes",
+      "release_year": null,
+      "watch_date": "2026-04-22",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/rise-of-the-planet-of-the-apes/",
+      "slug": "rise-of-the-planet-of-the-apes",
+      "viewing_url": "https://letterboxd.com/bdrnwav/film/rise-of-the-planet-of-the-apes/"
+    },
+    {
+      "title": "Planet of the Apes",
+      "release_year": null,
+      "watch_date": "2026-04-21",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/planet-of-the-apes-2001/",
+      "slug": "planet-of-the-apes-2001",
+      "viewing_url": "https://letterboxd.com/bdrnwav/film/planet-of-the-apes-2001/"
+    },
+    {
+      "title": "Venom: Let There Be Carnage",
+      "release_year": null,
+      "watch_date": "2026-04-10",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/venom-let-there-be-carnage/",
+      "slug": "venom-let-there-be-carnage",
+      "viewing_url": "https://letterboxd.com/bdrnwav/film/venom-let-there-be-carnage/"
+    },
+    {
+      "title": "The Fantastic 4: First Steps",
+      "release_year": null,
+      "watch_date": "2026-03-28",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-fantastic-4-first-steps/",
+      "slug": "the-fantastic-4-first-steps",
+      "viewing_url": "https://letterboxd.com/bdrnwav/film/the-fantastic-4-first-steps/"
+    },
+    {
+      "title": "Weapons",
+      "release_year": null,
+      "watch_date": "2026-03-21",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/weapons-2025/",
+      "slug": "weapons-2025",
+      "viewing_url": "https://letterboxd.com/bdrnwav/film/weapons-2025/1/"
+    },
+    {
+      "title": "10 Things I Hate About You",
+      "release_year": null,
+      "watch_date": "2026-03-15",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/10-things-i-hate-about-you/",
+      "slug": "10-things-i-hate-about-you",
+      "viewing_url": "https://letterboxd.com/bdrnwav/film/10-things-i-hate-about-you/"
+    },
+    {
+      "title": "Diary of a Wimpy Kid: Dog Days",
+      "release_year": null,
+      "watch_date": "2026-03-14",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/diary-of-a-wimpy-kid-dog-days/",
+      "slug": "diary-of-a-wimpy-kid-dog-days",
+      "viewing_url": "https://letterboxd.com/bdrnwav/film/diary-of-a-wimpy-kid-dog-days/"
+    },
+    {
+      "title": "Diary of a Wimpy Kid",
+      "release_year": null,
+      "watch_date": "2026-03-14",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/diary-of-a-wimpy-kid/",
+      "slug": "diary-of-a-wimpy-kid",
+      "viewing_url": "https://letterboxd.com/bdrnwav/film/diary-of-a-wimpy-kid/"
+    },
+    {
+      "title": "Diary of a Wimpy Kid: Rodrick Rules",
+      "release_year": null,
+      "watch_date": "2026-03-13",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/diary-of-a-wimpy-kid-rodrick-rules/",
+      "slug": "diary-of-a-wimpy-kid-rodrick-rules",
+      "viewing_url": "https://letterboxd.com/bdrnwav/film/diary-of-a-wimpy-kid-rodrick-rules/"
+    },
+    {
+      "title": "Camp Rock",
+      "release_year": null,
+      "watch_date": "2026-03-09",
+      "rating": 1.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/camp-rock/",
+      "slug": "camp-rock",
+      "viewing_url": "https://letterboxd.com/bdrnwav/film/camp-rock/"
+    },
+    {
+      "title": "Lemonade Mouth",
+      "release_year": null,
+      "watch_date": "2026-03-09",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/lemonade-mouth/",
+      "slug": "lemonade-mouth",
+      "viewing_url": "https://letterboxd.com/bdrnwav/film/lemonade-mouth/"
+    },
+    {
+      "title": "Cheaper by the Dozen 2",
+      "release_year": null,
+      "watch_date": "2026-03-02",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/cheaper-by-the-dozen-2/",
+      "slug": "cheaper-by-the-dozen-2",
+      "viewing_url": "https://letterboxd.com/bdrnwav/film/cheaper-by-the-dozen-2/"
+    },
+    {
+      "title": "Cheaper by the Dozen",
+      "release_year": null,
+      "watch_date": "2026-03-02",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/cheaper-by-the-dozen-2003/",
+      "slug": "cheaper-by-the-dozen-2003",
+      "viewing_url": "https://letterboxd.com/bdrnwav/film/cheaper-by-the-dozen-2003/"
+    },
+    {
+      "title": "Booksmart",
+      "release_year": null,
+      "watch_date": "2026-03-01",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/booksmart/",
+      "slug": "booksmart",
+      "viewing_url": "https://letterboxd.com/bdrnwav/film/booksmart/"
+    },
+    {
+      "title": "Get Over It",
+      "release_year": null,
+      "watch_date": "2026-02-28",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/get-over-it/",
+      "slug": "get-over-it",
+      "viewing_url": "https://letterboxd.com/bdrnwav/film/get-over-it/"
+    },
+    {
+      "title": "The Empire Strikes Back",
+      "release_year": null,
+      "watch_date": "2026-02-17",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-empire-strikes-back/",
+      "slug": "the-empire-strikes-back",
+      "viewing_url": "https://letterboxd.com/bdrnwav/film/the-empire-strikes-back/"
+    },
+    {
+      "title": "Star Wars",
+      "release_year": null,
+      "watch_date": "2026-02-15",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/star-wars/",
+      "slug": "star-wars",
+      "viewing_url": "https://letterboxd.com/bdrnwav/film/star-wars/"
+    },
+    {
+      "title": "Sentimental Value",
+      "release_year": null,
+      "watch_date": "2026-01-09",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sentimental-value-2025/",
+      "slug": "sentimental-value-2025",
+      "viewing_url": "https://letterboxd.com/bdrnwav/film/sentimental-value-2025/"
+    },
+    {
+      "title": "Troll",
+      "release_year": null,
+      "watch_date": "2026-01-04",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/troll-2022/",
+      "slug": "troll-2022",
+      "viewing_url": "https://letterboxd.com/bdrnwav/film/troll-2022/"
+    },
+    {
+      "title": "Avatar: Fire and Ash",
+      "release_year": null,
+      "watch_date": "2026-01-02",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/avatar-fire-and-ash/",
+      "slug": "avatar-fire-and-ash",
+      "viewing_url": "https://letterboxd.com/bdrnwav/film/avatar-fire-and-ash/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 27,
+    "oldest_watch": "2026-01-02",
+    "newest_watch": "2026-09-27",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

@@ -1,0 +1,356 @@
+"""Diary-year parser, pagination, cache, and the /api/year-wrapped route."""
+
+from __future__ import annotations
+
+import threading
+import time
+from unittest.mock import patch
+
+import pytest
+from httpx import ASGITransport, AsyncClient
+
+from app.security import reset_rate_limits
+from app.services.diary_year import (
+    DiaryYearError,
+    FetchedPage,
+    clear_diary_year_state,
+    compute_year_stats,
+    get_year_wrapped,
+    parse_diary_html,
+    scrape_diary_year,
+)
+
+
+def _page(html: str, *, status: int = 200, url: str = "https://letterboxd.com/u/diary/", headers: dict | None = None) -> FetchedPage:
+    return FetchedPage(
+        status_code=status,
+        text=html,
+        headers=headers or {"content-type": "text/html"},
+        elapsed_ms=10,
+        fetcher="test",
+        url=url,
+    )
+
+
+def _row(title: str, slug: str, date: str, rated: int | None, *, rewatch: bool, year: int = 1995) -> str:
+    off = "" if rewatch else " icon-status-off"
+    rating = ""
+    if rated is not None:
+        rating = f'<td class="col-rating"><span class="rating rated-{rated}">x</span></td>'
+    else:
+        rating = '<td class="col-rating"></td>'
+    return f"""
+    <tr class="diary-entry-row">
+      <td class="col-production">
+        <div data-item-slug="{slug}" data-item-name="{title} ({year})" data-item-link="/film/{slug}/">
+          <h2><a href="/film/{slug}/">{title}</a></h2>
+        </div>
+      </td>
+      <td class="col-releaseyear">{year}</td>
+      <td class="col-daydate"><a class="daydate" href="/someone/diary/films/for/{date.replace('-', '/')}/">d</a></td>
+      {rating}
+      <td class="col-rewatch{off}"></td>
+    </tr>
+    """
+
+
+def _diary(rows: str, last: int = 1) -> str:
+    links = "".join(f'<a href="/page/{n}/">{n}</a>' for n in range(1, last + 1))
+    return f'<html><head><title>Diary</title></head><body><table>{rows}</table><div class="paginate-pages">{links}</div></body></html>'
+
+
+@pytest.fixture(autouse=True)
+def _clean(monkeypatch, tmp_path):
+    monkeypatch.setenv("YEAR_WRAPPED_DIR", str(tmp_path / "store"))
+    clear_diary_year_state()
+    reset_rate_limits()
+    yield
+    clear_diary_year_state()
+
+
+def test_parse_normalizes_title_date_rating_rewatch_and_url():
+    html = _diary(
+        _row("Heat", "heat-1995", "2026-01-02", 8, rewatch=False)
+        + _row("Heat", "heat-1995", "2026-03-01", 10, rewatch=True)
+    )
+    entries, last = parse_diary_html(html)
+    assert last == 1
+    assert entries[0] == {
+        "title": "Heat",
+        "release_year": 1995,
+        "watch_date": "2026-01-02",
+        "rating": 4.0,
+        "rewatch": False,
+        "film_url": "https://letterboxd.com/film/heat-1995/",
+        "slug": "heat-1995",
+    }
+    assert entries[1]["rewatch"] is True
+    assert entries[1]["rating"] == 5.0
+
+
+def test_pagination_follows_every_page_and_drops_other_years():
+    seen: list[str] = []
+
+    def fetch(url: str, _timeout: int) -> FetchedPage:
+        seen.append(url)
+        if url.endswith("/2026/"):
+            html = _diary(_row("Heat", "heat-1995", "2026-01-02", 8, rewatch=False), last=2)
+        else:
+            html = _diary(
+                _row("Alien", "alien", "2026-02-02", 6, rewatch=False, year=1979)
+                + _row("Old", "old", "2025-12-31", 6, rewatch=False)
+            )
+        return _page(html, url=url)
+
+    payload = scrape_diary_year("semihmutsuz", 2026, fetch=fetch, sleeper=lambda _s: None)
+    assert [item["page"] for item in payload["pages"]] == [1, 2]
+    assert [item["count"] for item in payload["pages"]] == [1, 2]
+    titles = [row["title"] for row in payload["entries"]]
+    assert titles == ["Heat", "Alien"]
+    assert payload["stats"]["entry_count"] == 2
+    assert payload["stats"]["average_rating"] == 3.5
+    assert seen[0].endswith("/semihmutsuz/diary/films/for/2026/")
+    assert "/page/2/" in seen[1]
+
+
+def test_blocked_response_includes_cloudflare_evidence():
+    def fetch(url: str, _timeout: int) -> FetchedPage:
+        return _page(
+            "<html><head><title>Just a moment...</title></head><body>cf-browser-verification</body></html>",
+            status=403,
+            url=url,
+            headers={"cf-ray": "abc123-CMH", "cf-mitigated": "challenge", "content-type": "text/html"},
+        )
+
+    with pytest.raises(DiaryYearError) as caught:
+        scrape_diary_year("semihmutsuz", 2026, fetch=fetch, sleeper=lambda _s: None)
+    assert caught.value.code == "scrape_blocked"
+    blocked = caught.value.evidence["blocked"]
+    assert blocked[0]["http_status"] == 403
+    assert blocked[0]["cf_ray"] == "abc123-CMH"
+    assert blocked[0]["cf_mitigated"] == "challenge"
+    assert "Just a moment" in blocked[0]["page_title"]
+
+
+def test_unknown_user_and_private_diary_and_empty():
+    def missing(url: str, _timeout: int) -> FetchedPage:
+        return _page("<html><head><title>Page not found</title></head></html>", status=404, url=url)
+
+    with pytest.raises(DiaryYearError) as missing_err:
+        scrape_diary_year("nope", 2026, fetch=missing, sleeper=lambda _s: None)
+    assert missing_err.value.code == "user_not_found"
+
+    def private(url: str, _timeout: int) -> FetchedPage:
+        return _page("<html><title>Letterboxd</title><body>This profile is private</body></html>", url=url)
+
+    with pytest.raises(DiaryYearError) as private_err:
+        scrape_diary_year("hidden", 2026, fetch=private, sleeper=lambda _s: None)
+    assert private_err.value.code == "private_diary"
+
+    def empty(url: str, _timeout: int) -> FetchedPage:
+        if "films/diary" in url:
+            return _page("<html><title>Page not found</title></head>", status=404, url=url)
+        return _page(_diary(""), url=url)
+
+    payload = scrape_diary_year("quiet", 2026, fetch=empty, sleeper=lambda _s: None)
+    assert payload["stats"]["entry_count"] == 0
+    assert payload["entries"] == []
+
+
+def test_cache_and_inflight_dedupe_share_one_fetch():
+    calls = {"n": 0}
+    gate = threading.Event()
+
+    def fetch(url: str, _timeout: int) -> FetchedPage:
+        calls["n"] += 1
+        if calls["n"] == 1:
+            gate.wait(2)
+        return _page(_diary(_row("Heat", "heat-1995", "2026-01-02", 8, rewatch=False)), url=url)
+
+    results: list[dict] = []
+    errors: list[BaseException] = []
+
+    def run():
+        try:
+            results.append(get_year_wrapped("semihmutsuz", 2026, fetch=fetch, sleeper=lambda _s: None))
+        except BaseException as exc:  # noqa: BLE001 - test collects worker failures
+            errors.append(exc)
+
+    first = threading.Thread(target=run)
+    first.start()
+    second = threading.Thread(target=run)
+    second.start()
+    time.sleep(0.05)
+    gate.set()
+    first.join(3)
+    second.join(3)
+    assert errors == []
+    assert calls["n"] == 1
+    assert len(results) == 2
+    assert any(row.get("deduped") for row in results)
+    again = get_year_wrapped("semihmutsuz", 2026, fetch=fetch, sleeper=lambda _s: None)
+    assert again["cached"] is True
+    assert calls["n"] == 1
+
+
+RSS_ITEM = """
+<item>
+  <title>{title}, {release} - ★★★★</title>
+  <link>https://letterboxd.com/someone/film/{slug}/</link>
+  <letterboxd:watchedDate xmlns:letterboxd="https://letterboxd.com">{watch}</letterboxd:watchedDate>
+  <letterboxd:rewatch xmlns:letterboxd="https://letterboxd.com">{rewatch}</letterboxd:rewatch>
+  <letterboxd:filmTitle xmlns:letterboxd="https://letterboxd.com">{title}</letterboxd:filmTitle>
+  <letterboxd:filmYear xmlns:letterboxd="https://letterboxd.com">{release}</letterboxd:filmYear>
+  <letterboxd:memberRating xmlns:letterboxd="https://letterboxd.com">{rating}</letterboxd:memberRating>
+  <description>&lt;img src="https://a.ltrbxd.com/resized/{slug}.jpg"/&gt;</description>
+</item>
+"""
+
+
+def _rss(items: str) -> str:
+    return (
+        "<?xml version='1.0' encoding='utf-8'?>"
+        '<rss version="2.0" xmlns:letterboxd="https://letterboxd.com">'
+        f"<channel><title>Diary</title>{items}</channel></rss>"
+    )
+
+
+def test_public_year_reads_rss_and_does_not_request_diary_html():
+    seen: list[str] = []
+
+    def fetch(url: str, _timeout: int) -> FetchedPage:
+        seen.append(url)
+        return _page("<html><title>Just a moment...</title></html>", status=403, url=url)
+
+    payload = get_year_wrapped("unknownuser", 2026, fetch=fetch, sleeper=lambda _s: None)
+    assert seen == ["https://letterboxd.com/unknownuser/rss/"]
+    assert payload["ok"] is True
+    assert payload["source"] == "unavailable"
+    assert "ZIP" in payload["message"]
+
+
+def test_rss_fallback_uses_watch_date_rating_and_rewatch_when_html_is_blocked():
+    rss = _rss(
+        RSS_ITEM.format(title="Heat", release=1995, slug="heat", watch="2026-01-02", rewatch="No", rating="4.0")
+        + RSS_ITEM.format(title="Alien", release=1979, slug="alien", watch="2026-03-04", rewatch="Yes", rating="5.0")
+        + RSS_ITEM.format(title="Old", release=1990, slug="old", watch="2025-12-01", rewatch="No", rating="2.0")
+    )
+
+    def fetch(url: str, _timeout: int) -> FetchedPage:
+        if url.endswith("/rss/"):
+            return _page(rss, url=url, headers={"content-type": "application/rss+xml"})
+        return _page(
+            "<html><head><title>Just a moment...</title></head><body>cdn-cgi/challenge</body></html>",
+            status=403,
+            url=url,
+            headers={"cf-ray": "ray-rss", "cf-mitigated": "challenge"},
+        )
+
+    payload = scrape_diary_year("semihmutsuz", 2026, fetch=fetch, sleeper=lambda _s: None)
+    assert payload["source"] == "rss"
+    assert payload["coverage"]["partial"] is False
+    assert payload["coverage"]["diary_html_blocked"] is True
+    titles = [row["title"] for row in payload["entries"]]
+    assert titles == ["Heat", "Alien"]
+    assert payload["entries"][1]["rewatch"] is True
+    assert payload["entries"][0]["rating"] == 4.0
+    assert payload["entries"][0]["film_url"] == "https://letterboxd.com/film/heat/"
+    assert payload["entries"][0]["watch_date"] == "2026-01-02"
+    assert payload["stats"]["entry_count"] == 2
+    assert payload["stats"]["rewatch_count"] == 1
+
+
+def test_a_full_profile_feed_is_marked_partial():
+    rows = "".join(
+        RSS_ITEM.format(
+            title=f"Film {n}",
+            release=2000,
+            slug=f"film-{n}",
+            watch=f"2026-06-{(n % 28) + 1:02d}",
+            rewatch="No",
+            rating="3.0",
+        )
+        for n in range(50)
+    )
+
+    def fetch(url: str, _timeout: int) -> FetchedPage:
+        if url.endswith("/rss/"):
+            return _page(_rss(rows), url=url)
+        return _page("<html><title>Just a moment...</title>cdn-cgi/challenge</html>", status=403, url=url)
+
+    payload = scrape_diary_year("semihmutsuz", 2026, fetch=fetch, sleeper=lambda _s: None)
+    assert payload["coverage"]["partial"] is True
+    assert payload["coverage"]["diary_entries"] == 50
+    assert payload["stats"]["entry_count"] == 50
+
+
+def test_stats_are_deterministic():
+    entries = [
+        {"title": "B", "slug": "b", "rating": 4, "rewatch": False, "watch_date": "2026-02-01", "film_url": "https://letterboxd.com/film/b/"},
+        {"title": "A", "slug": "a", "rating": 5, "rewatch": True, "watch_date": "2026-02-02", "film_url": "https://letterboxd.com/film/a/"},
+        {"title": "A", "slug": "a", "rating": 3, "rewatch": False, "watch_date": "2026-01-02", "film_url": "https://letterboxd.com/film/a/"},
+    ]
+    stats = compute_year_stats(entries)
+    assert stats["entry_count"] == 3
+    assert stats["unique_films"] == 2
+    assert stats["rewatch_count"] == 1
+    assert stats["average_rating"] == 4.0
+    assert stats["busiest_month"] == "2026-02"
+    assert stats["top_rated"][0]["title"] == "A"
+    assert stats["first_watch"] == "2026-01-02"
+
+
+@pytest.fixture
+async def client():
+    with patch.dict("os.environ", {"TMDB_API_KEY": "test-key"}):
+        from app.main import create_app
+
+        app = create_app()
+        transport = ASGITransport(app=app)
+        async with AsyncClient(transport=transport, base_url="http://test") as ac:
+            yield ac
+
+
+@pytest.mark.asyncio
+async def test_year_wrapped_route_returns_entries(client):
+    payload = {
+        "ok": True,
+        "cached": False,
+        "username": "semihmutsuz",
+        "year": 2026,
+        "fetch_ms": 12,
+        "pages": [{"page": 1, "count": 1}],
+        "page_count": 1,
+        "stats": {"entry_count": 1, "average_rating": 4.0, "top_rated": []},
+        "entries": [{"title": "Heat", "watch_date": "2026-01-02", "rating": 4, "rewatch": False, "film_url": "https://letterboxd.com/film/heat/"}],
+        "attempts": [],
+    }
+    with patch("app.routes.diary_year.get_year_wrapped", return_value=payload):
+        response = await client.get("/api/year-wrapped", params={"username": "SemihMutsuz"})
+    assert response.status_code == 200
+    assert response.json()["username"] == "semihmutsuz"
+    assert response.json()["stats"]["entry_count"] == 1
+
+
+@pytest.mark.asyncio
+async def test_year_wrapped_route_surfaces_block(client):
+    def explode(*_args, **_kwargs):
+        raise DiaryYearError(
+            "scrape_blocked",
+            "Letterboxd blocked the diary request before any films could be read.",
+            {"blocked": [{"http_status": 403, "cf_ray": "ray", "page_title": "Just a moment..."}]},
+        )
+
+    with patch("app.routes.diary_year.get_year_wrapped", side_effect=explode):
+        response = await client.get("/api/year-wrapped", params={"username": "semihmutsuz"})
+    assert response.status_code == 403
+    body = response.json()
+    assert body["error_code"] == "scrape_blocked"
+    assert body["evidence"]["blocked"][0]["cf_ray"] == "ray"
+
+
+@pytest.mark.asyncio
+async def test_year_wrapped_rejects_bad_username(client):
+    response = await client.get("/api/year-wrapped", params={"username": "not a user"})
+    assert response.status_code == 400
+    assert response.json()["detail"]["error_code"] == "invalid_username"

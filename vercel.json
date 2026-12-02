@@ -1,0 +1,21 @@
+{
+  "framework": null,
+  "cleanUrls": true,
+  "installCommand": "npm ci --prefix frontend",
+  "buildCommand": "npm run build --prefix frontend",
+  "outputDirectory": "frontend/out",
+  "rewrites": [
+    { "source": "/u/:username", "destination": "/en/year?u=:username" },
+    { "source": "/tr/u/:username", "destination": "/tr/year?u=:username" }
+  ],
+  "functions": {
+    "api/year-wrapped.py": {
+      "maxDuration": 60,
+      "includeFiles": "backend/data/year_wrapped/**"
+    },
+    "api/edge-probe.js": { "maxDuration": 30 },
+    "api/probe-cdg.js": { "maxDuration": 15 },
+    "api/probe-hnd.js": { "maxDuration": 15 },
+    "api/probe-syd.js": { "maxDuration": 15 }
+  }
+}

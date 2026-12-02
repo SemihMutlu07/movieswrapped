@@ -1,0 +1,231 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "jemrr",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 617,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 15
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 15,
+    "unique_films": 15,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 15,
+    "average_rating": 4.53,
+    "busiest_month": "2026-02",
+    "first_watch": "2026-02-06",
+    "last_watch": "2026-10-21",
+    "top_rated": [
+      {
+        "title": "Another Woman",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-02-14",
+        "film_url": "https://letterboxd.com/film/another-woman/",
+        "poster_url": null
+      },
+      {
+        "title": "Deniz Göktaş: Ölü Deniz",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-06-30",
+        "film_url": "https://letterboxd.com/film/deniz-goktas-olu-deniz/",
+        "poster_url": null
+      },
+      {
+        "title": "Gavagai",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-05-03",
+        "film_url": "https://letterboxd.com/film/gavagai-1/",
+        "poster_url": null
+      },
+      {
+        "title": "House of Bones",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-08-18",
+        "film_url": "https://letterboxd.com/film/house-of-bones/",
+        "poster_url": null
+      },
+      {
+        "title": "It's Such a Beautiful Day",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-05-31",
+        "film_url": "https://letterboxd.com/film/its-such-a-beautiful-day/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "Soul",
+      "release_year": null,
+      "watch_date": "2026-10-21",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/soul-2020/",
+      "slug": "soul-2020",
+      "viewing_url": "https://letterboxd.com/jemrr/film/soul-2020/"
+    },
+    {
+      "title": "House of Bones",
+      "release_year": null,
+      "watch_date": "2026-08-18",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/house-of-bones/",
+      "slug": "house-of-bones",
+      "viewing_url": "https://letterboxd.com/jemrr/film/house-of-bones/"
+    },
+    {
+      "title": "Love Likes Coincidences",
+      "release_year": null,
+      "watch_date": "2026-07-25",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/love-likes-coincidences/",
+      "slug": "love-likes-coincidences",
+      "viewing_url": "https://letterboxd.com/jemrr/film/love-likes-coincidences/"
+    },
+    {
+      "title": "Deniz Göktaş: Ölü Deniz",
+      "release_year": null,
+      "watch_date": "2026-06-30",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/deniz-goktas-olu-deniz/",
+      "slug": "deniz-goktas-olu-deniz",
+      "viewing_url": "https://letterboxd.com/jemrr/film/deniz-goktas-olu-deniz/"
+    },
+    {
+      "title": "Close-Up",
+      "release_year": null,
+      "watch_date": "2026-06-05",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/close-up/",
+      "slug": "close-up",
+      "viewing_url": "https://letterboxd.com/jemrr/film/close-up/"
+    },
+    {
+      "title": "It's Such a Beautiful Day",
+      "release_year": null,
+      "watch_date": "2026-05-31",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/its-such-a-beautiful-day/",
+      "slug": "its-such-a-beautiful-day",
+      "viewing_url": "https://letterboxd.com/jemrr/film/its-such-a-beautiful-day/"
+    },
+    {
+      "title": "Symbiopsychotaxiplasm: Take One",
+      "release_year": null,
+      "watch_date": "2026-05-25",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/symbiopsychotaxiplasm-take-one/",
+      "slug": "symbiopsychotaxiplasm-take-one",
+      "viewing_url": "https://letterboxd.com/jemrr/film/symbiopsychotaxiplasm-take-one/"
+    },
+    {
+      "title": "Taste of Cherry",
+      "release_year": null,
+      "watch_date": "2026-05-10",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/taste-of-cherry/",
+      "slug": "taste-of-cherry",
+      "viewing_url": "https://letterboxd.com/jemrr/film/taste-of-cherry/"
+    },
+    {
+      "title": "Gavagai",
+      "release_year": null,
+      "watch_date": "2026-05-03",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/gavagai-1/",
+      "slug": "gavagai-1",
+      "viewing_url": "https://letterboxd.com/jemrr/film/gavagai-1/"
+    },
+    {
+      "title": "Green Vinyl",
+      "release_year": null,
+      "watch_date": "2026-03-21",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/green-vinyl/",
+      "slug": "green-vinyl",
+      "viewing_url": "https://letterboxd.com/jemrr/film/green-vinyl/"
+    },
+    {
+      "title": "Marty Supreme",
+      "release_year": null,
+      "watch_date": "2026-03-13",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/marty-supreme/",
+      "slug": "marty-supreme",
+      "viewing_url": "https://letterboxd.com/jemrr/film/marty-supreme/"
+    },
+    {
+      "title": "Hamnet",
+      "release_year": null,
+      "watch_date": "2026-02-23",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hamnet/",
+      "slug": "hamnet",
+      "viewing_url": "https://letterboxd.com/jemrr/film/hamnet/"
+    },
+    {
+      "title": "Another Woman",
+      "release_year": null,
+      "watch_date": "2026-02-14",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/another-woman/",
+      "slug": "another-woman",
+      "viewing_url": "https://letterboxd.com/jemrr/film/another-woman/"
+    },
+    {
+      "title": "Ticket",
+      "release_year": null,
+      "watch_date": "2026-02-06",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/ticket-2026/",
+      "slug": "ticket-2026",
+      "viewing_url": "https://letterboxd.com/jemrr/film/ticket-2026/"
+    },
+    {
+      "title": "Die My Love",
+      "release_year": null,
+      "watch_date": "2026-02-06",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/die-my-love/",
+      "slug": "die-my-love",
+      "viewing_url": "https://letterboxd.com/jemrr/film/die-my-love/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 15,
+    "oldest_watch": "2026-02-06",
+    "newest_watch": "2026-10-21",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

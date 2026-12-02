@@ -1,0 +1,571 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "sevcansv",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 676,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 49
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 49,
+    "unique_films": 49,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 38,
+    "average_rating": 3.59,
+    "busiest_month": "2026-04",
+    "first_watch": "2026-04-07",
+    "last_watch": "2026-11-26",
+    "top_rated": [
+      {
+        "title": "An Elephant Sitting Still",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-04-30",
+        "film_url": "https://letterboxd.com/film/an-elephant-sitting-still/",
+        "poster_url": null
+      },
+      {
+        "title": "Andrei Rublev",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-05-10",
+        "film_url": "https://letterboxd.com/film/andrei-rublev/",
+        "poster_url": null
+      },
+      {
+        "title": "Big Little Lies",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-05-18",
+        "film_url": "https://letterboxd.com/film/big-little-lies/",
+        "poster_url": null
+      },
+      {
+        "title": "Meshes of the Afternoon",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-04-10",
+        "film_url": "https://letterboxd.com/film/meshes-of-the-afternoon/",
+        "poster_url": null
+      },
+      {
+        "title": "Nine Days",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-11-08",
+        "film_url": "https://letterboxd.com/film/nine-days/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "Primetime",
+      "release_year": null,
+      "watch_date": "2026-11-26",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/primetime-2026/",
+      "slug": "primetime-2026",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/primetime-2026/"
+    },
+    {
+      "title": "What Remains",
+      "release_year": null,
+      "watch_date": "2026-11-21",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/what-remains-2026-3/",
+      "slug": "what-remains-2026-3",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/what-remains-2026-3/"
+    },
+    {
+      "title": "Teenage Sex and Death at Camp Miasma",
+      "release_year": null,
+      "watch_date": "2026-11-13",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/teenage-sex-and-death-at-camp-miasma/",
+      "slug": "teenage-sex-and-death-at-camp-miasma",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/teenage-sex-and-death-at-camp-miasma/"
+    },
+    {
+      "title": "Grand Tour",
+      "release_year": null,
+      "watch_date": "2026-11-13",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/grand-tour-2024/",
+      "slug": "grand-tour-2024",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/grand-tour-2024/"
+    },
+    {
+      "title": "Miroirs No. 3",
+      "release_year": null,
+      "watch_date": "2026-11-12",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/miroirs-no-3/",
+      "slug": "miroirs-no-3",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/miroirs-no-3/"
+    },
+    {
+      "title": "Curtain",
+      "release_year": null,
+      "watch_date": "2026-11-12",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/curtain-2025-1/",
+      "slug": "curtain-2025-1",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/curtain-2025-1/"
+    },
+    {
+      "title": "Nine Days",
+      "release_year": null,
+      "watch_date": "2026-11-08",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/nine-days/",
+      "slug": "nine-days",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/nine-days/"
+    },
+    {
+      "title": "Decision to Leave",
+      "release_year": null,
+      "watch_date": "2026-11-07",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/decision-to-leave/",
+      "slug": "decision-to-leave",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/decision-to-leave/"
+    },
+    {
+      "title": "Hot Milk",
+      "release_year": null,
+      "watch_date": "2026-11-06",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hot-milk-2025/",
+      "slug": "hot-milk-2025",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/hot-milk-2025/"
+    },
+    {
+      "title": "The Son",
+      "release_year": null,
+      "watch_date": "2026-11-05",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-son-2022/",
+      "slug": "the-son-2022",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/the-son-2022/"
+    },
+    {
+      "title": "The Invite",
+      "release_year": null,
+      "watch_date": "2026-10-31",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-invite-2026/",
+      "slug": "the-invite-2026",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/the-invite-2026/"
+    },
+    {
+      "title": "Verity",
+      "release_year": null,
+      "watch_date": "2026-10-30",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/verity-2026/",
+      "slug": "verity-2026",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/verity-2026/"
+    },
+    {
+      "title": "Memory",
+      "release_year": null,
+      "watch_date": "2026-10-18",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/memory-2023/",
+      "slug": "memory-2023",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/memory-2023/"
+    },
+    {
+      "title": "Disclosure Day",
+      "release_year": null,
+      "watch_date": "2026-10-17",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/disclosure-day/",
+      "slug": "disclosure-day",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/disclosure-day/"
+    },
+    {
+      "title": "La Grande Bouffe",
+      "release_year": null,
+      "watch_date": "2026-10-16",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/la-grande-bouffe/",
+      "slug": "la-grande-bouffe",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/la-grande-bouffe/"
+    },
+    {
+      "title": "No Other Choice",
+      "release_year": null,
+      "watch_date": "2026-10-15",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/no-other-choice-2025/",
+      "slug": "no-other-choice-2025",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/no-other-choice-2025/"
+    },
+    {
+      "title": "Late Shift",
+      "release_year": null,
+      "watch_date": "2026-10-11",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/late-shift-2025/",
+      "slug": "late-shift-2025",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/late-shift-2025/"
+    },
+    {
+      "title": "The Love Hypothesis",
+      "release_year": null,
+      "watch_date": "2026-10-10",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-love-hypothesis/",
+      "slug": "the-love-hypothesis",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/the-love-hypothesis/"
+    },
+    {
+      "title": "Backrooms",
+      "release_year": null,
+      "watch_date": "2026-10-09",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/backrooms-2026/",
+      "slug": "backrooms-2026",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/backrooms-2026/"
+    },
+    {
+      "title": "Obsession",
+      "release_year": null,
+      "watch_date": "2026-07-08",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/obsession-2025/",
+      "slug": "obsession-2025",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/obsession-2025/"
+    },
+    {
+      "title": "The Substance",
+      "release_year": null,
+      "watch_date": "2026-06-13",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-substance/",
+      "slug": "the-substance",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/the-substance/"
+    },
+    {
+      "title": "Greyhound",
+      "release_year": null,
+      "watch_date": "2026-05-27",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/greyhound/",
+      "slug": "greyhound",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/greyhound/"
+    },
+    {
+      "title": "Smilla's Sense of Snow",
+      "release_year": null,
+      "watch_date": "2026-05-19",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/smillas-sense-of-snow/",
+      "slug": "smillas-sense-of-snow",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/smillas-sense-of-snow/"
+    },
+    {
+      "title": "Big Little Lies",
+      "release_year": null,
+      "watch_date": "2026-05-18",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/big-little-lies/",
+      "slug": "big-little-lies",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/big-little-lies/"
+    },
+    {
+      "title": "Picnic at Hanging Rock",
+      "release_year": null,
+      "watch_date": "2026-05-16",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/picnic-at-hanging-rock/",
+      "slug": "picnic-at-hanging-rock",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/picnic-at-hanging-rock/"
+    },
+    {
+      "title": "Solaris",
+      "release_year": null,
+      "watch_date": "2026-05-14",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/solaris/",
+      "slug": "solaris",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/solaris/"
+    },
+    {
+      "title": "Andrei Rublev",
+      "release_year": null,
+      "watch_date": "2026-05-10",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/andrei-rublev/",
+      "slug": "andrei-rublev",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/andrei-rublev/"
+    },
+    {
+      "title": "Paris, Texas",
+      "release_year": null,
+      "watch_date": "2026-05-08",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/paris-texas/",
+      "slug": "paris-texas",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/paris-texas/"
+    },
+    {
+      "title": "mother!",
+      "release_year": null,
+      "watch_date": "2026-05-08",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/mother-2017/",
+      "slug": "mother-2017",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/mother-2017/"
+    },
+    {
+      "title": "The Drama",
+      "release_year": null,
+      "watch_date": "2026-05-07",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-drama/",
+      "slug": "the-drama",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/the-drama/"
+    },
+    {
+      "title": "Ivan's Childhood",
+      "release_year": null,
+      "watch_date": "2026-05-06",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/ivans-childhood/",
+      "slug": "ivans-childhood",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/ivans-childhood/"
+    },
+    {
+      "title": "There Will Be No Leave Today",
+      "release_year": null,
+      "watch_date": "2026-05-06",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/there-will-be-no-leave-today/",
+      "slug": "there-will-be-no-leave-today",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/there-will-be-no-leave-today/"
+    },
+    {
+      "title": "The Steamroller and the Violin",
+      "release_year": null,
+      "watch_date": "2026-05-06",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-steamroller-and-the-violin/",
+      "slug": "the-steamroller-and-the-violin",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/the-steamroller-and-the-violin/"
+    },
+    {
+      "title": "La Jetée",
+      "release_year": null,
+      "watch_date": "2026-05-01",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/la-jetee/",
+      "slug": "la-jetee",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/la-jetee/"
+    },
+    {
+      "title": "An Elephant Sitting Still",
+      "release_year": null,
+      "watch_date": "2026-04-30",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/an-elephant-sitting-still/",
+      "slug": "an-elephant-sitting-still",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/an-elephant-sitting-still/"
+    },
+    {
+      "title": "In the Blink of an Eye",
+      "release_year": null,
+      "watch_date": "2026-04-28",
+      "rating": 1.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/in-the-blink-of-an-eye-2026/",
+      "slug": "in-the-blink-of-an-eye-2026",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/in-the-blink-of-an-eye-2026/"
+    },
+    {
+      "title": "Life in a Fishbowl",
+      "release_year": null,
+      "watch_date": "2026-04-27",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/life-in-a-fishbowl/",
+      "slug": "life-in-a-fishbowl",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/life-in-a-fishbowl/"
+    },
+    {
+      "title": "Guest of Honour",
+      "release_year": null,
+      "watch_date": "2026-04-26",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/guest-of-honour/",
+      "slug": "guest-of-honour",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/guest-of-honour/"
+    },
+    {
+      "title": "The Teachers' Lounge",
+      "release_year": null,
+      "watch_date": "2026-04-25",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-teachers-lounge-2023/",
+      "slug": "the-teachers-lounge-2023",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/the-teachers-lounge-2023/"
+    },
+    {
+      "title": "Secret Sunshine",
+      "release_year": null,
+      "watch_date": "2026-04-23",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/secret-sunshine/",
+      "slug": "secret-sunshine",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/secret-sunshine/"
+    },
+    {
+      "title": "The Piano Accident",
+      "release_year": null,
+      "watch_date": "2026-04-15",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-piano-accident/",
+      "slug": "the-piano-accident",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/the-piano-accident/"
+    },
+    {
+      "title": "Sound of Falling",
+      "release_year": null,
+      "watch_date": "2026-04-11",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sound-of-falling/",
+      "slug": "sound-of-falling",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/sound-of-falling/"
+    },
+    {
+      "title": "Past Lives",
+      "release_year": null,
+      "watch_date": "2026-04-10",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/past-lives/",
+      "slug": "past-lives",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/past-lives/"
+    },
+    {
+      "title": "Meshes of the Afternoon",
+      "release_year": null,
+      "watch_date": "2026-04-10",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/meshes-of-the-afternoon/",
+      "slug": "meshes-of-the-afternoon",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/meshes-of-the-afternoon/"
+    },
+    {
+      "title": "The Dante Quartet",
+      "release_year": null,
+      "watch_date": "2026-04-10",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-dante-quartet/",
+      "slug": "the-dante-quartet",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/the-dante-quartet/"
+    },
+    {
+      "title": "Father Mother Sister Brother",
+      "release_year": null,
+      "watch_date": "2026-04-08",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/father-mother-sister-brother/",
+      "slug": "father-mother-sister-brother",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/father-mother-sister-brother/"
+    },
+    {
+      "title": "Hamnet",
+      "release_year": null,
+      "watch_date": "2026-04-08",
+      "rating": 1.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hamnet/",
+      "slug": "hamnet",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/hamnet/"
+    },
+    {
+      "title": "The Fire Within",
+      "release_year": null,
+      "watch_date": "2026-04-08",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-fire-within/",
+      "slug": "the-fire-within",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/the-fire-within/"
+    },
+    {
+      "title": "Pieta",
+      "release_year": null,
+      "watch_date": "2026-04-07",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/pieta-1999/",
+      "slug": "pieta-1999",
+      "viewing_url": "https://letterboxd.com/sevcansv/film/pieta-1999/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 49,
+    "oldest_watch": "2026-04-07",
+    "newest_watch": "2026-11-26",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

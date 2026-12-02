@@ -1,0 +1,271 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "myrinair",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 682,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 19
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 19,
+    "unique_films": 19,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 19,
+    "average_rating": 3.42,
+    "busiest_month": "2026-06",
+    "first_watch": "2026-02-08",
+    "last_watch": "2026-11-11",
+    "top_rated": [
+      {
+        "title": "Birdman or (The Unexpected Virtue of Ignorance)",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-08-27",
+        "film_url": "https://letterboxd.com/film/birdman-or-the-unexpected-virtue-of-ignorance/",
+        "poster_url": null
+      },
+      {
+        "title": "Obsession",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-06-30",
+        "film_url": "https://letterboxd.com/film/obsession-2025/",
+        "poster_url": null
+      },
+      {
+        "title": "If I Had Legs I'd Kick You",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-03-14",
+        "film_url": "https://letterboxd.com/film/if-i-had-legs-id-kick-you/",
+        "poster_url": null
+      },
+      {
+        "title": "May December",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-07-24",
+        "film_url": "https://letterboxd.com/film/may-december/",
+        "poster_url": null
+      },
+      {
+        "title": "Mother Mary",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-05-13",
+        "film_url": "https://letterboxd.com/film/mother-mary-2026/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "Clayface",
+      "release_year": null,
+      "watch_date": "2026-11-11",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/clayface/",
+      "slug": "clayface",
+      "viewing_url": "https://letterboxd.com/myrinair/film/clayface/"
+    },
+    {
+      "title": "Birdman or (The Unexpected Virtue of Ignorance)",
+      "release_year": null,
+      "watch_date": "2026-08-27",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/birdman-or-the-unexpected-virtue-of-ignorance/",
+      "slug": "birdman-or-the-unexpected-virtue-of-ignorance",
+      "viewing_url": "https://letterboxd.com/myrinair/film/birdman-or-the-unexpected-virtue-of-ignorance/"
+    },
+    {
+      "title": "The Sixth Sense",
+      "release_year": null,
+      "watch_date": "2026-08-21",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-sixth-sense/",
+      "slug": "the-sixth-sense",
+      "viewing_url": "https://letterboxd.com/myrinair/film/the-sixth-sense/"
+    },
+    {
+      "title": "The Odyssey",
+      "release_year": null,
+      "watch_date": "2026-08-11",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+      "slug": "the-odyssey-2026",
+      "viewing_url": "https://letterboxd.com/myrinair/film/the-odyssey-2026/"
+    },
+    {
+      "title": "Spider-Man: Brand New Day",
+      "release_year": null,
+      "watch_date": "2026-08-05",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/spider-man-brand-new-day/",
+      "slug": "spider-man-brand-new-day",
+      "viewing_url": "https://letterboxd.com/myrinair/film/spider-man-brand-new-day/"
+    },
+    {
+      "title": "May December",
+      "release_year": null,
+      "watch_date": "2026-07-24",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/may-december/",
+      "slug": "may-december",
+      "viewing_url": "https://letterboxd.com/myrinair/film/may-december/"
+    },
+    {
+      "title": "Howl's Moving Castle",
+      "release_year": null,
+      "watch_date": "2026-07-08",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/howls-moving-castle/",
+      "slug": "howls-moving-castle",
+      "viewing_url": "https://letterboxd.com/myrinair/film/howls-moving-castle/"
+    },
+    {
+      "title": "Punch-Drunk Love",
+      "release_year": null,
+      "watch_date": "2026-07-04",
+      "rating": 1.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/punch-drunk-love/",
+      "slug": "punch-drunk-love",
+      "viewing_url": "https://letterboxd.com/myrinair/film/punch-drunk-love/"
+    },
+    {
+      "title": "Burning Days",
+      "release_year": null,
+      "watch_date": "2026-07-04",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/burning-days/",
+      "slug": "burning-days",
+      "viewing_url": "https://letterboxd.com/myrinair/film/burning-days/"
+    },
+    {
+      "title": "Obsession",
+      "release_year": null,
+      "watch_date": "2026-06-30",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/obsession-2025/",
+      "slug": "obsession-2025",
+      "viewing_url": "https://letterboxd.com/myrinair/film/obsession-2025/"
+    },
+    {
+      "title": "Colony",
+      "release_year": null,
+      "watch_date": "2026-06-25",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/colony-2026/",
+      "slug": "colony-2026",
+      "viewing_url": "https://letterboxd.com/myrinair/film/colony-2026/"
+    },
+    {
+      "title": "The Cloverfield Paradox",
+      "release_year": null,
+      "watch_date": "2026-06-22",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-cloverfield-paradox/",
+      "slug": "the-cloverfield-paradox",
+      "viewing_url": "https://letterboxd.com/myrinair/film/the-cloverfield-paradox/"
+    },
+    {
+      "title": "Batman: Under the Red Hood",
+      "release_year": null,
+      "watch_date": "2026-06-12",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/batman-under-the-red-hood/",
+      "slug": "batman-under-the-red-hood",
+      "viewing_url": "https://letterboxd.com/myrinair/film/batman-under-the-red-hood/"
+    },
+    {
+      "title": "Ready or Not 2: Here I Come",
+      "release_year": null,
+      "watch_date": "2026-06-09",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/ready-or-not-2-here-i-come/",
+      "slug": "ready-or-not-2-here-i-come",
+      "viewing_url": "https://letterboxd.com/myrinair/film/ready-or-not-2-here-i-come/"
+    },
+    {
+      "title": "Mother Mary",
+      "release_year": null,
+      "watch_date": "2026-05-13",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/mother-mary-2026/",
+      "slug": "mother-mary-2026",
+      "viewing_url": "https://letterboxd.com/myrinair/film/mother-mary-2026/"
+    },
+    {
+      "title": "One Battle After Another",
+      "release_year": null,
+      "watch_date": "2026-04-03",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/one-battle-after-another/",
+      "slug": "one-battle-after-another",
+      "viewing_url": "https://letterboxd.com/myrinair/film/one-battle-after-another/"
+    },
+    {
+      "title": "If I Had Legs I'd Kick You",
+      "release_year": null,
+      "watch_date": "2026-03-14",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/if-i-had-legs-id-kick-you/",
+      "slug": "if-i-had-legs-id-kick-you",
+      "viewing_url": "https://letterboxd.com/myrinair/film/if-i-had-legs-id-kick-you/"
+    },
+    {
+      "title": "The Stranger",
+      "release_year": null,
+      "watch_date": "2026-02-19",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-stranger-2025-1/",
+      "slug": "the-stranger-2025-1",
+      "viewing_url": "https://letterboxd.com/myrinair/film/the-stranger-2025-1/"
+    },
+    {
+      "title": "The Hunger Games: The Ballad of Songbirds & Snakes",
+      "release_year": null,
+      "watch_date": "2026-02-08",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-hunger-games-the-ballad-of-songbirds-snakes/",
+      "slug": "the-hunger-games-the-ballad-of-songbirds-snakes",
+      "viewing_url": "https://letterboxd.com/myrinair/film/the-hunger-games-the-ballad-of-songbirds-snakes/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 19,
+    "oldest_watch": "2026-02-08",
+    "newest_watch": "2026-11-11",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

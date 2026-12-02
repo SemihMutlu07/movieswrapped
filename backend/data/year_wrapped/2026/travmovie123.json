@@ -1,0 +1,271 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "travmovie123",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 805,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 19
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 19,
+    "unique_films": 19,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 19,
+    "average_rating": 4.45,
+    "busiest_month": "2026-07",
+    "first_watch": "2026-01-01",
+    "last_watch": "2026-11-18",
+    "top_rated": [
+      {
+        "title": "Project Hail Mary",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-03-19",
+        "film_url": "https://letterboxd.com/film/project-hail-mary/",
+        "poster_url": null
+      },
+      {
+        "title": "Ratatouille",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-03-14",
+        "film_url": "https://letterboxd.com/film/ratatouille/",
+        "poster_url": null
+      },
+      {
+        "title": "Spider-Man: Brand New Day",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-07-30",
+        "film_url": "https://letterboxd.com/film/spider-man-brand-new-day/",
+        "poster_url": null
+      },
+      {
+        "title": "Stranger Things 5: The Finale",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-01-01",
+        "film_url": "https://letterboxd.com/film/stranger-things-5-the-finale/",
+        "poster_url": null
+      },
+      {
+        "title": "The Odyssey",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-07-17",
+        "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "The Hunger Games: Sunrise on the Reaping",
+      "release_year": null,
+      "watch_date": "2026-11-18",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/",
+      "slug": "the-hunger-games-sunrise-on-the-reaping",
+      "viewing_url": "https://letterboxd.com/travmovie123/film/the-hunger-games-sunrise-on-the-reaping/"
+    },
+    {
+      "title": "Wildwood",
+      "release_year": null,
+      "watch_date": "2026-10-29",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/wildwood-2026/",
+      "slug": "wildwood-2026",
+      "viewing_url": "https://letterboxd.com/travmovie123/film/wildwood-2026/"
+    },
+    {
+      "title": "Primetime",
+      "release_year": null,
+      "watch_date": "2026-10-28",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/primetime-2026/",
+      "slug": "primetime-2026",
+      "viewing_url": "https://letterboxd.com/travmovie123/film/primetime-2026/"
+    },
+    {
+      "title": "Clayface",
+      "release_year": null,
+      "watch_date": "2026-10-23",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/clayface/",
+      "slug": "clayface",
+      "viewing_url": "https://letterboxd.com/travmovie123/film/clayface/"
+    },
+    {
+      "title": "Hellbound: Hellraiser II",
+      "release_year": null,
+      "watch_date": "2026-09-26",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hellbound-hellraiser-ii/",
+      "slug": "hellbound-hellraiser-ii",
+      "viewing_url": "https://letterboxd.com/travmovie123/film/hellbound-hellraiser-ii/"
+    },
+    {
+      "title": "Hellraiser",
+      "release_year": null,
+      "watch_date": "2026-09-22",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hellraiser/",
+      "slug": "hellraiser",
+      "viewing_url": "https://letterboxd.com/travmovie123/film/hellraiser/"
+    },
+    {
+      "title": "Resident Evil",
+      "release_year": null,
+      "watch_date": "2026-09-19",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/resident-evil-2026/",
+      "slug": "resident-evil-2026",
+      "viewing_url": "https://letterboxd.com/travmovie123/film/resident-evil-2026/"
+    },
+    {
+      "title": "Spider-Man: Brand New Day",
+      "release_year": null,
+      "watch_date": "2026-07-30",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/spider-man-brand-new-day/",
+      "slug": "spider-man-brand-new-day",
+      "viewing_url": "https://letterboxd.com/travmovie123/film/spider-man-brand-new-day/"
+    },
+    {
+      "title": "Obsession",
+      "release_year": null,
+      "watch_date": "2026-07-22",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/obsession-2025/",
+      "slug": "obsession-2025",
+      "viewing_url": "https://letterboxd.com/travmovie123/film/obsession-2025/"
+    },
+    {
+      "title": "The Pembrokeshire Murders",
+      "release_year": null,
+      "watch_date": "2026-07-21",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-pembrokeshire-murders-2021/",
+      "slug": "the-pembrokeshire-murders-2021",
+      "viewing_url": "https://letterboxd.com/travmovie123/film/the-pembrokeshire-murders-2021/"
+    },
+    {
+      "title": "The Odyssey",
+      "release_year": null,
+      "watch_date": "2026-07-17",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+      "slug": "the-odyssey-2026",
+      "viewing_url": "https://letterboxd.com/travmovie123/film/the-odyssey-2026/"
+    },
+    {
+      "title": "Maternal Instinct",
+      "release_year": null,
+      "watch_date": "2026-06-25",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/maternal-instinct-2026/",
+      "slug": "maternal-instinct-2026",
+      "viewing_url": "https://letterboxd.com/travmovie123/film/maternal-instinct-2026/"
+    },
+    {
+      "title": "Toy Story 5",
+      "release_year": null,
+      "watch_date": "2026-06-24",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/toy-story-5/",
+      "slug": "toy-story-5",
+      "viewing_url": "https://letterboxd.com/travmovie123/film/toy-story-5/"
+    },
+    {
+      "title": "The Wrong Trousers",
+      "release_year": null,
+      "watch_date": "2026-06-22",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-wrong-trousers/",
+      "slug": "the-wrong-trousers",
+      "viewing_url": "https://letterboxd.com/travmovie123/film/the-wrong-trousers/2/"
+    },
+    {
+      "title": "Project Hail Mary",
+      "release_year": null,
+      "watch_date": "2026-03-19",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/project-hail-mary/",
+      "slug": "project-hail-mary",
+      "viewing_url": "https://letterboxd.com/travmovie123/film/project-hail-mary/"
+    },
+    {
+      "title": "Ratatouille",
+      "release_year": null,
+      "watch_date": "2026-03-14",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/ratatouille/",
+      "slug": "ratatouille",
+      "viewing_url": "https://letterboxd.com/travmovie123/film/ratatouille/2/"
+    },
+    {
+      "title": "A Prayer Before Dawn",
+      "release_year": null,
+      "watch_date": "2026-01-22",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/a-prayer-before-dawn/",
+      "slug": "a-prayer-before-dawn",
+      "viewing_url": "https://letterboxd.com/travmovie123/film/a-prayer-before-dawn/"
+    },
+    {
+      "title": "28 Years Later: The Bone Temple",
+      "release_year": null,
+      "watch_date": "2026-01-15",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/28-years-later-the-bone-temple/",
+      "slug": "28-years-later-the-bone-temple",
+      "viewing_url": "https://letterboxd.com/travmovie123/film/28-years-later-the-bone-temple/"
+    },
+    {
+      "title": "Stranger Things 5: The Finale",
+      "release_year": null,
+      "watch_date": "2026-01-01",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/stranger-things-5-the-finale/",
+      "slug": "stranger-things-5-the-finale",
+      "viewing_url": "https://letterboxd.com/travmovie123/film/stranger-things-5-the-finale/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 19,
+    "oldest_watch": "2026-01-01",
+    "newest_watch": "2026-11-18",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

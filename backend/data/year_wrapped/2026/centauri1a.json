@@ -1,0 +1,59 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "centauri1a",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 677,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 1
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 1,
+    "unique_films": 1,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 1,
+    "average_rating": 5.0,
+    "busiest_month": "2026-03",
+    "first_watch": "2026-03-29",
+    "last_watch": "2026-03-29",
+    "top_rated": [
+      {
+        "title": "Esirgenenler",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-03-29",
+        "film_url": "https://letterboxd.com/film/esirgenenler/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "Esirgenenler",
+      "release_year": null,
+      "watch_date": "2026-03-29",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/esirgenenler/",
+      "slug": "esirgenenler",
+      "viewing_url": "https://letterboxd.com/centauri1a/film/esirgenenler/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 1,
+    "oldest_watch": "2026-03-29",
+    "newest_watch": "2026-03-29",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

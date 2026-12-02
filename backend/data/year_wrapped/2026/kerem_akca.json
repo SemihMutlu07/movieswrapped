@@ -1,0 +1,621 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "kerem_akca",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 1391,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 54
+    }
+  ],
+  "page_count": 2,
+  "stats": {
+    "entry_count": 54,
+    "unique_films": 54,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 54,
+    "average_rating": 3.01,
+    "busiest_month": "2026-09",
+    "first_watch": "2026-01-14",
+    "last_watch": "2026-11-22",
+    "top_rated": [
+      {
+        "title": "Nobody's Violence",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-08-11",
+        "film_url": "https://letterboxd.com/film/nobodys-violence/",
+        "poster_url": null
+      },
+      {
+        "title": "Onslaught",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-09-02",
+        "film_url": "https://letterboxd.com/film/onslaught-2026/",
+        "poster_url": null
+      },
+      {
+        "title": "Roma Elastica",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-05-28",
+        "film_url": "https://letterboxd.com/film/roma-elastica/",
+        "poster_url": null
+      },
+      {
+        "title": "Time and Water",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-02-05",
+        "film_url": "https://letterboxd.com/film/time-and-water-2026/",
+        "poster_url": null
+      },
+      {
+        "title": "Titanic Ocean",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-05-22",
+        "film_url": "https://letterboxd.com/film/titanic-ocean/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "What Remains",
+      "release_year": null,
+      "watch_date": "2026-11-22",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/what-remains-2026-3/",
+      "slug": "what-remains-2026-3",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/what-remains-2026-3/"
+    },
+    {
+      "title": "Mutter: The Diary of a Mother",
+      "release_year": null,
+      "watch_date": "2026-11-16",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/mutter-the-diary-of-a-mother/",
+      "slug": "mutter-the-diary-of-a-mother",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/mutter-the-diary-of-a-mother/"
+    },
+    {
+      "title": "Minotaur",
+      "release_year": null,
+      "watch_date": "2026-11-14",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/minotaur-2026/",
+      "slug": "minotaur-2026",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/minotaur-2026/"
+    },
+    {
+      "title": "You Can See Everything",
+      "release_year": null,
+      "watch_date": "2026-11-11",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/you-can-see-everything/",
+      "slug": "you-can-see-everything",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/you-can-see-everything/"
+    },
+    {
+      "title": "Grind",
+      "release_year": null,
+      "watch_date": "2026-11-07",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/grind-2026/",
+      "slug": "grind-2026",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/grind-2026/"
+    },
+    {
+      "title": "Paper Tiger",
+      "release_year": null,
+      "watch_date": "2026-10-29",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/paper-tiger-2026/",
+      "slug": "paper-tiger-2026",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/paper-tiger-2026/"
+    },
+    {
+      "title": "NAZA",
+      "release_year": null,
+      "watch_date": "2026-10-26",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/naza/",
+      "slug": "naza",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/naza/"
+    },
+    {
+      "title": "A Woman Asleep",
+      "release_year": null,
+      "watch_date": "2026-10-19",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/a-woman-asleep/",
+      "slug": "a-woman-asleep",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/a-woman-asleep/"
+    },
+    {
+      "title": "I Play Rocky",
+      "release_year": null,
+      "watch_date": "2026-10-17",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/i-play-rocky/",
+      "slug": "i-play-rocky",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/i-play-rocky/"
+    },
+    {
+      "title": "Wild Horse Nine",
+      "release_year": null,
+      "watch_date": "2026-10-17",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/wild-horse-nine/",
+      "slug": "wild-horse-nine",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/wild-horse-nine/"
+    },
+    {
+      "title": "Wicker",
+      "release_year": null,
+      "watch_date": "2026-10-16",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/wicker/",
+      "slug": "wicker",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/wicker/"
+    },
+    {
+      "title": "Fatherland",
+      "release_year": null,
+      "watch_date": "2026-10-14",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/fatherland-2026/",
+      "slug": "fatherland-2026",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/fatherland-2026/"
+    },
+    {
+      "title": "Digger",
+      "release_year": null,
+      "watch_date": "2026-09-29",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/digger-2026/",
+      "slug": "digger-2026",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/digger-2026/"
+    },
+    {
+      "title": "Heart of the Beast",
+      "release_year": null,
+      "watch_date": "2026-09-26",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/heart-of-the-beast-2026/",
+      "slug": "heart-of-the-beast-2026",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/heart-of-the-beast-2026/"
+    },
+    {
+      "title": "The Burning Giants",
+      "release_year": null,
+      "watch_date": "2026-09-11",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-burning-giants/",
+      "slug": "the-burning-giants",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/the-burning-giants/"
+    },
+    {
+      "title": "Djinn Wedding",
+      "release_year": null,
+      "watch_date": "2026-09-10",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/djinn-wedding/",
+      "slug": "djinn-wedding",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/djinn-wedding/"
+    },
+    {
+      "title": "A Place to Heal",
+      "release_year": null,
+      "watch_date": "2026-09-08",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/a-place-to-heal/",
+      "slug": "a-place-to-heal",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/a-place-to-heal/"
+    },
+    {
+      "title": "One Minute to Midnight",
+      "release_year": null,
+      "watch_date": "2026-09-07",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/one-minute-to-midnight-2026/",
+      "slug": "one-minute-to-midnight-2026",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/one-minute-to-midnight-2026/"
+    },
+    {
+      "title": "Adult Supervision",
+      "release_year": null,
+      "watch_date": "2026-09-06",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/adult-supervision/",
+      "slug": "adult-supervision",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/adult-supervision/"
+    },
+    {
+      "title": "Falling House",
+      "release_year": null,
+      "watch_date": "2026-09-04",
+      "rating": 1.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/falling-house/",
+      "slug": "falling-house",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/falling-house/"
+    },
+    {
+      "title": "The Garden We Dreamed",
+      "release_year": null,
+      "watch_date": "2026-09-03",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-garden-we-dreamed/",
+      "slug": "the-garden-we-dreamed",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/the-garden-we-dreamed/"
+    },
+    {
+      "title": "Onslaught",
+      "release_year": null,
+      "watch_date": "2026-09-02",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/onslaught-2026/",
+      "slug": "onslaught-2026",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/onslaught-2026/"
+    },
+    {
+      "title": "Primetime",
+      "release_year": null,
+      "watch_date": "2026-09-01",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/primetime-2026/",
+      "slug": "primetime-2026",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/primetime-2026/"
+    },
+    {
+      "title": "Possible Love",
+      "release_year": null,
+      "watch_date": "2026-09-01",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/possible-love/",
+      "slug": "possible-love",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/possible-love/"
+    },
+    {
+      "title": "Arrested Memory",
+      "release_year": null,
+      "watch_date": "2026-09-01",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/arrested-memory/",
+      "slug": "arrested-memory",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/arrested-memory/"
+    },
+    {
+      "title": "The Invite",
+      "release_year": null,
+      "watch_date": "2026-08-13",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-invite-2026/",
+      "slug": "the-invite-2026",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/the-invite-2026/"
+    },
+    {
+      "title": "The End of Oak Street",
+      "release_year": null,
+      "watch_date": "2026-08-12",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-end-of-oak-street/",
+      "slug": "the-end-of-oak-street",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/the-end-of-oak-street/"
+    },
+    {
+      "title": "Nobody's Violence",
+      "release_year": null,
+      "watch_date": "2026-08-11",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/nobodys-violence/",
+      "slug": "nobodys-violence",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/nobodys-violence/"
+    },
+    {
+      "title": "The Odyssey",
+      "release_year": null,
+      "watch_date": "2026-07-18",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+      "slug": "the-odyssey-2026",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/the-odyssey-2026/"
+    },
+    {
+      "title": "3 Weeks After",
+      "release_year": null,
+      "watch_date": "2026-07-10",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/3-weeks-after/",
+      "slug": "3-weeks-after",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/3-weeks-after/"
+    },
+    {
+      "title": "Breeder",
+      "release_year": null,
+      "watch_date": "2026-06-28",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/breeder-2026-1/",
+      "slug": "breeder-2026-1",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/breeder-2026-1/"
+    },
+    {
+      "title": "Roma Elastica",
+      "release_year": null,
+      "watch_date": "2026-05-28",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/roma-elastica/",
+      "slug": "roma-elastica",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/roma-elastica/"
+    },
+    {
+      "title": "Victorian Psycho",
+      "release_year": null,
+      "watch_date": "2026-05-27",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/victorian-psycho/",
+      "slug": "victorian-psycho",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/victorian-psycho/"
+    },
+    {
+      "title": "Titanic Ocean",
+      "release_year": null,
+      "watch_date": "2026-05-22",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/titanic-ocean/",
+      "slug": "titanic-ocean",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/titanic-ocean/"
+    },
+    {
+      "title": "The Farm",
+      "release_year": null,
+      "watch_date": "2026-04-12",
+      "rating": 1.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-farm-2026/",
+      "slug": "the-farm-2026",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/the-farm-2026/"
+    },
+    {
+      "title": "Project Hail Mary",
+      "release_year": null,
+      "watch_date": "2026-03-17",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/project-hail-mary/",
+      "slug": "project-hail-mary",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/project-hail-mary/"
+    },
+    {
+      "title": "The Bride!",
+      "release_year": null,
+      "watch_date": "2026-03-03",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-bride-2026/",
+      "slug": "the-bride-2026",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/the-bride-2026/"
+    },
+    {
+      "title": "Salvation",
+      "release_year": null,
+      "watch_date": "2026-03-02",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/salvation-2026/",
+      "slug": "salvation-2026",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/salvation-2026/"
+    },
+    {
+      "title": "Yellow Letters",
+      "release_year": null,
+      "watch_date": "2026-02-25",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/yellow-letters/",
+      "slug": "yellow-letters",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/yellow-letters/"
+    },
+    {
+      "title": "The Weary Hours of Two Lab Assistants",
+      "release_year": null,
+      "watch_date": "2026-02-07",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-weary-hours-of-two-lab-assistants/",
+      "slug": "the-weary-hours-of-two-lab-assistants",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/the-weary-hours-of-two-lab-assistants/"
+    },
+    {
+      "title": "Time and Water",
+      "release_year": null,
+      "watch_date": "2026-02-05",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/time-and-water-2026/",
+      "slug": "time-and-water-2026",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/time-and-water-2026/"
+    },
+    {
+      "title": "Sultana",
+      "release_year": null,
+      "watch_date": "2026-02-03",
+      "rating": 1.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sultana-2026/",
+      "slug": "sultana-2026",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/sultana-2026/"
+    },
+    {
+      "title": "Rock Springs",
+      "release_year": null,
+      "watch_date": "2026-02-02",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/rock-springs-2026/",
+      "slug": "rock-springs-2026",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/rock-springs-2026/"
+    },
+    {
+      "title": "Zi",
+      "release_year": null,
+      "watch_date": "2026-01-30",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/zi-2026/",
+      "slug": "zi-2026",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/zi-2026/"
+    },
+    {
+      "title": "Bedford Park",
+      "release_year": null,
+      "watch_date": "2026-01-30",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/bedford-park/",
+      "slug": "bedford-park",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/bedford-park/"
+    },
+    {
+      "title": "Nuisance Bear",
+      "release_year": null,
+      "watch_date": "2026-01-30",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/nuisance-bear-2026/",
+      "slug": "nuisance-bear-2026",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/nuisance-bear-2026/"
+    },
+    {
+      "title": "Josephine",
+      "release_year": null,
+      "watch_date": "2026-01-28",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/josephine-2026/",
+      "slug": "josephine-2026",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/josephine-2026/"
+    },
+    {
+      "title": "Send Help",
+      "release_year": null,
+      "watch_date": "2026-01-28",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/send-help/",
+      "slug": "send-help",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/send-help/"
+    },
+    {
+      "title": "Mum, I'm Alien Pregnant",
+      "release_year": null,
+      "watch_date": "2026-01-26",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/mum-im-alien-pregnant/",
+      "slug": "mum-im-alien-pregnant",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/mum-im-alien-pregnant/"
+    },
+    {
+      "title": "Primate",
+      "release_year": null,
+      "watch_date": "2026-01-24",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/primate-2025/",
+      "slug": "primate-2025",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/primate-2025/"
+    },
+    {
+      "title": "Saccharine",
+      "release_year": null,
+      "watch_date": "2026-01-23",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/saccharine-2026/",
+      "slug": "saccharine-2026",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/saccharine-2026/"
+    },
+    {
+      "title": "Left-Handed Girl",
+      "release_year": null,
+      "watch_date": "2026-01-23",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/left-handed-girl/",
+      "slug": "left-handed-girl",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/left-handed-girl/"
+    },
+    {
+      "title": "Run Amok",
+      "release_year": null,
+      "watch_date": "2026-01-22",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/run-amok-2026/",
+      "slug": "run-amok-2026",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/run-amok-2026/"
+    },
+    {
+      "title": "28 Years Later: The Bone Temple",
+      "release_year": null,
+      "watch_date": "2026-01-14",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/28-years-later-the-bone-temple/",
+      "slug": "28-years-later-the-bone-temple",
+      "viewing_url": "https://letterboxd.com/kerem_akca/film/28-years-later-the-bone-temple/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 54,
+    "oldest_watch": "2026-01-14",
+    "newest_watch": "2026-11-22",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

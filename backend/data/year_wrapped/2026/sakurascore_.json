@@ -1,0 +1,461 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "sakurascore_",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 595,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 38
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 38,
+    "unique_films": 38,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 36,
+    "average_rating": 3.35,
+    "busiest_month": "2026-09",
+    "first_watch": "2026-07-02",
+    "last_watch": "2026-11-21",
+    "top_rated": [
+      {
+        "title": "Don't Let Them Shoot the Kite",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-10-01",
+        "film_url": "https://letterboxd.com/film/dont-let-them-shoot-the-kite/",
+        "poster_url": null
+      },
+      {
+        "title": "Life of Pi",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-07-25",
+        "film_url": "https://letterboxd.com/film/life-of-pi/",
+        "poster_url": null
+      },
+      {
+        "title": "Spider-Man: Brand New Day",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-08-19",
+        "film_url": "https://letterboxd.com/film/spider-man-brand-new-day/",
+        "poster_url": null
+      },
+      {
+        "title": "The Odyssey",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-07-25",
+        "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+        "poster_url": null
+      },
+      {
+        "title": "Toy Story 5",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-07-08",
+        "film_url": "https://letterboxd.com/film/toy-story-5/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "50 First Dates",
+      "release_year": null,
+      "watch_date": "2026-11-21",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/50-first-dates/",
+      "slug": "50-first-dates",
+      "viewing_url": "https://letterboxd.com/sakurascore_/film/50-first-dates/"
+    },
+    {
+      "title": "Everything About Mustafa",
+      "release_year": null,
+      "watch_date": "2026-11-18",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/everything-about-mustafa/",
+      "slug": "everything-about-mustafa",
+      "viewing_url": "https://letterboxd.com/sakurascore_/film/everything-about-mustafa/"
+    },
+    {
+      "title": "TÁR",
+      "release_year": null,
+      "watch_date": "2026-11-13",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/tar-2022/",
+      "slug": "tar-2022",
+      "viewing_url": "https://letterboxd.com/sakurascore_/film/tar-2022/"
+    },
+    {
+      "title": "Leviticus",
+      "release_year": null,
+      "watch_date": "2026-11-12",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/leviticus-2026/",
+      "slug": "leviticus-2026",
+      "viewing_url": "https://letterboxd.com/sakurascore_/film/leviticus-2026/"
+    },
+    {
+      "title": "Takva: A Man's Fear of God",
+      "release_year": null,
+      "watch_date": "2026-11-06",
+      "rating": 1.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/takva-a-mans-fear-of-god/",
+      "slug": "takva-a-mans-fear-of-god",
+      "viewing_url": "https://letterboxd.com/sakurascore_/film/takva-a-mans-fear-of-god/"
+    },
+    {
+      "title": "My Favourite Cake",
+      "release_year": null,
+      "watch_date": "2026-11-05",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/my-favourite-cake/",
+      "slug": "my-favourite-cake",
+      "viewing_url": "https://letterboxd.com/sakurascore_/film/my-favourite-cake/"
+    },
+    {
+      "title": "Nekro",
+      "release_year": null,
+      "watch_date": "2026-11-04",
+      "rating": 1.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/nekro-2016/",
+      "slug": "nekro-2016",
+      "viewing_url": "https://letterboxd.com/sakurascore_/film/nekro-2016/2/"
+    },
+    {
+      "title": "Lilya 4-ever",
+      "release_year": null,
+      "watch_date": "2026-10-20",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/lilya-4-ever/",
+      "slug": "lilya-4-ever",
+      "viewing_url": "https://letterboxd.com/sakurascore_/film/lilya-4-ever/"
+    },
+    {
+      "title": "And Then We Danced",
+      "release_year": null,
+      "watch_date": "2026-10-12",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/and-then-we-danced/",
+      "slug": "and-then-we-danced",
+      "viewing_url": "https://letterboxd.com/sakurascore_/film/and-then-we-danced/"
+    },
+    {
+      "title": "Resident Evil",
+      "release_year": null,
+      "watch_date": "2026-10-07",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/resident-evil-2026/",
+      "slug": "resident-evil-2026",
+      "viewing_url": "https://letterboxd.com/sakurascore_/film/resident-evil-2026/"
+    },
+    {
+      "title": "Fate",
+      "release_year": null,
+      "watch_date": "2026-10-07",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/fate-2024/",
+      "slug": "fate-2024",
+      "viewing_url": "https://letterboxd.com/sakurascore_/film/fate-2024/"
+    },
+    {
+      "title": "Pearl",
+      "release_year": null,
+      "watch_date": "2026-10-05",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/pearl-2022/",
+      "slug": "pearl-2022",
+      "viewing_url": "https://letterboxd.com/sakurascore_/film/pearl-2022/"
+    },
+    {
+      "title": "Between Two Dawns",
+      "release_year": null,
+      "watch_date": "2026-10-03",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/between-two-dawns/",
+      "slug": "between-two-dawns",
+      "viewing_url": "https://letterboxd.com/sakurascore_/film/between-two-dawns/"
+    },
+    {
+      "title": "Forgiveness",
+      "release_year": null,
+      "watch_date": "2026-10-02",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/forgiveness-2020/",
+      "slug": "forgiveness-2020",
+      "viewing_url": "https://letterboxd.com/sakurascore_/film/forgiveness-2020/1/"
+    },
+    {
+      "title": "Don't Let Them Shoot the Kite",
+      "release_year": null,
+      "watch_date": "2026-10-01",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dont-let-them-shoot-the-kite/",
+      "slug": "dont-let-them-shoot-the-kite",
+      "viewing_url": "https://letterboxd.com/sakurascore_/film/dont-let-them-shoot-the-kite/"
+    },
+    {
+      "title": "Hesitation Wound",
+      "release_year": null,
+      "watch_date": "2026-09-30",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hesitation-wound/",
+      "slug": "hesitation-wound",
+      "viewing_url": "https://letterboxd.com/sakurascore_/film/hesitation-wound/"
+    },
+    {
+      "title": "Sultana",
+      "release_year": null,
+      "watch_date": "2026-09-23",
+      "rating": 1.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sultana-2026/",
+      "slug": "sultana-2026",
+      "viewing_url": "https://letterboxd.com/sakurascore_/film/sultana-2026/"
+    },
+    {
+      "title": "Büyü",
+      "release_year": null,
+      "watch_date": "2026-09-18",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/buyu/",
+      "slug": "buyu",
+      "viewing_url": "https://letterboxd.com/sakurascore_/film/buyu/"
+    },
+    {
+      "title": "The Night",
+      "release_year": null,
+      "watch_date": "2026-09-17",
+      "rating": 1.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-night-2021-1/",
+      "slug": "the-night-2021-1",
+      "viewing_url": "https://letterboxd.com/sakurascore_/film/the-night-2021-1/"
+    },
+    {
+      "title": "Pink Flamingos",
+      "release_year": null,
+      "watch_date": "2026-09-15",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/pink-flamingos/",
+      "slug": "pink-flamingos",
+      "viewing_url": "https://letterboxd.com/sakurascore_/film/pink-flamingos/"
+    },
+    {
+      "title": "A Serbian Film",
+      "release_year": null,
+      "watch_date": "2026-09-15",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/a-serbian-film/",
+      "slug": "a-serbian-film",
+      "viewing_url": "https://letterboxd.com/sakurascore_/film/a-serbian-film/"
+    },
+    {
+      "title": "Portrait of a Lady on Fire",
+      "release_year": null,
+      "watch_date": "2026-09-15",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/portrait-of-a-lady-on-fire/",
+      "slug": "portrait-of-a-lady-on-fire",
+      "viewing_url": "https://letterboxd.com/sakurascore_/film/portrait-of-a-lady-on-fire/"
+    },
+    {
+      "title": "Ruby Sparks",
+      "release_year": null,
+      "watch_date": "2026-09-09",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/ruby-sparks/",
+      "slug": "ruby-sparks",
+      "viewing_url": "https://letterboxd.com/sakurascore_/film/ruby-sparks/"
+    },
+    {
+      "title": "Perfect Days",
+      "release_year": null,
+      "watch_date": "2026-09-07",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/perfect-days-2023/",
+      "slug": "perfect-days-2023",
+      "viewing_url": "https://letterboxd.com/sakurascore_/film/perfect-days-2023/"
+    },
+    {
+      "title": "Beyto",
+      "release_year": null,
+      "watch_date": "2026-09-06",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/beyto/",
+      "slug": "beyto",
+      "viewing_url": "https://letterboxd.com/sakurascore_/film/beyto/"
+    },
+    {
+      "title": "Spider-Man: Brand New Day",
+      "release_year": null,
+      "watch_date": "2026-08-19",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/spider-man-brand-new-day/",
+      "slug": "spider-man-brand-new-day",
+      "viewing_url": "https://letterboxd.com/sakurascore_/film/spider-man-brand-new-day/"
+    },
+    {
+      "title": "Aftersun",
+      "release_year": null,
+      "watch_date": "2026-08-18",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/aftersun/",
+      "slug": "aftersun",
+      "viewing_url": "https://letterboxd.com/sakurascore_/film/aftersun/"
+    },
+    {
+      "title": "Steam: The Turkish Bath",
+      "release_year": null,
+      "watch_date": "2026-08-15",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/steam-the-turkish-bath/",
+      "slug": "steam-the-turkish-bath",
+      "viewing_url": "https://letterboxd.com/sakurascore_/film/steam-the-turkish-bath/"
+    },
+    {
+      "title": "Obsession",
+      "release_year": null,
+      "watch_date": "2026-08-03",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/obsession-2025/",
+      "slug": "obsession-2025",
+      "viewing_url": "https://letterboxd.com/sakurascore_/film/obsession-2025/"
+    },
+    {
+      "title": "Life of Pi",
+      "release_year": null,
+      "watch_date": "2026-07-25",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/life-of-pi/",
+      "slug": "life-of-pi",
+      "viewing_url": "https://letterboxd.com/sakurascore_/film/life-of-pi/"
+    },
+    {
+      "title": "The Odyssey",
+      "release_year": null,
+      "watch_date": "2026-07-25",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+      "slug": "the-odyssey-2026",
+      "viewing_url": "https://letterboxd.com/sakurascore_/film/the-odyssey-2026/"
+    },
+    {
+      "title": "Swapped",
+      "release_year": null,
+      "watch_date": "2026-07-14",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/swapped-2026/",
+      "slug": "swapped-2026",
+      "viewing_url": "https://letterboxd.com/sakurascore_/film/swapped-2026/"
+    },
+    {
+      "title": "The Turkish Coffee Table",
+      "release_year": null,
+      "watch_date": "2026-07-10",
+      "rating": 1.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-turkish-coffee-table/",
+      "slug": "the-turkish-coffee-table",
+      "viewing_url": "https://letterboxd.com/sakurascore_/film/the-turkish-coffee-table/"
+    },
+    {
+      "title": "Toy Story 5",
+      "release_year": null,
+      "watch_date": "2026-07-08",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/toy-story-5/",
+      "slug": "toy-story-5",
+      "viewing_url": "https://letterboxd.com/sakurascore_/film/toy-story-5/"
+    },
+    {
+      "title": "Voicemails for Isabelle",
+      "release_year": null,
+      "watch_date": "2026-07-02",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/voicemails-for-isabelle/",
+      "slug": "voicemails-for-isabelle",
+      "viewing_url": "https://letterboxd.com/sakurascore_/film/voicemails-for-isabelle/"
+    },
+    {
+      "title": "The Drama",
+      "release_year": null,
+      "watch_date": "2026-07-02",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-drama/",
+      "slug": "the-drama",
+      "viewing_url": "https://letterboxd.com/sakurascore_/film/the-drama/"
+    },
+    {
+      "title": "Fruitvale Station",
+      "release_year": null,
+      "watch_date": "2026-07-02",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/fruitvale-station/",
+      "slug": "fruitvale-station",
+      "viewing_url": "https://letterboxd.com/sakurascore_/film/fruitvale-station/"
+    },
+    {
+      "title": "Buffalo '66",
+      "release_year": null,
+      "watch_date": "2026-07-02",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/buffalo-66/",
+      "slug": "buffalo-66",
+      "viewing_url": "https://letterboxd.com/sakurascore_/film/buffalo-66/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 38,
+    "oldest_watch": "2026-07-02",
+    "newest_watch": "2026-11-21",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

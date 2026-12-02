@@ -1,0 +1,531 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "ipekcaglae",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 1096,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 45
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 45,
+    "unique_films": 44,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 38,
+    "average_rating": 3.47,
+    "busiest_month": "2026-07",
+    "first_watch": "2026-01-10",
+    "last_watch": "2026-11-21",
+    "top_rated": [
+      {
+        "title": "The Fall",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-11-21",
+        "film_url": "https://letterboxd.com/film/the-fall/",
+        "poster_url": null
+      },
+      {
+        "title": "City of God",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-06-23",
+        "film_url": "https://letterboxd.com/film/city-of-god/",
+        "poster_url": null
+      },
+      {
+        "title": "The Hunt",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-07-07",
+        "film_url": "https://letterboxd.com/film/the-hunt-2012/",
+        "poster_url": null
+      },
+      {
+        "title": "Vizontele",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-06-13",
+        "film_url": "https://letterboxd.com/film/vizontele/",
+        "poster_url": null
+      },
+      {
+        "title": "Wild Tales",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-07-09",
+        "film_url": "https://letterboxd.com/film/wild-tales/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "Winter in Sokcho",
+      "release_year": null,
+      "watch_date": "2026-11-21",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/winter-in-sokcho/",
+      "slug": "winter-in-sokcho",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/winter-in-sokcho/"
+    },
+    {
+      "title": "The Fall",
+      "release_year": null,
+      "watch_date": "2026-11-21",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-fall/",
+      "slug": "the-fall",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/the-fall/1/"
+    },
+    {
+      "title": "The Cow",
+      "release_year": null,
+      "watch_date": "2026-11-19",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-cow-1969/",
+      "slug": "the-cow-1969",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/the-cow-1969/"
+    },
+    {
+      "title": "Flow",
+      "release_year": null,
+      "watch_date": "2026-11-19",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/flow-2024/",
+      "slug": "flow-2024",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/flow-2024/"
+    },
+    {
+      "title": "Love of Your Life",
+      "release_year": null,
+      "watch_date": "2026-11-17",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/love-of-your-life/",
+      "slug": "love-of-your-life",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/love-of-your-life/"
+    },
+    {
+      "title": "The Love Hypothesis",
+      "release_year": null,
+      "watch_date": "2026-09-24",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-love-hypothesis/",
+      "slug": "the-love-hypothesis",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/the-love-hypothesis/"
+    },
+    {
+      "title": "Get Out",
+      "release_year": null,
+      "watch_date": "2026-08-20",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/get-out-2017/",
+      "slug": "get-out-2017",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/get-out-2017/"
+    },
+    {
+      "title": "Gece",
+      "release_year": null,
+      "watch_date": "2026-08-09",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/gece/",
+      "slug": "gece",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/gece/"
+    },
+    {
+      "title": "Good Fortune",
+      "release_year": null,
+      "watch_date": "2026-08-09",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/good-fortune-2025/",
+      "slug": "good-fortune-2025",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/good-fortune-2025/"
+    },
+    {
+      "title": "Laurence Anyways",
+      "release_year": null,
+      "watch_date": "2026-08-04",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/laurence-anyways/",
+      "slug": "laurence-anyways",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/laurence-anyways/"
+    },
+    {
+      "title": "Costa Concordia: Chronicle of a Disaster",
+      "release_year": null,
+      "watch_date": "2026-08-04",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/costa-concordia-chronicle-of-a-disaster/",
+      "slug": "costa-concordia-chronicle-of-a-disaster",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/costa-concordia-chronicle-of-a-disaster/"
+    },
+    {
+      "title": "The Sheep Detectives",
+      "release_year": null,
+      "watch_date": "2026-07-31",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-sheep-detectives/",
+      "slug": "the-sheep-detectives",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/the-sheep-detectives/"
+    },
+    {
+      "title": "Obsession",
+      "release_year": null,
+      "watch_date": "2026-07-30",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/obsession-2025/",
+      "slug": "obsession-2025",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/obsession-2025/"
+    },
+    {
+      "title": "A Toxic Love Story",
+      "release_year": null,
+      "watch_date": "2026-07-26",
+      "rating": 1.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/a-toxic-love-story/",
+      "slug": "a-toxic-love-story",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/a-toxic-love-story/"
+    },
+    {
+      "title": "The Odyssey",
+      "release_year": null,
+      "watch_date": "2026-07-26",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+      "slug": "the-odyssey-2026",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/the-odyssey-2026/"
+    },
+    {
+      "title": "The Break-Up",
+      "release_year": null,
+      "watch_date": "2026-07-24",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-break-up/",
+      "slug": "the-break-up",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/the-break-up/"
+    },
+    {
+      "title": "Leviathan",
+      "release_year": null,
+      "watch_date": "2026-07-22",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/leviathan-2014/",
+      "slug": "leviathan-2014",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/leviathan-2014/"
+    },
+    {
+      "title": "Woman and Child",
+      "release_year": null,
+      "watch_date": "2026-07-18",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/woman-and-child/",
+      "slug": "woman-and-child",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/woman-and-child/"
+    },
+    {
+      "title": "Lemonade",
+      "release_year": null,
+      "watch_date": "2026-07-16",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/lemonade-2015-1/",
+      "slug": "lemonade-2015-1",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/lemonade-2015-1/"
+    },
+    {
+      "title": "Only Yesterday",
+      "release_year": null,
+      "watch_date": "2026-07-13",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/only-yesterday/",
+      "slug": "only-yesterday",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/only-yesterday/"
+    },
+    {
+      "title": "Wild Tales",
+      "release_year": null,
+      "watch_date": "2026-07-09",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/wild-tales/",
+      "slug": "wild-tales",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/wild-tales/"
+    },
+    {
+      "title": "Rye Lane",
+      "release_year": null,
+      "watch_date": "2026-07-08",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/rye-lane/",
+      "slug": "rye-lane",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/rye-lane/"
+    },
+    {
+      "title": "The Hunt",
+      "release_year": null,
+      "watch_date": "2026-07-07",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-hunt-2012/",
+      "slug": "the-hunt-2012",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/the-hunt-2012/"
+    },
+    {
+      "title": "People We Meet on Vacation",
+      "release_year": null,
+      "watch_date": "2026-07-05",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/people-we-meet-on-vacation/",
+      "slug": "people-we-meet-on-vacation",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/people-we-meet-on-vacation/"
+    },
+    {
+      "title": "Cast Away",
+      "release_year": null,
+      "watch_date": "2026-07-02",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/cast-away/",
+      "slug": "cast-away",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/cast-away/"
+    },
+    {
+      "title": "Bilo the Banker",
+      "release_year": null,
+      "watch_date": "2026-06-30",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/bilo-the-banker/",
+      "slug": "bilo-the-banker",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/bilo-the-banker/"
+    },
+    {
+      "title": "Voicemails for Isabelle",
+      "release_year": null,
+      "watch_date": "2026-06-28",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/voicemails-for-isabelle/",
+      "slug": "voicemails-for-isabelle",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/voicemails-for-isabelle/"
+    },
+    {
+      "title": "Louis Theroux: Inside the Manosphere",
+      "release_year": null,
+      "watch_date": "2026-06-27",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/louis-theroux-inside-the-manosphere/",
+      "slug": "louis-theroux-inside-the-manosphere",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/louis-theroux-inside-the-manosphere/"
+    },
+    {
+      "title": "The Last Viking",
+      "release_year": null,
+      "watch_date": "2026-06-25",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-last-viking-2025/",
+      "slug": "the-last-viking-2025",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/the-last-viking-2025/"
+    },
+    {
+      "title": "City of God",
+      "release_year": null,
+      "watch_date": "2026-06-23",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/city-of-god/",
+      "slug": "city-of-god",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/city-of-god/"
+    },
+    {
+      "title": "Toy Story 5",
+      "release_year": null,
+      "watch_date": "2026-06-20",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/toy-story-5/",
+      "slug": "toy-story-5",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/toy-story-5/"
+    },
+    {
+      "title": "Vizontele Tuuba",
+      "release_year": null,
+      "watch_date": "2026-06-14",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/vizontele-tuuba/",
+      "slug": "vizontele-tuuba",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/vizontele-tuuba/"
+    },
+    {
+      "title": "Vizontele",
+      "release_year": null,
+      "watch_date": "2026-06-13",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/vizontele/",
+      "slug": "vizontele",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/vizontele/1/"
+    },
+    {
+      "title": "Goodbye June",
+      "release_year": null,
+      "watch_date": "2026-03-02",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/goodbye-june/",
+      "slug": "goodbye-june",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/goodbye-june/"
+    },
+    {
+      "title": "Amour",
+      "release_year": null,
+      "watch_date": "2026-02-20",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/amour/",
+      "slug": "amour",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/amour/"
+    },
+    {
+      "title": "Hairspray",
+      "release_year": null,
+      "watch_date": "2026-02-08",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hairspray/",
+      "slug": "hairspray",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/hairspray/"
+    },
+    {
+      "title": "Frankenstein",
+      "release_year": null,
+      "watch_date": "2026-02-02",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/frankenstein-2025/",
+      "slug": "frankenstein-2025",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/frankenstein-2025/"
+    },
+    {
+      "title": "The Secret Agent",
+      "release_year": null,
+      "watch_date": "2026-01-31",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-secret-agent-2025/",
+      "slug": "the-secret-agent-2025",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/the-secret-agent-2025/"
+    },
+    {
+      "title": "Kramer vs. Kramer",
+      "release_year": null,
+      "watch_date": "2026-01-26",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/kramer-vs-kramer/",
+      "slug": "kramer-vs-kramer",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/kramer-vs-kramer/"
+    },
+    {
+      "title": "D.I.S.C.O.",
+      "release_year": null,
+      "watch_date": "2026-01-25",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/disco-2026/",
+      "slug": "disco-2026",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/disco-2026/1/"
+    },
+    {
+      "title": "Hunting Season",
+      "release_year": null,
+      "watch_date": "2026-01-19",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hunting-season/",
+      "slug": "hunting-season",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/hunting-season/"
+    },
+    {
+      "title": "Sinners",
+      "release_year": null,
+      "watch_date": "2026-01-15",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sinners-2025/",
+      "slug": "sinners-2025",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/sinners-2025/"
+    },
+    {
+      "title": "Weapons",
+      "release_year": null,
+      "watch_date": "2026-01-15",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/weapons-2025/",
+      "slug": "weapons-2025",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/weapons-2025/"
+    },
+    {
+      "title": "Eyes Wide Shut",
+      "release_year": null,
+      "watch_date": "2026-01-14",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/eyes-wide-shut/",
+      "slug": "eyes-wide-shut",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/eyes-wide-shut/"
+    },
+    {
+      "title": "D.I.S.C.O.",
+      "release_year": null,
+      "watch_date": "2026-01-10",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/disco-2026/",
+      "slug": "disco-2026",
+      "viewing_url": "https://letterboxd.com/ipekcaglae/film/disco-2026/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 45,
+    "oldest_watch": "2026-01-10",
+    "newest_watch": "2026-11-21",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

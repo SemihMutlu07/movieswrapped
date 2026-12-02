@@ -1,0 +1,251 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "bertalon",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 689,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 17
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 17,
+    "unique_films": 16,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 17,
+    "average_rating": 3.35,
+    "busiest_month": "2026-08",
+    "first_watch": "2026-01-14",
+    "last_watch": "2026-11-08",
+    "top_rated": [
+      {
+        "title": "The Odyssey",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-08-15",
+        "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+        "poster_url": null
+      },
+      {
+        "title": "Obsession",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-07-03",
+        "film_url": "https://letterboxd.com/film/obsession-2025/",
+        "poster_url": null
+      },
+      {
+        "title": "Portrait of a Lady on Fire",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-08-23",
+        "film_url": "https://letterboxd.com/film/portrait-of-a-lady-on-fire/",
+        "poster_url": null
+      },
+      {
+        "title": "You Can See Everything",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-11-08",
+        "film_url": "https://letterboxd.com/film/you-can-see-everything/",
+        "poster_url": null
+      },
+      {
+        "title": "Incendies",
+        "release_year": null,
+        "rating": 3.5,
+        "watch_date": "2026-07-20",
+        "film_url": "https://letterboxd.com/film/incendies/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "You Can See Everything",
+      "release_year": null,
+      "watch_date": "2026-11-08",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/you-can-see-everything/",
+      "slug": "you-can-see-everything",
+      "viewing_url": "https://letterboxd.com/bertalon/film/you-can-see-everything/"
+    },
+    {
+      "title": "Resident Evil",
+      "release_year": null,
+      "watch_date": "2026-10-01",
+      "rating": 1.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/resident-evil-2026/",
+      "slug": "resident-evil-2026",
+      "viewing_url": "https://letterboxd.com/bertalon/film/resident-evil-2026/"
+    },
+    {
+      "title": "Oslo, August 31st",
+      "release_year": null,
+      "watch_date": "2026-09-12",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/oslo-august-31st/",
+      "slug": "oslo-august-31st",
+      "viewing_url": "https://letterboxd.com/bertalon/film/oslo-august-31st/"
+    },
+    {
+      "title": "The Invite",
+      "release_year": null,
+      "watch_date": "2026-09-03",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-invite-2026/",
+      "slug": "the-invite-2026",
+      "viewing_url": "https://letterboxd.com/bertalon/film/the-invite-2026/"
+    },
+    {
+      "title": "Portrait of a Lady on Fire",
+      "release_year": null,
+      "watch_date": "2026-08-23",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/portrait-of-a-lady-on-fire/",
+      "slug": "portrait-of-a-lady-on-fire",
+      "viewing_url": "https://letterboxd.com/bertalon/film/portrait-of-a-lady-on-fire/"
+    },
+    {
+      "title": "The Odyssey",
+      "release_year": null,
+      "watch_date": "2026-08-15",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+      "slug": "the-odyssey-2026",
+      "viewing_url": "https://letterboxd.com/bertalon/film/the-odyssey-2026/1/"
+    },
+    {
+      "title": "The Edge of Heaven",
+      "release_year": null,
+      "watch_date": "2026-08-04",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-edge-of-heaven/",
+      "slug": "the-edge-of-heaven",
+      "viewing_url": "https://letterboxd.com/bertalon/film/the-edge-of-heaven/"
+    },
+    {
+      "title": "Spider-Man: Brand New Day",
+      "release_year": null,
+      "watch_date": "2026-08-01",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/spider-man-brand-new-day/",
+      "slug": "spider-man-brand-new-day",
+      "viewing_url": "https://letterboxd.com/bertalon/film/spider-man-brand-new-day/"
+    },
+    {
+      "title": "Incendies",
+      "release_year": null,
+      "watch_date": "2026-07-20",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/incendies/",
+      "slug": "incendies",
+      "viewing_url": "https://letterboxd.com/bertalon/film/incendies/"
+    },
+    {
+      "title": "The Odyssey",
+      "release_year": null,
+      "watch_date": "2026-07-18",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+      "slug": "the-odyssey-2026",
+      "viewing_url": "https://letterboxd.com/bertalon/film/the-odyssey-2026/"
+    },
+    {
+      "title": "Obsession",
+      "release_year": null,
+      "watch_date": "2026-07-03",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/obsession-2025/",
+      "slug": "obsession-2025",
+      "viewing_url": "https://letterboxd.com/bertalon/film/obsession-2025/"
+    },
+    {
+      "title": "Backrooms",
+      "release_year": null,
+      "watch_date": "2026-05-29",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/backrooms-2026/",
+      "slug": "backrooms-2026",
+      "viewing_url": "https://letterboxd.com/bertalon/film/backrooms-2026/"
+    },
+    {
+      "title": "The Devil Wears Prada 2",
+      "release_year": null,
+      "watch_date": "2026-05-21",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-devil-wears-prada-2/",
+      "slug": "the-devil-wears-prada-2",
+      "viewing_url": "https://letterboxd.com/bertalon/film/the-devil-wears-prada-2/"
+    },
+    {
+      "title": "Project Hail Mary",
+      "release_year": null,
+      "watch_date": "2026-03-31",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/project-hail-mary/",
+      "slug": "project-hail-mary",
+      "viewing_url": "https://letterboxd.com/bertalon/film/project-hail-mary/"
+    },
+    {
+      "title": "Where Is the Friend's House?",
+      "release_year": null,
+      "watch_date": "2026-03-11",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/where-is-the-friends-house/",
+      "slug": "where-is-the-friends-house",
+      "viewing_url": "https://letterboxd.com/bertalon/film/where-is-the-friends-house/"
+    },
+    {
+      "title": "Taste of Cherry",
+      "release_year": null,
+      "watch_date": "2026-02-23",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/taste-of-cherry/",
+      "slug": "taste-of-cherry",
+      "viewing_url": "https://letterboxd.com/bertalon/film/taste-of-cherry/"
+    },
+    {
+      "title": "Marty Supreme",
+      "release_year": null,
+      "watch_date": "2026-01-14",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/marty-supreme/",
+      "slug": "marty-supreme",
+      "viewing_url": "https://letterboxd.com/bertalon/film/marty-supreme/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 17,
+    "oldest_watch": "2026-01-14",
+    "newest_watch": "2026-11-08",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

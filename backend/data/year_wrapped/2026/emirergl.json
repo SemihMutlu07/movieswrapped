@@ -1,0 +1,361 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "emirergl",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 642,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 28
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 28,
+    "unique_films": 28,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 27,
+    "average_rating": 3.57,
+    "busiest_month": "2026-03",
+    "first_watch": "2026-01-11",
+    "last_watch": "2026-11-26",
+    "top_rated": [
+      {
+        "title": "Dune: Part Two",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-03-18",
+        "film_url": "https://letterboxd.com/film/dune-part-two/",
+        "poster_url": null
+      },
+      {
+        "title": "Wolfwalkers",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-11-02",
+        "film_url": "https://letterboxd.com/film/wolfwalkers/",
+        "poster_url": null
+      },
+      {
+        "title": "Before Sunset",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-03-12",
+        "film_url": "https://letterboxd.com/film/before-sunset/",
+        "poster_url": null
+      },
+      {
+        "title": "Butterflies",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-04-04",
+        "film_url": "https://letterboxd.com/film/butterflies-2018/",
+        "poster_url": null
+      },
+      {
+        "title": "Crumb",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-11-07",
+        "film_url": "https://letterboxd.com/film/crumb/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "Her",
+      "release_year": null,
+      "watch_date": "2026-11-26",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/her/",
+      "slug": "her",
+      "viewing_url": "https://letterboxd.com/emirergl/film/her/"
+    },
+    {
+      "title": "George Harrison: Living in the Material World",
+      "release_year": null,
+      "watch_date": "2026-11-10",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/george-harrison-living-in-the-material-world/",
+      "slug": "george-harrison-living-in-the-material-world",
+      "viewing_url": "https://letterboxd.com/emirergl/film/george-harrison-living-in-the-material-world/"
+    },
+    {
+      "title": "Crumb",
+      "release_year": null,
+      "watch_date": "2026-11-07",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/crumb/",
+      "slug": "crumb",
+      "viewing_url": "https://letterboxd.com/emirergl/film/crumb/"
+    },
+    {
+      "title": "Wolfwalkers",
+      "release_year": null,
+      "watch_date": "2026-11-02",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/wolfwalkers/",
+      "slug": "wolfwalkers",
+      "viewing_url": "https://letterboxd.com/emirergl/film/wolfwalkers/"
+    },
+    {
+      "title": "Meshes of the Afternoon",
+      "release_year": null,
+      "watch_date": "2026-08-10",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/meshes-of-the-afternoon/",
+      "slug": "meshes-of-the-afternoon",
+      "viewing_url": "https://letterboxd.com/emirergl/film/meshes-of-the-afternoon/"
+    },
+    {
+      "title": "Irreversible",
+      "release_year": null,
+      "watch_date": "2026-06-30",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/irreversible/",
+      "slug": "irreversible",
+      "viewing_url": "https://letterboxd.com/emirergl/film/irreversible/1/"
+    },
+    {
+      "title": "Everything's Gonna Be Great",
+      "release_year": null,
+      "watch_date": "2026-06-01",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/everythings-gonna-be-great/",
+      "slug": "everythings-gonna-be-great",
+      "viewing_url": "https://letterboxd.com/emirergl/film/everythings-gonna-be-great/"
+    },
+    {
+      "title": "Dont Look Back",
+      "release_year": null,
+      "watch_date": "2026-05-11",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dont-look-back-1967/",
+      "slug": "dont-look-back-1967",
+      "viewing_url": "https://letterboxd.com/emirergl/film/dont-look-back-1967/"
+    },
+    {
+      "title": "First Reformed",
+      "release_year": null,
+      "watch_date": "2026-05-10",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/first-reformed/",
+      "slug": "first-reformed",
+      "viewing_url": "https://letterboxd.com/emirergl/film/first-reformed/"
+    },
+    {
+      "title": "Majority",
+      "release_year": null,
+      "watch_date": "2026-05-10",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/majority/",
+      "slug": "majority",
+      "viewing_url": "https://letterboxd.com/emirergl/film/majority/"
+    },
+    {
+      "title": "Call Me by Your Name",
+      "release_year": null,
+      "watch_date": "2026-05-08",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/call-me-by-your-name/",
+      "slug": "call-me-by-your-name",
+      "viewing_url": "https://letterboxd.com/emirergl/film/call-me-by-your-name/"
+    },
+    {
+      "title": "The Drama",
+      "release_year": null,
+      "watch_date": "2026-05-08",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-drama/",
+      "slug": "the-drama",
+      "viewing_url": "https://letterboxd.com/emirergl/film/the-drama/"
+    },
+    {
+      "title": "Michael",
+      "release_year": null,
+      "watch_date": "2026-05-06",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/michael-2026/",
+      "slug": "michael-2026",
+      "viewing_url": "https://letterboxd.com/emirergl/film/michael-2026/"
+    },
+    {
+      "title": "Man on the Moon",
+      "release_year": null,
+      "watch_date": "2026-04-16",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/man-on-the-moon/",
+      "slug": "man-on-the-moon",
+      "viewing_url": "https://letterboxd.com/emirergl/film/man-on-the-moon/"
+    },
+    {
+      "title": "Butterflies",
+      "release_year": null,
+      "watch_date": "2026-04-04",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/butterflies-2018/",
+      "slug": "butterflies-2018",
+      "viewing_url": "https://letterboxd.com/emirergl/film/butterflies-2018/"
+    },
+    {
+      "title": "Spider-Man 3",
+      "release_year": null,
+      "watch_date": "2026-03-31",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/spider-man-3/",
+      "slug": "spider-man-3",
+      "viewing_url": "https://letterboxd.com/emirergl/film/spider-man-3/1/"
+    },
+    {
+      "title": "Spider-Man 2",
+      "release_year": null,
+      "watch_date": "2026-03-31",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/spider-man-2/",
+      "slug": "spider-man-2",
+      "viewing_url": "https://letterboxd.com/emirergl/film/spider-man-2/"
+    },
+    {
+      "title": "Spider-Man",
+      "release_year": null,
+      "watch_date": "2026-03-31",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/spider-man/",
+      "slug": "spider-man",
+      "viewing_url": "https://letterboxd.com/emirergl/film/spider-man/1/"
+    },
+    {
+      "title": "The Great Arch",
+      "release_year": null,
+      "watch_date": "2026-03-25",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-great-arch-2025/",
+      "slug": "the-great-arch-2025",
+      "viewing_url": "https://letterboxd.com/emirergl/film/the-great-arch-2025/"
+    },
+    {
+      "title": "The Substance",
+      "release_year": null,
+      "watch_date": "2026-03-19",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-substance/",
+      "slug": "the-substance",
+      "viewing_url": "https://letterboxd.com/emirergl/film/the-substance/"
+    },
+    {
+      "title": "10 Things I Hate About You",
+      "release_year": null,
+      "watch_date": "2026-03-18",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/10-things-i-hate-about-you/",
+      "slug": "10-things-i-hate-about-you",
+      "viewing_url": "https://letterboxd.com/emirergl/film/10-things-i-hate-about-you/"
+    },
+    {
+      "title": "Dune: Part Two",
+      "release_year": null,
+      "watch_date": "2026-03-18",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dune-part-two/",
+      "slug": "dune-part-two",
+      "viewing_url": "https://letterboxd.com/emirergl/film/dune-part-two/2/"
+    },
+    {
+      "title": "Before Sunset",
+      "release_year": null,
+      "watch_date": "2026-03-12",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/before-sunset/",
+      "slug": "before-sunset",
+      "viewing_url": "https://letterboxd.com/emirergl/film/before-sunset/1/"
+    },
+    {
+      "title": "jeen-yuhs: A Kanye Trilogy",
+      "release_year": null,
+      "watch_date": "2026-03-03",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/jeen-yuhs-a-kanye-trilogy/",
+      "slug": "jeen-yuhs-a-kanye-trilogy",
+      "viewing_url": "https://letterboxd.com/emirergl/film/jeen-yuhs-a-kanye-trilogy/"
+    },
+    {
+      "title": "Another Woman",
+      "release_year": null,
+      "watch_date": "2026-02-23",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/another-woman/",
+      "slug": "another-woman",
+      "viewing_url": "https://letterboxd.com/emirergl/film/another-woman/"
+    },
+    {
+      "title": "Sentimental Value",
+      "release_year": null,
+      "watch_date": "2026-01-18",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sentimental-value-2025/",
+      "slug": "sentimental-value-2025",
+      "viewing_url": "https://letterboxd.com/emirergl/film/sentimental-value-2025/"
+    },
+    {
+      "title": "The Last Temptation of Christ",
+      "release_year": null,
+      "watch_date": "2026-01-12",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-last-temptation-of-christ/",
+      "slug": "the-last-temptation-of-christ",
+      "viewing_url": "https://letterboxd.com/emirergl/film/the-last-temptation-of-christ/"
+    },
+    {
+      "title": "National Theatre Live: Vanya",
+      "release_year": null,
+      "watch_date": "2026-01-11",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/national-theatre-live-vanya/",
+      "slug": "national-theatre-live-vanya",
+      "viewing_url": "https://letterboxd.com/emirergl/film/national-theatre-live-vanya/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 28,
+    "oldest_watch": "2026-01-11",
+    "newest_watch": "2026-11-26",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

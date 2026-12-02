@@ -370,6 +370,114 @@ export async function scrapeProfile(
   }
 }
 
+export interface YearWrappedEntry {
+  title: string;
+  release_year?: number | null;
+  watch_date?: string | null;
+  rating?: number | null;
+  rewatch?: boolean;
+  film_url?: string;
+  slug?: string;
+}
+
+export interface YearWrappedPayload {
+  ok: boolean;
+  cached?: boolean;
+  deduped?: boolean;
+  username: string;
+  year: number;
+  fetch_ms?: number;
+  fetcher?: string | null;
+  pages?: { page: number; count: number; url?: string; elapsed_ms?: number }[];
+  page_count?: number;
+  stats?: {
+    entry_count: number;
+    unique_films?: number;
+    rewatch_count?: number | null;
+    rewatch_known?: boolean;
+    rated_count?: number;
+    average_rating?: number | null;
+    busiest_month?: string | null;
+    first_watch?: string | null;
+    last_watch?: string | null;
+    top_rated?: {
+      title?: string;
+      release_year?: number | null;
+      rating?: number | null;
+      watch_date?: string | null;
+      film_url?: string;
+      poster_url?: string | null;
+    }[];
+  };
+  entries?: YearWrappedEntry[];
+  error_code?: string;
+  message?: string;
+  evidence?: {
+    attempts?: { url?: string; http_status?: number; cf_ray?: string | null; cf_mitigated?: string | null; page_title?: string; fetcher?: string; elapsed_ms?: number }[];
+    blocked?: { url?: string; http_status?: number; cf_ray?: string | null; cf_mitigated?: string | null; page_title?: string; fetcher?: string; body_excerpt?: string }[];
+  };
+  source?: 'diary_html' | 'rss' | 'unavailable' | string;
+  stored?: boolean;
+  coverage?: {
+    source?: string;
+    partial?: boolean;
+    feed_items?: number;
+    diary_entries?: number;
+    oldest_watch?: string | null;
+    newest_watch?: string | null;
+    diary_html_blocked?: boolean;
+    capped_at?: number;
+  };
+}
+
+function unavailableYear(username: string, year: number): YearWrappedPayload {
+  return {
+    ok: true,
+    username,
+    year,
+    source: 'unavailable',
+    message: `No prepared 2026 diary for @${username}, and the public RSS could not be read. Upload a Letterboxd ZIP for the full year.`,
+    stats: { entry_count: 0, rewatch_count: null, rewatch_known: false, top_rated: [] },
+    entries: [],
+  };
+}
+
+export function yearWrappedEndpoint(username: string, year = 2026): string {
+  const params = new URLSearchParams({ username, year: String(year) });
+  return `/api/year-wrapped?${params.toString()}`;
+}
+
+async function readYearPayload(response: Response): Promise<YearWrappedPayload | null> {
+  if (!response.ok) return null;
+  const data = (await response.json().catch(() => null)) as YearWrappedPayload | null;
+  if (!data || typeof data !== 'object' || data.ok === false) return null;
+  return data;
+}
+
+export async function fetchYearWrapped(username: string, signal?: AbortSignal, year = 2026): Promise<YearWrappedPayload> {
+  const handle = username.trim().replace(/^@/, '').toLowerCase();
+  try {
+    const stored = await fetch(`/year-wrapped/${year}/${handle}.json`, { signal, headers: { Accept: 'application/json' } });
+    const prepared = await readYearPayload(stored);
+    if (prepared) return prepared;
+  } catch (error) {
+    if (signal?.aborted) throw error;
+  }
+  const urls = [yearWrappedEndpoint(handle, year)];
+  const remote = `${API_BASE}${urls[0]}`;
+  if (!remote.endsWith(urls[0]) && !urls.includes(remote)) urls.push(remote);
+  for (const url of urls) {
+    try {
+      const response = await fetch(url, { signal, headers: { Accept: 'application/json' } });
+      const data = await readYearPayload(response);
+      if (data) return data;
+    } catch (error) {
+      if (signal?.aborted) throw error;
+    }
+  }
+  return unavailableYear(handle, year);
+}
+
 export async function testBackend(retries = 2, delayMs = 1000) {
   const url = `${API_BASE}/`;
   for (let attempt = 1; attempt <= retries; attempt++) {

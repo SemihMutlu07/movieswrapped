@@ -1,0 +1,261 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "yboynudelik",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 609,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 18
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 18,
+    "unique_films": 18,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 17,
+    "average_rating": 3.53,
+    "busiest_month": "2026-10",
+    "first_watch": "2026-02-24",
+    "last_watch": "2026-10-27",
+    "top_rated": [
+      {
+        "title": "Hit the Road",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-03-04",
+        "film_url": "https://letterboxd.com/film/hit-the-road-2021/",
+        "poster_url": null
+      },
+      {
+        "title": "Cinema Paradiso",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-08-25",
+        "film_url": "https://letterboxd.com/film/cinema-paradiso/",
+        "poster_url": null
+      },
+      {
+        "title": "Eternity",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-10-05",
+        "film_url": "https://letterboxd.com/film/eternity-2025-1/",
+        "poster_url": null
+      },
+      {
+        "title": "La Chimera",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-04-04",
+        "film_url": "https://letterboxd.com/film/la-chimera/",
+        "poster_url": null
+      },
+      {
+        "title": "Lilya 4-ever",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-09-03",
+        "film_url": "https://letterboxd.com/film/lilya-4-ever/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "Barbarian",
+      "release_year": null,
+      "watch_date": "2026-10-27",
+      "rating": 1.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/barbarian-2022/",
+      "slug": "barbarian-2022",
+      "viewing_url": "https://letterboxd.com/yboynudelik/film/barbarian-2022/"
+    },
+    {
+      "title": "NAZA",
+      "release_year": null,
+      "watch_date": "2026-10-18",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/naza/",
+      "slug": "naza",
+      "viewing_url": "https://letterboxd.com/yboynudelik/film/naza/"
+    },
+    {
+      "title": "Tony",
+      "release_year": null,
+      "watch_date": "2026-10-18",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/tony-2026/",
+      "slug": "tony-2026",
+      "viewing_url": "https://letterboxd.com/yboynudelik/film/tony-2026/"
+    },
+    {
+      "title": "All of a Sudden",
+      "release_year": null,
+      "watch_date": "2026-10-14",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/all-of-a-sudden-2026/",
+      "slug": "all-of-a-sudden-2026",
+      "viewing_url": "https://letterboxd.com/yboynudelik/film/all-of-a-sudden-2026/"
+    },
+    {
+      "title": "Eternity",
+      "release_year": null,
+      "watch_date": "2026-10-05",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/eternity-2025-1/",
+      "slug": "eternity-2025-1",
+      "viewing_url": "https://letterboxd.com/yboynudelik/film/eternity-2025-1/"
+    },
+    {
+      "title": "Bird",
+      "release_year": null,
+      "watch_date": "2026-09-16",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/bird-2024/",
+      "slug": "bird-2024",
+      "viewing_url": "https://letterboxd.com/yboynudelik/film/bird-2024/"
+    },
+    {
+      "title": "Nomadland",
+      "release_year": null,
+      "watch_date": "2026-09-12",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/nomadland/",
+      "slug": "nomadland",
+      "viewing_url": "https://letterboxd.com/yboynudelik/film/nomadland/"
+    },
+    {
+      "title": "Lilya 4-ever",
+      "release_year": null,
+      "watch_date": "2026-09-03",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/lilya-4-ever/",
+      "slug": "lilya-4-ever",
+      "viewing_url": "https://letterboxd.com/yboynudelik/film/lilya-4-ever/"
+    },
+    {
+      "title": "Cinema Paradiso",
+      "release_year": null,
+      "watch_date": "2026-08-25",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/cinema-paradiso/",
+      "slug": "cinema-paradiso",
+      "viewing_url": "https://letterboxd.com/yboynudelik/film/cinema-paradiso/"
+    },
+    {
+      "title": "The Odyssey",
+      "release_year": null,
+      "watch_date": "2026-08-25",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+      "slug": "the-odyssey-2026",
+      "viewing_url": "https://letterboxd.com/yboynudelik/film/the-odyssey-2026/"
+    },
+    {
+      "title": "Obsession",
+      "release_year": null,
+      "watch_date": "2026-05-29",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/obsession-2025/",
+      "slug": "obsession-2025",
+      "viewing_url": "https://letterboxd.com/yboynudelik/film/obsession-2025/"
+    },
+    {
+      "title": "Backrooms",
+      "release_year": null,
+      "watch_date": "2026-05-29",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/backrooms-2026/",
+      "slug": "backrooms-2026",
+      "viewing_url": "https://letterboxd.com/yboynudelik/film/backrooms-2026/"
+    },
+    {
+      "title": "The Drama",
+      "release_year": null,
+      "watch_date": "2026-04-18",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-drama/",
+      "slug": "the-drama",
+      "viewing_url": "https://letterboxd.com/yboynudelik/film/the-drama/"
+    },
+    {
+      "title": "Project Hail Mary",
+      "release_year": null,
+      "watch_date": "2026-04-08",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/project-hail-mary/",
+      "slug": "project-hail-mary",
+      "viewing_url": "https://letterboxd.com/yboynudelik/film/project-hail-mary/"
+    },
+    {
+      "title": "La Chimera",
+      "release_year": null,
+      "watch_date": "2026-04-04",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/la-chimera/",
+      "slug": "la-chimera",
+      "viewing_url": "https://letterboxd.com/yboynudelik/film/la-chimera/"
+    },
+    {
+      "title": "Train Dreams",
+      "release_year": null,
+      "watch_date": "2026-03-29",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/train-dreams/",
+      "slug": "train-dreams",
+      "viewing_url": "https://letterboxd.com/yboynudelik/film/train-dreams/"
+    },
+    {
+      "title": "Hit the Road",
+      "release_year": null,
+      "watch_date": "2026-03-04",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hit-the-road-2021/",
+      "slug": "hit-the-road-2021",
+      "viewing_url": "https://letterboxd.com/yboynudelik/film/hit-the-road-2021/"
+    },
+    {
+      "title": "Hamnet",
+      "release_year": null,
+      "watch_date": "2026-02-24",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hamnet/",
+      "slug": "hamnet",
+      "viewing_url": "https://letterboxd.com/yboynudelik/film/hamnet/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 18,
+    "oldest_watch": "2026-02-24",
+    "newest_watch": "2026-10-27",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

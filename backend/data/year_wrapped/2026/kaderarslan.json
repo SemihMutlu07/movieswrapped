@@ -1,0 +1,551 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "kaderarslan",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 766,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 47
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 47,
+    "unique_films": 46,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 46,
+    "average_rating": 3.23,
+    "busiest_month": "2026-03",
+    "first_watch": "2026-01-06",
+    "last_watch": "2026-11-20",
+    "top_rated": [
+      {
+        "title": "Dancer in the Dark",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-01-14",
+        "film_url": "https://letterboxd.com/film/dancer-in-the-dark/",
+        "poster_url": null
+      },
+      {
+        "title": "Dune",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-11-09",
+        "film_url": "https://letterboxd.com/film/dune-2021/",
+        "poster_url": null
+      },
+      {
+        "title": "Dune: Part Two",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-11-09",
+        "film_url": "https://letterboxd.com/film/dune-part-two/",
+        "poster_url": null
+      },
+      {
+        "title": "It's Never Over, Jeff Buckley",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-08-09",
+        "film_url": "https://letterboxd.com/film/its-never-over-jeff-buckley/",
+        "poster_url": null
+      },
+      {
+        "title": "Killing the Shadows",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-03-09",
+        "film_url": "https://letterboxd.com/film/killing-the-shadows/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "Resident Evil",
+      "release_year": null,
+      "watch_date": "2026-11-20",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/resident-evil-2026/",
+      "slug": "resident-evil-2026",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/resident-evil-2026/"
+    },
+    {
+      "title": "Miss Peregrine's Home for Peculiar Children",
+      "release_year": null,
+      "watch_date": "2026-11-20",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/miss-peregrines-home-for-peculiar-children/",
+      "slug": "miss-peregrines-home-for-peculiar-children",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/miss-peregrines-home-for-peculiar-children/"
+    },
+    {
+      "title": "Dune: Part Two",
+      "release_year": null,
+      "watch_date": "2026-11-09",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dune-part-two/",
+      "slug": "dune-part-two",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/dune-part-two/4/"
+    },
+    {
+      "title": "Dune",
+      "release_year": null,
+      "watch_date": "2026-11-09",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dune-2021/",
+      "slug": "dune-2021",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/dune-2021/"
+    },
+    {
+      "title": "Carrie",
+      "release_year": null,
+      "watch_date": "2026-10-14",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/carrie-1976/",
+      "slug": "carrie-1976",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/carrie-1976/"
+    },
+    {
+      "title": "Sentimental Value",
+      "release_year": null,
+      "watch_date": "2026-09-20",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sentimental-value-2025/",
+      "slug": "sentimental-value-2025",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/sentimental-value-2025/1/"
+    },
+    {
+      "title": "Batman: Knightfall Part 1: Knightfall",
+      "release_year": null,
+      "watch_date": "2026-09-10",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/batman-knightfall-part-1-knightfall/",
+      "slug": "batman-knightfall-part-1-knightfall",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/batman-knightfall-part-1-knightfall/"
+    },
+    {
+      "title": "The Dark and the Wicked",
+      "release_year": null,
+      "watch_date": "2026-08-12",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-dark-and-the-wicked/",
+      "slug": "the-dark-and-the-wicked",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/the-dark-and-the-wicked/"
+    },
+    {
+      "title": "It's Never Over, Jeff Buckley",
+      "release_year": null,
+      "watch_date": "2026-08-09",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/its-never-over-jeff-buckley/",
+      "slug": "its-never-over-jeff-buckley",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/its-never-over-jeff-buckley/"
+    },
+    {
+      "title": "Spider-Man: Brand New Day",
+      "release_year": null,
+      "watch_date": "2026-08-07",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/spider-man-brand-new-day/",
+      "slug": "spider-man-brand-new-day",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/spider-man-brand-new-day/"
+    },
+    {
+      "title": "The Odyssey",
+      "release_year": null,
+      "watch_date": "2026-07-20",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+      "slug": "the-odyssey-2026",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/the-odyssey-2026/"
+    },
+    {
+      "title": "Evil Dead Burn",
+      "release_year": null,
+      "watch_date": "2026-07-15",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/evil-dead-burn/",
+      "slug": "evil-dead-burn",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/evil-dead-burn/"
+    },
+    {
+      "title": "Barbarian",
+      "release_year": null,
+      "watch_date": "2026-07-10",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/barbarian-2022/",
+      "slug": "barbarian-2022",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/barbarian-2022/"
+    },
+    {
+      "title": "Deniz Göktaş: Ölü Deniz",
+      "release_year": null,
+      "watch_date": "2026-06-29",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/deniz-goktas-olu-deniz/",
+      "slug": "deniz-goktas-olu-deniz",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/deniz-goktas-olu-deniz/"
+    },
+    {
+      "title": "The Visit",
+      "release_year": null,
+      "watch_date": "2026-06-29",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-visit-2015/",
+      "slug": "the-visit-2015",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/the-visit-2015/"
+    },
+    {
+      "title": "Pardon",
+      "release_year": null,
+      "watch_date": "2026-06-28",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/pardon/",
+      "slug": "pardon",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/pardon/"
+    },
+    {
+      "title": "Soyut Dışavurumcu Bir Dostluğun Anatomisi Veyahut Yan Yana",
+      "release_year": null,
+      "watch_date": "2026-06-28",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/soyut-dsavurumcu-bir-dostlugun-anatomisi/",
+      "slug": "soyut-dsavurumcu-bir-dostlugun-anatomisi",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/soyut-dsavurumcu-bir-dostlugun-anatomisi/"
+    },
+    {
+      "title": "Not What You Think",
+      "release_year": null,
+      "watch_date": "2026-06-03",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/not-what-you-think/",
+      "slug": "not-what-you-think",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/not-what-you-think/"
+    },
+    {
+      "title": "Backrooms",
+      "release_year": null,
+      "watch_date": "2026-06-03",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/backrooms-2026/",
+      "slug": "backrooms-2026",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/backrooms-2026/"
+    },
+    {
+      "title": "Train Dreams",
+      "release_year": null,
+      "watch_date": "2026-05-27",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/train-dreams/",
+      "slug": "train-dreams",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/train-dreams/"
+    },
+    {
+      "title": "Obsession",
+      "release_year": null,
+      "watch_date": "2026-05-21",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/obsession-2025/",
+      "slug": "obsession-2025",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/obsession-2025/"
+    },
+    {
+      "title": "Jacob's Ladder",
+      "release_year": null,
+      "watch_date": "2026-05-05",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/jacobs-ladder/",
+      "slug": "jacobs-ladder",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/jacobs-ladder/"
+    },
+    {
+      "title": "Pan's Labyrinth",
+      "release_year": null,
+      "watch_date": "2026-04-30",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/pans-labyrinth/",
+      "slug": "pans-labyrinth",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/pans-labyrinth/"
+    },
+    {
+      "title": "Day and Night",
+      "release_year": null,
+      "watch_date": "2026-04-29",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/day-and-night-2025/",
+      "slug": "day-and-night-2025",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/day-and-night-2025/"
+    },
+    {
+      "title": "Michael",
+      "release_year": null,
+      "watch_date": "2026-04-27",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/michael-2026/",
+      "slug": "michael-2026",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/michael-2026/"
+    },
+    {
+      "title": "Underworld",
+      "release_year": null,
+      "watch_date": "2026-04-04",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/underworld-2003/",
+      "slug": "underworld-2003",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/underworld-2003/"
+    },
+    {
+      "title": "Spider-Man 2",
+      "release_year": null,
+      "watch_date": "2026-04-02",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/spider-man-2/",
+      "slug": "spider-man-2",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/spider-man-2/"
+    },
+    {
+      "title": "Spider-Man",
+      "release_year": null,
+      "watch_date": "2026-03-29",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/spider-man/",
+      "slug": "spider-man",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/spider-man/"
+    },
+    {
+      "title": "The Cave of the Yellow Dog",
+      "release_year": null,
+      "watch_date": "2026-03-13",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-cave-of-the-yellow-dog/",
+      "slug": "the-cave-of-the-yellow-dog",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/the-cave-of-the-yellow-dog/"
+    },
+    {
+      "title": "When the Fog Is Swept Away",
+      "release_year": null,
+      "watch_date": "2026-03-12",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/when-the-fog-is-swept-away/",
+      "slug": "when-the-fog-is-swept-away",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/when-the-fog-is-swept-away/"
+    },
+    {
+      "title": "Bird Box",
+      "release_year": null,
+      "watch_date": "2026-03-12",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/bird-box/",
+      "slug": "bird-box",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/bird-box/"
+    },
+    {
+      "title": "Zootopia 2",
+      "release_year": null,
+      "watch_date": "2026-03-11",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/zootopia-2/",
+      "slug": "zootopia-2",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/zootopia-2/"
+    },
+    {
+      "title": "The Ugly Stepsister",
+      "release_year": null,
+      "watch_date": "2026-03-10",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-ugly-stepsister/",
+      "slug": "the-ugly-stepsister",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/the-ugly-stepsister/"
+    },
+    {
+      "title": "Marty Supreme",
+      "release_year": null,
+      "watch_date": "2026-03-09",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/marty-supreme/",
+      "slug": "marty-supreme",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/marty-supreme/"
+    },
+    {
+      "title": "Killing the Shadows",
+      "release_year": null,
+      "watch_date": "2026-03-09",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/killing-the-shadows/",
+      "slug": "killing-the-shadows",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/killing-the-shadows/1/"
+    },
+    {
+      "title": "Hamnet",
+      "release_year": null,
+      "watch_date": "2026-03-07",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hamnet/",
+      "slug": "hamnet",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/hamnet/"
+    },
+    {
+      "title": "Lost Songs of Anatolia",
+      "release_year": null,
+      "watch_date": "2026-03-02",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/lost-songs-of-anatolia/",
+      "slug": "lost-songs-of-anatolia",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/lost-songs-of-anatolia/1/"
+    },
+    {
+      "title": "Drift Away",
+      "release_year": null,
+      "watch_date": "2026-02-12",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/drift-away-2021/",
+      "slug": "drift-away-2021",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/drift-away-2021/"
+    },
+    {
+      "title": "The Sense of an Ending",
+      "release_year": null,
+      "watch_date": "2026-02-11",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-sense-of-an-ending/",
+      "slug": "the-sense-of-an-ending",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/the-sense-of-an-ending/"
+    },
+    {
+      "title": "These Are the Rules",
+      "release_year": null,
+      "watch_date": "2026-02-11",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/these-are-the-rules/",
+      "slug": "these-are-the-rules",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/these-are-the-rules/"
+    },
+    {
+      "title": "Between the Cliffs",
+      "release_year": null,
+      "watch_date": "2026-02-08",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/between-the-cliffs/",
+      "slug": "between-the-cliffs",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/between-the-cliffs/"
+    },
+    {
+      "title": "Once Upon a Time in the West",
+      "release_year": null,
+      "watch_date": "2026-02-08",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/once-upon-a-time-in-the-west/",
+      "slug": "once-upon-a-time-in-the-west",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/once-upon-a-time-in-the-west/1/"
+    },
+    {
+      "title": "Late Spring",
+      "release_year": null,
+      "watch_date": "2026-02-07",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/late-spring/",
+      "slug": "late-spring",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/late-spring/"
+    },
+    {
+      "title": "Van Gogh: Of Wheat Fields and Clouded Skies",
+      "release_year": null,
+      "watch_date": "2026-02-07",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/van-gogh-of-wheat-fields-and-clouded-skies/",
+      "slug": "van-gogh-of-wheat-fields-and-clouded-skies",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/van-gogh-of-wheat-fields-and-clouded-skies/"
+    },
+    {
+      "title": "Deep Well",
+      "release_year": null,
+      "watch_date": "2026-02-06",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/deep-well/",
+      "slug": "deep-well",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/deep-well/"
+    },
+    {
+      "title": "Dancer in the Dark",
+      "release_year": null,
+      "watch_date": "2026-01-14",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dancer-in-the-dark/",
+      "slug": "dancer-in-the-dark",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/dancer-in-the-dark/1/"
+    },
+    {
+      "title": "Sentimental Value",
+      "release_year": null,
+      "watch_date": "2026-01-06",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sentimental-value-2025/",
+      "slug": "sentimental-value-2025",
+      "viewing_url": "https://letterboxd.com/kaderarslan/film/sentimental-value-2025/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 47,
+    "oldest_watch": "2026-01-06",
+    "newest_watch": "2026-11-20",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

@@ -1,0 +1,491 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "dumspiro",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 795,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 41
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 41,
+    "unique_films": 41,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 28,
+    "average_rating": 3.61,
+    "busiest_month": "2026-06",
+    "first_watch": "2026-01-04",
+    "last_watch": "2026-11-28",
+    "top_rated": [
+      {
+        "title": "Ice Age",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-04-14",
+        "film_url": "https://letterboxd.com/film/ice-age/",
+        "poster_url": null
+      },
+      {
+        "title": "Ice Age: The Meltdown",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-04-15",
+        "film_url": "https://letterboxd.com/film/ice-age-the-meltdown/",
+        "poster_url": null
+      },
+      {
+        "title": "Lady Parts",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-07-21",
+        "film_url": "https://letterboxd.com/film/lady-parts/",
+        "poster_url": null
+      },
+      {
+        "title": "Go Fish",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-02-14",
+        "film_url": "https://letterboxd.com/film/go-fish/",
+        "poster_url": null
+      },
+      {
+        "title": "One Sings, the Other Doesn't",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-03-07",
+        "film_url": "https://letterboxd.com/film/one-sings-the-other-doesnt/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "Sisters",
+      "release_year": null,
+      "watch_date": "2026-11-28",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sisters-2026/",
+      "slug": "sisters-2026",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/sisters-2026/"
+    },
+    {
+      "title": "Queen at Sea",
+      "release_year": null,
+      "watch_date": "2026-11-25",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/queen-at-sea/",
+      "slug": "queen-at-sea",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/queen-at-sea/"
+    },
+    {
+      "title": "What Remains",
+      "release_year": null,
+      "watch_date": "2026-11-22",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/what-remains-2026-3/",
+      "slug": "what-remains-2026-3",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/what-remains-2026-3/"
+    },
+    {
+      "title": "Don't Talk",
+      "release_year": null,
+      "watch_date": "2026-11-21",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dont-talk-2020/",
+      "slug": "dont-talk-2020",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/dont-talk-2020/"
+    },
+    {
+      "title": "On Horseback",
+      "release_year": null,
+      "watch_date": "2026-11-09",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/on-horseback/",
+      "slug": "on-horseback",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/on-horseback/"
+    },
+    {
+      "title": "Uptown Girls",
+      "release_year": null,
+      "watch_date": "2026-10-30",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/uptown-girls/",
+      "slug": "uptown-girls",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/uptown-girls/"
+    },
+    {
+      "title": "İstanbul Tales",
+      "release_year": null,
+      "watch_date": "2026-10-28",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/istanbul-tales/",
+      "slug": "istanbul-tales",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/istanbul-tales/"
+    },
+    {
+      "title": "Tangerine",
+      "release_year": null,
+      "watch_date": "2026-10-11",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/tangerine/",
+      "slug": "tangerine",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/tangerine/"
+    },
+    {
+      "title": "13 Going on 30",
+      "release_year": null,
+      "watch_date": "2026-10-03",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/13-going-on-30-3/",
+      "slug": "13-going-on-30-3",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/13-going-on-30-3/"
+    },
+    {
+      "title": "4N1K",
+      "release_year": null,
+      "watch_date": "2026-08-29",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/4n1k/",
+      "slug": "4n1k",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/4n1k/"
+    },
+    {
+      "title": "İnatçı",
+      "release_year": null,
+      "watch_date": "2026-07-22",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/inatc/",
+      "slug": "inatc",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/inatc/"
+    },
+    {
+      "title": "Lady Parts",
+      "release_year": null,
+      "watch_date": "2026-07-21",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/lady-parts/",
+      "slug": "lady-parts",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/lady-parts/"
+    },
+    {
+      "title": "Barbie as The Princess & the Pauper",
+      "release_year": null,
+      "watch_date": "2026-07-10",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/barbie-as-the-princess-and-the-pauper/",
+      "slug": "barbie-as-the-princess-and-the-pauper",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/barbie-as-the-princess-and-the-pauper/"
+    },
+    {
+      "title": "In the Family",
+      "release_year": null,
+      "watch_date": "2026-07-06",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/in-the-family-2017/",
+      "slug": "in-the-family-2017",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/in-the-family-2017/"
+    },
+    {
+      "title": "Enemies with Benefits",
+      "release_year": null,
+      "watch_date": "2026-07-06",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/enemies-with-benefits/",
+      "slug": "enemies-with-benefits",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/enemies-with-benefits/"
+    },
+    {
+      "title": "D.E.B.S.",
+      "release_year": null,
+      "watch_date": "2026-06-29",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/debs/",
+      "slug": "debs",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/debs/1/"
+    },
+    {
+      "title": "Deniz Göktaş: Ölü Deniz",
+      "release_year": null,
+      "watch_date": "2026-06-27",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/deniz-goktas-olu-deniz/",
+      "slug": "deniz-goktas-olu-deniz",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/deniz-goktas-olu-deniz/"
+    },
+    {
+      "title": "Kajillionaire",
+      "release_year": null,
+      "watch_date": "2026-06-18",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/kajillionaire/",
+      "slug": "kajillionaire",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/kajillionaire/"
+    },
+    {
+      "title": "A Lonely Woman",
+      "release_year": null,
+      "watch_date": "2026-06-14",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/a-lonely-woman/",
+      "slug": "a-lonely-woman",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/a-lonely-woman/"
+    },
+    {
+      "title": "Time to Love",
+      "release_year": null,
+      "watch_date": "2026-06-13",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/time-to-love/",
+      "slug": "time-to-love",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/time-to-love/"
+    },
+    {
+      "title": "Water Lilies",
+      "release_year": null,
+      "watch_date": "2026-06-02",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/water-lilies/",
+      "slug": "water-lilies",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/water-lilies/"
+    },
+    {
+      "title": "Rafiki",
+      "release_year": null,
+      "watch_date": "2026-05-31",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/rafiki-2018/",
+      "slug": "rafiki-2018",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/rafiki-2018/"
+    },
+    {
+      "title": "Carmen & Lola",
+      "release_year": null,
+      "watch_date": "2026-05-29",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/carmen-lola/",
+      "slug": "carmen-lola",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/carmen-lola/"
+    },
+    {
+      "title": "Love, Spells and All That",
+      "release_year": null,
+      "watch_date": "2026-05-18",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/love-spells-and-all-that/",
+      "slug": "love-spells-and-all-that",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/love-spells-and-all-that/2/"
+    },
+    {
+      "title": "Government Woman",
+      "release_year": null,
+      "watch_date": "2026-05-02",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/government-woman/",
+      "slug": "government-woman",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/government-woman/"
+    },
+    {
+      "title": "Ice Age: Dawn of the Dinosaurs",
+      "release_year": null,
+      "watch_date": "2026-04-21",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/ice-age-dawn-of-the-dinosaurs/",
+      "slug": "ice-age-dawn-of-the-dinosaurs",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/ice-age-dawn-of-the-dinosaurs/"
+    },
+    {
+      "title": "Ice Age: The Meltdown",
+      "release_year": null,
+      "watch_date": "2026-04-15",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/ice-age-the-meltdown/",
+      "slug": "ice-age-the-meltdown",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/ice-age-the-meltdown/"
+    },
+    {
+      "title": "Ice Age",
+      "release_year": null,
+      "watch_date": "2026-04-14",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/ice-age/",
+      "slug": "ice-age",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/ice-age/"
+    },
+    {
+      "title": "Annem Hakkında",
+      "release_year": null,
+      "watch_date": "2026-04-11",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/annem-hakknda/",
+      "slug": "annem-hakknda",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/annem-hakknda/"
+    },
+    {
+      "title": "The Double Life of Véronique",
+      "release_year": null,
+      "watch_date": "2026-04-02",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-double-life-of-veronique/",
+      "slug": "the-double-life-of-veronique",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/the-double-life-of-veronique/1/"
+    },
+    {
+      "title": "Happiest Season",
+      "release_year": null,
+      "watch_date": "2026-03-19",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/happiest-season/",
+      "slug": "happiest-season",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/happiest-season/"
+    },
+    {
+      "title": "Us",
+      "release_year": null,
+      "watch_date": "2026-03-18",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/us-2025-1/",
+      "slug": "us-2025-1",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/us-2025-1/"
+    },
+    {
+      "title": "One Sings, the Other Doesn't",
+      "release_year": null,
+      "watch_date": "2026-03-07",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/one-sings-the-other-doesnt/",
+      "slug": "one-sings-the-other-doesnt",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/one-sings-the-other-doesnt/"
+    },
+    {
+      "title": "Hamnet",
+      "release_year": null,
+      "watch_date": "2026-02-23",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hamnet/",
+      "slug": "hamnet",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/hamnet/"
+    },
+    {
+      "title": "A Bird Hit My Window and Now I'm a Lesbian",
+      "release_year": null,
+      "watch_date": "2026-02-22",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/a-bird-hit-my-window-and-now-im-a-lesbian/",
+      "slug": "a-bird-hit-my-window-and-now-im-a-lesbian",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/a-bird-hit-my-window-and-now-im-a-lesbian/"
+    },
+    {
+      "title": "Breathless",
+      "release_year": null,
+      "watch_date": "2026-02-18",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/breathless/",
+      "slug": "breathless",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/breathless/"
+    },
+    {
+      "title": "Go Fish",
+      "release_year": null,
+      "watch_date": "2026-02-14",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/go-fish/",
+      "slug": "go-fish",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/go-fish/"
+    },
+    {
+      "title": "Queendom",
+      "release_year": null,
+      "watch_date": "2026-02-03",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/queendom-2025/",
+      "slug": "queendom-2025",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/queendom-2025/"
+    },
+    {
+      "title": "Sorry, Baby",
+      "release_year": null,
+      "watch_date": "2026-01-12",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sorry-baby-2025/",
+      "slug": "sorry-baby-2025",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/sorry-baby-2025/1/"
+    },
+    {
+      "title": "A Tale of Three Sisters",
+      "release_year": null,
+      "watch_date": "2026-01-11",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/a-tale-of-three-sisters/",
+      "slug": "a-tale-of-three-sisters",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/a-tale-of-three-sisters/"
+    },
+    {
+      "title": "Stranger Things 5: The Finale",
+      "release_year": null,
+      "watch_date": "2026-01-04",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/stranger-things-5-the-finale/",
+      "slug": "stranger-things-5-the-finale",
+      "viewing_url": "https://letterboxd.com/dumspiro/film/stranger-things-5-the-finale/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 41,
+    "oldest_watch": "2026-01-04",
+    "newest_watch": "2026-11-28",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

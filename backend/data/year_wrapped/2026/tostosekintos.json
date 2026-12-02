@@ -1,0 +1,80 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "tostosekintos",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 580,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 4
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 4,
+    "unique_films": 4,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 0,
+    "average_rating": null,
+    "busiest_month": "2026-04",
+    "first_watch": "2026-04-13",
+    "last_watch": "2026-04-19",
+    "top_rated": []
+  },
+  "entries": [
+    {
+      "title": "We Live in Time",
+      "release_year": null,
+      "watch_date": "2026-04-19",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/we-live-in-time/",
+      "slug": "we-live-in-time",
+      "viewing_url": "https://letterboxd.com/tostosekintos/film/we-live-in-time/"
+    },
+    {
+      "title": "Carol",
+      "release_year": null,
+      "watch_date": "2026-04-19",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/carol-2015/",
+      "slug": "carol-2015",
+      "viewing_url": "https://letterboxd.com/tostosekintos/film/carol-2015/"
+    },
+    {
+      "title": "Project Hail Mary",
+      "release_year": null,
+      "watch_date": "2026-04-18",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/project-hail-mary/",
+      "slug": "project-hail-mary",
+      "viewing_url": "https://letterboxd.com/tostosekintos/film/project-hail-mary/"
+    },
+    {
+      "title": "Sinners",
+      "release_year": null,
+      "watch_date": "2026-04-13",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sinners-2025/",
+      "slug": "sinners-2025",
+      "viewing_url": "https://letterboxd.com/tostosekintos/film/sinners-2025/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 4,
+    "oldest_watch": "2026-04-13",
+    "newest_watch": "2026-04-19",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

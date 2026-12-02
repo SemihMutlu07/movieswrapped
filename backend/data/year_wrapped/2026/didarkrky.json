@@ -1,0 +1,511 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "didarkrky",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 1122,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 43
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 43,
+    "unique_films": 43,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 40,
+    "average_rating": 3.91,
+    "busiest_month": "2026-01",
+    "first_watch": "2026-01-12",
+    "last_watch": "2026-11-20",
+    "top_rated": [
+      {
+        "title": "Head-On",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-06-10",
+        "film_url": "https://letterboxd.com/film/head-on-2004/",
+        "poster_url": null
+      },
+      {
+        "title": "Bones and All",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-04-04",
+        "film_url": "https://letterboxd.com/film/bones-and-all/",
+        "poster_url": null
+      },
+      {
+        "title": "Crossing",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-07-15",
+        "film_url": "https://letterboxd.com/film/crossing-2024/",
+        "poster_url": null
+      },
+      {
+        "title": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-08-12",
+        "film_url": "https://letterboxd.com/film/dr-strangelove-or-how-i-learned-to-stop-worrying-and-love-the-bomb/",
+        "poster_url": null
+      },
+      {
+        "title": "Hamnet",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-02-14",
+        "film_url": "https://letterboxd.com/film/hamnet/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "Marie Antoinette",
+      "release_year": null,
+      "watch_date": "2026-11-20",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/marie-antoinette-2006/",
+      "slug": "marie-antoinette-2006",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/marie-antoinette-2006/"
+    },
+    {
+      "title": "Stealing Beauty",
+      "release_year": null,
+      "watch_date": "2026-11-10",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/stealing-beauty/",
+      "slug": "stealing-beauty",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/stealing-beauty/"
+    },
+    {
+      "title": "You Can See Everything",
+      "release_year": null,
+      "watch_date": "2026-11-04",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/you-can-see-everything/",
+      "slug": "you-can-see-everything",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/you-can-see-everything/"
+    },
+    {
+      "title": "Beetlejuice",
+      "release_year": null,
+      "watch_date": "2026-11-03",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/beetlejuice/",
+      "slug": "beetlejuice",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/beetlejuice/"
+    },
+    {
+      "title": "Pan's Labyrinth",
+      "release_year": null,
+      "watch_date": "2026-10-08",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/pans-labyrinth/",
+      "slug": "pans-labyrinth",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/pans-labyrinth/"
+    },
+    {
+      "title": "And Then We Danced",
+      "release_year": null,
+      "watch_date": "2026-10-06",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/and-then-we-danced/",
+      "slug": "and-then-we-danced",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/and-then-we-danced/"
+    },
+    {
+      "title": "Hocus Pocus",
+      "release_year": null,
+      "watch_date": "2026-10-03",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hocus-pocus/",
+      "slug": "hocus-pocus",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/hocus-pocus/"
+    },
+    {
+      "title": "Lady Bird",
+      "release_year": null,
+      "watch_date": "2026-09-19",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/lady-bird/",
+      "slug": "lady-bird",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/lady-bird/1/"
+    },
+    {
+      "title": "Loose Cannons",
+      "release_year": null,
+      "watch_date": "2026-09-12",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/loose-cannons-2010/",
+      "slug": "loose-cannons-2010",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/loose-cannons-2010/"
+    },
+    {
+      "title": "The Panic in Needle Park",
+      "release_year": null,
+      "watch_date": "2026-09-05",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-panic-in-needle-park/",
+      "slug": "the-panic-in-needle-park",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/the-panic-in-needle-park/"
+    },
+    {
+      "title": "Howl's Moving Castle",
+      "release_year": null,
+      "watch_date": "2026-09-02",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/howls-moving-castle/",
+      "slug": "howls-moving-castle",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/howls-moving-castle/"
+    },
+    {
+      "title": "Only Yesterday",
+      "release_year": null,
+      "watch_date": "2026-08-25",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/only-yesterday/",
+      "slug": "only-yesterday",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/only-yesterday/"
+    },
+    {
+      "title": "Valerie and Her Week of Wonders",
+      "release_year": null,
+      "watch_date": "2026-08-21",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/valerie-and-her-week-of-wonders/",
+      "slug": "valerie-and-her-week-of-wonders",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/valerie-and-her-week-of-wonders/"
+    },
+    {
+      "title": "Monster High: Boo York, Boo York",
+      "release_year": null,
+      "watch_date": "2026-08-18",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/monster-high-boo-york-boo-york/",
+      "slug": "monster-high-boo-york-boo-york",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/monster-high-boo-york-boo-york/"
+    },
+    {
+      "title": "Practical Magic",
+      "release_year": null,
+      "watch_date": "2026-08-17",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/practical-magic/",
+      "slug": "practical-magic",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/practical-magic/1/"
+    },
+    {
+      "title": "Almost Famous",
+      "release_year": null,
+      "watch_date": "2026-08-13",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/almost-famous/",
+      "slug": "almost-famous",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/almost-famous/1/"
+    },
+    {
+      "title": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb",
+      "release_year": null,
+      "watch_date": "2026-08-12",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dr-strangelove-or-how-i-learned-to-stop-worrying-and-love-the-bomb/",
+      "slug": "dr-strangelove-or-how-i-learned-to-stop-worrying-and-love-the-bomb",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/dr-strangelove-or-how-i-learned-to-stop-worrying-and-love-the-bomb/"
+    },
+    {
+      "title": "Microhabitat",
+      "release_year": null,
+      "watch_date": "2026-08-01",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/microhabitat/",
+      "slug": "microhabitat",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/microhabitat/"
+    },
+    {
+      "title": "The Odyssey",
+      "release_year": null,
+      "watch_date": "2026-07-30",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+      "slug": "the-odyssey-2026",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/the-odyssey-2026/"
+    },
+    {
+      "title": "The Double Life of Véronique",
+      "release_year": null,
+      "watch_date": "2026-07-21",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-double-life-of-veronique/",
+      "slug": "the-double-life-of-veronique",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/the-double-life-of-veronique/"
+    },
+    {
+      "title": "Crossing",
+      "release_year": null,
+      "watch_date": "2026-07-15",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/crossing-2024/",
+      "slug": "crossing-2024",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/crossing-2024/"
+    },
+    {
+      "title": "Stardust",
+      "release_year": null,
+      "watch_date": "2026-07-02",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/stardust-2007/",
+      "slug": "stardust-2007",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/stardust-2007/"
+    },
+    {
+      "title": "Deniz Göktaş: Ölü Deniz",
+      "release_year": null,
+      "watch_date": "2026-06-27",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/deniz-goktas-olu-deniz/",
+      "slug": "deniz-goktas-olu-deniz",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/deniz-goktas-olu-deniz/"
+    },
+    {
+      "title": "Head-On",
+      "release_year": null,
+      "watch_date": "2026-06-10",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/head-on-2004/",
+      "slug": "head-on-2004",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/head-on-2004/1/"
+    },
+    {
+      "title": "The Green Ray",
+      "release_year": null,
+      "watch_date": "2026-06-04",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-green-ray/",
+      "slug": "the-green-ray",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/the-green-ray/1/"
+    },
+    {
+      "title": "La Collectionneuse",
+      "release_year": null,
+      "watch_date": "2026-05-27",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/la-collectionneuse/",
+      "slug": "la-collectionneuse",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/la-collectionneuse/"
+    },
+    {
+      "title": "My Father and My Son",
+      "release_year": null,
+      "watch_date": "2026-05-03",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/my-father-and-my-son/",
+      "slug": "my-father-and-my-son",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/my-father-and-my-son/"
+    },
+    {
+      "title": "No Good Men",
+      "release_year": null,
+      "watch_date": "2026-04-13",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/no-good-men-2026/",
+      "slug": "no-good-men-2026",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/no-good-men-2026/"
+    },
+    {
+      "title": "Everybody Digs Bill Evans",
+      "release_year": null,
+      "watch_date": "2026-04-10",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/everybody-digs-bill-evans/",
+      "slug": "everybody-digs-bill-evans",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/everybody-digs-bill-evans/"
+    },
+    {
+      "title": "The Virgin Suicides",
+      "release_year": null,
+      "watch_date": "2026-04-07",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-virgin-suicides/",
+      "slug": "the-virgin-suicides",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/the-virgin-suicides/1/"
+    },
+    {
+      "title": "Bones and All",
+      "release_year": null,
+      "watch_date": "2026-04-04",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/bones-and-all/",
+      "slug": "bones-and-all",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/bones-and-all/"
+    },
+    {
+      "title": "One Sings, the Other Doesn't",
+      "release_year": null,
+      "watch_date": "2026-03-08",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/one-sings-the-other-doesnt/",
+      "slug": "one-sings-the-other-doesnt",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/one-sings-the-other-doesnt/"
+    },
+    {
+      "title": "Sentimental Value",
+      "release_year": null,
+      "watch_date": "2026-03-02",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sentimental-value-2025/",
+      "slug": "sentimental-value-2025",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/sentimental-value-2025/"
+    },
+    {
+      "title": "Reprise",
+      "release_year": null,
+      "watch_date": "2026-03-01",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/reprise/",
+      "slug": "reprise",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/reprise/"
+    },
+    {
+      "title": "Hamnet",
+      "release_year": null,
+      "watch_date": "2026-02-14",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hamnet/",
+      "slug": "hamnet",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/hamnet/"
+    },
+    {
+      "title": "And The Rest Will Follow",
+      "release_year": null,
+      "watch_date": "2026-02-12",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/and-the-rest-will-follow/",
+      "slug": "and-the-rest-will-follow",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/and-the-rest-will-follow/"
+    },
+    {
+      "title": "A Night in Four Parts",
+      "release_year": null,
+      "watch_date": "2026-01-31",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/a-night-in-four-parts/",
+      "slug": "a-night-in-four-parts",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/a-night-in-four-parts/"
+    },
+    {
+      "title": "We Need to Talk About Dilan",
+      "release_year": null,
+      "watch_date": "2026-01-30",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/we-need-to-talk-about-dilan/",
+      "slug": "we-need-to-talk-about-dilan",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/we-need-to-talk-about-dilan/"
+    },
+    {
+      "title": "The Worst Person in the World",
+      "release_year": null,
+      "watch_date": "2026-01-30",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-worst-person-in-the-world/",
+      "slug": "the-worst-person-in-the-world",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/the-worst-person-in-the-world/"
+    },
+    {
+      "title": "Whiplash",
+      "release_year": null,
+      "watch_date": "2026-01-28",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/whiplash-2014/",
+      "slug": "whiplash-2014",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/whiplash-2014/"
+    },
+    {
+      "title": "The Holdovers",
+      "release_year": null,
+      "watch_date": "2026-01-23",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-holdovers/",
+      "slug": "the-holdovers",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/the-holdovers/"
+    },
+    {
+      "title": "Dormitory",
+      "release_year": null,
+      "watch_date": "2026-01-21",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dormitory-2023/",
+      "slug": "dormitory-2023",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/dormitory-2023/"
+    },
+    {
+      "title": "The Piano Teacher",
+      "release_year": null,
+      "watch_date": "2026-01-12",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-piano-teacher/",
+      "slug": "the-piano-teacher",
+      "viewing_url": "https://letterboxd.com/didarkrky/film/the-piano-teacher/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 43,
+    "oldest_watch": "2026-01-12",
+    "newest_watch": "2026-11-20",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

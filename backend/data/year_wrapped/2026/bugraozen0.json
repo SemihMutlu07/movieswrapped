@@ -1,0 +1,301 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "bugraozen0",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 602,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 22
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 22,
+    "unique_films": 22,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 22,
+    "average_rating": 3.77,
+    "busiest_month": "2026-03",
+    "first_watch": "2026-03-14",
+    "last_watch": "2026-10-03",
+    "top_rated": [
+      {
+        "title": "Interstellar",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-07-03",
+        "film_url": "https://letterboxd.com/film/interstellar/",
+        "poster_url": null
+      },
+      {
+        "title": "Spider-Man: Brand New Day",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-07-31",
+        "film_url": "https://letterboxd.com/film/spider-man-brand-new-day/",
+        "poster_url": null
+      },
+      {
+        "title": "The Blind Side",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-03-14",
+        "film_url": "https://letterboxd.com/film/the-blind-side/",
+        "poster_url": null
+      },
+      {
+        "title": "The Odyssey",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-07-31",
+        "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+        "poster_url": null
+      },
+      {
+        "title": "The Truman Show",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-09-30",
+        "film_url": "https://letterboxd.com/film/the-truman-show/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "The Town",
+      "release_year": null,
+      "watch_date": "2026-10-03",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-town/",
+      "slug": "the-town",
+      "viewing_url": "https://letterboxd.com/bugraozen0/film/the-town/"
+    },
+    {
+      "title": "Children of Men",
+      "release_year": null,
+      "watch_date": "2026-10-01",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/children-of-men/",
+      "slug": "children-of-men",
+      "viewing_url": "https://letterboxd.com/bugraozen0/film/children-of-men/"
+    },
+    {
+      "title": "The Truman Show",
+      "release_year": null,
+      "watch_date": "2026-09-30",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-truman-show/",
+      "slug": "the-truman-show",
+      "viewing_url": "https://letterboxd.com/bugraozen0/film/the-truman-show/"
+    },
+    {
+      "title": "Spider-Man: Brand New Day",
+      "release_year": null,
+      "watch_date": "2026-07-31",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/spider-man-brand-new-day/",
+      "slug": "spider-man-brand-new-day",
+      "viewing_url": "https://letterboxd.com/bugraozen0/film/spider-man-brand-new-day/"
+    },
+    {
+      "title": "The Odyssey",
+      "release_year": null,
+      "watch_date": "2026-07-31",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+      "slug": "the-odyssey-2026",
+      "viewing_url": "https://letterboxd.com/bugraozen0/film/the-odyssey-2026/"
+    },
+    {
+      "title": "Interstellar",
+      "release_year": null,
+      "watch_date": "2026-07-03",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/interstellar/",
+      "slug": "interstellar",
+      "viewing_url": "https://letterboxd.com/bugraozen0/film/interstellar/"
+    },
+    {
+      "title": "Obsession",
+      "release_year": null,
+      "watch_date": "2026-07-02",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/obsession-2025/",
+      "slug": "obsession-2025",
+      "viewing_url": "https://letterboxd.com/bugraozen0/film/obsession-2025/"
+    },
+    {
+      "title": "Until Dawn",
+      "release_year": null,
+      "watch_date": "2026-06-19",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/until-dawn-2025/",
+      "slug": "until-dawn-2025",
+      "viewing_url": "https://letterboxd.com/bugraozen0/film/until-dawn-2025/"
+    },
+    {
+      "title": "The Intern",
+      "release_year": null,
+      "watch_date": "2026-05-18",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-intern-2015/",
+      "slug": "the-intern-2015",
+      "viewing_url": "https://letterboxd.com/bugraozen0/film/the-intern-2015/"
+    },
+    {
+      "title": "Star Wars: Episode III – Revenge of the Sith",
+      "release_year": null,
+      "watch_date": "2026-05-12",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/star-wars-episode-iii-revenge-of-the-sith/",
+      "slug": "star-wars-episode-iii-revenge-of-the-sith",
+      "viewing_url": "https://letterboxd.com/bugraozen0/film/star-wars-episode-iii-revenge-of-the-sith/"
+    },
+    {
+      "title": "Anna",
+      "release_year": null,
+      "watch_date": "2026-03-18",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/anna-2019/",
+      "slug": "anna-2019",
+      "viewing_url": "https://letterboxd.com/bugraozen0/film/anna-2019/"
+    },
+    {
+      "title": "Prisoners",
+      "release_year": null,
+      "watch_date": "2026-03-17",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/prisoners/",
+      "slug": "prisoners",
+      "viewing_url": "https://letterboxd.com/bugraozen0/film/prisoners/"
+    },
+    {
+      "title": "This Is Where I Leave You",
+      "release_year": null,
+      "watch_date": "2026-03-16",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/this-is-where-i-leave-you/",
+      "slug": "this-is-where-i-leave-you",
+      "viewing_url": "https://letterboxd.com/bugraozen0/film/this-is-where-i-leave-you/"
+    },
+    {
+      "title": "Jerry & Marge Go Large",
+      "release_year": null,
+      "watch_date": "2026-03-16",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/jerry-marge-go-large/",
+      "slug": "jerry-marge-go-large",
+      "viewing_url": "https://letterboxd.com/bugraozen0/film/jerry-marge-go-large/"
+    },
+    {
+      "title": "Scream",
+      "release_year": null,
+      "watch_date": "2026-03-16",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/scream-2022/",
+      "slug": "scream-2022",
+      "viewing_url": "https://letterboxd.com/bugraozen0/film/scream-2022/"
+    },
+    {
+      "title": "Source Code",
+      "release_year": null,
+      "watch_date": "2026-03-15",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/source-code/",
+      "slug": "source-code",
+      "viewing_url": "https://letterboxd.com/bugraozen0/film/source-code/"
+    },
+    {
+      "title": "Anora",
+      "release_year": null,
+      "watch_date": "2026-03-15",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/anora/",
+      "slug": "anora",
+      "viewing_url": "https://letterboxd.com/bugraozen0/film/anora/"
+    },
+    {
+      "title": "Liberal Arts",
+      "release_year": null,
+      "watch_date": "2026-03-15",
+      "rating": 1.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/liberal-arts/",
+      "slug": "liberal-arts",
+      "viewing_url": "https://letterboxd.com/bugraozen0/film/liberal-arts/"
+    },
+    {
+      "title": "Entourage",
+      "release_year": null,
+      "watch_date": "2026-03-14",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/entourage/",
+      "slug": "entourage",
+      "viewing_url": "https://letterboxd.com/bugraozen0/film/entourage/"
+    },
+    {
+      "title": "The Blind Side",
+      "release_year": null,
+      "watch_date": "2026-03-14",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-blind-side/",
+      "slug": "the-blind-side",
+      "viewing_url": "https://letterboxd.com/bugraozen0/film/the-blind-side/"
+    },
+    {
+      "title": "The Pursuit of Happyness",
+      "release_year": null,
+      "watch_date": "2026-03-14",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-pursuit-of-happyness/",
+      "slug": "the-pursuit-of-happyness",
+      "viewing_url": "https://letterboxd.com/bugraozen0/film/the-pursuit-of-happyness/"
+    },
+    {
+      "title": "(500) Days of Summer",
+      "release_year": null,
+      "watch_date": "2026-03-14",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/500-days-of-summer/",
+      "slug": "500-days-of-summer",
+      "viewing_url": "https://letterboxd.com/bugraozen0/film/500-days-of-summer/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 22,
+    "oldest_watch": "2026-03-14",
+    "newest_watch": "2026-10-03",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

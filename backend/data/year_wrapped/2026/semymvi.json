@@ -1,0 +1,261 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "semymvi",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 1195,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 18
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 18,
+    "unique_films": 17,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 18,
+    "average_rating": 3.89,
+    "busiest_month": "2026-07",
+    "first_watch": "2026-02-04",
+    "last_watch": "2026-09-11",
+    "top_rated": [
+      {
+        "title": "Marty Supreme",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-02-04",
+        "film_url": "https://letterboxd.com/film/marty-supreme/",
+        "poster_url": null
+      },
+      {
+        "title": "The Odyssey",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-09-08",
+        "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+        "poster_url": null
+      },
+      {
+        "title": "Gladiator",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-07-19",
+        "film_url": "https://letterboxd.com/film/gladiator-2000/",
+        "poster_url": null
+      },
+      {
+        "title": "Mulholland Drive",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-03-19",
+        "film_url": "https://letterboxd.com/film/mulholland-drive/",
+        "poster_url": null
+      },
+      {
+        "title": "Obsession",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-07-15",
+        "film_url": "https://letterboxd.com/film/obsession-2025/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "The Odyssey",
+      "release_year": null,
+      "watch_date": "2026-09-11",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+      "slug": "the-odyssey-2026",
+      "viewing_url": "https://letterboxd.com/semymvi/film/the-odyssey-2026/1/"
+    },
+    {
+      "title": "The Odyssey",
+      "release_year": null,
+      "watch_date": "2026-09-08",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+      "slug": "the-odyssey-2026",
+      "viewing_url": "https://letterboxd.com/semymvi/film/the-odyssey-2026/"
+    },
+    {
+      "title": "Once Upon a Time in Anatolia",
+      "release_year": null,
+      "watch_date": "2026-09-07",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/once-upon-a-time-in-anatolia/",
+      "slug": "once-upon-a-time-in-anatolia",
+      "viewing_url": "https://letterboxd.com/semymvi/film/once-upon-a-time-in-anatolia/"
+    },
+    {
+      "title": "Backrooms",
+      "release_year": null,
+      "watch_date": "2026-08-30",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/backrooms-2026/",
+      "slug": "backrooms-2026",
+      "viewing_url": "https://letterboxd.com/semymvi/film/backrooms-2026/"
+    },
+    {
+      "title": "Babygirl",
+      "release_year": null,
+      "watch_date": "2026-08-29",
+      "rating": 1.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/babygirl-2024/",
+      "slug": "babygirl-2024",
+      "viewing_url": "https://letterboxd.com/semymvi/film/babygirl-2024/"
+    },
+    {
+      "title": "The Big Short",
+      "release_year": null,
+      "watch_date": "2026-07-19",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-big-short/",
+      "slug": "the-big-short",
+      "viewing_url": "https://letterboxd.com/semymvi/film/the-big-short/"
+    },
+    {
+      "title": "Gladiator",
+      "release_year": null,
+      "watch_date": "2026-07-19",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/gladiator-2000/",
+      "slug": "gladiator-2000",
+      "viewing_url": "https://letterboxd.com/semymvi/film/gladiator-2000/"
+    },
+    {
+      "title": "The Usual Suspects",
+      "release_year": null,
+      "watch_date": "2026-07-17",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-usual-suspects/",
+      "slug": "the-usual-suspects",
+      "viewing_url": "https://letterboxd.com/semymvi/film/the-usual-suspects/"
+    },
+    {
+      "title": "The Skin I Live In",
+      "release_year": null,
+      "watch_date": "2026-07-17",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-skin-i-live-in/",
+      "slug": "the-skin-i-live-in",
+      "viewing_url": "https://letterboxd.com/semymvi/film/the-skin-i-live-in/"
+    },
+    {
+      "title": "Memories",
+      "release_year": null,
+      "watch_date": "2026-07-17",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/memories/",
+      "slug": "memories",
+      "viewing_url": "https://letterboxd.com/semymvi/film/memories/"
+    },
+    {
+      "title": "Obsession",
+      "release_year": null,
+      "watch_date": "2026-07-15",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/obsession-2025/",
+      "slug": "obsession-2025",
+      "viewing_url": "https://letterboxd.com/semymvi/film/obsession-2025/"
+    },
+    {
+      "title": "BlacKkKlansman",
+      "release_year": null,
+      "watch_date": "2026-06-14",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/blackkklansman/",
+      "slug": "blackkklansman",
+      "viewing_url": "https://letterboxd.com/semymvi/film/blackkklansman/"
+    },
+    {
+      "title": "The Elephant Man",
+      "release_year": null,
+      "watch_date": "2026-03-23",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-elephant-man/",
+      "slug": "the-elephant-man",
+      "viewing_url": "https://letterboxd.com/semymvi/film/the-elephant-man/"
+    },
+    {
+      "title": "Mulholland Drive",
+      "release_year": null,
+      "watch_date": "2026-03-19",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/mulholland-drive/",
+      "slug": "mulholland-drive",
+      "viewing_url": "https://letterboxd.com/semymvi/film/mulholland-drive/"
+    },
+    {
+      "title": "Mad Max: Fury Road",
+      "release_year": null,
+      "watch_date": "2026-02-22",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/mad-max-fury-road/",
+      "slug": "mad-max-fury-road",
+      "viewing_url": "https://letterboxd.com/semymvi/film/mad-max-fury-road/"
+    },
+    {
+      "title": "Dune",
+      "release_year": null,
+      "watch_date": "2026-02-19",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dune-2021/",
+      "slug": "dune-2021",
+      "viewing_url": "https://letterboxd.com/semymvi/film/dune-2021/"
+    },
+    {
+      "title": "Dune: Part Two",
+      "release_year": null,
+      "watch_date": "2026-02-19",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dune-part-two/",
+      "slug": "dune-part-two",
+      "viewing_url": "https://letterboxd.com/semymvi/film/dune-part-two/"
+    },
+    {
+      "title": "Marty Supreme",
+      "release_year": null,
+      "watch_date": "2026-02-04",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/marty-supreme/",
+      "slug": "marty-supreme",
+      "viewing_url": "https://letterboxd.com/semymvi/film/marty-supreme/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 18,
+    "oldest_watch": "2026-02-04",
+    "newest_watch": "2026-09-11",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

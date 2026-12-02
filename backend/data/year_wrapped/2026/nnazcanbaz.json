@@ -1,0 +1,155 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "nnazcanbaz",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 1597,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 9
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 9,
+    "unique_films": 9,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 3,
+    "average_rating": 4.67,
+    "busiest_month": "2026-08",
+    "first_watch": "2026-02-08",
+    "last_watch": "2026-11-28",
+    "top_rated": [
+      {
+        "title": "A Cinderella Story",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-11-28",
+        "film_url": "https://letterboxd.com/film/a-cinderella-story/",
+        "poster_url": null
+      },
+      {
+        "title": "The Princess Bride",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-02-08",
+        "film_url": "https://letterboxd.com/film/the-princess-bride/",
+        "poster_url": null
+      },
+      {
+        "title": "The Sheep Detectives",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-08-26",
+        "film_url": "https://letterboxd.com/film/the-sheep-detectives/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "A Cinderella Story",
+      "release_year": null,
+      "watch_date": "2026-11-28",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/a-cinderella-story/",
+      "slug": "a-cinderella-story",
+      "viewing_url": "https://letterboxd.com/nnazcanbaz/film/a-cinderella-story/"
+    },
+    {
+      "title": "Ice Age",
+      "release_year": null,
+      "watch_date": "2026-10-15",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/ice-age/",
+      "slug": "ice-age",
+      "viewing_url": "https://letterboxd.com/nnazcanbaz/film/ice-age/"
+    },
+    {
+      "title": "The Sheep Detectives",
+      "release_year": null,
+      "watch_date": "2026-08-26",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-sheep-detectives/",
+      "slug": "the-sheep-detectives",
+      "viewing_url": "https://letterboxd.com/nnazcanbaz/film/the-sheep-detectives/"
+    },
+    {
+      "title": "Two Weeks Notice",
+      "release_year": null,
+      "watch_date": "2026-08-22",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/two-weeks-notice/",
+      "slug": "two-weeks-notice",
+      "viewing_url": "https://letterboxd.com/nnazcanbaz/film/two-weeks-notice/"
+    },
+    {
+      "title": "The Man from U.N.C.L.E.",
+      "release_year": null,
+      "watch_date": "2026-08-21",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-man-from-uncle/",
+      "slug": "the-man-from-uncle",
+      "viewing_url": "https://letterboxd.com/nnazcanbaz/film/the-man-from-uncle/"
+    },
+    {
+      "title": "The Bishop's Bedroom",
+      "release_year": null,
+      "watch_date": "2026-05-02",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-bishops-bedroom/",
+      "slug": "the-bishops-bedroom",
+      "viewing_url": "https://letterboxd.com/nnazcanbaz/film/the-bishops-bedroom/"
+    },
+    {
+      "title": "Bridget Jones's Diary",
+      "release_year": null,
+      "watch_date": "2026-03-04",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/bridget-joness-diary/",
+      "slug": "bridget-joness-diary",
+      "viewing_url": "https://letterboxd.com/nnazcanbaz/film/bridget-joness-diary/"
+    },
+    {
+      "title": "Letters to Juliet",
+      "release_year": null,
+      "watch_date": "2026-02-28",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/letters-to-juliet/",
+      "slug": "letters-to-juliet",
+      "viewing_url": "https://letterboxd.com/nnazcanbaz/film/letters-to-juliet/"
+    },
+    {
+      "title": "The Princess Bride",
+      "release_year": null,
+      "watch_date": "2026-02-08",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-princess-bride/",
+      "slug": "the-princess-bride",
+      "viewing_url": "https://letterboxd.com/nnazcanbaz/film/the-princess-bride/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 9,
+    "oldest_watch": "2026-02-08",
+    "newest_watch": "2026-11-28",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

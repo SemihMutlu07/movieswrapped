@@ -140,177 +140,38 @@ describe('LetterboxdLanding persistence', () => {
     return { user, input };
   }
 
-  it('persists final stats to session storage and navigates to story on successful scrape', async () => {
-    let storedAtNavigation: Record<string, unknown> | null = null;
-    routerMocks.push.mockImplementationOnce(() => {
-      storedAtNavigation = JSON.parse(sessionStorage.getItem('letterboxdStats') ?? 'null');
-    });
-
+  it('opens the 2026 diary page for a typed username', async () => {
     await submitUsername('alice');
 
-    await waitFor(() => {
-      expect(apiMocks.scrapeProfile).toHaveBeenCalledWith(
-        'alice',
-        'lifetime',
-        expect.any(AbortSignal),
-        expect.any(Function),
-      );
-    });
-
+    await waitFor(() => expect(routerMocks.push).toHaveBeenCalledWith('/en/year?u=alice'));
+    expect(apiMocks.scrapeProfile).not.toHaveBeenCalled();
+    expect(sessionStorage.getItem('letterboxdStats')).toBeNull();
     expect(analyticsMocks.trackEvent).toHaveBeenCalledWith(
       'analyze_started',
-      expect.not.objectContaining({ username: expect.anything() }),
-    );
-    expect(analyticsMocks.trackEvent).toHaveBeenCalledWith(
-      'analyze_started',
-      { method: 'scrape', analysis_period: 'lifetime' },
-    );
-    expect(analyticsMocks.trackEvent).toHaveBeenCalledWith(
-      'scrape_started',
-      { method: 'scrape' },
-    );
-    expect(analyticsMocks.trackEvent).toHaveBeenCalledWith(
-      'scrape_done',
-      expect.objectContaining({ method: 'scrape', films: 12, diary: 0, queue_wait_ms: 0 }),
-    );
-
-    await waitFor(() => expect(routerMocks.push).toHaveBeenCalledWith('/en/story?u=alice'));
-    expect(storedAtNavigation).toMatchObject({ scraped_username: 'alice', total_films: 12 });
-    expect(sessionStorage.getItem('username')).toBe('alice');
-
-    expect(analysisRunMocks.startAnalysis).toHaveBeenCalledOnce();
-    expect(analysisRunMocks.finishAnalysis).toHaveBeenCalledOnce();
-    expect(sessionMocks.upsertUserSession).toHaveBeenCalledWith(
-      expect.objectContaining({ username: 'alice', consent: 'accept' }),
+      { method: 'year_diary', year: 2026 },
     );
   });
 
-  it('displays submitted normalized username in ScrapeStoryWait without changing stored identity before success', async () => {
+  it('normalizes a profile URL without replacing a stored username', async () => {
     sessionStorage.setItem('username', 'bob');
     sessionStorage.setItem('lb_username', 'bob');
 
-    const { promise, resolve: resolveScrape } = deferred<unknown>();
-    apiMocks.scrapeProfile.mockReturnValue(promise);
-
     await submitUsername('https://letterboxd.com/alice/');
 
-    await waitFor(() => {
-      expect(screen.getByTestId('scrape-story-wait')).toBeInTheDocument();
-    });
-    expect(screen.getByText('@alice')).toBeInTheDocument();
-    expect(screen.queryByText('@bob')).not.toBeInTheDocument();
-
+    await waitFor(() => expect(routerMocks.push).toHaveBeenCalledWith('/en/year?u=alice'));
     expect(sessionStorage.getItem('username')).toBe('bob');
-
-    await act(async () => {
-      resolveScrape({
-        status: 'success',
-        stats: { scraped_username: 'alice', total_films: 12 },
-      });
-      await Promise.resolve();
-    });
-
-    await waitFor(() => expect(routerMocks.push).toHaveBeenCalledWith('/en/story?u=alice'));
-    expect(sessionStorage.getItem('username')).toBe('alice');
-  });
-
-  it('suppresses late stats and navigation when scrape is cancelled', async () => {
-    const { promise, resolve: resolveScrape } = deferred<unknown>();
-    let signal: AbortSignal | undefined;
-    apiMocks.scrapeProfile.mockImplementation((_u: string, _p: string, s?: AbortSignal) => {
-      signal = s;
-      return promise;
-    });
-
-    const { user } = await submitUsername('alice');
-
-    await waitFor(() => expect(screen.getByTestId('scrape-story-wait')).toBeInTheDocument());
-    expect(signal?.aborted).toBe(false);
-
-    await user.click(screen.getByRole('button', { name: /cancel/i }));
-    expect(signal?.aborted).toBe(true);
     expect(screen.queryByTestId('scrape-story-wait')).not.toBeInTheDocument();
-    expect(document.querySelector('input[name="username"]')).toBeInTheDocument();
-
-    await act(async () => {
-      resolveScrape({
-        status: 'success',
-        stats: { scraped_username: 'alice', total_films: 12 },
-      });
-      await Promise.resolve();
-    });
-
-    expect(routerMocks.push).not.toHaveBeenCalled();
-    expect(sessionStorage.getItem('letterboxdStats')).toBeNull();
   });
 
-  it('rejects returned username that does not match requested username', async () => {
-    apiMocks.scrapeProfile.mockResolvedValue({
-      status: 'success',
-      stats: {
-        scraped_username: 'eve',
-        total_films: 12,
-      },
-    });
-
-    await submitUsername('alice');
-
-    await waitFor(() => {
-      expect(screen.getByText(/Username mismatch/i)).toBeInTheDocument();
-    });
+  it('stays on the form when the username is invalid', async () => {
+    const user = userEvent.setup();
+    render(<I18nProvider locale="en"><LetterboxdLanding showUsernameScrape /></I18nProvider>);
+    const input = document.querySelector('input[name="username"]') as HTMLInputElement;
+    await user.type(input, 'not valid!');
+    await user.click(screen.getByRole('button', { name: /Wrap my year/i }));
 
     expect(routerMocks.push).not.toHaveBeenCalled();
-    expect(sessionStorage.getItem('letterboxdStats')).toBeNull();
-    expect(document.querySelector('input[name="username"]')).toBeInTheDocument();
-  });
-
-  it('displays localized error banner when scrape fails with known error', async () => {
-    const error = new Error('Letterboxd returned 404');
-    (error as Error & { code?: string }).code = 'user_not_found';
-    apiMocks.scrapeProfile.mockRejectedValue(error);
-
-    await submitUsername('nonexistent_user');
-
-    await waitFor(() => {
-      expect(screen.getByText(/Profile not found/i)).toBeInTheDocument();
-    });
-
-    expect(screen.queryByTestId('scrape-story-wait')).not.toBeInTheDocument();
-    expect(routerMocks.push).not.toHaveBeenCalled();
-    expect(sessionStorage.getItem('letterboxdStats')).toBeNull();
-  });
-
-  it('does not open story on intermediate trace events without final result', async () => {
-    const { promise, resolve: resolveScrape } = deferred<unknown>();
-    let reportProgress!: (progress: { trace_events: { stage: string }[] }) => void;
-    apiMocks.scrapeProfile.mockImplementation(
-      (_u: string, _p: string, _s?: AbortSignal, onProgress?: (p: { trace_events: { stage: string }[] }) => void) => {
-        reportProgress = onProgress!;
-        return promise;
-      },
-    );
-
-    await submitUsername('alice');
-    await waitFor(() => expect(screen.getByTestId('scrape-story-wait')).toBeInTheDocument());
-
-    await act(async () => {
-      reportProgress({ trace_events: [{ stage: 'analysis_done' }, { stage: 'postback_started' }] });
-      await Promise.resolve();
-    });
-
-    expect(routerMocks.push).not.toHaveBeenCalled();
-    expect(sessionStorage.getItem('letterboxdStats')).toBeNull();
-
-    await act(async () => {
-      resolveScrape({
-        status: 'success',
-        stats: { scraped_username: 'alice', total_films: 12 },
-      });
-      await Promise.resolve();
-    });
-
-    await waitFor(() => expect(routerMocks.push).toHaveBeenCalledWith('/en/story?u=alice'));
-    expect(sessionStorage.getItem('letterboxdStats')).not.toBeNull();
+    expect(screen.getByText(/lowercase letters/i)).toBeInTheDocument();
   });
 
   it('persists the analysis and user session without a stored consent decision', async () => {
@@ -397,26 +258,6 @@ describe('LetterboxdLanding persistence', () => {
   it('keeps Letterboxd Wrapped 2026 as the page heading', () => {
     render(<I18nProvider locale="en"><LetterboxdLanding /></I18nProvider>);
     expect(screen.getByRole('heading', { level: 1, name: 'Letterboxd Wrapped 2026' })).toBeInTheDocument();
-  });
-
-  it('sends a blocked scrape to ZIP upload without a retry loop', async () => {
-    const error = new Error('Letterboxd is blocking automated access to this profile.');
-    (error as Error & { code?: string }).code = 'scrape_blocked';
-    apiMocks.scrapeProfile.mockRejectedValue(error);
-    const scrollIntoView = vi.fn();
-    Element.prototype.scrollIntoView = scrollIntoView;
-
-    await submitUsername('alice');
-
-    await waitFor(() => {
-      expect(screen.getByText(/Letterboxd access blocked/i)).toBeInTheDocument();
-    });
-    expect(screen.getByRole('button', { name: /upload export zip/i })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /try again/i })).not.toBeInTheDocument();
-    expect(screen.queryByTestId('scrape-story-wait')).not.toBeInTheDocument();
-    expect(apiMocks.scrapeProfile).toHaveBeenCalledTimes(1);
-    expect(document.getElementById('upload-zone-input')).toBeTruthy();
-    expect(scrollIntoView).toHaveBeenCalled();
   });
 
   it('renders the FAQ section with all six questions from the catalog', () => {

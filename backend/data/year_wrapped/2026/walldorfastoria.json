@@ -1,0 +1,801 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "walldorfastoria",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 1311,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 72
+    }
+  ],
+  "page_count": 2,
+  "stats": {
+    "entry_count": 72,
+    "unique_films": 71,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 72,
+    "average_rating": 2.41,
+    "busiest_month": "2026-01",
+    "first_watch": "2026-01-12",
+    "last_watch": "2026-11-24",
+    "top_rated": [
+      {
+        "title": "BABA",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-08-29",
+        "film_url": "https://letterboxd.com/film/baba-2026/",
+        "poster_url": null
+      },
+      {
+        "title": "Boğaziçi Bizimdir",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-03-17",
+        "film_url": "https://letterboxd.com/film/bogazici-bizimdir/",
+        "poster_url": null
+      },
+      {
+        "title": "Bütün Salakları Öldürmeliyiz",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-07-29",
+        "film_url": "https://letterboxd.com/film/butun-salaklar-oldurmeliyiz/",
+        "poster_url": null
+      },
+      {
+        "title": "Elleri Var Özgürlüğün",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-08-09",
+        "film_url": "https://letterboxd.com/film/elleri-var-ozgurlugun/",
+        "poster_url": null
+      },
+      {
+        "title": "Hoş geldin, Hoşça kal",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-08-29",
+        "film_url": "https://letterboxd.com/film/hos-geldin-hosca-kal/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "Yaşamaya Mecbursun",
+      "release_year": null,
+      "watch_date": "2026-11-24",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/yasamaya-mecbursun/",
+      "slug": "yasamaya-mecbursun",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/yasamaya-mecbursun/"
+    },
+    {
+      "title": "Black God, White Devil",
+      "release_year": null,
+      "watch_date": "2026-11-18",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/black-god-white-devil/",
+      "slug": "black-god-white-devil",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/black-god-white-devil/1/"
+    },
+    {
+      "title": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb",
+      "release_year": null,
+      "watch_date": "2026-11-15",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dr-strangelove-or-how-i-learned-to-stop-worrying-and-love-the-bomb/",
+      "slug": "dr-strangelove-or-how-i-learned-to-stop-worrying-and-love-the-bomb",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/dr-strangelove-or-how-i-learned-to-stop-worrying-and-love-the-bomb/"
+    },
+    {
+      "title": "Umberto D.",
+      "release_year": null,
+      "watch_date": "2026-10-30",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/umberto-d/",
+      "slug": "umberto-d",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/umberto-d/"
+    },
+    {
+      "title": "İçeride Biri Var",
+      "release_year": null,
+      "watch_date": "2026-09-16",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/iceride-biri-var/",
+      "slug": "iceride-biri-var",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/iceride-biri-var/"
+    },
+    {
+      "title": "The Collection",
+      "release_year": null,
+      "watch_date": "2026-09-04",
+      "rating": 1.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-collection/",
+      "slug": "the-collection",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/the-collection/"
+    },
+    {
+      "title": "Backrooms",
+      "release_year": null,
+      "watch_date": "2026-09-04",
+      "rating": 0.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/backrooms-2026/",
+      "slug": "backrooms-2026",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/backrooms-2026/"
+    },
+    {
+      "title": "Oxygen",
+      "release_year": null,
+      "watch_date": "2026-09-03",
+      "rating": 0.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/oxygen-2021/",
+      "slug": "oxygen-2021",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/oxygen-2021/"
+    },
+    {
+      "title": "Rupture",
+      "release_year": null,
+      "watch_date": "2026-09-03",
+      "rating": 0.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/rupture-2016/",
+      "slug": "rupture-2016",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/rupture-2016/"
+    },
+    {
+      "title": "İstatistikler",
+      "release_year": null,
+      "watch_date": "2026-08-29",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/istatistikler/",
+      "slug": "istatistikler",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/istatistikler/"
+    },
+    {
+      "title": "Yoklama",
+      "release_year": null,
+      "watch_date": "2026-08-29",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/yoklama/",
+      "slug": "yoklama",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/yoklama/"
+    },
+    {
+      "title": "BABA",
+      "release_year": null,
+      "watch_date": "2026-08-29",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/baba-2026/",
+      "slug": "baba-2026",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/baba-2026/"
+    },
+    {
+      "title": "Hoş geldin, Hoşça kal",
+      "release_year": null,
+      "watch_date": "2026-08-29",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hos-geldin-hosca-kal/",
+      "slug": "hos-geldin-hosca-kal",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/hos-geldin-hosca-kal/"
+    },
+    {
+      "title": "Yandakiler",
+      "release_year": null,
+      "watch_date": "2026-08-29",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/yandakiler/",
+      "slug": "yandakiler",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/yandakiler/"
+    },
+    {
+      "title": "Ay Lav Yu Tuu",
+      "release_year": null,
+      "watch_date": "2026-08-24",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/ay-lav-yu-tuu/",
+      "slug": "ay-lav-yu-tuu",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/ay-lav-yu-tuu/"
+    },
+    {
+      "title": "Ay Lav Yu",
+      "release_year": null,
+      "watch_date": "2026-08-24",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/ay-lav-yu/",
+      "slug": "ay-lav-yu",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/ay-lav-yu/"
+    },
+    {
+      "title": "Paradise",
+      "release_year": null,
+      "watch_date": "2026-08-23",
+      "rating": 0.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/paradise-2023-1/",
+      "slug": "paradise-2023-1",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/paradise-2023-1/"
+    },
+    {
+      "title": "Lord of War",
+      "release_year": null,
+      "watch_date": "2026-08-23",
+      "rating": 1.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/lord-of-war/",
+      "slug": "lord-of-war",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/lord-of-war/"
+    },
+    {
+      "title": "Going in Style",
+      "release_year": null,
+      "watch_date": "2026-08-23",
+      "rating": 1.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/going-in-style-2017/",
+      "slug": "going-in-style-2017",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/going-in-style-2017/"
+    },
+    {
+      "title": "Pravda",
+      "release_year": null,
+      "watch_date": "2026-08-23",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/pravda/",
+      "slug": "pravda",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/pravda/"
+    },
+    {
+      "title": "The Autopsy",
+      "release_year": null,
+      "watch_date": "2026-08-22",
+      "rating": 0.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-autopsy-2022/",
+      "slug": "the-autopsy-2022",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/the-autopsy-2022/"
+    },
+    {
+      "title": "Skins",
+      "release_year": null,
+      "watch_date": "2026-08-22",
+      "rating": 0.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/skins-2017/",
+      "slug": "skins-2017",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/skins-2017/"
+    },
+    {
+      "title": "The Fly",
+      "release_year": null,
+      "watch_date": "2026-08-22",
+      "rating": 1.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-fly-1986/",
+      "slug": "the-fly-1986",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/the-fly-1986/"
+    },
+    {
+      "title": "Send Help",
+      "release_year": null,
+      "watch_date": "2026-08-22",
+      "rating": 0.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/send-help/",
+      "slug": "send-help",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/send-help/"
+    },
+    {
+      "title": "Fire in the Sky",
+      "release_year": null,
+      "watch_date": "2026-08-22",
+      "rating": 0.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/fire-in-the-sky/",
+      "slug": "fire-in-the-sky",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/fire-in-the-sky/"
+    },
+    {
+      "title": "Funny Games",
+      "release_year": null,
+      "watch_date": "2026-08-22",
+      "rating": 0.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/funny-games/",
+      "slug": "funny-games",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/funny-games/"
+    },
+    {
+      "title": "The Odyssey",
+      "release_year": null,
+      "watch_date": "2026-08-22",
+      "rating": 0.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+      "slug": "the-odyssey-2026",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/the-odyssey-2026/"
+    },
+    {
+      "title": "Sympathy for the Devil",
+      "release_year": null,
+      "watch_date": "2026-08-22",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sympathy-for-the-devil/",
+      "slug": "sympathy-for-the-devil",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/sympathy-for-the-devil/"
+    },
+    {
+      "title": "Elleri Var Özgürlüğün",
+      "release_year": null,
+      "watch_date": "2026-08-09",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/elleri-var-ozgurlugun/",
+      "slug": "elleri-var-ozgurlugun",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/elleri-var-ozgurlugun/"
+    },
+    {
+      "title": "Bütün Salakları Öldürmeliyiz",
+      "release_year": null,
+      "watch_date": "2026-07-29",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/butun-salaklar-oldurmeliyiz/",
+      "slug": "butun-salaklar-oldurmeliyiz",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/butun-salaklar-oldurmeliyiz/"
+    },
+    {
+      "title": "Soyut Padişah",
+      "release_year": null,
+      "watch_date": "2026-06-27",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/soyut-padisah/",
+      "slug": "soyut-padisah",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/soyut-padisah/"
+    },
+    {
+      "title": "Godot Go Home",
+      "release_year": null,
+      "watch_date": "2026-06-08",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/godot-go-home/",
+      "slug": "godot-go-home",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/godot-go-home/"
+    },
+    {
+      "title": "Köhne Bizans Operası",
+      "release_year": null,
+      "watch_date": "2026-06-06",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/kohne-bizans-operas/",
+      "slug": "kohne-bizans-operas",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/kohne-bizans-operas/"
+    },
+    {
+      "title": "Parasız Yaşamak Pahalı",
+      "release_year": null,
+      "watch_date": "2026-05-27",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/parasz-yasamak-pahal/",
+      "slug": "parasz-yasamak-pahal",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/parasz-yasamak-pahal/"
+    },
+    {
+      "title": "Trouble on Wheels",
+      "release_year": null,
+      "watch_date": "2026-05-25",
+      "rating": 1.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/trouble-on-wheels/",
+      "slug": "trouble-on-wheels",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/trouble-on-wheels/"
+    },
+    {
+      "title": "Aptallara Güzel Gelen Televizyon Dizileri",
+      "release_year": null,
+      "watch_date": "2026-05-25",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/aptallara-guzel-gelen-televizyon-dizileri/",
+      "slug": "aptallara-guzel-gelen-televizyon-dizileri",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/aptallara-guzel-gelen-televizyon-dizileri/"
+    },
+    {
+      "title": "Haldun Taner Kabare",
+      "release_year": null,
+      "watch_date": "2026-05-22",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/haldun-taner-kabare/",
+      "slug": "haldun-taner-kabare",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/haldun-taner-kabare/"
+    },
+    {
+      "title": "Superhero Corner Store, Is Against Supermarkets",
+      "release_year": null,
+      "watch_date": "2026-05-20",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/superhero-corner-store-is-against-supermarkets/",
+      "slug": "superhero-corner-store-is-against-supermarkets",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/superhero-corner-store-is-against-supermarkets/"
+    },
+    {
+      "title": "Three Penny Opera",
+      "release_year": null,
+      "watch_date": "2026-05-20",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/three-penny-opera/",
+      "slug": "three-penny-opera",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/three-penny-opera/"
+    },
+    {
+      "title": "Sahibinden Satılık Birinci El Ortaoyunu",
+      "release_year": null,
+      "watch_date": "2026-05-20",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sahibinden-satlk-birinci-el-ortaoyunu/",
+      "slug": "sahibinden-satlk-birinci-el-ortaoyunu",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/sahibinden-satlk-birinci-el-ortaoyunu/"
+    },
+    {
+      "title": "Koş Yoldaş! Arkanda Eski Dünya Var",
+      "release_year": null,
+      "watch_date": "2026-05-03",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/kos-yoldas-arkanda-eski-dunya-var/",
+      "slug": "kos-yoldas-arkanda-eski-dunya-var",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/kos-yoldas-arkanda-eski-dunya-var/1/"
+    },
+    {
+      "title": "İstanbul'u Satıyorum",
+      "release_year": null,
+      "watch_date": "2026-04-02",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/istanbulu-satyorum/",
+      "slug": "istanbulu-satyorum",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/istanbulu-satyorum/"
+    },
+    {
+      "title": "Çok Tuhaf Soruşturma",
+      "release_year": null,
+      "watch_date": "2026-03-30",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/cok-tuhaf-sorusturma/",
+      "slug": "cok-tuhaf-sorusturma",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/cok-tuhaf-sorusturma/"
+    },
+    {
+      "title": "Felek Bir Gün Salakken",
+      "release_year": null,
+      "watch_date": "2026-03-30",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/felek-bir-gun-salakken/",
+      "slug": "felek-bir-gun-salakken",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/felek-bir-gun-salakken/"
+    },
+    {
+      "title": "Seyircili Seyir Defteri",
+      "release_year": null,
+      "watch_date": "2026-03-20",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/seyircili-seyir-defteri/",
+      "slug": "seyircili-seyir-defteri",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/seyircili-seyir-defteri/"
+    },
+    {
+      "title": "Boğaziçi Bizimdir",
+      "release_year": null,
+      "watch_date": "2026-03-17",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/bogazici-bizimdir/",
+      "slug": "bogazici-bizimdir",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/bogazici-bizimdir/1/"
+    },
+    {
+      "title": "Boğaziçi Bizimdir",
+      "release_year": null,
+      "watch_date": "2026-03-17",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/bogazici-bizimdir/",
+      "slug": "bogazici-bizimdir",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/bogazici-bizimdir/"
+    },
+    {
+      "title": "Whistle If You Come Back",
+      "release_year": null,
+      "watch_date": "2026-03-17",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/whistle-if-you-come-back/",
+      "slug": "whistle-if-you-come-back",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/whistle-if-you-come-back/"
+    },
+    {
+      "title": "Salvation",
+      "release_year": null,
+      "watch_date": "2026-03-14",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/salvation-2026/",
+      "slug": "salvation-2026",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/salvation-2026/"
+    },
+    {
+      "title": "Ulysses' Gaze",
+      "release_year": null,
+      "watch_date": "2026-01-26",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/ulysses-gaze/",
+      "slug": "ulysses-gaze",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/ulysses-gaze/"
+    },
+    {
+      "title": "Turn Me On",
+      "release_year": null,
+      "watch_date": "2026-01-26",
+      "rating": 0.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/turn-me-on-2024/",
+      "slug": "turn-me-on-2024",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/turn-me-on-2024/"
+    },
+    {
+      "title": "Lightyear",
+      "release_year": null,
+      "watch_date": "2026-01-26",
+      "rating": 0.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/lightyear-2022/",
+      "slug": "lightyear-2022",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/lightyear-2022/"
+    },
+    {
+      "title": "Mr. Popper's Penguins",
+      "release_year": null,
+      "watch_date": "2026-01-23",
+      "rating": 0.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/mr-poppers-penguins/",
+      "slug": "mr-poppers-penguins",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/mr-poppers-penguins/"
+    },
+    {
+      "title": "Nostalgia",
+      "release_year": null,
+      "watch_date": "2026-01-22",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/nostalgia-1983/",
+      "slug": "nostalgia-1983",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/nostalgia-1983/1/"
+    },
+    {
+      "title": "Bir Baba Hindu",
+      "release_year": null,
+      "watch_date": "2026-01-22",
+      "rating": 0.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/bir-baba-hindu/",
+      "slug": "bir-baba-hindu",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/bir-baba-hindu/"
+    },
+    {
+      "title": "Scott Pilgrim vs. the World",
+      "release_year": null,
+      "watch_date": "2026-01-21",
+      "rating": 0.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/scott-pilgrim-vs-the-world/",
+      "slug": "scott-pilgrim-vs-the-world",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/scott-pilgrim-vs-the-world/"
+    },
+    {
+      "title": "22 Jump Street",
+      "release_year": null,
+      "watch_date": "2026-01-21",
+      "rating": 0.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/22-jump-street/",
+      "slug": "22-jump-street",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/22-jump-street/"
+    },
+    {
+      "title": "21 Jump Street",
+      "release_year": null,
+      "watch_date": "2026-01-21",
+      "rating": 0.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/21-jump-street/",
+      "slug": "21-jump-street",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/21-jump-street/"
+    },
+    {
+      "title": "Police Story",
+      "release_year": null,
+      "watch_date": "2026-01-21",
+      "rating": 0.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/police-story/",
+      "slug": "police-story",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/police-story/"
+    },
+    {
+      "title": "Dangerous Animals",
+      "release_year": null,
+      "watch_date": "2026-01-21",
+      "rating": 0.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dangerous-animals/",
+      "slug": "dangerous-animals",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/dangerous-animals/"
+    },
+    {
+      "title": "Eternity",
+      "release_year": null,
+      "watch_date": "2026-01-19",
+      "rating": 0.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/eternity-2025-1/",
+      "slug": "eternity-2025-1",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/eternity-2025-1/"
+    },
+    {
+      "title": "Whose Is This Song?",
+      "release_year": null,
+      "watch_date": "2026-01-19",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/whose-is-this-song/",
+      "slug": "whose-is-this-song",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/whose-is-this-song/"
+    },
+    {
+      "title": "Family Switch",
+      "release_year": null,
+      "watch_date": "2026-01-19",
+      "rating": 0.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/family-switch/",
+      "slug": "family-switch",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/family-switch/"
+    },
+    {
+      "title": "A Cure for Wellness",
+      "release_year": null,
+      "watch_date": "2026-01-19",
+      "rating": 0.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/a-cure-for-wellness/",
+      "slug": "a-cure-for-wellness",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/a-cure-for-wellness/"
+    },
+    {
+      "title": "Margaux",
+      "release_year": null,
+      "watch_date": "2026-01-19",
+      "rating": 0.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/margaux-2022/",
+      "slug": "margaux-2022",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/margaux-2022/"
+    },
+    {
+      "title": "İçimdeki İnsan",
+      "release_year": null,
+      "watch_date": "2026-01-18",
+      "rating": 0.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/icimdeki-insan/",
+      "slug": "icimdeki-insan",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/icimdeki-insan/"
+    },
+    {
+      "title": "Big Stan",
+      "release_year": null,
+      "watch_date": "2026-01-18",
+      "rating": 0.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/big-stan/",
+      "slug": "big-stan",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/big-stan/"
+    },
+    {
+      "title": "The Playroom",
+      "release_year": null,
+      "watch_date": "2026-01-18",
+      "rating": 0.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-playroom-2024/",
+      "slug": "the-playroom-2024",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/the-playroom-2024/"
+    },
+    {
+      "title": "Sleeping Beauty",
+      "release_year": null,
+      "watch_date": "2026-01-17",
+      "rating": 0.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sleeping-beauty-2011/",
+      "slug": "sleeping-beauty-2011",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/sleeping-beauty-2011/"
+    },
+    {
+      "title": "The Bandit",
+      "release_year": null,
+      "watch_date": "2026-01-17",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-bandit/",
+      "slug": "the-bandit",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/the-bandit/"
+    },
+    {
+      "title": "Splice",
+      "release_year": null,
+      "watch_date": "2026-01-17",
+      "rating": 0.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/splice/",
+      "slug": "splice",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/splice/"
+    },
+    {
+      "title": "Camera Buff",
+      "release_year": null,
+      "watch_date": "2026-01-12",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/camera-buff/",
+      "slug": "camera-buff",
+      "viewing_url": "https://letterboxd.com/walldorfastoria/film/camera-buff/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 72,
+    "oldest_watch": "2026-01-12",
+    "newest_watch": "2026-11-24",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

@@ -1,0 +1,441 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "leavebeforeiwu",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 825,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 36
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 36,
+    "unique_films": 36,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 36,
+    "average_rating": 3.62,
+    "busiest_month": "2026-01",
+    "first_watch": "2026-01-03",
+    "last_watch": "2026-11-28",
+    "top_rated": [
+      {
+        "title": "Call Me by Your Name",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-01-12",
+        "film_url": "https://letterboxd.com/film/call-me-by-your-name/",
+        "poster_url": null
+      },
+      {
+        "title": "Girl, Interrupted",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-08-26",
+        "film_url": "https://letterboxd.com/film/girl-interrupted/",
+        "poster_url": null
+      },
+      {
+        "title": "In the Family",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-06-20",
+        "film_url": "https://letterboxd.com/film/in-the-family-2017/",
+        "poster_url": null
+      },
+      {
+        "title": "Kill Bill: Vol. 1",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-04-22",
+        "film_url": "https://letterboxd.com/film/kill-bill-vol-1/",
+        "poster_url": null
+      },
+      {
+        "title": "My Father and My Son",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-01-14",
+        "film_url": "https://letterboxd.com/film/my-father-and-my-son/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "The Hunger Games: Catching Fire",
+      "release_year": null,
+      "watch_date": "2026-11-28",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-hunger-games-catching-fire/",
+      "slug": "the-hunger-games-catching-fire",
+      "viewing_url": "https://letterboxd.com/leavebeforeiwu/film/the-hunger-games-catching-fire/"
+    },
+    {
+      "title": "Pulp Fiction",
+      "release_year": null,
+      "watch_date": "2026-10-25",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/pulp-fiction/",
+      "slug": "pulp-fiction",
+      "viewing_url": "https://letterboxd.com/leavebeforeiwu/film/pulp-fiction/"
+    },
+    {
+      "title": "Anatomy of a Fall",
+      "release_year": null,
+      "watch_date": "2026-10-22",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/anatomy-of-a-fall/",
+      "slug": "anatomy-of-a-fall",
+      "viewing_url": "https://letterboxd.com/leavebeforeiwu/film/anatomy-of-a-fall/"
+    },
+    {
+      "title": "Before I Fall",
+      "release_year": null,
+      "watch_date": "2026-10-08",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/before-i-fall/",
+      "slug": "before-i-fall",
+      "viewing_url": "https://letterboxd.com/leavebeforeiwu/film/before-i-fall/"
+    },
+    {
+      "title": "Bergen",
+      "release_year": null,
+      "watch_date": "2026-10-03",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/bergen-2022/",
+      "slug": "bergen-2022",
+      "viewing_url": "https://letterboxd.com/leavebeforeiwu/film/bergen-2022/"
+    },
+    {
+      "title": "The Prestige",
+      "release_year": null,
+      "watch_date": "2026-08-30",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-prestige/",
+      "slug": "the-prestige",
+      "viewing_url": "https://letterboxd.com/leavebeforeiwu/film/the-prestige/"
+    },
+    {
+      "title": "Girl, Interrupted",
+      "release_year": null,
+      "watch_date": "2026-08-26",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/girl-interrupted/",
+      "slug": "girl-interrupted",
+      "viewing_url": "https://letterboxd.com/leavebeforeiwu/film/girl-interrupted/"
+    },
+    {
+      "title": "Suicide Squad",
+      "release_year": null,
+      "watch_date": "2026-07-23",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/suicide-squad-2016/",
+      "slug": "suicide-squad-2016",
+      "viewing_url": "https://letterboxd.com/leavebeforeiwu/film/suicide-squad-2016/"
+    },
+    {
+      "title": "Obsession",
+      "release_year": null,
+      "watch_date": "2026-07-16",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/obsession-2025/",
+      "slug": "obsession-2025",
+      "viewing_url": "https://letterboxd.com/leavebeforeiwu/film/obsession-2025/"
+    },
+    {
+      "title": "Legend",
+      "release_year": null,
+      "watch_date": "2026-07-12",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/legend-2015/",
+      "slug": "legend-2015",
+      "viewing_url": "https://letterboxd.com/leavebeforeiwu/film/legend-2015/"
+    },
+    {
+      "title": "To All the Boys I've Loved Before",
+      "release_year": null,
+      "watch_date": "2026-07-05",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/to-all-the-boys-ive-loved-before/",
+      "slug": "to-all-the-boys-ive-loved-before",
+      "viewing_url": "https://letterboxd.com/leavebeforeiwu/film/to-all-the-boys-ive-loved-before/"
+    },
+    {
+      "title": "In the Family",
+      "release_year": null,
+      "watch_date": "2026-06-20",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/in-the-family-2017/",
+      "slug": "in-the-family-2017",
+      "viewing_url": "https://letterboxd.com/leavebeforeiwu/film/in-the-family-2017/"
+    },
+    {
+      "title": "About Time",
+      "release_year": null,
+      "watch_date": "2026-06-20",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/about-time/",
+      "slug": "about-time",
+      "viewing_url": "https://letterboxd.com/leavebeforeiwu/film/about-time/"
+    },
+    {
+      "title": "The King",
+      "release_year": null,
+      "watch_date": "2026-06-15",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-king-2019/",
+      "slug": "the-king-2019",
+      "viewing_url": "https://letterboxd.com/leavebeforeiwu/film/the-king-2019/"
+    },
+    {
+      "title": "Backrooms",
+      "release_year": null,
+      "watch_date": "2026-06-14",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/backrooms-2026/",
+      "slug": "backrooms-2026",
+      "viewing_url": "https://letterboxd.com/leavebeforeiwu/film/backrooms-2026/"
+    },
+    {
+      "title": "Life Is Beautiful",
+      "release_year": null,
+      "watch_date": "2026-05-29",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/life-is-beautiful/",
+      "slug": "life-is-beautiful",
+      "viewing_url": "https://letterboxd.com/leavebeforeiwu/film/life-is-beautiful/"
+    },
+    {
+      "title": "A Small September Affair",
+      "release_year": null,
+      "watch_date": "2026-04-26",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/a-small-september-affair/",
+      "slug": "a-small-september-affair",
+      "viewing_url": "https://letterboxd.com/leavebeforeiwu/film/a-small-september-affair/"
+    },
+    {
+      "title": "The Substance",
+      "release_year": null,
+      "watch_date": "2026-04-24",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-substance/",
+      "slug": "the-substance",
+      "viewing_url": "https://letterboxd.com/leavebeforeiwu/film/the-substance/"
+    },
+    {
+      "title": "Kill Bill: Vol. 1",
+      "release_year": null,
+      "watch_date": "2026-04-22",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/kill-bill-vol-1/",
+      "slug": "kill-bill-vol-1",
+      "viewing_url": "https://letterboxd.com/leavebeforeiwu/film/kill-bill-vol-1/"
+    },
+    {
+      "title": "Waves",
+      "release_year": null,
+      "watch_date": "2026-04-21",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/waves-2019/",
+      "slug": "waves-2019",
+      "viewing_url": "https://letterboxd.com/leavebeforeiwu/film/waves-2019/"
+    },
+    {
+      "title": "Priscilla",
+      "release_year": null,
+      "watch_date": "2026-04-17",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/priscilla/",
+      "slug": "priscilla",
+      "viewing_url": "https://letterboxd.com/leavebeforeiwu/film/priscilla/"
+    },
+    {
+      "title": "Bones and All",
+      "release_year": null,
+      "watch_date": "2026-04-15",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/bones-and-all/",
+      "slug": "bones-and-all",
+      "viewing_url": "https://letterboxd.com/leavebeforeiwu/film/bones-and-all/"
+    },
+    {
+      "title": "A Woman Under the Influence",
+      "release_year": null,
+      "watch_date": "2026-04-15",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/a-woman-under-the-influence/",
+      "slug": "a-woman-under-the-influence",
+      "viewing_url": "https://letterboxd.com/leavebeforeiwu/film/a-woman-under-the-influence/"
+    },
+    {
+      "title": "Pompeii",
+      "release_year": null,
+      "watch_date": "2026-03-15",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/pompeii/",
+      "slug": "pompeii",
+      "viewing_url": "https://letterboxd.com/leavebeforeiwu/film/pompeii/"
+    },
+    {
+      "title": "Eyes Wide Shut",
+      "release_year": null,
+      "watch_date": "2026-03-11",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/eyes-wide-shut/",
+      "slug": "eyes-wide-shut",
+      "viewing_url": "https://letterboxd.com/leavebeforeiwu/film/eyes-wide-shut/"
+    },
+    {
+      "title": "(500) Days of Summer",
+      "release_year": null,
+      "watch_date": "2026-03-08",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/500-days-of-summer/",
+      "slug": "500-days-of-summer",
+      "viewing_url": "https://letterboxd.com/leavebeforeiwu/film/500-days-of-summer/"
+    },
+    {
+      "title": "Scream 7",
+      "release_year": null,
+      "watch_date": "2026-03-01",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/scream-7/",
+      "slug": "scream-7",
+      "viewing_url": "https://letterboxd.com/leavebeforeiwu/film/scream-7/1/"
+    },
+    {
+      "title": "The Notebook",
+      "release_year": null,
+      "watch_date": "2026-02-12",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-notebook/",
+      "slug": "the-notebook",
+      "viewing_url": "https://letterboxd.com/leavebeforeiwu/film/the-notebook/"
+    },
+    {
+      "title": "Good Time",
+      "release_year": null,
+      "watch_date": "2026-01-23",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/good-time/",
+      "slug": "good-time",
+      "viewing_url": "https://letterboxd.com/leavebeforeiwu/film/good-time/"
+    },
+    {
+      "title": "Stand by Me",
+      "release_year": null,
+      "watch_date": "2026-01-21",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/stand-by-me/",
+      "slug": "stand-by-me",
+      "viewing_url": "https://letterboxd.com/leavebeforeiwu/film/stand-by-me/"
+    },
+    {
+      "title": "My Father and My Son",
+      "release_year": null,
+      "watch_date": "2026-01-14",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/my-father-and-my-son/",
+      "slug": "my-father-and-my-son",
+      "viewing_url": "https://letterboxd.com/leavebeforeiwu/film/my-father-and-my-son/"
+    },
+    {
+      "title": "La Haine",
+      "release_year": null,
+      "watch_date": "2026-01-14",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/la-haine/",
+      "slug": "la-haine",
+      "viewing_url": "https://letterboxd.com/leavebeforeiwu/film/la-haine/"
+    },
+    {
+      "title": "Call Me by Your Name",
+      "release_year": null,
+      "watch_date": "2026-01-12",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/call-me-by-your-name/",
+      "slug": "call-me-by-your-name",
+      "viewing_url": "https://letterboxd.com/leavebeforeiwu/film/call-me-by-your-name/"
+    },
+    {
+      "title": "One Crazy Summer: A Look Back at Gravity Falls",
+      "release_year": null,
+      "watch_date": "2026-01-12",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/one-crazy-summer-a-look-back-at-gravity-falls/",
+      "slug": "one-crazy-summer-a-look-back-at-gravity-falls",
+      "viewing_url": "https://letterboxd.com/leavebeforeiwu/film/one-crazy-summer-a-look-back-at-gravity-falls/"
+    },
+    {
+      "title": "The Fall",
+      "release_year": null,
+      "watch_date": "2026-01-10",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-fall/",
+      "slug": "the-fall",
+      "viewing_url": "https://letterboxd.com/leavebeforeiwu/film/the-fall/"
+    },
+    {
+      "title": "Me Before You",
+      "release_year": null,
+      "watch_date": "2026-01-03",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/me-before-you/",
+      "slug": "me-before-you",
+      "viewing_url": "https://letterboxd.com/leavebeforeiwu/film/me-before-you/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 36,
+    "oldest_watch": "2026-01-03",
+    "newest_watch": "2026-11-28",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

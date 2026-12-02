@@ -1,0 +1,551 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "theberzerk",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 889,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 47
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 47,
+    "unique_films": 47,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 45,
+    "average_rating": 3.63,
+    "busiest_month": "2026-01",
+    "first_watch": "2026-01-02",
+    "last_watch": "2026-11-29",
+    "top_rated": [
+      {
+        "title": "Parasite",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-09-04",
+        "film_url": "https://letterboxd.com/film/parasite-2019/",
+        "poster_url": null
+      },
+      {
+        "title": "The Lord of the Rings: The Fellowship of the Ring",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-04-27",
+        "film_url": "https://letterboxd.com/film/the-lord-of-the-rings-the-fellowship-of-the-ring/",
+        "poster_url": null
+      },
+      {
+        "title": "About Time",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-03-25",
+        "film_url": "https://letterboxd.com/film/about-time/",
+        "poster_url": null
+      },
+      {
+        "title": "Decalogue I",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-01-14",
+        "film_url": "https://letterboxd.com/film/decalogue-i/",
+        "poster_url": null
+      },
+      {
+        "title": "Frances Ha",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-11-22",
+        "film_url": "https://letterboxd.com/film/frances-ha/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "The Funeral",
+      "release_year": null,
+      "watch_date": "2026-11-29",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-funeral-1996/",
+      "slug": "the-funeral-1996",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/the-funeral-1996/"
+    },
+    {
+      "title": "Frances Ha",
+      "release_year": null,
+      "watch_date": "2026-11-22",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/frances-ha/",
+      "slug": "frances-ha",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/frances-ha/"
+    },
+    {
+      "title": "Training Day",
+      "release_year": null,
+      "watch_date": "2026-11-20",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/training-day/",
+      "slug": "training-day",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/training-day/1/"
+    },
+    {
+      "title": "Wild Horse Nine",
+      "release_year": null,
+      "watch_date": "2026-11-14",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/wild-horse-nine/",
+      "slug": "wild-horse-nine",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/wild-horse-nine/"
+    },
+    {
+      "title": "Watchmen",
+      "release_year": null,
+      "watch_date": "2026-10-25",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/watchmen/",
+      "slug": "watchmen",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/watchmen/"
+    },
+    {
+      "title": "Head-On",
+      "release_year": null,
+      "watch_date": "2026-10-23",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/head-on-2004/",
+      "slug": "head-on-2004",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/head-on-2004/"
+    },
+    {
+      "title": "Lovelorn",
+      "release_year": null,
+      "watch_date": "2026-10-17",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/lovelorn/",
+      "slug": "lovelorn",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/lovelorn/"
+    },
+    {
+      "title": "Another Round",
+      "release_year": null,
+      "watch_date": "2026-10-16",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/another-round/",
+      "slug": "another-round",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/another-round/"
+    },
+    {
+      "title": "Operation Cicero",
+      "release_year": null,
+      "watch_date": "2026-10-04",
+      "rating": 1.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/operation-cicero/",
+      "slug": "operation-cicero",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/operation-cicero/"
+    },
+    {
+      "title": "The Insider",
+      "release_year": null,
+      "watch_date": "2026-09-22",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-insider/",
+      "slug": "the-insider",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/the-insider/"
+    },
+    {
+      "title": "F1",
+      "release_year": null,
+      "watch_date": "2026-09-19",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/f1/",
+      "slug": "f1",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/f1/"
+    },
+    {
+      "title": "In the Family",
+      "release_year": null,
+      "watch_date": "2026-09-13",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/in-the-family-2017/",
+      "slug": "in-the-family-2017",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/in-the-family-2017/"
+    },
+    {
+      "title": "Parasite",
+      "release_year": null,
+      "watch_date": "2026-09-04",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/parasite-2019/",
+      "slug": "parasite-2019",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/parasite-2019/1/"
+    },
+    {
+      "title": "Oslo, August 31st",
+      "release_year": null,
+      "watch_date": "2026-08-31",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/oslo-august-31st/",
+      "slug": "oslo-august-31st",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/oslo-august-31st/1/"
+    },
+    {
+      "title": "25th Hour",
+      "release_year": null,
+      "watch_date": "2026-08-22",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/25th-hour/",
+      "slug": "25th-hour",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/25th-hour/"
+    },
+    {
+      "title": "Miss Sloane",
+      "release_year": null,
+      "watch_date": "2026-08-21",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/miss-sloane/",
+      "slug": "miss-sloane",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/miss-sloane/"
+    },
+    {
+      "title": "Lemonade",
+      "release_year": null,
+      "watch_date": "2026-08-08",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/lemonade-2015-1/",
+      "slug": "lemonade-2015-1",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/lemonade-2015-1/"
+    },
+    {
+      "title": "Spider-Man: Brand New Day",
+      "release_year": null,
+      "watch_date": "2026-08-05",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/spider-man-brand-new-day/",
+      "slug": "spider-man-brand-new-day",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/spider-man-brand-new-day/"
+    },
+    {
+      "title": "Clue",
+      "release_year": null,
+      "watch_date": "2026-08-04",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/clue/",
+      "slug": "clue",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/clue/"
+    },
+    {
+      "title": "The Odyssey",
+      "release_year": null,
+      "watch_date": "2026-08-01",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
+      "slug": "the-odyssey-2026",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/the-odyssey-2026/"
+    },
+    {
+      "title": "The Return",
+      "release_year": null,
+      "watch_date": "2026-07-21",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-return-2024/",
+      "slug": "the-return-2024",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/the-return-2024/"
+    },
+    {
+      "title": "A Bronx Tale",
+      "release_year": null,
+      "watch_date": "2026-07-11",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/a-bronx-tale/",
+      "slug": "a-bronx-tale",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/a-bronx-tale/"
+    },
+    {
+      "title": "Enemy of the State",
+      "release_year": null,
+      "watch_date": "2026-07-08",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/enemy-of-the-state/",
+      "slug": "enemy-of-the-state",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/enemy-of-the-state/"
+    },
+    {
+      "title": "Decalogue II",
+      "release_year": null,
+      "watch_date": "2026-06-28",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/decalogue-ii/",
+      "slug": "decalogue-ii",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/decalogue-ii/"
+    },
+    {
+      "title": "Troy",
+      "release_year": null,
+      "watch_date": "2026-06-13",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/troy/",
+      "slug": "troy",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/troy/"
+    },
+    {
+      "title": "6 Underground",
+      "release_year": null,
+      "watch_date": "2026-06-12",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/6-underground/",
+      "slug": "6-underground",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/6-underground/"
+    },
+    {
+      "title": "Vivre Sa Vie",
+      "release_year": null,
+      "watch_date": "2026-06-05",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/vivre-sa-vie/",
+      "slug": "vivre-sa-vie",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/vivre-sa-vie/"
+    },
+    {
+      "title": "Blade Runner",
+      "release_year": null,
+      "watch_date": "2026-05-10",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/blade-runner/",
+      "slug": "blade-runner",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/blade-runner/1/"
+    },
+    {
+      "title": "The Lord of the Rings: The Fellowship of the Ring",
+      "release_year": null,
+      "watch_date": "2026-04-27",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-lord-of-the-rings-the-fellowship-of-the-ring/",
+      "slug": "the-lord-of-the-rings-the-fellowship-of-the-ring",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/the-lord-of-the-rings-the-fellowship-of-the-ring/"
+    },
+    {
+      "title": "The Hobbit: An Unexpected Journey",
+      "release_year": null,
+      "watch_date": "2026-04-21",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-hobbit-an-unexpected-journey/",
+      "slug": "the-hobbit-an-unexpected-journey",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/the-hobbit-an-unexpected-journey/"
+    },
+    {
+      "title": "A Most Violent Year",
+      "release_year": null,
+      "watch_date": "2026-04-11",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/a-most-violent-year/",
+      "slug": "a-most-violent-year",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/a-most-violent-year/"
+    },
+    {
+      "title": "Casino",
+      "release_year": null,
+      "watch_date": "2026-04-10",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/casino/",
+      "slug": "casino",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/casino/1/"
+    },
+    {
+      "title": "Decision to Leave",
+      "release_year": null,
+      "watch_date": "2026-03-29",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/decision-to-leave/",
+      "slug": "decision-to-leave",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/decision-to-leave/"
+    },
+    {
+      "title": "About Time",
+      "release_year": null,
+      "watch_date": "2026-03-25",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/about-time/",
+      "slug": "about-time",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/about-time/"
+    },
+    {
+      "title": "Don Juan DeMarco",
+      "release_year": null,
+      "watch_date": "2026-03-23",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/don-juan-demarco/",
+      "slug": "don-juan-demarco",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/don-juan-demarco/"
+    },
+    {
+      "title": "One Battle After Another",
+      "release_year": null,
+      "watch_date": "2026-02-22",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/one-battle-after-another/",
+      "slug": "one-battle-after-another",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/one-battle-after-another/"
+    },
+    {
+      "title": "Drug War",
+      "release_year": null,
+      "watch_date": "2026-02-06",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/drug-war/",
+      "slug": "drug-war",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/drug-war/"
+    },
+    {
+      "title": "Vizontele",
+      "release_year": null,
+      "watch_date": "2026-02-04",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/vizontele/",
+      "slug": "vizontele",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/vizontele/"
+    },
+    {
+      "title": "Gladiator II",
+      "release_year": null,
+      "watch_date": "2026-02-02",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/gladiator-ii/",
+      "slug": "gladiator-ii",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/gladiator-ii/"
+    },
+    {
+      "title": "Frankenstein",
+      "release_year": null,
+      "watch_date": "2026-01-30",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/frankenstein-2025/",
+      "slug": "frankenstein-2025",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/frankenstein-2025/"
+    },
+    {
+      "title": "High Fidelity",
+      "release_year": null,
+      "watch_date": "2026-01-25",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/high-fidelity/",
+      "slug": "high-fidelity",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/high-fidelity/"
+    },
+    {
+      "title": "Collateral",
+      "release_year": null,
+      "watch_date": "2026-01-24",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/collateral/",
+      "slug": "collateral",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/collateral/1/"
+    },
+    {
+      "title": "The Running Man",
+      "release_year": null,
+      "watch_date": "2026-01-23",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-running-man/",
+      "slug": "the-running-man",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/the-running-man/"
+    },
+    {
+      "title": "Taxi Driver",
+      "release_year": null,
+      "watch_date": "2026-01-16",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/taxi-driver/",
+      "slug": "taxi-driver",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/taxi-driver/"
+    },
+    {
+      "title": "Decalogue I",
+      "release_year": null,
+      "watch_date": "2026-01-14",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/decalogue-i/",
+      "slug": "decalogue-i",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/decalogue-i/"
+    },
+    {
+      "title": "CMXXIV",
+      "release_year": null,
+      "watch_date": "2026-01-11",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/cmxxiv/",
+      "slug": "cmxxiv",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/cmxxiv/"
+    },
+    {
+      "title": "Kaçak",
+      "release_year": null,
+      "watch_date": "2026-01-02",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/kacak/",
+      "slug": "kacak",
+      "viewing_url": "https://letterboxd.com/theberzerk/film/kacak/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 47,
+    "oldest_watch": "2026-01-02",
+    "newest_watch": "2026-11-29",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

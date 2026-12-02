@@ -1,0 +1,521 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "gulrielsara",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 660,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 44
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 44,
+    "unique_films": 44,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 42,
+    "average_rating": 3.38,
+    "busiest_month": "2026-05",
+    "first_watch": "2026-01-04",
+    "last_watch": "2026-08-17",
+    "top_rated": [
+      {
+        "title": "Cleopatra's Final Secret",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-08-12",
+        "film_url": "https://letterboxd.com/film/cleopatras-final-secret/",
+        "poster_url": null
+      },
+      {
+        "title": "She's the Man",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-01-15",
+        "film_url": "https://letterboxd.com/film/shes-the-man/",
+        "poster_url": null
+      },
+      {
+        "title": "Marty Supreme",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-02-10",
+        "film_url": "https://letterboxd.com/film/marty-supreme/",
+        "poster_url": null
+      },
+      {
+        "title": "Me Before You",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-01-08",
+        "film_url": "https://letterboxd.com/film/me-before-you/",
+        "poster_url": null
+      },
+      {
+        "title": "Monsters, Inc.",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-04-06",
+        "film_url": "https://letterboxd.com/film/monsters-inc/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "Buried Truth of the Maya",
+      "release_year": null,
+      "watch_date": "2026-08-17",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/buried-truth-of-the-maya/",
+      "slug": "buried-truth-of-the-maya",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/buried-truth-of-the-maya/"
+    },
+    {
+      "title": "Cleopatra's Final Secret",
+      "release_year": null,
+      "watch_date": "2026-08-12",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/cleopatras-final-secret/",
+      "slug": "cleopatras-final-secret",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/cleopatras-final-secret/"
+    },
+    {
+      "title": "Us",
+      "release_year": null,
+      "watch_date": "2026-08-05",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/us-2019/",
+      "slug": "us-2019",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/us-2019/"
+    },
+    {
+      "title": "Toy Story 5",
+      "release_year": null,
+      "watch_date": "2026-07-29",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/toy-story-5/",
+      "slug": "toy-story-5",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/toy-story-5/"
+    },
+    {
+      "title": "Near Dark",
+      "release_year": null,
+      "watch_date": "2026-07-24",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/near-dark/",
+      "slug": "near-dark",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/near-dark/"
+    },
+    {
+      "title": "Oculus",
+      "release_year": null,
+      "watch_date": "2026-07-22",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/oculus/",
+      "slug": "oculus",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/oculus/"
+    },
+    {
+      "title": "The Omen",
+      "release_year": null,
+      "watch_date": "2026-07-19",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-omen/",
+      "slug": "the-omen",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/the-omen/"
+    },
+    {
+      "title": "Creep",
+      "release_year": null,
+      "watch_date": "2026-07-14",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/creep-2014/",
+      "slug": "creep-2014",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/creep-2014/"
+    },
+    {
+      "title": "Ring",
+      "release_year": null,
+      "watch_date": "2026-07-12",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/ring-1998/",
+      "slug": "ring-1998",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/ring-1998/"
+    },
+    {
+      "title": "Skincare",
+      "release_year": null,
+      "watch_date": "2026-07-11",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/skincare-2024/",
+      "slug": "skincare-2024",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/skincare-2024/"
+    },
+    {
+      "title": "Kill List",
+      "release_year": null,
+      "watch_date": "2026-06-27",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/kill-list/",
+      "slug": "kill-list",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/kill-list/"
+    },
+    {
+      "title": "Zootopia",
+      "release_year": null,
+      "watch_date": "2026-06-26",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/zootopia/",
+      "slug": "zootopia",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/zootopia/"
+    },
+    {
+      "title": "Strange Darling",
+      "release_year": null,
+      "watch_date": "2026-06-23",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/strange-darling/",
+      "slug": "strange-darling",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/strange-darling/"
+    },
+    {
+      "title": "Identity",
+      "release_year": null,
+      "watch_date": "2026-06-20",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/identity/",
+      "slug": "identity",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/identity/"
+    },
+    {
+      "title": "Fargo",
+      "release_year": null,
+      "watch_date": "2026-06-18",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/fargo/",
+      "slug": "fargo",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/fargo/"
+    },
+    {
+      "title": "Red Rooms",
+      "release_year": null,
+      "watch_date": "2026-06-16",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/red-rooms/",
+      "slug": "red-rooms",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/red-rooms/"
+    },
+    {
+      "title": "Ghostland",
+      "release_year": null,
+      "watch_date": "2026-06-12",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/ghostland/",
+      "slug": "ghostland",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/ghostland/"
+    },
+    {
+      "title": "Isi & Ossi",
+      "release_year": null,
+      "watch_date": "2026-06-09",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/isi-ossi/",
+      "slug": "isi-ossi",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/isi-ossi/"
+    },
+    {
+      "title": "Waves",
+      "release_year": null,
+      "watch_date": "2026-06-05",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/waves-2019/",
+      "slug": "waves-2019",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/waves-2019/"
+    },
+    {
+      "title": "Confessions of a Shopaholic",
+      "release_year": null,
+      "watch_date": "2026-05-31",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/confessions-of-a-shopaholic/",
+      "slug": "confessions-of-a-shopaholic",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/confessions-of-a-shopaholic/"
+    },
+    {
+      "title": "The Ugly Stepsister",
+      "release_year": null,
+      "watch_date": "2026-05-29",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-ugly-stepsister/",
+      "slug": "the-ugly-stepsister",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/the-ugly-stepsister/"
+    },
+    {
+      "title": "Son Gece",
+      "release_year": null,
+      "watch_date": "2026-05-26",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/son-gece/",
+      "slug": "son-gece",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/son-gece/"
+    },
+    {
+      "title": "The Masked Gang: Cyprus",
+      "release_year": null,
+      "watch_date": "2026-05-24",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-masked-gang-cyprus/",
+      "slug": "the-masked-gang-cyprus",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/the-masked-gang-cyprus/"
+    },
+    {
+      "title": "The Masked Gang",
+      "release_year": null,
+      "watch_date": "2026-05-23",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-masked-gang/",
+      "slug": "the-masked-gang",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/the-masked-gang/"
+    },
+    {
+      "title": "Audition",
+      "release_year": null,
+      "watch_date": "2026-05-18",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/audition/",
+      "slug": "audition",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/audition/"
+    },
+    {
+      "title": "Eternity",
+      "release_year": null,
+      "watch_date": "2026-05-17",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/eternity-2025-1/",
+      "slug": "eternity-2025-1",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/eternity-2025-1/"
+    },
+    {
+      "title": "The Drama",
+      "release_year": null,
+      "watch_date": "2026-05-16",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-drama/",
+      "slug": "the-drama",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/the-drama/"
+    },
+    {
+      "title": "Love, Rosie",
+      "release_year": null,
+      "watch_date": "2026-05-05",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/love-rosie/",
+      "slug": "love-rosie",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/love-rosie/"
+    },
+    {
+      "title": "Monsters, Inc.",
+      "release_year": null,
+      "watch_date": "2026-04-06",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/monsters-inc/",
+      "slug": "monsters-inc",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/monsters-inc/"
+    },
+    {
+      "title": "Veronica",
+      "release_year": null,
+      "watch_date": "2026-03-30",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/veronica-2017-1/",
+      "slug": "veronica-2017-1",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/veronica-2017-1/"
+    },
+    {
+      "title": "Kolpaçino",
+      "release_year": null,
+      "watch_date": "2026-03-23",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/kolpacino/",
+      "slug": "kolpacino",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/kolpacino/2/"
+    },
+    {
+      "title": "Hamnet",
+      "release_year": null,
+      "watch_date": "2026-02-16",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hamnet/",
+      "slug": "hamnet",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/hamnet/"
+    },
+    {
+      "title": "The Addams Family 2",
+      "release_year": null,
+      "watch_date": "2026-02-11",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-addams-family-2/",
+      "slug": "the-addams-family-2",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/the-addams-family-2/"
+    },
+    {
+      "title": "Marty Supreme",
+      "release_year": null,
+      "watch_date": "2026-02-10",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/marty-supreme/",
+      "slug": "marty-supreme",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/marty-supreme/"
+    },
+    {
+      "title": "The Addams Family",
+      "release_year": null,
+      "watch_date": "2026-02-07",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-addams-family-2019/",
+      "slug": "the-addams-family-2019",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/the-addams-family-2019/"
+    },
+    {
+      "title": "Harry Potter and the Goblet of Fire",
+      "release_year": null,
+      "watch_date": "2026-02-01",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/harry-potter-and-the-goblet-of-fire/",
+      "slug": "harry-potter-and-the-goblet-of-fire",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/harry-potter-and-the-goblet-of-fire/"
+    },
+    {
+      "title": "Mr. & Mrs. Smith",
+      "release_year": null,
+      "watch_date": "2026-01-28",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/mr-mrs-smith-2005/",
+      "slug": "mr-mrs-smith-2005",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/mr-mrs-smith-2005/2/"
+    },
+    {
+      "title": "Harry Potter and the Prisoner of Azkaban",
+      "release_year": null,
+      "watch_date": "2026-01-27",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/harry-potter-and-the-prisoner-of-azkaban/",
+      "slug": "harry-potter-and-the-prisoner-of-azkaban",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/harry-potter-and-the-prisoner-of-azkaban/"
+    },
+    {
+      "title": "Harry Potter and the Chamber of Secrets",
+      "release_year": null,
+      "watch_date": "2026-01-23",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/harry-potter-and-the-chamber-of-secrets/",
+      "slug": "harry-potter-and-the-chamber-of-secrets",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/harry-potter-and-the-chamber-of-secrets/1/"
+    },
+    {
+      "title": "Harry Potter and the Philosopher's Stone",
+      "release_year": null,
+      "watch_date": "2026-01-22",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/harry-potter-and-the-philosophers-stone/",
+      "slug": "harry-potter-and-the-philosophers-stone",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/harry-potter-and-the-philosophers-stone/"
+    },
+    {
+      "title": "She's the Man",
+      "release_year": null,
+      "watch_date": "2026-01-15",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/shes-the-man/",
+      "slug": "shes-the-man",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/shes-the-man/"
+    },
+    {
+      "title": "Where Have You Gone, Girl?",
+      "release_year": null,
+      "watch_date": "2026-01-11",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/where-have-you-gone-girl/",
+      "slug": "where-have-you-gone-girl",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/where-have-you-gone-girl/"
+    },
+    {
+      "title": "Me Before You",
+      "release_year": null,
+      "watch_date": "2026-01-08",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/me-before-you/",
+      "slug": "me-before-you",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/me-before-you/"
+    },
+    {
+      "title": "Breathless",
+      "release_year": null,
+      "watch_date": "2026-01-04",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/breathless/",
+      "slug": "breathless",
+      "viewing_url": "https://letterboxd.com/gulrielsara/film/breathless/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 44,
+    "oldest_watch": "2026-01-04",
+    "newest_watch": "2026-08-17",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

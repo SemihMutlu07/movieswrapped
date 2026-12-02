@@ -1,0 +1,59 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "nathanpandit",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 601,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 1
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 1,
+    "unique_films": 1,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 1,
+    "average_rating": 4.5,
+    "busiest_month": "2026-01",
+    "first_watch": "2026-01-24",
+    "last_watch": "2026-01-24",
+    "top_rated": [
+      {
+        "title": "The Imitation Game",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-01-24",
+        "film_url": "https://letterboxd.com/film/the-imitation-game/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "The Imitation Game",
+      "release_year": null,
+      "watch_date": "2026-01-24",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-imitation-game/",
+      "slug": "the-imitation-game",
+      "viewing_url": "https://letterboxd.com/nathanpandit/film/the-imitation-game/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 1,
+    "oldest_watch": "2026-01-24",
+    "newest_watch": "2026-01-24",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

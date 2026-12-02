@@ -1,0 +1,191 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "n3hirn3hir",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 631,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 11
+    }
+  ],
+  "page_count": 1,
+  "stats": {
+    "entry_count": 11,
+    "unique_films": 11,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 11,
+    "average_rating": 3.32,
+    "busiest_month": "2026-02",
+    "first_watch": "2026-02-07",
+    "last_watch": "2026-11-07",
+    "top_rated": [
+      {
+        "title": "Sentimental Value",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-02-16",
+        "film_url": "https://letterboxd.com/film/sentimental-value-2025/",
+        "poster_url": null
+      },
+      {
+        "title": "Gentle Monster",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-10-13",
+        "film_url": "https://letterboxd.com/film/gentle-monster/",
+        "poster_url": null
+      },
+      {
+        "title": "Hamnet",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-02-07",
+        "film_url": "https://letterboxd.com/film/hamnet/",
+        "poster_url": null
+      },
+      {
+        "title": "Parachute",
+        "release_year": null,
+        "rating": 4.0,
+        "watch_date": "2026-07-16",
+        "film_url": "https://letterboxd.com/film/parachute-2023/",
+        "poster_url": null
+      },
+      {
+        "title": "Tony",
+        "release_year": null,
+        "rating": 3.5,
+        "watch_date": "2026-11-07",
+        "film_url": "https://letterboxd.com/film/tony-2026/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "Tony",
+      "release_year": null,
+      "watch_date": "2026-11-07",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/tony-2026/",
+      "slug": "tony-2026",
+      "viewing_url": "https://letterboxd.com/n3hirn3hir/film/tony-2026/"
+    },
+    {
+      "title": "Love of Your Life",
+      "release_year": null,
+      "watch_date": "2026-11-07",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/love-of-your-life/",
+      "slug": "love-of-your-life",
+      "viewing_url": "https://letterboxd.com/n3hirn3hir/film/love-of-your-life/"
+    },
+    {
+      "title": "Primetime",
+      "release_year": null,
+      "watch_date": "2026-11-07",
+      "rating": 1.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/primetime-2026/",
+      "slug": "primetime-2026",
+      "viewing_url": "https://letterboxd.com/n3hirn3hir/film/primetime-2026/"
+    },
+    {
+      "title": "Gentle Monster",
+      "release_year": null,
+      "watch_date": "2026-10-13",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/gentle-monster/",
+      "slug": "gentle-monster",
+      "viewing_url": "https://letterboxd.com/n3hirn3hir/film/gentle-monster/"
+    },
+    {
+      "title": "Parachute",
+      "release_year": null,
+      "watch_date": "2026-07-16",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/parachute-2023/",
+      "slug": "parachute-2023",
+      "viewing_url": "https://letterboxd.com/n3hirn3hir/film/parachute-2023/"
+    },
+    {
+      "title": "Punch-Drunk Love",
+      "release_year": null,
+      "watch_date": "2026-07-15",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/punch-drunk-love/",
+      "slug": "punch-drunk-love",
+      "viewing_url": "https://letterboxd.com/n3hirn3hir/film/punch-drunk-love/"
+    },
+    {
+      "title": "Michael",
+      "release_year": null,
+      "watch_date": "2026-05-13",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/michael-2026/",
+      "slug": "michael-2026",
+      "viewing_url": "https://letterboxd.com/n3hirn3hir/film/michael-2026/"
+    },
+    {
+      "title": "Fargo",
+      "release_year": null,
+      "watch_date": "2026-03-11",
+      "rating": 2.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/fargo/",
+      "slug": "fargo",
+      "viewing_url": "https://letterboxd.com/n3hirn3hir/film/fargo/"
+    },
+    {
+      "title": "Sentimental Value",
+      "release_year": null,
+      "watch_date": "2026-02-16",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sentimental-value-2025/",
+      "slug": "sentimental-value-2025",
+      "viewing_url": "https://letterboxd.com/n3hirn3hir/film/sentimental-value-2025/"
+    },
+    {
+      "title": "Mulholland Drive",
+      "release_year": null,
+      "watch_date": "2026-02-14",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/mulholland-drive/",
+      "slug": "mulholland-drive",
+      "viewing_url": "https://letterboxd.com/n3hirn3hir/film/mulholland-drive/"
+    },
+    {
+      "title": "Hamnet",
+      "release_year": null,
+      "watch_date": "2026-02-07",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hamnet/",
+      "slug": "hamnet",
+      "viewing_url": "https://letterboxd.com/n3hirn3hir/film/hamnet/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 11,
+    "oldest_watch": "2026-02-07",
+    "newest_watch": "2026-11-07",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}

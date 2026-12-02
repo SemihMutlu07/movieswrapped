@@ -1,0 +1,861 @@
+{
+  "ok": true,
+  "cached": false,
+  "username": "semihefendii",
+  "year": 2026,
+  "source": "diary_html",
+  "fetch_ms": 1330,
+  "fetcher": "curl_cffi:chrome131",
+  "pages": [
+    {
+      "page": 1,
+      "count": 78
+    }
+  ],
+  "page_count": 2,
+  "stats": {
+    "entry_count": 78,
+    "unique_films": 76,
+    "rewatch_known": false,
+    "rewatch_count": null,
+    "rated_count": 55,
+    "average_rating": 3.88,
+    "busiest_month": "2026-02",
+    "first_watch": "2026-01-10",
+    "last_watch": "2026-11-25",
+    "top_rated": [
+      {
+        "title": "Fatma of the Forest",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-02-14",
+        "film_url": "https://letterboxd.com/film/fatma-of-the-forest/",
+        "poster_url": null
+      },
+      {
+        "title": "The Fall",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-03-01",
+        "film_url": "https://letterboxd.com/film/the-fall/",
+        "poster_url": null
+      },
+      {
+        "title": "Whiplash",
+        "release_year": null,
+        "rating": 5.0,
+        "watch_date": "2026-05-06",
+        "film_url": "https://letterboxd.com/film/whiplash-2014/",
+        "poster_url": null
+      },
+      {
+        "title": "Dancer in the Dark",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-05-10",
+        "film_url": "https://letterboxd.com/film/dancer-in-the-dark/",
+        "poster_url": null
+      },
+      {
+        "title": "Dune: Part Two",
+        "release_year": null,
+        "rating": 4.5,
+        "watch_date": "2026-03-22",
+        "film_url": "https://letterboxd.com/film/dune-part-two/",
+        "poster_url": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "title": "You Can See Everything",
+      "release_year": null,
+      "watch_date": "2026-11-25",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/you-can-see-everything/",
+      "slug": "you-can-see-everything",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/you-can-see-everything/"
+    },
+    {
+      "title": "Wild Horse Nine",
+      "release_year": null,
+      "watch_date": "2026-11-18",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/wild-horse-nine/",
+      "slug": "wild-horse-nine",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/wild-horse-nine/"
+    },
+    {
+      "title": "Water Girl",
+      "release_year": null,
+      "watch_date": "2026-11-15",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/water-girl-2025/",
+      "slug": "water-girl-2025",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/water-girl-2025/"
+    },
+    {
+      "title": "Once Upon a Time in Cyberspace",
+      "release_year": null,
+      "watch_date": "2026-11-15",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/once-upon-a-time-in-cyberspace/",
+      "slug": "once-upon-a-time-in-cyberspace",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/once-upon-a-time-in-cyberspace/"
+    },
+    {
+      "title": "God Is Shy",
+      "release_year": null,
+      "watch_date": "2026-11-15",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/god-is-shy/",
+      "slug": "god-is-shy",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/god-is-shy/"
+    },
+    {
+      "title": "Distant Blue",
+      "release_year": null,
+      "watch_date": "2026-11-15",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/distant-blue/",
+      "slug": "distant-blue",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/distant-blue/"
+    },
+    {
+      "title": "Butterflies",
+      "release_year": null,
+      "watch_date": "2026-10-30",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/butterflies-2018/",
+      "slug": "butterflies-2018",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/butterflies-2018/"
+    },
+    {
+      "title": "A Man of His Time",
+      "release_year": null,
+      "watch_date": "2026-10-27",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/a-man-of-his-time/",
+      "slug": "a-man-of-his-time",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/a-man-of-his-time/"
+    },
+    {
+      "title": "NAZA",
+      "release_year": null,
+      "watch_date": "2026-10-25",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/naza/",
+      "slug": "naza",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/naza/"
+    },
+    {
+      "title": "Spider-Man: Brand New Day",
+      "release_year": null,
+      "watch_date": "2026-08-11",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/spider-man-brand-new-day/",
+      "slug": "spider-man-brand-new-day",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/spider-man-brand-new-day/"
+    },
+    {
+      "title": "Toy Story 5",
+      "release_year": null,
+      "watch_date": "2026-06-29",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/toy-story-5/",
+      "slug": "toy-story-5",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/toy-story-5/"
+    },
+    {
+      "title": "Coming Soon",
+      "release_year": null,
+      "watch_date": "2026-06-12",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/coming-soon-2014/",
+      "slug": "coming-soon-2014",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/coming-soon-2014/"
+    },
+    {
+      "title": "La Belle Époque",
+      "release_year": null,
+      "watch_date": "2026-05-10",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/la-belle-epoque-2019/",
+      "slug": "la-belle-epoque-2019",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/la-belle-epoque-2019/"
+    },
+    {
+      "title": "Head-On",
+      "release_year": null,
+      "watch_date": "2026-05-10",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/head-on-2004/",
+      "slug": "head-on-2004",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/head-on-2004/"
+    },
+    {
+      "title": "Dancer in the Dark",
+      "release_year": null,
+      "watch_date": "2026-05-10",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dancer-in-the-dark/",
+      "slug": "dancer-in-the-dark",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/dancer-in-the-dark/"
+    },
+    {
+      "title": "Whiplash",
+      "release_year": null,
+      "watch_date": "2026-05-06",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/whiplash-2014/",
+      "slug": "whiplash-2014",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/whiplash-2014/"
+    },
+    {
+      "title": "Soyut Dışavurumcu Bir Dostluğun Anatomisi Veyahut Yan Yana",
+      "release_year": null,
+      "watch_date": "2026-05-01",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/soyut-dsavurumcu-bir-dostlugun-anatomisi/",
+      "slug": "soyut-dsavurumcu-bir-dostlugun-anatomisi",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/soyut-dsavurumcu-bir-dostlugun-anatomisi/"
+    },
+    {
+      "title": "The Worst Person in the World",
+      "release_year": null,
+      "watch_date": "2026-04-30",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-worst-person-in-the-world/",
+      "slug": "the-worst-person-in-the-world",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/the-worst-person-in-the-world/1/"
+    },
+    {
+      "title": "About Schmidt",
+      "release_year": null,
+      "watch_date": "2026-04-29",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/about-schmidt/",
+      "slug": "about-schmidt",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/about-schmidt/2/"
+    },
+    {
+      "title": "Past Lives",
+      "release_year": null,
+      "watch_date": "2026-04-28",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/past-lives/",
+      "slug": "past-lives",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/past-lives/2/"
+    },
+    {
+      "title": "Aftersun",
+      "release_year": null,
+      "watch_date": "2026-04-17",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/aftersun/",
+      "slug": "aftersun",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/aftersun/"
+    },
+    {
+      "title": "American Fiction",
+      "release_year": null,
+      "watch_date": "2026-04-14",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/american-fiction/",
+      "slug": "american-fiction",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/american-fiction/"
+    },
+    {
+      "title": "The Fountain",
+      "release_year": null,
+      "watch_date": "2026-04-12",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-fountain/",
+      "slug": "the-fountain",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/the-fountain/"
+    },
+    {
+      "title": "Sound of Metal",
+      "release_year": null,
+      "watch_date": "2026-04-11",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sound-of-metal/",
+      "slug": "sound-of-metal",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/sound-of-metal/"
+    },
+    {
+      "title": "The Great Gatsby",
+      "release_year": null,
+      "watch_date": "2026-04-11",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-great-gatsby-2013/",
+      "slug": "the-great-gatsby-2013",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/the-great-gatsby-2013/"
+    },
+    {
+      "title": "My Father's Friend",
+      "release_year": null,
+      "watch_date": "2026-04-03",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/my-fathers-friend/",
+      "slug": "my-fathers-friend",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/my-fathers-friend/"
+    },
+    {
+      "title": "The Bandit",
+      "release_year": null,
+      "watch_date": "2026-03-30",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-bandit/",
+      "slug": "the-bandit",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/the-bandit/"
+    },
+    {
+      "title": "Rain Man",
+      "release_year": null,
+      "watch_date": "2026-03-29",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/rain-man/",
+      "slug": "rain-man",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/rain-man/"
+    },
+    {
+      "title": "My Father and My Son",
+      "release_year": null,
+      "watch_date": "2026-03-26",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/my-father-and-my-son/",
+      "slug": "my-father-and-my-son",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/my-father-and-my-son/1/"
+    },
+    {
+      "title": "The Hangover Part III",
+      "release_year": null,
+      "watch_date": "2026-03-24",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-hangover-part-iii/",
+      "slug": "the-hangover-part-iii",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/the-hangover-part-iii/"
+    },
+    {
+      "title": "The Hangover Part II",
+      "release_year": null,
+      "watch_date": "2026-03-23",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-hangover-part-ii/",
+      "slug": "the-hangover-part-ii",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/the-hangover-part-ii/"
+    },
+    {
+      "title": "The Hangover",
+      "release_year": null,
+      "watch_date": "2026-03-22",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-hangover/",
+      "slug": "the-hangover",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/the-hangover/"
+    },
+    {
+      "title": "Dune: Part Two",
+      "release_year": null,
+      "watch_date": "2026-03-22",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dune-part-two/",
+      "slug": "dune-part-two",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/dune-part-two/"
+    },
+    {
+      "title": "Dune",
+      "release_year": null,
+      "watch_date": "2026-03-22",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/dune-2021/",
+      "slug": "dune-2021",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/dune-2021/"
+    },
+    {
+      "title": "Kramer vs. Kramer",
+      "release_year": null,
+      "watch_date": "2026-03-20",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/kramer-vs-kramer/",
+      "slug": "kramer-vs-kramer",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/kramer-vs-kramer/"
+    },
+    {
+      "title": "Inglourious Basterds",
+      "release_year": null,
+      "watch_date": "2026-03-20",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/inglourious-basterds/",
+      "slug": "inglourious-basterds",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/inglourious-basterds/"
+    },
+    {
+      "title": "The Great Istanbul Depression",
+      "release_year": null,
+      "watch_date": "2026-03-16",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-great-istanbul-depression/",
+      "slug": "the-great-istanbul-depression",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/the-great-istanbul-depression/"
+    },
+    {
+      "title": "My Favourite Cake",
+      "release_year": null,
+      "watch_date": "2026-03-07",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/my-favourite-cake/",
+      "slug": "my-favourite-cake",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/my-favourite-cake/"
+    },
+    {
+      "title": "BELT",
+      "release_year": null,
+      "watch_date": "2026-03-04",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/belt/",
+      "slug": "belt",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/belt/"
+    },
+    {
+      "title": "A Freedom",
+      "release_year": null,
+      "watch_date": "2026-03-04",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/a-freedom/",
+      "slug": "a-freedom",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/a-freedom/"
+    },
+    {
+      "title": "Appetite for Destruction",
+      "release_year": null,
+      "watch_date": "2026-03-04",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/appetite-for-destruction/",
+      "slug": "appetite-for-destruction",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/appetite-for-destruction/"
+    },
+    {
+      "title": "Chicken Heads",
+      "release_year": null,
+      "watch_date": "2026-03-04",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/chicken-heads-2024/",
+      "slug": "chicken-heads-2024",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/chicken-heads-2024/"
+    },
+    {
+      "title": "My Father and My Son",
+      "release_year": null,
+      "watch_date": "2026-03-02",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/my-father-and-my-son/",
+      "slug": "my-father-and-my-son",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/my-father-and-my-son/"
+    },
+    {
+      "title": "The Fall",
+      "release_year": null,
+      "watch_date": "2026-03-01",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-fall/",
+      "slug": "the-fall",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/the-fall/2/"
+    },
+    {
+      "title": "Sugar Pie Lady",
+      "release_year": null,
+      "watch_date": "2026-02-25",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sugar-pie-lady/",
+      "slug": "sugar-pie-lady",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/sugar-pie-lady/"
+    },
+    {
+      "title": "La La Land",
+      "release_year": null,
+      "watch_date": "2026-02-18",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/la-la-land/",
+      "slug": "la-la-land",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/la-la-land/"
+    },
+    {
+      "title": "Fate",
+      "release_year": null,
+      "watch_date": "2026-02-18",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/fate-2024/",
+      "slug": "fate-2024",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/fate-2024/"
+    },
+    {
+      "title": "Daisies",
+      "release_year": null,
+      "watch_date": "2026-02-18",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/daisies/",
+      "slug": "daisies",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/daisies/"
+    },
+    {
+      "title": "The 400 Blows",
+      "release_year": null,
+      "watch_date": "2026-02-18",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-400-blows/",
+      "slug": "the-400-blows",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/the-400-blows/"
+    },
+    {
+      "title": "Harry Potter and the Deathly Hallows: Part 2",
+      "release_year": null,
+      "watch_date": "2026-02-17",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/harry-potter-and-the-deathly-hallows-part-2/",
+      "slug": "harry-potter-and-the-deathly-hallows-part-2",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/harry-potter-and-the-deathly-hallows-part-2/"
+    },
+    {
+      "title": "Harry Potter and the Deathly Hallows: Part 1",
+      "release_year": null,
+      "watch_date": "2026-02-17",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/harry-potter-and-the-deathly-hallows-part-1/",
+      "slug": "harry-potter-and-the-deathly-hallows-part-1",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/harry-potter-and-the-deathly-hallows-part-1/"
+    },
+    {
+      "title": "Harry Potter and the Half-Blood Prince",
+      "release_year": null,
+      "watch_date": "2026-02-16",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/harry-potter-and-the-half-blood-prince/",
+      "slug": "harry-potter-and-the-half-blood-prince",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/harry-potter-and-the-half-blood-prince/"
+    },
+    {
+      "title": "Harry Potter and the Order of the Phoenix",
+      "release_year": null,
+      "watch_date": "2026-02-15",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/harry-potter-and-the-order-of-the-phoenix/",
+      "slug": "harry-potter-and-the-order-of-the-phoenix",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/harry-potter-and-the-order-of-the-phoenix/"
+    },
+    {
+      "title": "The Supplement",
+      "release_year": null,
+      "watch_date": "2026-02-15",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-supplement-2026/",
+      "slug": "the-supplement-2026",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/the-supplement-2026/"
+    },
+    {
+      "title": "Harry Potter and the Goblet of Fire",
+      "release_year": null,
+      "watch_date": "2026-02-15",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/harry-potter-and-the-goblet-of-fire/",
+      "slug": "harry-potter-and-the-goblet-of-fire",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/harry-potter-and-the-goblet-of-fire/"
+    },
+    {
+      "title": "Fatma of the Forest",
+      "release_year": null,
+      "watch_date": "2026-02-14",
+      "rating": 5.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/fatma-of-the-forest/",
+      "slug": "fatma-of-the-forest",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/fatma-of-the-forest/"
+    },
+    {
+      "title": "Sirāt",
+      "release_year": null,
+      "watch_date": "2026-02-14",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sirat-2025/",
+      "slug": "sirat-2025",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/sirat-2025/"
+    },
+    {
+      "title": "It's Such a Beautiful Day",
+      "release_year": null,
+      "watch_date": "2026-02-12",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/its-such-a-beautiful-day/",
+      "slug": "its-such-a-beautiful-day",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/its-such-a-beautiful-day/"
+    },
+    {
+      "title": "The Worst Person in the World",
+      "release_year": null,
+      "watch_date": "2026-02-11",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-worst-person-in-the-world/",
+      "slug": "the-worst-person-in-the-world",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/the-worst-person-in-the-world/"
+    },
+    {
+      "title": "Sherlock Jr.",
+      "release_year": null,
+      "watch_date": "2026-02-11",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sherlock-jr/",
+      "slug": "sherlock-jr",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/sherlock-jr/"
+    },
+    {
+      "title": "Harry Potter and the Prisoner of Azkaban",
+      "release_year": null,
+      "watch_date": "2026-02-11",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/harry-potter-and-the-prisoner-of-azkaban/",
+      "slug": "harry-potter-and-the-prisoner-of-azkaban",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/harry-potter-and-the-prisoner-of-azkaban/"
+    },
+    {
+      "title": "Oslo, August 31st",
+      "release_year": null,
+      "watch_date": "2026-02-10",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/oslo-august-31st/",
+      "slug": "oslo-august-31st",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/oslo-august-31st/"
+    },
+    {
+      "title": "F1",
+      "release_year": null,
+      "watch_date": "2026-02-09",
+      "rating": 2.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/f1/",
+      "slug": "f1",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/f1/1/"
+    },
+    {
+      "title": "The Seventh Seal",
+      "release_year": null,
+      "watch_date": "2026-02-08",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-seventh-seal/",
+      "slug": "the-seventh-seal",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/the-seventh-seal/"
+    },
+    {
+      "title": "The Voice of Hind Rajab",
+      "release_year": null,
+      "watch_date": "2026-02-07",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-voice-of-hind-rajab/",
+      "slug": "the-voice-of-hind-rajab",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/the-voice-of-hind-rajab/"
+    },
+    {
+      "title": "Hamnet",
+      "release_year": null,
+      "watch_date": "2026-02-04",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/hamnet/",
+      "slug": "hamnet",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/hamnet/"
+    },
+    {
+      "title": "It Was Just an Accident",
+      "release_year": null,
+      "watch_date": "2026-02-02",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/it-was-just-an-accident/",
+      "slug": "it-was-just-an-accident",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/it-was-just-an-accident/"
+    },
+    {
+      "title": "One Battle After Another",
+      "release_year": null,
+      "watch_date": "2026-02-01",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/one-battle-after-another/",
+      "slug": "one-battle-after-another",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/one-battle-after-another/"
+    },
+    {
+      "title": "The Secret Agent",
+      "release_year": null,
+      "watch_date": "2026-01-30",
+      "rating": 4.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/the-secret-agent-2025/",
+      "slug": "the-secret-agent-2025",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/the-secret-agent-2025/"
+    },
+    {
+      "title": "Sentimental Value",
+      "release_year": null,
+      "watch_date": "2026-01-29",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sentimental-value-2025/",
+      "slug": "sentimental-value-2025",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/sentimental-value-2025/2/"
+    },
+    {
+      "title": "Frankenstein",
+      "release_year": null,
+      "watch_date": "2026-01-28",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/frankenstein-2025/",
+      "slug": "frankenstein-2025",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/frankenstein-2025/1/"
+    },
+    {
+      "title": "All the Empty Rooms",
+      "release_year": null,
+      "watch_date": "2026-01-28",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/all-the-empty-rooms/",
+      "slug": "all-the-empty-rooms",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/all-the-empty-rooms/"
+    },
+    {
+      "title": "Train Dreams",
+      "release_year": null,
+      "watch_date": "2026-01-28",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/train-dreams/",
+      "slug": "train-dreams",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/train-dreams/"
+    },
+    {
+      "title": "Sinners",
+      "release_year": null,
+      "watch_date": "2026-01-27",
+      "rating": 3.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/sinners-2025/",
+      "slug": "sinners-2025",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/sinners-2025/"
+    },
+    {
+      "title": "Harry Potter and the Chamber of Secrets",
+      "release_year": null,
+      "watch_date": "2026-01-21",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/harry-potter-and-the-chamber-of-secrets/",
+      "slug": "harry-potter-and-the-chamber-of-secrets",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/harry-potter-and-the-chamber-of-secrets/"
+    },
+    {
+      "title": "Harry Potter and the Philosopher's Stone",
+      "release_year": null,
+      "watch_date": "2026-01-20",
+      "rating": null,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/harry-potter-and-the-philosophers-stone/",
+      "slug": "harry-potter-and-the-philosophers-stone",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/harry-potter-and-the-philosophers-stone/"
+    },
+    {
+      "title": "I'm Here, I'm Fine",
+      "release_year": null,
+      "watch_date": "2026-01-18",
+      "rating": 3.0,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/im-here-im-fine/",
+      "slug": "im-here-im-fine",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/im-here-im-fine/"
+    },
+    {
+      "title": "Marty Supreme",
+      "release_year": null,
+      "watch_date": "2026-01-10",
+      "rating": 4.5,
+      "rewatch": null,
+      "film_url": "https://letterboxd.com/film/marty-supreme/",
+      "slug": "marty-supreme",
+      "viewing_url": "https://letterboxd.com/semihefendii/film/marty-supreme/"
+    }
+  ],
+  "coverage": {
+    "source": "diary_html",
+    "partial": false,
+    "diary_entries": 78,
+    "oldest_watch": "2026-01-10",
+    "newest_watch": "2026-11-25",
+    "rewatch_known": false
+  },
+  "stored": true,
+  "generated_at": "2026-12-01T15:02:13Z"
+}
