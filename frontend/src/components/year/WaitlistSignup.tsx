@@ -184,7 +184,17 @@ export default function WaitlistSignup({ locale }: { locale: Locale }) {
                 onChange={(event) => setConsent(event.target.checked)}
                 className="mt-1 h-5 w-5 shrink-0 accent-[#00e054]"
               />
-              <span>{t('join.consent')}</span>
+              <span>
+                {t('join.consent')}{' '}
+                <a
+                  href={`/${locale}/privacy`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#00e054] underline underline-offset-4"
+                >
+                  {t('join.privacyLink')}
+                </a>
+              </span>
             </label>
 
             <div className="flex flex-col gap-3 sm:flex-row">

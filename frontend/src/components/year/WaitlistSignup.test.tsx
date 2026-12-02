@@ -79,6 +79,15 @@ describe('WaitlistSignup', () => {
     expect(screen.getByLabelText(/^email$/i)).toBeInTheDocument();
   });
 
+  it('links the consent text to the privacy page', async () => {
+    fetchYearTeaser.mockResolvedValue({ ok: true, username: 'someone', year: 2026, film_count: 3, capped: false, source: 'rss' });
+    renderPage();
+    await findDiary('someone');
+    const link = await screen.findByRole('link', { name: /how we handle your data/i });
+    expect(link).toHaveAttribute('href', '/en/privacy');
+    expect(link).toHaveAttribute('target', '_blank');
+  });
+
   it('does not send without the consent tick', async () => {
     fetchYearTeaser.mockResolvedValue({ ok: true, username: 'someone', year: 2026, film_count: 3, capped: false, source: 'rss' });
     renderPage();
