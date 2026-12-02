@@ -215,6 +215,20 @@ def _rss(items: str) -> str:
     )
 
 
+def test_public_year_reads_rss_and_does_not_request_diary_html():
+    seen: list[str] = []
+
+    def fetch(url: str, _timeout: int) -> FetchedPage:
+        seen.append(url)
+        return _page("<html><title>Just a moment...</title></html>", status=403, url=url)
+
+    payload = get_year_wrapped("unknownuser", 2026, fetch=fetch, sleeper=lambda _s: None)
+    assert seen == ["https://letterboxd.com/unknownuser/rss/"]
+    assert payload["ok"] is True
+    assert payload["source"] == "unavailable"
+    assert "ZIP" in payload["message"]
+
+
 def test_rss_fallback_uses_watch_date_rating_and_rewatch_when_html_is_blocked():
     rss = _rss(
         RSS_ITEM.format(title="Heat", release=1995, slug="heat", watch="2026-01-02", rewatch="No", rating="4.0")

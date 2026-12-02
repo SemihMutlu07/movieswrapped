@@ -7,6 +7,7 @@
     "dev:frontend": "next dev --turbopack",
     "dev:backend": "node scripts/check-backend-port.mjs && node scripts/run-backend.mjs",
     "dev": "node scripts/dev.mjs",
+    "prebuild": "node scripts/copy-year-store.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",

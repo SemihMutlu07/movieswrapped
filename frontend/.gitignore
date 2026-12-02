@@ -16,6 +16,8 @@
 # next.js
 /.next/
 /out/
+# Copied from backend/data/year_wrapped at build time.
+/public/year-wrapped/
 # /public/demo/ is intentionally NOT ignored: /smt demo fixture (JSON +
 # media) is served in production builds too. Re-add only if the fixture
 # grows beyond a reasonable size.

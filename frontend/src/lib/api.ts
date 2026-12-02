@@ -416,7 +416,7 @@ export interface YearWrappedPayload {
     attempts?: { url?: string; http_status?: number; cf_ray?: string | null; cf_mitigated?: string | null; page_title?: string; fetcher?: string; elapsed_ms?: number }[];
     blocked?: { url?: string; http_status?: number; cf_ray?: string | null; cf_mitigated?: string | null; page_title?: string; fetcher?: string; body_excerpt?: string }[];
   };
-  source?: 'diary_html' | 'rss' | string;
+  source?: 'diary_html' | 'rss' | 'unavailable' | string;
   stored?: boolean;
   coverage?: {
     source?: string;
@@ -430,31 +430,52 @@ export interface YearWrappedPayload {
   };
 }
 
+function unavailableYear(username: string, year: number): YearWrappedPayload {
+  return {
+    ok: true,
+    username,
+    year,
+    source: 'unavailable',
+    message: `No prepared 2026 diary for @${username}, and the public RSS could not be read. Upload a Letterboxd ZIP for the full year.`,
+    stats: { entry_count: 0, rewatch_count: null, rewatch_known: false, top_rated: [] },
+    entries: [],
+  };
+}
+
 export function yearWrappedEndpoint(username: string, year = 2026): string {
   const params = new URLSearchParams({ username, year: String(year) });
-  const path = `/api/year-wrapped?${params.toString()}`;
-  if (typeof window !== 'undefined' && /(^|\.)vercel\.app$/.test(window.location.hostname)) {
-    return path;
-  }
-  return `${API_BASE}${path}`;
+  return `/api/year-wrapped?${params.toString()}`;
+}
+
+async function readYearPayload(response: Response): Promise<YearWrappedPayload | null> {
+  if (!response.ok) return null;
+  const data = (await response.json().catch(() => null)) as YearWrappedPayload | null;
+  if (!data || typeof data !== 'object' || data.ok === false) return null;
+  return data;
 }
 
 export async function fetchYearWrapped(username: string, signal?: AbortSignal, year = 2026): Promise<YearWrappedPayload> {
-  const response = await fetch(yearWrappedEndpoint(username, year), { signal, headers: { Accept: 'application/json' } });
-  const data = (await response.json().catch(() => null)) as YearWrappedPayload | null;
-  if (!data || typeof data !== 'object') {
-    throw new Error(`year-wrapped ${response.status}`);
+  const handle = username.trim().replace(/^@/, '').toLowerCase();
+  try {
+    const stored = await fetch(`/year-wrapped/${year}/${handle}.json`, { signal, headers: { Accept: 'application/json' } });
+    const prepared = await readYearPayload(stored);
+    if (prepared) return prepared;
+  } catch (error) {
+    if (signal?.aborted) throw error;
   }
-  if (!response.ok || data.ok === false) {
-    const error = new Error(data.message || `year-wrapped ${response.status}`) as Error & {
-      code?: string;
-      evidence?: YearWrappedPayload['evidence'];
-    };
-    error.code = data.error_code || 'scrape_failed';
-    error.evidence = data.evidence;
-    throw error;
+  const urls = [yearWrappedEndpoint(handle, year)];
+  const remote = `${API_BASE}${urls[0]}`;
+  if (!remote.endsWith(urls[0]) && !urls.includes(remote)) urls.push(remote);
+  for (const url of urls) {
+    try {
+      const response = await fetch(url, { signal, headers: { Accept: 'application/json' } });
+      const data = await readYearPayload(response);
+      if (data) return data;
+    } catch (error) {
+      if (signal?.aborted) throw error;
+    }
   }
-  return data;
+  return unavailableYear(handle, year);
 }
 
 export async function testBackend(retries = 2, delayMs = 1000) {

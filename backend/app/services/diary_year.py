@@ -687,6 +687,63 @@ def _payload(
     return payload
 
 
+def _unavailable(username: str, year: int, message: str) -> dict[str, Any]:
+    """A username with no prepared diary and no readable RSS. This is a result, not a failure."""
+    return {
+        "ok": True,
+        "cached": False,
+        "username": username,
+        "year": year,
+        "source": "unavailable",
+        "fetch_ms": 0,
+        "fetcher": None,
+        "pages": [],
+        "page_count": 0,
+        "stats": compute_year_stats([]),
+        "entries": [],
+        "coverage": {"source": "unavailable", "partial": False, "diary_entries": 0},
+        "message": message,
+    }
+
+
+def fetch_public_rss_year(
+    username: str,
+    year: int,
+    *,
+    fetch: Optional[Fetch] = None,
+) -> dict[str, Any]:
+    """RSS only. Diary HTML is not requested: datacenter hosts get a Cloudflare challenge."""
+    fetch = fetch or _default_fetch
+    url = f"{BASE_URL}/{username}/rss/"
+    started = time.perf_counter()
+    try:
+        page = fetch(url, PAGE_TIMEOUT_SECONDS)
+    except DiaryYearError:
+        return _unavailable(
+            username,
+            year,
+            f"No prepared 2026 diary for @{username}, and the public RSS could not be read. Upload a Letterboxd ZIP for the full year.",
+        )
+    if _classify(page) != "ok" or not (page.text or "").lstrip().startswith("<?xml"):
+        return _unavailable(
+            username,
+            year,
+            f"No prepared 2026 diary for @{username}, and Letterboxd did not return a public RSS feed. Upload a Letterboxd ZIP for the full year.",
+        )
+    entries, coverage = parse_rss(page.text, year)
+    return _payload(
+        username,
+        year,
+        entries,
+        [{"page": 1, "count": len(entries), "url": url, "elapsed_ms": page.elapsed_ms}],
+        started,
+        [evidence_for(page)],
+        cached=False,
+        source="rss",
+        coverage=coverage,
+    )
+
+
 def get_year_wrapped(
     username: str,
     year: int = WRAPPED_YEAR,
@@ -694,7 +751,8 @@ def get_year_wrapped(
     fetch: Optional[Fetch] = None,
     sleeper: Callable[[float], None] = time.sleep,
 ) -> dict[str, Any]:
-    """Return a cached diary year, sharing one in-flight fetch per user."""
+    """Prepared diary first, then the public RSS. Diary HTML is not scraped here."""
+    del sleeper  # The public path makes one RSS request and does not paginate.
     stored = load_stored_year(username, year)
     if stored is not None:
         return stored
@@ -730,7 +788,7 @@ def get_year_wrapped(
         raise DiaryYearError("scrape_failed", "The in-flight diary fetch did not produce a result.")
 
     try:
-        payload = scrape_diary_year(username, year, fetch=fetch, sleeper=sleeper)
+        payload = fetch_public_rss_year(username, year, fetch=fetch)
         with _lock:
             _cache[key] = (time.time(), payload)
             _inflight_box[key] = payload

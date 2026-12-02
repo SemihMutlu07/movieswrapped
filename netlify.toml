@@ -12,8 +12,22 @@
 
 # Indexed homepage is /en. Root is a locale-chooser HTML fallback and must
 # not stay in the sitemap as x-default while sending noindex.
+[functions]
+  directory = "netlify/functions"
+
 [[redirects]]
   from = "/"
   to = "/en"
   status = 301
   force = true
+
+# Prepared usernames are real files under /u/. Everyone else gets the year page.
+[[redirects]]
+  from = "/u/:username"
+  to = "/en/year?u=:username"
+  status = 200
+
+[[redirects]]
+  from = "/tr/u/:username"
+  to = "/tr/year?u=:username"
+  status = 200

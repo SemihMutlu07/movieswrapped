@@ -171,6 +171,25 @@ describe('YearWrapped', () => {
     expect(screen.queryByText(/rewatches/i)).not.toBeInTheDocument();
   });
 
+  it('explains a missing diary instead of showing a scrape error', async () => {
+    fetchYearWrapped.mockResolvedValue({
+      ok: true,
+      username: 'nobody',
+      year: 2026,
+      source: 'unavailable',
+      message: 'No prepared 2026 diary for @nobody, and the public RSS could not be read. Upload a Letterboxd ZIP for the full year.',
+      stats: { entry_count: 0, top_rated: [] },
+    });
+    render(
+      <I18nProvider locale="en">
+        <YearWrapped locale="en" initialUsername="nobody" />
+      </I18nProvider>,
+    );
+    expect(await screen.findByRole('note')).toHaveTextContent(/no prepared diary/i);
+    expect(screen.getByRole('note')).toHaveTextContent(/upload a letterboxd zip/i);
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
   it('names an unknown username', async () => {
     const error = new Error('missing') as Error & { code: string };
     error.code = 'user_not_found';

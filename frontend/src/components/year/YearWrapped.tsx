@@ -206,7 +206,18 @@ export default function YearWrapped({
           </p>
         )}
 
-        {payload && stats && stats.entry_count === 0 && (
+        {payload?.source === 'unavailable' && (
+          <section role="note" className="border border-[#ff8000]/60 bg-[#1b2228] p-6">
+            <h1 className="text-2xl font-semibold">@{payload.username}</h1>
+            <p className="mt-3 text-lg">{t('year.unavailableTitle')}</p>
+            <p className="mt-2 text-sm leading-6 text-white/80">{payload.message || t('year.unavailableBody', { user: payload.username })}</p>
+            <Link href={`/${locale}`} className="mt-4 inline-block min-h-12 bg-white/10 px-4 py-3 text-sm font-semibold">
+              {t('year.zip')}
+            </Link>
+          </section>
+        )}
+
+        {payload && stats && stats.entry_count === 0 && payload.source !== 'unavailable' && (
           <section className="border border-white/10 bg-[#1b2228] p-6">
             <h1 className="text-2xl font-semibold">@{payload.username}</h1>
             <p className="mt-3 text-lg">{t('year.emptyTitle')}</p>
