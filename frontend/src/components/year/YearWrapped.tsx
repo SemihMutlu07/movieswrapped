@@ -14,6 +14,13 @@ type Failure = {
   evidence?: YearWrappedPayload['evidence'];
 };
 
+const DISPLAY = {
+  fontFamily: 'var(--font-fraunces), "Iowan Old Style", Palatino, Georgia, serif',
+} as const;
+
+const CARD = 'rounded-2xl border border-white/10 bg-white/[0.04]';
+const LABEL = 'text-[10px] font-bold uppercase leading-tight tracking-normal text-neutral-400';
+
 function readUsername(initial?: string): string {
   if (initial) return initial.trim().replace(/^@/, '').toLowerCase();
   if (typeof window === 'undefined') return '';
@@ -107,9 +114,9 @@ export default function YearWrapped({
   const blocked = failure?.evidence?.blocked || failure?.evidence?.attempts || [];
 
   return (
-    <main className="min-h-screen bg-[#14181c] px-4 py-8 text-white sm:px-6 sm:py-12">
-      <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#00e054]">Movies Wrapped · 2026</p>
+    <main className="min-h-screen overflow-x-clip bg-[#14181c] px-4 py-8 text-white sm:px-6 sm:py-12">
+      <div className="mx-auto flex w-full max-w-xl flex-col gap-6">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#678]">Movies Wrapped · 2026</p>
 
         {!username && (
           <form
@@ -130,24 +137,24 @@ export default function YearWrapped({
               value={draft}
               onChange={(event) => setDraft(event.target.value)}
               placeholder="semihmutsuz"
-              className="min-h-12 flex-1 border border-[#456] bg-[#1b2228] px-3 text-base"
+              className="min-h-12 flex-1 rounded-none border border-[#456] bg-[#1b2228] px-3 text-base text-white placeholder:text-[#678] focus:outline-none focus:ring-2 focus:ring-[#00e054]/70"
             />
-            <button type="submit" className="min-h-12 bg-[#00e054] px-4 font-bold text-[#14181c]">
+            <button type="submit" className="min-h-12 bg-[#00e054] px-4 text-sm font-bold text-[#14181c]">
               {t('landing.username.analyze')}
             </button>
           </form>
         )}
 
         {loading && (
-          <section role="status" aria-live="polite" className="border border-white/10 bg-[#1b2228] p-6">
-            <h1 className="text-2xl font-semibold sm:text-3xl">{t('year.loading')}</h1>
-            <p className="mt-2 text-sm text-white/70">{username ? `@${username}` : ''} {t('year.loadingDetail')}</p>
-            <p className="mt-6 text-4xl font-semibold tabular-nums text-[#00e054]">{elapsed}s</p>
+          <section role="status" aria-live="polite" className={`${CARD} p-6`}>
+            <h1 className="text-2xl font-black italic leading-none" style={DISPLAY}>{t('year.loading')}</h1>
+            <p className="mt-3 text-sm text-[#9ab]">{username ? `@${username}` : ''} {t('year.loadingDetail')}</p>
+            <p className="mt-6 text-5xl font-black italic tabular-nums leading-none text-[#00e054]" style={DISPLAY}>{elapsed}s</p>
           </section>
         )}
 
         {failure && (
-          <section role="alert" className="border border-[#ff8000]/50 bg-[#1b2228] p-6">
+          <section role="alert" className="rounded-2xl border border-[#ff8000]/50 bg-[#ff8000]/10 p-6">
             <h1 className="text-2xl font-semibold">
               {failure.code === 'user_not_found' && t('year.notFoundTitle')}
               {failure.code === 'private_diary' && t('year.privateTitle')}
@@ -169,7 +176,7 @@ export default function YearWrapped({
                 <h2 className="text-sm font-semibold text-white/70">{t('year.evidence')}</h2>
                 <ul className="mt-2 space-y-3 text-xs leading-5 text-white/75">
                   {blocked.map((item, index) => (
-                    <li key={`${item.url || 'attempt'}-${index}`} className="border border-white/10 p-3">
+                    <li key={`${item.url || 'attempt'}-${index}`} className="rounded-2xl border border-white/10 bg-black/30 p-3">
                       <p>HTTP {item.http_status ?? '—'} · {item.page_title || 'no title'}</p>
                       {item.cf_ray && <p>cf-ray {item.cf_ray}{item.cf_mitigated ? ` · ${item.cf_mitigated}` : ''}</p>}
                       {item.fetcher && <p>{item.fetcher}</p>}
@@ -180,10 +187,10 @@ export default function YearWrapped({
               </div>
             )}
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <Link href={`/${locale}`} className="min-h-12 border border-white/20 px-4 py-3 text-center text-sm font-semibold">
+              <Link href={`/${locale}`} className="min-h-12 border border-[#456] px-4 py-3 text-center text-sm font-semibold text-[#9ab]">
                 {t('year.back')}
               </Link>
-              <Link href={`/${locale}`} className="min-h-12 bg-white/10 px-4 py-3 text-center text-sm font-semibold">
+              <Link href={`/${locale}`} className="min-h-12 bg-[#00e054] px-4 py-3 text-center text-sm font-bold text-[#14181c]">
                 {t('year.zip')}
               </Link>
             </div>
@@ -191,7 +198,7 @@ export default function YearWrapped({
         )}
 
         {payload?.source === 'rss' && (
-          <p role="note" className="border border-[#ff8000]/60 bg-[#1b2228] p-4 text-sm leading-6 text-white/85">
+          <p role="note" className="rounded-2xl border border-[#ff8000]/40 bg-[#ff8000]/10 p-4 text-sm leading-6 text-white">
             {stats && stats.entry_count > 0 && payload.coverage?.partial && t('year.rssPartial', {
               count: stats.entry_count,
               oldest: payload.coverage.oldest_watch || '—',
@@ -207,23 +214,23 @@ export default function YearWrapped({
         )}
 
         {payload?.source === 'unavailable' && (
-          <section role="note" className="border border-[#ff8000]/60 bg-[#1b2228] p-6">
+          <section role="note" className="rounded-2xl border border-[#ff8000]/40 bg-[#ff8000]/10 p-6">
             <h1 className="text-2xl font-semibold">@{payload.username}</h1>
             <p className="mt-3 text-lg">{t('year.unavailableTitle')}</p>
             <p className="mt-2 text-sm leading-6 text-white/80">{payload.message || t('year.unavailableBody', { user: payload.username })}</p>
-            <Link href={`/${locale}`} className="mt-4 inline-block min-h-12 bg-white/10 px-4 py-3 text-sm font-semibold">
+            <Link href={`/${locale}`} className="mt-4 inline-block min-h-12 bg-[#00e054] px-4 py-3 text-sm font-bold text-[#14181c]">
               {t('year.zip')}
             </Link>
           </section>
         )}
 
         {payload && stats && stats.entry_count === 0 && payload.source !== 'unavailable' && (
-          <section className="border border-white/10 bg-[#1b2228] p-6">
+          <section className={`${CARD} p-6`}>
             <h1 className="text-2xl font-semibold">@{payload.username}</h1>
             <p className="mt-3 text-lg">{t('year.emptyTitle')}</p>
             <p className="mt-2 text-sm text-white/70">{payload.source === 'rss' ? t('year.sourceRss') : t('year.emptyBody')}</p>
             {payload.stored && <p className="mt-2 text-sm text-white/60">{t('year.stored')}</p>}
-            <Link href={`/${locale}`} className="mt-4 inline-block min-h-12 bg-white/10 px-4 py-3 text-sm font-semibold">
+            <Link href={`/${locale}`} className="mt-4 inline-block min-h-12 bg-[#00e054] px-4 py-3 text-sm font-bold text-[#14181c]">
               {t('year.zip')}
             </Link>
           </section>
@@ -232,13 +239,14 @@ export default function YearWrapped({
         {payload && stats && stats.entry_count > 0 && (
           <section className="flex flex-col gap-6">
             <header>
-              <h1 className="text-3xl font-semibold tracking-tight sm:text-5xl">
-                {stats.entry_count}
-                <span className="mt-2 block text-lg font-medium text-white/70 sm:text-2xl">
-                  {t('year.films')} · @{payload.username}
+              <h1>
+                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#ff8000]">{t('year.films')}</span>
+                <span className="mt-1 block text-[4.25rem] font-black italic leading-[0.8] tracking-[-0.04em] text-white sm:text-[6.5rem]" style={DISPLAY}>
+                  {stats.entry_count}
                 </span>
+                <span className="mt-2 block text-base font-bold not-italic tracking-normal text-neutral-300">@{payload.username}</span>
               </h1>
-              <p className="mt-3 text-sm text-white/60">
+              <p className="mt-3 text-sm text-[#9ab]">
                 {payload.source === 'rss'
                   ? t('year.sourceRss')
                   : payload.stored
@@ -249,34 +257,34 @@ export default function YearWrapped({
               </p>
             </header>
 
-            <div className={`grid grid-cols-1 gap-3 ${typeof stats.rewatch_count === 'number' ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
-              <article className="border border-white/10 bg-[#1b2228] p-4">
-                <p className="text-xs uppercase tracking-wider text-white/50">{t('year.average')}</p>
-                <p className="mt-2 text-3xl font-semibold">{stats.average_rating ?? '—'}</p>
+            <div className={`grid grid-cols-1 gap-2 ${typeof stats.rewatch_count === 'number' ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
+              <article className="rounded-2xl bg-black/30 px-3 py-3">
+                <p className={LABEL}>{t('year.average')}</p>
+                <p className="mt-1.5 text-3xl font-black leading-none tabular-nums text-[#00e054]">{stats.average_rating ?? '—'}</p>
               </article>
               {typeof stats.rewatch_count === 'number' && (
-                <article className="border border-white/10 bg-[#1b2228] p-4">
-                  <p className="text-xs uppercase tracking-wider text-white/50">{t('year.rewatches')}</p>
-                  <p className="mt-2 text-3xl font-semibold">{stats.rewatch_count}</p>
+                <article className="rounded-2xl bg-black/30 px-3 py-3">
+                  <p className={LABEL}>{t('year.rewatches')}</p>
+                  <p className="mt-1.5 text-3xl font-black leading-none tabular-nums text-emerald-300">{stats.rewatch_count}</p>
                 </article>
               )}
-              <article className="border border-white/10 bg-[#1b2228] p-4">
-                <p className="text-xs uppercase tracking-wider text-white/50">{t('year.busiest')}</p>
-                <p className="mt-2 text-3xl font-semibold">{stats.busiest_month ?? '—'}</p>
+              <article className="rounded-2xl bg-black/30 px-3 py-3">
+                <p className={LABEL}>{t('year.busiest')}</p>
+                <p className="mt-1.5 text-3xl font-black leading-none tabular-nums text-orange-300">{stats.busiest_month ?? '—'}</p>
               </article>
             </div>
 
             {!!stats.top_rated?.length && (
               <section>
-                <h2 className="text-lg font-semibold">{t('year.topRated')}</h2>
-                <ol className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <h2 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#678]">{t('year.topRated')}</h2>
+                <ol className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {stats.top_rated.map((film) => (
-                    <li key={`${film.film_url || film.title}-${film.watch_date || ''}`} className="flex gap-3 border border-white/10 bg-[#1b2228] p-3">
+                    <li key={`${film.film_url || film.title}-${film.watch_date || ''}`} className="flex gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-3">
                       {film.poster_url ? (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img src={film.poster_url} alt="" className="h-24 w-16 object-cover" />
+                        <img src={film.poster_url} alt="" className="h-24 w-16 rounded-xl border border-white/10 object-cover" />
                       ) : (
-                        <div className="h-24 w-16 bg-white/5" />
+                        <div className="h-24 w-16 rounded-xl border border-white/10 bg-black/40" />
                       )}
                       <div>
                         <p className="font-semibold">{film.title}</p>
@@ -290,11 +298,11 @@ export default function YearWrapped({
             )}
 
             <div className="flex flex-col gap-3 sm:flex-row">
-              <button type="button" onClick={() => void share()} className="min-h-12 bg-[#00e054] px-4 font-bold text-[#14181c] sm:w-fit">
+              <button type="button" onClick={() => void share()} className="min-h-12 bg-[#00e054] px-5 text-sm font-bold text-[#14181c] sm:w-fit">
                 {copied ? t('year.copied') : t('year.share')}
               </button>
               {payload.source === 'rss' && (
-                <Link href={`/${locale}`} className="min-h-12 border border-white/20 px-4 py-3 text-center text-sm font-semibold sm:w-fit">
+                <Link href={`/${locale}`} className="min-h-12 border border-[#456] px-4 py-3 text-center text-sm font-semibold text-[#9ab] sm:w-fit">
                   {t('year.zip')}
                 </Link>
               )}
