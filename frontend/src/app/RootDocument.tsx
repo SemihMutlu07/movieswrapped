@@ -1,5 +1,5 @@
 import { Suspense, type ReactNode } from 'react';
-import { Fraunces, Manrope, Syne } from 'next/font/google';
+import { Anton, Fraunces, Manrope, Syne } from 'next/font/google';
 
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
@@ -20,6 +20,13 @@ const manrope = Manrope({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700', '800'],
   variable: '--font-manrope',
+});
+
+// Poster face for the 2026 waitlist, matching the waitlist emails.
+const anton = Anton({
+  subsets: ['latin', 'latin-ext'],
+  weight: '400',
+  variable: '--font-anton',
 });
 
 const fraunces = Fraunces({
@@ -94,7 +101,7 @@ export default function RootDocument({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${manrope.variable} ${syne.variable} ${fraunces.variable} bg-[#14181c] text-white antialiased`}>
+      <body className={`${manrope.variable} ${syne.variable} ${fraunces.variable} ${anton.variable} bg-[#14181c] text-white antialiased`}>
         <I18nProvider locale={locale}>
           <ErrorBoundary>
             {showLanguageSwitcher ? (

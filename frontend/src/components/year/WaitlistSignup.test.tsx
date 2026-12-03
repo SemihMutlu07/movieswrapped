@@ -39,14 +39,17 @@ describe('WaitlistSignup', () => {
     renderPage();
 
     await findDiary();
-    expect(await screen.findByText('47 films logged in 2026 so far.')).toBeInTheDocument();
+    expect(await screen.findByText('47')).toBeInTheDocument();
+    expect(screen.getByText('films in 2026 so far')).toBeInTheDocument();
+    expect(screen.getByText('@semihmutsuz')).toBeInTheDocument();
     expect(fetchYearTeaser).toHaveBeenCalledWith('semihmutsuz');
 
     fireEvent.change(screen.getByLabelText(/^email$/i), { target: { value: ' fan@example.com ' } });
     fireEvent.click(screen.getByRole('checkbox'));
     fireEvent.click(screen.getByRole('button', { name: /save my spot/i }));
 
-    expect(await screen.findByRole('heading', { name: 'You are on the list.' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'You’re in, @semihmutsuz' })).toBeInTheDocument();
+    expect(screen.queryByText(/^No\./)).not.toBeInTheDocument();
     expect(joinWaitlist).toHaveBeenCalledWith({
       username: 'semihmutsuz',
       email: 'fan@example.com',
@@ -60,7 +63,7 @@ describe('WaitlistSignup', () => {
     fetchYearTeaser.mockResolvedValue({ ok: true, username: 'heavy', year: 2026, film_count: 50, capped: true, source: 'rss' });
     renderPage();
     await findDiary('heavy');
-    expect(await screen.findByText('50+ films logged in 2026 so far.')).toBeInTheDocument();
+    expect(await screen.findByText('50+')).toBeInTheDocument();
   });
 
   it('stops on an unknown profile', async () => {
@@ -106,7 +109,8 @@ describe('WaitlistSignup', () => {
     fireEvent.change(await screen.findByLabelText(/^email$/i), { target: { value: 'fan@example.com' } });
     fireEvent.click(screen.getByRole('checkbox'));
     fireEvent.click(screen.getByRole('button', { name: /save my spot/i }));
-    expect(await screen.findByRole('heading', { name: 'You are #143 on the list.' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'You’re in, @someone' })).toBeInTheDocument();
+    expect(screen.getByText('No. 143')).toBeInTheDocument();
   });
 
   it('explains a bad email from the server', async () => {

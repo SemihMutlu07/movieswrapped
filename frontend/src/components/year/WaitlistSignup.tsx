@@ -10,6 +10,46 @@ const USERNAME_RE = /^[a-z0-9_]{1,30}$/;
 const SOURCE_RE = /^[a-z0-9_-]{1,20}$/;
 
 type Step = 'username' | 'email' | 'done';
+
+// Same look as the waitlist emails: Anton poster type, orange film strip,
+// green ticket with confetti.
+const DISPLAY = { fontFamily: 'var(--font-anton), Impact, "Arial Narrow Bold", sans-serif' };
+const CONFETTI = ['#ff8000', '#40bcf4', '#ffffff', '#00c030', '#ff5a8a'];
+
+function FilmStrip() {
+  return (
+    <div aria-hidden="true" className="flex justify-between bg-[#050607] px-2 py-[7px]">
+      {Array.from({ length: 15 }, (_, i) => (
+        <span key={i} className="h-[11px] w-[18px] rounded-[2px] bg-[#e9e2d0]" />
+      ))}
+    </div>
+  );
+}
+
+function Confetti({ seed }: { seed: number }) {
+  return (
+    <div aria-hidden="true" className="flex justify-between px-1 py-2.5">
+      {Array.from({ length: 16 }, (_, i) => {
+        const n = (i * 7 + seed) % 5;
+        const size = 6 + ((i * 5 + seed) % 3) * 3;
+        return (
+          <span
+            key={i}
+            className="block motion-safe:animate-[confetti-pop_.5s_ease-out_both]"
+            style={{
+              width: size,
+              height: size,
+              marginTop: (i + seed) % 2 ? 0 : 8,
+              borderRadius: n % 2 ? '50%' : 2,
+              background: CONFETTI[n],
+              animationDelay: `${(i % 8) * 40}ms`,
+            }}
+          />
+        );
+      })}
+    </div>
+  );
+}
 type Failure = { code: string; message: string } | null;
 
 function cleanUsername(value: string): string {
@@ -112,27 +152,47 @@ export default function WaitlistSignup({ locale }: { locale: Locale }) {
     }
   }
 
+  const teaserCount = teaser && teaser.film_count > 0 ? teaser.film_count : null;
   const teaserLine = teaser
-    ? teaser.film_count === 0
-      ? t('join.teaser.none')
-      : teaser.film_count === 1 && !teaser.capped
-        ? t('join.teaser.one')
-        : t(teaser.capped ? 'join.teaser.capped' : 'join.teaser.count', { count: teaser.film_count })
+    ? t('join.teaser.none')
     : t('join.teaser.unknown');
 
+  const inputClass =
+    'min-h-14 w-full rounded-md border border-[#2c3440] bg-[#202830] px-4 text-lg text-white placeholder:text-white/30 focus:border-[#40bcf4] focus:outline-none';
+  const bigButton = (color: 'green' | 'orange') =>
+    `min-h-14 w-full rounded-md px-6 text-2xl uppercase tracking-wide transition active:translate-y-px disabled:opacity-60 ${
+      color === 'green' ? 'bg-[#00c030] text-white hover:bg-[#00d636]' : 'bg-[#ff8000] text-[#14181c] hover:bg-[#ff9020]'
+    }`;
+
   return (
-    <main className="min-h-screen bg-[#14181c] px-4 py-10 text-white sm:px-6 sm:py-16">
-      <div className="mx-auto flex w-full max-w-xl flex-col gap-8">
-        <header>
-          <p className="text-sm font-semibold text-[#00e054]">{t('join.kicker')}</p>
-          <h1 className="mt-3 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">{t('join.title')}</h1>
-          <p className="mt-4 text-base leading-7 text-white/75">{t('join.subtitle')}</p>
-        </header>
+    <main className="min-h-screen bg-[#14181c] px-4 pb-10 pt-20 text-white sm:px-6 sm:py-16">
+      <style>{'@keyframes confetti-pop{from{opacity:0;transform:translateY(-10px) scale(.4)}to{opacity:1;transform:none}}'}</style>
+      <div className="mx-auto flex w-full max-w-xl flex-col gap-7">
+        {step !== 'done' && (
+          <header className="overflow-hidden rounded-lg">
+            <FilmStrip />
+            <div className="bg-[linear-gradient(135deg,#ff8000_0%,#ff5a1f_100%)] px-6 pb-8 pt-7 sm:px-8">
+              <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#14181c]">{t('join.kicker')}</p>
+              {step === 'email' && (
+                <p style={DISPLAY} className="mt-3 break-all text-[clamp(36px,11vw,72px)] leading-none text-white">@{username}</p>
+              )}
+              <h1
+                style={DISPLAY}
+                className={`uppercase leading-[0.98] text-[#14181c] ${step === 'email' ? 'mt-2 text-3xl sm:text-4xl' : 'mt-3 text-5xl sm:text-6xl'}`}
+              >
+                {t('join.title')}
+              </h1>
+            </div>
+            <FilmStrip />
+          </header>
+        )}
 
         {step === 'username' && (
           <form onSubmit={checkUsername} className="flex flex-col gap-3" noValidate>
-            <label htmlFor="join-username" className="text-sm font-semibold">{t('join.username.label')}</label>
-            <div className="flex flex-col gap-3 sm:flex-row">
+            <p className="text-base leading-7 text-[#99aabb]">{t('join.subtitle')}</p>
+            <label htmlFor="join-username" className="mt-2 text-sm font-semibold">{t('join.username.label')}</label>
+            <div className="relative">
+              <span aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-lg text-white/40">@</span>
               <input
                 id="join-username"
                 name="username"
@@ -144,21 +204,32 @@ export default function WaitlistSignup({ locale }: { locale: Locale }) {
                 placeholder="semihmutsuz"
                 aria-invalid={failure ? true : undefined}
                 aria-describedby={failure ? 'join-error' : undefined}
-                className="min-h-12 flex-1 border border-[#456] bg-[#1b2228] px-3 text-base"
+                className={`${inputClass} pl-9`}
               />
-              <button type="submit" disabled={busy} className="min-h-12 bg-[#00e054] px-5 font-bold text-[#14181c] disabled:opacity-60">
-                {busy ? t('join.username.checking') : t('join.username.submit')}
-              </button>
             </div>
-            <p className="text-sm text-white/55">{t('join.username.hint')}</p>
+            <p className="text-sm text-white/50">{t('join.username.hint')}</p>
+            <button type="submit" disabled={busy} style={DISPLAY} className={`mt-2 ${bigButton('green')}`}>
+              {busy ? t('join.username.checking') : t('join.username.submit')}
+            </button>
           </form>
         )}
 
         {step === 'email' && (
           <form onSubmit={join} className="flex flex-col gap-5" noValidate>
-            <section role="status" className="border border-white/10 bg-[#1b2228] p-5">
-              <p className="text-sm text-white/60">@{username}</p>
-              <p className="mt-1 text-2xl font-semibold leading-snug">{teaserLine}</p>
+            <section role="status" className="text-center">
+              {teaserCount !== null ? (
+                <>
+                  <p style={DISPLAY} className="text-[clamp(96px,30vw,150px)] leading-[0.9] text-[#00c030]">
+                    {teaserCount}
+                    {teaser?.capped ? '+' : ''}
+                  </p>
+                  <p style={DISPLAY} className="mt-1 text-xl uppercase tracking-[0.2em] text-white">
+                    {t(teaserCount === 1 && !teaser?.capped ? 'join.teaser.labelOne' : 'join.teaser.label')}
+                  </p>
+                </>
+              ) : (
+                <p className="rounded-md bg-[#202830] p-5 text-lg leading-snug text-white">{teaserLine}</p>
+              )}
             </section>
 
             <div className="flex flex-col gap-2">
@@ -172,17 +243,17 @@ export default function WaitlistSignup({ locale }: { locale: Locale }) {
                 onChange={(event) => setEmail(event.target.value)}
                 aria-invalid={failure?.code === 'invalid_email' ? true : undefined}
                 aria-describedby={failure ? 'join-error' : undefined}
-                className="min-h-12 border border-[#456] bg-[#1b2228] px-3 text-base"
+                className={inputClass}
               />
             </div>
 
-            <label className="flex items-start gap-3 text-sm leading-6 text-white/80">
+            <label className="flex items-start gap-3 text-sm leading-6 text-[#99aabb]">
               <input
                 type="checkbox"
                 name="consent"
                 checked={consent}
                 onChange={(event) => setConsent(event.target.checked)}
-                className="mt-1 h-5 w-5 shrink-0 accent-[#00e054]"
+                className="mt-1 h-5 w-5 shrink-0 accent-[#00c030]"
               />
               <span>
                 {t('join.consent')}{' '}
@@ -190,48 +261,58 @@ export default function WaitlistSignup({ locale }: { locale: Locale }) {
                   href={`/${locale}/privacy`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold text-[#00e054] underline underline-offset-4"
+                  className="font-semibold text-[#40bcf4] underline underline-offset-4"
                 >
                   {t('join.privacyLink')}
                 </a>
               </span>
             </label>
 
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <button type="submit" disabled={busy} className="min-h-12 bg-[#00e054] px-5 font-bold text-[#14181c] disabled:opacity-60">
-                {busy ? t('join.email.saving') : t('join.email.submit')}
-              </button>
-              <button
-                type="button"
-                onClick={() => { setStep('username'); setFailure(null); }}
-                className="min-h-12 border border-white/20 px-5 text-sm font-semibold"
-              >
-                {t('join.email.back')}
-              </button>
-            </div>
+            <button type="submit" disabled={busy} style={DISPLAY} className={bigButton('green')}>
+              {busy ? t('join.email.saving') : t('join.email.submit')}
+            </button>
+            <button
+              type="button"
+              onClick={() => { setStep('username'); setFailure(null); }}
+              className="min-h-11 self-center text-sm font-semibold text-[#99aabb] underline underline-offset-4"
+            >
+              {t('join.email.back')}
+            </button>
           </form>
         )}
 
         {step === 'done' && joined && (
-          <section role="status" className="flex flex-col gap-5 border border-[#00e054]/40 bg-[#1b2228] p-6">
-            <h2 className="text-3xl font-semibold leading-tight">
-              {joined.already_joined
-                ? t('join.done.already')
-                : joined.position
-                  ? t('join.done.position', { position: joined.position })
-                  : t('join.done.onList')}
-            </h2>
-            <p className="text-base leading-7 text-white/75">{t('join.done.body', { username: joined.username })}</p>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <button type="button" onClick={() => void share()} className="min-h-12 bg-[#00e054] px-5 font-bold text-[#14181c]">
-                {copied ? t('join.share.copied') : t('join.share.button')}
-              </button>
+          <section role="status" className="flex flex-col">
+            <Confetti seed={1} />
+            <div className="rounded-xl bg-[linear-gradient(135deg,#00d636_0%,#00a82a_100%)] px-6 pb-6 pt-7 sm:px-8">
+              <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#0b2a14]">{t('join.done.ticket')}</p>
+              <h2 style={DISPLAY} className="mt-3 leading-none">
+                <span className="block text-4xl uppercase text-[#0b2a14] sm:text-5xl">
+                  {joined.already_joined ? t('join.done.alreadyIn') : t('join.done.in')}
+                </span>{' '}
+                <span className="mt-1 block break-all text-[clamp(36px,11vw,72px)] text-white">@{joined.username}</span>
+              </h2>
+              <div className="mt-6 flex items-end justify-between gap-3 border-t-2 border-dashed border-[#0b2a14]/45 pt-4">
+                <span className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#0b2a14]">{t('join.done.seat')}</span>
+                {joined.position ? (
+                  <span style={DISPLAY} className="whitespace-nowrap text-4xl leading-none text-[#0b2a14] sm:text-5xl">
+                    {t('join.done.position', { position: joined.position })}
+                  </span>
+                ) : null}
+              </div>
             </div>
+            <Confetti seed={3} />
+            <p style={DISPLAY} className="mt-5 text-center text-2xl uppercase leading-snug tracking-wide text-white">
+              {t('join.done.body')}
+            </p>
+            <button type="button" onClick={() => void share()} style={DISPLAY} className={`mt-6 ${bigButton('orange')}`}>
+              {copied ? t('join.share.copied') : t('join.share.button')}
+            </button>
           </section>
         )}
 
         {failure && (
-          <p id="join-error" role="alert" className="border border-[#ff8000]/60 bg-[#1b2228] p-4 text-sm leading-6 text-white/90">
+          <p id="join-error" role="alert" className="rounded-md border border-[#ff8000]/60 bg-[#202830] p-4 text-sm leading-6 text-white/90">
             {failure.message}
           </p>
         )}
