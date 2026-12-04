@@ -45,7 +45,8 @@ def build_confirmation(username: str, locale: str, film_count: int | None) -> di
     """Subject, HTML and plain-text bodies for the waitlist confirmation."""
     c = _COPY.get(locale, _COPY["en"])
     user = html.escape(username)
-    privacy_url = f"https://movieswrapped.com/{locale if locale in _COPY else 'en'}/privacy"
+    # URLs carry no language; ?lang= opens the page in the email's language.
+    privacy_url = f"https://movieswrapped.com/privacy?lang={locale if locale in _COPY else 'en'}"
     lines = [c["body"].format(username=username)]
     if film_count:
         lines.append(c["teaser"].format(count=film_count))

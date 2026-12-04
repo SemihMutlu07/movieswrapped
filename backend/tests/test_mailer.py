@@ -49,11 +49,11 @@ def test_confirmation_copy_is_localized_and_escaped():
     tr = mailer.build_confirmation("someone", "tr", 47)
     assert tr["subject"] == "2026 wrap listesine girdin"
     assert "47 film" in tr["text"]
-    assert "/tr/privacy" in tr["html"]
+    assert "/privacy?lang=tr" in tr["html"]
     en = mailer.build_confirmation("someone", "xx", None)
     assert en["subject"].startswith("You're on the list")
     assert "films" not in en["text"].split("\n\n")[2]  # no teaser line without a count
-    assert "/en/privacy" in en["html"]
+    assert "/privacy?lang=en" in en["html"]
     weird = mailer.build_confirmation("<b>", "en", None)
     assert "@&lt;b&gt;" in weird["html"] and "@<b>" not in weird["html"]
 
