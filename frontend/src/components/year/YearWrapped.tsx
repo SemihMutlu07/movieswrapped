@@ -38,11 +38,14 @@ export default function YearWrapped({
 }) {
   const { t, locale, ready } = useI18n();
   const viewTracked = useRef(false);
-  const [username, setUsername] = useState(() => readUsername(initialUsername));
+  // First render must match the static HTML, which has no URL to read: only
+  // the prop counts until mount. ?u= and /u/<name> are read in the effect.
+  const [username, setUsername] = useState(() => (initialUsername ? readUsername(initialUsername) : ''));
+  const [urlRead, setUrlRead] = useState(Boolean(initialUsername));
   const [draft, setDraft] = useState(username);
   const [payload, setPayload] = useState<YearWrappedPayload | null>(null);
   const [failure, setFailure] = useState<Failure | null>(null);
-  const [loading, setLoading] = useState(Boolean(readUsername(initialUsername)));
+  const [loading, setLoading] = useState(Boolean(initialUsername));
   const [elapsed, setElapsed] = useState(0);
   const [copied, setCopied] = useState(false);
 
@@ -50,6 +53,7 @@ export default function YearWrapped({
     const next = readUsername(initialUsername);
     setUsername(next);
     setDraft(next);
+    setUrlRead(true);
   }, [initialUsername]);
 
   useEffect(() => {
@@ -132,7 +136,7 @@ export default function YearWrapped({
       <div className="mx-auto flex w-full max-w-xl flex-col gap-6">
         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#678]">Movies Wrapped · 2026</p>
 
-        {!username && (
+        {urlRead && !username && (
           <form
             className="flex flex-col gap-3 sm:flex-row"
             onSubmit={(event) => {
