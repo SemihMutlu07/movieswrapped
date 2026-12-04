@@ -15,20 +15,30 @@ that run also refreshes everyone already on the list. There is no webhook.
 
     10 4 * * * cd /path/to/movieswrapped/backend && python -m app.services.follower_refresh --seed semihmutsuz
 
+Poster URLs can be filled later without touching Letterboxd. That path only
+calls TMDB for each stored ``stats.top_rated`` row that is still missing a
+poster. It needs ``TMDB_API_KEY`` and never fetches diary HTML:
+
+    cd backend
+    export TMDB_API_KEY=...
+    python -m app.services.follower_refresh --enrich-posters --year 2026
+
 The client that read these diaries from a home network is curl_cffi with
 chrome131 impersonation. Followers pagination follows the ``a.next`` link only.
 Leave about 1.5 seconds between requests. On a Cloudflare 403, wait 90 seconds
 and try that request once more. A failure leaves any file already stored.
 
 Diary HTML is Cloudflare-challenged from this project's datacenter hosts. Run
-the command from a home network. Commit backend/data/year_wrapped afterwards
-so the site can serve the files.
+the scrape command from a home network. Commit backend/data/year_wrapped
+afterwards so the site can serve the files. ``--enrich-posters`` is safe on any
+host that can reach api.themoviedb.org.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 from datetime import datetime, timezone
@@ -45,8 +55,10 @@ from app.services.diary_year import (
     _attach_posters,
     _classify,
     compute_year_stats,
+    load_stored_year,
     scrape_diary_year,
     store_root,
+    stored_year_path,
     write_stored_year,
 )
 
@@ -403,21 +415,152 @@ def import_prepared_export(document: dict[str, Any], *, year: int = 2026) -> dic
     return {"wrote": wrote, "followers": len(follower_names)}
 
 
+def _stored_usernames(year: int) -> list[str]:
+    """Usernames that already have a prepared diary file for this year."""
+    index_path = _index_path(year)
+    if index_path.is_file():
+        try:
+            index = json.loads(index_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            index = {}
+        names = [str(index.get("seed") or "").strip().lower()]
+        names.extend(str(name).strip().lower() for name in (index.get("followers") or []))
+        ordered: list[str] = []
+        seen: set[str] = set()
+        for name in names:
+            if name and name not in seen and stored_year_path(name, year).is_file():
+                seen.add(name)
+                ordered.append(name)
+        if ordered:
+            return ordered
+    year_dir = store_root() / str(year)
+    if not year_dir.is_dir():
+        return []
+    names = []
+    for path in sorted(year_dir.glob("*.json")):
+        if path.name in ("index.json", "last_report.json"):
+            continue
+        names.append(path.stem.lower())
+    return names
+
+
+def enrich_stored_posters(
+    year: int,
+    *,
+    only: Optional[list[str]] = None,
+) -> dict[str, Any]:
+    """Fill missing top_rated posters from TMDB. Does not contact Letterboxd."""
+    if not os.getenv("TMDB_API_KEY", "").strip():
+        raise DiaryYearError(
+            "tmdb_key_missing",
+            "Set TMDB_API_KEY before enriching posters. This step does not scrape Letterboxd.",
+        )
+    started = time.perf_counter()
+    if only is None:
+        targets = _stored_usernames(year)
+    else:
+        targets = []
+        for name in only:
+            cleaned = name.strip().lstrip("@").lower()
+            if cleaned and cleaned not in targets:
+                targets.append(cleaned)
+    report: dict[str, Any] = {
+        "year": year,
+        "started_at": _now(),
+        "letterboxd_contacted": False,
+        "targets": targets,
+        "updated": [],
+        "unchanged": [],
+        "skipped": [],
+    }
+    for username in targets:
+        payload = load_stored_year(username, year)
+        if payload is None:
+            report["skipped"].append({"username": username, "reason": "missing_or_invalid_store"})
+            continue
+        stats = payload.get("stats")
+        if not isinstance(stats, dict):
+            report["skipped"].append({"username": username, "reason": "missing_stats"})
+            continue
+        before = [
+            row.get("poster_url")
+            for row in (stats.get("top_rated") or [])
+            if isinstance(row, dict)
+        ]
+        _attach_posters(stats)
+        after = [
+            row.get("poster_url")
+            for row in (stats.get("top_rated") or [])
+            if isinstance(row, dict)
+        ]
+        filled = sum(1 for url in after if isinstance(url, str) and url)
+        newly = sum(
+            1
+            for old, new in zip(before, after)
+            if not old and isinstance(new, str) and new
+        )
+        if newly:
+            payload["stats"] = stats
+            path = write_stored_year(payload)
+            report["updated"].append({
+                "username": username,
+                "path": str(path),
+                "posters_filled": filled,
+                "posters_added": newly,
+            })
+        else:
+            report["unchanged"].append({
+                "username": username,
+                "posters_filled": filled,
+            })
+    report["finished_at"] = _now()
+    report["elapsed_ms"] = int((time.perf_counter() - started) * 1000)
+    report_path = store_root() / str(year) / "last_poster_enrich_report.json"
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    return report
+
+
 def main(argv: Optional[list[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Store full-year diaries for a member and their followers.")
     parser.add_argument("--seed", default="semihmutsuz")
     parser.add_argument("--year", type=int, default=2026)
-    parser.add_argument("--users", default="", help="Comma-separated usernames to refresh without reading the followers list.")
+    parser.add_argument("--users", default="", help="Comma-separated usernames to refresh or enrich without reading the followers list.")
     parser.add_argument("--user-delay", type=float, default=USER_DELAY_SECONDS)
     parser.add_argument("--page-delay", type=float, default=PAGE_DELAY_SECONDS)
     parser.add_argument("--import", dest="import_path", default="", help="Write the prepared store from a home-IP export JSON.")
+    parser.add_argument(
+        "--enrich-posters",
+        action="store_true",
+        help="Fill missing stats.top_rated posters via TMDB only. Does not scrape Letterboxd.",
+    )
     args = parser.parse_args(argv)
+    only = [part for part in args.users.split(",") if part.strip()] or None
     if args.import_path:
         document = json.loads(Path(args.import_path).read_text(encoding="utf-8"))
         imported = import_prepared_export(document, year=args.year)
         print(json.dumps({"ok": True, "wrote": len(imported["wrote"]), "followers": imported["followers"]}, indent=2))
         return 0
-    only = [part for part in args.users.split(",") if part.strip()] or None
+    if args.enrich_posters:
+        try:
+            report = enrich_stored_posters(args.year, only=only)
+        except DiaryYearError as exc:
+            print(json.dumps({
+                "ok": False,
+                "code": exc.code,
+                "message": exc.message,
+                "evidence": exc.evidence,
+            }, ensure_ascii=False, indent=2))
+            return 2
+        print(json.dumps({
+            "ok": True,
+            "letterboxd_contacted": False,
+            "updated": len(report["updated"]),
+            "unchanged": len(report["unchanged"]),
+            "skipped": report["skipped"],
+            "elapsed_ms": report["elapsed_ms"],
+        }, ensure_ascii=False, indent=2))
+        return 0
     try:
         report = refresh_follower_wrapped(
             args.seed,

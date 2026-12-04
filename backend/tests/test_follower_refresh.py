@@ -229,3 +229,52 @@ def test_blocked_diary_html_is_not_replaced_by_the_profile_feed():
     with pytest.raises(DiaryYearError):
         scrape_diary_year("semihmutsuz", 2026, fetch=fetch, sleeper=lambda _s: None, allow_rss=False)
     assert not any(url.endswith("/rss/") for url in seen)
+
+
+def test_enrich_posters_fills_top_rated_without_letterboxd(monkeypatch, tmp_path):
+    monkeypatch.setenv("YEAR_WRAPPED_DIR", str(tmp_path))
+    monkeypatch.delenv("TMDB_API_KEY", raising=False)
+    from app.services.follower_refresh import enrich_stored_posters, import_prepared_export
+
+    import_prepared_export({
+        "owner": "semihmutsuz",
+        "semihmutsuz_diary": {
+            "username": "semihmutsuz",
+            "entries": [{
+                "title": "Fargo",
+                "film_url": "https://letterboxd.com/film/fargo/",
+                "watch_date": "2026-01-02",
+                "rating": 5.0,
+            }],
+        },
+        "backfill": {"users": []},
+    })
+    stored = json.loads((tmp_path / "2026" / "semihmutsuz.json").read_text(encoding="utf-8"))
+    assert stored["stats"]["top_rated"][0]["poster_url"] is None
+
+    monkeypatch.setenv("TMDB_API_KEY", "test-key")
+
+    def fake_poster(title: str, year):
+        assert title == "Fargo"
+        return "https://image.tmdb.org/t/p/w342/fargo.jpg"
+
+    monkeypatch.setattr("app.services.diary_year._tmdb_poster", fake_poster)
+
+    report = enrich_stored_posters(2026, only=["semihmutsuz"])
+    assert report["letterboxd_contacted"] is False
+    assert report["updated"][0]["username"] == "semihmutsuz"
+    assert report["updated"][0]["posters_added"] == 1
+    enriched = json.loads((tmp_path / "2026" / "semihmutsuz.json").read_text(encoding="utf-8"))
+    assert enriched["stats"]["top_rated"][0]["poster_url"] == "https://image.tmdb.org/t/p/w342/fargo.jpg"
+    assert enriched["source"] == "diary_html"
+    assert enriched["entries"][0]["title"] == "Fargo"
+
+
+def test_enrich_posters_requires_tmdb_key(monkeypatch, tmp_path):
+    monkeypatch.setenv("YEAR_WRAPPED_DIR", str(tmp_path))
+    monkeypatch.delenv("TMDB_API_KEY", raising=False)
+    from app.services.follower_refresh import enrich_stored_posters
+
+    with pytest.raises(DiaryYearError) as raised:
+        enrich_stored_posters(2026, only=["semihmutsuz"])
+    assert raised.value.code == "tmdb_key_missing"
