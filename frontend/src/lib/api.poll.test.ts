@@ -1,28 +1,28 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { SCRAPE_POLL_INTERVAL_MS, scrapeProfile } from './api';
+import { SCRAPE_POLL_INTERVAL_MS, importScrape } from './api';
 
 // Backend allows one 400ms tab (150 polls / 60s) plus 50% headroom.
 const ONE_TAB_POLLS_PER_WINDOW = Math.floor(60_000 / 400);
 
-describe('scrape progress poll budget', () => {
-  it('keeps one profile-scrape tab inside the progress rate limit', () => {
+describe('import/progress poll budget', () => {
+  it('keeps one import tab inside the progress rate limit', () => {
     const polls = Math.floor(60_000 / SCRAPE_POLL_INTERVAL_MS);
     expect(polls).toBeGreaterThan(0);
     expect(polls).toBeLessThanOrEqual(ONE_TAB_POLLS_PER_WINDOW);
   });
 });
 
-describe('scrapeProfile progress polling', () => {
+describe('importScrape progress polling', () => {
   afterEach(() => {
     vi.unstubAllGlobals();
     vi.useRealTimers();
   });
 
-  it('waits out a progress 429 and still returns the scrape result', async () => {
+  it('waits out a progress 429 and still returns the import result', async () => {
     vi.useFakeTimers();
     let progressCalls = 0;
     const fetchMock = vi.fn(async (url: string) => {
-      if (String(url).includes('/api/scrape-profile')) {
+      if (String(url).includes('/api/import-scrape')) {
         return new Response(
           JSON.stringify({ task_id: 'task-1', poll_token: 'tok', status: 'pending' }),
           { status: 202, headers: { 'Content-Type': 'application/json' } },
@@ -45,7 +45,7 @@ describe('scrapeProfile progress polling', () => {
     });
     vi.stubGlobal('fetch', fetchMock);
 
-    const pending = scrapeProfile('semihmutsuz');
+    const pending = importScrape({ user: 'semihmutsuz', films: [{ title: 'A' }], diary: [] });
     await vi.runAllTimersAsync();
     const result = await pending;
 

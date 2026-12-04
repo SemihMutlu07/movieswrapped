@@ -13,7 +13,6 @@ import {
   isLetterboxdExportFilename,
   parseLetterboxdUsername,
   testBackend,
-  type ScrapeProgress,
 } from '@/lib/api';
 import { needsZipFallback, normalizeError, type NormalizedError } from '@/lib/errors';
 import { storyPath, yearPath } from '@/lib/routes';
@@ -151,11 +150,6 @@ export function useLandingAnalysis({
   const [error, setError] = useState<NormalizedError | null>(null);
   const [usernameInput, setUsernameInput] = useState('');
   const [usernameFocused, setUsernameFocused] = useState(false);
-  const [isScraping, setIsScraping] = useState(false);
-  const [activeScrapeUsername, setActiveScrapeUsername] = useState('');
-  const [scrapeProgress, setScrapeProgress] = useState<ScrapeProgress | null>(null);
-  const [scrapeResultReady, setScrapeResultReady] = useState(false);
-  const storyDestinationRef = useRef<string | null>(null);
   const lastActionRef = useRef<'upload' | 'scrape' | null>(null);
   const uploadSectionRef = useRef<HTMLElement | null>(null);
   const usernamePlaceholder = useTypewriterPlaceholder(
@@ -451,23 +445,11 @@ export function useLandingAnalysis({
     router.push(yearPath(username, locale));
   }, [locale, router, usernameInput]);
 
-  const handleStoryReady = useCallback(() => {
-    const destination = storyDestinationRef.current;
-    if (!destination) return;
-    storyDestinationRef.current = null;
-    router.push(destination);
-  }, [router]);
-
   const handleCancel = useCallback(() => {
     analysisGeneration.current += 1;
     abortRef.current?.abort();
     abortRef.current = null;
-    storyDestinationRef.current = null;
     setIsUploading(false);
-    setIsScraping(false);
-    setActiveScrapeUsername('');
-    setScrapeProgress(null);
-    setScrapeResultReady(false);
     setError(null);
   }, []);
 
@@ -494,12 +476,7 @@ export function useLandingAnalysis({
   return {
     isPhone,
     isUploading,
-    isScraping,
-    activeScrapeUsername,
-    scrapeProgress,
-    scrapeResultReady,
     handleCancel,
-    handleStoryReady,
     view: {
       showUsernameScrape,
       allowPhoneUpload,

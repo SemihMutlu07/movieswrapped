@@ -16,8 +16,8 @@ class Settings(BaseSettings):
     debug_cinema_scale: bool = False
     log_level: str = "INFO"
 
-    # Shared secret for the outbound X370 worker (`X-Worker-Token`).
-    # When set, /api/scrape-profile queues jobs instead of scraping on Render.
+    # Shared secret for the outbound X370 residential worker (`X-Worker-Token`).
+    # Live /api/scrape-profile is gone; the worker remains for laptop profile jobs.
     worker_token: str = ""
     worker_heartbeat_max_age_seconds: int = 60
     # Bump together with app.worker.safari_worker.WORKER_PROTOCOL_VERSION.

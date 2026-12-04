@@ -324,52 +324,6 @@ export async function importScrape(
   }
 }
 
-export async function scrapeProfile(
-  username: string,
-  analysisPeriod: AnalysisPeriod = 'lifetime',
-  signal?: AbortSignal,
-  onProgress?: (p: ScrapeProgress) => void,
-): Promise<ScrapeProfileResult> {
-  const url = `${API_BASE}/api/scrape-profile`;
-
-  try {
-    const r = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ username, period: analysisPeriod, analysis_period: analysisPeriod }),
-      signal,
-    });
-
-    if (!r.ok) {
-      throw await parseApiFailure(r, 'profile scraping', `scrape ${r.status}`);
-    }
-
-    const data = await r.json();
-
-    // 202 Accepted direct task or async job without immediate stats
-    if (data && data.task_id && !data.stats) {
-      // Blocked scrapes fail in ~1s; poll faster than the 2s analyze interval.
-      const result = await pollTask<ScrapeProfileResult>(data.task_id, data.poll_token, {
-        onProgress,
-        signal,
-        intervalMs: SCRAPE_POLL_INTERVAL_MS,
-      });
-      return { ...result, task_id: data.task_id };
-    }
-
-    if (!data || data.status === 'error') {
-      throw new Error(data?.detail || 'Scraping failed');
-    }
-
-    return data as ScrapeProfileResult;
-  } catch (error) {
-    if (signal?.aborted || isAbortError(error) || (error instanceof DOMException && error.name === 'AbortError')) {
-      throw new DOMException('Aborted', 'AbortError');
-    }
-    throw handleApiError(error, 'profile scraping');
-  }
-}
-
 export interface YearWrappedEntry {
   title: string;
   release_year?: number | null;

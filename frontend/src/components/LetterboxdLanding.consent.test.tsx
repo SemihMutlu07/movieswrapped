@@ -6,7 +6,6 @@ import { I18nProvider } from '@/i18n/I18nProvider';
 const apiMocks = vi.hoisted(() => ({
   analyzeFiles: vi.fn(),
   parseLetterboxdUsername: vi.fn(),
-  scrapeProfile: vi.fn(),
   testBackend: vi.fn(),
 }));
 
@@ -41,7 +40,6 @@ vi.mock('@/lib/api', async (importOriginal) => {
     ...actual,
     analyzeFiles: apiMocks.analyzeFiles,
     parseLetterboxdUsername: apiMocks.parseLetterboxdUsername,
-    scrapeProfile: apiMocks.scrapeProfile,
     testBackend: apiMocks.testBackend,
   };
 });
@@ -85,14 +83,6 @@ describe('LetterboxdLanding persistence', () => {
     analysisRunMocks.startAnalysis.mockResolvedValue({ id: 'run-1' });
     analysisRunMocks.finishAnalysis.mockResolvedValue(undefined);
     sessionMocks.upsertUserSession.mockResolvedValue(undefined);
-    apiMocks.scrapeProfile.mockResolvedValue({
-      status: 'success',
-      stats: {
-        scraped_username: 'alice',
-        total_films: 12,
-        favorite_genre: { name: 'Drama', count: 4 },
-      },
-    });
   });
 
   afterEach(() => {
@@ -144,7 +134,6 @@ describe('LetterboxdLanding persistence', () => {
     await submitUsername('alice');
 
     await waitFor(() => expect(routerMocks.push).toHaveBeenCalledWith('/en/year?u=alice'));
-    expect(apiMocks.scrapeProfile).not.toHaveBeenCalled();
     expect(sessionStorage.getItem('letterboxdStats')).toBeNull();
     expect(analyticsMocks.trackEvent).toHaveBeenCalledWith(
       'analyze_started',

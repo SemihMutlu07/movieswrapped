@@ -80,50 +80,9 @@ def test_analysis_period_bounds():
 
 
 @pytest.mark.asyncio
-async def test_scrape_route_submission(client: AsyncClient):
-    with patch("app.routes.analyze._run_scrape", new=AsyncMock()):
-        r = await client.post("/api/scrape-profile", json={"username": "valid_user_123"})
-        assert r.status_code == 202
-        data = r.json()
-        assert "task_id" in data
-        assert "poll_token" in data
-        assert data["status"] == "pending"
-
-
-@pytest.mark.asyncio
-async def test_scrape_route_rejects_invalid_username(client: AsyncClient):
-    r = await client.post("/api/scrape-profile", json={"username": ""})
-    assert r.status_code == 400
-    assert r.json()["detail"]["error_code"] == "invalid_username"
-
-    r = await client.post("/api/scrape-profile", json={"username": "user with spaces"})
-    assert r.status_code == 400
-    assert r.json()["detail"]["error_code"] == "invalid_username"
-
-    r = await client.post("/api/scrape-profile", json={"username": "user<script>"})
-    assert r.status_code == 400
-    assert r.json()["detail"]["error_code"] == "invalid_username"
-
-
-@pytest.mark.asyncio
-async def test_scrape_route_rejects_invalid_period(client: AsyncClient):
-    r = await client.post(
-        "/api/scrape-profile",
-        json={"username": "validuser", "period": "decade"},
-    )
-    assert r.status_code == 400
-    assert r.json()["detail"]["error_code"] == "invalid_analysis_period"
-
-
-@pytest.mark.asyncio
-async def test_scrape_route_rejects_invalid_json(client: AsyncClient):
-    r = await client.post(
-        "/api/scrape-profile",
-        content=b"not json",
-        headers={"Content-Type": "application/json"},
-    )
-    assert r.status_code == 400
-    assert r.json()["detail"]["error_code"] == "invalid_json"
+async def test_live_scrape_profile_route_is_gone(client: AsyncClient):
+    r = await client.post("/api/scrape-profile", json={"username": "valid_user_123"})
+    assert r.status_code == 404
 
 
 # ---- progress & trace exposure -----------------------------------------------

@@ -17,12 +17,10 @@ from fastapi import APIRouter, File, HTTPException, Request, UploadFile
 from fastapi.responses import JSONResponse
 
 from app import task_manager
-from app.config import settings
 from app.routes.feedback import _parse_letterboxd_username
-from app.routes.worker import QUEUE_FULL_MESSAGE, WORKER_OFFLINE_MESSAGE
 from app.services.analysis import process_comprehensive_letterboxd_data
 from app.services.run_log import persist_run
-from app.services.scrape_cache import lookup_scrape_cache, store_scrape_cache
+from app.services.scrape_cache import store_scrape_cache
 from app.services.scrape_pipeline import (
     ScrapeAnalysisEmpty,
     normalize_analysis_period,
@@ -380,103 +378,6 @@ async def _run_scrape(
             task_id=task_id,
             trace_events=trace_events,
         )
-
-
-@router.post("/api/scrape-profile", status_code=202)
-async def scrape_profile(request: Request):
-    """
-    Scrape a public Letterboxd profile and run the analysis pipeline asynchronously.
-    Returns 202 Accepted with a task_id and poll_token for progress polling.
-    """
-    enforce_rate_limit(request, "scrape_profile", limit=5, window=600)
-    try:
-        body = await request.json()
-    except Exception:
-        raise HTTPException(
-            status_code=400,
-            detail={"error_code": "invalid_json", "message": "Request body must be valid JSON."},
-        )
-    raw_username = str(body.get("username") or "").strip()
-    username = raw_username.lower()
-    if not username or not re.match(r"^[a-z0-9_]+$", username):
-        logger.warning("scrape-profile invalid_username: raw=%r sanitized=%r", raw_username, username if username else "<empty>")
-        raise HTTPException(
-            status_code=400,
-            detail={"error_code": "invalid_username", "message": "Please enter a valid Letterboxd username."},
-        )
-    raw_period = body.get("period") or body.get("analysis_period")
-    try:
-        analysis_period = normalize_analysis_period(raw_period)
-    except ValueError as exc:
-        raise HTTPException(
-            status_code=400,
-            detail={"error_code": "invalid_analysis_period", "message": str(exc)},
-        ) from exc
-
-    cached_stats = await lookup_scrape_cache(username, analysis_period)
-    if cached_stats:
-        task_id = task_manager.create_task_state(client_key(request))
-        task = task_manager.get_task_state(task_id)
-        if task:
-            task.kind = "scrape"
-            task.username = username
-            task.cached = True
-            task.options = {"analysis_period": analysis_period, "cached": True}
-        task_manager.set_task_done(
-            task_id,
-            {"status": "success", "stats": cached_stats, "cached": True, "queue_wait_ms": 0},
-        )
-        return JSONResponse(
-            status_code=202,
-            content={"task_id": task_id, "poll_token": task.poll_token, "status": "pending", "cached": True},
-        )
-
-    if settings.desktop_worker_enabled:
-        if not task_manager.is_worker_online(settings.worker_heartbeat_max_age_seconds):
-            persist_run(
-                username,
-                "scrape",
-                {},
-                ok=False,
-                error_message=WORKER_OFFLINE_MESSAGE,
-                error_type="desktop_worker_offline",
-                error_stage="desktop_worker_offline",
-            )
-            raise HTTPException(
-                status_code=503,
-                detail={
-                    "error_code": "desktop_worker_offline",
-                    "message": WORKER_OFFLINE_MESSAGE,
-                },
-            )
-        if task_manager.scrape_queue_depth() >= task_manager.SCRAPE_QUEUE_CAP:
-            raise HTTPException(
-                status_code=503,
-                detail={
-                    "error_code": "queue_full",
-                    "message": QUEUE_FULL_MESSAGE,
-                },
-            )
-        task_id = task_manager.create_scrape_job(
-            username,
-            owner_key=client_key(request),
-            options={"analysis_period": analysis_period},
-        )
-        task = task_manager.get_task_state(task_id)
-        return JSONResponse(
-            status_code=202,
-            content={"task_id": task_id, "poll_token": task.poll_token, "status": "pending"},
-        )
-
-    task_id = task_manager.create_task_state(client_key(request))
-    session = request.app.state.aiohttp_session
-    asyncio.create_task(_run_scrape(task_id, session, username, analysis_period))
-
-    task = task_manager.get_task_state(task_id)
-    return JSONResponse(
-        status_code=202,
-        content={"task_id": task_id, "poll_token": task.poll_token, "status": "pending"},
-    )
 
 
 MAX_IMPORT_ITEMS = 20_000

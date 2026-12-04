@@ -1,8 +1,7 @@
 """Minimal outbound-worker control plane: token, heartbeat, claim, postback."""
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
-from unittest.mock import AsyncMock, patch
+from unittest.mock import patch
 
 import pytest
 from httpx import ASGITransport, AsyncClient
@@ -49,6 +48,17 @@ def _headers(token: str = TOKEN) -> dict[str, str]:
     return {"X-Worker-Token": token}
 
 
+def _enqueue(username: str, period: str = "lifetime") -> tuple[str, str]:
+    task_id = task_manager.create_scrape_job(
+        username,
+        owner_key="test-owner",
+        options={"analysis_period": period},
+    )
+    task = task_manager.get_task_state(task_id)
+    assert task is not None
+    return task_id, task.poll_token
+
+
 @pytest.mark.asyncio
 async def test_worker_routes_reject_missing_and_wrong_token(client, worker_auth):
     r = await client.post("/api/worker/heartbeat")
@@ -60,37 +70,9 @@ async def test_worker_routes_reject_missing_and_wrong_token(client, worker_auth)
 
 
 @pytest.mark.asyncio
-async def test_scrape_without_worker_token_still_runs_inline(client):
-    original = settings.worker_token
-    settings.worker_token = ""
-    try:
-        assert not settings.desktop_worker_enabled
-        with patch("app.routes.analyze._run_scrape", new=AsyncMock()):
-            r = await client.post("/api/scrape-profile", json={"username": "alice"})
-        assert r.status_code == 202
-        assert r.json()["status"] == "pending"
-    finally:
-        settings.worker_token = original
-
-
-@pytest.mark.asyncio
-async def test_scrape_fails_fast_to_zip_when_worker_offline(client, worker_auth):
+async def test_scrape_profile_product_route_is_gone(client):
     r = await client.post("/api/scrape-profile", json={"username": "alice"})
-    assert r.status_code == 503
-    detail = r.json()["detail"]
-    assert detail["error_code"] == "desktop_worker_offline"
-    assert "live scan is offline" in detail["message"].lower()
-    assert "bookmarklet" in detail["message"].lower()
-    assert "zip" in detail["message"].lower()
-
-
-@pytest.mark.asyncio
-async def test_stale_heartbeat_fails_fast_to_zip(client, worker_auth):
-    await client.post("/api/worker/heartbeat", headers=_headers(), json=_hb())
-    task_manager._last_worker_heartbeat = datetime.now(timezone.utc) - timedelta(seconds=120)
-    r = await client.post("/api/scrape-profile", json={"username": "alice"})
-    assert r.status_code == 503
-    assert r.json()["detail"]["error_code"] == "desktop_worker_offline"
+    assert r.status_code == 404
 
 
 @pytest.mark.asyncio
@@ -98,10 +80,7 @@ async def test_heartbeat_enqueue_claim_complete(client, worker_auth):
     hb = await client.post("/api/worker/heartbeat", headers=_headers(), json=_hb())
     assert hb.status_code == 200
 
-    queued = await client.post("/api/scrape-profile", json={"username": "semihmutsuz", "period": "year"})
-    assert queued.status_code == 202
-    task_id = queued.json()["task_id"]
-    poll_token = queued.json()["poll_token"]
+    task_id, poll_token = _enqueue("semihmutsuz", "year")
 
     claimed = await client.get("/api/worker/next", headers=_headers(), params={"worker_id": "x370"})
     assert claimed.status_code == 200
@@ -136,9 +115,7 @@ async def test_heartbeat_enqueue_claim_complete(client, worker_auth):
 @pytest.mark.asyncio
 async def test_worker_failed_postback(client, worker_auth):
     await client.post("/api/worker/heartbeat", headers=_headers(), json=_hb())
-    queued = await client.post("/api/scrape-profile", json={"username": "blockeduser"})
-    task_id = queued.json()["task_id"]
-    poll_token = queued.json()["poll_token"]
+    task_id, poll_token = _enqueue("blockeduser")
     job = (await client.get("/api/worker/next", headers=_headers(), params={"worker_id": "x370"})).json()["job"]
 
     failed = await client.post(
@@ -177,28 +154,22 @@ async def test_heartbeat_rejects_protocol_mismatch(client, worker_auth):
 
 
 @pytest.mark.asyncio
-async def test_progress_includes_queue_position_and_eta(client, worker_auth):
+async def test_progress_includes_queue_position(client, worker_auth):
     await client.post("/api/worker/heartbeat", headers=_headers(), json=_hb())
-    first = await client.post("/api/scrape-profile", json={"username": "alice"})
-    second = await client.post("/api/scrape-profile", json={"username": "bob"})
-    assert first.status_code == 202
-    token = second.json()["poll_token"]
+    _enqueue("alice")
+    second_id, token = _enqueue("bob")
     progress = await client.get(
-        f"/api/progress/{second.json()['task_id']}",
+        f"/api/progress/{second_id}",
         headers={"X-Task-Token": token},
     )
     body = progress.json()
     assert body["queue_position"] == 2
-    assert body["eta_seconds"] == 15
 
 
 @pytest.mark.asyncio
 async def test_scan_stage_events_fill_progress(client, worker_auth):
     await client.post("/api/worker/heartbeat", headers=_headers(), json=_hb())
-    queued = await client.post("/api/scrape-profile", json={"username": "alice"})
-    assert queued.status_code == 202
-    task_id = queued.json()["task_id"]
-    poll_token = queued.json()["poll_token"]
+    task_id, poll_token = _enqueue("alice")
     job = (await client.get("/api/worker/next", headers=_headers(), params={"worker_id": "x370"})).json()["job"]
 
     claimed = await client.get(f"/api/progress/{task_id}", headers={"X-Task-Token": poll_token})
@@ -234,37 +205,3 @@ async def test_scan_stage_events_fill_progress(client, worker_auth):
         assert body["progress"] == step
         assert body["total"] == 4
         assert not (body["progress"] == 0 and body["total"] == 0)
-
-
-@pytest.mark.asyncio
-async def test_queue_cap_overflow_points_at_bookmarklet_and_zip(client, worker_auth, monkeypatch):
-    monkeypatch.setattr(task_manager, "SCRAPE_QUEUE_CAP", 1)
-    await client.post("/api/worker/heartbeat", headers=_headers(), json=_hb())
-    first = await client.post("/api/scrape-profile", json={"username": "alice"})
-    assert first.status_code == 202
-    second = await client.post("/api/scrape-profile", json={"username": "bob"})
-    assert second.status_code == 503
-    detail = second.json()["detail"]
-    assert detail["error_code"] == "queue_full"
-    message = detail["message"].lower()
-    assert "bookmarklet" in message
-    assert "zip" in message
-    claimed = await client.get("/api/worker/next", headers=_headers(), params={"worker_id": "x370"})
-    assert claimed.json()["job"]["username"] == "alice"
-
-
-@pytest.mark.asyncio
-async def test_scrape_profile_cache_hit_skips_worker(client, worker_auth):
-    cached = {"total_films": 42, "scraped_username": "alice"}
-    with patch("app.routes.analyze.lookup_scrape_cache", new=AsyncMock(return_value=cached)):
-        r = await client.post("/api/scrape-profile", json={"username": "alice"})
-    assert r.status_code == 202
-    task_id = r.json()["task_id"]
-    poll_token = r.json()["poll_token"]
-    progress = await client.get(f"/api/progress/{task_id}", headers={"X-Task-Token": poll_token})
-    body = progress.json()
-    assert body["status"] == "done"
-    assert body["cached"] is True
-    assert body["result"]["stats"]["total_films"] == 42
-    claimed = await client.get("/api/worker/next", headers=_headers(), params={"worker_id": "x370"})
-    assert claimed.json()["job"] is None

@@ -56,14 +56,18 @@ def _headers(token: str = TOKEN) -> dict[str, str]:
 async def _claimed_job(client: AsyncClient, username: str = "semihmutsuz") -> tuple[str, str, str]:
     hb = await client.post("/api/worker/heartbeat", headers=_headers(), json=_hb())
     assert hb.status_code == 200
-    queued = await client.post("/api/scrape-profile", json={"username": username, "period": "lifetime"})
-    assert queued.status_code == 202
-    body = queued.json()
+    task_id = task_manager.create_scrape_job(
+        username,
+        owner_key="test-owner",
+        options={"analysis_period": "lifetime"},
+    )
+    task = task_manager.get_task_state(task_id)
+    assert task is not None
     claimed = await client.get("/api/worker/next", headers=_headers(), params={"worker_id": "x370"})
     assert claimed.status_code == 200
     job = claimed.json()["job"]
-    assert job["task_id"] == body["task_id"]
-    return body["task_id"], body["poll_token"], job["lease_token"]
+    assert job["task_id"] == task_id
+    return task_id, task.poll_token, job["lease_token"]
 
 
 def _age_claim(task_id: str, seconds: float) -> None:
@@ -88,15 +92,6 @@ async def test_one_tab_progress_poll_is_not_429(client: AsyncClient):
     for _ in range(one_tab_polls):
         response = await client.get(f"/api/progress/{task_id}", headers=headers)
         assert response.status_code == 200, response.text
-
-
-@pytest.mark.asyncio
-async def test_missing_worker_is_503(client: AsyncClient, worker_auth):
-    response = await client.post("/api/scrape-profile", json={"username": "semihmutsuz"})
-    assert response.status_code == 503
-    detail = response.json()["detail"]
-    assert detail["error_code"] == "desktop_worker_offline"
-    assert "zip" in detail["message"].lower()
 
 
 @pytest.mark.asyncio
