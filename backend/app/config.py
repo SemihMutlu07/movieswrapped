@@ -24,6 +24,15 @@ class Settings(BaseSettings):
     supabase_ops_password: str = ""
     run_retention_days: int = 30
 
+    # Transactional email (waitlist confirmation, Dec 31 wrap). Unset = emails are skipped.
+    resend_api_key: str = ""
+    mail_from: str = ""  # e.g. "MoviesWrapped <wrap@mail.movieswrapped.com>"
+    mail_reply_to: str = ""
+
+    @property
+    def mail_enabled(self) -> bool:
+        return bool(self.resend_api_key and self.mail_from)
+
     @property
     def supabase_enabled(self) -> bool:
         return bool(

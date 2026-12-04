@@ -1,0 +1,131 @@
+"""Waitlist confirmation email: content, Resend call, and wiring into POST /api/waitlist."""
+
+from __future__ import annotations
+
+from unittest.mock import AsyncMock, patch
+
+import httpx
+import pytest
+from httpx import ASGITransport, AsyncClient
+
+from app import supabase_ops
+from app.config import settings
+from app.services import mailer
+
+GOOD = {"username": "someone", "email": "fan@example.com", "consent": True, "locale": "tr"}
+TEASER = {"ok": True, "username": "someone", "year": 2026, "film_count": 47, "capped": False, "source": "rss"}
+
+
+@pytest.fixture
+def mail_on(monkeypatch):
+    monkeypatch.setattr(settings, "resend_api_key", "re_test")
+    monkeypatch.setattr(settings, "mail_from", "MoviesWrapped <wrap@mail.movieswrapped.com>")
+    monkeypatch.setattr(settings, "mail_reply_to", "")
+
+
+def _fake_client(status=200, text='{"id":"x"}', exc=None):
+    calls = []
+
+    class FakeClient:
+        def __init__(self, *a, **kw):
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *a):
+            return False
+
+        async def post(self, url, json=None, headers=None):
+            calls.append({"url": url, "json": json, "headers": headers})
+            if exc:
+                raise exc
+            return httpx.Response(status, text=text)
+
+    return FakeClient, calls
+
+
+def test_confirmation_copy_is_localized_and_escaped():
+    tr = mailer.build_confirmation("someone", "tr", 47)
+    assert tr["subject"] == "2026 wrap listesine girdin"
+    assert "47 film" in tr["text"]
+    assert "/tr/privacy" in tr["html"]
+    en = mailer.build_confirmation("someone", "xx", None)
+    assert en["subject"].startswith("You're on the list")
+    assert "films" not in en["text"].split("\n\n")[2]  # no teaser line without a count
+    assert "/en/privacy" in en["html"]
+    weird = mailer.build_confirmation("<b>", "en", None)
+    assert "@&lt;b&gt;" in weird["html"] and "@<b>" not in weird["html"]
+
+
+@pytest.mark.asyncio
+async def test_skipped_without_config(monkeypatch):
+    monkeypatch.setattr(settings, "resend_api_key", "")
+    FakeClient, calls = _fake_client()
+    with patch.object(mailer.httpx, "AsyncClient", FakeClient):
+        assert await mailer.send_waitlist_confirmation("a@b.co", "someone", "en", 3) is False
+    assert calls == []
+
+
+@pytest.mark.asyncio
+async def test_sends_to_resend_with_idempotency_key(mail_on):
+    FakeClient, calls = _fake_client()
+    with patch.object(mailer.httpx, "AsyncClient", FakeClient):
+        assert await mailer.send_waitlist_confirmation("fan@example.com", "someone", "en", 47) is True
+    (call,) = calls
+    assert call["url"] == "https://api.resend.com/emails"
+    assert call["json"]["to"] == ["fan@example.com"]
+    assert call["json"]["from"] == "MoviesWrapped <wrap@mail.movieswrapped.com>"
+    assert call["headers"]["Authorization"] == "Bearer re_test"
+    assert call["headers"]["Idempotency-Key"] == "waitlist-someone-fan@example.com"
+    assert "reply_to" not in call["json"]
+
+
+@pytest.mark.asyncio
+async def test_rejection_and_network_errors_return_false(mail_on):
+    FakeClient, _ = _fake_client(status=403, text='{"message":"domain is not verified"}')
+    with patch.object(mailer.httpx, "AsyncClient", FakeClient):
+        assert await mailer.send_waitlist_confirmation("fan@example.com", "someone", "en", 1) is False
+    FakeClient, _ = _fake_client(exc=httpx.ConnectError("down"))
+    with patch.object(mailer.httpx, "AsyncClient", FakeClient):
+        assert await mailer.send_waitlist_confirmation("fan@example.com", "someone", "en", 1) is False
+
+
+@pytest.fixture
+async def client(monkeypatch):
+    monkeypatch.setattr(settings, "supabase_url", "https://example.supabase.co")
+    monkeypatch.setattr(settings, "supabase_anon_key", "anon")
+    monkeypatch.setattr(settings, "supabase_ops_email", "ops@x")
+    monkeypatch.setattr(settings, "supabase_ops_password", "pw")
+    with patch.dict("os.environ", {"TMDB_API_KEY": "test-key"}):
+        from app.main import create_app
+
+        transport = ASGITransport(app=create_app())
+        async with AsyncClient(transport=transport, base_url="http://test") as ac:
+            yield ac
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("inserted, expect_send", [(True, True), (False, False)])
+async def test_signup_sends_only_for_new_rows(client, inserted, expect_send):
+    send = AsyncMock(return_value=True)
+    with patch("app.routes.waitlist.get_year_teaser", return_value=TEASER), \
+            patch.object(supabase_ops, "insert_new", AsyncMock(return_value=inserted)), \
+            patch.object(supabase_ops, "count", AsyncMock(return_value=5)), \
+            patch.object(mailer, "send_waitlist_confirmation", send):
+        resp = await client.post("/api/waitlist", json=GOOD)
+    assert resp.status_code == 200
+    if expect_send:
+        send.assert_called_once_with("fan@example.com", "someone", "tr", 47)
+    else:
+        send.assert_not_called()
+
+
+@pytest.mark.asyncio
+async def test_failed_email_does_not_fail_signup(client):
+    with patch("app.routes.waitlist.get_year_teaser", return_value=TEASER), \
+            patch.object(supabase_ops, "insert_new", AsyncMock(return_value=True)), \
+            patch.object(supabase_ops, "count", AsyncMock(return_value=5)), \
+            patch.object(mailer, "send_waitlist_confirmation", AsyncMock(side_effect=RuntimeError("boom"))):
+        resp = await client.post("/api/waitlist", json=GOOD)
+    assert resp.status_code == 200 and resp.json()["on_list"] is True
