@@ -30,7 +30,7 @@ describe('/smt dev loader', () => {
     expect(sessionStorage.getItem('lb_username')).toBe('semihmutsuz');
     // Locale-aware redirect: /smt runs outside [locale], so the loader
     // resolves the stored/system locale and routes to /<locale>/story.
-    expect(navigate).toHaveBeenCalledWith('/en/story?u=semihmutsuz');
+    expect(navigate).toHaveBeenCalledWith('/story?u=semihmutsuz');
     expect(fetch).toHaveBeenCalledWith('/demo/smt-fixture.json', { cache: 'no-store' });
   });
 
@@ -44,7 +44,7 @@ describe('/smt dev loader', () => {
     }));
     const navigate = vi.fn();
     await loadSmtFixture(fetch, sessionStorage, navigate, 'en', 'results');
-    expect(navigate).toHaveBeenCalledWith('/en/results?u=semihmutsuz');
+    expect(navigate).toHaveBeenCalledWith('/results?u=semihmutsuz');
   });
 
   it('shows a readable error without redirecting when fixture loading fails', async () => {

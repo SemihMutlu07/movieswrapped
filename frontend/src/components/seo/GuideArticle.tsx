@@ -1,9 +1,12 @@
+'use client';
+
 import Link from 'next/link';
 
-import type { Locale } from '@/i18n/locales';
+import { useI18n } from '@/i18n/I18nProvider';
 import { GUIDE_SLUGS, getGuide, guideJsonLd, type GuideSlug } from '@/lib/guides';
 
-export default function GuideArticle({ locale, slug }: { locale: Locale; slug: GuideSlug }) {
+export default function GuideArticle({ slug }: { slug: GuideSlug }) {
+  const { locale } = useI18n();
   const guide = getGuide(locale, slug);
   const homeLabel = locale === 'tr' ? 'Ana sayfa' : 'Home';
   const faqLabel = locale === 'tr' ? 'Sıkça sorulan sorular' : 'Frequently asked questions';
@@ -14,12 +17,12 @@ export default function GuideArticle({ locale, slug }: { locale: Locale; slug: G
     <article className="mx-auto w-full max-w-3xl px-5 pb-24 pt-[var(--mw-top-chrome-reserve)]">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(guideJsonLd(locale, slug)) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(guideJsonLd('en', slug)) }}
       />
       <nav aria-label="Breadcrumb">
         <ol className="flex flex-wrap items-center gap-2 text-sm text-white/50">
           <li>
-            <Link href={`/${locale}`} className="text-orange-400 hover:text-orange-300">
+            <Link href="/" className="text-orange-400 hover:text-orange-300">
               {homeLabel}
             </Link>
           </li>
@@ -71,7 +74,7 @@ export default function GuideArticle({ locale, slug }: { locale: Locale; slug: G
         <ul className="mt-3 space-y-2">
           {others.map((other) => (
             <li key={other}>
-              <Link href={`/${locale}/${other}`} className="text-orange-400 hover:text-orange-300">
+              <Link href={`/${other}`} className="text-orange-400 hover:text-orange-300">
                 {getGuide(locale, other).h1}
               </Link>
             </li>

@@ -7,7 +7,7 @@ export default function FaqJsonLd({ locale }: { locale: Locale }) {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    '@id': `${SITE_URL}/${locale}/#faq`,
+    '@id': `${SITE_URL}/#faq`,
     inLanguage: locale,
     mainEntity: getFaqItems(locale).map((item) => ({
       '@type': 'Question',

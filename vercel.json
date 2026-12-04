@@ -4,9 +4,14 @@
   "installCommand": "npm ci --prefix frontend",
   "buildCommand": "npm run build --prefix frontend",
   "outputDirectory": "frontend/out",
+  "redirects": [
+    { "source": "/en", "destination": "/", "permanent": true },
+    { "source": "/en/:path*", "destination": "/:path*", "permanent": true }
+  ],
   "rewrites": [
-    { "source": "/u/:username", "destination": "/en/year?u=:username" },
-    { "source": "/tr/u/:username", "destination": "/tr/year?u=:username" }
+    { "source": "/tr", "destination": "/tr-redirect.html" },
+    { "source": "/tr/:path*", "destination": "/tr-redirect.html" },
+    { "source": "/u/:username", "destination": "/year?u=:username" }
   ],
   "functions": {
     "api/year-wrapped.py": {

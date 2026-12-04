@@ -410,18 +410,11 @@ export function getGuide(locale: Locale, slug: GuideSlug): GuideCopy {
 
 export function guideMetadata(locale: Locale, slug: GuideSlug): Metadata {
   const guide = getGuide(locale, slug);
-  const path = `/${locale}/${slug}`;
+  const path = `/${slug}`;
   return {
     title: { absolute: guide.metaTitle },
     description: guide.description,
-    alternates: {
-      canonical: path,
-      languages: {
-        en: `/en/${slug}`,
-        tr: `/tr/${slug}`,
-        'x-default': `/en/${slug}`,
-      },
-    },
+    alternates: { canonical: path },
     openGraph: {
       type: 'article',
       url: `${SITE_URL}${path}`,
@@ -442,7 +435,7 @@ export function guideMetadata(locale: Locale, slug: GuideSlug): Metadata {
 
 export function guideJsonLd(locale: Locale, slug: GuideSlug) {
   const guide = getGuide(locale, slug);
-  const url = `${SITE_URL}/${locale}/${slug}`;
+  const url = `${SITE_URL}/${slug}`;
   const graph: Record<string, unknown>[] = [
     {
       '@type': 'BreadcrumbList',
@@ -452,7 +445,7 @@ export function guideJsonLd(locale: Locale, slug: GuideSlug) {
           '@type': 'ListItem',
           position: 1,
           name: locale === 'tr' ? 'Ana sayfa' : 'Home',
-          item: `${SITE_URL}/${locale}`,
+          item: SITE_URL,
         },
         {
           '@type': 'ListItem',
@@ -473,7 +466,7 @@ export function guideJsonLd(locale: Locale, slug: GuideSlug) {
       dateModified: GUIDE_PUBLISHED,
       author: { '@id': `${SITE_URL}/#organization` },
       publisher: { '@id': `${SITE_URL}/#organization` },
-      isPartOf: { '@id': `${SITE_URL}/${locale}/#website` },
+      isPartOf: { '@id': `${SITE_URL}/#website` },
     },
     {
       '@type': 'FAQPage',

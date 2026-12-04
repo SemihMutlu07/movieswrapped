@@ -10,24 +10,41 @@
   # know this, so we explicitly omit them from secret detection.
   SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_SUPABASE_ANON_KEY,NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_POSTHOG_KEY,NEXT_PUBLIC_API_BASE"
 
-# Indexed homepage is /en. Root is a locale-chooser HTML fallback and must
-# not stay in the sitemap as x-default while sending noindex.
 [functions]
   directory = "netlify/functions"
 
+# One URL per page: the language is picked on the client (?lang=, the saved
+# choice, then the browser). Old /en/* and /tr/* links keep working.
+# /en/*: plain 301 (Netlify forwards the query string).
 [[redirects]]
-  from = "/"
-  to = "/en"
+  from = "/en"
+  to = "/"
   status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/*"
+  to = "/:splat"
+  status = 301
+  force = true
+
+# /tr/*: a static page saves Turkish as the choice and strips the prefix,
+# keeping the query and hash. Avoids relying on Netlify merging a query in `to`.
+[[redirects]]
+  from = "/tr"
+  to = "/tr-redirect.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/tr/*"
+  to = "/tr-redirect.html"
+  status = 200
   force = true
 
 # Prepared usernames are real files under /u/. Everyone else gets the year page.
 [[redirects]]
   from = "/u/:username"
-  to = "/en/year?u=:username"
+  to = "/year?u=:username"
   status = 200
 
-[[redirects]]
-  from = "/tr/u/:username"
-  to = "/tr/year?u=:username"
-  status = 200

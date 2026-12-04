@@ -17,7 +17,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/results', '/en/results', '/tr/results'],
+        disallow: ['/api/', '/results'],
       },
       // AI answer-engine / LLM crawlers — explicit allow (AEO). Results
       // pages stay disallowed for them too.
@@ -27,7 +27,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: ['GPTBot', 'ChatGPT-User', 'OAI-SearchBot', 'ClaudeBot', 'Claude-User', 'anthropic-ai', 'PerplexityBot', 'Google-Extended', 'CCBot', 'cohere-ai', 'meta-externalagent', 'Bytespider', 'Applebot-Extended', 'Amazonbot', 'DuckAssistBot', 'YouBot', 'Googlebot', 'Bingbot', 'GrokBot', 'xAI-SearchBot'],
         allow: '/',
-        disallow: ['/api/', '/results', '/en/results', '/tr/results'],
+        disallow: ['/api/', '/results'],
       },
     ],
     sitemap: `${siteUrl}/sitemap.xml`,

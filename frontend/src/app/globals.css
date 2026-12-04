@@ -248,3 +248,9 @@ h1, h2, h3 {
   contain: strict;
 }
 
+
+/* Hide the English static HTML for a moment while another language is
+   applied. The boot script removes this after 2.5s at most. */
+html[data-mw-locale-pending] body {
+  visibility: hidden;
+}

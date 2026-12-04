@@ -41,7 +41,7 @@ describe('YearWrapped', () => {
 
     render(
       <I18nProvider locale="en">
-        <YearWrapped locale="en" initialUsername="semihmutsuz" />
+        <YearWrapped initialUsername="semihmutsuz" />
       </I18nProvider>,
     );
 
@@ -70,7 +70,7 @@ describe('YearWrapped', () => {
     });
     render(
       <I18nProvider locale="en">
-        <YearWrapped locale="en" initialUsername="quiet" />
+        <YearWrapped initialUsername="quiet" />
       </I18nProvider>,
     );
     expect(await screen.findByText(/no 2026 diary entries/i)).toBeInTheDocument();
@@ -94,14 +94,14 @@ describe('YearWrapped', () => {
 
     render(
       <I18nProvider locale="en">
-        <YearWrapped locale="en" initialUsername="semihmutsuz" />
+        <YearWrapped initialUsername="semihmutsuz" />
       </I18nProvider>,
     );
 
     expect(await screen.findByRole('alert')).toHaveTextContent(/letterboxd blocked this server/i);
     expect(screen.getByText(/abc123-CMH/)).toBeInTheDocument();
     expect(screen.getByText(/Just a moment/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /upload a zip instead/i })).toHaveAttribute('href', '/en');
+    expect(screen.getByRole('link', { name: /upload a zip instead/i })).toHaveAttribute('href', '/');
     await waitFor(() => expect(screen.queryByRole('status')).not.toBeInTheDocument());
   });
 
@@ -123,12 +123,12 @@ describe('YearWrapped', () => {
     });
     render(
       <I18nProvider locale="en">
-        <YearWrapped locale="en" initialUsername="semihmutsuz" />
+        <YearWrapped initialUsername="semihmutsuz" />
       </I18nProvider>,
     );
     expect(await screen.findByRole('note')).toHaveTextContent(/latest 50 diary entries/i);
     expect(screen.getByRole('note')).toHaveTextContent('2026-08-09');
-    expect(screen.getByRole('link', { name: /upload a zip instead/i })).toHaveAttribute('href', '/en');
+    expect(screen.getByRole('link', { name: /upload a zip instead/i })).toHaveAttribute('href', '/');
   });
 
   it('labels a prepared full diary without the RSS note', async () => {
@@ -150,7 +150,7 @@ describe('YearWrapped', () => {
     });
     render(
       <I18nProvider locale="en">
-        <YearWrapped locale="en" initialUsername="ada" />
+        <YearWrapped initialUsername="ada" />
       </I18nProvider>,
     );
     expect(await screen.findByText(/prepared full 2026 diary/i)).toBeInTheDocument();
@@ -175,7 +175,7 @@ describe('YearWrapped', () => {
     });
     render(
       <I18nProvider locale="en">
-        <YearWrapped locale="en" initialUsername="semihmutsuz" />
+        <YearWrapped initialUsername="semihmutsuz" />
       </I18nProvider>,
     );
     expect(await screen.findByText('165')).toBeInTheDocument();
@@ -193,7 +193,7 @@ describe('YearWrapped', () => {
     });
     render(
       <I18nProvider locale="en">
-        <YearWrapped locale="en" initialUsername="nobody" />
+        <YearWrapped initialUsername="nobody" />
       </I18nProvider>,
     );
     expect(await screen.findByRole('note')).toHaveTextContent(/no prepared diary/i);
@@ -207,7 +207,7 @@ describe('YearWrapped', () => {
     fetchYearWrapped.mockRejectedValue(error);
     render(
       <I18nProvider locale="en">
-        <YearWrapped locale="en" initialUsername="not_a_person" />
+        <YearWrapped initialUsername="not_a_person" />
       </I18nProvider>,
     );
     expect(await screen.findByRole('alert')).toHaveTextContent(/username not found/i);
@@ -231,7 +231,7 @@ describe('YearWrapped', () => {
     vi.stubGlobal('navigator', { ...navigator, share });
     render(
       <I18nProvider locale="en">
-        <YearWrapped locale="en" initialUsername="semihmutsuz" />
+        <YearWrapped initialUsername="semihmutsuz" />
       </I18nProvider>,
     );
     fireEvent.click(await screen.findByRole('button', { name: 'Share' }));
@@ -248,7 +248,7 @@ describe('YearWrapped', () => {
     fetchYearWrapped.mockReturnValue(new Promise(() => undefined));
     render(
       <I18nProvider locale="en">
-        <YearWrapped locale="en" />
+        <YearWrapped />
       </I18nProvider>,
     );
     fireEvent.change(screen.getByLabelText(/letterboxd username/i), { target: { value: 'ada' } });

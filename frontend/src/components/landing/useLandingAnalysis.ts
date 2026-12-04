@@ -140,7 +140,7 @@ export function useLandingAnalysis({
   allowPhoneUpload: boolean;
 }) {
   const router = useRouter();
-  const { locale, t } = useI18n();
+  const { t } = useI18n();
   const isPhone = usePhoneLayout();
   const [isUploading, setIsUploading] = useState(false);
   const [error, setError] = useState<NormalizedError | null>(null);
@@ -390,7 +390,7 @@ export function useLandingAnalysis({
       }
 
       if (!stillCurrent()) return;
-      router.push(storyPath(detectedUsername, locale));
+      router.push(storyPath(detectedUsername));
     } catch (err) {
       if (!stillCurrent() || (err instanceof Error && err.name === 'AbortError')) return;
       const normalized = normalizeError(err);
@@ -413,7 +413,7 @@ export function useLandingAnalysis({
       setError(normalized);
       setIsUploading(false);
     }
-  }, [locale, router, zipFiles]);
+  }, [router, zipFiles]);
 
   const handleScrape = useCallback(async () => {
     let raw = usernameInput.trim();
@@ -439,8 +439,8 @@ export function useLandingAnalysis({
 
     setError(null);
     trackEvent('analyze_started', { method: 'year_diary', year: 2026 });
-    router.push(yearPath(username, locale));
-  }, [locale, router, usernameInput]);
+    router.push(yearPath(username));
+  }, [router, usernameInput]);
 
   const handleCancel = useCallback(() => {
     analysisGeneration.current += 1;

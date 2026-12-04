@@ -2,7 +2,7 @@ import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { ResultsContent } from '../../../app/results/page';
+import { ResultsContent } from '@/app/(site)/results/page';
 import { ThemeProvider } from '@/lib/theme';
 import { I18nProvider } from '@/i18n/I18nProvider';
 import { trackEvent } from '@/lib/analytics';

@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 
 import { en, tr } from './catalogs';
 import { localeFromLanguage } from './locales';
-import { localizePath } from './routing';
 
 describe('i18n catalogs and routing', () => {
   it('keeps both catalogs in parity', () => {
@@ -63,8 +62,4 @@ describe('i18n catalogs and routing', () => {
     expect(localeFromLanguage(undefined)).toBe('en');
   });
 
-  it('replaces the locale while preserving query and hash', () => {
-    expect(localizePath('/en/results?u=semih#reviews', 'tr')).toBe('/tr/results?u=semih#reviews');
-    expect(localizePath('/results?u=semih', 'en')).toBe('/en/results?u=semih');
-  });
 });

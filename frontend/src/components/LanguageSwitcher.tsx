@@ -1,27 +1,21 @@
 'use client';
 
-import { usePathname, useSearchParams } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 
 import { isStoryPath } from '@/components/story/storyChrome';
 import { useI18n } from '@/i18n/I18nProvider';
-import { LOCALE_STORAGE_KEY, type Locale } from '@/i18n/locales';
-import { localizePath } from '@/i18n/routing';
+import type { Locale } from '@/i18n/locales';
 
 function isResultsPath(pathname: string): boolean {
   return /(?:^|\/)results(?:\/|$)/.test(pathname);
 }
 
 export function LanguageSwitchControl({ compact = false }: { compact?: boolean }) {
-  const pathname = usePathname() || '/';
-  const searchParams = useSearchParams();
-  const { locale, t } = useI18n();
+  const { locale, setLocale, t } = useI18n();
 
+  // Same URL, new language: no reload, so form input and scroll survive.
   const selectLocale = (nextLocale: Locale) => {
-    if (nextLocale === locale) return;
-    localStorage.setItem(LOCALE_STORAGE_KEY, nextLocale);
-    const query = searchParams.toString();
-    const hash = window.location.hash;
-    window.location.assign(localizePath(`${pathname}${query ? `?${query}` : ''}${hash}`, nextLocale));
+    if (nextLocale !== locale) setLocale(nextLocale);
   };
 
   return (

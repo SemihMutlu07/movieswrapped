@@ -11,7 +11,7 @@ import { MobileMediaRail } from '@/components/story/visuals/MobileMediaRail';
 import type { Slide } from '@/components/story/types';
 
 vi.mock('next/navigation', () => ({
-  usePathname: () => '/en/story',
+  usePathname: () => '/story',
   useSearchParams: () => new URLSearchParams(),
 }));
 
@@ -93,7 +93,6 @@ describe('story tap zones', () => {
     wrap(
       <StoryNavigation
         isLast={false}
-        locale="en"
         onPrevious={() => undefined}
         onNext={() => undefined}
         onReplay={() => undefined}
@@ -114,7 +113,6 @@ describe('story tap zones', () => {
     wrap(
       <StoryNavigation
         isLast
-        locale="en"
         onPrevious={() => undefined}
         onNext={() => undefined}
         onReplay={() => undefined}

@@ -20,7 +20,7 @@ function failure(code: string) {
 function renderPage() {
   render(
     <I18nProvider locale="en">
-      <WaitlistSignup locale="en" />
+      <WaitlistSignup />
     </I18nProvider>,
   );
 }
@@ -35,7 +35,7 @@ describe('WaitlistSignup', () => {
     fetchYearTeaser.mockReset();
     joinWaitlist.mockReset();
     analyticsMocks.trackEvent.mockReset();
-    window.history.replaceState(null, '', '/en/join?from=ig');
+    window.history.replaceState(null, '', '/join?from=ig');
   });
 
   it('shows the teaser count, then saves the spot with consent', async () => {
@@ -101,7 +101,7 @@ describe('WaitlistSignup', () => {
     renderPage();
     await findDiary('someone');
     const link = await screen.findByRole('link', { name: /how we handle your data/i });
-    expect(link).toHaveAttribute('href', '/en/privacy');
+    expect(link).toHaveAttribute('href', '/privacy');
     expect(link).toHaveAttribute('target', '_blank');
   });
 

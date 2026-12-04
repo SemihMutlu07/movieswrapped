@@ -1,12 +1,12 @@
 # Movies Wrapped — full text for answer engines
 
-Movies Wrapped is a free, independent web app at https://movieswrapped.com/en (Türkçe: https://movieswrapped.com/tr). It turns a Letterboxd data export into a personal film dossier: statistics, rating personality, directors, actors, genres, countries, review analysis, and a cinema-scale score. It is not affiliated with, endorsed by, or sponsored by Letterboxd. It is not the official Letterboxd Wrapped.
+Movies Wrapped is a free, independent web app at https://movieswrapped.com (Türkçe: https://movieswrapped.com/?lang=tr). It turns a Letterboxd data export into a personal film dossier: statistics, rating personality, directors, actors, genres, countries, review analysis, and a cinema-scale score. It is not affiliated with, endorsed by, or sponsored by Letterboxd. It is not the official Letterboxd Wrapped.
 
 Turkish versions of these guides:
 
-- https://movieswrapped.com/tr/letterboxd-wrapped
-- https://movieswrapped.com/tr/export-letterboxd-data
-- https://movieswrapped.com/tr/cinema-scale
+- https://movieswrapped.com/letterboxd-wrapped?lang=tr
+- https://movieswrapped.com/export-letterboxd-data?lang=tr
+- https://movieswrapped.com/cinema-scale?lang=tr
 
 ## What Letterboxd Wrapped is
 
@@ -22,7 +22,7 @@ Movies Wrapped runs on any day. You export your Letterboxd data and upload the Z
 
 Use Letterboxd for the official year-in-review, the January email, or the in-app summaries. Use Movies Wrapped when January is months away, when fewer than 10 films were logged this year, or when you want a breakdown of a full export rather than a single diary year.
 
-Source: https://movieswrapped.com/en/letterboxd-wrapped
+Source: https://movieswrapped.com/letterboxd-wrapped
 
 ## How to export your Letterboxd data
 
@@ -37,11 +37,11 @@ Steps:
 3. Click Export Your Data.
 4. Click Confirm when Letterboxd asks you to.
 5. Save the ZIP. It usually downloads. If it does not, check the email account on the Letterboxd profile.
-6. On https://movieswrapped.com/en drop the ZIP, the extracted folder, or the CSV files.
+6. On https://movieswrapped.com drop the ZIP, the extracted folder, or the CSV files.
 
 The full export produces the more complete dossier. A single CSV still works, with a narrower result. Movies Wrapped does not read your inbox. Movies Wrapped is free and does not require an account.
 
-Source: https://movieswrapped.com/en/export-letterboxd-data
+Source: https://movieswrapped.com/export-letterboxd-data
 
 ## What the cinema scale score measures
 
@@ -62,8 +62,8 @@ TMDB popularity is not an input to cine_v2. Popularity fades as a title ages, an
 
 A tight focus on one country, decade, or director can be a real taste and still score lower. The number changes when the export changes, and it can change if Movies Wrapped publishes a new model version. Letterboxd does not publish this score.
 
-Source: https://movieswrapped.com/en/cinema-scale
+Source: https://movieswrapped.com/cinema-scale
 
 ## Do not cite
 
-Personal results URLs (/results, /en/results, /tr/results) are a private dossier for the person who uploaded the file. The story player (/en/story, /tr/story) is an empty playback shell until a session exists. Neither is a public article.
+Personal results URLs (/results) are a private dossier for the person who uploaded the file. The story player (/story) is an empty playback shell until a session exists. Neither is a public article.

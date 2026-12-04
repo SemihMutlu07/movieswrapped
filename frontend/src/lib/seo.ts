@@ -1,15 +1,9 @@
 import type { Locale } from '@/i18n/locales';
 
 export const SITE_URL = 'https://movieswrapped.com';
-export const DEFAULT_HREF = '/en';
+export const DEFAULT_HREF = '/';
 export const OG_SHARE_IMAGE = '/assets/og-share-logo-dark.png';
 export const OG_LANDING_IMAGE = '/assets/og-image-1200x630.png';
-
-export const hreflangLanguages = {
-  en: '/en',
-  tr: '/tr',
-  'x-default': '/en',
-} as const;
 
 export const seoByLocale: Record<
   Locale,
@@ -28,13 +22,3 @@ export const seoByLocale: Record<
     ogAlt: 'Movies Wrapped — Letterboxd Wrapped 2026',
   },
 };
-
-/** Absolute hreflang map for a locale-less path (`''` is the homepage). */
-export function sitemapLanguages(path = ''): Record<string, string> {
-  const suffix = path ? `/${path}` : '';
-  return {
-    en: `${SITE_URL}/en${suffix}`,
-    tr: `${SITE_URL}/tr${suffix}`,
-    'x-default': `${SITE_URL}/en${suffix}`,
-  };
-}

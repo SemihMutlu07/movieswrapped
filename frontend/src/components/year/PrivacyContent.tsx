@@ -1,27 +1,16 @@
-import type { Metadata } from 'next';
+'use client';
+
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
 
-import { createTranslator } from '@/i18n/createTranslator';
-import { isLocale } from '@/i18n/locales';
-
-type Params = { params: Promise<{ locale: string }> };
+import { useI18n } from '@/i18n/I18nProvider';
 
 // Same address the feedback form already lists.
 const CONTACT_EMAIL = 'semihmutlu220@gmail.com';
 
 const SECTIONS = ['collect', 'why', 'who', 'keep', 'rights'] as const;
 
-export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const { locale } = await params;
-  if (!isLocale(locale)) return {};
-  return { title: createTranslator(locale).t('privacy.title') };
-}
-
-export default async function PrivacyPage({ params }: Params) {
-  const { locale } = await params;
-  if (!isLocale(locale)) notFound();
-  const { t } = createTranslator(locale);
+export default function PrivacyContent() {
+  const { t } = useI18n();
   // The address sits mid-sentence in both languages, so split the line around it.
   const [before, after = ''] = t('privacy.contact', { email: '\u0000' }).split('\u0000');
 
@@ -47,7 +36,7 @@ export default async function PrivacyPage({ params }: Params) {
           {after}
         </p>
         <p className="text-sm text-white/50">{t('privacy.updated')}</p>
-        <Link href={`/${locale}/join`} className="w-fit text-sm font-semibold text-[#00e054] underline underline-offset-4">
+        <Link href="/join" className="w-fit text-sm font-semibold text-[#00e054] underline underline-offset-4">
           {t('privacy.back')}
         </Link>
       </article>
