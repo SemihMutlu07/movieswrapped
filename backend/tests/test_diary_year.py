@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import threading
 import time
 from unittest.mock import patch
@@ -213,6 +214,61 @@ def _rss(items: str) -> str:
         '<rss version="2.0" xmlns:letterboxd="https://letterboxd.com">'
         f"<channel><title>Diary</title>{items}</channel></rss>"
     )
+
+
+def test_stored_diary_view_does_not_call_tmdb(tmp_path, monkeypatch):
+    monkeypatch.setenv("TMDB_API_KEY", "test-key")
+    store = tmp_path / "store" / "2026"
+    store.mkdir(parents=True)
+    (store / "ada.json").write_text(json.dumps({
+        "ok": True,
+        "username": "ada",
+        "year": 2026,
+        "source": "diary_html",
+        "stats": {"entry_count": 1, "top_rated": [{"title": "Heat", "poster_url": None, "rating": 5}]},
+        "entries": [{"title": "Heat"}],
+        "coverage": {"source": "diary_html", "partial": False},
+    }), encoding="utf-8")
+
+    def poster(*_args, **_kwargs):
+        raise AssertionError("tmdb")
+
+    def fetch(*_args, **_kwargs):
+        raise AssertionError("letterboxd")
+
+    monkeypatch.setattr("app.services.diary_year._tmdb_poster", poster)
+    served = get_year_wrapped("ada", 2026, fetch=fetch)
+    assert served["stored"] is True
+    assert served["stats"]["top_rated"][0]["poster_url"] is None
+
+
+def test_public_rss_view_does_not_call_tmdb(monkeypatch):
+    monkeypatch.setenv("TMDB_API_KEY", "test-key")
+    called = {"n": 0}
+
+    def poster(*_args, **_kwargs):
+        called["n"] += 1
+        return "https://image.tmdb.org/t/p/w342/heat.jpg"
+
+    monkeypatch.setattr("app.services.diary_year._tmdb_poster", poster)
+    rss = (
+        "<?xml version='1.0' encoding='utf-8'?>"
+        '<rss version="2.0" xmlns:letterboxd="https://letterboxd.com"><channel><item>'
+        "<link>https://letterboxd.com/film/heat/</link>"
+        '<letterboxd:watchedDate xmlns:letterboxd="https://letterboxd.com">2026-01-02</letterboxd:watchedDate>'
+        '<letterboxd:filmTitle xmlns:letterboxd="https://letterboxd.com">Heat</letterboxd:filmTitle>'
+        '<letterboxd:memberRating xmlns:letterboxd="https://letterboxd.com">4.0</letterboxd:memberRating>'
+        "</item></channel></rss>"
+    )
+
+    def fetch(url: str, _timeout: int) -> FetchedPage:
+        return _page(rss, url=url, headers={"content-type": "application/rss+xml"})
+
+    payload = get_year_wrapped("newuser", 2026, fetch=fetch, sleeper=lambda _s: None)
+    assert called["n"] == 0
+    assert payload["source"] == "rss"
+    assert payload["stats"]["top_rated"][0]["title"] == "Heat"
+    assert payload["stats"]["top_rated"][0]["poster_url"] is None
 
 
 def test_public_year_reads_rss_and_does_not_request_diary_html():

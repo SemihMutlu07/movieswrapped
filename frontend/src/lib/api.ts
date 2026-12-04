@@ -367,6 +367,8 @@ async function readYearPayload(response: Response): Promise<YearWrappedPayload |
 }
 
 export async function fetchYearWrapped(username: string, signal?: AbortSignal, year = 2026): Promise<YearWrappedPayload> {
+  // Static file from backend/data/year_wrapped/<year>/<user>.json (prebuild copy).
+  // Posters are already on that file. This read does not call TMDB.
   const handle = username.trim().replace(/^@/, '').toLowerCase();
   try {
     const stored = await fetch(`/year-wrapped/${year}/${handle}.json`, { signal, headers: { Accept: 'application/json' } });

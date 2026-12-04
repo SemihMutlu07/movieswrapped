@@ -15,6 +15,7 @@ function siteUrl(): string {
   return 'https://movieswrapped.com';
 }
 
+/** Prepared diaries: backend/data/year_wrapped/2026/<user>.json, served as /year-wrapped/2026/<user>.json. */
 function storeDir(): string {
   return path.join(process.cwd(), '../backend/data/year_wrapped/2026');
 }
