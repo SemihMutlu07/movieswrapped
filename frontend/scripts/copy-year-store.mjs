@@ -1,6 +1,8 @@
 import fs from 'fs';
 import path from 'path';
 
+// Canonical store is backend/data/year_wrapped/2026/<user>.json.
+// The build copies it to /year-wrapped/2026/<user>.json. There is no data/u/.
 const source = path.join(process.cwd(), '../backend/data/year_wrapped/2026');
 const destination = path.join(process.cwd(), 'public/year-wrapped/2026');
 

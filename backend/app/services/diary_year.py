@@ -86,6 +86,7 @@ def clear_diary_year_state() -> None:
 
 
 def store_root() -> Path:
+    """Prepared diaries live at data/year_wrapped/<year>/<user>.json, not data/u/."""
     configured = os.getenv("YEAR_WRAPPED_DIR", "").strip()
     if configured:
         return Path(configured)
@@ -666,9 +667,12 @@ def _payload(
     cached: bool,
     source: str = "diary_html",
     coverage: Optional[dict[str, Any]] = None,
+    attach_posters: bool = True,
 ) -> dict[str, Any]:
     stats = compute_year_stats(entries)
-    _attach_posters(stats)
+    # Laptop scrape/import only. A page view must not call TMDB per film.
+    if attach_posters:
+        _attach_posters(stats)
     payload: dict[str, Any] = {
         "ok": True,
         "cached": cached,
@@ -744,6 +748,7 @@ def fetch_public_rss_year(
         cached=False,
         source="rss",
         coverage=coverage,
+        attach_posters=False,
     )
 
 
@@ -754,7 +759,7 @@ def get_year_wrapped(
     fetch: Optional[Fetch] = None,
     sleeper: Callable[[float], None] = time.sleep,
 ) -> dict[str, Any]:
-    """Prepared diary first, then the public RSS. Diary HTML is not scraped here."""
+    """Prepared diary first, then the public RSS. No diary HTML and no TMDB on this path."""
     del sleeper  # The public path makes one RSS request and does not paginate.
     stored = load_stored_year(username, year)
     if stored is not None:
