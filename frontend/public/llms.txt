@@ -10,11 +10,11 @@
 ## Guides
 
 - [Letterboxd Wrapped explained](https://movieswrapped.com/letterboxd-wrapped): How the official January recap works, and how Movies Wrapped differs.
-- [Letterboxd Wrapped açıklaması](https://movieswrapped.com/letterboxd-wrapped?lang=tr): Resmi Ocak özeti ile Movies Wrapped arasındaki fark.
+- [Letterboxd Wrapped açıklaması](https://movieswrapped.com/letterboxd-wrapped-nedir): Resmi Ocak özeti ile Movies Wrapped arasındaki fark.
 - [Export your Letterboxd data](https://movieswrapped.com/export-letterboxd-data): Settings → Data → Export Your Data, then upload the ZIP.
-- [Letterboxd verisini dışa aktarma](https://movieswrapped.com/export-letterboxd-data?lang=tr): Settings → Data → Export Your Data, sonra ZIP yükleme.
+- [Letterboxd verisini dışa aktarma](https://movieswrapped.com/letterboxd-verisi-disa-aktarma): Settings → Data → Export Your Data, sonra ZIP yükleme.
 - [Cinema scale](https://movieswrapped.com/cinema-scale): What the 0–100 cine_v2 score measures. Popularity is not included.
-- [Sinema ölçeği](https://movieswrapped.com/cinema-scale?lang=tr): 0–100 cine_v2 puanının neyi ölçtüğü. Popülerlik puana girmez.
+- [Sinema ölçeği](https://movieswrapped.com/sinema-olcegi): 0–100 cine_v2 puanının neyi ölçtüğü. Popülerlik puana girmez.
 
 ## Optional
 

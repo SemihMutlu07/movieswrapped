@@ -20,6 +20,17 @@ afterEach(() => {
 });
 
 describe('resolveClientLocale', () => {
+  it('falls back to Turkish when the browser reports no language', () => {
+    vi.spyOn(window.navigator, 'languages', 'get').mockReturnValue([]);
+    vi.spyOn(window.navigator, 'language', 'get').mockReturnValue('');
+    expect(resolveClientLocale()).toBe('tr');
+  });
+
+  it('uses English for any non-Turkish browser language', () => {
+    setBrowserLanguage('de-DE');
+    expect(resolveClientLocale()).toBe('en');
+  });
+
   it('follows the browser language when nothing was chosen', () => {
     setBrowserLanguage('tr-TR');
     expect(resolveClientLocale()).toBe('tr');

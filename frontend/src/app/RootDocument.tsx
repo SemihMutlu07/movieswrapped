@@ -46,8 +46,9 @@ export default function RootDocument({
   locale?: Locale;
   showLanguageSwitcher?: boolean;
 }) {
-  const description = seoByLocale[DEFAULT_LOCALE].description;
-  // Static HTML is English; the visitor's language is applied on the client.
+  const description = seoByLocale[locale ?? DEFAULT_LOCALE].description;
+  // Static HTML is Turkish (or the pinned language); the visitor's language
+  // is applied on the client.
   // FAQPage JSON-LD lives on the homepage only, next to the visible FAQ.
   // Guide routes ship their own graph so this one is not repeated.
   const jsonLd = {

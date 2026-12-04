@@ -3,8 +3,9 @@
 import Link from 'next/link';
 
 import { useI18n } from '@/i18n/I18nProvider';
-import { GUIDE_SLUGS, getGuide, guideJsonLd, type GuideSlug } from '@/lib/guides';
+import { GUIDE_PATHS, GUIDE_SLUGS, getGuide, guideJsonLd, type GuideSlug } from '@/lib/guides';
 
+/** Guide pages pin their language (route group layout), so this is the page's language. */
 export default function GuideArticle({ slug }: { slug: GuideSlug }) {
   const { locale } = useI18n();
   const guide = getGuide(locale, slug);
@@ -17,7 +18,7 @@ export default function GuideArticle({ slug }: { slug: GuideSlug }) {
     <article className="mx-auto w-full max-w-3xl px-5 pb-24 pt-[var(--mw-top-chrome-reserve)]">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(guideJsonLd('en', slug)) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(guideJsonLd(locale, slug)) }}
       />
       <nav aria-label="Breadcrumb">
         <ol className="flex flex-wrap items-center gap-2 text-sm text-white/50">
@@ -74,7 +75,7 @@ export default function GuideArticle({ slug }: { slug: GuideSlug }) {
         <ul className="mt-3 space-y-2">
           {others.map((other) => (
             <li key={other}>
-              <Link href={`/${other}`} className="text-orange-400 hover:text-orange-300">
+              <Link href={GUIDE_PATHS[other][locale]} className="text-orange-400 hover:text-orange-300">
                 {getGuide(locale, other).h1}
               </Link>
             </li>

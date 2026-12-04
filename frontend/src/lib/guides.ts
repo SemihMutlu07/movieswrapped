@@ -8,6 +8,30 @@ export const GUIDE_SLUGS = ['letterboxd-wrapped', 'export-letterboxd-data', 'cin
 
 export type GuideSlug = (typeof GUIDE_SLUGS)[number];
 
+/** The three guides are the only pages with a URL per language, so Turkish
+ *  search can index them. English keeps the original slugs. */
+export const GUIDE_PATHS: Record<GuideSlug, Record<Locale, string>> = {
+  'letterboxd-wrapped': { en: '/letterboxd-wrapped', tr: '/letterboxd-wrapped-nedir' },
+  'export-letterboxd-data': { en: '/export-letterboxd-data', tr: '/letterboxd-verisi-disa-aktarma' },
+  'cinema-scale': { en: '/cinema-scale', tr: '/sinema-olcegi' },
+};
+
+/** Which guide (and language) a pathname is, if any. */
+export function guideForPath(pathname: string): { slug: GuideSlug; locale: Locale } | null {
+  const path = pathname.split(/[?#]/, 1)[0].replace(/\/+$/, '') || '/';
+  for (const slug of GUIDE_SLUGS) {
+    for (const locale of ['en', 'tr'] as const) {
+      if (GUIDE_PATHS[slug][locale] === path) return { slug, locale };
+    }
+  }
+  return null;
+}
+
+/** hreflang map for a guide, relative to metadataBase. */
+export function guideLanguages(slug: GuideSlug): Record<string, string> {
+  return { en: GUIDE_PATHS[slug].en, tr: GUIDE_PATHS[slug].tr, 'x-default': GUIDE_PATHS[slug].en };
+}
+
 export const GUIDE_SITEMAP_PRIORITY: Record<GuideSlug, number> = {
   'letterboxd-wrapped': 0.8,
   'export-letterboxd-data': 0.7,
@@ -410,11 +434,11 @@ export function getGuide(locale: Locale, slug: GuideSlug): GuideCopy {
 
 export function guideMetadata(locale: Locale, slug: GuideSlug): Metadata {
   const guide = getGuide(locale, slug);
-  const path = `/${slug}`;
+  const path = GUIDE_PATHS[slug][locale];
   return {
     title: { absolute: guide.metaTitle },
     description: guide.description,
-    alternates: { canonical: path },
+    alternates: { canonical: path, languages: guideLanguages(slug) },
     openGraph: {
       type: 'article',
       url: `${SITE_URL}${path}`,
@@ -435,7 +459,7 @@ export function guideMetadata(locale: Locale, slug: GuideSlug): Metadata {
 
 export function guideJsonLd(locale: Locale, slug: GuideSlug) {
   const guide = getGuide(locale, slug);
-  const url = `${SITE_URL}/${slug}`;
+  const url = `${SITE_URL}${GUIDE_PATHS[slug][locale]}`;
   const graph: Record<string, unknown>[] = [
     {
       '@type': 'BreadcrumbList',

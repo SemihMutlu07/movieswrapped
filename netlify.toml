@@ -13,9 +13,28 @@
 [functions]
   directory = "netlify/functions"
 
-# One URL per page: the language is picked on the client (?lang=, the saved
-# choice, then the browser). Old /en/* and /tr/* links keep working.
-# /en/*: plain 301 (Netlify forwards the query string).
+# One URL per page: the language is picked on the client (saved choice, then
+# the browser; static HTML is Turkish). Old /en/* and /tr/* links 301 to the
+# bare path; Netlify forwards the query string. The three guides have a URL
+# per language, so old Turkish guide URLs go to their Turkish pages.
+[[redirects]]
+  from = "/tr/letterboxd-wrapped"
+  to = "/letterboxd-wrapped-nedir"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tr/export-letterboxd-data"
+  to = "/letterboxd-verisi-disa-aktarma"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tr/cinema-scale"
+  to = "/sinema-olcegi"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/en"
   to = "/"
@@ -28,18 +47,16 @@
   status = 301
   force = true
 
-# /tr/*: a static page saves Turkish as the choice and strips the prefix,
-# keeping the query and hash. Avoids relying on Netlify merging a query in `to`.
 [[redirects]]
   from = "/tr"
-  to = "/tr-redirect.html"
-  status = 200
+  to = "/"
+  status = 301
   force = true
 
 [[redirects]]
   from = "/tr/*"
-  to = "/tr-redirect.html"
-  status = 200
+  to = "/:splat"
+  status = 301
   force = true
 
 # Prepared usernames are real files under /u/. Everyone else gets the year page.

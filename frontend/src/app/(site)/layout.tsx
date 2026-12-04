@@ -7,8 +7,9 @@ import { OG_LANDING_IMAGE, SITE_URL, seoByLocale } from '@/lib/seo';
 
 const copy = seoByLocale[DEFAULT_LOCALE];
 
-// One URL per page. Static HTML and metadata are English; the visitor's
+// One URL per page. Static HTML and metadata are Turkish; the visitor's
 // language (?lang=, saved choice, browser) is applied on the client.
+// The guides live in (guides-en) and (guides-tr): a URL per language.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: copy.title,

@@ -4,18 +4,28 @@ import { usePathname } from 'next/navigation';
 
 import { isStoryPath } from '@/components/story/storyChrome';
 import { useI18n } from '@/i18n/I18nProvider';
-import type { Locale } from '@/i18n/locales';
+import { saveLocaleChoice, type Locale } from '@/i18n/locales';
+import { GUIDE_PATHS, guideForPath } from '@/lib/guides';
 
 function isResultsPath(pathname: string): boolean {
   return /(?:^|\/)results(?:\/|$)/.test(pathname);
 }
 
 export function LanguageSwitchControl({ compact = false }: { compact?: boolean }) {
+  const pathname = usePathname() || '/';
   const { locale, setLocale, t } = useI18n();
 
-  // Same URL, new language: no reload, so form input and scroll survive.
   const selectLocale = (nextLocale: Locale) => {
-    if (nextLocale !== locale) setLocale(nextLocale);
+    if (nextLocale === locale) return;
+    // The three guides have a page per language: go to the other one.
+    const guide = guideForPath(pathname);
+    if (guide) {
+      saveLocaleChoice(nextLocale);
+      window.location.assign(`${GUIDE_PATHS[guide.slug][nextLocale]}${window.location.hash}`);
+      return;
+    }
+    // Everywhere else: same URL, new language. No reload, so form input and scroll survive.
+    setLocale(nextLocale);
   };
 
   return (

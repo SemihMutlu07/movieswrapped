@@ -56,10 +56,10 @@ describe('i18n catalogs and routing', () => {
     expect(en['landing.error.scrapeBlocked.action']).toMatch(/export ZIP/i);
   });
 
-  it('uses Turkish only for Turkish browser locales', () => {
+  it('uses English for non-Turkish browsers and Turkish when none is reported', () => {
     expect(localeFromLanguage('tr-TR')).toBe('tr');
     expect(localeFromLanguage('en-US')).toBe('en');
-    expect(localeFromLanguage(undefined)).toBe('en');
+    expect(localeFromLanguage(undefined)).toBe('tr');
   });
 
 });

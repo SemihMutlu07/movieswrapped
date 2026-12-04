@@ -17,8 +17,8 @@ import {
   DEFAULT_LOCALE,
   LOCALE_PENDING_ATTR,
   LOCALE_QUERY_PARAM,
-  LOCALE_STORAGE_KEY,
   resolveClientLocale,
+  saveLocaleChoice,
   type Locale,
 } from './locales';
 import type { MessageValues, PluralForms } from './interpolate';
@@ -70,11 +70,7 @@ export function I18nProvider({ locale: pinned, children }: { locale?: Locale; ch
   }, [locale, ready, pinned]);
 
   const setLocale = useCallback((next: Locale) => {
-    try {
-      localStorage.setItem(LOCALE_STORAGE_KEY, next);
-    } catch {
-      // Storage can be blocked; the switch still applies to this page.
-    }
+    saveLocaleChoice(next);
     const url = new URL(window.location.href);
     if (url.searchParams.has(LOCALE_QUERY_PARAM)) {
       url.searchParams.delete(LOCALE_QUERY_PARAM);
