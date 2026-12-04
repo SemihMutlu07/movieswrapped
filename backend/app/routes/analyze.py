@@ -11,37 +11,25 @@ import uuid
 import zipfile
 import secrets
 from pathlib import Path
-from typing import Any, List, Optional
+from typing import List, Optional
 
 from fastapi import APIRouter, File, HTTPException, Request, UploadFile
 from fastapi.responses import JSONResponse
 
 from app import task_manager
-from app.config import settings
 from app.routes.feedback import _parse_letterboxd_username
-from app.routes.worker import QUEUE_FULL_MESSAGE, WORKER_OFFLINE_MESSAGE
 from app.services.analysis import process_comprehensive_letterboxd_data
 from app.services.run_log import persist_run
-from app.services.scrape_cache import lookup_scrape_cache, store_scrape_cache
-from app.services.scrape_pipeline import (
-    ScrapeAnalysisEmpty,
-    normalize_analysis_period,
-    scrape_and_analyze,
-)
-from app.services.scraper import classify_letterboxd_error, sources_from_bookmarklet
 from app.security import client_key, enforce_rate_limit
 
 logger = logging.getLogger("letterboxd_wrapped.analyze")
 
 router = APIRouter()
 
-# frontend/src/lib/api.ts SCRAPE_POLL_INTERVAL_MS. One tab waits this long
-# between GET /api/progress calls. With instant responses the sliding window
-# holds WINDOW*1000/INTERVAL polls (150). The cap stays strictly above that
-# so one profile scrape is not 429'd, and still rejects a tighter loop.
-SCRAPE_PROGRESS_POLL_INTERVAL_MS = 400
+# Progress poll budget for ZIP analyze tabs (matches frontend poll cadence headroom).
+PROGRESS_POLL_INTERVAL_MS = 400
 PROGRESS_RATE_WINDOW_SECONDS = 60
-_ONE_TAB_PROGRESS_POLLS = PROGRESS_RATE_WINDOW_SECONDS * 1000 // SCRAPE_PROGRESS_POLL_INTERVAL_MS
+_ONE_TAB_PROGRESS_POLLS = PROGRESS_RATE_WINDOW_SECONDS * 1000 // PROGRESS_POLL_INTERVAL_MS
 PROGRESS_RATE_LIMIT = _ONE_TAB_PROGRESS_POLLS + _ONE_TAB_PROGRESS_POLLS // 2
 
 _ALLOWED_CSV_NAMES = frozenset({
@@ -277,264 +265,6 @@ async def analyze_data(request: Request, files: List[UploadFile] = File(...)):
     return JSONResponse(status_code=202, content={"task_id": task_id, "poll_token": task.poll_token, "status": "pending"})
 
 
-async def _run_scrape(
-    task_id: str,
-    session,
-    username: str,
-    analysis_period: str = "lifetime",
-    imported=None,
-) -> None:
-    def _trace(stage: str, message: str, metrics: Optional[dict[str, Any]] = None) -> None:
-        task_manager.update_task_progress(task_id, stage, message, metrics=metrics)
-
-    try:
-        task_manager.set_task_running(task_id)
-        stats = await scrape_and_analyze(
-            session,
-            username,
-            analysis_period=analysis_period,
-            trace_callback=_trace,
-            task_id=task_id,
-            imported=imported,
-        )
-        task = task_manager.get_task_state(task_id)
-        trace_events = task.trace_events if task else None
-        store_scrape_cache(username, analysis_period, stats)
-        task_manager.set_task_done(task_id, {"status": "success", "stats": stats, "queue_wait_ms": 0})
-        persist_run(username, "scrape", stats, ok=True, task_id=task_id, trace_events=trace_events)
-    except ScrapeAnalysisEmpty as exc:
-        if exc.period_empty:
-            error_code = "no_films_in_period"
-            msg = f"No diary films found for @{username} in the selected period."
-        elif exc.scraper_ok:
-            error_code = "analysis_failed"
-            msg = f"Scraped @{username} but analysis pipeline returned empty. Please try again."
-        else:
-            error_code = "no_films"
-            msg = f"No public films found for @{username}. The profile may be private, empty, or temporarily blocked by Letterboxd."
-        task_manager.set_task_failed(
-            task_id,
-            msg,
-            error_code=error_code,
-            error_type=error_code,
-            error_stage="scrape",
-        )
-        task = task_manager.get_task_state(task_id)
-        trace_events = task.trace_events if task else None
-        persist_run(
-            username,
-            "scrape",
-            {},
-            ok=False,
-            error_message=msg,
-            error_type=error_code,
-            error_stage="scrape",
-            task_id=task_id,
-            trace_events=trace_events,
-        )
-    except ValueError as exc:
-        msg = str(exc)
-        error_code = classify_letterboxd_error(exc)
-        if error_code == "user_not_found":
-            msg = f"Letterboxd profile '@{username}' was not found."
-        task_manager.set_task_failed(
-            task_id,
-            msg,
-            error_code=error_code,
-            error_type=error_code,
-            error_stage="scrape",
-        )
-        task = task_manager.get_task_state(task_id)
-        trace_events = task.trace_events if task else None
-        persist_run(
-            username,
-            "scrape",
-            {},
-            ok=False,
-            error_message=msg,
-            error_type=error_code,
-            error_stage="scrape",
-            task_id=task_id,
-            trace_events=trace_events,
-        )
-    except Exception as exc:
-        logger.exception("Scraping failed for %s: %s", username, exc)
-        msg = f"Letterboxd returned an unexpected response for @{username}. Try again later."
-        task_manager.set_task_failed(
-            task_id,
-            msg,
-            error_code="scrape_failed",
-            error_type="scrape_failed",
-            error_stage="scrape",
-        )
-        task = task_manager.get_task_state(task_id)
-        trace_events = task.trace_events if task else None
-        persist_run(
-            username,
-            "scrape",
-            {},
-            ok=False,
-            error_message=str(exc),
-            error_type="scrape_failed",
-            error_stage="scrape",
-            task_id=task_id,
-            trace_events=trace_events,
-        )
-
-
-@router.post("/api/scrape-profile", status_code=202)
-async def scrape_profile(request: Request):
-    """
-    Scrape a public Letterboxd profile and run the analysis pipeline asynchronously.
-    Returns 202 Accepted with a task_id and poll_token for progress polling.
-    """
-    enforce_rate_limit(request, "scrape_profile", limit=5, window=600)
-    try:
-        body = await request.json()
-    except Exception:
-        raise HTTPException(
-            status_code=400,
-            detail={"error_code": "invalid_json", "message": "Request body must be valid JSON."},
-        )
-    raw_username = str(body.get("username") or "").strip()
-    username = raw_username.lower()
-    if not username or not re.match(r"^[a-z0-9_]+$", username):
-        logger.warning("scrape-profile invalid_username: raw=%r sanitized=%r", raw_username, username if username else "<empty>")
-        raise HTTPException(
-            status_code=400,
-            detail={"error_code": "invalid_username", "message": "Please enter a valid Letterboxd username."},
-        )
-    raw_period = body.get("period") or body.get("analysis_period")
-    try:
-        analysis_period = normalize_analysis_period(raw_period)
-    except ValueError as exc:
-        raise HTTPException(
-            status_code=400,
-            detail={"error_code": "invalid_analysis_period", "message": str(exc)},
-        ) from exc
-
-    cached_stats = await lookup_scrape_cache(username, analysis_period)
-    if cached_stats:
-        task_id = task_manager.create_task_state(client_key(request))
-        task = task_manager.get_task_state(task_id)
-        if task:
-            task.kind = "scrape"
-            task.username = username
-            task.cached = True
-            task.options = {"analysis_period": analysis_period, "cached": True}
-        task_manager.set_task_done(
-            task_id,
-            {"status": "success", "stats": cached_stats, "cached": True, "queue_wait_ms": 0},
-        )
-        return JSONResponse(
-            status_code=202,
-            content={"task_id": task_id, "poll_token": task.poll_token, "status": "pending", "cached": True},
-        )
-
-    if settings.desktop_worker_enabled:
-        if not task_manager.is_worker_online(settings.worker_heartbeat_max_age_seconds):
-            persist_run(
-                username,
-                "scrape",
-                {},
-                ok=False,
-                error_message=WORKER_OFFLINE_MESSAGE,
-                error_type="desktop_worker_offline",
-                error_stage="desktop_worker_offline",
-            )
-            raise HTTPException(
-                status_code=503,
-                detail={
-                    "error_code": "desktop_worker_offline",
-                    "message": WORKER_OFFLINE_MESSAGE,
-                },
-            )
-        if task_manager.scrape_queue_depth() >= task_manager.SCRAPE_QUEUE_CAP:
-            raise HTTPException(
-                status_code=503,
-                detail={
-                    "error_code": "queue_full",
-                    "message": QUEUE_FULL_MESSAGE,
-                },
-            )
-        task_id = task_manager.create_scrape_job(
-            username,
-            owner_key=client_key(request),
-            options={"analysis_period": analysis_period},
-        )
-        task = task_manager.get_task_state(task_id)
-        return JSONResponse(
-            status_code=202,
-            content={"task_id": task_id, "poll_token": task.poll_token, "status": "pending"},
-        )
-
-    task_id = task_manager.create_task_state(client_key(request))
-    session = request.app.state.aiohttp_session
-    asyncio.create_task(_run_scrape(task_id, session, username, analysis_period))
-
-    task = task_manager.get_task_state(task_id)
-    return JSONResponse(
-        status_code=202,
-        content={"task_id": task_id, "poll_token": task.poll_token, "status": "pending"},
-    )
-
-
-MAX_IMPORT_ITEMS = 20_000
-
-
-@router.post("/api/import-scrape", status_code=202)
-async def import_scrape(request: Request):
-    """Analyze bookmarklet JSON (films + diary) without hitting Letterboxd HTML."""
-    enforce_rate_limit(request, "import_scrape", limit=5, window=600)
-    try:
-        body = await request.json()
-    except Exception:
-        raise HTTPException(
-            status_code=400,
-            detail={"error_code": "invalid_json", "message": "Request body must be valid JSON."},
-        )
-    data = body.get("data") if isinstance(body.get("data"), dict) else body
-    raw_username = str((data or {}).get("user") or body.get("username") or "").strip()
-    username = raw_username.lower()
-    if not username or not re.match(r"^[a-z0-9_]+$", username):
-        raise HTTPException(
-            status_code=400,
-            detail={"error_code": "invalid_username", "message": "Please enter a valid Letterboxd username."},
-        )
-    films = data.get("films") if isinstance(data.get("films"), list) else []
-    diary = data.get("diary") if isinstance(data.get("diary"), list) else []
-    if len(films) + len(diary) > MAX_IMPORT_ITEMS:
-        raise HTTPException(
-            status_code=413,
-            detail={"error_code": "payload_too_large", "message": "Import contains too many items."},
-        )
-    if not films and not diary:
-        raise HTTPException(
-            status_code=400,
-            detail={"error_code": "no_films", "message": "Import JSON has no films or diary entries."},
-        )
-    raw_period = body.get("period") or body.get("analysis_period")
-    try:
-        analysis_period = normalize_analysis_period(raw_period)
-    except ValueError as exc:
-        raise HTTPException(
-            status_code=400,
-            detail={"error_code": "invalid_analysis_period", "message": str(exc)},
-        ) from exc
-
-    imported = sources_from_bookmarklet({"films": films, "diary": diary})
-    task_id = task_manager.create_task_state(client_key(request))
-    session = request.app.state.aiohttp_session
-    asyncio.create_task(
-        _run_scrape(task_id, session, username, analysis_period, imported=imported)
-    )
-    task = task_manager.get_task_state(task_id)
-    return JSONResponse(
-        status_code=202,
-        content={"task_id": task_id, "poll_token": task.poll_token, "status": "pending"},
-    )
-
-
 @router.get("/api/progress/{task_id}")
 async def get_task_progress(task_id: str, request: Request):
     """Poll analysis progress and retrieve the final result when done."""
@@ -557,11 +287,6 @@ async def get_task_progress(task_id: str, request: Request):
     supplied = request.headers.get("X-Task-Token", "")
     if not supplied or not secrets.compare_digest(supplied, task.poll_token):
         raise HTTPException(status_code=403, detail={"error_code": "invalid_task_token", "message": "Invalid task token."})
-    task_manager.fail_silent_scrape_claims()
-    queue = task_manager.scrape_queue_metrics(task)
-    result = task.result
-    if isinstance(result, dict) and task.kind == "scrape" and queue.get("queue_wait_ms") is not None:
-        result = {**result, "queue_wait_ms": queue["queue_wait_ms"]}
     return {
         "task_id": task.task_id,
         "status": task.status,
@@ -569,7 +294,7 @@ async def get_task_progress(task_id: str, request: Request):
         "message": task.message,
         "progress": task.progress,
         "total": task.total,
-        "result": result,
+        "result": task.result,
         "error": task.error,
         "duration_seconds": task.duration_seconds,
         "error_type": task.error_type,
@@ -577,5 +302,4 @@ async def get_task_progress(task_id: str, request: Request):
         "error_code": task.error_code,
         "trace_events": task.trace_events,
         "cached": task.cached,
-        **queue,
     }

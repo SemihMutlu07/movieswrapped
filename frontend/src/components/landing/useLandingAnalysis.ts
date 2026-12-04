@@ -13,7 +13,6 @@ import {
   isLetterboxdExportFilename,
   parseLetterboxdUsername,
   testBackend,
-  type ScrapeProgress,
 } from '@/lib/api';
 import { needsZipFallback, normalizeError, type NormalizedError } from '@/lib/errors';
 import { storyPath, yearPath } from '@/lib/routes';
@@ -119,10 +118,6 @@ function localizeLandingError(
     scrape_failed: ['landing.error.scrapeFailed.title', 'landing.error.scrapeFailed.message', 'landing.error.scrapeFailed.action'],
     scrape_blocked: ['landing.error.scrapeBlocked.title', 'landing.error.scrapeBlocked.message', 'landing.error.scrapeBlocked.action'],
     scraper_unavailable: ['landing.error.scraperUnavailable.title', 'landing.error.scraperUnavailable.message', 'landing.error.scraperUnavailable.action'],
-    queue_full: ['landing.error.queueFull.title', 'landing.error.queueFull.message', 'landing.error.queueFull.action'],
-    desktop_worker_offline: ['landing.error.desktopOffline.title', 'landing.error.desktopOffline.message', 'landing.error.desktopOffline.action'],
-    desktop_worker_paused: ['landing.error.desktopPaused.title', 'landing.error.desktopPaused.message', 'landing.error.desktopPaused.action'],
-    claim_timeout: ['landing.error.claimTimeout.title', 'landing.error.claimTimeout.message', 'landing.error.claimTimeout.action'],
     stats_too_large: ['landing.error.statsTooLarge.title', 'landing.error.statsTooLarge.message', 'landing.error.statsTooLarge.action'],
   } as const;
   const copy = messages[error.reason as keyof typeof messages];
@@ -151,11 +146,6 @@ export function useLandingAnalysis({
   const [error, setError] = useState<NormalizedError | null>(null);
   const [usernameInput, setUsernameInput] = useState('');
   const [usernameFocused, setUsernameFocused] = useState(false);
-  const [isScraping, setIsScraping] = useState(false);
-  const [activeScrapeUsername, setActiveScrapeUsername] = useState('');
-  const [scrapeProgress, setScrapeProgress] = useState<ScrapeProgress | null>(null);
-  const [scrapeResultReady, setScrapeResultReady] = useState(false);
-  const storyDestinationRef = useRef<string | null>(null);
   const lastActionRef = useRef<'upload' | 'scrape' | null>(null);
   const uploadSectionRef = useRef<HTMLElement | null>(null);
   const usernamePlaceholder = useTypewriterPlaceholder(
@@ -451,23 +441,11 @@ export function useLandingAnalysis({
     router.push(yearPath(username, locale));
   }, [locale, router, usernameInput]);
 
-  const handleStoryReady = useCallback(() => {
-    const destination = storyDestinationRef.current;
-    if (!destination) return;
-    storyDestinationRef.current = null;
-    router.push(destination);
-  }, [router]);
-
   const handleCancel = useCallback(() => {
     analysisGeneration.current += 1;
     abortRef.current?.abort();
     abortRef.current = null;
-    storyDestinationRef.current = null;
     setIsUploading(false);
-    setIsScraping(false);
-    setActiveScrapeUsername('');
-    setScrapeProgress(null);
-    setScrapeResultReady(false);
     setError(null);
   }, []);
 
@@ -494,12 +472,7 @@ export function useLandingAnalysis({
   return {
     isPhone,
     isUploading,
-    isScraping,
-    activeScrapeUsername,
-    scrapeProgress,
-    scrapeResultReady,
     handleCancel,
-    handleStoryReady,
     view: {
       showUsernameScrape,
       allowPhoneUpload,

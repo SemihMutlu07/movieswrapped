@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import Link from 'next/link';
 import { ChevronDown } from 'lucide-react';
 
 import { LandingContributors, LandingFeedback } from '@/components/landing/LandingExtras';
@@ -251,12 +250,6 @@ export default function WrappedLanding({ view }: { view: LandingViewProps }) {
             >
               {t('landing.upload.zipInstead')}
             </button>
-            <Link
-              href="/import"
-              className="text-sm text-[#9ab] underline-offset-4 hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00e054]/50"
-            >
-              {t('landing.username.bookmarklet')}
-            </Link>
           </div>
         </div>
 
