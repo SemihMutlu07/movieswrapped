@@ -1,15 +1,18 @@
-"""Lock the agent rule that allows the residential profile worker."""
+"""Lock the Dec 1 production path: static diaries + ZIP, no live scrape worker."""
 
 from pathlib import Path
 
 RULE = Path(__file__).resolve().parents[2] / ".cursor" / "rules" / "engineering.mdc"
 
 
-def test_residential_worker_is_the_profile_path():
+def test_static_diaries_and_zip_are_the_profile_path():
     text = RULE.read_text(encoding="utf-8").lower()
-    assert "desktop/x370 worker and residential html fetch are allowed" in text
-    assert "they are the profile path" in text
+    assert "prepared static diaries" in text
+    assert "zip upload" in text
+    assert "do not ship live letterboxd html scrape" in text
+    assert "/api/worker/*" in text
     assert "safari_worker.py" in text
+    assert "worker_token" in text
     assert "grok only" in text
     assert "do not add opus or sonnet" in text
 
@@ -20,12 +23,9 @@ def test_rule_still_forbids_proxies_rss_library_and_fake_datacenter_scrapes():
     assert "rss-as-library" in text
     assert "presenting a datacenter scrape" in text
     assert "as a working profile fetch" in text
+    assert "desktop/x370 worker" in text
 
 
-def test_broken_profile_fetch_is_fixed_not_waited_on():
+def test_rule_does_not_restore_live_html_scrape_for_gaps():
     text = RULE.read_text(encoding="utf-8").lower()
-    assert "add a test that fails on the bug" in text
-    assert "merge when green" in text
-    assert "do not stop and wait" in text
-    assert "residential-ip html scraping as a production dependency" not in text
-    assert "desktop scrape worker (`/api/worker/*`" not in text
+    assert "do not restore a live server html scrape" in text

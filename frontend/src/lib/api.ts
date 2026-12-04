@@ -42,12 +42,6 @@ export type ScrapeProgress = {
 
 export const API_BASE = (process.env.NEXT_PUBLIC_API_BASE ?? 'http://localhost:8000').replace(/\/$/, '');
 
-/**
- * Gap between profile-scrape progress polls.
- * Backend PROGRESS_RATE_LIMIT allows one tab at this cadence for the whole
- * 60s window (150 polls) plus headroom. Do not poll faster without raising it.
- */
-export const SCRAPE_POLL_INTERVAL_MS = 400;
 
 export function isLetterboxdExportFilename(name: string): boolean {
   const lower = name.toLowerCase();
@@ -287,42 +281,6 @@ export async function analyzeFiles(
   }
 }
 
-export async function importScrape(
-  payload: { user: string; films: unknown[]; diary: unknown[] },
-  signal?: AbortSignal,
-  onProgress?: (p: ScrapeProgress) => void,
-): Promise<ScrapeProfileResult> {
-  const url = `${API_BASE}/api/import-scrape`;
-  try {
-    const r = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-      signal,
-    });
-    if (!r.ok) {
-      throw await parseApiFailure(r, 'profile import', `import ${r.status}`);
-    }
-    const data = await r.json();
-    if (data && data.task_id && !data.stats) {
-      const result = await pollTask<ScrapeProfileResult>(data.task_id, data.poll_token, {
-        onProgress,
-        signal,
-        intervalMs: SCRAPE_POLL_INTERVAL_MS,
-      });
-      return { ...result, task_id: data.task_id };
-    }
-    if (!data || data.status === 'error') {
-      throw new Error(data?.detail || 'Import failed');
-    }
-    return data as ScrapeProfileResult;
-  } catch (error) {
-    if (signal?.aborted || isAbortError(error) || (error instanceof DOMException && error.name === 'AbortError')) {
-      throw new DOMException('Aborted', 'AbortError');
-    }
-    throw handleApiError(error, 'profile import');
-  }
-}
 
 export interface YearWrappedEntry {
   title: string;

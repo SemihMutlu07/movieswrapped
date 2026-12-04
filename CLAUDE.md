@@ -42,12 +42,6 @@ Frontend:
 - `NEXT_PUBLIC_POSTHOG_KEY` (PostHog Project API Key, public client key)
 - `NEXT_PUBLIC_POSTHOG_HOST` (e.g. `https://us.i.posthog.com`; required alongside KEY — analytics silently stays off if missing)
 
-Desktop worker (Windows):
-- `TMDB_API_KEY` (same key as backend)
-- `WORKER_BACKEND_URL` (backend URL to poll for jobs)
-- `WORKER_TOKEN` (shared secret for X-Worker-Token header)
-- Worker does NOT need Supabase keys — backend mirrors run logs to Supabase.
-
 Rules:
 - Never write `.env` values into files.
 - Never commit secrets.
@@ -129,7 +123,7 @@ Before opening a PR, verify:
 ## Known issues (triage order)
 1) `frontend/src/app/api/upload/route.ts` returns 501
    - This is intentional for the static export build. Backend API should be used for all processing.
-2) **CSV-upload ("analyze") task state still does not survive backend restarts, by design**: `task_manager.py` keeps all task/job state in a process-local dict. `kind="analyze"` tasks (CSV/ZIP upload analysis) read local disk files a restart also wipes, so they're intentionally excluded from persistence — a restart still drops them, and `GET /api/progress/{task_id}` returns `boot_age_seconds`/`likely_server_restart` context so the frontend can show a clear "server restarted, please try again" message. **Desktop-worker jobs (scrape/watchlist/date-night/find-film) now survive a restart** (fixed 2026-07-20): `task_manager.py` write-through-persists them to the `ops_tasks` table (migration `006_ops_tasks.sql`) at every create/claim/terminal/requeue transition (not every progress tick), and `load_pending_tasks()` reloads non-terminal rows back into memory at backend startup, before the app starts serving traffic. `poll_token` round-trips exactly so an already-open browser tab's poll loop keeps working transparently across the restart.
+2) **CSV-upload ("analyze") task state still does not survive backend restarts, by design**: `task_manager.py` keeps all task/job state in a process-local dict. `kind="analyze"` tasks (CSV/ZIP upload analysis) read local disk files a restart also wipes, so they're intentionally excluded from persistence — a restart still drops them, and `GET /api/progress/{task_id}` returns `boot_age_seconds`/`likely_server_restart` context so the frontend can show a clear "server restarted, please try again" message. Desktop-worker scrape jobs are removed from production. Analyze (ZIP) tasks remain process-local and do not survive restarts.
 
 Resolved (kept for history, do not re-triage):
 - ~~WrappedBrutal orphan gap~~ — the `/brutal` route and `WrappedBrutal.jsx` were deleted 2026-07-20 after all 5 features were ported to `results/page.tsx`. (Note: the old claim that `PageViewTracker` was missing was wrong — it is mounted globally in `layout.tsx`.)
@@ -182,7 +176,7 @@ will otherwise raise during render and surface as a CORS-shaped 500 in the brows
 | Zone | Tables | Written by | Purpose |
 |------|--------|------------|---------|
 | **Frontend** | `user_sessions`, `analysis_runs`, `feedback` | Browser (client-side) | User-facing flow: consent, analysis results, feedback |
-| **Backend** | `ops_runs`, `ops_watchlist_runs`, `ops_date_night_runs`, `ops_tasks` | Server (best-effort mirror) | Admin dashboard durability across restarts; `ops_tasks` is also read back at startup to resume desktop-worker jobs (`task_manager.load_pending_tasks()`) |
+| **Backend** | `ops_runs` (legacy ops tables may remain) | Server (best-effort mirror) | Admin dashboard durability across restarts |
 
 - Both zones use the **anon (publishable) key only** — no service_role key anywhere.
 - Backend ops tables are best-effort mirrors that swallow errors; an outage never breaks the request path.

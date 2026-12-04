@@ -19,7 +19,7 @@ Write down what this change must not do before writing code. In this repo that a
 - Frontend is a static Next.js export (`output: 'export'`). No SSR-only features.
 - Never commit `.env`, secrets, or API keys. TMDB stays on the backend. Supabase uses the anon key only.
 - No env change and no migration unless this turn asked for that.
-- The desktop/X370 worker and residential HTML fetch are allowed. They are the profile path: `backend/app/worker/safari_worker.py`, `/api/worker/*`, `WORKER_TOKEN`, outbound poll, curl_cffi Safari, one job at a time. ZIP upload is the fallback when that worker is offline.
+- Production profile path is prepared static diaries on Netlify (laptop pre-gen) plus ZIP upload. Do not ship live Letterboxd HTML scrape, `/api/scrape-profile`, `/api/worker/*`, `safari_worker.py`, or `WORKER_TOKEN` product surfaces.
 - Do not merge PRs unless the owner explicitly asked to merge in this turn.
 - Do not revert merged PRs unless the owner explicitly asked.
 
@@ -28,14 +28,14 @@ Write down what this change must not do before writing code. In this repo that a
 - Paid proxies, ScraperAPI, and any successor (`SCRAPER_API_KEY`)
 - RSS-as-library: an official feed is a short preview, not a film library and not a cinema-scale ingest
 - Presenting a datacenter scrape (Render or any other datacenter IP) as a working profile fetch
-- A second worker, job queue, or browser-use/Hermes scraper beside the X370 path
+- A desktop/X370 worker, second worker, job queue, or browser-use/Hermes scraper in production
 - Watchlist-compare, Date Night, and FindFilm scrape jobs
 
 Do not add those. Do not describe a datacenter HTML scrape as if it works.
 
-## When a live profile fetch is broken
+## When prepared diaries are missing
 
-Add a test that fails on the bug, fix the worker or the queue path, and merge when green. Do not stop and wait.
+Serve the static JSON when present; otherwise RSS preview or ZIP. Do not restore a live server HTML scrape to cover gaps.
 
 ## Small verified changes
 
@@ -55,5 +55,5 @@ Add a test that fails on the bug, fix the worker or the queue path, and merge wh
 
 - Do not add helpers, layers, feature flags, or "for later" modules.
 - Do not extract a shared interface until a second real caller exists in this PR.
-- Do not rebuild a second worker or treat RSS as the library so scrape can scale later. The residential X370 worker is the profile path.
+- Do not rebuild a worker or treat RSS as the library so scrape can scale later. Static diaries + ZIP are the product path.
 - Duplicate a ten-line helper before introducing a new package.

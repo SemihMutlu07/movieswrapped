@@ -47,17 +47,13 @@ describe('i18n catalogs and routing', () => {
     expect(en['landing.upload.zoneTitle']).toMatch(/letterboxd zip/i);
   });
 
-  it('treats username scrape as best-effort, not the guaranteed path', () => {
+  it('points username wraps at prepared diaries with ZIP fallback', () => {
     expect(en['landing.username.analyze']).toMatch(/wrap my year/i);
-    expect(en['landing.username.hint']).toMatch(/ZIP still works/i);
-    expect(en['landing.username.bookmarklet']).toMatch(/bookmarklet/i);
+    expect(en['landing.username.hint']).toMatch(/prepared diaries/i);
+    expect(en['landing.username.hint']).toMatch(/ZIP/i);
     expect(tr['landing.username.hint']).toMatch(/ZIP/i);
     expect(en['landing.howItWorks.enter.title']).toMatch(/enter your username/i);
-    expect(en['landing.error.desktopOffline.title']).toMatch(/live scan offline/i);
-    expect(en['landing.error.desktopOffline.action']).toMatch(/bookmarklet/i);
-    expect(en['landing.error.queueFull.action']).toMatch(/bookmarklet/i);
-    expect(en['landing.error.queueFull.action']).toMatch(/ZIP/i);
-    expect(tr['landing.error.queueFull.action']).toMatch(/bookmarklet/i);
+    expect(en['landing.howItWorks.enter.description']).toMatch(/prepared 2026 diary/i);
     expect(en['landing.error.scrapeBlocked.action']).toMatch(/export ZIP/i);
   });
 

@@ -183,24 +183,17 @@ async def check_expected_schema() -> None:
         return
     missing = [t for t in EXPECTED_OPS_TABLES if t not in known_tables]
     if missing:
-        # ops_workers is load-bearing for health tracking — its absence must
-        # be loud. Other ops tables stay a warning (some envs pre-date them).
         if "ops_workers" in missing:
-            logger.error(
-                "CRITICAL: ops_workers table is MISSING from Supabase — worker "
-                "heartbeats and /api/health/workers will silently fail. Run "
-                "backend/migrations/007_ops_workers.sql in the Supabase SQL Editor.",
+            logger.warning(
+                "ops_workers table missing from Supabase (legacy desktop-worker table; unused in production).",
             )
         if "ops_tasks" in missing:
-            logger.error(
-                "CRITICAL: ops_tasks table is MISSING from Supabase — scrape "
-                "jobs will not survive a Render restart. Run "
-                "backend/migrations/006_ops_tasks.sql and 012_scrape_queue_cache_handshake.sql.",
+            logger.warning(
+                "ops_tasks table missing from Supabase (legacy scrape queue; unused in production).",
             )
         if "scrape_result_cache" in missing:
             logger.warning(
-                "scrape_result_cache is missing — 24h username cache is off. "
-                "Run backend/migrations/012_scrape_queue_cache_handshake.sql.",
+                "scrape_result_cache missing from Supabase (legacy username cache; unused in production).",
             )
         logger.warning(
             "Supabase schema is missing expected ops table(s) %s — check that "
