@@ -5,6 +5,7 @@ import Link from 'next/link';
 
 import type { Locale } from '@/i18n/locales';
 import { useI18n } from '@/i18n/I18nProvider';
+import { trackEvent } from '@/lib/analytics';
 import { fetchYearWrapped, type YearWrappedPayload } from '@/lib/api';
 import { shareUsernamePath } from '@/lib/routes';
 
@@ -54,6 +55,15 @@ export default function YearWrapped({
   }, [initialUsername]);
 
   useEffect(() => {
+    const name = readUsername(initialUsername);
+    if (!/^[a-z0-9_]{1,30}$/.test(name)) return;
+    trackEvent('year_viewed', {
+      surface: initialUsername ? 'prepared_profile' : 'year',
+      locale,
+    });
+  }, [initialUsername, locale]);
+
+  useEffect(() => {
     if (!loading) return;
     const started = performance.now();
     const id = window.setInterval(() => setElapsed(Math.round((performance.now() - started) / 1000)), 250);
@@ -97,6 +107,7 @@ export default function YearWrapped({
     try {
       if (navigator.share) {
         await navigator.share({ title: `@${name} · 2026`, url });
+        trackEvent('share_link_succeeded', { surface: 'year', method: 'system_share' });
         return;
       }
     } catch {
@@ -105,8 +116,10 @@ export default function YearWrapped({
     try {
       await navigator.clipboard.writeText(url);
       setCopied(true);
+      trackEvent('share_link_succeeded', { surface: 'year', method: 'clipboard' });
     } catch {
       setCopied(false);
+      trackEvent('share_link_failed', { surface: 'year', method: 'clipboard', reason: 'clipboard_unavailable' });
     }
   }
 
@@ -127,6 +140,7 @@ export default function YearWrapped({
               if (/^[a-z0-9_]{1,30}$/.test(next)) {
                 window.history.replaceState(null, '', `/${locale}/year?u=${encodeURIComponent(next)}`);
                 setUsername(next);
+                trackEvent('year_viewed', { surface: 'year', locale });
               }
             }}
           >

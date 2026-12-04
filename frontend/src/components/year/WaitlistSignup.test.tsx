@@ -6,8 +6,12 @@ import WaitlistSignup from './WaitlistSignup';
 
 const fetchYearTeaser = vi.hoisted(() => vi.fn());
 const joinWaitlist = vi.hoisted(() => vi.fn());
+const analyticsMocks = vi.hoisted(() => ({
+  trackEvent: vi.fn(),
+}));
 
 vi.mock('@/lib/api', () => ({ fetchYearTeaser, joinWaitlist }));
+vi.mock('@/lib/analytics', () => analyticsMocks);
 
 function failure(code: string) {
   return Object.assign(new Error(code), { code });
@@ -30,6 +34,7 @@ describe('WaitlistSignup', () => {
   beforeEach(() => {
     fetchYearTeaser.mockReset();
     joinWaitlist.mockReset();
+    analyticsMocks.trackEvent.mockReset();
     window.history.replaceState(null, '', '/en/join?from=ig');
   });
 
@@ -57,6 +62,15 @@ describe('WaitlistSignup', () => {
       source: 'ig',
       locale: 'en',
     });
+    expect(analyticsMocks.trackEvent).toHaveBeenCalledWith('waitlist_viewed', { locale: 'en', source: 'ig' });
+    expect(analyticsMocks.trackEvent).toHaveBeenCalledWith('waitlist_username_checked', { outcome: 'found' });
+    expect(analyticsMocks.trackEvent).toHaveBeenCalledWith('waitlist_joined', {
+      already_joined: false,
+      has_position: false,
+      locale: 'en',
+      source: 'ig',
+    });
+    expect(JSON.stringify(analyticsMocks.trackEvent.mock.calls)).not.toMatch(/semihmutsuz|fan@example.com/);
   });
 
   it('says 50+ when the feed is capped', async () => {
@@ -99,6 +113,7 @@ describe('WaitlistSignup', () => {
     fireEvent.click(screen.getByRole('button', { name: /save my spot/i }));
     expect(await screen.findByRole('alert')).toHaveTextContent(/tick the box/i);
     expect(joinWaitlist).not.toHaveBeenCalled();
+    expect(analyticsMocks.trackEvent).toHaveBeenCalledWith('waitlist_join_failed', { reason: 'consent_required' });
   });
 
   it('shows the queue number and the already-joined message', async () => {
@@ -122,5 +137,26 @@ describe('WaitlistSignup', () => {
     fireEvent.click(screen.getByRole('checkbox'));
     fireEvent.click(screen.getByRole('button', { name: /save my spot/i }));
     await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent(/valid email/i));
+    expect(analyticsMocks.trackEvent).toHaveBeenCalledWith('waitlist_join_failed', { reason: 'invalid_email' });
+  });
+
+  it('records an invite share without the username or email', async () => {
+    fetchYearTeaser.mockResolvedValue({ ok: true, username: 'semihmutsuz', year: 2026, film_count: 4, capped: false, source: 'rss' });
+    joinWaitlist.mockResolvedValue({ ok: true, on_list: true, already_joined: false, position: 4, username: 'semihmutsuz', film_count: 4, capped: false });
+    const share = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal('navigator', { ...navigator, share });
+    renderPage();
+    await findDiary();
+    fireEvent.change(await screen.findByLabelText(/^email$/i), { target: { value: 'fan@example.com' } });
+    fireEvent.click(screen.getByRole('checkbox'));
+    fireEvent.click(screen.getByRole('button', { name: /save my spot/i }));
+    fireEvent.click(await screen.findByRole('button', { name: /invite a friend/i }));
+    await waitFor(() => {
+      expect(analyticsMocks.trackEvent).toHaveBeenCalledWith('share_link_succeeded', {
+        surface: 'waitlist',
+        method: 'system_share',
+      });
+    });
+    expect(JSON.stringify(analyticsMocks.trackEvent.mock.calls)).not.toMatch(/semihmutsuz|fan@example.com/);
   });
 });

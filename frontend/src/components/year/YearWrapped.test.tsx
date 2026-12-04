@@ -1,18 +1,24 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { I18nProvider } from '@/i18n/I18nProvider';
 import YearWrapped from './YearWrapped';
 
 const fetchYearWrapped = vi.hoisted(() => vi.fn());
+const analyticsMocks = vi.hoisted(() => ({
+  trackEvent: vi.fn(),
+}));
 
 vi.mock('@/lib/api', () => ({
   fetchYearWrapped,
 }));
 
+vi.mock('@/lib/analytics', () => analyticsMocks);
+
 describe('YearWrapped', () => {
   beforeEach(() => {
     fetchYearWrapped.mockReset();
+    analyticsMocks.trackEvent.mockReset();
   });
 
   it('shows diary stats from the fetched payload', async () => {
@@ -48,6 +54,11 @@ describe('YearWrapped', () => {
     expect(screen.getByText('2026-03')).toBeInTheDocument();
     expect(fetchYearWrapped.mock.calls[0][0]).toBe('semihmutsuz');
     expect(fetchYearWrapped.mock.calls[0][1].aborted).toBe(false);
+    expect(analyticsMocks.trackEvent).toHaveBeenCalledWith('year_viewed', {
+      surface: 'prepared_profile',
+      locale: 'en',
+    });
+    expect(JSON.stringify(analyticsMocks.trackEvent.mock.calls)).not.toMatch(/semihmutsuz|Heat/);
   });
 
   it('shows an empty diary without inventing films', async () => {
@@ -200,5 +211,52 @@ describe('YearWrapped', () => {
       </I18nProvider>,
     );
     expect(await screen.findByRole('alert')).toHaveTextContent(/username not found/i);
+  });
+
+  it('records a year share without the profile or film title', async () => {
+    fetchYearWrapped.mockResolvedValue({
+      ok: true,
+      username: 'semihmutsuz',
+      year: 2026,
+      source: 'diary_html',
+      stored: true,
+      stats: {
+        entry_count: 2,
+        average_rating: 4,
+        busiest_month: '2026-01',
+        top_rated: [{ title: 'Heat', rating: 5 }],
+      },
+    });
+    const share = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal('navigator', { ...navigator, share });
+    render(
+      <I18nProvider locale="en">
+        <YearWrapped locale="en" initialUsername="semihmutsuz" />
+      </I18nProvider>,
+    );
+    fireEvent.click(await screen.findByRole('button', { name: 'Share' }));
+    await waitFor(() => {
+      expect(analyticsMocks.trackEvent).toHaveBeenCalledWith('share_link_succeeded', {
+        surface: 'year',
+        method: 'system_share',
+      });
+    });
+    expect(JSON.stringify(analyticsMocks.trackEvent.mock.calls)).not.toMatch(/semihmutsuz|Heat/);
+  });
+
+  it('records an in-page year lookup without the username', () => {
+    fetchYearWrapped.mockReturnValue(new Promise(() => undefined));
+    render(
+      <I18nProvider locale="en">
+        <YearWrapped locale="en" />
+      </I18nProvider>,
+    );
+    fireEvent.change(screen.getByLabelText(/letterboxd username/i), { target: { value: 'ada' } });
+    fireEvent.click(screen.getByRole('button', { name: /wrap my year/i }));
+    expect(analyticsMocks.trackEvent).toHaveBeenCalledWith('year_viewed', {
+      surface: 'year',
+      locale: 'en',
+    });
+    expect(JSON.stringify(analyticsMocks.trackEvent.mock.calls)).not.toContain('ada');
   });
 });

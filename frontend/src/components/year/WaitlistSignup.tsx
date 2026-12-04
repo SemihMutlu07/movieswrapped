@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 
 import type { Locale } from '@/i18n/locales';
 import { useI18n } from '@/i18n/I18nProvider';
+import { trackEvent } from '@/lib/analytics';
 import { fetchYearTeaser, joinWaitlist, type WaitlistJoin, type YearTeaser } from '@/lib/api';
 
 const USERNAME_RE = /^[a-z0-9_]{1,30}$/;
@@ -76,13 +77,18 @@ export default function WaitlistSignup({ locale }: { locale: Locale }) {
   const [copied, setCopied] = useState(false);
   const [source, setSource] = useState<string | null>(null);
 
-  useEffect(() => setSource(readSource()), []);
+  useEffect(() => {
+    const next = readSource();
+    setSource(next);
+    trackEvent('waitlist_viewed', { locale, source: next || 'direct' });
+  }, [locale]);
 
   async function checkUsername(event: React.FormEvent) {
     event.preventDefault();
     const next = cleanUsername(draft);
     if (!USERNAME_RE.test(next)) {
       setFailure({ code: 'invalid_username', message: t('join.error.invalidUsername') });
+      trackEvent('waitlist_username_checked', { outcome: 'invalid' });
       return;
     }
     setBusy(true);
@@ -91,17 +97,21 @@ export default function WaitlistSignup({ locale }: { locale: Locale }) {
       setTeaser(await fetchYearTeaser(next));
       setUsername(next);
       setStep('email');
+      trackEvent('waitlist_username_checked', { outcome: 'found' });
     } catch (error) {
       const code = (error as { code?: string }).code || 'request_failed';
       if (code === 'user_not_found') {
         setFailure({ code, message: t('join.error.notFound', { username: next }) });
+        trackEvent('waitlist_username_checked', { outcome: 'not_found' });
       } else if (code === 'rate_limited') {
         setFailure({ code, message: t('join.error.rateLimited') });
+        trackEvent('waitlist_username_checked', { outcome: 'rate_limited' });
       } else {
         // The feed could not be read right now. A real person can still join.
         setTeaser(null);
         setUsername(next);
         setStep('email');
+        trackEvent('waitlist_username_checked', { outcome: 'unread' });
       }
     } finally {
       setBusy(false);
@@ -112,13 +122,21 @@ export default function WaitlistSignup({ locale }: { locale: Locale }) {
     event.preventDefault();
     if (!consent) {
       setFailure({ code: 'consent_required', message: t('join.error.consent') });
+      trackEvent('waitlist_join_failed', { reason: 'consent_required' });
       return;
     }
     setBusy(true);
     setFailure(null);
     try {
-      setJoined(await joinWaitlist({ username, email: email.trim(), consent, source, locale }));
+      const joinedResult = await joinWaitlist({ username, email: email.trim(), consent, source, locale });
+      setJoined(joinedResult);
       setStep('done');
+      trackEvent('waitlist_joined', {
+        already_joined: Boolean(joinedResult.already_joined),
+        has_position: typeof joinedResult.position === 'number',
+        locale,
+        source: source || 'direct',
+      });
     } catch (error) {
       const code = (error as { code?: string }).code || 'request_failed';
       const messages: Record<string, string> = {
@@ -128,6 +146,7 @@ export default function WaitlistSignup({ locale }: { locale: Locale }) {
         rate_limited: t('join.error.rateLimited'),
       };
       setFailure({ code, message: messages[code] || t('join.error.unavailable') });
+      trackEvent('waitlist_join_failed', { reason: code });
     } finally {
       setBusy(false);
     }
@@ -139,6 +158,7 @@ export default function WaitlistSignup({ locale }: { locale: Locale }) {
     try {
       if (navigator.share) {
         await navigator.share({ text, url });
+        trackEvent('share_link_succeeded', { surface: 'waitlist', method: 'system_share' });
         return;
       }
     } catch {
@@ -147,8 +167,10 @@ export default function WaitlistSignup({ locale }: { locale: Locale }) {
     try {
       await navigator.clipboard.writeText(`${text} ${url}`);
       setCopied(true);
+      trackEvent('share_link_succeeded', { surface: 'waitlist', method: 'clipboard' });
     } catch {
       setCopied(false);
+      trackEvent('share_link_failed', { surface: 'waitlist', method: 'clipboard', reason: 'clipboard_unavailable' });
     }
   }
 
