@@ -8,6 +8,24 @@ Movies Wrapped uses PostHog only after explicit analytics consent.
 
 `results_viewed` is legacy and should not be used for new reporting.
 
+## Entry tracking
+
+`$pageview` still comes from `PageViewTracker`. Prepared profiles, the year page, and the waitlist are marked with `entry`:
+
+- `prepared_profile` — `/u/<user>`, sent as path `/u/:user`
+- `year` — `/year` or `/<locale>/year`
+- `waitlist` — `/join` or `/<locale>/join`
+
+Query keys `u`, `user`, `username`, `letterboxd_username`, and `email` are dropped before capture.
+
+`year_viewed` fires when a diary is opened (`surface`: `prepared_profile` or `year`, plus `locale`). It does not include the username.
+
+Waitlist funnel, in order: `waitlist_viewed` → `waitlist_username_checked` (`outcome`: `found`, `unread`, `not_found`, `invalid`, `rate_limited`) → `waitlist_joined` or `waitlist_join_failed`. `source` is the `from` campaign token or `direct`. No username, email, or film count.
+
+ZIP upload is the existing `analyze_started` event with `method: upload` and `upload_kind`: `zip`, `folder`, or `files`.
+
+Link shares on the year diary and the waitlist use `share_link_succeeded` (`method`: `system_share` or `clipboard`) and `share_link_failed`. Image export on results stays on `share_export_*`. Share events carry `surface` (`year` or `waitlist`) and no URL, username, or title.
+
 ## Privacy
 
 Do not send raw Letterboxd usernames, email addresses, uploaded file names, film titles, or other direct user content to PostHog. The adapter defensively strips `username`, `letterboxd_username`, and `email` before capture or queueing.

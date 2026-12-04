@@ -233,7 +233,10 @@ export function useLandingAnalysis({
     const controller = new AbortController();
     abortRef.current = controller;
     const stillCurrent = () => generation === analysisGeneration.current && !controller.signal.aborted;
-    trackEvent('analyze_started', { fileCount: files.length, method: 'upload' });
+    const uploadFile = filesArray.length === 1 ? filesArray[0] : null;
+    const isZip = Boolean(uploadFile && zipFlags[0]);
+    const uploadKind = isZip ? 'zip' : isFolderUpload ? 'folder' : 'files';
+    trackEvent('analyze_started', { fileCount: files.length, method: 'upload', upload_kind: uploadKind });
 
     let detectedUsername: string | null = null;
     try {
@@ -275,11 +278,9 @@ export function useLandingAnalysis({
     }
 
     let uploadFiles: File[] = [];
-    const single = filesArray.length === 1 ? filesArray[0] : null;
-    const isZip = Boolean(single && zipFlags[0]);
 
-    if (isZip && single) {
-      uploadFiles = [single];
+    if (isZip && uploadFile) {
+      uploadFiles = [uploadFile];
     } else if (isFolderUpload) {
       const csvFiles = Array.from(files).filter((f) => /\.csv$/i.test(f.name));
       if (csvFiles.length === 0) {

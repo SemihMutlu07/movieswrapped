@@ -168,6 +168,12 @@ describe('LetterboxdLanding persistence', () => {
         expect.objectContaining({ username: 'alice', consent: 'accept' }),
       );
     });
+    expect(analyticsMocks.trackEvent).toHaveBeenCalledWith('analyze_started', {
+      fileCount: 1,
+      method: 'upload',
+      upload_kind: 'zip',
+    });
+    expect(JSON.stringify(analyticsMocks.trackEvent.mock.calls)).not.toContain('letterboxd-alice.zip');
   });
 
   it('does not open the story when analysis finishes after cancel', async () => {

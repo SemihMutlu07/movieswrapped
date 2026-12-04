@@ -7,19 +7,26 @@ const posthogMocks = vi.hoisted(() => ({
   flushQueue: vi.fn(),
 }));
 
+const nav = vi.hoisted(() => ({
+  pathname: '/results',
+  search: 'source=test',
+}));
+
 vi.mock('next/navigation', () => ({
-  usePathname: () => '/results',
-  useSearchParams: () => new URLSearchParams('source=test'),
+  usePathname: () => nav.pathname,
+  useSearchParams: () => new URLSearchParams(nav.search),
 }));
 
 vi.mock('@/lib/posthog', () => posthogMocks);
 
-import PageViewTracker from './PageViewTracker';
+import PageViewTracker, { pageViewProperties } from './PageViewTracker';
 
 describe('PageViewTracker default-on analytics', () => {
   beforeEach(() => {
     sessionStorage.clear();
     vi.clearAllMocks();
+    nav.pathname = '/results';
+    nav.search = 'source=test';
   });
 
   it('initializes, flushes, and captures on mount', () => {
@@ -30,6 +37,35 @@ describe('PageViewTracker default-on analytics', () => {
     expect(posthogMocks.captureEvent).toHaveBeenCalledWith('$pageview', {
       path: '/results',
       search: 'source=test',
+    });
+  });
+
+  it('marks a prepared profile without the username', () => {
+    nav.pathname = '/u/semihmutsuz';
+    nav.search = '';
+    render(<PageViewTracker />);
+
+    expect(posthogMocks.captureEvent).toHaveBeenCalledWith('$pageview', {
+      path: '/u/:user',
+      search: '',
+      entry: 'prepared_profile',
+    });
+    expect(JSON.stringify(posthogMocks.captureEvent.mock.calls)).not.toContain('semihmutsuz');
+  });
+
+  it('marks the year page and drops the username query', () => {
+    expect(pageViewProperties('/en/year', 'u=semihmutsuz&from=ig')).toEqual({
+      path: '/en/year',
+      search: 'from=ig',
+      entry: 'year',
+    });
+  });
+
+  it('marks the waitlist and drops an email query', () => {
+    expect(pageViewProperties('/tr/join', 'from=ig&email=fan@example.com')).toEqual({
+      path: '/tr/join',
+      search: 'from=ig',
+      entry: 'waitlist',
     });
   });
 });
