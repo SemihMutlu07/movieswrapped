@@ -59,6 +59,15 @@
   status = 301
   force = true
 
+# December waitlist: the homepage is /join until the Dec 31 drop. Temporary
+# (302) so search engines keep "/" — delete this block on Dec 31 to bring the
+# normal landing back. The analyzer stays reachable at /upload meanwhile.
+[[redirects]]
+  from = "/"
+  to = "/join"
+  status = 302
+  force = true
+
 # Prepared usernames are real files under /u/. Everyone else gets the year page.
 [[redirects]]
   from = "/u/:username"
