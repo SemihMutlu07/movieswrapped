@@ -116,7 +116,7 @@ async def test_signup_sends_only_for_new_rows(client, inserted, expect_send):
         resp = await client.post("/api/waitlist", json=GOOD)
     assert resp.status_code == 200
     if expect_send:
-        send.assert_called_once_with("fan@example.com", "someone", "tr", 47)
+        send.assert_called_once_with("fan@example.com", "someone", "tr", 47, False)
     else:
         send.assert_not_called()
 
@@ -129,3 +129,50 @@ async def test_failed_email_does_not_fail_signup(client):
             patch.object(mailer, "send_waitlist_confirmation", AsyncMock(side_effect=RuntimeError("boom"))):
         resp = await client.post("/api/waitlist", json=GOOD)
     assert resp.status_code == 200 and resp.json()["on_list"] is True
+
+
+WRAP = {
+    "stats": {
+        "entry_count": 120,
+        "rewatch_known": False,
+        "rewatch_count": None,
+        "rated_count": 110,
+        "average_rating": 3.46,
+        "busiest_month": "2026-05",
+        "first_watch": "2026-01-03",
+        "last_watch": "2026-12-28",
+        "top_rated": [
+            {"title": "Autumn Sonata", "rating": 4.5, "film_url": "https://letterboxd.com/film/autumn-sonata/"},
+            {"title": "<script>", "rating": 5.0, "film_url": "javascript:alert(1)"},
+        ],
+    }
+}
+
+
+def test_wrap_email_is_localized_and_escaped():
+    tr = mailer.build_wrap("someone", "tr", WRAP)
+    assert tr["subject"] == "@someone, 2026 film yılın hazır"
+    assert "Mayıs" in tr["html"] and "3,5 ★" in tr["html"]
+    assert "https://movieswrapped.com/year?u=someone&amp;lang=tr" in tr["html"]
+    assert "MOVIESWRAPPED · 2026" in tr["html"]  # brand never goes through Turkish uppercase
+    assert "&lt;script&gt;" in tr["html"] and "<script>" not in tr["html"]
+    assert "javascript:" not in tr["html"]  # only letterboxd.com film links are linked
+    assert "★★★★½" in tr["text"]
+    en = mailer.build_wrap("someone", "xx", WRAP)
+    assert "May" in en["html"] and "Jan 3" in en["html"] and "/year?u=someone&lang=en" in en["text"]
+
+
+def test_wrap_email_without_logs():
+    msg = mailer.build_wrap("someone", "en", {"stats": {"entry_count": 0}})
+    assert "no 2026 logs" in msg["text"]
+    assert "Your top rated" not in msg["html"] and "Average rating" not in msg["html"]
+
+
+@pytest.mark.asyncio
+async def test_wrap_send_uses_its_own_idempotency_key(mail_on):
+    FakeClient, calls = _fake_client()
+    with patch.object(mailer.httpx, "AsyncClient", FakeClient):
+        assert await mailer.send_wrap_email("fan@example.com", "someone", "tr", WRAP) is True
+    (call,) = calls
+    assert call["headers"]["Idempotency-Key"] == "wrap-2026-someone-fan@example.com"
+    assert call["json"]["tags"] == [{"name": "kind", "value": "year_wrap"}]

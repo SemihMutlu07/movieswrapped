@@ -1,0 +1,74 @@
+"""Dec 31 batch sender: dry run by default, skips users without a wrap, marks and scrubs sent rows."""
+
+from __future__ import annotations
+
+from unittest.mock import AsyncMock, patch
+
+import pytest
+
+from app import supabase_ops
+from app.services import mailer
+from scripts import send_year_wraps as job
+
+ROWS = [
+    {"id": 1, "username": "ada", "email": "ada@example.com", "locale": "tr", "status": "waiting"},
+    {"id": 2, "username": "nowrap", "email": "n@example.com", "locale": "en", "status": "waiting"},
+    {"id": 3, "username": "bob", "email": "bob@example.com", "locale": "en", "status": "failed"},
+]
+WRAPS = {"ada": {"stats": {"entry_count": 12}}, "bob": {"stats": {"entry_count": 3}}}
+
+
+def _load(username, year):
+    return WRAPS.get(username)
+
+
+async def _no_sleep(_):
+    return None
+
+
+@pytest.mark.asyncio
+async def test_dry_run_sends_and_writes_nothing():
+    send, update = AsyncMock(return_value=True), AsyncMock(return_value=True)
+    with patch.object(supabase_ops, "select", AsyncMock(return_value=ROWS)), \
+            patch.object(supabase_ops, "update", update), \
+            patch.object(mailer, "send_wrap_email", send):
+        tally = await job.run(send=False, load_wrap=_load, sleep=_no_sleep)
+    assert tally == {"would_send": 2, "no_wrap": 1}
+    send.assert_not_called()
+    update.assert_not_called()
+
+
+@pytest.mark.asyncio
+async def test_send_marks_sent_scrubs_email_and_marks_failures():
+    send = AsyncMock(side_effect=[True, False])  # ada ok, bob rejected
+    update = AsyncMock(return_value=True)
+    select = AsyncMock(return_value=ROWS)
+    with patch.object(supabase_ops, "select", select), \
+            patch.object(supabase_ops, "update", update), \
+            patch.object(mailer, "send_wrap_email", send):
+        tally = await job.run(send=True, load_wrap=_load, sleep=_no_sleep)
+    assert tally == {"sent": 1, "failed": 1, "no_wrap": 1}
+    assert send.await_args_list[0].args == ("ada@example.com", "ada", "tr", WRAPS["ada"])
+    update.assert_any_await("year_requests", {"id": "eq.1"}, {"status": "sent", "email": "deleted-1"})
+    update.assert_any_await("year_requests", {"id": "eq.3"}, {"status": "failed"})
+    assert all("2" not in call.args[1]["id"] for call in update.await_args_list)  # no-wrap row untouched
+    params = select.await_args.args[1]
+    assert params["status"] == "in.(waiting,fetched,failed)"  # sent rows are never reloaded
+
+
+@pytest.mark.asyncio
+async def test_only_and_paging():
+    page = [{"id": i, "username": "ada", "email": "e", "locale": "en", "status": "waiting"} for i in range(job.PAGE)]
+    select = AsyncMock(side_effect=[page, page[:5]])
+    with patch.object(supabase_ops, "select", select):
+        rows = await job.load_rows("ada")
+    assert len(rows) == job.PAGE + 5
+    first, second = (c.args[1] for c in select.await_args_list)
+    assert first["username"] == "eq.ada" and first["offset"] == "0" and second["offset"] == str(job.PAGE)
+
+
+def test_main_refuses_without_config(monkeypatch):
+    from app.config import settings
+
+    monkeypatch.setattr(settings, "supabase_url", "")
+    assert job.main([]) == 2
