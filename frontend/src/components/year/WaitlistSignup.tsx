@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import { useI18n } from '@/i18n/I18nProvider';
 import { trackEvent } from '@/lib/analytics';
+import FitUsername from './FitUsername';
 import InviteModal from './InviteModal';
 import { fetchYearTeaser, joinWaitlist, type WaitlistJoin, type YearTeaser } from '@/lib/api';
 
@@ -178,7 +179,7 @@ export default function WaitlistSignup() {
             <div className="bg-[linear-gradient(135deg,#ff8000_0%,#ff5a1f_100%)] px-6 pb-8 pt-7 sm:px-8">
               <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#14181c]">{t('join.kicker')}</p>
               {step === 'email' && (
-                <p style={DISPLAY} className="mt-3 break-all text-[clamp(36px,11vw,72px)] leading-none text-white">@{username}</p>
+                <span className="mt-3 block"><FitUsername username={username} className="text-white" /></span>
               )}
               <h1
                 style={DISPLAY}
@@ -294,7 +295,7 @@ export default function WaitlistSignup() {
                 <span className="block text-4xl uppercase text-[#0b2a14] sm:text-5xl">
                   {joined.already_joined ? t('join.done.alreadyIn') : t('join.done.in')}
                 </span>{' '}
-                <span className="mt-1 block break-all text-[clamp(36px,11vw,72px)] text-white">@{joined.username}</span>
+                <span className="mt-1 block"><FitUsername username={joined.username} className="text-white" /></span>
               </h2>
               <div className="mt-6 flex items-end justify-between gap-3 border-t-2 border-dashed border-[#0b2a14]/45 pt-4">
                 <span className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#0b2a14]">{t('join.done.seat')}</span>
