@@ -13,6 +13,7 @@ from pydantic import BaseModel
 from app import supabase_ops
 from app.config import settings
 from app.security import enforce_rate_limit
+from app.services import mailer
 from app.services.diary_year import WRAPPED_YEAR, DiaryYearError, get_year_teaser
 
 router = APIRouter()
@@ -74,6 +75,12 @@ async def join_waitlist(request: Request, body: JoinRequest):
     inserted = await supabase_ops.insert_new(TABLE, row, on_conflict="username,email")
     if inserted is None:
         raise _reject(503, "waitlist_unavailable", "We could not save your spot. Try again in a minute.")
+
+    if inserted:
+        # Only new signups get the confirmation; joining twice does not resend it.
+        supabase_ops.fire_and_forget(
+            mailer.send_waitlist_confirmation(email, username, row["locale"], row["teaser_count"])
+        )
 
     total = await supabase_ops.count(TABLE) if inserted else None
     position = total if total is not None and total >= SHOW_POSITION_FROM else None
