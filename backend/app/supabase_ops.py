@@ -150,6 +150,25 @@ async def count(table: str) -> int | None:
         return None
 
 
+async def update(table: str, match: dict[str, str], values: dict[str, Any]) -> bool:
+    """PATCH the rows matching `match` (PostgREST filters, e.g. {"id": "eq.5"}). False on any error."""
+    if not settings.supabase_enabled:
+        return False
+    try:
+        async with await _client() as client:
+            resp = await client.patch(
+                f"{settings.supabase_url}/rest/v1/{table}",
+                headers={"Prefer": "return=minimal"},
+                params=match,
+                json=values,
+            )
+            resp.raise_for_status()
+            return True
+    except Exception as exc:
+        logger.warning("Failed to update rows in %s: %s", table, exc)
+        return False
+
+
 # Tables the backend actually writes to via insert/upsert/select above.
 # Migrations (backend/migrations/*.sql) are applied by hand in the Supabase
 # dashboard, so nothing guarantees a given environment has all of them —
