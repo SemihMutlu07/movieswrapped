@@ -31,7 +31,6 @@ import ResultsShell from "@/containers/results/ResultsShell";
 import ResultsTopBar from "@/containers/results/ResultsTopBar";
 import { useResultsSession } from "@/containers/results/useResultsSession";
 import { useI18n } from "@/i18n/I18nProvider";
-import { localizePath } from "@/i18n/routing";
 import { markResultsNav } from "@/lib/results-nav";
 import { trackToggleChanged } from "@/containers/results/sections/section-utils";
 
@@ -60,7 +59,7 @@ const ResultsContentLazy = dynamic(
 // Note: StatsData is imported from @/containers/results/sections/types
 
 export default function ResultsPage() {
-  const { locale, t } = useI18n();
+  const { t } = useI18n();
   const isPhone = usePhoneLayout();
   const {
     stats,
@@ -207,7 +206,7 @@ export default function ResultsPage() {
                     : t('results.empty.uploadFirst')}
                 </p>
                 <Link
-                  href={localizePath('/', locale)}
+                  href="/"
                   className="mt-6 inline-block px-6 py-3 bg-orange-500 hover:bg-orange-600 rounded-xl font-semibold transition-colors"
                 >
                   {t('results.empty.goBack')}

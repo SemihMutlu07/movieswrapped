@@ -54,16 +54,16 @@ describe('PageViewTracker default-on analytics', () => {
   });
 
   it('marks the year page and drops the username query', () => {
-    expect(pageViewProperties('/en/year', 'u=semihmutsuz&from=ig')).toEqual({
-      path: '/en/year',
+    expect(pageViewProperties('/year', 'u=semihmutsuz&from=ig')).toEqual({
+      path: '/year',
       search: 'from=ig',
       entry: 'year',
     });
   });
 
   it('marks the waitlist and drops an email query', () => {
-    expect(pageViewProperties('/tr/join', 'from=ig&email=fan@example.com')).toEqual({
-      path: '/tr/join',
+    expect(pageViewProperties('/join', 'from=ig&email=fan@example.com')).toEqual({
+      path: '/join',
       search: 'from=ig',
       entry: 'waitlist',
     });

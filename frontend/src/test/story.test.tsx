@@ -9,7 +9,7 @@ vi.mock('next/link', () => ({
   ),
 }));
 
-import StoryPage from '@/app/story/page';
+import StoryPage from '@/app/(site)/story/page';
 import { AUTO_MIN_MS, buildSlides } from '@/components/StoryExperience';
 import StoryFinaleCard from '@/components/story/StoryFinaleCard';
 import type { StatsData } from '@/containers/results/sections/types';
@@ -30,7 +30,7 @@ import { FinaleSlideBody } from '@/components/story/finale/FinaleSlideBody';
 import { FinaleSlidePhaseProvider } from '@/components/story/finale/FinaleSlidePhaseContext';
 
 vi.mock('next/navigation', () => ({
-  usePathname: () => '/en/story',
+  usePathname: () => '/story',
   useSearchParams: () => new URLSearchParams(),
 }));
 
@@ -72,7 +72,7 @@ describe('StoryPage', () => {
   it('shows the empty state when no stats are stored', async () => {
     renderStory();
     expect(await screen.findByText(/No result data in this session/i)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /back home/i })).toHaveAttribute('href', '/en');
+    expect(screen.getByRole('link', { name: /back home/i })).toHaveAttribute('href', '/');
     expect(screen.queryByTestId('desktop-required-story')).not.toBeInTheDocument();
   });
 
@@ -134,7 +134,7 @@ describe('StoryPage', () => {
     expect(await screen.findByText(/Open the dossier/i)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Open the dossier/i })).toHaveAttribute(
       'href',
-      '/en/results?u=semihmutsuz',
+      '/results?u=semihmutsuz',
     );
     expect(screen.getByText('Back')).toBeInTheDocument();
     expect(screen.queryByLabelText('Pause story')).not.toBeInTheDocument();

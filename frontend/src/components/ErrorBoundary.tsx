@@ -44,8 +44,7 @@ export class ErrorBoundary extends Component<Props, State> {
   };
 
   handleGoHome = () => {
-    const locale = document.documentElement.lang === 'tr' ? 'tr' : 'en';
-    window.location.href = `/${locale}`;
+    window.location.href = '/';
   };
 
   render() {

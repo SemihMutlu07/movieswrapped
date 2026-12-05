@@ -1,8 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-import type { Locale } from '@/i18n/locales';
 import { useI18n } from '@/i18n/I18nProvider';
 import { trackEvent } from '@/lib/analytics';
 import { fetchYearTeaser, joinWaitlist, type WaitlistJoin, type YearTeaser } from '@/lib/api';
@@ -63,8 +62,9 @@ function readSource(): string | null {
   return SOURCE_RE.test(from) ? from : null;
 }
 
-export default function WaitlistSignup({ locale }: { locale: Locale }) {
-  const { t } = useI18n();
+export default function WaitlistSignup() {
+  const { t, locale, ready } = useI18n();
+  const viewTracked = useRef(false);
   const [step, setStep] = useState<Step>('username');
   const [draft, setDraft] = useState('');
   const [username, setUsername] = useState('');
@@ -78,10 +78,13 @@ export default function WaitlistSignup({ locale }: { locale: Locale }) {
   const [source, setSource] = useState<string | null>(null);
 
   useEffect(() => {
+    // Once, after the visitor's language is known (it is part of the event).
+    if (!ready || viewTracked.current) return;
+    viewTracked.current = true;
     const next = readSource();
     setSource(next);
     trackEvent('waitlist_viewed', { locale, source: next || 'direct' });
-  }, [locale]);
+  }, [locale, ready]);
 
   async function checkUsername(event: React.FormEvent) {
     event.preventDefault();
@@ -153,7 +156,7 @@ export default function WaitlistSignup({ locale }: { locale: Locale }) {
   }
 
   async function share() {
-    const url = `${window.location.origin}/${locale}/join?from=share`;
+    const url = `${window.location.origin}/join?from=share`;
     const text = t('join.share.text');
     try {
       if (navigator.share) {
@@ -280,7 +283,7 @@ export default function WaitlistSignup({ locale }: { locale: Locale }) {
               <span>
                 {t('join.consent')}{' '}
                 <a
-                  href={`/${locale}/privacy`}
+                  href="/privacy"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-semibold text-[#40bcf4] underline underline-offset-4"

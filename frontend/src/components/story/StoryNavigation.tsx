@@ -14,7 +14,6 @@ import { useStoryMotion } from './motion/StoryMotionContext';
 type StoryNavigationProps = {
   isLast: boolean;
   username?: string;
-  locale: 'en' | 'tr';
   onPrevious: () => void;
   onNext: () => void;
   onReplay: () => void;
@@ -26,7 +25,6 @@ const secondaryBtn =
 export function StoryNavigation({
   isLast,
   username,
-  locale,
   onPrevious,
   onNext,
   onReplay,
@@ -34,7 +32,7 @@ export function StoryNavigation({
   const { t } = useI18n();
   const { reduce } = useStoryMotion();
   const [openingResults, setOpeningResults] = useState(false);
-  const resultsHref = resultPath(username, locale);
+  const resultsHref = resultPath(username);
 
   useEffect(() => {
     if (!isLast) {

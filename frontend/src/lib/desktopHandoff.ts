@@ -1,11 +1,11 @@
 import type { Locale } from '@/i18n/locales';
-import { localizePath } from '@/i18n/routing';
 
 export type DesktopRequiredSurface = 'landing' | 'story' | 'results';
 
 /**
  * Phone → desktop handoff. Story/results URLs are useless on another device
- * (stats live in sessionStorage), so those surfaces copy the locale home page.
+ * (stats live in sessionStorage), so those surfaces copy the home page, with
+ * the visitor's language so the other device opens in it.
  */
 export function desktopHandoffUrl(input: {
   surface: DesktopRequiredSurface;
@@ -14,5 +14,5 @@ export function desktopHandoffUrl(input: {
   locale: Locale;
 }): string {
   if (input.surface === 'landing') return input.href;
-  return `${input.origin}${localizePath('/', input.locale)}`;
+  return `${input.origin}/?lang=${input.locale}`;
 }

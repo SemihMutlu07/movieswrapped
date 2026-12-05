@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 
 import { en, tr } from './catalogs';
 import { localeFromLanguage } from './locales';
-import { localizePath } from './routing';
 
 describe('i18n catalogs and routing', () => {
   it('keeps both catalogs in parity', () => {
@@ -57,14 +56,10 @@ describe('i18n catalogs and routing', () => {
     expect(en['landing.error.scrapeBlocked.action']).toMatch(/export ZIP/i);
   });
 
-  it('uses Turkish only for Turkish browser locales', () => {
+  it('uses English for non-Turkish browsers and Turkish when none is reported', () => {
     expect(localeFromLanguage('tr-TR')).toBe('tr');
     expect(localeFromLanguage('en-US')).toBe('en');
-    expect(localeFromLanguage(undefined)).toBe('en');
+    expect(localeFromLanguage(undefined)).toBe('tr');
   });
 
-  it('replaces the locale while preserving query and hash', () => {
-    expect(localizePath('/en/results?u=semih#reviews', 'tr')).toBe('/tr/results?u=semih#reviews');
-    expect(localizePath('/results?u=semih', 'en')).toBe('/en/results?u=semih');
-  });
 });

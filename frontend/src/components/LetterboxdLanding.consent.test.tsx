@@ -128,7 +128,7 @@ describe('LetterboxdLanding persistence', () => {
   it('opens the 2026 diary page for a typed username', async () => {
     await submitUsername('alice');
 
-    await waitFor(() => expect(routerMocks.push).toHaveBeenCalledWith('/en/year?u=alice'));
+    await waitFor(() => expect(routerMocks.push).toHaveBeenCalledWith('/year?u=alice'));
     expect(sessionStorage.getItem('letterboxdStats')).toBeNull();
     expect(analyticsMocks.trackEvent).toHaveBeenCalledWith(
       'analyze_started',
@@ -142,7 +142,7 @@ describe('LetterboxdLanding persistence', () => {
 
     await submitUsername('https://letterboxd.com/alice/');
 
-    await waitFor(() => expect(routerMocks.push).toHaveBeenCalledWith('/en/year?u=alice'));
+    await waitFor(() => expect(routerMocks.push).toHaveBeenCalledWith('/year?u=alice'));
     expect(sessionStorage.getItem('username')).toBe('bob');
     expect(screen.queryByTestId('scrape-story-wait')).not.toBeInTheDocument();
   });

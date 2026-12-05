@@ -1,7 +1,5 @@
 'use client';
 
-import { Suspense } from 'react';
-
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import { toggleClass } from '@/containers/results/sections/section-utils';
 import { useI18n } from '@/i18n/I18nProvider';
@@ -53,9 +51,7 @@ export default function ResultsTopBar({
           ) : null}
         </div>
         <div className="order-1 flex justify-end sm:order-none">
-          <Suspense fallback={null}>
-            <LanguageSwitcher variant="inline" />
-          </Suspense>
+          <LanguageSwitcher variant="inline" />
         </div>
       </div>
     </div>

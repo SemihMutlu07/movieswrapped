@@ -41,7 +41,7 @@ test.use({ viewport: { width: 1440, height: 900 } });
 
 test('desktop story plays seeded stats without the phone gate', async ({ page }) => {
   await seedStats(page);
-  await page.goto('/en/story');
+  await page.goto('/story');
 
   await expect(page.getByText('@semihmutsuz')).toBeVisible();
   await expect(page.getByTestId('story-progress-bar')).toBeVisible();
@@ -53,7 +53,7 @@ test('desktop story plays seeded stats without the phone gate', async ({ page })
 
 test('desktop story reaches the landscape finale', async ({ page }) => {
   await seedStats(page);
-  await page.goto('/en/story');
+  await page.goto('/story');
   await expect(page.getByText('@semihmutsuz')).toBeVisible();
 
   const next = page.getByLabel('Next slide');
@@ -86,7 +86,7 @@ test.describe('phone handoff', () => {
 
   test('landing keeps ZIP upload on a phone', async ({ page }) => {
     await acceptAnalytics(page);
-    await page.goto('/en');
+    await page.goto('/');
     await expect(page.getByRole('heading', { level: 1, name: 'Letterboxd Wrapped 2026' })).toBeVisible();
     await expect(page.getByRole('button', { name: /wrap my year/i })).toBeVisible();
     await expect(page.getByRole('button', { name: /have a zip instead/i })).toBeVisible();
@@ -101,7 +101,7 @@ test.describe('narrow desktop window', () => {
 
   test('landing keeps drag-and-drop upload', async ({ page }) => {
     await acceptAnalytics(page);
-    await page.goto('/en');
+    await page.goto('/');
     await page.getByRole('button', { name: /have a zip instead/i }).click();
     await expect(page.getByTestId('upload-drop-zone')).toBeVisible();
     await expect(page.getByTestId('desktop-required-landing')).toHaveCount(0);

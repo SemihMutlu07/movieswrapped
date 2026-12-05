@@ -95,5 +95,5 @@ export default async function PreparedUserPage({
 }) {
   const { username } = await params;
   if (!shareStats(username)) notFound();
-  return <YearWrapped locale="en" initialUsername={username} />;
+  return <YearWrapped initialUsername={username} />;
 }

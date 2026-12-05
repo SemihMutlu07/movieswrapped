@@ -1,9 +1,8 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 
-import type { Locale } from '@/i18n/locales';
 import { useI18n } from '@/i18n/I18nProvider';
 import { trackEvent } from '@/lib/analytics';
 import { fetchYearWrapped, type YearWrappedPayload } from '@/lib/api';
@@ -33,13 +32,12 @@ function readUsername(initial?: string): string {
 }
 
 export default function YearWrapped({
-  locale,
   initialUsername,
 }: {
-  locale: Locale;
   initialUsername?: string;
 }) {
-  const { t } = useI18n();
+  const { t, locale, ready } = useI18n();
+  const viewTracked = useRef(false);
   const [username, setUsername] = useState(() => readUsername(initialUsername));
   const [draft, setDraft] = useState(username);
   const [payload, setPayload] = useState<YearWrappedPayload | null>(null);
@@ -55,13 +53,16 @@ export default function YearWrapped({
   }, [initialUsername]);
 
   useEffect(() => {
+    // Once, after the visitor's language is known (it is part of the event).
+    if (!ready || viewTracked.current) return;
     const name = readUsername(initialUsername);
     if (!/^[a-z0-9_]{1,30}$/.test(name)) return;
+    viewTracked.current = true;
     trackEvent('year_viewed', {
       surface: initialUsername ? 'prepared_profile' : 'year',
       locale,
     });
-  }, [initialUsername, locale]);
+  }, [initialUsername, locale, ready]);
 
   useEffect(() => {
     if (!loading) return;
@@ -138,7 +139,7 @@ export default function YearWrapped({
               event.preventDefault();
               const next = draft.trim().replace(/^@/, '').toLowerCase();
               if (/^[a-z0-9_]{1,30}$/.test(next)) {
-                window.history.replaceState(null, '', `/${locale}/year?u=${encodeURIComponent(next)}`);
+                window.history.replaceState(null, '', `/year?u=${encodeURIComponent(next)}`);
                 setUsername(next);
                 trackEvent('year_viewed', { surface: 'year', locale });
               }
@@ -201,10 +202,10 @@ export default function YearWrapped({
               </div>
             )}
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <Link href={`/${locale}`} className="min-h-12 border border-[#456] px-4 py-3 text-center text-sm font-semibold text-[#9ab]">
+              <Link href="/" className="min-h-12 border border-[#456] px-4 py-3 text-center text-sm font-semibold text-[#9ab]">
                 {t('year.back')}
               </Link>
-              <Link href={`/${locale}`} className="min-h-12 bg-[#00e054] px-4 py-3 text-center text-sm font-bold text-[#14181c]">
+              <Link href="/" className="min-h-12 bg-[#00e054] px-4 py-3 text-center text-sm font-bold text-[#14181c]">
                 {t('year.zip')}
               </Link>
             </div>
@@ -232,7 +233,7 @@ export default function YearWrapped({
             <h1 className="text-2xl font-semibold">@{payload.username}</h1>
             <p className="mt-3 text-lg">{t('year.unavailableTitle')}</p>
             <p className="mt-2 text-sm leading-6 text-white/80">{payload.message || t('year.unavailableBody', { user: payload.username })}</p>
-            <Link href={`/${locale}`} className="mt-4 inline-block min-h-12 bg-[#00e054] px-4 py-3 text-sm font-bold text-[#14181c]">
+            <Link href="/" className="mt-4 inline-block min-h-12 bg-[#00e054] px-4 py-3 text-sm font-bold text-[#14181c]">
               {t('year.zip')}
             </Link>
           </section>
@@ -244,7 +245,7 @@ export default function YearWrapped({
             <p className="mt-3 text-lg">{t('year.emptyTitle')}</p>
             <p className="mt-2 text-sm text-white/70">{payload.source === 'rss' ? t('year.sourceRss') : t('year.emptyBody')}</p>
             {payload.stored && <p className="mt-2 text-sm text-white/60">{t('year.stored')}</p>}
-            <Link href={`/${locale}`} className="mt-4 inline-block min-h-12 bg-[#00e054] px-4 py-3 text-sm font-bold text-[#14181c]">
+            <Link href="/" className="mt-4 inline-block min-h-12 bg-[#00e054] px-4 py-3 text-sm font-bold text-[#14181c]">
               {t('year.zip')}
             </Link>
           </section>
@@ -316,7 +317,7 @@ export default function YearWrapped({
                 {copied ? t('year.copied') : t('year.share')}
               </button>
               {payload.source === 'rss' && (
-                <Link href={`/${locale}`} className="min-h-12 border border-[#456] px-4 py-3 text-center text-sm font-semibold text-[#9ab] sm:w-fit">
+                <Link href="/" className="min-h-12 border border-[#456] px-4 py-3 text-center text-sm font-semibold text-[#9ab] sm:w-fit">
                   {t('year.zip')}
                 </Link>
               )}

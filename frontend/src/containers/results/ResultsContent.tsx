@@ -92,7 +92,7 @@ export function ResultsContent({
   setHasTriggeredFeedback,
   feedbackRef,
 }: ResultsContentProps) {
-  const { locale, t } = useI18n();
+  const { t } = useI18n();
   const { theme, config } = useTheme();
 
   const [modalOpen, setModalOpen] = useState(false);
@@ -411,7 +411,7 @@ export function ResultsContent({
               {t('results.share.footerTitle')}
             </button>
             <Link
-              href={storyPath(username, locale)}
+              href={storyPath(username)}
               className="text-sm underline underline-offset-2 transition-colors hover:text-slate-200"
               style={{
                 color:

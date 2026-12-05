@@ -1,7 +1,5 @@
 'use client';
 
-import { Suspense } from 'react';
-
 import { StoryLanguageSwitch } from '@/components/LanguageSwitcher';
 
 import { StoryPauseButton } from './StoryPauseButton';
@@ -35,9 +33,7 @@ export function StoryTopChrome({
         <div className="min-w-0 flex-1">
           <StoryProgressBar slides={slides} index={index} progress={progress} />
         </div>
-        <Suspense fallback={<span className="inline-block h-7 w-[5.5rem] shrink-0" aria-hidden />}>
-          <StoryLanguageSwitch />
-        </Suspense>
+        <StoryLanguageSwitch />
       </div>
       <div className="mt-2 flex min-w-0 items-center">
         <StoryPauseButton isPaused={isPaused} isLast={isLast} onToggle={onTogglePause} />

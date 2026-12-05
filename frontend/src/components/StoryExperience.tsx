@@ -13,7 +13,6 @@ import { StoryNavigation } from '@/components/story/StoryNavigation';
 import { StorySlidePanel } from '@/components/story/StorySlidePanel';
 import { StoryTopChrome } from '@/components/story/StoryTopChrome';
 import { usePhoneLayout } from '@/hooks/usePhoneLayout';
-import { localizePath } from '@/i18n/routing';
 import { PersonSlidePhaseProvider } from '@/components/story/person/PersonSlidePhaseContext';
 import { ReviewSlidePhaseProvider } from '@/components/story/review/ReviewSlidePhaseContext';
 import { FinaleSlidePhaseProvider } from '@/components/story/finale/FinaleSlidePhaseContext';
@@ -32,14 +31,14 @@ import {
 const SCENE_TRANSITION_MS = Math.round(MOTION_DURATION.transition * 1000);
 
 function StorySessionMessage({ title, description }: { title: string; description: string }) {
-  const { locale, t } = useI18n();
+  const { t } = useI18n();
   return (
     <main className="grid min-h-screen place-items-center bg-[#0f0d0b] p-8 text-center">
       <div>
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-stone-500">{title}</p>
         <p className="mt-3 text-sm text-stone-400">{description}</p>
         <Link
-          href={localizePath('/', locale)}
+          href="/"
           className="mt-6 inline-flex min-h-11 items-center justify-center rounded-full border border-white/15 px-5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-stone-200 transition-colors hover:border-amber-300 hover:text-amber-200"
         >
           {t('nav.backHome')}
@@ -256,7 +255,6 @@ export default function StoryExperience() {
       <StoryNavigation
         isLast={isLast}
         username={username}
-        locale={i18n.locale}
         onPrevious={goPrevious}
         onNext={goNext}
         onReplay={() => goToSlide(0)}

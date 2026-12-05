@@ -1,6 +1,6 @@
 import { persistStats } from '@/lib/stats-storage';
 import { resultPath, storyPath } from '@/lib/routes';
-import { LOCALE_STORAGE_KEY, isLocale, localeFromLanguage, type Locale } from '@/i18n/locales';
+import { LOCALE_STORAGE_KEY, type Locale } from '@/i18n/locales';
 
 type FixtureResponse = {
   username?: string;
@@ -10,19 +10,6 @@ type FixtureResponse = {
 
 export type SmtDestination = 'story' | 'results';
 
-export function resolveFixtureLocale(
-  storage: Storage = globalThis.localStorage,
-  navigatorLike: { languages?: readonly string[]; language?: string } = globalThis.navigator,
-): Locale {
-  try {
-    const stored = storage.getItem(LOCALE_STORAGE_KEY);
-    if (isLocale(stored)) return stored;
-  } catch {
-    // storage unavailable (privacy mode) — fall through to system language
-  }
-  return localeFromLanguage(navigatorLike.languages?.[0] ?? navigatorLike.language);
-}
-
 export async function loadSmtFixture(
   fetchFixture: typeof fetch = fetch,
   storage: Storage = globalThis.localStorage,
@@ -30,7 +17,14 @@ export async function loadSmtFixture(
   locale?: Locale,
   destination: SmtDestination = 'story',
 ) {
-  const resolvedLocale = locale ?? resolveFixtureLocale(storage);
+  if (locale) {
+    // URLs carry no language; the target page reads the saved choice.
+    try {
+      storage.setItem(LOCALE_STORAGE_KEY, locale);
+    } catch {
+      // storage unavailable (privacy mode) — the page falls back to the browser language
+    }
+  }
   const response = await fetchFixture('/demo/smt-fixture.json', { cache: 'no-store' });
   const payload = (await response.json()) as FixtureResponse;
   const stats = payload.summary?.details;
@@ -42,7 +36,7 @@ export async function loadSmtFixture(
   sessionStorage.setItem('username', payload.username);
   sessionStorage.setItem('lb_username', payload.username);
   const path = destination === 'results'
-    ? resultPath(payload.username, resolvedLocale)
-    : storyPath(payload.username, resolvedLocale);
+    ? resultPath(payload.username)
+    : storyPath(payload.username);
   navigate(path);
 }

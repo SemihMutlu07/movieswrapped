@@ -4,9 +4,17 @@
   "installCommand": "npm ci --prefix frontend",
   "buildCommand": "npm run build --prefix frontend",
   "outputDirectory": "frontend/out",
+  "redirects": [
+    { "source": "/tr/letterboxd-wrapped", "destination": "/letterboxd-wrapped-nedir", "permanent": true },
+    { "source": "/tr/export-letterboxd-data", "destination": "/letterboxd-verisi-disa-aktarma", "permanent": true },
+    { "source": "/tr/cinema-scale", "destination": "/sinema-olcegi", "permanent": true },
+    { "source": "/en", "destination": "/", "permanent": true },
+    { "source": "/en/:path*", "destination": "/:path*", "permanent": true },
+    { "source": "/tr", "destination": "/", "permanent": true },
+    { "source": "/tr/:path*", "destination": "/:path*", "permanent": true }
+  ],
   "rewrites": [
-    { "source": "/u/:username", "destination": "/en/year?u=:username" },
-    { "source": "/tr/u/:username", "destination": "/tr/year?u=:username" }
+    { "source": "/u/:username", "destination": "/year?u=:username" }
   ],
   "functions": {
     "api/year-wrapped.py": {
