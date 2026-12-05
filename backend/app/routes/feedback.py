@@ -12,6 +12,7 @@ from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
 
 from app import supabase_ops
 from app.config import settings
+from app.security import client_key as resolve_client_ip
 
 router = APIRouter()
 
@@ -59,10 +60,7 @@ def _parse_letterboxd_username(filename: str) -> Optional[str]:
 
 
 def _client_key(request: Request) -> str:
-    xfwd = request.headers.get("x-forwarded-for")
-    if xfwd:
-        return xfwd.split(",")[0].strip()
-    return request.client.host if request.client else "unknown"
+    return resolve_client_ip(request)
 
 
 def _check_rate_limit(client_key: str) -> bool:
