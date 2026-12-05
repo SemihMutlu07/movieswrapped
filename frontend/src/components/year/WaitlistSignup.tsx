@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import { useI18n } from '@/i18n/I18nProvider';
 import { trackEvent } from '@/lib/analytics';
+import InviteModal from './InviteModal';
 import { fetchYearTeaser, joinWaitlist, type WaitlistJoin, type YearTeaser } from '@/lib/api';
 
 const USERNAME_RE = /^[a-z0-9_]{1,30}$/;
@@ -74,7 +75,7 @@ export default function WaitlistSignup() {
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<Failure>(null);
   const [joined, setJoined] = useState<WaitlistJoin | null>(null);
-  const [copied, setCopied] = useState(false);
+  const [inviteOpen, setInviteOpen] = useState(false);
   const [source, setSource] = useState<string | null>(null);
 
   useEffect(() => {
@@ -152,28 +153,6 @@ export default function WaitlistSignup() {
       trackEvent('waitlist_join_failed', { reason: code });
     } finally {
       setBusy(false);
-    }
-  }
-
-  async function share() {
-    const url = `${window.location.origin}/join?from=share`;
-    const text = t('join.share.text');
-    try {
-      if (navigator.share) {
-        await navigator.share({ text, url });
-        trackEvent('share_link_succeeded', { surface: 'waitlist', method: 'system_share' });
-        return;
-      }
-    } catch {
-      /* dismissed share sheet */
-    }
-    try {
-      await navigator.clipboard.writeText(`${text} ${url}`);
-      setCopied(true);
-      trackEvent('share_link_succeeded', { surface: 'waitlist', method: 'clipboard' });
-    } catch {
-      setCopied(false);
-      trackEvent('share_link_failed', { surface: 'waitlist', method: 'clipboard', reason: 'clipboard_unavailable' });
     }
   }
 
@@ -330,9 +309,15 @@ export default function WaitlistSignup() {
             <p style={DISPLAY} className="mt-5 text-center text-2xl uppercase leading-snug tracking-wide text-white">
               {t('join.done.body')}
             </p>
-            <button type="button" onClick={() => void share()} style={DISPLAY} className={`mt-6 ${bigButton('orange')}`}>
-              {copied ? t('join.share.copied') : t('join.share.button')}
+            <button
+              type="button"
+              onClick={() => { setInviteOpen(true); trackEvent('invite_opened', { surface: 'waitlist' }); }}
+              style={DISPLAY}
+              className={`mt-6 ${bigButton('orange')}`}
+            >
+              {t('join.share.button')}
             </button>
+            <InviteModal open={inviteOpen} onClose={() => setInviteOpen(false)} />
           </section>
         )}
 
