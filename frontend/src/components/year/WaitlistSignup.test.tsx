@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { I18nProvider } from '@/i18n/I18nProvider';
@@ -140,23 +140,52 @@ describe('WaitlistSignup', () => {
     expect(analyticsMocks.trackEvent).toHaveBeenCalledWith('waitlist_join_failed', { reason: 'invalid_email' });
   });
 
-  it('records an invite share without the username or email', async () => {
+  async function reachDone() {
     fetchYearTeaser.mockResolvedValue({ ok: true, username: 'semihmutsuz', year: 2026, film_count: 4, capped: false, source: 'rss' });
     joinWaitlist.mockResolvedValue({ ok: true, on_list: true, already_joined: false, position: 4, username: 'semihmutsuz', film_count: 4, capped: false });
-    const share = vi.fn().mockResolvedValue(undefined);
-    vi.stubGlobal('navigator', { ...navigator, share });
     renderPage();
     await findDiary();
     fireEvent.change(await screen.findByLabelText(/^email$/i), { target: { value: 'fan@example.com' } });
     fireEvent.click(screen.getByRole('checkbox'));
     fireEvent.click(screen.getByRole('button', { name: /save my spot/i }));
     fireEvent.click(await screen.findByRole('button', { name: /invite a friend/i }));
-    await waitFor(() => {
-      expect(analyticsMocks.trackEvent).toHaveBeenCalledWith('share_link_succeeded', {
-        surface: 'waitlist',
-        method: 'system_share',
-      });
-    });
+    return screen.findByRole('dialog', { name: /invite a friend/i });
+  }
+
+  it('opens an invite dialog and copies a tagged link without the username or email', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText } });
+    const dialog = await reachDone();
+
+    expect(within(dialog).getByLabelText(/your invite link/i)).toHaveValue(`${window.location.host}/join`);
+    fireEvent.click(within(dialog).getByRole('button', { name: /^copy$/i }));
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith(`${window.location.origin}/join?from=share-link`));
+    expect(await within(dialog).findByRole('button', { name: /^copied$/i })).toBeInTheDocument();
+    expect(analyticsMocks.trackEvent).toHaveBeenCalledWith('share_link_succeeded', { surface: 'waitlist', method: 'clipboard' });
     expect(JSON.stringify(analyticsMocks.trackEvent.mock.calls)).not.toMatch(/semihmutsuz|fan@example.com/);
+  });
+
+  it('shows only the link and copy button on desktop', async () => {
+    vi.stubGlobal('navigator', { ...navigator, userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)', clipboard: { writeText: vi.fn() } });
+    const dialog = await reachDone();
+    expect(within(dialog).getByRole('button', { name: /^copy$/i })).toBeInTheDocument();
+    expect(within(dialog).queryByRole('link')).not.toBeInTheDocument();
+  });
+
+  it('on phones, gives WhatsApp, Instagram and TikTok their own source tags', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal('navigator', { ...navigator, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Mobile', clipboard: { writeText } });
+    const dialog = await reachDone();
+
+    const whatsapp = await within(dialog).findByRole('link', { name: /whatsapp/i });
+    expect(decodeURIComponent(whatsapp.getAttribute('href') || '')).toContain('/join?from=share-wa');
+
+    fireEvent.click(within(dialog).getByRole('link', { name: /instagram/i }));
+    expect(writeText).toHaveBeenCalledWith(`${window.location.origin}/join?from=share-ig`);
+    expect(await within(dialog).findByText(/paste it in a dm/i)).toBeInTheDocument();
+
+    fireEvent.click(within(dialog).getByRole('link', { name: /tiktok/i }));
+    expect(writeText).toHaveBeenCalledWith(`${window.location.origin}/join?from=share-tt`);
+    expect(analyticsMocks.trackEvent).toHaveBeenCalledWith('share_link_succeeded', { surface: 'waitlist', method: 'tiktok' });
   });
 });
