@@ -1,13 +1,20 @@
-"""Transactional email through Resend: the waitlist confirmation.
+"""Transactional email through Resend: the waitlist confirmation and the Dec 31 wrap.
 
 Best effort only. A failed or skipped email never blocks a signup; the row is
 already saved and the Dec 31 send reads from Supabase, not from this module.
+
+Both emails use the same look as the /join page: Anton poster type, a film
+strip, an orange header, a green ticket and confetti. The HTML is built from
+tables and inline styles because email clients (Gmail above all) drop <style>
+blocks, flexbox and web fonts. Anton loads where it can (Apple Mail, iOS) and
+falls back to Impact everywhere else.
 """
 
 from __future__ import annotations
 
 import html
 import logging
+from typing import Any, Optional
 
 import httpx
 
@@ -16,94 +23,504 @@ from app.config import settings
 log = logging.getLogger(__name__)
 
 RESEND_URL = "https://api.resend.com/emails"
+SITE = "https://movieswrapped.com"
+
+# Palette shared with frontend/src/components/year/WaitlistSignup.tsx.
+INK = "#14181c"
+PANEL = "#202830"
+LINE = "#2c3440"
+MUTED = "#99aabb"
+BODY = "#d8dee4"
+ORANGE = "#ff8000"
+GREEN = "#00c030"
+GREEN_INK = "#0b2a14"
+BLUE = "#40bcf4"
+STRIP = "#050607"
+HOLE = "#e9e2d0"
+CONFETTI = ["#ff8000", "#40bcf4", "#ffffff", "#00c030", "#ff5a8a"]
+
+DISPLAY = "font-family:Anton,Impact,'Arial Narrow Bold','Helvetica Neue',Arial,sans-serif;font-weight:normal"
+SANS = "font-family:'Helvetica Neue',Helvetica,Arial,sans-serif"
+
+_MONTHS = {
+    "en": ["January", "February", "March", "April", "May", "June", "July",
+           "August", "September", "October", "November", "December"],
+    "tr": ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz",
+           "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"],
+}
 
 _COPY = {
     "en": {
         "subject": "You're on the list for your 2026 wrap",
+        "preheader": "Your Letterboxd 2026 wrap for @{username} lands on December 31.",
+        "ticket": "Admit one · Dec 31, 2026",
         "heading": "You're on the list.",
+        "in": "You're in,",
         "body": "We'll email your Letterboxd 2026 wrap for @{username} on December 31.",
         "teaser": "Your public diary already shows {count} films this year.",
+        "teaser_label": "films in 2026 so far",
+        "teaser_label_one": "film in 2026 so far",
+        "seat": "Seat reserved",
         "keep": "Keep logging. Everything you watch until the drop counts.",
+        "invite": "Bring a friend",
+        "invite_line": "Wraps are better side by side. Send your friends the waitlist:",
         "footer": "You got this because you joined the waitlist at movieswrapped.com. "
         "We only use your email for this and delete it after the drop.",
         "privacy": "How we handle your data",
+        # Dec 31 wrap
+        "wrap_subject": "@{username}, your 2026 in film is here",
+        "wrap_preheader": "{count} films, your busiest month and your top rated. Your 2026 wrap is ready.",
+        "wrap_preheader_empty": "Your 2026 wrap is ready.",
+        "wrap_kicker": "MOVIESWRAPPED · 2026",
+        "wrap_heading": "Your 2026, wrapped.",
+        "films_label": "films logged in 2026",
+        "film_label": "film logged in 2026",
+        "empty": "Your public diary has no 2026 logs. Log a few films on Letterboxd and check your wrap again any time.",
+        "avg": "Average rating",
+        "busiest": "Busiest month",
+        "per_week": "Films a week",
+        "first": "First log",
+        "rewatches": "Rewatches",
+        "top": "Your top rated",
+        "cta": "See your full wrap",
+        "share_line": "Every stat, ready to share. Your wrap stays at this link:",
+        "wrap_footer": "You got this because you joined the 2026 waitlist at movieswrapped.com. "
+        "This is the only wrap email we send. Your email address is deleted now that it's out.",
     },
     "tr": {
         "subject": "2026 wrap listesine girdin",
+        "preheader": "@{username} için Letterboxd 2026 özetin 31 Aralık'ta e-postanda.",
+        "ticket": "Tek kişilik giriş · 31 Aralık 2026",
         "heading": "Listedesin.",
+        "in": "Listedesin,",
         "body": "@{username} için Letterboxd 2026 wrap'ini 31 Aralık'ta e-postayla göndereceğiz.",
         "teaser": "Herkese açık günlüğünde bu yıl şimdiden {count} film var.",
+        "teaser_label": "2026'da şimdiye kadar film",
+        "teaser_label_one": "2026'da şimdiye kadar film",
+        "seat": "Yerin ayrıldı",
         "keep": "Loglamaya devam et. Çıkışa kadar izlediğin her film sayılır.",
+        "invite": "Arkadaşını getir",
+        "invite_line": "Özetler yan yana daha güzel. Bekleme listesini arkadaşlarına gönder:",
         "footer": "Bu e-postayı movieswrapped.com'daki bekleme listesine katıldığın için aldın. "
         "E-postanı yalnızca bunun için kullanıyor ve çıkıştan sonra siliyoruz.",
         "privacy": "Verilerini nasıl işliyoruz",
+        # Dec 31 wrap
+        "wrap_subject": "@{username}, 2026 film yılın hazır",
+        "wrap_preheader": "{count} film, en yoğun ayın ve en yüksek puanların. 2026 özetin hazır.",
+        "wrap_preheader_empty": "2026 özetin hazır.",
+        "wrap_kicker": "MOVIESWRAPPED · 2026",
+        "wrap_heading": "2026 özetin hazır.",
+        "films_label": "2026'da loglanan film",
+        "film_label": "2026'da loglanan film",
+        "empty": "Herkese açık günlüğünde 2026 logu yok. Letterboxd'da birkaç film logla, özetine istediğin zaman tekrar bak.",
+        "avg": "Ortalama puan",
+        "busiest": "En yoğun ay",
+        "per_week": "Haftada film",
+        "first": "İlk log",
+        "rewatches": "Tekrar izleme",
+        "top": "En yüksek puanların",
+        "cta": "Özetinin tamamını gör",
+        "share_line": "Bütün istatistikler paylaşmaya hazır. Özetin bu linkte duruyor:",
+        "wrap_footer": "Bu e-postayı movieswrapped.com'daki 2026 bekleme listesine katıldığın için aldın. "
+        "Gönderdiğimiz tek özet e-postası bu. Özet çıktığı için e-posta adresini artık siliyoruz.",
     },
 }
 
 
-def build_confirmation(username: str, locale: str, film_count: int | None) -> dict[str, str]:
+def _lang(locale: str) -> str:
+    return locale if locale in _COPY else "en"
+
+
+def _e(value: Any) -> str:
+    return html.escape(str(value), quote=True)
+
+
+# ---------------------------------------------------------------- building blocks
+
+
+def _film_strip() -> str:
+    holes = "".join(
+        f'<td align="center" style="padding:7px 0">'
+        f'<div style="width:18px;height:11px;background:{HOLE};border-radius:2px;font-size:0;line-height:0">&nbsp;</div></td>'
+        for _ in range(15)
+    )
+    return (
+        f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{STRIP}" '
+        f'style="background:{STRIP}"><tr>{holes}</tr></table>'
+    )
+
+
+def _confetti(seed: int) -> str:
+    cells = []
+    for i in range(16):
+        n = (i * 7 + seed) % 5
+        size = 6 + ((i * 5 + seed) % 3) * 3
+        top = 0 if (i + seed) % 2 else 8
+        radius = "50%" if n % 2 else "2px"
+        cells.append(
+            f'<td align="center" valign="top" style="padding:{top}px 0 0">'
+            f'<div style="width:{size}px;height:{size}px;background:{CONFETTI[n]};border-radius:{radius};'
+            f'font-size:0;line-height:0">&nbsp;</div></td>'
+        )
+    return (
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" '
+        f'style="height:30px"><tr>{"".join(cells)}</tr></table>'
+    )
+
+
+def _button(label: str, url: str, bg: str = ORANGE, fg: str = INK) -> str:
+    return (
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
+        f'<td align="center" bgcolor="{bg}" style="background:{bg};border-radius:6px">'
+        f'<a href="{_e(url)}" target="_blank" style="display:block;padding:17px 24px;{DISPLAY};font-size:22px;'
+        f'line-height:26px;letter-spacing:1px;text-transform:uppercase;color:{fg};text-decoration:none">'
+        f"{_e(label)}</a></td></tr></table>"
+    )
+
+
+def _paragraph(text: str, color: str = BODY, size: int = 16, align: str = "left") -> str:
+    return (
+        f'<p style="margin:0 0 14px;{SANS};font-size:{size}px;line-height:1.55;color:{color};text-align:{align}">'
+        f"{text}</p>"
+    )
+
+
+def _shell(lang: str, preheader: str, inner: str, footer_text: str, privacy_label: str) -> str:
+    privacy_url = f"{SITE}/privacy?lang={lang}"
+    # Zero-width spacers keep the inbox preview from pulling in body text after the preheader.
+    pad = "&#847;&zwnj;&nbsp;" * 60
+    return (
+        "<!DOCTYPE html>"
+        f'<html lang="{lang}"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark">'
+        '<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">'
+        "<title>MoviesWrapped</title></head>"
+        f'<body style="margin:0;padding:0;background:{INK}" bgcolor="{INK}">'
+        f'<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:{INK}">{_e(preheader)}{pad}</div>'
+        f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{INK}" style="background:{INK}">'
+        '<tr><td align="center" style="padding:28px 12px 36px">'
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px">'
+        f"{inner}"
+        f'<tr><td style="padding:28px 4px 0;border-top:1px solid {LINE}">'
+        f'<p style="margin:0 0 10px;{DISPLAY};font-size:18px;letter-spacing:1px;color:#ffffff">MOVIES<span style="color:{ORANGE}">WRAPPED</span></p>'
+        f'<p style="margin:0;{SANS};font-size:12px;line-height:1.6;color:#8899aa">{_e(footer_text)} '
+        f'<a href="{privacy_url}" style="color:{BLUE};text-decoration:underline">{_e(privacy_label)}</a></p>'
+        "</td></tr></table></td></tr></table></body></html>"
+    )
+
+
+def _row(content: str, padding: str = "0") -> str:
+    return f'<tr><td style="padding:{padding}">{content}</td></tr>'
+
+
+def _orange_header(kicker: str, heading: str, username: str) -> str:
+    return (
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" '
+        'style="border-radius:8px;overflow:hidden;border-collapse:separate">'
+        f"<tr><td>{_film_strip()}</td></tr>"
+        f'<tr><td bgcolor="{ORANGE}" style="background:{ORANGE};background-image:linear-gradient(135deg,#ff8000 0%,#ff5a1f 100%);'
+        'padding:26px 26px 30px">'
+        f'<p lang="en" style="margin:0;{SANS};font-size:11px;font-weight:800;letter-spacing:1.5px;color:{INK}">{_e(kicker)}</p>'
+        f'<p style="margin:12px 0 0;{DISPLAY};font-size:44px;line-height:1;text-transform:uppercase;color:{INK}">{_e(heading)}</p>'
+        f'<p style="margin:8px 0 0;{DISPLAY};font-size:40px;line-height:1.05;color:#ffffff;word-break:break-all">@{_e(username)}</p>'
+        "</td></tr>"
+        f"<tr><td>{_film_strip()}</td></tr></table>"
+    )
+
+
+def _fmt_number(value: float, lang: str) -> str:
+    text = f"{value:.1f}"
+    return text.replace(".", ",") if lang == "tr" else text
+
+
+def _fmt_day(iso: Optional[str], lang: str) -> Optional[str]:
+    if not iso or len(iso) < 10:
+        return None
+    try:
+        month, day = int(iso[5:7]), int(iso[8:10])
+        name = _MONTHS[lang][month - 1]
+    except (ValueError, IndexError):
+        return None
+    return f"{day} {name}" if lang == "tr" else f"{name[:3]} {day}"
+
+
+def _fmt_month(ym: Optional[str], lang: str) -> Optional[str]:
+    if not ym or len(ym) < 7:
+        return None
+    try:
+        return _MONTHS[lang][int(ym[5:7]) - 1]
+    except (ValueError, IndexError):
+        return None
+
+
+def _weeks_logged(first: Optional[str], last: Optional[str]) -> Optional[float]:
+    """Weeks from Jan 1 to the last log, at least one."""
+    from datetime import date
+
+    try:
+        start = date(int(first[:4]), 1, 1) if first else None
+        end = date.fromisoformat(last[:10]) if last else None
+    except (TypeError, ValueError):
+        return None
+    if not start or not end or end < start:
+        return None
+    return max(1.0, ((end - start).days + 1) / 7)
+
+
+def _stars(rating: Optional[float]) -> str:
+    if not isinstance(rating, (int, float)) or rating <= 0:
+        return ""
+    whole = int(rating)
+    return "★" * whole + ("½" if rating - whole >= 0.5 else "")
+
+
+# ---------------------------------------------------------------- waitlist confirmation
+
+
+def build_confirmation(
+    username: str, locale: str, film_count: int | None, capped: bool = False
+) -> dict[str, str]:
     """Subject, HTML and plain-text bodies for the waitlist confirmation."""
-    c = _COPY.get(locale, _COPY["en"])
-    user = html.escape(username)
-    # URLs carry no language; ?lang= opens the page in the email's language.
-    privacy_url = f"https://movieswrapped.com/privacy?lang={locale if locale in _COPY else 'en'}"
+    lang = _lang(locale)
+    c = _COPY[lang]
+    user = _e(username)
+    privacy_url = f"{SITE}/privacy?lang={lang}"
+    invite_url = f"{SITE}/join?from=email&lang={lang}"
+    count_text = f"{film_count}+" if film_count and capped else str(film_count or "")
+
     lines = [c["body"].format(username=username)]
     if film_count:
-        lines.append(c["teaser"].format(count=film_count))
+        lines.append(c["teaser"].format(count=count_text))
     lines.append(c["keep"])
-
-    text = "\n\n".join([c["heading"], *lines, f"{c['footer']}\n{c['privacy']}: {privacy_url}"])
-    paragraphs = "".join(
-        f'<p style="margin:0 0 14px;font-size:16px;line-height:1.5;color:#d8dee4">'
-        f"{html.escape(line).replace('@' + user, '<strong>@' + user + '</strong>')}</p>"
-        for line in lines
+    text = "\n\n".join(
+        [c["heading"], *lines, f"{c['invite_line']} {invite_url}", f"{c['footer']}\n{c['privacy']}: {privacy_url}"]
     )
-    body_html = (
-        '<div style="background:#14181c;padding:32px 16px;font-family:Helvetica,Arial,sans-serif">'
-        '<div style="max-width:480px;margin:0 auto">'
-        '<p style="margin:0 0 8px;font-size:12px;letter-spacing:2px;color:#ff8000;font-weight:bold">'
-        "MOVIESWRAPPED · DEC 31, 2026</p>"
-        f'<h1 style="margin:0 0 20px;font-size:28px;color:#ffffff">{html.escape(c["heading"])}</h1>'
-        f"{paragraphs}"
-        '<hr style="border:none;border-top:1px solid #2c3440;margin:24px 0">'
-        f'<p style="margin:0;font-size:12px;line-height:1.5;color:#8899aa">{html.escape(c["footer"])} '
-        f'<a href="{privacy_url}" style="color:#40bcf4">{html.escape(c["privacy"])}</a></p>'
-        "</div></div>"
+
+    ticket = (
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate">'
+        f'<tr><td bgcolor="{GREEN}" style="background:{GREEN};background-image:linear-gradient(135deg,#00d636 0%,#00a82a 100%);'
+        'border-radius:12px;padding:26px 26px 22px">'
+        f'<p style="margin:0;{SANS};font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:{GREEN_INK}">{_e(c["ticket"])}</p>'
+        f'<p style="margin:12px 0 0;{DISPLAY};font-size:44px;line-height:1;text-transform:uppercase;color:{GREEN_INK}">{_e(c["in"])}</p>'
+        f'<p style="margin:6px 0 0;{DISPLAY};font-size:40px;line-height:1.05;color:#ffffff;word-break:break-all">@{user}</p>'
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:22px">'
+        f'<tr><td style="border-top:2px dashed rgba(11,42,20,0.45);padding-top:14px;{SANS};font-size:11px;font-weight:800;'
+        f'letter-spacing:1.5px;text-transform:uppercase;color:{GREEN_INK}">{_e(c["seat"])}</td>'
+        f'<td align="right" style="border-top:2px dashed rgba(11,42,20,0.45);padding-top:10px;{DISPLAY};font-size:22px;'
+        f'line-height:1;color:{GREEN_INK};white-space:nowrap">31.12.2026</td></tr></table>'
+        "</td></tr></table>"
     )
-    return {"subject": c["subject"], "html": body_html, "text": text}
+
+    if film_count:
+        label = c["teaser_label_one"] if film_count == 1 and not capped else c["teaser_label"]
+        teaser_block = (
+            f'<p style="margin:0;{DISPLAY};font-size:96px;line-height:0.95;color:{GREEN};text-align:center">{_e(count_text)}</p>'
+            f'<p style="margin:6px 0 0;{DISPLAY};font-size:18px;letter-spacing:3px;text-transform:uppercase;color:#ffffff;'
+            f'text-align:center">{_e(label)}</p>'
+        )
+    else:
+        teaser_block = ""
+
+    html_lines = [line for line in lines if not (film_count and line == c["teaser"].format(count=count_text))]
+    body_html = "".join(
+        _paragraph(_e(line).replace("@" + user, f'<strong style="color:#ffffff">@{user}</strong>'))
+        for line in html_lines
+    )
+
+    inner = (
+        _row(_confetti(1))
+        + _row(ticket, "4px 0")
+        + _row(_confetti(3))
+        + (_row(teaser_block, "22px 0 6px") if teaser_block else "")
+        + _row(body_html, "22px 4px 6px")
+        + _row(
+            f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{PANEL}" '
+            f'style="background:{PANEL};border-radius:10px"><tr><td style="padding:20px">'
+            + _paragraph(_e(c["invite_line"]), MUTED, 14)
+            + _button(c["invite"], invite_url)
+            + "</td></tr></table>",
+            "6px 0 30px",
+        )
+    )
+    preheader = c["preheader"].format(username=username)
+    return {
+        "subject": c["subject"],
+        "html": _shell(lang, preheader, inner, c["footer"], c["privacy"]),
+        "text": text,
+    }
 
 
-async def send_waitlist_confirmation(
-    email: str, username: str, locale: str, film_count: int | None
-) -> bool:
-    """Send the confirmation. Returns True when Resend accepted it."""
+# ---------------------------------------------------------------- Dec 31 wrap
+
+
+def wrap_url(username: str, locale: str) -> str:
+    return f"{SITE}/year?u={username}&lang={_lang(locale)}"
+
+
+def build_wrap(username: str, locale: str, wrap: dict[str, Any]) -> dict[str, str]:
+    """Subject, HTML and plain text for the Dec 31 wrap email.
+
+    `wrap` is the payload from diary_year.get_year_wrapped (only `stats` is read).
+    """
+    lang = _lang(locale)
+    c = _COPY[lang]
+    stats = wrap.get("stats") or {}
+    count = int(stats.get("entry_count") or 0)
+    url = wrap_url(username, lang)
+
+    tiles: list[tuple[str, str]] = []
+    avg = stats.get("average_rating")
+    if isinstance(avg, (int, float)) and avg > 0:
+        tiles.append((c["avg"], f"{_fmt_number(avg, lang)} ★"))
+    month = _fmt_month(stats.get("busiest_month"), lang)
+    if month:
+        tiles.append((c["busiest"], month))
+    if stats.get("rewatch_known") and stats.get("rewatch_count"):
+        tiles.append((c["rewatches"], str(stats["rewatch_count"])))
+    elif count >= 2:
+        weeks = _weeks_logged(stats.get("first_watch"), stats.get("last_watch"))
+        if weeks:
+            tiles.append((c["per_week"], _fmt_number(count / weeks, lang)))
+    first = _fmt_day(stats.get("first_watch"), lang)
+    if first:
+        tiles.append((c["first"], first))
+    tiles = tiles[:4]
+
+    top = [t for t in (stats.get("top_rated") or []) if isinstance(t, dict) and t.get("title")][:5]
+
+    # Plain text
+    text_parts = [c["wrap_heading"], f"@{username}: {count} {c['film_label'] if count == 1 else c['films_label']}"]
+    if count == 0:
+        text_parts.append(c["empty"])
+    text_parts += [f"{label}: {value}" for label, value in tiles]
+    if top:
+        text_parts.append(
+            c["top"] + "\n" + "\n".join(f"{i}. {t['title']} {_stars(t.get('rating'))}" for i, t in enumerate(top, 1))
+        )
+    text_parts += [f"{c['cta']}: {url}", f"{c['wrap_footer']}\n{c['privacy']}: {SITE}/privacy?lang={lang}"]
+    text = "\n\n".join(text_parts)
+
+    # HTML
+    hero = (
+        f'<p style="margin:0;{DISPLAY};font-size:120px;line-height:0.95;color:{GREEN};text-align:center">{count}</p>'
+        f'<p style="margin:8px 0 0;{DISPLAY};font-size:18px;letter-spacing:3px;text-transform:uppercase;color:#ffffff;'
+        f'text-align:center">{_e(c["film_label"] if count == 1 else c["films_label"])}</p>'
+    )
+    if count == 0:
+        hero += f'<div style="height:16px"></div>{_paragraph(_e(c["empty"]), BODY, 16, "center")}'
+
+    tile_html = ""
+    if tiles:
+        accents = [GREEN, ORANGE, BLUE, "#ffffff"]
+        cells = []
+        for i, (label, value) in enumerate(tiles):
+            cells.append(
+                f'<td width="50%" valign="top" style="padding:5px">'
+                f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{PANEL}" '
+                f'style="background:{PANEL};border-radius:10px"><tr><td style="padding:16px 16px 18px">'
+                f'<p style="margin:0;{SANS};font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:{MUTED}">{_e(label)}</p>'
+                f'<p style="margin:8px 0 0;{DISPLAY};font-size:30px;line-height:1.05;color:{accents[i % 4]}">{_e(value)}</p>'
+                "</td></tr></table></td>"
+            )
+        if len(cells) % 2:
+            cells.append('<td width="50%" style="padding:5px"></td>')
+        rows = "".join(f"<tr>{cells[i]}{cells[i + 1]}</tr>" for i in range(0, len(cells), 2))
+        tile_html = (
+            '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">'
+            f"{rows}</table>"
+        )
+
+    top_html = ""
+    if top:
+        items = []
+        for i, t in enumerate(top, 1):
+            title = _e(t["title"])
+            link = t.get("film_url")
+            if isinstance(link, str) and link.startswith("https://letterboxd.com/"):
+                title = f'<a href="{_e(link)}" target="_blank" style="color:#ffffff;text-decoration:none">{title}</a>'
+            border = f"border-top:1px solid {LINE};" if i > 1 else ""
+            items.append(
+                f'<tr><td width="34" valign="top" style="{border}padding:13px 0;{DISPLAY};font-size:22px;line-height:24px;color:{ORANGE}">{i}</td>'
+                f'<td valign="top" style="{border}padding:14px 8px 14px 0;{SANS};font-size:16px;line-height:22px;font-weight:700;color:#ffffff">{title}</td>'
+                f'<td align="right" valign="top" style="{border}padding:14px 0;{SANS};font-size:15px;line-height:22px;'
+                f'color:{GREEN};white-space:nowrap">{_stars(t.get("rating"))}</td></tr>'
+            )
+        top_html = (
+            f'<p style="margin:0 0 4px;{DISPLAY};font-size:24px;letter-spacing:1px;text-transform:uppercase;color:#ffffff">{_e(c["top"])}</p>'
+            f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">{"".join(items)}</table>'
+        )
+
+    inner = (
+        _row(_orange_header(c["wrap_kicker"], c["wrap_heading"], username))
+        + _row(_confetti(2), "10px 0 0")
+        + _row(hero, "18px 0 26px")
+        + (_row(tile_html, "0 0 26px") if tile_html else "")
+        + (_row(top_html, "4px 4px 26px") if top_html else "")
+        + _row(_button(c["cta"], url, GREEN, "#ffffff"), "0 0 14px")
+        + (_row(
+            _paragraph(
+                f'{_e(c["share_line"])}<br><a href="{_e(url)}" style="color:{BLUE};text-decoration:underline">'
+                f"movieswrapped.com/year?u={_e(username)}</a>",
+                MUTED,
+                13,
+                "center",
+            ),
+            "0 0 26px",
+        ) if count else _row("", "0 0 12px"))
+    )
+    preheader = (c["wrap_preheader"] if count else c["wrap_preheader_empty"]).format(count=count)
+    return {
+        "subject": c["wrap_subject"].format(username=username),
+        "html": _shell(lang, preheader, inner, c["wrap_footer"], c["privacy"]),
+        "text": text,
+    }
+
+
+# ---------------------------------------------------------------- sending
+
+
+async def _send(email: str, username: str, msg: dict[str, str], kind: str, idempotency_key: str) -> bool:
     if not settings.mail_enabled:
-        log.info("waitlist email skipped: RESEND_API_KEY or MAIL_FROM not set")
+        log.info("%s email skipped: RESEND_API_KEY or MAIL_FROM not set", kind)
         return False
-    msg = build_confirmation(username, locale, film_count)
     payload = {
         "from": settings.mail_from,
         "to": [email],
         "subject": msg["subject"],
         "html": msg["html"],
         "text": msg["text"],
-        "tags": [{"name": "kind", "value": "waitlist_confirmation"}],
+        "tags": [{"name": "kind", "value": kind}],
     }
     if settings.mail_reply_to:
         payload["reply_to"] = settings.mail_reply_to
     headers = {
         "Authorization": f"Bearer {settings.resend_api_key}",
-        # Same person + username never gets the confirmation twice, even on retries.
-        "Idempotency-Key": f"waitlist-{username}-{email}"[:256],
+        "Idempotency-Key": idempotency_key[:256],
     }
     try:
         async with httpx.AsyncClient(timeout=10.0) as client:
             resp = await client.post(RESEND_URL, json=payload, headers=headers)
     except httpx.HTTPError as exc:
-        log.warning("waitlist email failed for @%s: %s", username, exc)
+        log.warning("%s email failed for @%s: %s", kind, username, exc)
         return False
     if resp.status_code >= 300:
         # Body has Resend's reason (e.g. domain not verified); never log the address.
-        log.warning("waitlist email rejected for @%s: %s %s", username, resp.status_code, resp.text[:300])
+        log.warning("%s email rejected for @%s: %s %s", kind, username, resp.status_code, resp.text[:300])
         return False
     return True
+
+
+async def send_waitlist_confirmation(
+    email: str, username: str, locale: str, film_count: int | None, capped: bool = False
+) -> bool:
+    """Send the confirmation. Returns True when Resend accepted it."""
+    msg = build_confirmation(username, locale, film_count, capped)
+    # Same person + username never gets the confirmation twice, even on retries.
+    return await _send(email, username, msg, "waitlist_confirmation", f"waitlist-{username}-{email}")
+
+
+async def send_wrap_email(email: str, username: str, locale: str, wrap: dict[str, Any]) -> bool:
+    """Send the Dec 31 wrap. Returns True when Resend accepted it."""
+    msg = build_wrap(username, locale, wrap)
+    return await _send(email, username, msg, "year_wrap", f"wrap-2026-{username}-{email}")

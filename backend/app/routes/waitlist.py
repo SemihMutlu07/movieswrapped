@@ -79,7 +79,9 @@ async def join_waitlist(request: Request, body: JoinRequest):
     if inserted:
         # Only new signups get the confirmation; joining twice does not resend it.
         supabase_ops.fire_and_forget(
-            mailer.send_waitlist_confirmation(email, username, row["locale"], row["teaser_count"])
+            mailer.send_waitlist_confirmation(
+                email, username, row["locale"], row["teaser_count"], row["teaser_capped"]
+            )
         )
 
     total = await supabase_ops.count(TABLE) if inserted else None
