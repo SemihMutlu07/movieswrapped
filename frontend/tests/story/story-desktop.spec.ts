@@ -86,7 +86,7 @@ test.describe('phone handoff', () => {
 
   test('landing keeps ZIP upload on a phone', async ({ page }) => {
     await acceptAnalytics(page);
-    await page.goto('/');
+    await page.goto('/upload');
     await expect(page.getByRole('heading', { level: 1, name: 'Letterboxd Wrapped 2026' })).toBeVisible();
     await expect(page.getByRole('button', { name: /wrap my year/i })).toBeVisible();
     await expect(page.getByRole('button', { name: /have a zip instead/i })).toBeVisible();
@@ -101,7 +101,7 @@ test.describe('narrow desktop window', () => {
 
   test('landing keeps drag-and-drop upload', async ({ page }) => {
     await acceptAnalytics(page);
-    await page.goto('/');
+    await page.goto('/upload');
     await page.getByRole('button', { name: /have a zip instead/i }).click();
     await expect(page.getByTestId('upload-drop-zone')).toBeVisible();
     await expect(page.getByTestId('desktop-required-landing')).toHaveCount(0);

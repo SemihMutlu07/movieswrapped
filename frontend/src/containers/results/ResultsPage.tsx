@@ -206,7 +206,7 @@ export default function ResultsPage() {
                     : t('results.empty.uploadFirst')}
                 </p>
                 <Link
-                  href="/"
+                  href="/upload"
                   className="mt-6 inline-block px-6 py-3 bg-orange-500 hover:bg-orange-600 rounded-xl font-semibold transition-colors"
                 >
                   {t('results.empty.goBack')}

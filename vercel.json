@@ -11,7 +11,8 @@
     { "source": "/en", "destination": "/", "permanent": true },
     { "source": "/en/:path*", "destination": "/:path*", "permanent": true },
     { "source": "/tr", "destination": "/", "permanent": true },
-    { "source": "/tr/:path*", "destination": "/:path*", "permanent": true }
+    { "source": "/tr/:path*", "destination": "/:path*", "permanent": true },
+    { "source": "/", "destination": "/join", "permanent": false }
   ],
   "rewrites": [
     { "source": "/u/:username", "destination": "/year?u=:username" }

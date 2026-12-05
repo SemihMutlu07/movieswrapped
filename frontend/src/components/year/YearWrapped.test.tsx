@@ -101,7 +101,7 @@ describe('YearWrapped', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent(/letterboxd blocked this server/i);
     expect(screen.getByText(/abc123-CMH/)).toBeInTheDocument();
     expect(screen.getByText(/Just a moment/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /upload a zip instead/i })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: /upload a zip instead/i })).toHaveAttribute('href', '/upload');
     await waitFor(() => expect(screen.queryByRole('status')).not.toBeInTheDocument());
   });
 
@@ -128,7 +128,7 @@ describe('YearWrapped', () => {
     );
     expect(await screen.findByRole('note')).toHaveTextContent(/latest 50 diary entries/i);
     expect(screen.getByRole('note')).toHaveTextContent('2026-08-09');
-    expect(screen.getByRole('link', { name: /upload a zip instead/i })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: /upload a zip instead/i })).toHaveAttribute('href', '/upload');
   });
 
   it('labels a prepared full diary without the RSS note', async () => {
