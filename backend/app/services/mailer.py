@@ -275,6 +275,18 @@ def _stars(rating: Optional[float]) -> str:
     return "★" * whole + ("½" if rating - whole >= 0.5 else "")
 
 
+def _rounded_count(film_count: int | None, capped: bool = False) -> str:
+    """Teaser count floored to a milestone: 230 -> "200+", 50..399 in steps of 50, 400+ max.
+
+    Under 50 the exact number shows (a capped feed under 50 keeps its "+").
+    """
+    if not film_count:
+        return ""
+    if film_count < 50:
+        return f"{film_count}+" if capped else str(film_count)
+    return f"{min(400, film_count // 50 * 50)}+"
+
+
 # ---------------------------------------------------------------- waitlist confirmation
 
 
@@ -287,7 +299,7 @@ def build_confirmation(
     user = _e(username)
     privacy_url = f"{SITE}/privacy?lang={lang}"
     invite_url = f"{SITE}/join?from=email&lang={lang}"
-    count_text = f"{film_count}+" if film_count and capped else str(film_count or "")
+    count_text = _rounded_count(film_count, capped)
 
     lines = [c["body"].format(username=username)]
     if film_count:
