@@ -80,7 +80,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-25",
         "film_url": "https://letterboxd.com/film/28-years-later/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/n5FygjEppOvac6yEaowi26nTyw3.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/9/9/2/7/8/6/992786-28-years-later-0-230-0-345-crop.jpg?v=014e09c066",
+        "poster_source": "letterboxd"
       },
       {
         "title": "28 Years Later: The Bone Temple",
@@ -88,7 +89,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-26",
         "film_url": "https://letterboxd.com/film/28-years-later-the-bone-temple/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/kK1BGkG3KAvWB0WMV1DfOx9yTMZ.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/5/6/4/0/9/1156409-28-years-later-the-bone-temple-0-230-0-345-crop.jpg?v=131058c6ff",
+        "poster_source": "letterboxd"
       },
       {
         "title": "A Separation",
@@ -96,7 +98,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-27",
         "film_url": "https://letterboxd.com/film/a-separation/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/xQadpnoLokxzN3hRpCPbBGpxsiz.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/6/3/4/5/6345-a-separation-0-230-0-345-crop.jpg?v=dca05d4c0a",
+        "poster_source": "letterboxd"
       },
       {
         "title": "After Hours",
@@ -104,7 +107,8 @@
         "rating": 5.0,
         "watch_date": "2026-10-20",
         "film_url": "https://letterboxd.com/film/after-hours/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/8upjM945SVY99tu2Z8OG27Jd4m6.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/2z/7c/vx/lo/qpr5tRmvyx4rbv1gKMKbW1v5JUC-0-230-0-345-crop.jpg?v=3f65cdcb25",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Anger Management",
@@ -112,7 +116,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-20",
         "film_url": "https://letterboxd.com/film/anger-management/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/8wX3S5HjL3bgb2yi4CfR2qIqbdH.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/7/0/9/4/47094-anger-management-0-230-0-345-crop.jpg?v=9b019eeb62",
+        "poster_source": "letterboxd"
       }
     ]
   },

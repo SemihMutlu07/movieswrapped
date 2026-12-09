@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-07",
         "film_url": "https://letterboxd.com/film/hamnet/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/vbeyOZm2bvBXcbgPD3v6o94epPX.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/7/7/2/2/3/2/772232-hamnet-0-230-0-345-crop.jpg?v=631489314d",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Soyut Dışavurumcu Bir Dostluğun Anatomisi Veyahut Yan Yana",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-18",
         "film_url": "https://letterboxd.com/film/soyut-dsavurumcu-bir-dostlugun-anatomisi/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/hykA5yq9tHCKR7WENSgavrNdFeS.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/4/2/1/3/9/2/1421392-soyut-dsavurumcu-bir-dostlugun-anatomisi-0-230-0-345-crop.jpg?v=6649c3c222",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Arrival",
@@ -48,7 +50,8 @@
         "rating": 4.5,
         "watch_date": "2026-09-01",
         "film_url": "https://letterboxd.com/film/arrival-2016/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/pEzNVQfdzYDzVK0XqxERIw2x2se.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/3u/dy/qd/qd/4Iu5f2nv7huqvuYkmZvSPOtbFjs-0-230-0-345-crop.jpg?v=0fc28fdf2c",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Deniz Göktaş: Ölü Deniz",
@@ -56,7 +59,8 @@
         "rating": 4.5,
         "watch_date": "2026-06-26",
         "film_url": "https://letterboxd.com/film/deniz-goktas-olu-deniz/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/aN9BzLzCSsakDVJG2y2udpwKMYj.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/5/8/7/1/3/3/1587133-deniz-goktas-olu-deniz-0-230-0-345-crop.jpg?v=9a128b351d",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Marty Supreme",
@@ -64,7 +68,8 @@
         "rating": 4.5,
         "watch_date": "2026-02-13",
         "film_url": "https://letterboxd.com/film/marty-supreme/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/lYWEXbQgRTR4ZQleSXAgRbxAjvq.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/9/7/4/9/9/1197499-marty-supreme-0-230-0-345-crop.jpg?v=b14a26bb43",
+        "poster_source": "letterboxd"
       }
     ]
   },

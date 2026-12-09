@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-27",
         "film_url": "https://letterboxd.com/film/birdman-or-the-unexpected-virtue-of-ignorance/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/rHUg2AuIuLSIYMYFgavVwqt1jtc.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/3/9/7/9/5/139795-birdman-0-230-0-345-crop.jpg?v=345680513e",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Obsession",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-30",
         "film_url": "https://letterboxd.com/film/obsession-2025/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/bRwnj8WEKBCvmfeUNOukJPwB43K.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/2/3/4/4/7/2/1234472-obsession-2025-2-0-230-0-345-crop.jpg?v=cff6fc00b6",
+        "poster_source": "letterboxd"
       },
       {
         "title": "One Battle After Another",
@@ -48,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-04-03",
         "film_url": "https://letterboxd.com/film/one-battle-after-another/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/lbBWwxBht4JFP5PsuJ5onpMqugW.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/9/5/1/2/7/7/951277-one-battle-after-another-0-230-0-345-crop.jpg?v=d27c4cc662",
+        "poster_source": "letterboxd"
       },
       {
         "title": "If I Had Legs I'd Kick You",
@@ -56,7 +59,8 @@
         "rating": 4.5,
         "watch_date": "2026-03-14",
         "film_url": "https://letterboxd.com/film/if-i-had-legs-id-kick-you/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/va0TQ9WprMXRqQAzY56vyqY0Yd5.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/0/4/6/5/2/2/1046522-if-i-had-legs-id-kick-you-0-230-0-345-crop.jpg?v=831a0c76c9",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Clayface",
@@ -64,7 +68,8 @@
         "rating": 4.0,
         "watch_date": "2026-11-11",
         "film_url": "https://letterboxd.com/film/clayface/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/9l1NuFjel2j89hiuiJbsxfblqjy.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/2/8/4/6/3/6/1284636-clayface-0-230-0-345-crop.jpg?v=eb305849d5",
+        "poster_source": "letterboxd"
       }
     ]
   },

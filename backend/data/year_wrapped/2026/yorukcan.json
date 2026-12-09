@@ -44,7 +44,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-09",
         "film_url": "https://letterboxd.com/film/a-single-man/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/oN20MLvoLv14whAss05V3ETBu0p.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/2/9/0/3/5/29035-a-single-man-0-230-0-345-crop.jpg?v=4f4b92e706",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Batman: Knightfall Part 1: Knightfall",
@@ -52,7 +53,8 @@
         "rating": 5.0,
         "watch_date": "2026-10-21",
         "film_url": "https://letterboxd.com/film/batman-knightfall-part-1-knightfall/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/360qdtu2hLnqMu8SVHMywn420w1.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/4/3/3/3/2/9/1433329-batman-knightfall-part-1-knightfall-0-230-0-345-crop.jpg?v=9577ab1b3d",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Being John Malkovich",
@@ -60,7 +62,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-23",
         "film_url": "https://letterboxd.com/film/being-john-malkovich/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/31FGQu3OnwdmS4COquENe0vMZc0.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/6/1/8/51618-being-john-malkovich-0-230-0-345-crop.jpg?v=aecbc04013",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Days of Heaven",
@@ -68,7 +71,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-03",
         "film_url": "https://letterboxd.com/film/days-of-heaven/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/rwxTYjOZmX2rGhz7avLe1qsjNqe.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/x3/jx/v5/l2/rwxTYjOZmX2rGhz7avLe1qsjNqe-0-230-0-345-crop.jpg?v=5fe1a56460",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Eternity and a Day",
@@ -76,7 +80,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-09",
         "film_url": "https://letterboxd.com/film/eternity-and-a-day/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/wH8sfLJCqNjsIw8zkXpvxdSzj60.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/1c/3g/el/vf/7Pa5lWKSi7ILyHl2CwcJinIEkAN-0-230-0-345-crop.jpg?v=b2f8254cac",
+        "poster_source": "letterboxd"
       }
     ]
   },

@@ -56,7 +56,8 @@
         "rating": 5.0,
         "watch_date": "2026-10-14",
         "film_url": "https://letterboxd.com/film/72-hours-2026/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/9Bu1PW2R1XayqRqnl0aDOgMcrdS.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/8/5/4/3/1/4/854314-72-hours-2026-0-230-0-345-crop.jpg?v=764e241e51",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Best of the Best",
@@ -64,7 +65,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-26",
         "film_url": "https://letterboxd.com/film/best-of-the-best-2026/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/9soOjsZ91vtMzypK2F3MC378JI5.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/3/9/1/0/6/0/1391060-best-of-the-best-2026-0-230-0-345-crop.jpg?v=87d7c064cb",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Britannia",
@@ -72,7 +74,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-20",
         "film_url": "https://letterboxd.com/film/britannia/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/h0QZZ4Cu42Q7NNnBPccnrNxhn0p.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/3/2/1/4/7/1/321471-britannia-0-230-0-345-crop.jpg?v=7b6e0a92ec",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Canvas",
@@ -80,7 +83,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-17",
         "film_url": "https://letterboxd.com/film/canvas-2020/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/43KcPNPNi3KTpOTYghmYYm53RZX.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/6/9/0/7/0/9/690709-canvas-0-230-0-345-crop.jpg?v=8caeeed71e",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Chirag Panjwani: Dr. Panjwani",
@@ -88,7 +92,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-03",
         "film_url": "https://letterboxd.com/film/chirag-panjwani-dr-panjwani/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/nj08KI7S0E58lJp5eCd8wuF4IW0.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/5/7/7/0/6/3/1577063-chirag-panjwani-dr-panjwani-0-230-0-345-crop.jpg?v=825b49a7c2",
+        "poster_source": "letterboxd"
       }
     ]
   },

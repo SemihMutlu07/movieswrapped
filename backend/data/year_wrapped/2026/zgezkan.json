@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-19",
         "film_url": "https://letterboxd.com/film/10dance/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/g4sR32zqIzvuHjaGtFRFZJfE5ni.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/2/8/3/3/1/0/1283310-10dance-0-230-0-345-crop.jpg?v=e56b17976a",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Sorry, Baby",
@@ -40,7 +41,8 @@
         "rating": 4.5,
         "watch_date": "2026-01-14",
         "film_url": "https://letterboxd.com/film/sorry-baby-2025/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/n8wZEQen5hDNRGzm4fY4sxWe5xe.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/0/9/0/4/6/4/1090464-sorry-baby-2025-0-230-0-345-crop.jpg?v=c011d7fe20",
+        "poster_source": "letterboxd"
       }
     ]
   },

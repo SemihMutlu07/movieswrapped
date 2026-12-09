@@ -44,7 +44,8 @@
         "rating": 5.0,
         "watch_date": "2026-04-10",
         "film_url": "https://letterboxd.com/film/children-of-men/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/k9IAS4TehZFcKi4HVByxZNPfqex.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/ju/ac/6a/yi/lg7s7U1FQtB4VbLzvFUSgDX0frZ-0-230-0-345-crop.jpg?v=e4053ab6bf",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Innocence of Memories",
@@ -52,7 +53,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-08",
         "film_url": "https://letterboxd.com/film/innocence-of-memories/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/7NnFe3YQBatQOOxYYSSVPWEqdUv.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/3/0/7/2/4/3/307243-innocence-of-memories-0-230-0-345-crop.jpg?v=e1c6b14eef",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Mamaville",
@@ -60,7 +62,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-12",
         "film_url": "https://letterboxd.com/film/mamaville/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/rxLczL4qJVXHZu1v9Po6IqTQRCR.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/6/2/7/8/4/1/627841-mamaville-0-230-0-345-crop.jpg?v=8b74eac87a",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Sentimental Value",
@@ -68,7 +71,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-30",
         "film_url": "https://letterboxd.com/film/sentimental-value-2025/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/pz9NCWxxOk3o0W3v1Zkhawrwb4i.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/0/1/3/3/5/7/1013357-sentimental-value-2025-0-230-0-345-crop.jpg?v=e89e64a309",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Set It Up",
@@ -76,7 +80,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-10",
         "film_url": "https://letterboxd.com/film/set-it-up/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/7omfwqiiMld9EnUps3Uk9YZLy6g.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/3/1/9/5/5/0/319550-set-it-up-0-230-0-345-crop.jpg?v=ed5f6e4d77",
+        "poster_source": "letterboxd"
       }
     ]
   },

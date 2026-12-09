@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-23",
         "film_url": "https://letterboxd.com/film/city-of-god/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/k7eYdWvhYQyRQoU2TB2A2Xu2TfD.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/5/2/3/51523-city-of-god-0-230-0-345-crop.jpg?v=7517ea94ce",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Happy Together",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-03",
         "film_url": "https://letterboxd.com/film/happy-together-1997/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/kO4KjUkQOfWSBw06Bdl7m6AlEP7.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/4w/sy/nq/o5/qrpUybe97xNRYk63TryiwbItoAV-0-230-0-345-crop.jpg?v=064ed91055",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Night and Fog",
@@ -48,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-10-03",
         "film_url": "https://letterboxd.com/film/night-and-fog/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/2iWYQia8enOai7QEO3TvenleD7r.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/wv/jl/fk/si/xJc21xCemQirc1rHOJ8QLpUj1jA-0-230-0-345-crop.jpg?v=413c57dd42",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Spy Kids",
@@ -56,7 +59,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-20",
         "film_url": "https://letterboxd.com/film/spy-kids/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/j3rUkHIAAoKr6jU30q3Db4fcIF9.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/90/36/3m/ts/10zMofjfvnKahF8wqZ4nNzVeNps-0-230-0-345-crop.jpg?v=318141fcc8",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Undertow",
@@ -64,7 +68,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-09",
         "film_url": "https://letterboxd.com/film/undertow-2009/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/ykqPTRWMD046SuNTAXyZnhwDPN1.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/3/1/1/2/13112-undertow-0-230-0-345-crop.jpg?v=a56d4faeed",
+        "poster_source": "letterboxd"
       }
     ]
   },

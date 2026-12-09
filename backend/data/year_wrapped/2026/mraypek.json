@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-18",
         "film_url": "https://letterboxd.com/film/dancer-in-the-dark/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/pWzOfTJRZHPNO1VNrMnNFqRcJwg.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/pq/pq/ri/6q/snWzVgZGcau8LjZMqsYWevGgw6c-0-230-0-345-crop.jpg?v=0befd3d267",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Ticket",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-19",
         "film_url": "https://letterboxd.com/film/ticket-2026/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/1tzERH50P5c2mFWtLbgixzLZS1L.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/4/9/5/8/1/1/1495811-bilet-0-230-0-345-crop.jpg?v=326d662b3a",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Sentimental Value",
@@ -48,7 +50,8 @@
         "rating": 4.0,
         "watch_date": "2026-02-01",
         "film_url": "https://letterboxd.com/film/sentimental-value-2025/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/pz9NCWxxOk3o0W3v1Zkhawrwb4i.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/0/1/3/3/5/7/1013357-sentimental-value-2025-0-230-0-345-crop.jpg?v=e89e64a309",
+        "poster_source": "letterboxd"
       }
     ]
   },

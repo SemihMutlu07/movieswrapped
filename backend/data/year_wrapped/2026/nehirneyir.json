@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-07",
         "film_url": "https://letterboxd.com/film/inside-out-2-2024/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/vpnVM9B6NMmQpWeZvzLvDESb2QY.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/9/2/1/5/7/8/921578-inside-out-2-0-230-0-345-crop.jpg?v=efa25e5cca",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Niu Lai",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-25",
         "film_url": "https://letterboxd.com/film/niu-lai/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/eum2kcqFr665SgnFulgO7b2lRwW.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/6/1/3/4/4/7/1613447-niu-lai-0-230-0-345-crop.jpg?v=e0a09f3f2f",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Recep Ivedik",
@@ -48,7 +50,8 @@
         "rating": 3.5,
         "watch_date": "2026-10-03",
         "film_url": "https://letterboxd.com/film/recep-ivedik/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/heKqSDyQuVzPrQIuvY5mqC3oc6M.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/3/1/5/0/3/31503-recep-ivedik-0-230-0-345-crop.jpg?v=30e7981aa6",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Dunkirk",
@@ -56,7 +59,8 @@
         "rating": 0.0,
         "watch_date": "2026-09-07",
         "film_url": "https://letterboxd.com/film/dunkirk-2017/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/b4Oe15CGLL61Ped0RAS9JpqdmCt.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/md/nb/pu/3i/bOXBV303Fgkzn2K4FeKDc0O31q4-0-230-0-345-crop.jpg?v=7307b1ff5b",
+        "poster_source": "letterboxd"
       },
       {
         "title": "In the Family",
@@ -64,7 +68,8 @@
         "rating": 0.0,
         "watch_date": "2026-08-07",
         "film_url": "https://letterboxd.com/film/in-the-family-2017/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/sN7K0hKpmafcyVv2x6M6Pp7fK4M.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/0/8/4/7/1/408471-aile-arasnda-0-230-0-345-crop.jpg?v=9309e64cf3",
+        "poster_source": "letterboxd"
       }
     ]
   },

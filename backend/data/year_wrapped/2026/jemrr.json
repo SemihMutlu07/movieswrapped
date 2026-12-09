@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-14",
         "film_url": "https://letterboxd.com/film/another-woman/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/ds4CcnlACh0r1r3VGa7y85dz72R.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/3/7/8/7/0/37870-another-woman-0-230-0-345-crop.jpg?v=5071148630",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Deniz Göktaş: Ölü Deniz",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-30",
         "film_url": "https://letterboxd.com/film/deniz-goktas-olu-deniz/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/aN9BzLzCSsakDVJG2y2udpwKMYj.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/5/8/7/1/3/3/1587133-deniz-goktas-olu-deniz-0-230-0-345-crop.jpg?v=9a128b351d",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Gavagai",
@@ -48,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-03",
         "film_url": "https://letterboxd.com/film/gavagai-1/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/oBZlALw70vbxd9PktnlFjdAXkkW.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/5/4/7/0/5/6/1547056-gavagai-1-0-230-0-345-crop.jpg?v=85ca852e5a",
+        "poster_source": "letterboxd"
       },
       {
         "title": "House of Bones",
@@ -56,7 +59,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-18",
         "film_url": "https://letterboxd.com/film/house-of-bones/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/hQhYefeuo645iFUeusHmvRhVpvi.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/5/3/7/7/15377-house-of-bones-0-230-0-345-crop.jpg?v=d82dc7a865",
+        "poster_source": "letterboxd"
       },
       {
         "title": "It's Such a Beautiful Day",
@@ -64,7 +68,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-31",
         "film_url": "https://letterboxd.com/film/its-such-a-beautiful-day/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/hop0dsM4nxyNENGhBhpJWTCJ5rS.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/on/mj/ou/k4/such%20a%20beautiful-0-230-0-345-crop.jpg?v=70d7c20455",
+        "poster_source": "letterboxd"
       }
     ]
   },

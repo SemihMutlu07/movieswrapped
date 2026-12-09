@@ -38,7 +38,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-17",
         "film_url": "https://letterboxd.com/film/city-by-the-sea/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/vpjKtnE5SGTfmdw4YtJsnrfFJs0.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/3/8/0/5/43805-city-by-the-sea-0-230-0-345-crop.jpg?v=e854874e8c",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Erva",
@@ -46,7 +47,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-27",
         "film_url": "https://letterboxd.com/film/erva/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/7jFtEqNX5XJ2OySOquOLy9PJxUV.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/6/4/2/7/7/9/1642779-erva-0-230-0-345-crop.jpg?v=d0fed85267",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Scream 7",
@@ -54,7 +56,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-27",
         "film_url": "https://letterboxd.com/film/scream-7/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/jjyuk0edLiW8vOSnlfwWCCLpbh5.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/0/4/5/3/8/1/1045381-scream-7-0-230-0-345-crop.jpg?v=ec86a2dec8",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The Descendants",
@@ -62,7 +65,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-25",
         "film_url": "https://letterboxd.com/film/the-descendants/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/8cDq5UlOPYeKm39okALCEOsZPxk.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/pi/lq/kq/0i/t8GT2ckoImTTpc5NK1OOEHcrFBd-0-230-0-345-crop.jpg?v=627d512aa2",
+        "poster_source": "letterboxd"
       },
       {
         "title": "25th Hour",
@@ -70,7 +74,8 @@
         "rating": 4.0,
         "watch_date": "2026-01-19",
         "film_url": "https://letterboxd.com/film/25th-hour/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/uW7tTRElr2tRhmAVESzvHy4ByXg.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/u7/my/x3/r6/tQb3wOKzo3XxFSY6ApO7OfLHGUM-0-230-0-345-crop.jpg?v=038db726da",
+        "poster_source": "letterboxd"
       }
     ]
   },

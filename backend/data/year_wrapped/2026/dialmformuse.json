@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-27",
         "film_url": "https://letterboxd.com/film/at-eternitys-gate/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/y4LvHQoX5YunHJ2EMBSjQvOkvD9.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/2/2/0/9/6/422096-at-eternitys-gate-0-230-0-345-crop.jpg?v=241172d5ef",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Boogie Nights",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-14",
         "film_url": "https://letterboxd.com/film/boogie-nights/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/wnE24UPCPQsQnbBOu4zVE2qaDNm.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/9/0/0/7/49007-boogie-nights-0-230-0-345-crop.jpg?v=57bef85dc6",
+        "poster_source": "letterboxd"
       },
       {
         "title": "When Harry Met Sally...",
@@ -48,7 +50,8 @@
         "rating": 4.5,
         "watch_date": "2026-01-17",
         "film_url": "https://letterboxd.com/film/when-harry-met-sally/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/rFOiFUhTMtDetqCGClC9PIgnC1P.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/4/8/5/51485-when-harry-met-sally--0-230-0-345-crop.jpg?v=2f277e2fe7",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Autumn Sonata",
@@ -56,7 +59,8 @@
         "rating": 4.0,
         "watch_date": "2026-02-25",
         "film_url": "https://letterboxd.com/film/autumn-sonata/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/6beNbtCXv3GkzHkxkGYf38ib7v8.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/dr/d3/nw/gv/m4I32itPMlRWqWJamFAwFDbrBXp-0-230-0-345-crop.jpg?v=45433653ca",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Ivy",
@@ -64,7 +68,8 @@
         "rating": 4.0,
         "watch_date": "2026-02-20",
         "film_url": "https://letterboxd.com/film/ivy-2015/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/jsqgoFLDX4o0dNkdjB8UG83Rzng.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/2/3/9/7/6/0/239760-ivy-2015-0-230-0-345-crop.jpg?v=c0f6c27b3b",
+        "poster_source": "letterboxd"
       }
     ]
   },

@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-11-15",
         "film_url": "https://letterboxd.com/film/transformers/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/lkZ9gqCEjzX85lKR6Jjd1uGAXNp.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/5z/cu/ki/sx/transformers-0-230-0-345-crop.jpg?v=983540ffc0",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Transformers: Dark of the Moon",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-11-16",
         "film_url": "https://letterboxd.com/film/transformers-dark-of-the-moon/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/28YlCLrFhONteYSs9hKjD1Km0Cj.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/5b/qz/q0/l6/p2CcXx2AUllgwGis5jsffYQGE3F-0-230-0-345-crop.jpg?v=887640d802",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Transformers: Revenge of the Fallen",
@@ -48,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-11-15",
         "film_url": "https://letterboxd.com/film/transformers-revenge-of-the-fallen/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/pLBb0whOzVDtJvyD4DPeQyQNOqp.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/7/7/6/9/47769-transformers-revenge-of-the-fallen-0-230-0-345-crop.jpg?v=ce2d386ed2",
+        "poster_source": "letterboxd"
       },
       {
         "title": "In Whose Name?",
@@ -56,7 +59,8 @@
         "rating": 4.5,
         "watch_date": "2026-11-15",
         "film_url": "https://letterboxd.com/film/in-whose-name/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/2snBAd7RIQucxN1Np3kRpZtRdN8.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/2/6/6/9/3/5/1266935-in-whose-name-0-230-0-345-crop.jpg?v=069028416a",
+        "poster_source": "letterboxd"
       },
       {
         "title": "War Dogs",
@@ -64,7 +68,8 @@
         "rating": 3.0,
         "watch_date": "2026-11-15",
         "film_url": "https://letterboxd.com/film/war-dogs-2016/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/mDcPRjZC1bb6LavFU3gwsWdVfCM.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/7b/d2/2z/ef/aqhAqttDq7zgsTaBHtCD8wmTk6k-0-230-0-345-crop.jpg?v=b1d4ca3acb",
+        "poster_source": "letterboxd"
       }
     ]
   },

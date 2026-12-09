@@ -44,7 +44,8 @@
         "rating": 0.0,
         "watch_date": "2026-07-29",
         "film_url": "https://letterboxd.com/film/2121/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/a6NjjkBglHRyLAWszGJxQr22f4Y.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/9/2/2/9/3/0/922930-once-upon-a-time-in-the-future-2121-0-230-0-345-crop.jpg?v=8e097bd824",
+        "poster_source": "letterboxd"
       },
       {
         "title": "326",
@@ -52,7 +53,8 @@
         "rating": 0.0,
         "watch_date": "2026-05-01",
         "film_url": "https://letterboxd.com/film/326/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/p3ExELXCNQo25M80a3JIOmprKs0.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/4/2/6/5/7/2/1426572-326-0-230-0-345-crop.jpg?v=fcdc4d1054",
+        "poster_source": "letterboxd"
       },
       {
         "title": "45 Years",
@@ -60,7 +62,8 @@
         "rating": 0.0,
         "watch_date": "2026-09-21",
         "film_url": "https://letterboxd.com/film/45-years/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/8elIJYYXWq2HpcZ6TgVMC9EwTnn.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/2/3/8/2/6/4/238264-45-years-0-230-0-345-crop.jpg?v=9fe1699e5b",
+        "poster_source": "letterboxd"
       },
       {
         "title": "A Real Pain",
@@ -68,7 +71,8 @@
         "rating": 0.0,
         "watch_date": "2026-01-12",
         "film_url": "https://letterboxd.com/film/a-real-pain/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/yaTFjMNh8D78dDHrglivOTv5YOx.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/9/1/3/2/5/8/913258-a-real-pain-0-230-0-345-crop.jpg?v=893a943872",
+        "poster_source": "letterboxd"
       },
       {
         "title": "A Season in Hakkari",
@@ -76,7 +80,8 @@
         "rating": 0.0,
         "watch_date": "2026-07-04",
         "film_url": "https://letterboxd.com/film/a-season-in-hakkari/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/wD5RlQFWI0HkGLv7d2XKWxX2sZw.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/8/6/9/4/0/186940-a-season-in-hakkari-0-230-0-345-crop.jpg?v=1d338bcda9",
+        "poster_source": "letterboxd"
       }
     ]
   },

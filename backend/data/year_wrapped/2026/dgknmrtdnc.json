@@ -38,7 +38,8 @@
         "rating": 5.0,
         "watch_date": "2026-11-29",
         "film_url": "https://letterboxd.com/film/arctic-2018/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/w9GVlRteCgY103DN8CdFik3HUhO.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/3/8/5/9/4/9/385949-arctic-0-230-0-345-crop.jpg?v=c684e74583",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Dead Man",
@@ -46,7 +47,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-29",
         "film_url": "https://letterboxd.com/film/dead-man/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/jX3wGBVoYoAY3IixBpwYk1fjT4z.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/0c/fp/b0/2s/8yHprfwQzvgNIywvD4s30vvWGBx-0-230-0-345-crop.jpg?v=1a87035daf",
+        "poster_source": "letterboxd"
       },
       {
         "title": "If I Had Legs I'd Kick You",
@@ -54,7 +56,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-18",
         "film_url": "https://letterboxd.com/film/if-i-had-legs-id-kick-you/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/va0TQ9WprMXRqQAzY56vyqY0Yd5.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/0/4/6/5/2/2/1046522-if-i-had-legs-id-kick-you-0-230-0-345-crop.jpg?v=831a0c76c9",
+        "poster_source": "letterboxd"
       },
       {
         "title": "La Haine",
@@ -62,7 +65,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-24",
         "film_url": "https://letterboxd.com/film/la-haine/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/OHdz4GxlkcdLubyo7bSoIBkibu.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/6/8/4/51684-la-haine-0-230-0-345-crop.jpg?v=b6677cc136",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Lawrence of Arabia",
@@ -70,7 +74,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-15",
         "film_url": "https://letterboxd.com/film/lawrence-of-arabia/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/AiAm0EtDvyGqNpVoieRw4u65vD1.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/6/0/2/9/9/60299-lawrence-of-arabia-0-230-0-345-crop.jpg?v=a3c56f9487",
+        "poster_source": "letterboxd"
       }
     ]
   },

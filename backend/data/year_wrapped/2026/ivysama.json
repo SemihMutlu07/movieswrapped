@@ -32,7 +32,8 @@
         "rating": 4.5,
         "watch_date": "2026-06-29",
         "film_url": "https://letterboxd.com/film/rush-hour-2/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/aBQf2vMiCINeVC9v6BGVYKXurTh.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/8/9/1/9/48919-rush-hour-2-0-230-0-345-crop.jpg?v=3adbe0612d",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Rush Hour",
@@ -40,7 +41,8 @@
         "rating": 4.0,
         "watch_date": "2026-06-28",
         "film_url": "https://letterboxd.com/film/rush-hour/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/3WsLE6FtxEPRa6U9sbY1ckrn39s.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/0/5/1/7/50517-rush-hour-0-230-0-345-crop.jpg?v=43dae7f97d",
+        "poster_source": "letterboxd"
       }
     ]
   },

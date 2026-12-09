@@ -44,7 +44,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-29",
         "film_url": "https://letterboxd.com/film/avengers-infinity-war/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/2/2/6/6/6/1/226661-avengers-infinity-war-0-230-0-345-crop.jpg?v=8b35f60c0c",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Backrooms",
@@ -52,7 +53,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-10",
         "film_url": "https://letterboxd.com/film/backrooms-2026/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/rhGx6E3qRNMgj3i5su2oukNHwIQ.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/9/7/6/4/1/9/976419-backrooms-2026-0-230-0-345-crop.jpg?v=f7a99e3fc8",
+        "poster_source": "letterboxd"
       },
       {
         "title": "BoJack Horseman Christmas Special: Sabrina's Christmas Wish",
@@ -60,7 +62,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-28",
         "film_url": "https://letterboxd.com/film/bojack-horseman-christmas-special-sabrinas/",
-        "poster_url": null
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/0/8/9/8/4/508984-bojack-horseman-christmas-special-0-230-0-345-crop.jpg?v=3ee81e28de",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Cars",
@@ -68,7 +71,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-16",
         "film_url": "https://letterboxd.com/film/cars/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/2Touk3m5gzsqr1VsvxypdyHY5ci.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/de/kp/63/hd/dWg33ektXuHmxjSjEulwDPTWbC2-0-230-0-345-crop.jpg?v=df40f228cb",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Cars 2",
@@ -76,7 +80,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-17",
         "film_url": "https://letterboxd.com/film/cars-2/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/okIz1HyxeVOMzYwwHUjH2pHi74I.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/6/5/6/0/16560-cars-2-0-230-0-345-crop.jpg?v=cb91a3561f",
+        "poster_source": "letterboxd"
       }
     ]
   },

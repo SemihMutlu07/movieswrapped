@@ -44,7 +44,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-17",
         "film_url": "https://letterboxd.com/film/castle-in-the-sky/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/41XxSsJc5OrulP0m7TrrUeO2hoz.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/6/1/5/7/46157-castle-in-the-sky-0-230-0-345-crop.jpg?v=b1924d4dcd",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Feyzo, The Polite One",
@@ -52,7 +53,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-19",
         "film_url": "https://letterboxd.com/film/feyzo-the-polite-one/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/bg5h5KhLD6DI2WiYeG3qugMu6D.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/3/4/7/1/6/34716-feyzo-the-polite-one-0-230-0-345-crop.jpg?v=5560181ab2",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Howl's Moving Castle",
@@ -60,7 +62,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-08",
         "film_url": "https://letterboxd.com/film/howls-moving-castle/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/13kOl2v0nD2OLbVSHnHk8GUFEhO.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/9/0/6/2/49062-howl-s-moving-castle-0-230-0-345-crop.jpg?v=fde81bda52",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Jujutsu Kaisen 0",
@@ -68,7 +71,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-21",
         "film_url": "https://letterboxd.com/film/jujutsu-kaisen-0/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/23oJaeBh0FDk2mQ2P240PU9Xxfh.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/7/2/7/1/6/0/727160-jujutsu-kaisen-0-0-230-0-345-crop.jpg?v=f78a60f6aa",
+        "poster_source": "letterboxd"
       },
       {
         "title": "KPop Demon Hunters",
@@ -76,7 +80,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-09",
         "film_url": "https://letterboxd.com/film/kpop-demon-hunters/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/zT7Lhw3BhJbMkRqm9Zlx2YGMsY0.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/7/2/0/9/5/3/720953-kpop-demon-hunters-0-230-0-345-crop.jpg?v=c17c36fa7f",
+        "poster_source": "letterboxd"
       }
     ]
   },

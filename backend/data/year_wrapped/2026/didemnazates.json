@@ -38,7 +38,8 @@
         "rating": 5.0,
         "watch_date": "2026-04-18",
         "film_url": "https://letterboxd.com/film/barrio-triste/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/w2zymRakHhwKUnRCLPKrBiL8inL.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/9/1/7/1/5/1191715-barrio-triste-0-230-0-345-crop.jpg?v=26b72a7fed",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Coward",
@@ -46,7 +47,8 @@
         "rating": 5.0,
         "watch_date": "2026-10-09",
         "film_url": "https://letterboxd.com/film/coward-2026/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/zNXWZSpkcPIfhVuLcRFq9Pe1JU0.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/3/1/5/7/5/5/1315755-coward-2026-0-230-0-345-crop.jpg?v=a27931f2cf",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Finding Vivian Maier",
@@ -54,7 +56,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-31",
         "film_url": "https://letterboxd.com/film/finding-vivian-maier/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/yaj9mpHNpns5j4ODP4352PgDWJM.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/0n/nd/3v/l7/i3rK96zzTBPAdQUcGGFB0q3schs-0-230-0-345-crop.jpg?v=cce748a3a8",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Hamnet",
@@ -62,7 +65,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-11",
         "film_url": "https://letterboxd.com/film/hamnet/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/vbeyOZm2bvBXcbgPD3v6o94epPX.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/7/7/2/2/3/2/772232-hamnet-0-230-0-345-crop.jpg?v=631489314d",
+        "poster_source": "letterboxd"
       },
       {
         "title": "In Bruges",
@@ -70,7 +74,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-03",
         "film_url": "https://letterboxd.com/film/in-bruges/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/vz3Vd6nfq9YZrVvyYx5RHFaYKV3.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/7/8/0/9/47809-in-bruges-0-230-0-345-crop.jpg?v=616745d99a",
+        "poster_source": "letterboxd"
       }
     ]
   },

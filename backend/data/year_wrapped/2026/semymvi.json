@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-04",
         "film_url": "https://letterboxd.com/film/marty-supreme/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/lYWEXbQgRTR4ZQleSXAgRbxAjvq.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/9/7/4/9/9/1197499-marty-supreme-0-230-0-345-crop.jpg?v=b14a26bb43",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The Odyssey",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-08",
         "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/2/5/5/3/9/4/1255394-the-odyssey-2026-0-230-0-345-crop.jpg?v=1eed046d0c",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The Skin I Live In",
@@ -48,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-17",
         "film_url": "https://letterboxd.com/film/the-skin-i-live-in/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/xa7uCwGYykrf8MMI8iF5dZvNlrG.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/jc/zx/ej/uw/iFIgRIhz3CdWDuKBqEDURV4a4Ly-0-230-0-345-crop.jpg?v=db0dde8109",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Gladiator",
@@ -56,7 +59,8 @@
         "rating": 4.5,
         "watch_date": "2026-07-19",
         "film_url": "https://letterboxd.com/film/gladiator-2000/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/aDb548BOkFfI4nFm0kx8A3Ezh7H.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/9/5/2/51952-gladiator-2000-0-230-0-345-crop.jpg?v=0071a74571",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Mulholland Drive",
@@ -64,7 +68,8 @@
         "rating": 4.5,
         "watch_date": "2026-03-19",
         "film_url": "https://letterboxd.com/film/mulholland-drive/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/x7A59t6ySylr1L7aubOQEA480vM.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/kv/7n/p8/tv/fMC8JBWx2VjsJ53JopAcFjqmlYv-0-230-0-345-crop.jpg?v=3d69c00608",
+        "poster_source": "letterboxd"
       }
     ]
   },

@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-18",
         "film_url": "https://letterboxd.com/film/10-things-i-hate-about-you/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/ujERk3aKABXU3NDXOAxEQYTHe9A.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/9/0/4/7/49047-10-things-i-hate-about-you-0-230-0-345-crop.jpg?v=55ccac3542",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Her",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-11-26",
         "film_url": "https://letterboxd.com/film/her/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/eCOtqtfvn7mxGl6nfmq4b1exJRc.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/au/nb/i6/lq/fsoTLnUXEUTNuVCBxAJMY0HPPd-0-230-0-345-crop.jpg?v=16789732be",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The Last Temptation of Christ",
@@ -48,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-12",
         "film_url": "https://letterboxd.com/film/the-last-temptation-of-christ/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/7L4qwrC1mipZXJfU5oRgQWChLv1.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/5/6/5/2/45652-the-last-temptation-of-christ-0-230-0-345-crop.jpg?v=bc15d11cd8",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Dune: Part Two",
@@ -56,7 +59,8 @@
         "rating": 4.5,
         "watch_date": "2026-03-18",
         "film_url": "https://letterboxd.com/film/dune-part-two/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/6/1/7/4/4/3/617443-dune-part-two-0-230-0-345-crop.jpg?v=cc533700f8",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Wolfwalkers",
@@ -64,7 +68,8 @@
         "rating": 4.5,
         "watch_date": "2026-11-02",
         "film_url": "https://letterboxd.com/film/wolfwalkers/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/vqGiNbdc2sDwsnivMMYzwAoSSu6.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/3/7/3/8/0/8/373808-wolfwalkers-0-230-0-345-crop.jpg?v=bd5ffe55b4",
+        "poster_source": "letterboxd"
       }
     ]
   },

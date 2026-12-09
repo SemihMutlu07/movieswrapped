@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-24",
         "film_url": "https://letterboxd.com/film/donnie-darko/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/j2AtZFsflxiluaNtajMTI0Avm8C.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/ye/jq/f3/22/nmb4QhCRmdfNP6rgb81yUFgI83l-0-230-0-345-crop.jpg?v=caa3999c6f",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Her",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-14",
         "film_url": "https://letterboxd.com/film/her/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/eCOtqtfvn7mxGl6nfmq4b1exJRc.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/au/nb/i6/lq/fsoTLnUXEUTNuVCBxAJMY0HPPd-0-230-0-345-crop.jpg?v=16789732be",
+        "poster_source": "letterboxd"
       },
       {
         "title": "21 Grams",
@@ -48,7 +50,8 @@
         "rating": 4.5,
         "watch_date": "2026-02-22",
         "film_url": "https://letterboxd.com/film/21-grams/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/wZ0l6or5juuVWqDkLEgaghs4f9l.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/ee/gx/q4/xd/Aps7GzrYiJZKHNT524Rsg4jaXej-0-230-0-345-crop.jpg?v=e37943795b",
+        "poster_source": "letterboxd"
       },
       {
         "title": "You Can See Everything",
@@ -56,7 +59,8 @@
         "rating": 4.5,
         "watch_date": "2026-11-21",
         "film_url": "https://letterboxd.com/film/you-can-see-everything/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/1CfIdJEAm3m1bgZ0jgjmZRxiCi5.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/6/2/9/4/4/3/1629443-you-can-see-everything-0-230-0-345-crop.jpg?v=84f6724d74",
+        "poster_source": "letterboxd"
       },
       {
         "title": "I Stand Alone",
@@ -64,7 +68,8 @@
         "rating": 4.0,
         "watch_date": "2026-02-19",
         "film_url": "https://letterboxd.com/film/i-stand-alone/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/4kMB2AAcDQ5diRuh7NTxuS90bx7.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/0/9/6/7/50967-i-stand-alone-0-230-0-345-crop.jpg?v=054ca5954b",
+        "poster_source": "letterboxd"
       }
     ]
   },

@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-04",
         "film_url": "https://letterboxd.com/film/hit-the-road-2021/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/vJziqfgyEmY1kimb1vbMqEJdYKI.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/7/5/3/3/9/8/753398-hit-the-road-0-230-0-345-crop.jpg?v=9019e358bd",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Cinema Paradiso",
@@ -40,7 +41,8 @@
         "rating": 4.5,
         "watch_date": "2026-08-25",
         "film_url": "https://letterboxd.com/film/cinema-paradiso/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/aRgPnx4aPS96f7CnhJH7IG5dN1A.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/5/4/9/3/45493-cinema-paradiso-0-230-0-345-crop.jpg?v=8e66264ed4",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Eternity",
@@ -48,7 +50,8 @@
         "rating": 4.0,
         "watch_date": "2026-10-05",
         "film_url": "https://letterboxd.com/film/eternity-2025-1/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/yiwGcjfDKXD5PqQnyKUU9kspWQQ.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/4/3/3/9/0/1143390-eternity-2025-1-0-230-0-345-crop.jpg?v=adc98f0553",
+        "poster_source": "letterboxd"
       },
       {
         "title": "La Chimera",
@@ -56,7 +59,8 @@
         "rating": 4.0,
         "watch_date": "2026-04-04",
         "film_url": "https://letterboxd.com/film/la-chimera/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/dV6SYHmmFLXQU7oKRfK4pOFCX6M.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/7/5/2/6/2/6/752626-la-chimera-0-230-0-345-crop.jpg?v=8f8cf76e33",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Lilya 4-ever",
@@ -64,7 +68,8 @@
         "rating": 4.0,
         "watch_date": "2026-09-03",
         "film_url": "https://letterboxd.com/film/lilya-4-ever/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/5i1uhvcdv2Iogx0Bb1znvUmkCvN.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/4/8/0/7/44807-lilya-4-ever-0-230-0-345-crop.jpg?v=d54f518af6",
+        "poster_source": "letterboxd"
       }
     ]
   },

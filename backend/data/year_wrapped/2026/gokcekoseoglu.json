@@ -44,7 +44,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-10",
         "film_url": "https://letterboxd.com/film/10-things-i-hate-about-you/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/ujERk3aKABXU3NDXOAxEQYTHe9A.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/9/0/4/7/49047-10-things-i-hate-about-you-0-230-0-345-crop.jpg?v=55ccac3542",
+        "poster_source": "letterboxd"
       },
       {
         "title": "13 Going on 30",
@@ -52,7 +53,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-15",
         "film_url": "https://letterboxd.com/film/13-going-on-30-3/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/iNZdSIfhSCMtRILDNyhLn8UKeSG.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/um/45/8m/or/t0c3qxcKSaO4iBYVAzIeyPbC8I1-0-230-0-345-crop.jpg?v=72ab2e2ec7",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Angels & Demons",
@@ -60,7 +62,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-11",
         "film_url": "https://letterboxd.com/film/angels-demons/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/tFZQAuulEOtFTp0gHbVdEXwGrYe.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/3/8/8/2/43882-angels-demons-0-230-0-345-crop.jpg?v=809c1204ad",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Barış Akarsu: Merhaba",
@@ -68,7 +71,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-12",
         "film_url": "https://letterboxd.com/film/bars-akarsu-merhaba/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/3gYc7mLMN1zjDpXCJgA7UKEgeOJ.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/8/8/4/9/2/9/884929-baris-akarsu-merhaba-0-230-0-345-crop.jpg?v=35ba3a232d",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Big Hero 6",
@@ -76,7 +80,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-12",
         "film_url": "https://letterboxd.com/film/big-hero-6/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/2mxS4wUimwlLmI1xp6QW6NSU361.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/hu/db/3b/mm/q6WZxPlic8hpKzCxnzWOFCCLQfo-0-230-0-345-crop.jpg?v=d5c2ad9fb4",
+        "poster_source": "letterboxd"
       }
     ]
   },

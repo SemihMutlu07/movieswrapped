@@ -38,7 +38,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-31",
         "film_url": "https://letterboxd.com/film/barry-lyndon/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/gZFoY1aL5x7AlfCbLPp3ysAmHt6.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/0f/r6/bn/w7/x2JQCgLjieWOwvImeGtLmuNgsrq-0-230-0-345-crop.jpg?v=9c250ee969",
+        "poster_source": "letterboxd"
       },
       {
         "title": "GoodFellas",
@@ -46,7 +47,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-01",
         "film_url": "https://letterboxd.com/film/goodfellas/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/9OkCLM73MIU2CrKZbqiT8Ln1wY2.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/3/8/3/51383-goodfellas-0-230-0-345-crop.jpg?v=172dbb3464",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Grave of the Fireflies",
@@ -54,7 +56,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-14",
         "film_url": "https://letterboxd.com/film/grave-of-the-fireflies/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/k9tv1rXZbOhH7eiCk378x61kNQ1.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/4/5/5/8/44558-grave-of-the-fireflies-0-230-0-345-crop.jpg?v=0c61fd55f0",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Kill Bill: Vol. 1",
@@ -62,7 +65,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-04",
         "film_url": "https://letterboxd.com/film/kill-bill-vol-1/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/v7TaX8kXMXs5yFFGR41guUDNcnB.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/sw/w2/ep/v4/9O50TVszkz0dcP5g6Ej33UhR7vw-0-230-0-345-crop.jpg?v=5a65f5202f",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Life Is Beautiful",
@@ -70,7 +74,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-20",
         "film_url": "https://letterboxd.com/film/life-is-beautiful/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/74hLDKjD5aGYOotO6esUVaeISa2.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/4/8/7/51487-life-is-beautiful-0-230-0-345-crop.jpg?v=90ed0e667e",
+        "poster_source": "letterboxd"
       }
     ]
   },

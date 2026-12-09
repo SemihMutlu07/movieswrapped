@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-18",
         "film_url": "https://letterboxd.com/film/the-supplement-2026/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/daHZGSCMeOASEgjxVqZT2a0yikq.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/5/0/1/8/1/4/1501814-the-supplement-2026-0-230-0-345-crop.jpg?v=f95425bba0",
+        "poster_source": "letterboxd"
       },
       {
         "title": "28 Days Later",
@@ -40,7 +41,8 @@
         "rating": 4.0,
         "watch_date": "2026-09-26",
         "film_url": "https://letterboxd.com/film/28-days-later/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/sQckQRt17VaWbo39GIu0TMOiszq.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/qr/28/nz/3f/xaYdxi1PBEAYvqknvAmMPK5Eff3-0-230-0-345-crop.jpg?v=22d7237ed9",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Memories of Murder",
@@ -48,7 +50,8 @@
         "rating": 4.0,
         "watch_date": "2026-09-17",
         "film_url": "https://letterboxd.com/film/memories-of-murder/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/jcgUjx1QcupGzjntTVlnQ15lHqy.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/84/xt/e8/mw/gawnVe9cFowdoDLo9Pok12NTw39-0-230-0-345-crop.jpg?v=7cad204593",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Prisoners",
@@ -56,7 +59,8 @@
         "rating": 4.0,
         "watch_date": "2026-09-16",
         "film_url": "https://letterboxd.com/film/prisoners/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/uhviyknTT5cEQXbn6vWIqfM4vGm.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/iw/eg/4g/nm/3w79tTsv6tmlT8Jww6snyPrgVok-0-230-0-345-crop.jpg?v=778c7ae8b8",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The Shining",
@@ -64,7 +68,8 @@
         "rating": 4.0,
         "watch_date": "2026-09-19",
         "film_url": "https://letterboxd.com/film/the-shining/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/uAR0AWqhQL1hQa69UDEbb2rE5Wx.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/7s/m2/bw/d0/caoYMcjUamGoBVy65i1AHJBvdzw-0-230-0-345-crop.jpg?v=88d9d6cce4",
+        "poster_source": "letterboxd"
       }
     ]
   },

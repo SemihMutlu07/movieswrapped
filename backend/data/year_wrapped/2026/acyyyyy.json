@@ -32,7 +32,8 @@
         "rating": 0.0,
         "watch_date": "2026-09-01",
         "film_url": "https://letterboxd.com/film/a-clockwork-orange/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/4sHeTAp65WrSSuc05nRBKddhBxO.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/8/6/7/51867-a-clockwork-orange-0-230-0-345-crop.jpg?v=d6d5407b50",
+        "poster_source": "letterboxd"
       },
       {
         "title": "A Woman Under the Influence",
@@ -40,7 +41,8 @@
         "rating": 0.0,
         "watch_date": "2026-01-18",
         "film_url": "https://letterboxd.com/film/a-woman-under-the-influence/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/6EJ4JoTxnH1QmGTE9pPzgtW1cLW.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/3/2/5/0/2/32502-a-woman-under-the-influence-0-230-0-345-crop.jpg?v=b86a71d9ea",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Alone",
@@ -48,7 +50,8 @@
         "rating": 0.0,
         "watch_date": "2026-01-26",
         "film_url": "https://letterboxd.com/film/alone-2008/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/onTSipZ8R3bliBdKfPtsDuHTdlL.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/3/4/0/5/5/34055-alone-2008-0-230-0-345-crop.jpg?v=f5e89587c6",
+        "poster_source": "letterboxd"
       },
       {
         "title": "American Psycho",
@@ -56,7 +59,8 @@
         "rating": 0.0,
         "watch_date": "2026-05-27",
         "film_url": "https://letterboxd.com/film/american-psycho/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/9uGHEgsiUXjCNq8wdq4r49YL8A1.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/5b/u9/av/il/ecoY7zJL6Ub3URP1oPhPfGflEjV-0-230-0-345-crop.jpg?v=8126850315",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Angel's Egg",
@@ -64,7 +68,8 @@
         "rating": 0.0,
         "watch_date": "2026-10-14",
         "film_url": "https://letterboxd.com/film/angels-egg/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/dcEUGvckbePFzPKhGXnS9T3kZMG.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/1/9/9/0/41990-angel-s-egg-0-230-0-345-crop.jpg?v=98f9bf2def",
+        "poster_source": "letterboxd"
       }
     ]
   },

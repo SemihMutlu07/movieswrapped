@@ -62,7 +62,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-14",
         "film_url": "https://letterboxd.com/film/night-mother/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/qMUD4HGqjH1I8LBZI9kcT6Dxmyh.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/2/8/9/5/4/28954--night-mother-0-230-0-345-crop.jpg?v=010f8ff703",
+        "poster_source": "letterboxd"
       },
       {
         "title": "10 Things I Hate About You",
@@ -70,7 +71,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-22",
         "film_url": "https://letterboxd.com/film/10-things-i-hate-about-you/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/ujERk3aKABXU3NDXOAxEQYTHe9A.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/9/0/4/7/49047-10-things-i-hate-about-you-0-230-0-345-crop.jpg?v=55ccac3542",
+        "poster_source": "letterboxd"
       },
       {
         "title": "13 Going on 30",
@@ -78,7 +80,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-28",
         "film_url": "https://letterboxd.com/film/13-going-on-30-3/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/iNZdSIfhSCMtRILDNyhLn8UKeSG.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/um/45/8m/or/t0c3qxcKSaO4iBYVAzIeyPbC8I1-0-230-0-345-crop.jpg?v=72ab2e2ec7",
+        "poster_source": "letterboxd"
       },
       {
         "title": "A Knight's Tale",
@@ -86,7 +89,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-19",
         "film_url": "https://letterboxd.com/film/a-knights-tale/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/srb1XnrlDZHcdpjBKqUu4qAzxKU.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/7/1/2/2/47122-a-knight-s-tale-0-230-0-345-crop.jpg?v=4f256fae60",
+        "poster_source": "letterboxd"
       },
       {
         "title": "A Separation",
@@ -94,7 +98,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-04",
         "film_url": "https://letterboxd.com/film/a-separation/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/xQadpnoLokxzN3hRpCPbBGpxsiz.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/6/3/4/5/6345-a-separation-0-230-0-345-crop.jpg?v=dca05d4c0a",
+        "poster_source": "letterboxd"
       }
     ]
   },

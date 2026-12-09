@@ -38,7 +38,8 @@
         "rating": 5.0,
         "watch_date": "2026-04-13",
         "film_url": "https://letterboxd.com/film/71-fragments-of-a-chronology-of-chance/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/bcITctg9JiW32EnNz9vYmDlvaKx.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/3/0/2/1/2/30212-71-fragments-of-a-chronology-of-chance-0-230-0-345-crop.jpg?v=bff012ba01",
+        "poster_source": "letterboxd"
       },
       {
         "title": "A Nightmare on Elm Street",
@@ -46,7 +47,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-27",
         "film_url": "https://letterboxd.com/film/a-nightmare-on-elm-street/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/b9rMHAAKISRmIonaQd9Cccx0S4X.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/7/0/8/51708-a-nightmare-on-elm-street-0-230-0-345-crop.jpg?v=659352ad1f",
+        "poster_source": "letterboxd"
       },
       {
         "title": "A Suicide",
@@ -54,7 +56,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-17",
         "film_url": "https://letterboxd.com/film/a-suicide-1975/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/3ybarV3aqYTnOZ5bjfmkmYk9rCR.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/2/2/7/6/2/8/227628-a-suicide-1975-0-230-0-345-crop.jpg?v=8bb4270000",
+        "poster_source": "letterboxd"
       },
       {
         "title": "All That Jazz",
@@ -62,7 +65,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-04",
         "film_url": "https://letterboxd.com/film/all-that-jazz/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/culCEdj4srLljefgn4XKd6k3C5t.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/r8/jc/ev/99/pqkYD8nqaW1DYMPokR90NeBXiB9-0-230-0-345-crop.jpg?v=c858f7c787",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Audition",
@@ -70,7 +74,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-15",
         "film_url": "https://letterboxd.com/film/audition/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/zwGaUMm0wAqi0wkO7LJDlwoA5LP.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/d4/v1/sb/mo/uhfPMv88ccK5EfeMCHGgz2EiSSL-0-230-0-345-crop.jpg?v=15541a80bd",
+        "poster_source": "letterboxd"
       }
     ]
   },

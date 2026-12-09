@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-06",
         "film_url": "https://letterboxd.com/film/beyto/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/nmgizVNfdfFBmeW01rdHeZYvjOL.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/6/6/7/3/6/4/667364-beyto-0-230-0-345-crop.jpg?v=8ad26b1c8b",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Don't Let Them Shoot the Kite",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-10-01",
         "film_url": "https://letterboxd.com/film/dont-let-them-shoot-the-kite/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/oEiAfij9usfev6rSWoKi9dsjRyD.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/5/8/5/4/15854-don-t-let-them-shoot-the-kite-0-230-0-345-crop.jpg?v=8774373b91",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Life of Pi",
@@ -48,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-25",
         "film_url": "https://letterboxd.com/film/life-of-pi/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/iLgRu4hhSr6V1uManX6ukDriiSc.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/7/4/3/4/8/74348-life-of-pi-0-230-0-345-crop.jpg?v=5b5f120090",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Spider-Man: Brand New Day",
@@ -56,7 +59,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-19",
         "film_url": "https://letterboxd.com/film/spider-man-brand-new-day/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/8/7/2/8/7/1/872871-spider-man-brand-new-day-0-230-0-345-crop.jpg?v=ebe6beb4fc",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The Odyssey",
@@ -64,7 +68,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-25",
         "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/2/5/5/3/9/4/1255394-the-odyssey-2026-0-230-0-345-crop.jpg?v=1eed046d0c",
+        "poster_source": "letterboxd"
       }
     ]
   },

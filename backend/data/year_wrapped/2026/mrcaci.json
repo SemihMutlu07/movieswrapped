@@ -44,7 +44,8 @@
         "rating": 5.0,
         "watch_date": "2026-04-17",
         "film_url": "https://letterboxd.com/film/about-time/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/ls6zswrOZVhCXQBh96DlbnLBajM.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/uo/th/yf/uz/zSuh8dGwqpsWR7ccvYbfxbSZ37o-0-230-0-345-crop.jpg?v=7276b6e978",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Enes Batur: Imagination or Reality?",
@@ -52,7 +53,8 @@
         "rating": 5.0,
         "watch_date": "2026-04-21",
         "film_url": "https://letterboxd.com/film/enes-batur-imagination-or-reality/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/kVFiaar47pNrkI4HzYRGznCFhs2.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/2/5/8/2/5/425825-enes-batur-imagination-or-reality-0-230-0-345-crop.jpg?v=ce318c4a53",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Incendies",
@@ -60,7 +62,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-19",
         "film_url": "https://letterboxd.com/film/incendies/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/yH6DAQVgbyj72S66gN4WWVoTjuf.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/8/6/2/7/18627-incendies-0-230-0-345-crop.jpg?v=428c0056f4",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Million Dollar Baby",
@@ -68,7 +71,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-13",
         "film_url": "https://letterboxd.com/film/million-dollar-baby/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/jcfEqKdWF1zeyvECPqp3mkWLct2.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/9/7/9/51979-million-dollar-baby-0-230-0-345-crop.jpg?v=0003198e90",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Peaky Blinders: The Immortal Man",
@@ -76,7 +80,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-20",
         "film_url": "https://letterboxd.com/film/peaky-blinders-the-immortal-man/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/gRMalasZEzsZi4w2VFuYusfSfqf.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/7/8/7/8/4/9/787849-peaky-blinders-the-immortal-man-0-230-0-345-crop.jpg?v=4236d354ae",
+        "poster_source": "letterboxd"
       }
     ]
   },

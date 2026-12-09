@@ -38,7 +38,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-20",
         "film_url": "https://letterboxd.com/film/angel-a/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/ojUGHGfroGRwW7jO0727txepQbC.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/5/4/8/2/45482-angel-a-0-230-0-345-crop.jpg?v=ce0699dba7",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Barry Lyndon",
@@ -46,7 +47,8 @@
         "rating": 5.0,
         "watch_date": "2026-12-03",
         "film_url": "https://letterboxd.com/film/barry-lyndon/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/gZFoY1aL5x7AlfCbLPp3ysAmHt6.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/0f/r6/bn/w7/x2JQCgLjieWOwvImeGtLmuNgsrq-0-230-0-345-crop.jpg?v=9c250ee969",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Before Midnight",
@@ -54,7 +56,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-16",
         "film_url": "https://letterboxd.com/film/before-midnight/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/qbGKJmNUroDz75kh5Oafoall89e.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/0/2/4/4/4/102444-before-midnight-0-230-0-345-crop.jpg?v=ce6aba20f1",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Clayface",
@@ -62,7 +65,8 @@
         "rating": 5.0,
         "watch_date": "2026-11-10",
         "film_url": "https://letterboxd.com/film/clayface/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/9l1NuFjel2j89hiuiJbsxfblqjy.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/2/8/4/6/3/6/1284636-clayface-0-230-0-345-crop.jpg?v=eb305849d5",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Demolition",
@@ -70,7 +74,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-29",
         "film_url": "https://letterboxd.com/film/demolition/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/4t56LZ1KbOOxgKfqMKN6truBDVc.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/eq/0m/h9/y4/xWT9630LEKF9jEXSNjukmpl7mAH-0-230-0-345-crop.jpg?v=65d80ac5ec",
+        "poster_source": "letterboxd"
       }
     ]
   },

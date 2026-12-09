@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-10-12",
         "film_url": "https://letterboxd.com/film/gulizar-2024/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/uk5SyStl0GcRbYzYOdGiMP2f6En.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/9/8/7/9/7/1198797-gulizar-2024-0-230-0-345-crop.jpg?v=28278be453",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Rosebush Pruning",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-09",
         "film_url": "https://letterboxd.com/film/rosebush-pruning/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/rsHEVjzxU8cxz1sm3vboj99daNv.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/0/1/9/0/5/9/1019059-rosebush-pruning-0-230-0-345-crop.jpg?v=42d3e09345",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Charlie and the Chocolate Factory",
@@ -48,7 +50,8 @@
         "rating": 4.5,
         "watch_date": "2026-11-08",
         "film_url": "https://letterboxd.com/film/charlie-and-the-chocolate-factory/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/iKP6wg3c6COUe8gYutoGG7qcPnO.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/9/3/2/51932-charlie-and-the-chocolate-factory-0-230-0-345-crop.jpg?v=cf68e10228",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Amores Perros",
@@ -56,7 +59,8 @@
         "rating": 4.0,
         "watch_date": "2026-07-19",
         "film_url": "https://letterboxd.com/film/amores-perros/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/1lX74fPZsBoOyyE5fWL5xT7k9sV.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/9/9/0/51990-amores-perros-0-230-0-345-crop.jpg?v=f9c46ae728",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Cecil B. Demented",
@@ -64,7 +68,8 @@
         "rating": 4.0,
         "watch_date": "2026-10-13",
         "film_url": "https://letterboxd.com/film/cecil-b-demented/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/gCXUA9BUOSDmOFVfkVBF4v15Td6.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/qq/vq/h6/zl/fCwBrqo5YK3FHNlSuBubcmjxS1W-0-230-0-345-crop.jpg?v=90b89ef041",
+        "poster_source": "letterboxd"
       }
     ]
   },

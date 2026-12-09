@@ -38,7 +38,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-30",
         "film_url": "https://letterboxd.com/film/bedford-park/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/esWMJcc1rUCHKyqtfaFUgUg9AAV.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/3/4/7/0/5/6/1347056-bedford-park-0-230-0-345-crop.jpg?v=28f1f41a71",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Project Hail Mary",
@@ -46,7 +47,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-17",
         "film_url": "https://letterboxd.com/film/project-hail-mary/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/iOb2fjXLbpJgyQXe46n1WtGCnaa.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/6/1/1/2/8/8/611288-project-hail-mary-0-230-0-345-crop.jpg?v=ac31b6ec03",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Adult Supervision",
@@ -54,7 +56,8 @@
         "rating": 4.0,
         "watch_date": "2026-09-06",
         "film_url": "https://letterboxd.com/film/adult-supervision/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/rBR8DmaMqRcxv6Ewgg6rwczV8EY.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/3/3/8/4/2/7/1338427-adult-supervision-0-230-0-345-crop.jpg?v=7a00ab8a6b",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Digger",
@@ -62,7 +65,8 @@
         "rating": 4.0,
         "watch_date": "2026-09-29",
         "film_url": "https://letterboxd.com/film/digger-2026/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/1ATXKrIPJyKNwnJ6lcG088Sa6zi.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/3/2/6/8/8/1132688-digger-2026-0-230-0-345-crop.jpg?v=81ec883a95",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Fatherland",
@@ -70,7 +74,8 @@
         "rating": 4.0,
         "watch_date": "2026-10-14",
         "film_url": "https://letterboxd.com/film/fatherland-2026/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/oNejN1l69nBF8LdQwy5FkAQZT44.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/3/1/5/3/1/8/1315318-fatherland-2026-0-230-0-345-crop.jpg?v=6995cce652",
+        "poster_source": "letterboxd"
       }
     ]
   },

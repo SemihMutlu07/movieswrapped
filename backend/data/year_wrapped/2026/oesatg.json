@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-05",
         "film_url": "https://letterboxd.com/film/bleeder/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/lNF10v7Db2zq53kBcwKGlVcd8Er.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/0/6/5/0/40650-bleeder-0-230-0-345-crop.jpg?v=0492d93cbf",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Howl's Moving Castle",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-16",
         "film_url": "https://letterboxd.com/film/howls-moving-castle/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/13kOl2v0nD2OLbVSHnHk8GUFEhO.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/9/0/6/2/49062-howl-s-moving-castle-0-230-0-345-crop.jpg?v=fde81bda52",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Interstellar",
@@ -48,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-14",
         "film_url": "https://letterboxd.com/film/interstellar/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/6/2/1/117621-interstellar-0-230-0-345-crop.jpg?v=7ad89e6666",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Mystic River",
@@ -56,7 +59,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-17",
         "film_url": "https://letterboxd.com/film/mystic-river/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/hCHVDbo6XJGj3r2i4hVjKhE0GKF.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/7/3/7/51737-mystic-river-0-230-0-345-crop.jpg?v=7c4cbb89ba",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Pirates of the Caribbean: At World's End",
@@ -64,7 +68,8 @@
         "rating": 5.0,
         "watch_date": "2026-04-12",
         "film_url": "https://letterboxd.com/film/pirates-of-the-caribbean-at-worlds-end/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/jGWpG4YhpQwVmjyHEGkxEkeRf0S.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/7/7/3/51773-pirates-of-the-caribbean-at-worlds-end-0-230-0-345-crop.jpg?v=c8c8baa1a7",
+        "poster_source": "letterboxd"
       }
     ]
   },

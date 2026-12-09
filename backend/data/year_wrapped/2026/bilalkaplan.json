@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-11-01",
         "film_url": "https://letterboxd.com/film/a-man-and-a-woman/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/boDZQiubhyhksN8fcgM4sXZ2btW.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/2/2/3/6/4/22364-a-man-and-a-woman-0-230-0-345-crop.jpg?v=d73dab97bb",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Apocalypse Now",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-16",
         "film_url": "https://letterboxd.com/film/apocalypse-now/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/gQB8Y5RCMkv2zwzFHbUJX3kAhvA.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/2/6/9/0/2690-apocalypse-now-0-230-0-345-crop.jpg?v=d4f99c09a3",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Autumn",
@@ -48,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-01",
         "film_url": "https://letterboxd.com/film/autumn/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/qR9eLd7Yi7A6gDzdxuQHNiQAeRF.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/4/6/0/3/44603-autumn-0-230-0-345-crop.jpg?v=ae3be91131",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Barry Lyndon",
@@ -56,7 +59,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-15",
         "film_url": "https://letterboxd.com/film/barry-lyndon/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/gZFoY1aL5x7AlfCbLPp3ysAmHt6.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/0f/r6/bn/w7/x2JQCgLjieWOwvImeGtLmuNgsrq-0-230-0-345-crop.jpg?v=9c250ee969",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Dead Man",
@@ -64,7 +68,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-03",
         "film_url": "https://letterboxd.com/film/dead-man/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/jX3wGBVoYoAY3IixBpwYk1fjT4z.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/0c/fp/b0/2s/8yHprfwQzvgNIywvD4s30vvWGBx-0-230-0-345-crop.jpg?v=1a87035daf",
+        "poster_source": "letterboxd"
       }
     ]
   },

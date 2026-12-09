@@ -38,7 +38,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-26",
         "film_url": "https://letterboxd.com/film/21-jump-street/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/8v3Sqv9UcIUC4ebmpKWROqPBINZ.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/2/7/9/279-21-jump-street-0-230-0-345-crop.jpg?v=94d6b03998",
+        "poster_source": "letterboxd"
       },
       {
         "title": "How to Lose a Guy in 10 Days",
@@ -46,7 +47,8 @@
         "rating": 5.0,
         "watch_date": "2026-10-27",
         "film_url": "https://letterboxd.com/film/how-to-lose-a-guy-in-10-days/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/2dlftyPz7mTYbrsPvTogyFmYd7d.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/t0/2v/iy/9c/aiB7u6xZ9RWeDTQ7c92J8AoiHj3-0-230-0-345-crop.jpg?v=422ef264f8",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Nathan for You: Finding Frances",
@@ -54,7 +56,8 @@
         "rating": 5.0,
         "watch_date": "2026-11-30",
         "film_url": "https://letterboxd.com/film/nathan-for-you-finding-frances/",
-        "poster_url": null
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/1/6/7/8/6/416786-nathan-for-you-finding-frances-0-230-0-345-crop.jpg?v=4868090c74",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Now You See Me",
@@ -62,7 +65,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-20",
         "film_url": "https://letterboxd.com/film/now-you-see-me/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/tWsNYbrqy1p1w6K9zRk0mSchztT.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/10/vk/qc/6e/1NybAlflbmRXMIr9WoYxtlt1b6m-0-230-0-345-crop.jpg?v=ecf9142ef2",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Snatch",
@@ -70,7 +74,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-27",
         "film_url": "https://letterboxd.com/film/snatch/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/kIBMvdZ3qLUycHLbT6IFs7UtaCq.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/6p/tf/oh/ao/on9JlbGEccLsYkjeEph2Whm1DIp-0-230-0-345-crop.jpg?v=ea6fc1a2db",
+        "poster_source": "letterboxd"
       }
     ]
   },

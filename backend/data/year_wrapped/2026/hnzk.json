@@ -38,7 +38,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-23",
         "film_url": "https://letterboxd.com/film/12-angry-men/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/7/0/0/51700-12-angry-men-0-230-0-345-crop.jpg?v=b8aaf291a9",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Black Swan",
@@ -46,7 +47,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-22",
         "film_url": "https://letterboxd.com/film/black-swan/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/viWheBd44bouiLCHgNMvahLThqx.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/yt/ae/iz/kj/bIjkE9Og0nulRycj144sCcQcsZ6-0-230-0-345-crop.jpg?v=a571e4c644",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Chinatown",
@@ -54,7 +56,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-01",
         "film_url": "https://letterboxd.com/film/chinatown/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/kZRSP3FmOcq0xnBulqpUQngJUXY.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/3/2/3/51323-chinatown-0-230-0-345-crop.jpg?v=b8e65cb89f",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Hannibal: This Is My Design",
@@ -62,7 +65,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-29",
         "film_url": "https://letterboxd.com/film/hannibal-this-is-my-design/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/4yREgI1jEHxL7xthPgBerAvLOCu.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/0/9/2/1/7/409217-hannibal-this-is-my-design-0-230-0-345-crop.jpg?v=4a0584866c",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Harry Potter and the Prisoner of Azkaban",
@@ -70,7 +74,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-15",
         "film_url": "https://letterboxd.com/film/harry-potter-and-the-prisoner-of-azkaban/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/aWxwnYoe8p2d2fcxOqtvAtJ72Rw.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/a3/0q/kf/h8/jUFjMoLh8T2CWzHUSjKCojI5SHu-0-230-0-345-crop.jpg?v=6285ee260e",
+        "poster_source": "letterboxd"
       }
     ]
   },

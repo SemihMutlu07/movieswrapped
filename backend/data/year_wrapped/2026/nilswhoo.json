@@ -32,7 +32,8 @@
         "rating": 4.5,
         "watch_date": "2026-01-23",
         "film_url": "https://letterboxd.com/film/frankenstein-2025/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/g4JtvGlQO7DByTI6frUobqvSL3R.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/9/5/8/1/0/0/958100-frankenstein-2025-0-230-0-345-crop.jpg?v=49a1ca2305",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The Drama",
@@ -40,7 +41,8 @@
         "rating": 4.5,
         "watch_date": "2026-04-24",
         "film_url": "https://letterboxd.com/film/the-drama/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/rnIOUhzwJDfgQakx8EjoNyItKgs.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/2/0/5/4/9/4/1205494-the-drama-0-230-0-345-crop.jpg?v=2320acafd5",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The Odyssey",
@@ -48,7 +50,8 @@
         "rating": 4.5,
         "watch_date": "2026-07-26",
         "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/2/5/5/3/9/4/1255394-the-odyssey-2026-0-230-0-345-crop.jpg?v=1eed046d0c",
+        "poster_source": "letterboxd"
       },
       {
         "title": "27 Dresses",
@@ -56,7 +59,8 @@
         "rating": 4.0,
         "watch_date": "2026-03-21",
         "film_url": "https://letterboxd.com/film/27-dresses/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/rEfourJfgEyKiewwH8ZkUYt9AqE.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/8/2/5/5/48255-27-dresses-0-230-0-345-crop.jpg?v=d632890d91",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Backrooms",
@@ -64,7 +68,8 @@
         "rating": 4.0,
         "watch_date": "2026-06-17",
         "film_url": "https://letterboxd.com/film/backrooms-2026/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/rhGx6E3qRNMgj3i5su2oukNHwIQ.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/9/7/6/4/1/9/976419-backrooms-2026-0-230-0-345-crop.jpg?v=f7a99e3fc8",
+        "poster_source": "letterboxd"
       }
     ]
   },

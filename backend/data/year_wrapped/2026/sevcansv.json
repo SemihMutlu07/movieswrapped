@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-04-30",
         "film_url": "https://letterboxd.com/film/an-elephant-sitting-still/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/bJfkDnsY9z9ohWdyzyCAqYZxbnS.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/2/9/6/2/8/429628-an-elephant-sitting-still-0-230-0-345-crop.jpg?v=13022bb349",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Andrei Rublev",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-10",
         "film_url": "https://letterboxd.com/film/andrei-rublev/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/jUihkn16SwPPIjuOyo6orHWUep6.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/2/5/7/51257-andrei-rublev-0-230-0-345-crop.jpg?v=150a45be3c",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Big Little Lies",
@@ -48,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-18",
         "film_url": "https://letterboxd.com/film/big-little-lies/",
-        "poster_url": null
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/3/8/0/6/3/8/380638-big-little-lies-0-230-0-345-crop.jpg?v=40b0f58e15",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Meshes of the Afternoon",
@@ -56,7 +59,8 @@
         "rating": 5.0,
         "watch_date": "2026-04-10",
         "film_url": "https://letterboxd.com/film/meshes-of-the-afternoon/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/yHjEjRU81RcxKFNU5hhiPYMzlsu.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/3/4/8/4/8/34848-meshes-of-the-afternoon-0-230-0-345-crop.jpg?v=d4cb4033e8",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Nine Days",
@@ -64,7 +68,8 @@
         "rating": 5.0,
         "watch_date": "2026-11-08",
         "film_url": "https://letterboxd.com/film/nine-days/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/6ZemGof32GQRpAMfIK9Q2VFJdwt.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/3/4/6/0/8/534608-nine-days-0-230-0-345-crop.jpg?v=c4bd2bfa69",
+        "poster_source": "letterboxd"
       }
     ]
   },

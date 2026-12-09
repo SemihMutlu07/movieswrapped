@@ -50,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-26",
         "film_url": "https://letterboxd.com/film/all-wet-1927/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/srMUd6scGgvf4LZXdCSuLcR7uI1.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/3/6/8/1/8/136818-all-wet-1927-0-230-0-345-crop.jpg?v=11dc99126c",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Disclosure Day",
@@ -58,7 +59,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-24",
         "film_url": "https://letterboxd.com/film/disclosure-day/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/AnJ8IQJI23hNpYXVNaythu061Ru.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/5/9/2/5/1/1159251-disclosure-day-0-230-0-345-crop.jpg?v=9ae810e4bb",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Fish in Bucket",
@@ -66,7 +68,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-04",
         "film_url": "https://letterboxd.com/film/fish-in-bucket/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/q0wwmEukcMCK74jWazOxM0DPq0r.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/7/2/5/8/9/2/725892-fish-in-bucket-0-230-0-345-crop.jpg?v=38bf2c4629",
+        "poster_source": "letterboxd"
       },
       {
         "title": "I Origins",
@@ -74,7 +77,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-24",
         "film_url": "https://letterboxd.com/film/i-origins/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/gPkbUkfVMPu6r4wwCxdqv4sPszy.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/k0/4e/mw/yz/8yBrj7mXCcNaHOJja7CL7tAnqlc-0-230-0-345-crop.jpg?v=ea6f0dcd49",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Invisible Demons",
@@ -82,7 +86,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-13",
         "film_url": "https://letterboxd.com/film/invisible-demons/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/gD7ezX54kCQKhoII0oprQrYpkPN.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/7/5/7/2/2/0/757220-invisible-demons-0-230-0-345-crop.jpg?v=7f0011edf5",
+        "poster_source": "letterboxd"
       }
     ]
   },

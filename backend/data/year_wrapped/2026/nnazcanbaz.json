@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-11-28",
         "film_url": "https://letterboxd.com/film/a-cinderella-story/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/ukwP7gDPWxj1R1dW5iN3mnxkL3D.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/5/4/6/4/45464-a-cinderella-story-0-230-0-345-crop.jpg?v=56abbbe59a",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The Princess Bride",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-08",
         "film_url": "https://letterboxd.com/film/the-princess-bride/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/2FC9L9MrjBoGHYjYZjdWQdopVYb.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/hk/2u/bd/9p/gpxjoE0yvRwIhFEJgNArtKtaN7S-0-230-0-345-crop.jpg?v=544eada136",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The Sheep Detectives",
@@ -48,7 +50,8 @@
         "rating": 4.0,
         "watch_date": "2026-08-26",
         "film_url": "https://letterboxd.com/film/the-sheep-detectives/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/iKy5460GdsoknM8ppmGlJbKxAKa.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/8/3/1/3/5/1183135-the-sheep-detectives-0-230-0-345-crop.jpg?v=c7b622176e",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Bridget Jones's Diary",
@@ -56,7 +59,8 @@
         "rating": 0.0,
         "watch_date": "2026-03-04",
         "film_url": "https://letterboxd.com/film/bridget-joness-diary/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/olMTi7uCaec9Yr3Ar07D2SIja1G.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/0u/jf/ve/sc/ydsXlFK0fmOphAIjqsmf5U6j1LU-0-230-0-345-crop.jpg?v=d771ae3fb2",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Ice Age",
@@ -64,7 +68,8 @@
         "rating": 0.0,
         "watch_date": "2026-10-15",
         "film_url": "https://letterboxd.com/film/ice-age/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/gLhHHZUzeseRXShoDyC4VqLgsNv.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/6/7/0/51670-ice-age-0-230-0-345-crop.jpg?v=e24a5fb66e",
+        "poster_source": "letterboxd"
       }
     ]
   },

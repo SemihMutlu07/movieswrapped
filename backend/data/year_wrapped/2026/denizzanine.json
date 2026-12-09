@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-14",
         "film_url": "https://letterboxd.com/film/neon-genesis-evangelion/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/d7I5U0dFZYAiQHNieanJMDCZ5vl.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/8k/dt/jf/zc/neon%20genesis-0-230-0-345-crop.jpg?v=f50ed67939",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Neon Genesis Evangelion: The End of Evangelion",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-14",
         "film_url": "https://letterboxd.com/film/neon-genesis-evangelion-the-end-of-evangelion/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/j6G24dqI4WgUtChhWjfnI4lnmiK.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/0/3/1/1/40311-neon-genesis-evangelion-the-end-of-evangelion-0-230-0-345-crop.jpg?v=3f8b0ad85b",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Project Hail Mary",
@@ -48,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-04-29",
         "film_url": "https://letterboxd.com/film/project-hail-mary/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/iOb2fjXLbpJgyQXe46n1WtGCnaa.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/6/1/1/2/8/8/611288-project-hail-mary-0-230-0-345-crop.jpg?v=ac31b6ec03",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Scream",
@@ -56,7 +59,8 @@
         "rating": 5.0,
         "watch_date": "2026-10-30",
         "film_url": "https://letterboxd.com/film/scream/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/lr9ZIrmuwVmZhpZuTCW8D9g0ZJe.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/9/4/5/5/49455-scream-0-230-0-345-crop.jpg?v=8bb3c66a30",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The Drama",
@@ -64,7 +68,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-20",
         "film_url": "https://letterboxd.com/film/the-drama/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/rnIOUhzwJDfgQakx8EjoNyItKgs.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/2/0/5/4/9/4/1205494-the-drama-0-230-0-345-crop.jpg?v=2320acafd5",
+        "poster_source": "letterboxd"
       }
     ]
   },

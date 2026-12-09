@@ -38,7 +38,8 @@
         "rating": 5.0,
         "watch_date": "2026-10-22",
         "film_url": "https://letterboxd.com/film/black-swan/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/viWheBd44bouiLCHgNMvahLThqx.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/yt/ae/iz/kj/bIjkE9Og0nulRycj144sCcQcsZ6-0-230-0-345-crop.jpg?v=a571e4c644",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Corpse Bride",
@@ -46,7 +47,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-08",
         "film_url": "https://letterboxd.com/film/corpse-bride/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/3RAoVTxUk1OzZClscAsynuu670p.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/v1/h6/lc/lu/o9GbcdP7rOg2m1NyUnUR3ZwNcTE-0-230-0-345-crop.jpg?v=1ee3b92ded",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Fig Jam 2",
@@ -54,7 +56,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-03",
         "film_url": "https://letterboxd.com/film/fig-jam-2/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/7prnyv5OnRoQv3YIqN97Ib3dDQj.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/2/4/1/0/0/1/241001-fig-jam-2-0-230-0-345-crop.jpg?v=d9193045f5",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Harry Potter and the Goblet of Fire",
@@ -62,7 +65,8 @@
         "rating": 5.0,
         "watch_date": "2026-10-11",
         "film_url": "https://letterboxd.com/film/harry-potter-and-the-goblet-of-fire/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/fECBtHlr0RB3foNHDiCBXeg9Bv9.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/4/5/0/51450-harry-potter-and-the-goblet-of-fire-0-230-0-345-crop.jpg?v=6b5c9896c9",
+        "poster_source": "letterboxd"
       },
       {
         "title": "I Origins",
@@ -70,7 +74,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-19",
         "film_url": "https://letterboxd.com/film/i-origins/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/gPkbUkfVMPu6r4wwCxdqv4sPszy.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/k0/4e/mw/yz/8yBrj7mXCcNaHOJja7CL7tAnqlc-0-230-0-345-crop.jpg?v=ea6f0dcd49",
+        "poster_source": "letterboxd"
       }
     ]
   },

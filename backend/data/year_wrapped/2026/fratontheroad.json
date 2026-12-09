@@ -44,7 +44,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-15",
         "film_url": "https://letterboxd.com/film/house-md-the-doctor-directs/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/9YD8o7xuGUymr2ZFisTI0AKewBm.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/4/4/0/9/4/9/1440949-house-md-the-doctor-directs-0-230-0-345-crop.jpg?v=a49173e549",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Paterson",
@@ -52,7 +53,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-08",
         "film_url": "https://letterboxd.com/film/paterson/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/AuJ1ZlfqwuAr9H5Qr1U9KILylse.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/ki/j6/o2/2a/steNZE5bgKiHb3AeLQNIl1j8YAS-0-230-0-345-crop.jpg?v=5a46866305",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Pierrot le Fou",
@@ -60,7 +62,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-12",
         "film_url": "https://letterboxd.com/film/pierrot-le-fou/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/i124H6iQB4CawrgFW9aZaZs7OBO.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/0/0/9/0/50090-pierrot-le-fou-0-230-0-345-crop.jpg?v=1c8a33c309",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The Dirt",
@@ -68,7 +71,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-22",
         "film_url": "https://letterboxd.com/film/the-dirt/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/xGY5rr8441ib0lT9mtHZn7e8Aay.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/pw/n8/es/nz/xGY5rr8441ib0lT9mtHZn7e8Aay-0-230-0-345-crop.jpg?v=19b2b5a6cd",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The Fall",
@@ -76,7 +80,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-22",
         "film_url": "https://letterboxd.com/film/the-fall/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/ez7xavvDr5yDz4sSvI55xDp0BoU.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/2/8/2/2/42822-the-fall-0-230-0-345-crop.jpg?v=21978da70d",
+        "poster_source": "letterboxd"
       }
     ]
   },

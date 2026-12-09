@@ -38,7 +38,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-27",
         "film_url": "https://letterboxd.com/film/esirgenenler/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/atpGUmM9PHzh8E1KC4a7coKFAfB.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/5/2/0/0/9/7/1520097-esirgenenler-0-230-0-345-crop.jpg?v=de394ade31",
+        "poster_source": "letterboxd"
       },
       {
         "title": "La Haine",
@@ -46,7 +47,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-24",
         "film_url": "https://letterboxd.com/film/la-haine/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/OHdz4GxlkcdLubyo7bSoIBkibu.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/6/8/4/51684-la-haine-0-230-0-345-crop.jpg?v=b6677cc136",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Mamma Mia!",
@@ -54,7 +56,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-24",
         "film_url": "https://letterboxd.com/film/mamma-mia/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/xYLiCWmAMHJubx5jNZ7HuXKjAbV.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/10/5l/wu/jl/gOm2iMMbC6EonrFzmSQ8xvCa4Ei.jpg-0-230-0-345-crop.jpg?v=e49de6f770",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Mile End Kicks",
@@ -62,7 +65,8 @@
         "rating": 5.0,
         "watch_date": "2026-10-05",
         "film_url": "https://letterboxd.com/film/mile-end-kicks/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/qq3Q1tsxAxMqP38YTZKl8m5zmA4.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/0/6/4/6/1/2/1064612-mile-end-kicks-0-230-0-345-crop.jpg?v=f73de5160c",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Shrek 2",
@@ -70,7 +74,8 @@
         "rating": 5.0,
         "watch_date": "2026-11-20",
         "film_url": "https://letterboxd.com/film/shrek-2/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/2yYP0PQjG8zVqturh1BAqu2Tixl.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/g4/4m/0c/6s/rD8SvOTCCJ2VIpIV7GUwUKD1Kzc-0-230-0-345-crop.jpg?v=e780d1b7d3",
+        "poster_source": "letterboxd"
       }
     ]
   },

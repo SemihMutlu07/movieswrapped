@@ -38,7 +38,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-20",
         "film_url": "https://letterboxd.com/film/13-going-on-30-3/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/iNZdSIfhSCMtRILDNyhLn8UKeSG.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/um/45/8m/or/t0c3qxcKSaO4iBYVAzIeyPbC8I1-0-230-0-345-crop.jpg?v=72ab2e2ec7",
+        "poster_source": "letterboxd"
       },
       {
         "title": "50 First Dates",
@@ -46,7 +47,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-25",
         "film_url": "https://letterboxd.com/film/50-first-dates/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/lzUI2Cg7OMfcUNv3f7MywYNBjs6.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/0/7/7/3/50773-50-first-dates-0-230-0-345-crop.jpg?v=070edf166e",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Azur & Asmar: The Princes' Quest",
@@ -54,7 +56,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-01",
         "film_url": "https://letterboxd.com/film/azur-asmar-the-princes-quest/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/hkjdx0FbNGOt5QDD18jt0ZkPiHQ.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/3/9/9/1/9/39919-azur-asmar-the-princes-quest-0-230-0-345-crop.jpg?v=96d643631a",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Equilibrium",
@@ -62,7 +65,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-06",
         "film_url": "https://letterboxd.com/film/equilibrium/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/yQuovle5Ov6q69XSdTNdH52eANc.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/ym/wn/qh/0g/equilibrium-0-230-0-345-crop.jpg?v=4ccf964a4e",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Hour of the Wolf",
@@ -70,7 +74,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-01",
         "film_url": "https://letterboxd.com/film/hour-of-the-wolf/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/jSqTnEP1x1OcOglqrInYvGSF1tL.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/0/4/2/2/40422-hour-of-the-wolf-0-230-0-345-crop.jpg?v=328a5ea98c",
+        "poster_source": "letterboxd"
       }
     ]
   },

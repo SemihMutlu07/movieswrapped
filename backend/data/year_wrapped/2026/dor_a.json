@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-02",
         "film_url": "https://letterboxd.com/film/funny-pages/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/gCgdVvExdHM9Qjtc8yoN7MRrC7x.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/1/0/0/0/511000-funny-pages-0-230-0-345-crop.jpg?v=7d316cac95",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Meshes of the Afternoon",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-01",
         "film_url": "https://letterboxd.com/film/meshes-of-the-afternoon/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/yHjEjRU81RcxKFNU5hhiPYMzlsu.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/3/4/8/4/8/34848-meshes-of-the-afternoon-0-230-0-345-crop.jpg?v=d4cb4033e8",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Together",
@@ -48,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-20",
         "film_url": "https://letterboxd.com/film/together-2000/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/fIY5xko6dJOcn0hckudIhPXobve.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/4/1/0/51410-together-0-230-0-345-crop.jpg?v=8bda6b7675",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Undertow",
@@ -56,7 +59,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-08",
         "film_url": "https://letterboxd.com/film/undertow-2009/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/ykqPTRWMD046SuNTAXyZnhwDPN1.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/3/1/1/2/13112-undertow-0-230-0-345-crop.jpg?v=a56d4faeed",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Angels of the Universe",
@@ -64,7 +68,8 @@
         "rating": 4.5,
         "watch_date": "2026-04-27",
         "film_url": "https://letterboxd.com/film/angels-of-the-universe/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/8RViMuKJVmRamRLaO1wl3a5a3EL.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/3/9/2/0/0/39200-angels-of-the-universe-0-230-0-345-crop.jpg?v=d371e5e926",
+        "poster_source": "letterboxd"
       }
     ]
   },

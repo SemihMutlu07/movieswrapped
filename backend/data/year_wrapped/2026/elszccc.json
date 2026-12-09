@@ -50,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-24",
         "film_url": "https://letterboxd.com/film/a-clockwork-orange/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/4sHeTAp65WrSSuc05nRBKddhBxO.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/8/6/7/51867-a-clockwork-orange-0-230-0-345-crop.jpg?v=d6d5407b50",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Aftersun",
@@ -58,7 +59,8 @@
         "rating": 5.0,
         "watch_date": "2026-10-24",
         "film_url": "https://letterboxd.com/film/aftersun/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/evKz85EKouVbIr51zy5fOtpNRPg.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/8/6/8/5/5/8/868558-aftersun-0-230-0-345-crop.jpg?v=5ce2118fca",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Another You",
@@ -66,7 +68,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-29",
         "film_url": "https://letterboxd.com/film/another-you-2025/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/vfEbhAzhKavunGOFiOknVtY0NiD.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/3/0/4/5/2/4/1304524-another-you-2025-0-230-0-345-crop.jpg?v=6bed51b8f4",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Atonement",
@@ -74,7 +77,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-16",
         "film_url": "https://letterboxd.com/film/atonement/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/hMRIyBjPzxaSXWM06se3OcNjIQa.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/44/vx/ah/pc/quaWuwYZd8IbZMCOhW3CZEvyCWJ-0-230-0-345-crop.jpg?v=690eaa9389",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Dear Dumb Diary",
@@ -82,7 +86,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-17",
         "film_url": "https://letterboxd.com/film/dear-dumb-diary/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/pLupaemAAUdadkVRPXdVPkkymVC.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/5/6/6/2/2/156622-dear-dumb-diary-0-230-0-345-crop.jpg?v=87dc5cf6eb",
+        "poster_source": "letterboxd"
       }
     ]
   },

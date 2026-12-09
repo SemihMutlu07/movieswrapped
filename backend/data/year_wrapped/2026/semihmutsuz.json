@@ -50,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-26",
         "film_url": "https://letterboxd.com/film/a-bugs-life/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/Ah3J9OJVc2CNCuH2zMydXy9fmIC.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/7/1/1/1/47111-a-bug-s-life-0-230-0-345-crop.jpg?v=30ec62f056",
+        "poster_source": "letterboxd"
       },
       {
         "title": "A Soccer Game Journal",
@@ -58,7 +59,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-30",
         "film_url": "https://letterboxd.com/film/a-soccer-game-journal/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/um2klyo0wXEf6ydi5SE0j2TYpxe.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/9/9/7/2/5/499725-bir-mac-gunlugu-0-230-0-345-crop.jpg?v=57e82550d4",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Another Round",
@@ -66,7 +68,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-28",
         "film_url": "https://letterboxd.com/film/another-round/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/aDcIt4NHURLKnAEu7gow51Yd00Q.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/0/8/2/4/6/508246-another-round-0-230-0-345-crop.jpg?v=6227862b11",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Another Woman",
@@ -74,7 +77,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-12",
         "film_url": "https://letterboxd.com/film/another-woman/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/ds4CcnlACh0r1r3VGa7y85dz72R.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/3/7/8/7/0/37870-another-woman-0-230-0-345-crop.jpg?v=5071148630",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Die My Love",
@@ -82,7 +86,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-22",
         "film_url": "https://letterboxd.com/film/die-my-love/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/kajpShbFhOdpl6yCrLezMrr9tB4.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/9/3/1/4/8/0/931480-die-my-love-0-230-0-345-crop.jpg?v=0aac5c73bb",
+        "poster_source": "letterboxd"
       }
     ]
   },

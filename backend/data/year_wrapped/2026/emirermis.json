@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-04-14",
         "film_url": "https://letterboxd.com/film/alone-2008/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/onTSipZ8R3bliBdKfPtsDuHTdlL.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/3/4/0/5/5/34055-alone-2008-0-230-0-345-crop.jpg?v=f5e89587c6",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Heat",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-03",
         "film_url": "https://letterboxd.com/film/heat-1995/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/umSVjVdbVwtx5ryCA2QXL44Durm.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/9/9/4/51994-heat-0-230-0-345-crop.jpg?v=54dce97dc6",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Licorice Pizza",
@@ -48,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-23",
         "film_url": "https://letterboxd.com/film/licorice-pizza/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/ivXtvzfliGvoJ1DhSHIGyYBToWe.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/6/4/1/0/8/6/641086-licorice-pizza-0-230-0-345-crop.jpg?v=6f08c3828c",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Parasite",
@@ -56,7 +59,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-29",
         "film_url": "https://letterboxd.com/film/parasite-2019/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/2/6/4/0/6/426406-parasite-0-230-0-345-crop.jpg?v=8f5653f710",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Raw",
@@ -64,7 +68,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-07",
         "film_url": "https://letterboxd.com/film/raw-2016/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/kc8jT1MAiKM0iwdjAwC5lQrTNry.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/3/2/7/9/7/4/327974-raw-0-230-0-345-crop.jpg?v=fe5f9080d2",
+        "poster_source": "letterboxd"
       }
     ]
   },

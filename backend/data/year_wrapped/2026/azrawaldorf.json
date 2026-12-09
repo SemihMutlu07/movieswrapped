@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-25",
         "film_url": "https://letterboxd.com/film/arif-v-216/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/3meMMp53LR3kWiRQm7mhS2pt4f4.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/3/8/2/9/1/5/382915-arif-v-216-0-230-0-345-crop.jpg?v=36b5a3d8fb",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Balans ve Manevra",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-09",
         "film_url": "https://letterboxd.com/film/balans-ve-manevra/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/udjItdfYicgEb74JVxbN2EGVqPS.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/6/7/8/5/9/167859-balans-ve-manevra-0-230-0-345-crop.jpg?v=10086f6743",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Behzat Ç.: Ankara Is on Fire",
@@ -48,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-07",
         "film_url": "https://letterboxd.com/film/behzat-c-ankara-is-on-fire/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/AqxFA7U5RdSVq5Y8CbkbU6uglZJ.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/7/8/9/8/7/178987-behzat-c-ankara-is-on-fire-0-230-0-345-crop.jpg?v=5eb905ecda",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Behzat Ç.: I Buried You in My Heart",
@@ -56,7 +59,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-01",
         "film_url": "https://letterboxd.com/film/behzat-c-i-buried-you-in-my-heart/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/diadbIiVtYYIsMah4j0Cj2CvHVO.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/6/8/0/5/0/68050-behzat-c-i-buried-you-in-my-heart-0-230-0-345-crop.jpg?v=40f61faa33",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Deliha",
@@ -64,7 +68,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-28",
         "film_url": "https://letterboxd.com/film/deliha/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/kQqpC4qYqQqFTt9DZYjsz3s1yHv.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/2/3/6/9/4/0/236940-deliha-0-230-0-345-crop.jpg?v=e3e8fe9da0",
+        "poster_source": "letterboxd"
       }
     ]
   },
