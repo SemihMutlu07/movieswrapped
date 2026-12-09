@@ -4,20 +4,22 @@
   "username": "bajkal",
   "year": 2026,
   "source": "diary_html",
-  "fetch_ms": 623,
+  "fetch_ms": 995,
   "fetcher": "curl_cffi:chrome131",
   "pages": [
     {
       "page": 1,
-      "count": 15
+      "count": 15,
+      "url": "https://letterboxd.com/bajkal/diary/films/for/2026/",
+      "elapsed_ms": 311
     }
   ],
   "page_count": 1,
   "stats": {
     "entry_count": 15,
     "unique_films": 15,
-    "rewatch_known": false,
-    "rewatch_count": null,
+    "rewatch_known": true,
+    "rewatch_count": 0,
     "rated_count": 15,
     "average_rating": 4.03,
     "busiest_month": "2026-08",
@@ -26,206 +28,201 @@
     "top_rated": [
       {
         "title": "Monster",
-        "release_year": null,
+        "release_year": 2004,
         "rating": 5.0,
         "watch_date": "2026-08-18",
         "film_url": "https://letterboxd.com/film/monster-2004/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/sWPKG1GX0woLNBuvDZkwZC8Q3Ub.jpg"
       },
       {
         "title": "Marty Supreme",
-        "release_year": null,
+        "release_year": 2025,
         "rating": 4.5,
         "watch_date": "2026-01-19",
         "film_url": "https://letterboxd.com/film/marty-supreme/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/lYWEXbQgRTR4ZQleSXAgRbxAjvq.jpg"
       },
       {
         "title": "The Invite",
-        "release_year": null,
+        "release_year": 2026,
         "rating": 4.5,
         "watch_date": "2026-08-26",
         "film_url": "https://letterboxd.com/film/the-invite-2026/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/b7Dr8Chzse8VagexAporUu2RtLx.jpg"
       },
       {
         "title": "The Odyssey",
-        "release_year": null,
+        "release_year": 2026,
         "rating": 4.5,
         "watch_date": "2026-08-12",
         "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg"
       },
       {
         "title": "You Can See Everything",
-        "release_year": null,
+        "release_year": 2026,
         "rating": 4.5,
         "watch_date": "2026-11-11",
         "film_url": "https://letterboxd.com/film/you-can-see-everything/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/1CfIdJEAm3m1bgZ0jgjmZRxiCi5.jpg"
       }
     ]
   },
   "entries": [
     {
       "title": "You Can See Everything",
-      "release_year": null,
+      "release_year": 2026,
       "watch_date": "2026-11-11",
       "rating": 4.5,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/you-can-see-everything/",
-      "slug": "you-can-see-everything",
-      "viewing_url": "https://letterboxd.com/bajkal/film/you-can-see-everything/"
+      "slug": "you-can-see-everything"
     },
     {
       "title": "The Young and the Damned",
-      "release_year": null,
+      "release_year": 1950,
       "watch_date": "2026-10-20",
       "rating": 3.5,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-young-and-the-damned/",
-      "slug": "the-young-and-the-damned",
-      "viewing_url": "https://letterboxd.com/bajkal/film/the-young-and-the-damned/"
+      "slug": "the-young-and-the-damned"
     },
     {
       "title": "Project Hail Mary",
-      "release_year": null,
+      "release_year": 2026,
       "watch_date": "2026-10-03",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/project-hail-mary/",
-      "slug": "project-hail-mary",
-      "viewing_url": "https://letterboxd.com/bajkal/film/project-hail-mary/"
+      "slug": "project-hail-mary"
     },
     {
       "title": "The Invite",
-      "release_year": null,
+      "release_year": 2026,
       "watch_date": "2026-08-26",
       "rating": 4.5,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-invite-2026/",
-      "slug": "the-invite-2026",
-      "viewing_url": "https://letterboxd.com/bajkal/film/the-invite-2026/"
+      "slug": "the-invite-2026"
     },
     {
       "title": "In Bruges",
-      "release_year": null,
+      "release_year": 2008,
       "watch_date": "2026-08-23",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/in-bruges/",
-      "slug": "in-bruges",
-      "viewing_url": "https://letterboxd.com/bajkal/film/in-bruges/"
+      "slug": "in-bruges"
     },
     {
       "title": "Obsession",
-      "release_year": null,
+      "release_year": 2025,
       "watch_date": "2026-08-19",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/obsession-2025/",
-      "slug": "obsession-2025",
-      "viewing_url": "https://letterboxd.com/bajkal/film/obsession-2025/"
+      "slug": "obsession-2025"
     },
     {
       "title": "Monster",
-      "release_year": null,
+      "release_year": 2004,
       "watch_date": "2026-08-18",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/monster-2004/",
-      "slug": "monster-2004",
-      "viewing_url": "https://letterboxd.com/bajkal/film/monster-2004/"
+      "slug": "monster-2004"
     },
     {
       "title": "The 21",
-      "release_year": null,
+      "release_year": 2024,
       "watch_date": "2026-08-16",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-21/",
-      "slug": "the-21",
-      "viewing_url": "https://letterboxd.com/bajkal/film/the-21/"
+      "slug": "the-21"
     },
     {
       "title": "Dunkirk",
-      "release_year": null,
+      "release_year": 2017,
       "watch_date": "2026-08-15",
       "rating": 3.5,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/dunkirk-2017/",
-      "slug": "dunkirk-2017",
-      "viewing_url": "https://letterboxd.com/bajkal/film/dunkirk-2017/"
+      "slug": "dunkirk-2017"
     },
     {
       "title": "Mustang",
-      "release_year": null,
+      "release_year": 2015,
       "watch_date": "2026-08-14",
       "rating": 3.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/mustang-2015/",
-      "slug": "mustang-2015",
-      "viewing_url": "https://letterboxd.com/bajkal/film/mustang-2015/"
+      "slug": "mustang-2015"
     },
     {
       "title": "The Odyssey",
-      "release_year": null,
+      "release_year": 2026,
       "watch_date": "2026-08-12",
       "rating": 4.5,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
-      "slug": "the-odyssey-2026",
-      "viewing_url": "https://letterboxd.com/bajkal/film/the-odyssey-2026/"
+      "slug": "the-odyssey-2026"
     },
     {
       "title": "Past Lives",
-      "release_year": null,
+      "release_year": 2023,
       "watch_date": "2026-08-09",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/past-lives/",
-      "slug": "past-lives",
-      "viewing_url": "https://letterboxd.com/bajkal/film/past-lives/"
+      "slug": "past-lives"
     },
     {
       "title": "Forrest Gump",
-      "release_year": null,
+      "release_year": 1994,
       "watch_date": "2026-07-25",
       "rating": 3.5,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/forrest-gump/",
-      "slug": "forrest-gump",
-      "viewing_url": "https://letterboxd.com/bajkal/film/forrest-gump/"
+      "slug": "forrest-gump"
     },
     {
       "title": "Deniz Göktaş: Ölü Deniz",
-      "release_year": null,
+      "release_year": 2026,
       "watch_date": "2026-06-27",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/deniz-goktas-olu-deniz/",
-      "slug": "deniz-goktas-olu-deniz",
-      "viewing_url": "https://letterboxd.com/bajkal/film/deniz-goktas-olu-deniz/"
+      "slug": "deniz-goktas-olu-deniz"
     },
     {
       "title": "Marty Supreme",
-      "release_year": null,
+      "release_year": 2025,
       "watch_date": "2026-01-19",
       "rating": 4.5,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/marty-supreme/",
-      "slug": "marty-supreme",
-      "viewing_url": "https://letterboxd.com/bajkal/film/marty-supreme/"
+      "slug": "marty-supreme"
+    }
+  ],
+  "attempts": [
+    {
+      "url": "https://letterboxd.com/bajkal/diary/films/for/2026/",
+      "http_status": 200,
+      "cf_ray": "a64a978cab8166e5-AMS",
+      "cf_mitigated": null,
+      "content_type": "text/html;charset=utf-8",
+      "page_title": "&lrm;bajkal’s diary &bull; Letterboxd",
+      "fetcher": "curl_cffi:chrome131",
+      "elapsed_ms": 311,
+      "body_excerpt": "<!DOCTYPE html> <html id=\"html\" lang=\"en\" class=\"context-client-unknown no-mobile no-js\"> <head> <meta charset=\"UTF-8\"> <script> (() => { try { const stored = sessionS"
     }
   ],
   "coverage": {
     "source": "diary_html",
     "partial": false,
-    "diary_entries": 15,
-    "oldest_watch": "2026-01-19",
-    "newest_watch": "2026-11-11",
-    "rewatch_known": false
+    "diary_entries": 15
   },
   "stored": true,
-  "generated_at": "2026-12-01T15:02:13Z"
+  "generated_at": "2026-12-04T11:50:11Z"
 }

@@ -4,15 +4,10 @@
   "username": "mhmt6934",
   "year": 2026,
   "source": "diary_html",
-  "fetch_ms": 633,
+  "fetch_ms": 751,
   "fetcher": "curl_cffi:chrome131",
-  "pages": [
-    {
-      "page": 1,
-      "count": 0
-    }
-  ],
-  "page_count": 1,
+  "pages": [],
+  "page_count": 0,
   "stats": {
     "entry_count": 0,
     "unique_films": 0,
@@ -26,14 +21,35 @@
     "top_rated": []
   },
   "entries": [],
+  "attempts": [
+    {
+      "url": "https://letterboxd.com/mhmt6934/diary/films/for/2026/",
+      "http_status": 200,
+      "cf_ray": "a64aa23379e066e5-AMS",
+      "cf_mitigated": null,
+      "content_type": "text/html;charset=utf-8",
+      "page_title": "&lrm;Mahmut KAÇMAZ’s diary &bull; Letterboxd",
+      "fetcher": "curl_cffi:chrome131",
+      "elapsed_ms": 264,
+      "body_excerpt": "<!DOCTYPE html> <html id=\"html\" lang=\"en\" class=\"context-client-unknown no-mobile no-js\"> <head> <meta charset=\"UTF-8\"> <script> (() => { try { const stored = sessionS"
+    },
+    {
+      "url": "https://letterboxd.com/mhmt6934/films/diary/for/2026/",
+      "http_status": 200,
+      "cf_ray": "a64aa2368ced66e5-AMS",
+      "cf_mitigated": null,
+      "content_type": "text/html;charset=utf-8",
+      "page_title": "&lrm;Mahmut KAÇMAZ’s diary &bull; Letterboxd",
+      "fetcher": "curl_cffi:chrome131",
+      "elapsed_ms": 417,
+      "body_excerpt": "<!DOCTYPE html> <html id=\"html\" lang=\"en\" class=\"context-client-unknown no-mobile no-js\"> <head> <meta charset=\"UTF-8\"> <script> (() => { try { const stored = sessionS"
+    }
+  ],
   "coverage": {
     "source": "diary_html",
     "partial": false,
-    "diary_entries": 0,
-    "oldest_watch": null,
-    "newest_watch": null,
-    "rewatch_known": false
+    "diary_entries": 0
   },
   "stored": true,
-  "generated_at": "2026-12-01T15:02:13Z"
+  "generated_at": "2026-12-04T11:57:27Z"
 }

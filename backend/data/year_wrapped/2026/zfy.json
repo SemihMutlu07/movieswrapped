@@ -4,20 +4,22 @@
   "username": "zfy",
   "year": 2026,
   "source": "diary_html",
-  "fetch_ms": 1044,
+  "fetch_ms": 482,
   "fetcher": "curl_cffi:chrome131",
   "pages": [
     {
       "page": 1,
-      "count": 7
+      "count": 7,
+      "url": "https://letterboxd.com/zfy/diary/films/for/2026/",
+      "elapsed_ms": 269
     }
   ],
   "page_count": 1,
   "stats": {
     "entry_count": 7,
     "unique_films": 7,
-    "rewatch_known": false,
-    "rewatch_count": null,
+    "rewatch_known": true,
+    "rewatch_count": 0,
     "rated_count": 7,
     "average_rating": 4.14,
     "busiest_month": "2026-07",
@@ -26,126 +28,129 @@
     "top_rated": [
       {
         "title": "Ticket",
-        "release_year": null,
+        "release_year": 2026,
         "rating": 5.0,
         "watch_date": "2026-02-06",
         "film_url": "https://letterboxd.com/film/ticket-2026/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/1tzERH50P5c2mFWtLbgixzLZS1L.jpg"
       },
       {
         "title": "Esirgenenler",
-        "release_year": null,
+        "release_year": 2026,
         "rating": 4.5,
         "watch_date": "2026-03-27",
         "film_url": "https://letterboxd.com/film/esirgenenler/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/atpGUmM9PHzh8E1KC4a7coKFAfB.jpg"
       },
       {
         "title": "Finding Dory",
-        "release_year": null,
+        "release_year": 2016,
         "rating": 4.5,
         "watch_date": "2026-07-03",
         "film_url": "https://letterboxd.com/film/finding-dory/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/3UVe8NL1E2ZdUZ9EDlKGJY5UzE.jpg"
       },
       {
         "title": "Spider-Man: Brand New Day",
-        "release_year": null,
+        "release_year": 2026,
         "rating": 4.5,
         "watch_date": "2026-08-04",
         "film_url": "https://letterboxd.com/film/spider-man-brand-new-day/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg"
       },
       {
         "title": "Toy Story 5",
-        "release_year": null,
+        "release_year": 2026,
         "rating": 4.5,
         "watch_date": "2026-07-03",
         "film_url": "https://letterboxd.com/film/toy-story-5/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/sfQtVlIHljToOwYjhe21KPGzZWK.jpg"
       }
     ]
   },
   "entries": [
     {
       "title": "What Remains",
-      "release_year": null,
+      "release_year": 2026,
       "watch_date": "2026-11-25",
       "rating": 3.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/what-remains-2026-3/",
-      "slug": "what-remains-2026-3",
-      "viewing_url": "https://letterboxd.com/zfy/film/what-remains-2026-3/"
+      "slug": "what-remains-2026-3"
     },
     {
       "title": "Minions & Monsters",
-      "release_year": null,
+      "release_year": 2026,
       "watch_date": "2026-08-04",
       "rating": 3.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/minions-monsters-2026/",
-      "slug": "minions-monsters-2026",
-      "viewing_url": "https://letterboxd.com/zfy/film/minions-monsters-2026/"
+      "slug": "minions-monsters-2026"
     },
     {
       "title": "Spider-Man: Brand New Day",
-      "release_year": null,
+      "release_year": 2026,
       "watch_date": "2026-08-04",
       "rating": 4.5,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/spider-man-brand-new-day/",
-      "slug": "spider-man-brand-new-day",
-      "viewing_url": "https://letterboxd.com/zfy/film/spider-man-brand-new-day/"
+      "slug": "spider-man-brand-new-day"
     },
     {
       "title": "Finding Dory",
-      "release_year": null,
+      "release_year": 2016,
       "watch_date": "2026-07-03",
       "rating": 4.5,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/finding-dory/",
-      "slug": "finding-dory",
-      "viewing_url": "https://letterboxd.com/zfy/film/finding-dory/"
+      "slug": "finding-dory"
     },
     {
       "title": "Toy Story 5",
-      "release_year": null,
+      "release_year": 2026,
       "watch_date": "2026-07-03",
       "rating": 4.5,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/toy-story-5/",
-      "slug": "toy-story-5",
-      "viewing_url": "https://letterboxd.com/zfy/film/toy-story-5/"
+      "slug": "toy-story-5"
     },
     {
       "title": "Esirgenenler",
-      "release_year": null,
+      "release_year": 2026,
       "watch_date": "2026-03-27",
       "rating": 4.5,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/esirgenenler/",
-      "slug": "esirgenenler",
-      "viewing_url": "https://letterboxd.com/zfy/film/esirgenenler/"
+      "slug": "esirgenenler"
     },
     {
       "title": "Ticket",
-      "release_year": null,
+      "release_year": 2026,
       "watch_date": "2026-02-06",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/ticket-2026/",
-      "slug": "ticket-2026",
-      "viewing_url": "https://letterboxd.com/zfy/film/ticket-2026/"
+      "slug": "ticket-2026"
+    }
+  ],
+  "attempts": [
+    {
+      "url": "https://letterboxd.com/zfy/diary/films/for/2026/",
+      "http_status": 200,
+      "cf_ray": "a64aa3c168ac66e5-AMS",
+      "cf_mitigated": null,
+      "content_type": "text/html;charset=utf-8",
+      "page_title": "&lrm;zfy’s diary &bull; Letterboxd",
+      "fetcher": "curl_cffi:chrome131",
+      "elapsed_ms": 269,
+      "body_excerpt": "<!DOCTYPE html> <html id=\"html\" lang=\"en\" class=\"context-client-unknown no-mobile no-js\"> <head> <meta charset=\"UTF-8\"> <script> (() => { try { const stored = sessionS"
     }
   ],
   "coverage": {
     "source": "diary_html",
     "partial": false,
-    "diary_entries": 7,
-    "oldest_watch": "2026-02-06",
-    "newest_watch": "2026-11-25",
-    "rewatch_known": false
+    "diary_entries": 7
   },
   "stored": true,
-  "generated_at": "2026-12-01T15:02:13Z"
+  "generated_at": "2026-12-04T11:58:31Z"
 }

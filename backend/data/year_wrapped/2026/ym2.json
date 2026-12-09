@@ -4,15 +4,10 @@
   "username": "ym2",
   "year": 2026,
   "source": "diary_html",
-  "fetch_ms": 784,
+  "fetch_ms": 746,
   "fetcher": "curl_cffi:chrome131",
-  "pages": [
-    {
-      "page": 1,
-      "count": 0
-    }
-  ],
-  "page_count": 1,
+  "pages": [],
+  "page_count": 0,
   "stats": {
     "entry_count": 0,
     "unique_films": 0,
@@ -26,14 +21,35 @@
     "top_rated": []
   },
   "entries": [],
+  "attempts": [
+    {
+      "url": "https://letterboxd.com/ym2/diary/films/for/2026/",
+      "http_status": 200,
+      "cf_ray": "a64a975c6fbb66e5-AMS",
+      "cf_mitigated": null,
+      "content_type": "text/html;charset=utf-8",
+      "page_title": "&lrm;ym2’s diary &bull; Letterboxd",
+      "fetcher": "curl_cffi:chrome131",
+      "elapsed_ms": 237,
+      "body_excerpt": "<!DOCTYPE html> <html id=\"html\" lang=\"en\" class=\"context-client-unknown no-mobile no-js\"> <head> <meta charset=\"UTF-8\"> <script> (() => { try { const stored = sessionS"
+    },
+    {
+      "url": "https://letterboxd.com/ym2/films/diary/for/2026/",
+      "http_status": 200,
+      "cf_ray": "a64a975f7afe66e5-AMS",
+      "cf_mitigated": null,
+      "content_type": "text/html;charset=utf-8",
+      "page_title": "&lrm;ym2’s diary &bull; Letterboxd",
+      "fetcher": "curl_cffi:chrome131",
+      "elapsed_ms": 435,
+      "body_excerpt": "<!DOCTYPE html> <html id=\"html\" lang=\"en\" class=\"context-client-unknown no-mobile no-js\"> <head> <meta charset=\"UTF-8\"> <script> (() => { try { const stored = sessionS"
+    }
+  ],
   "coverage": {
     "source": "diary_html",
     "partial": false,
-    "diary_entries": 0,
-    "oldest_watch": null,
-    "newest_watch": null,
-    "rewatch_known": false
+    "diary_entries": 0
   },
   "stored": true,
-  "generated_at": "2026-12-01T15:02:13Z"
+  "generated_at": "2026-12-04T11:50:03Z"
 }

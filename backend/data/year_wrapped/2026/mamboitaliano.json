@@ -4,238 +4,243 @@
   "username": "mamboitaliano",
   "year": 2026,
   "source": "diary_html",
-  "fetch_ms": 910,
+  "fetch_ms": 6374,
   "fetcher": "curl_cffi:chrome131",
   "pages": [
     {
       "page": 1,
-      "count": 16
+      "count": 17,
+      "url": "https://letterboxd.com/mamboitaliano/diary/films/for/2026/",
+      "elapsed_ms": 509
     }
   ],
   "page_count": 1,
   "stats": {
-    "entry_count": 16,
-    "unique_films": 16,
-    "rewatch_known": false,
-    "rewatch_count": null,
-    "rated_count": 16,
-    "average_rating": 4.16,
+    "entry_count": 17,
+    "unique_films": 17,
+    "rewatch_known": true,
+    "rewatch_count": 1,
+    "rated_count": 17,
+    "average_rating": 4.21,
     "busiest_month": "2026-11",
     "first_watch": "2026-03-20",
-    "last_watch": "2026-11-21",
+    "last_watch": "2026-12-04",
     "top_rated": [
       {
         "title": "City of God",
-        "release_year": null,
+        "release_year": 2002,
         "rating": 5.0,
         "watch_date": "2026-03-23",
         "film_url": "https://letterboxd.com/film/city-of-god/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/k7eYdWvhYQyRQoU2TB2A2Xu2TfD.jpg"
       },
       {
         "title": "Happy Together",
-        "release_year": null,
+        "release_year": 1997,
         "rating": 5.0,
         "watch_date": "2026-09-03",
         "film_url": "https://letterboxd.com/film/happy-together-1997/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/kO4KjUkQOfWSBw06Bdl7m6AlEP7.jpg"
       },
       {
         "title": "Night and Fog",
-        "release_year": null,
+        "release_year": 1956,
         "rating": 5.0,
         "watch_date": "2026-10-03",
         "film_url": "https://letterboxd.com/film/night-and-fog/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/2iWYQia8enOai7QEO3TvenleD7r.jpg"
       },
       {
         "title": "Spy Kids",
-        "release_year": null,
+        "release_year": 2001,
         "rating": 5.0,
         "watch_date": "2026-03-20",
         "film_url": "https://letterboxd.com/film/spy-kids/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/j3rUkHIAAoKr6jU30q3Db4fcIF9.jpg"
       },
       {
         "title": "Undertow",
-        "release_year": null,
+        "release_year": 2009,
         "rating": 5.0,
         "watch_date": "2026-05-09",
         "film_url": "https://letterboxd.com/film/undertow-2009/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/ykqPTRWMD046SuNTAXyZnhwDPN1.jpg"
       }
     ]
   },
   "entries": [
     {
+      "title": "Babygirl",
+      "release_year": 2024,
+      "watch_date": "2026-12-04",
+      "rating": 3.0,
+      "rewatch": false,
+      "film_url": "https://letterboxd.com/film/babygirl-2024/",
+      "slug": "babygirl-2024"
+    },
+    {
       "title": "The Official Story",
-      "release_year": null,
+      "release_year": 1985,
       "watch_date": "2026-11-21",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-official-story/",
-      "slug": "the-official-story",
-      "viewing_url": "https://letterboxd.com/mamboitaliano/film/the-official-story/"
+      "slug": "the-official-story"
     },
     {
       "title": "Before the Revolution",
-      "release_year": null,
+      "release_year": 1964,
       "watch_date": "2026-11-17",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/before-the-revolution/",
-      "slug": "before-the-revolution",
-      "viewing_url": "https://letterboxd.com/mamboitaliano/film/before-the-revolution/"
+      "slug": "before-the-revolution"
     },
     {
       "title": "Tie Me Up! Tie Me Down!",
-      "release_year": null,
+      "release_year": 1989,
       "watch_date": "2026-11-17",
       "rating": 3.5,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/tie-me-up-tie-me-down/",
-      "slug": "tie-me-up-tie-me-down",
-      "viewing_url": "https://letterboxd.com/mamboitaliano/film/tie-me-up-tie-me-down/"
+      "slug": "tie-me-up-tie-me-down"
     },
     {
       "title": "Eletrodoméstica",
-      "release_year": null,
+      "release_year": 2005,
       "watch_date": "2026-11-16",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/eletrodomestica/",
-      "slug": "eletrodomestica",
-      "viewing_url": "https://letterboxd.com/mamboitaliano/film/eletrodomestica/"
+      "slug": "eletrodomestica"
     },
     {
       "title": "God Is Shy",
-      "release_year": null,
+      "release_year": 2025,
       "watch_date": "2026-11-15",
       "rating": 3.5,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/god-is-shy/",
-      "slug": "god-is-shy",
-      "viewing_url": "https://letterboxd.com/mamboitaliano/film/god-is-shy/"
+      "slug": "god-is-shy"
     },
     {
       "title": "Vanilla Sky",
-      "release_year": null,
+      "release_year": 2001,
       "watch_date": "2026-10-12",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/vanilla-sky/",
-      "slug": "vanilla-sky",
-      "viewing_url": "https://letterboxd.com/mamboitaliano/film/vanilla-sky/"
+      "slug": "vanilla-sky"
     },
     {
       "title": "Night and Fog",
-      "release_year": null,
+      "release_year": 1956,
       "watch_date": "2026-10-03",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/night-and-fog/",
-      "slug": "night-and-fog",
-      "viewing_url": "https://letterboxd.com/mamboitaliano/film/night-and-fog/"
+      "slug": "night-and-fog"
     },
     {
       "title": "Happy Together",
-      "release_year": null,
+      "release_year": 1997,
       "watch_date": "2026-09-03",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": true,
       "film_url": "https://letterboxd.com/film/happy-together-1997/",
-      "slug": "happy-together-1997",
-      "viewing_url": "https://letterboxd.com/mamboitaliano/film/happy-together-1997/1/"
+      "slug": "happy-together-1997"
     },
     {
       "title": "Y Tu Mamá También",
-      "release_year": null,
+      "release_year": 2001,
       "watch_date": "2026-08-16",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/y-tu-mama-tambien/",
-      "slug": "y-tu-mama-tambien",
-      "viewing_url": "https://letterboxd.com/mamboitaliano/film/y-tu-mama-tambien/"
+      "slug": "y-tu-mama-tambien"
     },
     {
       "title": "Chevalier",
-      "release_year": null,
+      "release_year": 2015,
       "watch_date": "2026-05-12",
-      "rating": 2.0,
-      "rewatch": null,
+      "rating": 4.0,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/chevalier/",
-      "slug": "chevalier",
-      "viewing_url": "https://letterboxd.com/mamboitaliano/film/chevalier/"
+      "slug": "chevalier"
     },
     {
       "title": "The August Virgin",
-      "release_year": null,
+      "release_year": 2019,
       "watch_date": "2026-05-12",
       "rating": 4.5,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-august-virgin/",
-      "slug": "the-august-virgin",
-      "viewing_url": "https://letterboxd.com/mamboitaliano/film/the-august-virgin/"
+      "slug": "the-august-virgin"
     },
     {
       "title": "Undertow",
-      "release_year": null,
+      "release_year": 2009,
       "watch_date": "2026-05-09",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/undertow-2009/",
-      "slug": "undertow-2009",
-      "viewing_url": "https://letterboxd.com/mamboitaliano/film/undertow-2009/"
+      "slug": "undertow-2009"
     },
     {
       "title": "Girl Dinner",
-      "release_year": null,
+      "release_year": 2024,
       "watch_date": "2026-05-04",
       "rating": 3.5,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/girl-dinner-2024-1/",
-      "slug": "girl-dinner-2024-1",
-      "viewing_url": "https://letterboxd.com/mamboitaliano/film/girl-dinner-2024-1/"
+      "slug": "girl-dinner-2024-1"
     },
     {
       "title": "Hamnet",
-      "release_year": null,
+      "release_year": 2025,
       "watch_date": "2026-03-23",
       "rating": 4.5,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/hamnet/",
-      "slug": "hamnet",
-      "viewing_url": "https://letterboxd.com/mamboitaliano/film/hamnet/"
+      "slug": "hamnet"
     },
     {
       "title": "City of God",
-      "release_year": null,
+      "release_year": 2002,
       "watch_date": "2026-03-23",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/city-of-god/",
-      "slug": "city-of-god",
-      "viewing_url": "https://letterboxd.com/mamboitaliano/film/city-of-god/"
+      "slug": "city-of-god"
     },
     {
       "title": "Spy Kids",
-      "release_year": null,
+      "release_year": 2001,
       "watch_date": "2026-03-20",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/spy-kids/",
-      "slug": "spy-kids",
-      "viewing_url": "https://letterboxd.com/mamboitaliano/film/spy-kids/"
+      "slug": "spy-kids"
+    }
+  ],
+  "attempts": [
+    {
+      "url": "https://letterboxd.com/mamboitaliano/diary/films/for/2026/",
+      "http_status": 200,
+      "cf_ray": "a64a9dff7e0d66e5-AMS",
+      "cf_mitigated": null,
+      "content_type": "text/html;charset=utf-8",
+      "page_title": "&lrm;İnci’s diary &bull; Letterboxd",
+      "fetcher": "curl_cffi:chrome131",
+      "elapsed_ms": 509,
+      "body_excerpt": "<!DOCTYPE html> <html id=\"html\" lang=\"en\" class=\"context-client-unknown no-mobile no-js\"> <head> <meta charset=\"UTF-8\"> <script> (() => { try { const stored = sessionS"
     }
   ],
   "coverage": {
     "source": "diary_html",
     "partial": false,
-    "diary_entries": 16,
-    "oldest_watch": "2026-03-20",
-    "newest_watch": "2026-11-21",
-    "rewatch_known": false
+    "diary_entries": 17
   },
   "stored": true,
-  "generated_at": "2026-12-01T15:02:13Z"
+  "generated_at": "2026-12-04T11:54:41Z"
 }

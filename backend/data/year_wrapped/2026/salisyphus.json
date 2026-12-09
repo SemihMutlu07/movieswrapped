@@ -4,758 +4,737 @@
   "username": "salisyphus",
   "year": 2026,
   "source": "diary_html",
-  "fetch_ms": 1490,
+  "fetch_ms": 3333,
   "fetcher": "curl_cffi:chrome131",
   "pages": [
     {
       "page": 1,
-      "count": 68
+      "count": 50,
+      "url": "https://letterboxd.com/salisyphus/diary/films/for/2026/",
+      "elapsed_ms": 486
+    },
+    {
+      "page": 2,
+      "count": 20,
+      "url": "https://letterboxd.com/salisyphus/diary/films/for/2026/page/2/",
+      "elapsed_ms": 271
     }
   ],
   "page_count": 2,
   "stats": {
-    "entry_count": 68,
-    "unique_films": 65,
-    "rewatch_known": false,
-    "rewatch_count": null,
-    "rated_count": 59,
-    "average_rating": 3.92,
+    "entry_count": 70,
+    "unique_films": 67,
+    "rewatch_known": true,
+    "rewatch_count": 22,
+    "rated_count": 70,
+    "average_rating": 3.5,
     "busiest_month": "2026-04",
     "first_watch": "2026-01-12",
-    "last_watch": "2026-11-27",
+    "last_watch": "2026-12-04",
     "top_rated": [
       {
         "title": "Angel-A",
-        "release_year": null,
+        "release_year": 2005,
         "rating": 5.0,
         "watch_date": "2026-05-20",
         "film_url": "https://letterboxd.com/film/angel-a/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/ojUGHGfroGRwW7jO0727txepQbC.jpg"
+      },
+      {
+        "title": "Barry Lyndon",
+        "release_year": 1975,
+        "rating": 5.0,
+        "watch_date": "2026-12-03",
+        "film_url": "https://letterboxd.com/film/barry-lyndon/",
+        "poster_url": "https://image.tmdb.org/t/p/w342/gZFoY1aL5x7AlfCbLPp3ysAmHt6.jpg"
       },
       {
         "title": "Before Midnight",
-        "release_year": null,
+        "release_year": 2013,
         "rating": 5.0,
         "watch_date": "2026-05-16",
         "film_url": "https://letterboxd.com/film/before-midnight/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/qbGKJmNUroDz75kh5Oafoall89e.jpg"
+      },
+      {
+        "title": "Clayface",
+        "release_year": 2026,
+        "rating": 5.0,
+        "watch_date": "2026-11-10",
+        "film_url": "https://letterboxd.com/film/clayface/",
+        "poster_url": "https://image.tmdb.org/t/p/w342/9l1NuFjel2j89hiuiJbsxfblqjy.jpg"
       },
       {
         "title": "Demolition",
-        "release_year": null,
+        "release_year": 2015,
         "rating": 5.0,
         "watch_date": "2026-03-29",
         "film_url": "https://letterboxd.com/film/demolition/",
-        "poster_url": null
-      },
-      {
-        "title": "Dinlence 9",
-        "release_year": null,
-        "rating": 5.0,
-        "watch_date": "2026-04-07",
-        "film_url": "https://letterboxd.com/film/dinlence-9/",
-        "poster_url": null
-      },
-      {
-        "title": "Eternity and a Day",
-        "release_year": null,
-        "rating": 5.0,
-        "watch_date": "2026-07-28",
-        "film_url": "https://letterboxd.com/film/eternity-and-a-day/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/4t56LZ1KbOOxgKfqMKN6truBDVc.jpg"
       }
     ]
   },
   "entries": [
     {
+      "title": "The Message",
+      "release_year": 1976,
+      "watch_date": "2026-12-04",
+      "rating": 4.0,
+      "rewatch": false,
+      "film_url": "https://letterboxd.com/film/the-message-1976/",
+      "slug": "the-message-1976"
+    },
+    {
+      "title": "Barry Lyndon",
+      "release_year": 1975,
+      "watch_date": "2026-12-03",
+      "rating": 5.0,
+      "rewatch": true,
+      "film_url": "https://letterboxd.com/film/barry-lyndon/",
+      "slug": "barry-lyndon"
+    },
+    {
       "title": "Dune: Part Two",
-      "release_year": null,
+      "release_year": 2024,
       "watch_date": "2026-11-27",
       "rating": 4.5,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/dune-part-two/",
-      "slug": "dune-part-two",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/dune-part-two/"
+      "slug": "dune-part-two"
     },
     {
       "title": "Dune",
-      "release_year": null,
+      "release_year": 2021,
       "watch_date": "2026-11-23",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/dune-2021/",
-      "slug": "dune-2021",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/dune-2021/"
+      "slug": "dune-2021"
     },
     {
       "title": "Bitter Christmas",
-      "release_year": null,
+      "release_year": 2026,
       "watch_date": "2026-11-19",
       "rating": 3.5,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/bitter-christmas/",
-      "slug": "bitter-christmas",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/bitter-christmas/"
+      "slug": "bitter-christmas"
     },
     {
       "title": "Clayface",
-      "release_year": null,
+      "release_year": 2026,
       "watch_date": "2026-11-10",
-      "rating": 2.5,
-      "rewatch": null,
+      "rating": 5.0,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/clayface/",
-      "slug": "clayface",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/clayface/"
+      "slug": "clayface"
     },
     {
       "title": "Howl's Moving Castle",
-      "release_year": null,
+      "release_year": 2004,
       "watch_date": "2026-11-02",
       "rating": 4.5,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/howls-moving-castle/",
-      "slug": "howls-moving-castle",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/howls-moving-castle/"
+      "slug": "howls-moving-castle"
     },
     {
       "title": "The Seventh Seal",
-      "release_year": null,
+      "release_year": 1957,
       "watch_date": "2026-10-20",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-seventh-seal/",
-      "slug": "the-seventh-seal",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/the-seventh-seal/"
+      "slug": "the-seventh-seal"
     },
     {
       "title": "Digger",
-      "release_year": null,
+      "release_year": 2026,
       "watch_date": "2026-10-12",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/digger-2026/",
-      "slug": "digger-2026",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/digger-2026/"
+      "slug": "digger-2026"
     },
     {
       "title": "Pulp Fiction",
-      "release_year": null,
+      "release_year": 1994,
       "watch_date": "2026-10-11",
       "rating": 4.5,
-      "rewatch": null,
+      "rewatch": true,
       "film_url": "https://letterboxd.com/film/pulp-fiction/",
-      "slug": "pulp-fiction",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/pulp-fiction/2/"
+      "slug": "pulp-fiction"
     },
     {
       "title": "The Gentlemen",
-      "release_year": null,
+      "release_year": 2019,
       "watch_date": "2026-10-11",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": true,
       "film_url": "https://letterboxd.com/film/the-gentlemen/",
-      "slug": "the-gentlemen",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/the-gentlemen/1/"
+      "slug": "the-gentlemen"
     },
     {
       "title": "Challengers",
-      "release_year": null,
+      "release_year": 2024,
       "watch_date": "2026-10-10",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": true,
       "film_url": "https://letterboxd.com/film/challengers/",
-      "slug": "challengers",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/challengers/1/"
+      "slug": "challengers"
     },
     {
       "title": "Calvary",
-      "release_year": null,
+      "release_year": 2014,
       "watch_date": "2026-10-09",
       "rating": 3.5,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/calvary/",
-      "slug": "calvary",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/calvary/"
+      "slug": "calvary"
     },
     {
       "title": "Chronicles from the Siege",
-      "release_year": null,
+      "release_year": 2026,
       "watch_date": "2026-09-26",
       "rating": 3.5,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/chronicles-from-the-siege/",
-      "slug": "chronicles-from-the-siege",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/chronicles-from-the-siege/1/"
+      "slug": "chronicles-from-the-siege"
     },
     {
       "title": "Vortex",
-      "release_year": null,
+      "release_year": 2021,
       "watch_date": "2026-09-18",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/vortex-2021/",
-      "slug": "vortex-2021",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/vortex-2021/"
+      "slug": "vortex-2021"
     },
     {
       "title": "Climax",
-      "release_year": null,
+      "release_year": 2018,
       "watch_date": "2026-09-17",
       "rating": 3.0,
-      "rewatch": null,
+      "rewatch": true,
       "film_url": "https://letterboxd.com/film/climax-2018/",
-      "slug": "climax-2018",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/climax-2018/1/"
+      "slug": "climax-2018"
     },
     {
       "title": "Irreversible",
-      "release_year": null,
+      "release_year": 2002,
       "watch_date": "2026-09-16",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": true,
       "film_url": "https://letterboxd.com/film/irreversible/",
-      "slug": "irreversible",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/irreversible/3/"
+      "slug": "irreversible"
     },
     {
       "title": "The Battle of Algiers",
-      "release_year": null,
+      "release_year": 1966,
       "watch_date": "2026-07-30",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-battle-of-algiers/",
-      "slug": "the-battle-of-algiers",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/the-battle-of-algiers/"
+      "slug": "the-battle-of-algiers"
     },
     {
       "title": "Mulholland Drive",
-      "release_year": null,
+      "release_year": 2001,
       "watch_date": "2026-07-29",
       "rating": 3.5,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/mulholland-drive/",
-      "slug": "mulholland-drive",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/mulholland-drive/"
+      "slug": "mulholland-drive"
     },
     {
       "title": "Eternity and a Day",
-      "release_year": null,
+      "release_year": 1998,
       "watch_date": "2026-07-28",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/eternity-and-a-day/",
-      "slug": "eternity-and-a-day",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/eternity-and-a-day/"
+      "slug": "eternity-and-a-day"
     },
     {
       "title": "Lock, Stock and Two Smoking Barrels",
-      "release_year": null,
+      "release_year": 1998,
       "watch_date": "2026-07-27",
       "rating": 4.5,
-      "rewatch": null,
+      "rewatch": true,
       "film_url": "https://letterboxd.com/film/lock-stock-and-two-smoking-barrels/",
-      "slug": "lock-stock-and-two-smoking-barrels",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/lock-stock-and-two-smoking-barrels/1/"
+      "slug": "lock-stock-and-two-smoking-barrels"
     },
     {
       "title": "Snatch",
-      "release_year": null,
+      "release_year": 2000,
       "watch_date": "2026-07-26",
       "rating": 4.5,
-      "rewatch": null,
+      "rewatch": true,
       "film_url": "https://letterboxd.com/film/snatch/",
-      "slug": "snatch",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/snatch/1/"
+      "slug": "snatch"
     },
     {
       "title": "What's a Nice Girl Like You Doing in a Place Like This?",
-      "release_year": null,
+      "release_year": 1963,
       "watch_date": "2026-07-24",
       "rating": 3.5,
-      "rewatch": null,
+      "rewatch": true,
       "film_url": "https://letterboxd.com/film/whats-a-nice-girl-like-you-doing-in-a-place-like-this/",
-      "slug": "whats-a-nice-girl-like-you-doing-in-a-place-like-this",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/whats-a-nice-girl-like-you-doing-in-a-place-like-this/1/"
+      "slug": "whats-a-nice-girl-like-you-doing-in-a-place-like-this"
     },
     {
       "title": "Reservoir Dogs",
-      "release_year": null,
+      "release_year": 1992,
       "watch_date": "2026-07-23",
       "rating": 3.5,
-      "rewatch": null,
+      "rewatch": true,
       "film_url": "https://letterboxd.com/film/reservoir-dogs/",
-      "slug": "reservoir-dogs",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/reservoir-dogs/1/"
+      "slug": "reservoir-dogs"
     },
     {
       "title": "Pulp Fiction",
-      "release_year": null,
+      "release_year": 1994,
       "watch_date": "2026-07-22",
       "rating": 4.5,
-      "rewatch": null,
+      "rewatch": true,
       "film_url": "https://letterboxd.com/film/pulp-fiction/",
-      "slug": "pulp-fiction",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/pulp-fiction/1/"
+      "slug": "pulp-fiction"
     },
     {
       "title": "The Nice Guys",
-      "release_year": null,
+      "release_year": 2016,
       "watch_date": "2026-07-18",
       "rating": 3.5,
-      "rewatch": null,
+      "rewatch": true,
       "film_url": "https://letterboxd.com/film/the-nice-guys/",
-      "slug": "the-nice-guys",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/the-nice-guys/1/"
+      "slug": "the-nice-guys"
     },
     {
       "title": "Obsession",
-      "release_year": null,
+      "release_year": 2025,
       "watch_date": "2026-06-24",
       "rating": 3.5,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/obsession-2025/",
-      "slug": "obsession-2025",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/obsession-2025/"
+      "slug": "obsession-2025"
     },
     {
       "title": "Midnight in Paris",
-      "release_year": null,
+      "release_year": 2011,
       "watch_date": "2026-06-17",
       "rating": 4.5,
-      "rewatch": null,
+      "rewatch": true,
       "film_url": "https://letterboxd.com/film/midnight-in-paris/",
-      "slug": "midnight-in-paris",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/midnight-in-paris/2/"
+      "slug": "midnight-in-paris"
     },
     {
       "title": "Love & Other Drugs",
-      "release_year": null,
+      "release_year": 2010,
       "watch_date": "2026-06-11",
-      "rating": 2.0,
-      "rewatch": null,
+      "rating": 4.0,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/love-other-drugs/",
-      "slug": "love-other-drugs",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/love-other-drugs/"
+      "slug": "love-other-drugs"
     },
     {
       "title": "Wristcutters: A Love Story",
-      "release_year": null,
+      "release_year": 2006,
       "watch_date": "2026-06-10",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": true,
       "film_url": "https://letterboxd.com/film/wristcutters-a-love-story/",
-      "slug": "wristcutters-a-love-story",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/wristcutters-a-love-story/2/"
+      "slug": "wristcutters-a-love-story"
     },
     {
       "title": "When Harry Met Sally...",
-      "release_year": null,
+      "release_year": 1989,
       "watch_date": "2026-06-10",
       "rating": 4.5,
-      "rewatch": null,
+      "rewatch": true,
       "film_url": "https://letterboxd.com/film/when-harry-met-sally/",
-      "slug": "when-harry-met-sally",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/when-harry-met-sally/1/"
+      "slug": "when-harry-met-sally"
     },
     {
       "title": "303",
-      "release_year": null,
+      "release_year": 2018,
       "watch_date": "2026-06-07",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": true,
       "film_url": "https://letterboxd.com/film/303-2018/",
-      "slug": "303-2018",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/303-2018/2/"
+      "slug": "303-2018"
     },
     {
       "title": "Punch-Drunk Love",
-      "release_year": null,
+      "release_year": 2002,
       "watch_date": "2026-06-05",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/punch-drunk-love/",
-      "slug": "punch-drunk-love",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/punch-drunk-love/"
+      "slug": "punch-drunk-love"
     },
     {
       "title": "Soyut Dışavurumcu Bir Dostluğun Anatomisi Veyahut Yan Yana",
-      "release_year": null,
+      "release_year": 2025,
       "watch_date": "2026-05-29",
       "rating": 3.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/soyut-dsavurumcu-bir-dostlugun-anatomisi/",
-      "slug": "soyut-dsavurumcu-bir-dostlugun-anatomisi",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/soyut-dsavurumcu-bir-dostlugun-anatomisi/"
+      "slug": "soyut-dsavurumcu-bir-dostlugun-anatomisi"
     },
     {
       "title": "War Dogs",
-      "release_year": null,
+      "release_year": 2016,
       "watch_date": "2026-05-21",
       "rating": 3.5,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/war-dogs-2016/",
-      "slug": "war-dogs-2016",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/war-dogs-2016/"
+      "slug": "war-dogs-2016"
     },
     {
       "title": "Angel-A",
-      "release_year": null,
+      "release_year": 2005,
       "watch_date": "2026-05-20",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": true,
       "film_url": "https://letterboxd.com/film/angel-a/",
-      "slug": "angel-a",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/angel-a/2/"
+      "slug": "angel-a"
     },
     {
       "title": "Before Midnight",
-      "release_year": null,
+      "release_year": 2013,
       "watch_date": "2026-05-16",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/before-midnight/",
-      "slug": "before-midnight",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/before-midnight/"
+      "slug": "before-midnight"
     },
     {
       "title": "Deniz Göktaş: Ölü Deniz",
-      "release_year": null,
+      "release_year": 2026,
       "watch_date": "2026-05-15",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/deniz-goktas-olu-deniz/",
-      "slug": "deniz-goktas-olu-deniz",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/deniz-goktas-olu-deniz/"
+      "slug": "deniz-goktas-olu-deniz"
     },
     {
       "title": "Before Sunset",
-      "release_year": null,
+      "release_year": 2004,
       "watch_date": "2026-05-14",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/before-sunset/",
-      "slug": "before-sunset",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/before-sunset/"
+      "slug": "before-sunset"
     },
     {
       "title": "Before Sunrise",
-      "release_year": null,
+      "release_year": 1995,
       "watch_date": "2026-05-13",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": true,
       "film_url": "https://letterboxd.com/film/before-sunrise/",
-      "slug": "before-sunrise",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/before-sunrise/1/"
+      "slug": "before-sunrise"
     },
     {
       "title": "Angel-A",
-      "release_year": null,
+      "release_year": 2005,
       "watch_date": "2026-05-12",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/angel-a/",
-      "slug": "angel-a",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/angel-a/"
+      "slug": "angel-a"
     },
     {
       "title": "I Swear",
-      "release_year": null,
+      "release_year": 2025,
       "watch_date": "2026-05-06",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/i-swear/",
-      "slug": "i-swear",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/i-swear/"
+      "slug": "i-swear"
     },
     {
       "title": "Kikos",
-      "release_year": null,
+      "release_year": 1979,
       "watch_date": "2026-04-24",
-      "rating": null,
-      "rewatch": null,
+      "rating": 0.0,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/kikos/",
-      "slug": "kikos",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/kikos/"
+      "slug": "kikos"
     },
     {
       "title": "Wow, Butter Week!",
-      "release_year": null,
+      "release_year": 1985,
       "watch_date": "2026-04-24",
-      "rating": null,
-      "rewatch": null,
+      "rating": 0.0,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/wow-butter-week/",
-      "slug": "wow-butter-week",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/wow-butter-week/"
+      "slug": "wow-butter-week"
     },
     {
       "title": "In the Blue Sea, in the White Foam...",
-      "release_year": null,
+      "release_year": 1984,
       "watch_date": "2026-04-24",
-      "rating": null,
-      "rewatch": null,
+      "rating": 0.0,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/in-the-blue-sea-in-the-white-foam/",
-      "slug": "in-the-blue-sea-in-the-white-foam",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/in-the-blue-sea-in-the-white-foam/"
+      "slug": "in-the-blue-sea-in-the-white-foam"
     },
     {
       "title": "Wow! A Talking Fish!",
-      "release_year": null,
+      "release_year": 1983,
       "watch_date": "2026-04-23",
-      "rating": null,
-      "rewatch": null,
+      "rating": 0.0,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/wow-a-talking-fish/",
-      "slug": "wow-a-talking-fish",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/wow-a-talking-fish/"
+      "slug": "wow-a-talking-fish"
     },
     {
       "title": "Sidewalls",
-      "release_year": null,
+      "release_year": 2011,
       "watch_date": "2026-04-23",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/sidewalls/",
-      "slug": "sidewalls",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/sidewalls/"
+      "slug": "sidewalls"
     },
     {
       "title": "Close-Up",
-      "release_year": null,
+      "release_year": 1990,
       "watch_date": "2026-04-23",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/close-up/",
-      "slug": "close-up",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/close-up/"
+      "slug": "close-up"
     },
     {
       "title": "We Live in Time",
-      "release_year": null,
+      "release_year": 2024,
       "watch_date": "2026-04-15",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/we-live-in-time/",
-      "slug": "we-live-in-time",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/we-live-in-time/"
+      "slug": "we-live-in-time"
     },
     {
       "title": "Sing Street",
-      "release_year": null,
+      "release_year": 2016,
       "watch_date": "2026-04-13",
-      "rating": null,
-      "rewatch": null,
+      "rating": 0.0,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/sing-street/",
-      "slug": "sing-street",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/sing-street/"
+      "slug": "sing-street"
     },
     {
       "title": "Central Station",
-      "release_year": null,
+      "release_year": 1998,
       "watch_date": "2026-04-10",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/central-station/",
-      "slug": "central-station",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/central-station/"
+      "slug": "central-station"
     },
     {
       "title": "Dinlence 10",
       "release_year": null,
       "watch_date": "2026-04-08",
-      "rating": null,
-      "rewatch": null,
+      "rating": 0.0,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/dinlence-10/",
-      "slug": "dinlence-10",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/dinlence-10/"
+      "slug": "dinlence-10"
     },
     {
       "title": "Dinlence 9",
       "release_year": null,
       "watch_date": "2026-04-07",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/dinlence-9/",
-      "slug": "dinlence-9",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/dinlence-9/1/"
+      "slug": "dinlence-9"
     },
     {
       "title": "The Thing",
-      "release_year": null,
+      "release_year": 1982,
       "watch_date": "2026-04-06",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-thing/",
-      "slug": "the-thing",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/the-thing/"
+      "slug": "the-thing"
     },
     {
       "title": "dinlence 5",
       "release_year": null,
       "watch_date": "2026-03-30",
-      "rating": null,
-      "rewatch": null,
+      "rating": 0.0,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/dinlence-5/",
-      "slug": "dinlence-5",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/dinlence-5/"
+      "slug": "dinlence-5"
     },
     {
       "title": "Demolition",
-      "release_year": null,
+      "release_year": 2015,
       "watch_date": "2026-03-29",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": true,
       "film_url": "https://letterboxd.com/film/demolition/",
-      "slug": "demolition",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/demolition/2/"
+      "slug": "demolition"
     },
     {
       "title": "Project Hail Mary",
-      "release_year": null,
+      "release_year": 2026,
       "watch_date": "2026-03-25",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/project-hail-mary/",
-      "slug": "project-hail-mary",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/project-hail-mary/"
+      "slug": "project-hail-mary"
     },
     {
       "title": "Life, and Nothing More…",
-      "release_year": null,
+      "release_year": 1992,
       "watch_date": "2026-03-14",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/life-and-nothing-more/",
-      "slug": "life-and-nothing-more",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/life-and-nothing-more/"
+      "slug": "life-and-nothing-more"
     },
     {
       "title": "EARLY TREATMENT",
-      "release_year": null,
+      "release_year": 2025,
       "watch_date": "2026-03-04",
-      "rating": null,
-      "rewatch": null,
+      "rating": 0.0,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/early-treatment/",
-      "slug": "early-treatment",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/early-treatment/"
+      "slug": "early-treatment"
     },
     {
       "title": "Sütler Dökülecek",
-      "release_year": null,
+      "release_year": 2024,
       "watch_date": "2026-03-04",
       "rating": 3.5,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/sutler-dokulecek/",
-      "slug": "sutler-dokulecek",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/sutler-dokulecek/"
+      "slug": "sutler-dokulecek"
     },
     {
       "title": "Where's The Colonel",
-      "release_year": null,
+      "release_year": 2024,
       "watch_date": "2026-03-04",
-      "rating": 0.5,
-      "rewatch": null,
+      "rating": 1.0,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/wheres-the-colonel/",
-      "slug": "wheres-the-colonel",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/wheres-the-colonel/"
+      "slug": "wheres-the-colonel"
     },
     {
       "title": "Shadows in Paradise",
-      "release_year": null,
+      "release_year": 1986,
       "watch_date": "2026-03-03",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/shadows-in-paradise/",
-      "slug": "shadows-in-paradise",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/shadows-in-paradise/"
+      "slug": "shadows-in-paradise"
     },
     {
       "title": "Once",
-      "release_year": null,
+      "release_year": 2007,
       "watch_date": "2026-02-25",
       "rating": 3.5,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/once/",
-      "slug": "once",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/once/"
+      "slug": "once"
     },
     {
       "title": "Past Lives",
-      "release_year": null,
+      "release_year": 2023,
       "watch_date": "2026-02-23",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/past-lives/",
-      "slug": "past-lives",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/past-lives/"
+      "slug": "past-lives"
     },
     {
       "title": "Hamnet",
-      "release_year": null,
+      "release_year": 2025,
       "watch_date": "2026-02-18",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": true,
       "film_url": "https://letterboxd.com/film/hamnet/",
-      "slug": "hamnet",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/hamnet/1/"
+      "slug": "hamnet"
     },
     {
       "title": "Hamnet",
-      "release_year": null,
+      "release_year": 2025,
       "watch_date": "2026-02-12",
-      "rating": null,
-      "rewatch": null,
+      "rating": 0.0,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/hamnet/",
-      "slug": "hamnet",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/hamnet/"
+      "slug": "hamnet"
     },
     {
       "title": "Scott Pilgrim vs. the World",
-      "release_year": null,
+      "release_year": 2010,
       "watch_date": "2026-02-03",
       "rating": 3.5,
-      "rewatch": null,
+      "rewatch": true,
       "film_url": "https://letterboxd.com/film/scott-pilgrim-vs-the-world/",
-      "slug": "scott-pilgrim-vs-the-world",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/scott-pilgrim-vs-the-world/1/"
+      "slug": "scott-pilgrim-vs-the-world"
     },
     {
       "title": "CMXXIV",
-      "release_year": null,
+      "release_year": 2025,
       "watch_date": "2026-02-02",
       "rating": 3.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/cmxxiv/",
-      "slug": "cmxxiv",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/cmxxiv/"
+      "slug": "cmxxiv"
     },
     {
       "title": "The Killing of a Sacred Deer",
-      "release_year": null,
+      "release_year": 2017,
       "watch_date": "2026-01-13",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": true,
       "film_url": "https://letterboxd.com/film/the-killing-of-a-sacred-deer/",
-      "slug": "the-killing-of-a-sacred-deer",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/the-killing-of-a-sacred-deer/1/"
+      "slug": "the-killing-of-a-sacred-deer"
     },
     {
       "title": "Poor Things",
-      "release_year": null,
+      "release_year": 2023,
       "watch_date": "2026-01-12",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/poor-things-2023/",
-      "slug": "poor-things-2023",
-      "viewing_url": "https://letterboxd.com/salisyphus/film/poor-things-2023/"
+      "slug": "poor-things-2023"
+    }
+  ],
+  "attempts": [
+    {
+      "url": "https://letterboxd.com/salisyphus/diary/films/for/2026/",
+      "http_status": 200,
+      "cf_ray": "a64a9a0f6e2666e5-AMS",
+      "cf_mitigated": null,
+      "content_type": "text/html;charset=utf-8",
+      "page_title": "&lrm;sali the bari lindın enjoyer’s diary &bull; Letterboxd",
+      "fetcher": "curl_cffi:chrome131",
+      "elapsed_ms": 486,
+      "body_excerpt": "<!DOCTYPE html> <html id=\"html\" lang=\"en\" class=\"context-client-unknown no-mobile no-js\"> <head> <meta charset=\"UTF-8\"> <script> (() => { try { const stored = sessionS"
+    },
+    {
+      "url": "https://letterboxd.com/salisyphus/diary/films/for/2026/page/2/",
+      "http_status": 200,
+      "cf_ray": "a64a9a1cacfb66e5-AMS",
+      "cf_mitigated": null,
+      "content_type": "text/html;charset=utf-8",
+      "page_title": "&lrm;sali the bari lindın enjoyer’s diary &bull; Letterboxd",
+      "fetcher": "curl_cffi:chrome131",
+      "elapsed_ms": 271,
+      "body_excerpt": "<!DOCTYPE html> <html id=\"html\" lang=\"en\" class=\"context-client-unknown no-mobile no-js\"> <head> <meta charset=\"UTF-8\"> <script> (() => { try { const stored = sessionS"
     }
   ],
   "coverage": {
     "source": "diary_html",
     "partial": false,
-    "diary_entries": 68,
-    "oldest_watch": "2026-01-12",
-    "newest_watch": "2026-11-27",
-    "rewatch_known": false
+    "diary_entries": 70
   },
   "stored": true,
-  "generated_at": "2026-12-01T15:02:13Z"
+  "generated_at": "2026-12-04T11:51:56Z"
 }

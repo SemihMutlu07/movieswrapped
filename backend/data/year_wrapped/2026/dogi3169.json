@@ -4,20 +4,22 @@
   "username": "dogi3169",
   "year": 2026,
   "source": "diary_html",
-  "fetch_ms": 604,
+  "fetch_ms": 852,
   "fetcher": "curl_cffi:chrome131",
   "pages": [
     {
       "page": 1,
-      "count": 9
+      "count": 9,
+      "url": "https://letterboxd.com/dogi3169/diary/films/for/2026/",
+      "elapsed_ms": 245
     }
   ],
   "page_count": 1,
   "stats": {
     "entry_count": 9,
     "unique_films": 9,
-    "rewatch_known": false,
-    "rewatch_count": null,
+    "rewatch_known": true,
+    "rewatch_count": 2,
     "rated_count": 9,
     "average_rating": 4.28,
     "busiest_month": "2026-08",
@@ -26,146 +28,147 @@
     "top_rated": [
       {
         "title": "Fighting Spirit - Mashiba vs. Kimura",
-        "release_year": null,
+        "release_year": 2003,
         "rating": 5.0,
         "watch_date": "2026-08-31",
         "film_url": "https://letterboxd.com/film/fighting-spirit-mashiba-vs-kimura/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/9UNq2kogJ0fNA6TfFJdJt0PXOwV.jpg"
       },
       {
         "title": "Recep Ivedik",
-        "release_year": null,
+        "release_year": 2008,
         "rating": 5.0,
         "watch_date": "2026-07-18",
         "film_url": "https://letterboxd.com/film/recep-ivedik/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/heKqSDyQuVzPrQIuvY5mqC3oc6M.jpg"
       },
       {
         "title": "Warrior",
-        "release_year": null,
+        "release_year": 2011,
         "rating": 5.0,
         "watch_date": "2026-06-25",
         "film_url": "https://letterboxd.com/film/warrior/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/zeGvf99lr63RcvFXa6Woyq3iPs1.jpg"
       },
       {
         "title": "Ticket",
-        "release_year": null,
+        "release_year": 2026,
         "rating": 4.5,
         "watch_date": "2026-02-06",
         "film_url": "https://letterboxd.com/film/ticket-2026/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/1tzERH50P5c2mFWtLbgixzLZS1L.jpg"
       },
       {
         "title": "Trainspotting",
-        "release_year": null,
+        "release_year": 1996,
         "rating": 4.5,
         "watch_date": "2026-08-15",
         "film_url": "https://letterboxd.com/film/trainspotting/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/1jUC02qsqS2NxBMFarbIhcQtazV.jpg"
       }
     ]
   },
   "entries": [
     {
       "title": "The Double Life of Véronique",
-      "release_year": null,
+      "release_year": 1991,
       "watch_date": "2026-09-06",
       "rating": 3.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-double-life-of-veronique/",
-      "slug": "the-double-life-of-veronique",
-      "viewing_url": "https://letterboxd.com/dogi3169/film/the-double-life-of-veronique/"
+      "slug": "the-double-life-of-veronique"
     },
     {
       "title": "Fighting Spirit - Mashiba vs. Kimura",
-      "release_year": null,
+      "release_year": 2003,
       "watch_date": "2026-08-31",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": true,
       "film_url": "https://letterboxd.com/film/fighting-spirit-mashiba-vs-kimura/",
-      "slug": "fighting-spirit-mashiba-vs-kimura",
-      "viewing_url": "https://letterboxd.com/dogi3169/film/fighting-spirit-mashiba-vs-kimura/1/"
+      "slug": "fighting-spirit-mashiba-vs-kimura"
     },
     {
       "title": "Trainspotting",
-      "release_year": null,
+      "release_year": 1996,
       "watch_date": "2026-08-15",
       "rating": 4.5,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/trainspotting/",
-      "slug": "trainspotting",
-      "viewing_url": "https://letterboxd.com/dogi3169/film/trainspotting/"
+      "slug": "trainspotting"
     },
     {
       "title": "Spider-Man: Brand New Day",
-      "release_year": null,
+      "release_year": 2026,
       "watch_date": "2026-08-11",
       "rating": 3.5,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/spider-man-brand-new-day/",
-      "slug": "spider-man-brand-new-day",
-      "viewing_url": "https://letterboxd.com/dogi3169/film/spider-man-brand-new-day/"
+      "slug": "spider-man-brand-new-day"
     },
     {
       "title": "Recep Ivedik",
-      "release_year": null,
+      "release_year": 2008,
       "watch_date": "2026-07-18",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": true,
       "film_url": "https://letterboxd.com/film/recep-ivedik/",
-      "slug": "recep-ivedik",
-      "viewing_url": "https://letterboxd.com/dogi3169/film/recep-ivedik/1/"
+      "slug": "recep-ivedik"
     },
     {
       "title": "Warrior",
-      "release_year": null,
+      "release_year": 2011,
       "watch_date": "2026-06-25",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/warrior/",
-      "slug": "warrior",
-      "viewing_url": "https://letterboxd.com/dogi3169/film/warrior/"
+      "slug": "warrior"
     },
     {
       "title": "Obsession",
-      "release_year": null,
+      "release_year": 2025,
       "watch_date": "2026-06-17",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/obsession-2025/",
-      "slug": "obsession-2025",
-      "viewing_url": "https://letterboxd.com/dogi3169/film/obsession-2025/"
+      "slug": "obsession-2025"
     },
     {
       "title": "Ticket",
-      "release_year": null,
+      "release_year": 2026,
       "watch_date": "2026-02-06",
       "rating": 4.5,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/ticket-2026/",
-      "slug": "ticket-2026",
-      "viewing_url": "https://letterboxd.com/dogi3169/film/ticket-2026/"
+      "slug": "ticket-2026"
     },
     {
       "title": "The Disappearance of Willie Bingham",
-      "release_year": null,
+      "release_year": 2015,
       "watch_date": "2026-01-27",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-disappearance-of-willie-bingham/",
-      "slug": "the-disappearance-of-willie-bingham",
-      "viewing_url": "https://letterboxd.com/dogi3169/film/the-disappearance-of-willie-bingham/"
+      "slug": "the-disappearance-of-willie-bingham"
+    }
+  ],
+  "attempts": [
+    {
+      "url": "https://letterboxd.com/dogi3169/diary/films/for/2026/",
+      "http_status": 200,
+      "cf_ray": "a64aa643497b66e5-AMS",
+      "cf_mitigated": null,
+      "content_type": "text/html;charset=utf-8",
+      "page_title": "&lrm;dogi3169’s diary &bull; Letterboxd",
+      "fetcher": "curl_cffi:chrome131",
+      "elapsed_ms": 245,
+      "body_excerpt": "<!DOCTYPE html> <html id=\"html\" lang=\"en\" class=\"context-client-unknown no-mobile no-js\"> <head> <meta charset=\"UTF-8\"> <script> (() => { try { const stored = sessionS"
     }
   ],
   "coverage": {
     "source": "diary_html",
     "partial": false,
-    "diary_entries": 9,
-    "oldest_watch": "2026-01-27",
-    "newest_watch": "2026-09-06",
-    "rewatch_known": false
+    "diary_entries": 9
   },
   "stored": true,
-  "generated_at": "2026-12-01T15:02:13Z"
+  "generated_at": "2026-12-04T12:00:14Z"
 }
