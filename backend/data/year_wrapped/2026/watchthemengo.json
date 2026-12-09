@@ -4,20 +4,22 @@
   "username": "watchthemengo",
   "year": 2026,
   "source": "diary_html",
-  "fetch_ms": 577,
+  "fetch_ms": 495,
   "fetcher": "curl_cffi:chrome131",
   "pages": [
     {
       "page": 1,
-      "count": 1
+      "count": 1,
+      "url": "https://letterboxd.com/watchthemengo/diary/films/for/2026/",
+      "elapsed_ms": 273
     }
   ],
   "page_count": 1,
   "stats": {
     "entry_count": 1,
     "unique_films": 1,
-    "rewatch_known": false,
-    "rewatch_count": null,
+    "rewatch_known": true,
+    "rewatch_count": 1,
     "rated_count": 1,
     "average_rating": 4.0,
     "busiest_month": "2026-07",
@@ -26,34 +28,43 @@
     "top_rated": [
       {
         "title": "100 METERS",
-        "release_year": null,
+        "release_year": 2025,
         "rating": 4.0,
         "watch_date": "2026-07-05",
         "film_url": "https://letterboxd.com/film/100-meters-2025/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/kQyS2UrSbkd5AF0seuTSvRqWIdh.jpg"
       }
     ]
   },
   "entries": [
     {
       "title": "100 METERS",
-      "release_year": null,
+      "release_year": 2025,
       "watch_date": "2026-07-05",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": true,
       "film_url": "https://letterboxd.com/film/100-meters-2025/",
-      "slug": "100-meters-2025",
-      "viewing_url": "https://letterboxd.com/watchthemengo/film/100-meters-2025/"
+      "slug": "100-meters-2025"
+    }
+  ],
+  "attempts": [
+    {
+      "url": "https://letterboxd.com/watchthemengo/diary/films/for/2026/",
+      "http_status": 200,
+      "cf_ray": "a64aa52b9a6c66e5-AMS",
+      "cf_mitigated": null,
+      "content_type": "text/html;charset=utf-8",
+      "page_title": "&lrm;watchthemengo’s diary &bull; Letterboxd",
+      "fetcher": "curl_cffi:chrome131",
+      "elapsed_ms": 273,
+      "body_excerpt": "<!DOCTYPE html> <html id=\"html\" lang=\"en\" class=\"context-client-unknown no-mobile no-js\"> <head> <meta charset=\"UTF-8\"> <script> (() => { try { const stored = sessionS"
     }
   ],
   "coverage": {
     "source": "diary_html",
     "partial": false,
-    "diary_entries": 1,
-    "oldest_watch": "2026-07-05",
-    "newest_watch": "2026-07-05",
-    "rewatch_known": false
+    "diary_entries": 1
   },
   "stored": true,
-  "generated_at": "2026-12-01T15:02:13Z"
+  "generated_at": "2026-12-04T11:59:29Z"
 }

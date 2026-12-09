@@ -4,77 +4,118 @@
   "username": "tostosekintos",
   "year": 2026,
   "source": "diary_html",
-  "fetch_ms": 580,
+  "fetch_ms": 1003,
   "fetcher": "curl_cffi:chrome131",
   "pages": [
     {
       "page": 1,
-      "count": 4
+      "count": 4,
+      "url": "https://letterboxd.com/tostosekintos/diary/films/for/2026/",
+      "elapsed_ms": 293
     }
   ],
   "page_count": 1,
   "stats": {
     "entry_count": 4,
     "unique_films": 4,
-    "rewatch_known": false,
-    "rewatch_count": null,
-    "rated_count": 0,
-    "average_rating": null,
+    "rewatch_known": true,
+    "rewatch_count": 0,
+    "rated_count": 4,
+    "average_rating": 0.0,
     "busiest_month": "2026-04",
     "first_watch": "2026-04-13",
     "last_watch": "2026-04-19",
-    "top_rated": []
+    "top_rated": [
+      {
+        "title": "Carol",
+        "release_year": 2015,
+        "rating": 0.0,
+        "watch_date": "2026-04-19",
+        "film_url": "https://letterboxd.com/film/carol-2015/",
+        "poster_url": "https://image.tmdb.org/t/p/w342/cJeled7EyPdur6TnCA5GYg0UVna.jpg"
+      },
+      {
+        "title": "Project Hail Mary",
+        "release_year": 2026,
+        "rating": 0.0,
+        "watch_date": "2026-04-18",
+        "film_url": "https://letterboxd.com/film/project-hail-mary/",
+        "poster_url": "https://image.tmdb.org/t/p/w342/iOb2fjXLbpJgyQXe46n1WtGCnaa.jpg"
+      },
+      {
+        "title": "Sinners",
+        "release_year": 2025,
+        "rating": 0.0,
+        "watch_date": "2026-04-13",
+        "film_url": "https://letterboxd.com/film/sinners-2025/",
+        "poster_url": "https://image.tmdb.org/t/p/w342/fWPgbnt2LSqkQ6cdQc0SZN9CpLm.jpg"
+      },
+      {
+        "title": "We Live in Time",
+        "release_year": 2024,
+        "rating": 0.0,
+        "watch_date": "2026-04-19",
+        "film_url": "https://letterboxd.com/film/we-live-in-time/",
+        "poster_url": "https://image.tmdb.org/t/p/w342/oeDNBgnlGF6rnyX1P1K8Vl2f3lW.jpg"
+      }
+    ]
   },
   "entries": [
     {
       "title": "We Live in Time",
-      "release_year": null,
+      "release_year": 2024,
       "watch_date": "2026-04-19",
-      "rating": null,
-      "rewatch": null,
+      "rating": 0.0,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/we-live-in-time/",
-      "slug": "we-live-in-time",
-      "viewing_url": "https://letterboxd.com/tostosekintos/film/we-live-in-time/"
+      "slug": "we-live-in-time"
     },
     {
       "title": "Carol",
-      "release_year": null,
+      "release_year": 2015,
       "watch_date": "2026-04-19",
-      "rating": null,
-      "rewatch": null,
+      "rating": 0.0,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/carol-2015/",
-      "slug": "carol-2015",
-      "viewing_url": "https://letterboxd.com/tostosekintos/film/carol-2015/"
+      "slug": "carol-2015"
     },
     {
       "title": "Project Hail Mary",
-      "release_year": null,
+      "release_year": 2026,
       "watch_date": "2026-04-18",
-      "rating": null,
-      "rewatch": null,
+      "rating": 0.0,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/project-hail-mary/",
-      "slug": "project-hail-mary",
-      "viewing_url": "https://letterboxd.com/tostosekintos/film/project-hail-mary/"
+      "slug": "project-hail-mary"
     },
     {
       "title": "Sinners",
-      "release_year": null,
+      "release_year": 2025,
       "watch_date": "2026-04-13",
-      "rating": null,
-      "rewatch": null,
+      "rating": 0.0,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/sinners-2025/",
-      "slug": "sinners-2025",
-      "viewing_url": "https://letterboxd.com/tostosekintos/film/sinners-2025/"
+      "slug": "sinners-2025"
+    }
+  ],
+  "attempts": [
+    {
+      "url": "https://letterboxd.com/tostosekintos/diary/films/for/2026/",
+      "http_status": 200,
+      "cf_ray": "a64a97b04a2366e5-AMS",
+      "cf_mitigated": null,
+      "content_type": "text/html;charset=utf-8",
+      "page_title": "&lrm;tostosekintos’s diary &bull; Letterboxd",
+      "fetcher": "curl_cffi:chrome131",
+      "elapsed_ms": 293,
+      "body_excerpt": "<!DOCTYPE html> <html id=\"html\" lang=\"en\" class=\"context-client-unknown no-mobile no-js\"> <head> <meta charset=\"UTF-8\"> <script> (() => { try { const stored = sessionS"
     }
   ],
   "coverage": {
     "source": "diary_html",
     "partial": false,
-    "diary_entries": 4,
-    "oldest_watch": "2026-04-13",
-    "newest_watch": "2026-04-19",
-    "rewatch_known": false
+    "diary_entries": 4
   },
   "stored": true,
-  "generated_at": "2026-12-01T15:02:13Z"
+  "generated_at": "2026-12-04T11:50:17Z"
 }

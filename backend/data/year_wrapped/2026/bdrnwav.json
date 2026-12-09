@@ -1,10 +1,10 @@
 {
   "ok": true,
-  "cached": false,
+  "cached": true,
   "username": "bdrnwav",
   "year": 2026,
   "source": "diary_html",
-  "fetch_ms": 726,
+  "fetch_ms": 0,
   "fetcher": "curl_cffi:chrome131",
   "pages": [
     {
@@ -30,7 +30,7 @@
         "rating": 5.0,
         "watch_date": "2026-03-15",
         "film_url": "https://letterboxd.com/film/10-things-i-hate-about-you/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/ujERk3aKABXU3NDXOAxEQYTHe9A.jpg"
       },
       {
         "title": "Spider-Man: Brand New Day",
@@ -38,7 +38,7 @@
         "rating": 4.5,
         "watch_date": "2026-08-10",
         "film_url": "https://letterboxd.com/film/spider-man-brand-new-day/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg"
       },
       {
         "title": "Avatar: Fire and Ash",
@@ -46,7 +46,7 @@
         "rating": 4.0,
         "watch_date": "2026-01-02",
         "film_url": "https://letterboxd.com/film/avatar-fire-and-ash/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/bRBeSHfGHwkEpImlhxPmOcUsaeg.jpg"
       },
       {
         "title": "Booksmart",
@@ -54,7 +54,7 @@
         "rating": 4.0,
         "watch_date": "2026-03-01",
         "film_url": "https://letterboxd.com/film/booksmart/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/2aSxRDmisJP90H3S0aocyuQIe4z.jpg"
       },
       {
         "title": "Creep 2",
@@ -62,7 +62,7 @@
         "rating": 4.0,
         "watch_date": "2026-07-30",
         "film_url": "https://letterboxd.com/film/creep-2/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/a0m7WciFnBqpcyH1Yi8i4tdvk0k.jpg"
       }
     ]
   },
@@ -347,5 +347,5 @@
     "rewatch_known": false
   },
   "stored": true,
-  "generated_at": "2026-12-01T15:02:13Z"
+  "generated_at": "2026-12-04T08:20:42Z"
 }

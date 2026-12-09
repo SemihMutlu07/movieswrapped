@@ -4,168 +4,171 @@
   "username": "berkekw",
   "year": 2026,
   "source": "diary_html",
-  "fetch_ms": 564,
+  "fetch_ms": 1302,
   "fetcher": "curl_cffi:chrome131",
   "pages": [
     {
       "page": 1,
-      "count": 9
+      "count": 9,
+      "url": "https://letterboxd.com/berkekw/diary/films/for/2026/",
+      "elapsed_ms": 273
     }
   ],
   "page_count": 1,
   "stats": {
     "entry_count": 9,
     "unique_films": 9,
-    "rewatch_known": false,
-    "rewatch_count": null,
+    "rewatch_known": true,
+    "rewatch_count": 0,
     "rated_count": 9,
-    "average_rating": 3.61,
+    "average_rating": 4.17,
     "busiest_month": "2026-09",
     "first_watch": "2026-01-07",
     "last_watch": "2026-10-17",
     "top_rated": [
       {
+        "title": "Ring",
+        "release_year": 1998,
+        "rating": 5.0,
+        "watch_date": "2026-05-30",
+        "film_url": "https://letterboxd.com/film/ring-1998/",
+        "poster_url": "https://image.tmdb.org/t/p/w342/1YINof6kN5yRdePEbcU5360ejoq.jpg"
+      },
+      {
         "title": "Se7en",
-        "release_year": null,
+        "release_year": 1995,
         "rating": 5.0,
         "watch_date": "2026-10-07",
         "film_url": "https://letterboxd.com/film/se7en/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/191nKfP0ehp3uIvWqgPbFmI4lv9.jpg"
       },
       {
         "title": "The Prestige",
-        "release_year": null,
+        "release_year": 2006,
         "rating": 5.0,
         "watch_date": "2026-09-13",
         "film_url": "https://letterboxd.com/film/the-prestige/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/Ag2B2KHKQPukjH7WutmgnnSNurZ.jpg"
+      },
+      {
+        "title": "Uncut Gems",
+        "release_year": 2019,
+        "rating": 5.0,
+        "watch_date": "2026-01-07",
+        "film_url": "https://letterboxd.com/film/uncut-gems/",
+        "poster_url": "https://image.tmdb.org/t/p/w342/6XN1vxHc7kUSqNWtaQKN45J5x2v.jpg"
       },
       {
         "title": "A.I. Artificial Intelligence",
-        "release_year": null,
+        "release_year": 2001,
         "rating": 4.0,
         "watch_date": "2026-09-27",
         "film_url": "https://letterboxd.com/film/ai-artificial-intelligence/",
-        "poster_url": null
-      },
-      {
-        "title": "Borat: Cultural Learnings of America for Make Benefit Glorious Nation of Kazakhstan",
-        "release_year": null,
-        "rating": 4.0,
-        "watch_date": "2026-10-17",
-        "film_url": "https://letterboxd.com/film/borat-cultural-learnings-of-america-for-make-benefit-glorious-nation-of-kazakhstan/",
-        "poster_url": null
-      },
-      {
-        "title": "Spider-Man: Brand New Day",
-        "release_year": null,
-        "rating": 3.5,
-        "watch_date": "2026-08-04",
-        "film_url": "https://letterboxd.com/film/spider-man-brand-new-day/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/wnUAcUrMRGPPZUDroLeZhSjLkuu.jpg"
       }
     ]
   },
   "entries": [
     {
       "title": "Borat: Cultural Learnings of America for Make Benefit Glorious Nation of Kazakhstan",
-      "release_year": null,
+      "release_year": 2006,
       "watch_date": "2026-10-17",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/borat-cultural-learnings-of-america-for-make-benefit-glorious-nation-of-kazakhstan/",
-      "slug": "borat-cultural-learnings-of-america-for-make-benefit-glorious-nation-of-kazakhstan",
-      "viewing_url": "https://letterboxd.com/berkekw/film/borat-cultural-learnings-of-america-for-make-benefit-glorious-nation-of-kazakhstan/"
+      "slug": "borat-cultural-learnings-of-america-for-make-benefit-glorious-nation-of-kazakhstan"
     },
     {
       "title": "District 9",
-      "release_year": null,
+      "release_year": 2009,
       "watch_date": "2026-10-14",
       "rating": 3.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/district-9/",
-      "slug": "district-9",
-      "viewing_url": "https://letterboxd.com/berkekw/film/district-9/"
+      "slug": "district-9"
     },
     {
       "title": "Se7en",
-      "release_year": null,
+      "release_year": 1995,
       "watch_date": "2026-10-07",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/se7en/",
-      "slug": "se7en",
-      "viewing_url": "https://letterboxd.com/berkekw/film/se7en/"
+      "slug": "se7en"
     },
     {
       "title": "A.I. Artificial Intelligence",
-      "release_year": null,
+      "release_year": 2001,
       "watch_date": "2026-09-27",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/ai-artificial-intelligence/",
-      "slug": "ai-artificial-intelligence",
-      "viewing_url": "https://letterboxd.com/berkekw/film/ai-artificial-intelligence/"
+      "slug": "ai-artificial-intelligence"
     },
     {
       "title": "John Q",
-      "release_year": null,
+      "release_year": 2002,
       "watch_date": "2026-09-20",
       "rating": 3.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/john-q/",
-      "slug": "john-q",
-      "viewing_url": "https://letterboxd.com/berkekw/film/john-q/"
+      "slug": "john-q"
     },
     {
       "title": "The Prestige",
-      "release_year": null,
+      "release_year": 2006,
       "watch_date": "2026-09-13",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-prestige/",
-      "slug": "the-prestige",
-      "viewing_url": "https://letterboxd.com/berkekw/film/the-prestige/"
+      "slug": "the-prestige"
     },
     {
       "title": "Spider-Man: Brand New Day",
-      "release_year": null,
+      "release_year": 2026,
       "watch_date": "2026-08-04",
       "rating": 3.5,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/spider-man-brand-new-day/",
-      "slug": "spider-man-brand-new-day",
-      "viewing_url": "https://letterboxd.com/berkekw/film/spider-man-brand-new-day/"
+      "slug": "spider-man-brand-new-day"
     },
     {
       "title": "Ring",
-      "release_year": null,
+      "release_year": 1998,
       "watch_date": "2026-05-30",
-      "rating": 2.5,
-      "rewatch": null,
+      "rating": 5.0,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/ring-1998/",
-      "slug": "ring-1998",
-      "viewing_url": "https://letterboxd.com/berkekw/film/ring-1998/"
+      "slug": "ring-1998"
     },
     {
       "title": "Uncut Gems",
-      "release_year": null,
+      "release_year": 2019,
       "watch_date": "2026-01-07",
-      "rating": 2.5,
-      "rewatch": null,
+      "rating": 5.0,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/uncut-gems/",
-      "slug": "uncut-gems",
-      "viewing_url": "https://letterboxd.com/berkekw/film/uncut-gems/"
+      "slug": "uncut-gems"
+    }
+  ],
+  "attempts": [
+    {
+      "url": "https://letterboxd.com/berkekw/diary/films/for/2026/",
+      "http_status": 200,
+      "cf_ray": "a64a9a760eaf66e5-AMS",
+      "cf_mitigated": null,
+      "content_type": "text/html;charset=utf-8",
+      "page_title": "&lrm;berkekw’s diary &bull; Letterboxd",
+      "fetcher": "curl_cffi:chrome131",
+      "elapsed_ms": 273,
+      "body_excerpt": "<!DOCTYPE html> <html id=\"html\" lang=\"en\" class=\"context-client-unknown no-mobile no-js\"> <head> <meta charset=\"UTF-8\"> <script> (() => { try { const stored = sessionS"
     }
   ],
   "coverage": {
     "source": "diary_html",
     "partial": false,
-    "diary_entries": 9,
-    "oldest_watch": "2026-01-07",
-    "newest_watch": "2026-10-17",
-    "rewatch_known": false
+    "diary_entries": 9
   },
   "stored": true,
-  "generated_at": "2026-12-01T15:02:13Z"
+  "generated_at": "2026-12-04T11:52:11Z"
 }

@@ -4,168 +4,171 @@
   "username": "cakiluvr",
   "year": 2026,
   "source": "diary_html",
-  "fetch_ms": 596,
+  "fetch_ms": 911,
   "fetcher": "curl_cffi:chrome131",
   "pages": [
     {
       "page": 1,
-      "count": 9
+      "count": 9,
+      "url": "https://letterboxd.com/cakiluvr/diary/films/for/2026/",
+      "elapsed_ms": 418
     }
   ],
   "page_count": 1,
   "stats": {
     "entry_count": 9,
     "unique_films": 9,
-    "rewatch_known": false,
-    "rewatch_count": null,
+    "rewatch_known": true,
+    "rewatch_count": 3,
     "rated_count": 9,
-    "average_rating": 3.44,
+    "average_rating": 4.28,
     "busiest_month": "2026-04",
     "first_watch": "2026-02-18",
     "last_watch": "2026-11-19",
     "top_rated": [
       {
         "title": "Project Hail Mary",
-        "release_year": null,
+        "release_year": 2026,
         "rating": 5.0,
         "watch_date": "2026-04-15",
         "film_url": "https://letterboxd.com/film/project-hail-mary/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/iOb2fjXLbpJgyQXe46n1WtGCnaa.jpg"
+      },
+      {
+        "title": "Spider-Man: Brand New Day",
+        "release_year": 2026,
+        "rating": 5.0,
+        "watch_date": "2026-08-07",
+        "film_url": "https://letterboxd.com/film/spider-man-brand-new-day/",
+        "poster_url": "https://image.tmdb.org/t/p/w342/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg"
+      },
+      {
+        "title": "The Super Mario Galaxy Movie",
+        "release_year": 2026,
+        "rating": 5.0,
+        "watch_date": "2026-04-22",
+        "film_url": "https://letterboxd.com/film/the-super-mario-galaxy-movie/",
+        "poster_url": "https://image.tmdb.org/t/p/w342/eJGWx219ZcEMVQJhAgMiqo8tYY.jpg"
       },
       {
         "title": "Twilight",
-        "release_year": null,
+        "release_year": 2008,
         "rating": 5.0,
         "watch_date": "2026-11-19",
         "film_url": "https://letterboxd.com/film/twilight-2008/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/3Gkb6jm6962ADUPaCBqzz9CTbn9.jpg"
       },
       {
-        "title": "Camp Rock",
-        "release_year": null,
-        "rating": 4.0,
-        "watch_date": "2026-11-15",
-        "film_url": "https://letterboxd.com/film/camp-rock/",
-        "poster_url": null
-      },
-      {
-        "title": "La La Land",
-        "release_year": null,
-        "rating": 3.5,
-        "watch_date": "2026-03-03",
-        "film_url": "https://letterboxd.com/film/la-la-land/",
-        "poster_url": null
-      },
-      {
-        "title": "Obsession",
-        "release_year": null,
-        "rating": 3.0,
-        "watch_date": "2026-06-17",
-        "film_url": "https://letterboxd.com/film/obsession-2025/",
-        "poster_url": null
+        "title": "Wuthering Heights",
+        "release_year": 2026,
+        "rating": 5.0,
+        "watch_date": "2026-02-18",
+        "film_url": "https://letterboxd.com/film/wuthering-heights-2026/",
+        "poster_url": "https://image.tmdb.org/t/p/w342/3YBce6dTh1D5oCMITXk2S5QhPt.jpg"
       }
     ]
   },
   "entries": [
     {
       "title": "Twilight",
-      "release_year": null,
+      "release_year": 2008,
       "watch_date": "2026-11-19",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": true,
       "film_url": "https://letterboxd.com/film/twilight-2008/",
-      "slug": "twilight-2008",
-      "viewing_url": "https://letterboxd.com/cakiluvr/film/twilight-2008/1/"
+      "slug": "twilight-2008"
     },
     {
       "title": "Camp Rock",
-      "release_year": null,
+      "release_year": 2008,
       "watch_date": "2026-11-15",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": true,
       "film_url": "https://letterboxd.com/film/camp-rock/",
-      "slug": "camp-rock",
-      "viewing_url": "https://letterboxd.com/cakiluvr/film/camp-rock/2/"
+      "slug": "camp-rock"
     },
     {
       "title": "Spider-Man: Brand New Day",
-      "release_year": null,
+      "release_year": 2026,
       "watch_date": "2026-08-07",
-      "rating": 2.5,
-      "rewatch": null,
+      "rating": 5.0,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/spider-man-brand-new-day/",
-      "slug": "spider-man-brand-new-day",
-      "viewing_url": "https://letterboxd.com/cakiluvr/film/spider-man-brand-new-day/"
+      "slug": "spider-man-brand-new-day"
     },
     {
       "title": "Obsession",
-      "release_year": null,
+      "release_year": 2025,
       "watch_date": "2026-06-17",
       "rating": 3.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/obsession-2025/",
-      "slug": "obsession-2025",
-      "viewing_url": "https://letterboxd.com/cakiluvr/film/obsession-2025/"
+      "slug": "obsession-2025"
     },
     {
       "title": "The Drama",
-      "release_year": null,
+      "release_year": 2026,
       "watch_date": "2026-04-29",
       "rating": 3.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-drama/",
-      "slug": "the-drama",
-      "viewing_url": "https://letterboxd.com/cakiluvr/film/the-drama/"
+      "slug": "the-drama"
     },
     {
       "title": "The Super Mario Galaxy Movie",
-      "release_year": null,
+      "release_year": 2026,
       "watch_date": "2026-04-22",
-      "rating": 2.5,
-      "rewatch": null,
+      "rating": 5.0,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-super-mario-galaxy-movie/",
-      "slug": "the-super-mario-galaxy-movie",
-      "viewing_url": "https://letterboxd.com/cakiluvr/film/the-super-mario-galaxy-movie/"
+      "slug": "the-super-mario-galaxy-movie"
     },
     {
       "title": "Project Hail Mary",
-      "release_year": null,
+      "release_year": 2026,
       "watch_date": "2026-04-15",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/project-hail-mary/",
-      "slug": "project-hail-mary",
-      "viewing_url": "https://letterboxd.com/cakiluvr/film/project-hail-mary/"
+      "slug": "project-hail-mary"
     },
     {
       "title": "La La Land",
-      "release_year": null,
+      "release_year": 2016,
       "watch_date": "2026-03-03",
       "rating": 3.5,
-      "rewatch": null,
+      "rewatch": true,
       "film_url": "https://letterboxd.com/film/la-la-land/",
-      "slug": "la-la-land",
-      "viewing_url": "https://letterboxd.com/cakiluvr/film/la-la-land/2/"
+      "slug": "la-la-land"
     },
     {
       "title": "Wuthering Heights",
-      "release_year": null,
+      "release_year": 2026,
       "watch_date": "2026-02-18",
-      "rating": 2.5,
-      "rewatch": null,
+      "rating": 5.0,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/wuthering-heights-2026/",
-      "slug": "wuthering-heights-2026",
-      "viewing_url": "https://letterboxd.com/cakiluvr/film/wuthering-heights-2026/"
+      "slug": "wuthering-heights-2026"
+    }
+  ],
+  "attempts": [
+    {
+      "url": "https://letterboxd.com/cakiluvr/diary/films/for/2026/",
+      "http_status": 200,
+      "cf_ray": "a64aa0332f6966e5-AMS",
+      "cf_mitigated": null,
+      "content_type": "text/html;charset=utf-8",
+      "page_title": "&lrm;apy !!!’s diary &bull; Letterboxd",
+      "fetcher": "curl_cffi:chrome131",
+      "elapsed_ms": 418,
+      "body_excerpt": "<!DOCTYPE html> <html id=\"html\" lang=\"en\" class=\"context-client-unknown no-mobile no-js\"> <head> <meta charset=\"UTF-8\"> <script> (() => { try { const stored = sessionS"
     }
   ],
   "coverage": {
     "source": "diary_html",
     "partial": false,
-    "diary_entries": 9,
-    "oldest_watch": "2026-02-18",
-    "newest_watch": "2026-11-19",
-    "rewatch_known": false
+    "diary_entries": 9
   },
   "stored": true,
-  "generated_at": "2026-12-01T15:02:13Z"
+  "generated_at": "2026-12-04T11:56:05Z"
 }

@@ -4,20 +4,22 @@
   "username": "centauri1a",
   "year": 2026,
   "source": "diary_html",
-  "fetch_ms": 677,
+  "fetch_ms": 296,
   "fetcher": "curl_cffi:chrome131",
   "pages": [
     {
       "page": 1,
-      "count": 1
+      "count": 1,
+      "url": "https://letterboxd.com/centauri1a/diary/films/for/2026/",
+      "elapsed_ms": 260
     }
   ],
   "page_count": 1,
   "stats": {
     "entry_count": 1,
     "unique_films": 1,
-    "rewatch_known": false,
-    "rewatch_count": null,
+    "rewatch_known": true,
+    "rewatch_count": 0,
     "rated_count": 1,
     "average_rating": 5.0,
     "busiest_month": "2026-03",
@@ -26,34 +28,43 @@
     "top_rated": [
       {
         "title": "Esirgenenler",
-        "release_year": null,
+        "release_year": 2026,
         "rating": 5.0,
         "watch_date": "2026-03-29",
         "film_url": "https://letterboxd.com/film/esirgenenler/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/atpGUmM9PHzh8E1KC4a7coKFAfB.jpg"
       }
     ]
   },
   "entries": [
     {
       "title": "Esirgenenler",
-      "release_year": null,
+      "release_year": 2026,
       "watch_date": "2026-03-29",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/esirgenenler/",
-      "slug": "esirgenenler",
-      "viewing_url": "https://letterboxd.com/centauri1a/film/esirgenenler/"
+      "slug": "esirgenenler"
+    }
+  ],
+  "attempts": [
+    {
+      "url": "https://letterboxd.com/centauri1a/diary/films/for/2026/",
+      "http_status": 200,
+      "cf_ray": "a64a9a042a7f66e5-AMS",
+      "cf_mitigated": null,
+      "content_type": "text/html;charset=utf-8",
+      "page_title": "&lrm;Ahmet Karataş’s diary &bull; Letterboxd",
+      "fetcher": "curl_cffi:chrome131",
+      "elapsed_ms": 260,
+      "body_excerpt": "<!DOCTYPE html> <html id=\"html\" lang=\"en\" class=\"context-client-unknown no-mobile no-js\"> <head> <meta charset=\"UTF-8\"> <script> (() => { try { const stored = sessionS"
     }
   ],
   "coverage": {
     "source": "diary_html",
     "partial": false,
-    "diary_entries": 1,
-    "oldest_watch": "2026-03-29",
-    "newest_watch": "2026-03-29",
-    "rewatch_known": false
+    "diary_entries": 1
   },
   "stored": true,
-  "generated_at": "2026-12-01T15:02:13Z"
+  "generated_at": "2026-12-04T11:51:51Z"
 }

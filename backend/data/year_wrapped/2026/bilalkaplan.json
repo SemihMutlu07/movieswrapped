@@ -4,398 +4,378 @@
   "username": "bilalkaplan",
   "year": 2026,
   "source": "diary_html",
-  "fetch_ms": 772,
+  "fetch_ms": 870,
   "fetcher": "curl_cffi:chrome131",
   "pages": [
     {
       "page": 1,
-      "count": 32
+      "count": 32,
+      "url": "https://letterboxd.com/bilalkaplan/diary/films/for/2026/",
+      "elapsed_ms": 431
     }
   ],
   "page_count": 1,
   "stats": {
     "entry_count": 32,
     "unique_films": 31,
-    "rewatch_known": false,
-    "rewatch_count": null,
+    "rewatch_known": true,
+    "rewatch_count": 3,
     "rated_count": 32,
-    "average_rating": 4.56,
+    "average_rating": 4.58,
     "busiest_month": "2026-08",
     "first_watch": "2026-01-01",
     "last_watch": "2026-11-29",
     "top_rated": [
       {
         "title": "A Man and a Woman",
-        "release_year": null,
+        "release_year": 1966,
         "rating": 5.0,
         "watch_date": "2026-11-01",
         "film_url": "https://letterboxd.com/film/a-man-and-a-woman/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/boDZQiubhyhksN8fcgM4sXZ2btW.jpg"
       },
       {
         "title": "Apocalypse Now",
-        "release_year": null,
+        "release_year": 1979,
         "rating": 5.0,
         "watch_date": "2026-02-16",
         "film_url": "https://letterboxd.com/film/apocalypse-now/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/gQB8Y5RCMkv2zwzFHbUJX3kAhvA.jpg"
       },
       {
         "title": "Autumn",
-        "release_year": null,
+        "release_year": 2008,
         "rating": 5.0,
         "watch_date": "2026-01-01",
         "film_url": "https://letterboxd.com/film/autumn/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/qR9eLd7Yi7A6gDzdxuQHNiQAeRF.jpg"
       },
       {
         "title": "Barry Lyndon",
-        "release_year": null,
+        "release_year": 1975,
         "rating": 5.0,
         "watch_date": "2026-08-15",
         "film_url": "https://letterboxd.com/film/barry-lyndon/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/gZFoY1aL5x7AlfCbLPp3ysAmHt6.jpg"
       },
       {
         "title": "Dead Man",
-        "release_year": null,
+        "release_year": 1995,
         "rating": 5.0,
         "watch_date": "2026-09-03",
         "film_url": "https://letterboxd.com/film/dead-man/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/jX3wGBVoYoAY3IixBpwYk1fjT4z.jpg"
       }
     ]
   },
   "entries": [
     {
       "title": "The Lighthouse",
-      "release_year": null,
+      "release_year": 2019,
       "watch_date": "2026-11-29",
       "rating": 3.5,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-lighthouse-2019/",
-      "slug": "the-lighthouse-2019",
-      "viewing_url": "https://letterboxd.com/bilalkaplan/film/the-lighthouse-2019/"
+      "slug": "the-lighthouse-2019"
     },
     {
       "title": "The Shining",
-      "release_year": null,
+      "release_year": 1980,
       "watch_date": "2026-11-29",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-shining/",
-      "slug": "the-shining",
-      "viewing_url": "https://letterboxd.com/bilalkaplan/film/the-shining/"
+      "slug": "the-shining"
     },
     {
       "title": "The Hateful Eight",
-      "release_year": null,
+      "release_year": 2015,
       "watch_date": "2026-11-28",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": true,
       "film_url": "https://letterboxd.com/film/the-hateful-eight/",
-      "slug": "the-hateful-eight",
-      "viewing_url": "https://letterboxd.com/bilalkaplan/film/the-hateful-eight/1/"
+      "slug": "the-hateful-eight"
     },
     {
       "title": "GoodFellas",
-      "release_year": null,
+      "release_year": 1990,
       "watch_date": "2026-11-28",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": true,
       "film_url": "https://letterboxd.com/film/goodfellas/",
-      "slug": "goodfellas",
-      "viewing_url": "https://letterboxd.com/bilalkaplan/film/goodfellas/"
+      "slug": "goodfellas"
     },
     {
       "title": "Just Like Heaven",
-      "release_year": null,
+      "release_year": 2005,
       "watch_date": "2026-11-05",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/just-like-heaven/",
-      "slug": "just-like-heaven",
-      "viewing_url": "https://letterboxd.com/bilalkaplan/film/just-like-heaven/"
+      "slug": "just-like-heaven"
     },
     {
       "title": "A Man and a Woman",
-      "release_year": null,
+      "release_year": 1966,
       "watch_date": "2026-11-01",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/a-man-and-a-woman/",
-      "slug": "a-man-and-a-woman",
-      "viewing_url": "https://letterboxd.com/bilalkaplan/film/a-man-and-a-woman/"
+      "slug": "a-man-and-a-woman"
     },
     {
       "title": "The Many Saints of Newark",
-      "release_year": null,
+      "release_year": 2021,
       "watch_date": "2026-09-04",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-many-saints-of-newark/",
-      "slug": "the-many-saints-of-newark",
-      "viewing_url": "https://letterboxd.com/bilalkaplan/film/the-many-saints-of-newark/"
+      "slug": "the-many-saints-of-newark"
     },
     {
       "title": "Dead Man",
-      "release_year": null,
+      "release_year": 1995,
       "watch_date": "2026-09-03",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/dead-man/",
-      "slug": "dead-man",
-      "viewing_url": "https://letterboxd.com/bilalkaplan/film/dead-man/"
+      "slug": "dead-man"
     },
     {
       "title": "Nick of Time",
-      "release_year": null,
+      "release_year": 1995,
       "watch_date": "2026-08-29",
       "rating": 3.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/nick-of-time/",
-      "slug": "nick-of-time",
-      "viewing_url": "https://letterboxd.com/bilalkaplan/film/nick-of-time/"
+      "slug": "nick-of-time"
     },
     {
       "title": "While You Were Sleeping",
-      "release_year": null,
+      "release_year": 1995,
       "watch_date": "2026-08-29",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/while-you-were-sleeping/",
-      "slug": "while-you-were-sleeping",
-      "viewing_url": "https://letterboxd.com/bilalkaplan/film/while-you-were-sleeping/"
+      "slug": "while-you-were-sleeping"
     },
     {
       "title": "What's Eating Gilbert Grape",
-      "release_year": null,
+      "release_year": 1993,
       "watch_date": "2026-08-22",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/whats-eating-gilbert-grape/",
-      "slug": "whats-eating-gilbert-grape",
-      "viewing_url": "https://letterboxd.com/bilalkaplan/film/whats-eating-gilbert-grape/"
+      "slug": "whats-eating-gilbert-grape"
     },
     {
       "title": "Perfect Sense",
-      "release_year": null,
+      "release_year": 2011,
       "watch_date": "2026-08-21",
       "rating": 3.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/perfect-sense/",
-      "slug": "perfect-sense",
-      "viewing_url": "https://letterboxd.com/bilalkaplan/film/perfect-sense/"
+      "slug": "perfect-sense"
     },
     {
       "title": "The Pallbearer",
-      "release_year": null,
+      "release_year": 1996,
       "watch_date": "2026-08-17",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-pallbearer/",
-      "slug": "the-pallbearer",
-      "viewing_url": "https://letterboxd.com/bilalkaplan/film/the-pallbearer/"
+      "slug": "the-pallbearer"
     },
     {
       "title": "Barry Lyndon",
-      "release_year": null,
+      "release_year": 1975,
       "watch_date": "2026-08-15",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/barry-lyndon/",
-      "slug": "barry-lyndon",
-      "viewing_url": "https://letterboxd.com/bilalkaplan/film/barry-lyndon/"
+      "slug": "barry-lyndon"
     },
     {
       "title": "Winter Light",
-      "release_year": null,
+      "release_year": 1963,
       "watch_date": "2026-08-13",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/winter-light/",
-      "slug": "winter-light",
-      "viewing_url": "https://letterboxd.com/bilalkaplan/film/winter-light/"
+      "slug": "winter-light"
     },
     {
       "title": "Proof",
-      "release_year": null,
+      "release_year": 2005,
       "watch_date": "2026-08-09",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/proof-2005/",
-      "slug": "proof-2005",
-      "viewing_url": "https://letterboxd.com/bilalkaplan/film/proof-2005/"
+      "slug": "proof-2005"
     },
     {
       "title": "The Border",
-      "release_year": null,
+      "release_year": 1982,
       "watch_date": "2026-08-09",
       "rating": 3.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-border/",
-      "slug": "the-border",
-      "viewing_url": "https://letterboxd.com/bilalkaplan/film/the-border/"
+      "slug": "the-border"
     },
     {
       "title": "Reprise",
-      "release_year": null,
+      "release_year": 2006,
       "watch_date": "2026-08-04",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/reprise/",
-      "slug": "reprise",
-      "viewing_url": "https://letterboxd.com/bilalkaplan/film/reprise/"
+      "slug": "reprise"
     },
     {
       "title": "The Odyssey",
-      "release_year": null,
+      "release_year": 2026,
       "watch_date": "2026-07-26",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
-      "slug": "the-odyssey-2026",
-      "viewing_url": "https://letterboxd.com/bilalkaplan/film/the-odyssey-2026/"
+      "slug": "the-odyssey-2026"
     },
     {
       "title": "Through a Glass Darkly",
-      "release_year": null,
+      "release_year": 1961,
       "watch_date": "2026-07-18",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/through-a-glass-darkly/",
-      "slug": "through-a-glass-darkly",
-      "viewing_url": "https://letterboxd.com/bilalkaplan/film/through-a-glass-darkly/"
+      "slug": "through-a-glass-darkly"
     },
     {
       "title": "A Nos Amours",
-      "release_year": null,
+      "release_year": 1983,
       "watch_date": "2026-07-15",
-      "rating": 0.5,
-      "rewatch": null,
+      "rating": 1.0,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/a-nos-amours/",
-      "slug": "a-nos-amours",
-      "viewing_url": "https://letterboxd.com/bilalkaplan/film/a-nos-amours/"
+      "slug": "a-nos-amours"
     },
     {
       "title": "I-94",
-      "release_year": null,
+      "release_year": 1974,
       "watch_date": "2026-07-05",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/i-94/",
-      "slug": "i-94",
-      "viewing_url": "https://letterboxd.com/bilalkaplan/film/i-94/"
+      "slug": "i-94"
     },
     {
       "title": "One Day",
-      "release_year": null,
+      "release_year": 2011,
       "watch_date": "2026-07-03",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/one-day-2011/",
-      "slug": "one-day-2011",
-      "viewing_url": "https://letterboxd.com/bilalkaplan/film/one-day-2011/"
+      "slug": "one-day-2011"
     },
     {
       "title": "White Palace",
-      "release_year": null,
+      "release_year": 1990,
       "watch_date": "2026-06-19",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/white-palace/",
-      "slug": "white-palace",
-      "viewing_url": "https://letterboxd.com/bilalkaplan/film/white-palace/"
+      "slug": "white-palace"
     },
     {
       "title": "Ticket",
-      "release_year": null,
+      "release_year": 2026,
       "watch_date": "2026-04-22",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/ticket-2026/",
-      "slug": "ticket-2026",
-      "viewing_url": "https://letterboxd.com/bilalkaplan/film/ticket-2026/"
+      "slug": "ticket-2026"
     },
     {
       "title": "Velvet Gods",
-      "release_year": null,
+      "release_year": 2026,
       "watch_date": "2026-04-12",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/velvet-gods/",
-      "slug": "velvet-gods",
-      "viewing_url": "https://letterboxd.com/bilalkaplan/film/velvet-gods/"
+      "slug": "velvet-gods"
     },
     {
       "title": "Esirgenenler",
-      "release_year": null,
+      "release_year": 2026,
       "watch_date": "2026-04-04",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": true,
       "film_url": "https://letterboxd.com/film/esirgenenler/",
-      "slug": "esirgenenler",
-      "viewing_url": "https://letterboxd.com/bilalkaplan/film/esirgenenler/1/"
+      "slug": "esirgenenler"
     },
     {
       "title": "Esirgenenler",
-      "release_year": null,
+      "release_year": 2026,
       "watch_date": "2026-03-27",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/esirgenenler/",
-      "slug": "esirgenenler",
-      "viewing_url": "https://letterboxd.com/bilalkaplan/film/esirgenenler/"
+      "slug": "esirgenenler"
     },
     {
       "title": "Wild at Heart",
-      "release_year": null,
+      "release_year": 1990,
       "watch_date": "2026-02-20",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/wild-at-heart/",
-      "slug": "wild-at-heart",
-      "viewing_url": "https://letterboxd.com/bilalkaplan/film/wild-at-heart/"
+      "slug": "wild-at-heart"
     },
     {
       "title": "Apocalypse Now",
-      "release_year": null,
+      "release_year": 1979,
       "watch_date": "2026-02-16",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/apocalypse-now/",
-      "slug": "apocalypse-now",
-      "viewing_url": "https://letterboxd.com/bilalkaplan/film/apocalypse-now/"
+      "slug": "apocalypse-now"
     },
     {
       "title": "Delibal",
-      "release_year": null,
+      "release_year": 2015,
       "watch_date": "2026-01-09",
       "rating": 3.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/delibal/",
-      "slug": "delibal",
-      "viewing_url": "https://letterboxd.com/bilalkaplan/film/delibal/"
+      "slug": "delibal"
     },
     {
       "title": "Autumn",
-      "release_year": null,
+      "release_year": 2008,
       "watch_date": "2026-01-01",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/autumn/",
-      "slug": "autumn",
-      "viewing_url": "https://letterboxd.com/bilalkaplan/film/autumn/"
+      "slug": "autumn"
+    }
+  ],
+  "attempts": [
+    {
+      "url": "https://letterboxd.com/bilalkaplan/diary/films/for/2026/",
+      "http_status": 200,
+      "cf_ray": "a64a99479fce66e5-AMS",
+      "cf_mitigated": null,
+      "content_type": "text/html;charset=utf-8",
+      "page_title": "&lrm;bilalkaplan’s diary &bull; Letterboxd",
+      "fetcher": "curl_cffi:chrome131",
+      "elapsed_ms": 431,
+      "body_excerpt": "<!DOCTYPE html> <html id=\"html\" lang=\"en\" class=\"context-client-unknown no-mobile no-js\"> <head> <meta charset=\"UTF-8\"> <script> (() => { try { const stored = sessionS"
     }
   ],
   "coverage": {
     "source": "diary_html",
     "partial": false,
-    "diary_entries": 32,
-    "oldest_watch": "2026-01-01",
-    "newest_watch": "2026-11-29",
-    "rewatch_known": false
+    "diary_entries": 32
   },
   "stored": true,
-  "generated_at": "2026-12-01T15:02:13Z"
+  "generated_at": "2026-12-04T11:51:22Z"
 }

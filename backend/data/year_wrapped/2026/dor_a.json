@@ -4,318 +4,306 @@
   "username": "dor_a",
   "year": 2026,
   "source": "diary_html",
-  "fetch_ms": 823,
+  "fetch_ms": 1363,
   "fetcher": "curl_cffi:chrome131",
   "pages": [
     {
       "page": 1,
-      "count": 24
+      "count": 24,
+      "url": "https://letterboxd.com/dor_a/diary/films/for/2026/",
+      "elapsed_ms": 319
     }
   ],
   "page_count": 1,
   "stats": {
     "entry_count": 24,
     "unique_films": 24,
-    "rewatch_known": false,
-    "rewatch_count": null,
-    "rated_count": 15,
-    "average_rating": 3.67,
+    "rewatch_known": true,
+    "rewatch_count": 1,
+    "rated_count": 24,
+    "average_rating": 2.54,
     "busiest_month": "2026-05",
     "first_watch": "2026-01-13",
     "last_watch": "2026-05-31",
     "top_rated": [
       {
+        "title": "Funny Pages",
+        "release_year": 2022,
+        "rating": 5.0,
+        "watch_date": "2026-05-02",
+        "film_url": "https://letterboxd.com/film/funny-pages/",
+        "poster_url": "https://image.tmdb.org/t/p/w342/gCgdVvExdHM9Qjtc8yoN7MRrC7x.jpg"
+      },
+      {
         "title": "Meshes of the Afternoon",
-        "release_year": null,
+        "release_year": 1943,
         "rating": 5.0,
         "watch_date": "2026-03-01",
         "film_url": "https://letterboxd.com/film/meshes-of-the-afternoon/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/yHjEjRU81RcxKFNU5hhiPYMzlsu.jpg"
       },
       {
         "title": "Together",
-        "release_year": null,
+        "release_year": 2000,
         "rating": 5.0,
         "watch_date": "2026-03-20",
         "film_url": "https://letterboxd.com/film/together-2000/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/fIY5xko6dJOcn0hckudIhPXobve.jpg"
       },
       {
         "title": "Undertow",
-        "release_year": null,
+        "release_year": 2009,
         "rating": 5.0,
         "watch_date": "2026-05-08",
         "film_url": "https://letterboxd.com/film/undertow-2009/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/ykqPTRWMD046SuNTAXyZnhwDPN1.jpg"
       },
       {
         "title": "Angels of the Universe",
-        "release_year": null,
+        "release_year": 1999,
         "rating": 4.5,
         "watch_date": "2026-04-27",
         "film_url": "https://letterboxd.com/film/angels-of-the-universe/",
-        "poster_url": null
-      },
-      {
-        "title": "Orpheus",
-        "release_year": null,
-        "rating": 4.0,
-        "watch_date": "2026-04-29",
-        "film_url": "https://letterboxd.com/film/orpheus/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/8RViMuKJVmRamRLaO1wl3a5a3EL.jpg"
       }
     ]
   },
   "entries": [
     {
       "title": "Close Your Eyes",
-      "release_year": null,
+      "release_year": 2023,
       "watch_date": "2026-05-31",
       "rating": 3.5,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/close-your-eyes-2023/",
-      "slug": "close-your-eyes-2023",
-      "viewing_url": "https://letterboxd.com/dor_a/film/close-your-eyes-2023/"
+      "slug": "close-your-eyes-2023"
     },
     {
       "title": "Shrooms",
-      "release_year": null,
+      "release_year": 2023,
       "watch_date": "2026-05-13",
-      "rating": null,
-      "rewatch": null,
+      "rating": 0.0,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/shrooms-2023/",
-      "slug": "shrooms-2023",
-      "viewing_url": "https://letterboxd.com/dor_a/film/shrooms-2023/"
+      "slug": "shrooms-2023"
     },
     {
       "title": "Chevalier",
-      "release_year": null,
+      "release_year": 2015,
       "watch_date": "2026-05-12",
-      "rating": 2.0,
-      "rewatch": null,
+      "rating": 4.0,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/chevalier/",
-      "slug": "chevalier",
-      "viewing_url": "https://letterboxd.com/dor_a/film/chevalier/"
+      "slug": "chevalier"
     },
     {
       "title": "The August Virgin",
-      "release_year": null,
+      "release_year": 2019,
       "watch_date": "2026-05-11",
       "rating": 3.5,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-august-virgin/",
-      "slug": "the-august-virgin",
-      "viewing_url": "https://letterboxd.com/dor_a/film/the-august-virgin/"
+      "slug": "the-august-virgin"
     },
     {
       "title": "Undertow",
-      "release_year": null,
+      "release_year": 2009,
       "watch_date": "2026-05-08",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": true,
       "film_url": "https://letterboxd.com/film/undertow-2009/",
-      "slug": "undertow-2009",
-      "viewing_url": "https://letterboxd.com/dor_a/film/undertow-2009/1/"
+      "slug": "undertow-2009"
     },
     {
       "title": "Vernon, Florida",
-      "release_year": null,
+      "release_year": 1981,
       "watch_date": "2026-05-04",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/vernon-florida/",
-      "slug": "vernon-florida",
-      "viewing_url": "https://letterboxd.com/dor_a/film/vernon-florida/"
+      "slug": "vernon-florida"
     },
     {
       "title": "Funny Pages",
-      "release_year": null,
+      "release_year": 2022,
       "watch_date": "2026-05-02",
-      "rating": 2.5,
-      "rewatch": null,
+      "rating": 5.0,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/funny-pages/",
-      "slug": "funny-pages",
-      "viewing_url": "https://letterboxd.com/dor_a/film/funny-pages/"
+      "slug": "funny-pages"
     },
     {
       "title": "Orpheus",
-      "release_year": null,
+      "release_year": 1950,
       "watch_date": "2026-04-29",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/orpheus/",
-      "slug": "orpheus",
-      "viewing_url": "https://letterboxd.com/dor_a/film/orpheus/"
+      "slug": "orpheus"
     },
     {
       "title": "Angels of the Universe",
-      "release_year": null,
+      "release_year": 1999,
       "watch_date": "2026-04-27",
       "rating": 4.5,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/angels-of-the-universe/",
-      "slug": "angels-of-the-universe",
-      "viewing_url": "https://letterboxd.com/dor_a/film/angels-of-the-universe/"
+      "slug": "angels-of-the-universe"
     },
     {
       "title": "The Drama",
-      "release_year": null,
+      "release_year": 2026,
       "watch_date": "2026-03-31",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-drama/",
-      "slug": "the-drama",
-      "viewing_url": "https://letterboxd.com/dor_a/film/the-drama/"
+      "slug": "the-drama"
     },
     {
       "title": "The Night Shift",
-      "release_year": null,
+      "release_year": 2025,
       "watch_date": "2026-03-29",
-      "rating": null,
-      "rewatch": null,
+      "rating": 0.0,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-night-shift-2025/",
-      "slug": "the-night-shift-2025",
-      "viewing_url": "https://letterboxd.com/dor_a/film/the-night-shift-2025/1/"
+      "slug": "the-night-shift-2025"
     },
     {
       "title": "Together",
-      "release_year": null,
+      "release_year": 2000,
       "watch_date": "2026-03-20",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/together-2000/",
-      "slug": "together-2000",
-      "viewing_url": "https://letterboxd.com/dor_a/film/together-2000/"
+      "slug": "together-2000"
     },
     {
       "title": "I, Tonya",
-      "release_year": null,
+      "release_year": 2017,
       "watch_date": "2026-03-16",
-      "rating": null,
-      "rewatch": null,
+      "rating": 0.0,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/i-tonya/",
-      "slug": "i-tonya",
-      "viewing_url": "https://letterboxd.com/dor_a/film/i-tonya/"
+      "slug": "i-tonya"
     },
     {
       "title": "Meshes of the Afternoon",
-      "release_year": null,
+      "release_year": 1943,
       "watch_date": "2026-03-01",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/meshes-of-the-afternoon/",
-      "slug": "meshes-of-the-afternoon",
-      "viewing_url": "https://letterboxd.com/dor_a/film/meshes-of-the-afternoon/"
+      "slug": "meshes-of-the-afternoon"
     },
     {
       "title": "Erin Brockovich",
-      "release_year": null,
+      "release_year": 2000,
       "watch_date": "2026-02-27",
-      "rating": null,
-      "rewatch": null,
+      "rating": 0.0,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/erin-brockovich/",
-      "slug": "erin-brockovich",
-      "viewing_url": "https://letterboxd.com/dor_a/film/erin-brockovich/"
+      "slug": "erin-brockovich"
     },
     {
       "title": "Wuthering Heights",
-      "release_year": null,
+      "release_year": 2026,
       "watch_date": "2026-02-12",
-      "rating": 1.5,
-      "rewatch": null,
+      "rating": 3.0,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/wuthering-heights-2026/",
-      "slug": "wuthering-heights-2026",
-      "viewing_url": "https://letterboxd.com/dor_a/film/wuthering-heights-2026/"
+      "slug": "wuthering-heights-2026"
     },
     {
       "title": "The Wild Robot",
-      "release_year": null,
+      "release_year": 2024,
       "watch_date": "2026-02-06",
-      "rating": null,
-      "rewatch": null,
+      "rating": 0.0,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-wild-robot/",
-      "slug": "the-wild-robot",
-      "viewing_url": "https://letterboxd.com/dor_a/film/the-wild-robot/"
+      "slug": "the-wild-robot"
     },
     {
       "title": "Sentimental Value",
-      "release_year": null,
+      "release_year": 2025,
       "watch_date": "2026-02-04",
       "rating": 3.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/sentimental-value-2025/",
-      "slug": "sentimental-value-2025",
-      "viewing_url": "https://letterboxd.com/dor_a/film/sentimental-value-2025/"
+      "slug": "sentimental-value-2025"
     },
     {
       "title": "Passages",
-      "release_year": null,
+      "release_year": 2023,
       "watch_date": "2026-01-26",
       "rating": 3.5,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/passages-2023/",
-      "slug": "passages-2023",
-      "viewing_url": "https://letterboxd.com/dor_a/film/passages-2023/"
+      "slug": "passages-2023"
     },
     {
       "title": "The Holiday",
-      "release_year": null,
+      "release_year": 2006,
       "watch_date": "2026-01-25",
-      "rating": null,
-      "rewatch": null,
+      "rating": 0.0,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-holiday/",
-      "slug": "the-holiday",
-      "viewing_url": "https://letterboxd.com/dor_a/film/the-holiday/"
+      "slug": "the-holiday"
     },
     {
       "title": "Death and the Winemaker",
-      "release_year": null,
+      "release_year": 2021,
       "watch_date": "2026-01-21",
-      "rating": null,
-      "rewatch": null,
+      "rating": 0.0,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/death-and-the-winemaker/",
-      "slug": "death-and-the-winemaker",
-      "viewing_url": "https://letterboxd.com/dor_a/film/death-and-the-winemaker/"
+      "slug": "death-and-the-winemaker"
     },
     {
       "title": "My Grandfather's People",
-      "release_year": null,
+      "release_year": 2011,
       "watch_date": "2026-01-18",
-      "rating": null,
-      "rewatch": null,
+      "rating": 0.0,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/my-grandfathers-people/",
-      "slug": "my-grandfathers-people",
-      "viewing_url": "https://letterboxd.com/dor_a/film/my-grandfathers-people/"
+      "slug": "my-grandfathers-people"
     },
     {
       "title": "All About Steve",
-      "release_year": null,
+      "release_year": 2009,
       "watch_date": "2026-01-15",
-      "rating": null,
-      "rewatch": null,
+      "rating": 0.0,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/all-about-steve/",
-      "slug": "all-about-steve",
-      "viewing_url": "https://letterboxd.com/dor_a/film/all-about-steve/"
+      "slug": "all-about-steve"
     },
     {
       "title": "The Stranger",
-      "release_year": null,
+      "release_year": 2025,
       "watch_date": "2026-01-13",
       "rating": 4.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-stranger-2025-1/",
-      "slug": "the-stranger-2025-1",
-      "viewing_url": "https://letterboxd.com/dor_a/film/the-stranger-2025-1/"
+      "slug": "the-stranger-2025-1"
+    }
+  ],
+  "attempts": [
+    {
+      "url": "https://letterboxd.com/dor_a/diary/films/for/2026/",
+      "http_status": 200,
+      "cf_ray": "a64a9bdae96066e5-AMS",
+      "cf_mitigated": null,
+      "content_type": "text/html;charset=utf-8",
+      "page_title": "&lrm;dor_A’s diary &bull; Letterboxd",
+      "fetcher": "curl_cffi:chrome131",
+      "elapsed_ms": 319,
+      "body_excerpt": "<!DOCTYPE html> <html id=\"html\" lang=\"en\" class=\"context-client-unknown no-mobile no-js\"> <head> <meta charset=\"UTF-8\"> <script> (() => { try { const stored = sessionS"
     }
   ],
   "coverage": {
     "source": "diary_html",
     "partial": false,
-    "diary_entries": 24,
-    "oldest_watch": "2026-01-13",
-    "newest_watch": "2026-05-31",
-    "rewatch_known": false
+    "diary_entries": 24
   },
   "stored": true,
-  "generated_at": "2026-12-01T15:02:13Z"
+  "generated_at": "2026-12-04T11:53:08Z"
 }

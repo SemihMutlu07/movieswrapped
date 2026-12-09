@@ -4,20 +4,22 @@
   "username": "zgezkan",
   "year": 2026,
   "source": "diary_html",
-  "fetch_ms": 1302,
+  "fetch_ms": 691,
   "fetcher": "curl_cffi:chrome131",
   "pages": [
     {
       "page": 1,
-      "count": 2
+      "count": 2,
+      "url": "https://letterboxd.com/zgezkan/diary/films/for/2026/",
+      "elapsed_ms": 266
     }
   ],
   "page_count": 1,
   "stats": {
     "entry_count": 2,
     "unique_films": 2,
-    "rewatch_known": false,
-    "rewatch_count": null,
+    "rewatch_known": true,
+    "rewatch_count": 0,
     "rated_count": 2,
     "average_rating": 4.75,
     "busiest_month": "2026-01",
@@ -26,52 +28,60 @@
     "top_rated": [
       {
         "title": "10DANCE",
-        "release_year": null,
+        "release_year": 2025,
         "rating": 5.0,
         "watch_date": "2026-01-19",
         "film_url": "https://letterboxd.com/film/10dance/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/g4sR32zqIzvuHjaGtFRFZJfE5ni.jpg"
       },
       {
         "title": "Sorry, Baby",
-        "release_year": null,
+        "release_year": 2025,
         "rating": 4.5,
         "watch_date": "2026-01-14",
         "film_url": "https://letterboxd.com/film/sorry-baby-2025/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/n8wZEQen5hDNRGzm4fY4sxWe5xe.jpg"
       }
     ]
   },
   "entries": [
     {
       "title": "10DANCE",
-      "release_year": null,
+      "release_year": 2025,
       "watch_date": "2026-01-19",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/10dance/",
-      "slug": "10dance",
-      "viewing_url": "https://letterboxd.com/zgezkan/film/10dance/"
+      "slug": "10dance"
     },
     {
       "title": "Sorry, Baby",
-      "release_year": null,
+      "release_year": 2025,
       "watch_date": "2026-01-14",
       "rating": 4.5,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/sorry-baby-2025/",
-      "slug": "sorry-baby-2025",
-      "viewing_url": "https://letterboxd.com/zgezkan/film/sorry-baby-2025/"
+      "slug": "sorry-baby-2025"
+    }
+  ],
+  "attempts": [
+    {
+      "url": "https://letterboxd.com/zgezkan/diary/films/for/2026/",
+      "http_status": 200,
+      "cf_ray": "a64a96d99c0366e5-AMS",
+      "cf_mitigated": null,
+      "content_type": "text/html;charset=utf-8",
+      "page_title": "&lrm;zgezkan’s diary &bull; Letterboxd",
+      "fetcher": "curl_cffi:chrome131",
+      "elapsed_ms": 266,
+      "body_excerpt": "<!DOCTYPE html> <html id=\"html\" lang=\"en\" class=\"context-client-unknown no-mobile no-js\"> <head> <meta charset=\"UTF-8\"> <script> (() => { try { const stored = sessionS"
     }
   ],
   "coverage": {
     "source": "diary_html",
     "partial": false,
-    "diary_entries": 2,
-    "oldest_watch": "2026-01-14",
-    "newest_watch": "2026-01-19",
-    "rewatch_known": false
+    "diary_entries": 2
   },
   "stored": true,
-  "generated_at": "2026-12-01T15:02:13Z"
+  "generated_at": "2026-12-04T11:49:42Z"
 }

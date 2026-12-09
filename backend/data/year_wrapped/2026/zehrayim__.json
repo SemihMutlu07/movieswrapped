@@ -4,208 +4,207 @@
   "username": "zehrayim__",
   "year": 2026,
   "source": "diary_html",
-  "fetch_ms": 596,
+  "fetch_ms": 1047,
   "fetcher": "curl_cffi:chrome131",
   "pages": [
     {
       "page": 1,
-      "count": 13
+      "count": 13,
+      "url": "https://letterboxd.com/zehrayim__/diary/films/for/2026/",
+      "elapsed_ms": 290
     }
   ],
   "page_count": 1,
   "stats": {
     "entry_count": 13,
     "unique_films": 13,
-    "rewatch_known": false,
-    "rewatch_count": null,
+    "rewatch_known": true,
+    "rewatch_count": 1,
     "rated_count": 13,
-    "average_rating": 4.15,
+    "average_rating": 4.42,
     "busiest_month": "2026-11",
     "first_watch": "2026-01-04",
     "last_watch": "2026-11-30",
     "top_rated": [
       {
         "title": "How to Lose a Guy in 10 Days",
-        "release_year": null,
+        "release_year": 2003,
         "rating": 5.0,
         "watch_date": "2026-10-30",
         "film_url": "https://letterboxd.com/film/how-to-lose-a-guy-in-10-days/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/2dlftyPz7mTYbrsPvTogyFmYd7d.jpg"
+      },
+      {
+        "title": "Palo Alto",
+        "release_year": 2013,
+        "rating": 5.0,
+        "watch_date": "2026-08-18",
+        "film_url": "https://letterboxd.com/film/palo-alto/",
+        "poster_url": "https://image.tmdb.org/t/p/w342/yjcwwYP3eSigxLKKVBoVVz85ZWv.jpg"
       },
       {
         "title": "The Hunger Games",
-        "release_year": null,
+        "release_year": 2012,
         "rating": 5.0,
         "watch_date": "2026-11-25",
         "film_url": "https://letterboxd.com/film/the-hunger-games/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/apa5G43Hha7kH7wJG0gkkHT7FA9.jpg"
       },
       {
         "title": "The Hunger Games: Catching Fire",
-        "release_year": null,
+        "release_year": 2013,
         "rating": 5.0,
         "watch_date": "2026-11-29",
         "film_url": "https://letterboxd.com/film/the-hunger-games-catching-fire/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/vrQHDXjVmbYzadOXQ0UaObunoy2.jpg"
       },
       {
         "title": "The Hunger Games: Mockingjay – Part 1",
-        "release_year": null,
+        "release_year": 2014,
         "rating": 5.0,
         "watch_date": "2026-11-29",
         "film_url": "https://letterboxd.com/film/the-hunger-games-mockingjay-part-1/",
-        "poster_url": null
-      },
-      {
-        "title": "The Hunger Games: Mockingjay – Part 2",
-        "release_year": null,
-        "rating": 5.0,
-        "watch_date": "2026-11-29",
-        "film_url": "https://letterboxd.com/film/the-hunger-games-mockingjay-part-2/",
-        "poster_url": null
+        "poster_url": "https://image.tmdb.org/t/p/w342/4FAA18ZIja70d1Tu5hr5cj2q1sB.jpg"
       }
     ]
   },
   "entries": [
     {
       "title": "The Hunger Games: Sunrise on the Reaping",
-      "release_year": null,
+      "release_year": 2026,
       "watch_date": "2026-11-30",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/",
-      "slug": "the-hunger-games-sunrise-on-the-reaping",
-      "viewing_url": "https://letterboxd.com/zehrayim__/film/the-hunger-games-sunrise-on-the-reaping/"
+      "slug": "the-hunger-games-sunrise-on-the-reaping"
     },
     {
       "title": "The Hunger Games: Mockingjay – Part 2",
-      "release_year": null,
+      "release_year": 2015,
       "watch_date": "2026-11-29",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-hunger-games-mockingjay-part-2/",
-      "slug": "the-hunger-games-mockingjay-part-2",
-      "viewing_url": "https://letterboxd.com/zehrayim__/film/the-hunger-games-mockingjay-part-2/"
+      "slug": "the-hunger-games-mockingjay-part-2"
     },
     {
       "title": "The Hunger Games: Mockingjay – Part 1",
-      "release_year": null,
+      "release_year": 2014,
       "watch_date": "2026-11-29",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-hunger-games-mockingjay-part-1/",
-      "slug": "the-hunger-games-mockingjay-part-1",
-      "viewing_url": "https://letterboxd.com/zehrayim__/film/the-hunger-games-mockingjay-part-1/"
+      "slug": "the-hunger-games-mockingjay-part-1"
     },
     {
       "title": "The Hunger Games: Catching Fire",
-      "release_year": null,
+      "release_year": 2013,
       "watch_date": "2026-11-29",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-hunger-games-catching-fire/",
-      "slug": "the-hunger-games-catching-fire",
-      "viewing_url": "https://letterboxd.com/zehrayim__/film/the-hunger-games-catching-fire/"
+      "slug": "the-hunger-games-catching-fire"
     },
     {
       "title": "The Hunger Games",
-      "release_year": null,
+      "release_year": 2012,
       "watch_date": "2026-11-25",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-hunger-games/",
-      "slug": "the-hunger-games",
-      "viewing_url": "https://letterboxd.com/zehrayim__/film/the-hunger-games/"
+      "slug": "the-hunger-games"
     },
     {
       "title": "The Prestige",
-      "release_year": null,
+      "release_year": 2006,
       "watch_date": "2026-10-31",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-prestige/",
-      "slug": "the-prestige",
-      "viewing_url": "https://letterboxd.com/zehrayim__/film/the-prestige/"
+      "slug": "the-prestige"
     },
     {
       "title": "How to Lose a Guy in 10 Days",
-      "release_year": null,
+      "release_year": 2003,
       "watch_date": "2026-10-30",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/how-to-lose-a-guy-in-10-days/",
-      "slug": "how-to-lose-a-guy-in-10-days",
-      "viewing_url": "https://letterboxd.com/zehrayim__/film/how-to-lose-a-guy-in-10-days/"
+      "slug": "how-to-lose-a-guy-in-10-days"
     },
     {
       "title": "Primetime",
-      "release_year": null,
+      "release_year": 2026,
       "watch_date": "2026-10-29",
       "rating": 3.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/primetime-2026/",
-      "slug": "primetime-2026",
-      "viewing_url": "https://letterboxd.com/zehrayim__/film/primetime-2026/"
+      "slug": "primetime-2026"
     },
     {
       "title": "Palo Alto",
-      "release_year": null,
+      "release_year": 2013,
       "watch_date": "2026-08-18",
-      "rating": 2.5,
-      "rewatch": null,
+      "rating": 5.0,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/palo-alto/",
-      "slug": "palo-alto",
-      "viewing_url": "https://letterboxd.com/zehrayim__/film/palo-alto/"
+      "slug": "palo-alto"
     },
     {
       "title": "My World",
-      "release_year": null,
+      "release_year": 2013,
       "watch_date": "2026-07-19",
       "rating": 4.5,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/my-world-2013/",
-      "slug": "my-world-2013",
-      "viewing_url": "https://letterboxd.com/zehrayim__/film/my-world-2013/"
+      "slug": "my-world-2013"
     },
     {
       "title": "Barbarian",
-      "release_year": null,
+      "release_year": 2022,
       "watch_date": "2026-07-19",
       "rating": 3.0,
-      "rewatch": null,
+      "rewatch": true,
       "film_url": "https://letterboxd.com/film/barbarian-2022/",
-      "slug": "barbarian-2022",
-      "viewing_url": "https://letterboxd.com/zehrayim__/film/barbarian-2022/1/"
+      "slug": "barbarian-2022"
     },
     {
       "title": "This Boy's Life",
-      "release_year": null,
+      "release_year": 1993,
       "watch_date": "2026-01-11",
       "rating": 5.0,
-      "rewatch": null,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/this-boys-life/",
-      "slug": "this-boys-life",
-      "viewing_url": "https://letterboxd.com/zehrayim__/film/this-boys-life/"
+      "slug": "this-boys-life"
     },
     {
       "title": "Murder Mystery",
-      "release_year": null,
+      "release_year": 2019,
       "watch_date": "2026-01-04",
-      "rating": 1.0,
-      "rewatch": null,
+      "rating": 2.0,
+      "rewatch": false,
       "film_url": "https://letterboxd.com/film/murder-mystery/",
-      "slug": "murder-mystery",
-      "viewing_url": "https://letterboxd.com/zehrayim__/film/murder-mystery/"
+      "slug": "murder-mystery"
+    }
+  ],
+  "attempts": [
+    {
+      "url": "https://letterboxd.com/zehrayim__/diary/films/for/2026/",
+      "http_status": 200,
+      "cf_ray": "a64aa2156a1066e5-AMS",
+      "cf_mitigated": null,
+      "content_type": "text/html;charset=utf-8",
+      "page_title": "&lrm;zehra’s diary &bull; Letterboxd",
+      "fetcher": "curl_cffi:chrome131",
+      "elapsed_ms": 290,
+      "body_excerpt": "<!DOCTYPE html> <html id=\"html\" lang=\"en\" class=\"context-client-unknown no-mobile no-js\"> <head> <meta charset=\"UTF-8\"> <script> (() => { try { const stored = sessionS"
     }
   ],
   "coverage": {
     "source": "diary_html",
     "partial": false,
-    "diary_entries": 13,
-    "oldest_watch": "2026-01-04",
-    "newest_watch": "2026-11-30",
-    "rewatch_known": false
+    "diary_entries": 13
   },
   "stored": true,
-  "generated_at": "2026-12-01T15:02:13Z"
+  "generated_at": "2026-12-04T11:57:23Z"
 }
