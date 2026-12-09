@@ -2,6 +2,8 @@
   base    = "frontend"
   command = "npm run build"
   publish = "out"
+  # Ignore runs from base (frontend). Rebuild when frontend, the year data, or this file change.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ../backend/data/year_wrapped ../netlify.toml"
 
 [build.environment]
   NEXT_PUBLIC_API_BASE = "https://wrapped-backend.onrender.com"
