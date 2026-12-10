@@ -64,10 +64,8 @@ from app.services.diary_year import (
 )
 from app.services.follower_refresh import (
     PAGE_ATTEMPTS,
-    PAGE_DELAY_SECONDS,
     PAGE_RETRY_DELAY_SECONDS,
     USER_DEADLINE_SECONDS,
-    USER_DELAY_SECONDS,
     chrome131_fetch,
     read_followers,
 )
@@ -78,6 +76,9 @@ logger = logging.getLogger("letterboxd_wrapped.batch_year")
 USER_RE = re.compile(r"^[a-z0-9_]{1,30}$")
 CHECKPOINT_VERSION = 1
 TINY_MAX = 4
+# Home pilot, Dec 10: 1.5s gaps tripped a short burst block; 4s pages / 6s users ran 47 users clean.
+BATCH_PAGE_DELAY_SECONDS = 4.0
+BATCH_USER_DELAY_SECONDS = 6.0
 FILMS_GAP = 5
 ACTIVITY_PAGE_CAP = 8
 ASSUMED_DIARY_PAGES = 2
@@ -157,8 +158,9 @@ def build_targets(
     seeds: list[str],
     waitlist: list[str],
     followers_by_seed: dict[str, list[str]],
+    users: Optional[list[str]] = None,
 ) -> list[str]:
-    """Seeds, then waitlist, then each seed's followers. First occurrence wins."""
+    """Seeds, then waitlist, then listed users, then each seed's followers. First occurrence wins."""
     ordered: list[str] = []
     seen: set[str] = set()
 
@@ -176,10 +178,23 @@ def build_targets(
         add(seed)
     for name in waitlist:
         add(name)
+    for name in users or []:
+        add(name)
     for seed in cleaned_seeds:
         for name in followers_by_seed.get(seed) or []:
             add(name)
     return ordered
+
+
+def read_users_file(path: Path) -> list[str]:
+    """One username per line, or a CSV whose first column is the username. Header rows and blanks are skipped."""
+    names: list[str] = []
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        first = line.split(",")[0].strip().strip('"')
+        name = clean_username(first)
+        if name and name not in names and first.lower() not in ("username", "user", "letterboxd"):
+            names.append(name)
+    return names
 
 
 def checkpoint_path(year: int) -> Path:
@@ -964,7 +979,7 @@ def scrape_with_backoff(
             return payload, None
         except DiaryYearError as exc:
             error = exc
-            if exc.code != "scrape_blocked":
+            if exc.code not in ("scrape_blocked", "network_error"):
                 break
     return None, error
 
@@ -984,11 +999,19 @@ def _save_diary(payload: dict[str, Any], store: str) -> None:
     _atomic_json(work_payload_path(str(payload["username"]), int(payload["year"])), payload)
 
 
-def _same_job(checkpoint: dict[str, Any], *, year: int, seeds: list[str], include_waitlist: bool) -> bool:
+def _same_job(
+    checkpoint: dict[str, Any],
+    *,
+    year: int,
+    seeds: list[str],
+    include_waitlist: bool,
+    users: Optional[list[str]] = None,
+) -> bool:
     return (
         checkpoint.get("year") == year
         and list(checkpoint.get("seeds") or []) == seeds
         and bool(checkpoint.get("include_waitlist")) == bool(include_waitlist)
+        and sorted(checkpoint.get("users") or []) == sorted(users or [])
     )
 
 
@@ -1009,7 +1032,7 @@ def _format_summary(rows: list[dict[str, Any]]) -> str:
 def _format_dry_run(info: dict[str, Any]) -> str:
     est = info["estimate"]
     lines = [
-        f"targets {info['target_count']} = seeds {info['seeds']} + waitlist {info['waitlist']} + follower names {info['follower_names']}, deduped",
+        f"targets {info['target_count']} = seeds {info['seeds']} + waitlist {info['waitlist']} + listed users {info.get('listed_users', 0)} + follower names {info['follower_names']}, deduped",
         f"fresh skip {info['fresh_skip']}",
         f"checkpoint skip {info['checkpoint_skip']}",
         f"to scrape {est['users_to_scrape']}",
@@ -1024,6 +1047,8 @@ def _format_dry_run(info: dict[str, Any]) -> str:
         f"eta {format_eta(est['eta_seconds'])} of polite gaps ({est['eta_seconds']}s)",
         "A Cloudflare challenge adds one 90s wait and a second attempt. That is not in the ETA.",
     ]
+    for err in info.get("follower_errors") or []:
+        lines.append(f"FOLLOWERS FAILED for {err['seed']}: {err['code']} - {err['message']} (its followers are not in the targets)")
     if est["activity_page_cap"]:
         lines.append(
             f"activity fallback upper bound {est['activity_page_cap']} pages "
@@ -1125,11 +1150,12 @@ def run_batch(
     fresh_days: int = FRESH_DAYS,
     fetch: Optional[Fetch] = None,
     sleeper: Sleeper = __import__("time").sleep,
-    page_delay: float = PAGE_DELAY_SECONDS,
-    user_delay: float = USER_DELAY_SECONDS,
+    page_delay: float = BATCH_PAGE_DELAY_SECONDS,
+    user_delay: float = BATCH_USER_DELAY_SECONDS,
     film_delay: float = FILM_DELAY_SECONDS,
     retry_delay: float = PAGE_RETRY_DELAY_SECONDS,
     deadline_seconds: float = USER_DEADLINE_SECONDS,
+    users: Optional[list[str]] = None,
     load_waitlist: Optional[Callable[[], list[str]]] = None,
     read_followers_fn: Optional[Callable[..., dict[str, Any]]] = None,
     upsert_rows: Optional[Callable[[str, list[dict[str, Any]], str], bool]] = None,
@@ -1152,8 +1178,13 @@ def run_batch(
         name = clean_username(seed)
         if name and name not in cleaned_seeds:
             cleaned_seeds.append(name)
-    if not cleaned_seeds and not include_waitlist:
-        raise DiaryYearError("no_targets", "Pass at least one --seeds username.")
+    listed: list[str] = []
+    for value in users or []:
+        name = clean_username(value)
+        if name and name not in listed:
+            listed.append(name)
+    if not cleaned_seeds and not include_waitlist and not listed:
+        raise DiaryYearError("no_targets", "Pass --seeds, --users, --users-file, or --include-waitlist.")
 
     waitlist: list[str] = []
     if include_waitlist:
@@ -1161,12 +1192,13 @@ def run_batch(
 
     cp_file = checkpoint or checkpoint_path(year)
     saved = {} if force else load_checkpoint(cp_file)
-    resume = (not force) and _same_job(saved, year=year, seeds=cleaned_seeds, include_waitlist=include_waitlist)
+    resume = (not force) and _same_job(saved, year=year, seeds=cleaned_seeds, include_waitlist=include_waitlist, users=listed)
     state: dict[str, Any] = {
         "version": CHECKPOINT_VERSION,
         "year": year,
         "seeds": cleaned_seeds,
         "include_waitlist": include_waitlist,
+        "users": listed,
         "followers": dict(saved.get("followers") or {}) if resume else {},
         "done": dict(saved.get("done") or {}) if resume else {},
     }
@@ -1186,6 +1218,7 @@ def run_batch(
             listing = reader(seed, fetch=fetch, sleeper=sleeper, page_delay=page_delay, retry_delay=retry_delay)
         except DiaryYearError as exc:
             follower_errors.append({"seed": seed, "code": exc.code, "message": exc.message})
+            print(f"FOLLOWERS FAILED for {seed}: {exc.code} - {exc.message}", flush=True)
             listing = {"followers": [], "pages": [], "reported_count": None}
         names = [str(name) for name in (listing.get("followers") or [])]
         pages = listing.get("pages") or []
@@ -1199,7 +1232,7 @@ def run_batch(
         if not dry_run:
             _atomic_json(cp_file, state)
 
-    targets = build_targets(cleaned_seeds, waitlist, followers_by_seed)
+    targets = build_targets(cleaned_seeds, waitlist, followers_by_seed, listed)
     if not targets:
         raise DiaryYearError("no_targets", "No usernames left after cleaning the seeds and the waitlist.")
 
@@ -1263,6 +1296,7 @@ def run_batch(
         "seeds": len(cleaned_seeds),
         "waitlist": len([clean_username(name) for name in waitlist if clean_username(name)]),
         "follower_names": follower_name_count,
+        "listed_users": len(listed),
         "fresh_skip": len(fresh_skip),
         "checkpoint_skip": len(checkpoint_skip),
         "unique_films": plan["unique_films"],
@@ -1483,8 +1517,10 @@ def run_batch(
 
 
 def main(argv: Optional[list[str]] = None) -> int:
-    parser = argparse.ArgumentParser(description="Batch full-year diaries for seeds, their followers, and the waitlist.")
-    parser.add_argument("--seeds", required=True, help="Comma-separated Letterboxd usernames. Followers of each seed are included.")
+    parser = argparse.ArgumentParser(description="Batch full-year diaries for seeds, their followers, listed users, and the waitlist.")
+    parser.add_argument("--seeds", default="", help="Comma-separated Letterboxd usernames. Followers of each seed are included.")
+    parser.add_argument("--users", default="", help="Comma-separated usernames to fetch as they are, without their followers.")
+    parser.add_argument("--users-file", default=None, help="Text or CSV file, one username per line (first column), fetched without followers.")
     parser.add_argument("--include-waitlist", action="store_true", help="Add usernames from year_requests (ops credentials).")
     parser.add_argument("--year", type=int, default=2026)
     parser.add_argument("--force", action="store_true", help="Re-scrape even if a stored diary is still fresh.")
@@ -1492,13 +1528,21 @@ def main(argv: Optional[list[str]] = None) -> int:
     parser.add_argument("--activity-fallback", action="store_true", help="For 0–4 dated entries, add films the activity feed logged in that year.")
     parser.add_argument("--store", choices=("json", "supabase", "both"), default="both")
     parser.add_argument("--fresh-days", type=int, default=FRESH_DAYS)
-    parser.add_argument("--user-delay", type=float, default=USER_DELAY_SECONDS)
-    parser.add_argument("--page-delay", type=float, default=PAGE_DELAY_SECONDS)
+    parser.add_argument("--user-delay", type=float, default=BATCH_USER_DELAY_SECONDS)
+    parser.add_argument("--page-delay", type=float, default=BATCH_PAGE_DELAY_SECONDS)
     parser.add_argument("--film-delay", type=float, default=FILM_DELAY_SECONDS)
     args = parser.parse_args(argv)
+    users = [part.strip() for part in args.users.split(",") if part.strip()]
+    if args.users_file:
+        try:
+            users.extend(read_users_file(Path(args.users_file)))
+        except OSError as exc:
+            print(json.dumps({"ok": False, "code": "users_file", "message": str(exc)}, ensure_ascii=False, indent=2))
+            return 2
     try:
         result = run_batch(
             seeds=[part.strip() for part in args.seeds.split(",") if part.strip()],
+            users=users,
             year=args.year,
             include_waitlist=args.include_waitlist,
             force=args.force,
