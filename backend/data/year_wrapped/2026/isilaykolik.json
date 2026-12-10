@@ -38,7 +38,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-05",
         "film_url": "https://letterboxd.com/film/a-special-day/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/jzRn7N1mFowkQ5IkUkfWoxXJtYU.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/2/2/8/4/2/22842-a-special-day-0-230-0-345-crop.jpg?v=bef9fcea8c",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Alpha",
@@ -46,7 +47,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-27",
         "film_url": "https://letterboxd.com/film/alpha-2025/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/afdZAIcAQscziqVtsEoh2PwsYTW.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/6/7/8/0/8/1167808-alpha-2025-1-0-230-0-345-crop.jpg?v=74341d582c",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Autumn",
@@ -54,7 +56,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-27",
         "film_url": "https://letterboxd.com/film/autumn/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/qR9eLd7Yi7A6gDzdxuQHNiQAeRF.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/4/6/0/3/44603-autumn-0-230-0-345-crop.jpg?v=ae3be91131",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Backrooms",
@@ -62,7 +65,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-21",
         "film_url": "https://letterboxd.com/film/backrooms-2026/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/rhGx6E3qRNMgj3i5su2oukNHwIQ.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/9/7/6/4/1/9/976419-backrooms-2026-0-230-0-345-crop.jpg?v=f7a99e3fc8",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Caught Stealing",
@@ -70,7 +74,8 @@
         "rating": 5.0,
         "watch_date": "2026-04-25",
         "film_url": "https://letterboxd.com/film/caught-stealing/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/1BHrxIpMcJxYgSsVMILNhsEh6NR.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/2/9/1/9/9/1129199-caught-stealing-0-230-0-345-crop.jpg?v=d3b8da3722",
+        "poster_source": "letterboxd"
       }
     ]
   },

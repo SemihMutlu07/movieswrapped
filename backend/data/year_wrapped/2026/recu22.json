@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-13",
         "film_url": "https://letterboxd.com/film/bad-cat/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/4Z7HdaTw7M2sqGjZzjncE4YPRNV.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/2/8/5/6/1/2/285612-bad-cat-0-230-0-345-crop.jpg?v=d565e9adbb",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Rocky",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-11-24",
         "film_url": "https://letterboxd.com/film/rocky/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/raayaQ9WTUGolsYHPWc2bGonu58.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/0/9/0/51090-rocky-0-230-0-345-crop.jpg?v=da48c9eb5a",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Rocky II",
@@ -48,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-11-28",
         "film_url": "https://letterboxd.com/film/rocky-ii/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/nMaiiu0CzT77U4JZkUYV7KqdAjK.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/0/8/9/51089-rocky-ii-0-230-0-345-crop.jpg?v=f7606f9060",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Terminator 2: Judgment Day",
@@ -56,7 +59,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-03",
         "film_url": "https://letterboxd.com/film/terminator-2-judgment-day/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/jFTVD4XoWQTcg7wdyJKa8PEds5q.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/7/7/6/51776-terminator-2-judgment-day-0-230-0-345-crop.jpg?v=64f1721e62",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The Blair Witch Project",
@@ -64,7 +68,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-05",
         "film_url": "https://letterboxd.com/film/the-blair-witch-project/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/9050VGrYjYrEjpOvDZVAngLbg1f.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/0/1/5/9/50159-the-blair-witch-project-0-230-0-345-crop.jpg?v=94ea56e238",
+        "poster_source": "letterboxd"
       }
     ]
   },

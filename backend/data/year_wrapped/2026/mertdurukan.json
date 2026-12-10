@@ -38,7 +38,8 @@
         "rating": 5.0,
         "watch_date": "2026-11-22",
         "film_url": "https://letterboxd.com/film/bugonia/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/rSdOua3wKMEaFWDcKAYWRjXQWOt.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/6/2/5/4/0/0/625400-bugonia-0-230-0-345-crop.jpg?v=4c6649150e",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Deniz Göktaş: Ölü Deniz",
@@ -46,7 +47,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-02",
         "film_url": "https://letterboxd.com/film/deniz-goktas-olu-deniz/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/aN9BzLzCSsakDVJG2y2udpwKMYj.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/5/8/7/1/3/3/1587133-deniz-goktas-olu-deniz-0-230-0-345-crop.jpg?v=9a128b351d",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Destiny",
@@ -54,7 +56,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-03",
         "film_url": "https://letterboxd.com/film/destiny-2006/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/3UV4evNh70gvPZB9KJEoh3a9B6I.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/2/1/0/6/0/21060-destiny-0-230-0-345-crop.jpg?v=3078cf599b",
+        "poster_source": "letterboxd"
       },
       {
         "title": "EuroTrip",
@@ -62,7 +65,8 @@
         "rating": 5.0,
         "watch_date": "2026-10-26",
         "film_url": "https://letterboxd.com/film/eurotrip/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/iLdO4PwbZCCQSa9rchZMwuJm9xe.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/7/2/4/3/47243-eurotrip-0-230-0-345-crop.jpg?v=c5cce34fae",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Eyes Wide Shut",
@@ -70,7 +74,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-19",
         "film_url": "https://letterboxd.com/film/eyes-wide-shut/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/knEIz1eNGl5MQDbrEAVWA7iRqF9.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/7/1/7/51717-eyes-wide-shut-0-230-0-345-crop.jpg?v=7010402aeb",
+        "poster_source": "letterboxd"
       }
     ]
   },

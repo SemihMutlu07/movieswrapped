@@ -50,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-10-14",
         "film_url": "https://letterboxd.com/film/a-clockwork-orange/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/4sHeTAp65WrSSuc05nRBKddhBxO.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/8/6/7/51867-a-clockwork-orange-0-230-0-345-crop.jpg?v=d6d5407b50",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Crime and Punishment",
@@ -58,7 +59,8 @@
         "rating": 5.0,
         "watch_date": "2026-12-03",
         "film_url": "https://letterboxd.com/film/crime-and-punishment-1970/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/9OD1NNGIKQQpmuwW6djr2WIW5bO.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/4/4/8/3/54483-crime-and-punishment-1970-0-230-0-345-crop.jpg?v=67c4b66afd",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Deniz Göktaş: Ölü Deniz",
@@ -66,7 +68,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-29",
         "film_url": "https://letterboxd.com/film/deniz-goktas-olu-deniz/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/aN9BzLzCSsakDVJG2y2udpwKMYj.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/5/8/7/1/3/3/1587133-deniz-goktas-olu-deniz-0-230-0-345-crop.jpg?v=9a128b351d",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Eyes Wide Shut",
@@ -74,7 +77,8 @@
         "rating": 5.0,
         "watch_date": "2026-10-22",
         "film_url": "https://letterboxd.com/film/eyes-wide-shut/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/knEIz1eNGl5MQDbrEAVWA7iRqF9.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/7/1/7/51717-eyes-wide-shut-0-230-0-345-crop.jpg?v=7010402aeb",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Game of Thrones The IMAX Experience",
@@ -82,7 +86,8 @@
         "rating": 5.0,
         "watch_date": "2026-11-21",
         "film_url": "https://letterboxd.com/film/game-of-thrones-the-imax-experience/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/f2FAIM29opSocIEvNvT7Muinga0.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/2/4/9/4/8/0/249480-game-of-thrones-the-imax-experience-0-230-0-345-crop.jpg?v=997338123b",
+        "poster_source": "letterboxd"
       }
     ]
   },

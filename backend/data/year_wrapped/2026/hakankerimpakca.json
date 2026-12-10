@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-04",
         "film_url": "https://letterboxd.com/film/sultana-2026/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/kz8c0LVbhinCLGTwuRIPvyCax1V.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/5/2/0/0/4/1/1520041-sultana-2026-0-230-0-345-crop.jpg?v=649cdaa1c2",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The Farm",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-04",
         "film_url": "https://letterboxd.com/film/the-farm-2026/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/dNYb6Jbry7oxR1SohZLu0zydzyP.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/5/2/0/0/4/7/1520047-the-farm-2026-0-230-0-345-crop.jpg?v=8ba7b70f77",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Send Help",
@@ -48,7 +50,8 @@
         "rating": 4.5,
         "watch_date": "2026-05-04",
         "film_url": "https://letterboxd.com/film/send-help/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/zbJWVHOtj3ljBzWgL1P8pxP03Up.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/0/8/4/1/1/7/1084117-send-help-0-230-0-345-crop.jpg?v=9d8917c355",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The Weary Hours of Two Lab Assistants",
@@ -56,7 +59,8 @@
         "rating": 4.5,
         "watch_date": "2026-05-04",
         "film_url": "https://letterboxd.com/film/the-weary-hours-of-two-lab-assistants/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/yqbAoO53ivBi53WclF5D6C8U8tF.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/4/8/6/0/4/9/1486049-the-weary-hours-of-two-lab-assistants-0-230-0-345-crop.jpg?v=669fa8aa51",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Zi",
@@ -64,7 +68,8 @@
         "rating": 4.5,
         "watch_date": "2026-05-04",
         "film_url": "https://letterboxd.com/film/zi-2026/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/k0MdqAUD3PsdgjDGBNGhP5E0Xct.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/4/6/4/6/4/1/1464641-zi-1-0-230-0-345-crop.jpg?v=1c848e34c1",
+        "poster_source": "letterboxd"
       }
     ]
   },

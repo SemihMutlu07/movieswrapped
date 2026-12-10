@@ -44,7 +44,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-17",
         "film_url": "https://letterboxd.com/film/8-half/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/23VIf7zNxAgaXwIlvzd3IvOd9sY.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/qt/2y/ms/4w/5pQlc8dp5dXzWg1yM70DZrsDpOl-0-230-0-345-crop.jpg?v=17965d9ac6",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Blue Heron",
@@ -52,7 +53,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-17",
         "film_url": "https://letterboxd.com/film/blue-heron/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/4hfMbVbYc2gsMnSE1K8Oc9LQH4j.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/0/7/1/2/2/0/1071220-blue-heron-0-230-0-345-crop.jpg?v=d5d52f31b6",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Hunting Season",
@@ -60,7 +62,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-13",
         "film_url": "https://letterboxd.com/film/hunting-season/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/mJ3uaeSunuHPaTpxXU0GoqbQ406.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/4/9/7/5/14975-hunting-season-0-230-0-345-crop.jpg?v=e8dce6e974",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Oldboy",
@@ -68,7 +71,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-30",
         "film_url": "https://letterboxd.com/film/oldboy/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/pWDtjs568ZfOTMbURQBYuT4Qxka.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/4/5/4/51454-oldboy-0-230-0-345-crop.jpg?v=294dbcadef",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The Stranger",
@@ -76,7 +80,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-22",
         "film_url": "https://letterboxd.com/film/the-stranger-2025-1/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/11lx7Isd86SIPeNuWlAPjYTfr57.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/3/0/8/2/7/4/1308274-the-stranger-2025-1-0-230-0-345-crop.jpg?v=71abceb3c1",
+        "poster_source": "letterboxd"
       }
     ]
   },

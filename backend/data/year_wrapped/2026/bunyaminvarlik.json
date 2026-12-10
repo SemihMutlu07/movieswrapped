@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-05",
         "film_url": "https://letterboxd.com/film/before-sunset/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/gycdE1ARByGQcK4fYR2mgpU6OO.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/9/7/0/51970-before-sunset-0-230-0-345-crop.jpg?v=718e2923ff",
+        "poster_source": "letterboxd"
       },
       {
         "title": "It's Never Over, Jeff Buckley",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-11",
         "film_url": "https://letterboxd.com/film/its-never-over-jeff-buckley/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/rrKe8bC6UKFKvfZHvbwA9Bq5hkR.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/2/8/4/0/4/3/1284043-its-never-over-jeff-buckley-0-230-0-345-crop.jpg?v=f64fd1bf32",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Mickey's Christmas Carol",
@@ -48,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-31",
         "film_url": "https://letterboxd.com/film/mickeys-christmas-carol/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/hOuEgnB9jfVneEsulMcqEJE4kSL.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/2/7/9/8/42798-mickey-s-christmas-carol-0-230-0-345-crop.jpg?v=83eca5aa3b",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Museum of Innocence",
@@ -56,7 +59,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-03",
         "film_url": "https://letterboxd.com/film/museum-of-innocence/",
-        "poster_url": null
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/5/0/1/0/4/6/1501046-museum-of-innocence-0-230-0-345-crop.jpg?v=c0c364047c",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The Twilight Saga: Breaking Dawn – Part 1",
@@ -64,7 +68,8 @@
         "rating": 5.0,
         "watch_date": "2026-11-14",
         "film_url": "https://letterboxd.com/film/the-twilight-saga-breaking-dawn-part-1/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/qs8LsHKYlVRmJbFUiSUhhRAygwj.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/5/0/7/7/15077-the-twilight-saga-breaking-dawn-part-1-0-230-0-345-crop.jpg?v=00df403dcd",
+        "poster_source": "letterboxd"
       }
     ]
   },

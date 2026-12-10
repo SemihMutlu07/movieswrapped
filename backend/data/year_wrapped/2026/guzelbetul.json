@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-16",
         "film_url": "https://letterboxd.com/film/batman-begins/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/sPX89Td70IDDjVr85jdSBb4rWGr.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/7/8/4/51784-batman-begins-0-230-0-345-crop.jpg?v=f090edc352",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Dogtooth",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-19",
         "film_url": "https://letterboxd.com/film/dogtooth/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/7nLuUGlH12cegPfR84QX4xIIH9k.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/j6/sh/2m/01/xUnbL2Uoh4zoc1hJvIV6MDDJpka-0-230-0-345-crop.jpg?v=f876d41d35",
+        "poster_source": "letterboxd"
       },
       {
         "title": "One Battle After Another",
@@ -48,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-07",
         "film_url": "https://letterboxd.com/film/one-battle-after-another/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/lbBWwxBht4JFP5PsuJ5onpMqugW.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/9/5/1/2/7/7/951277-one-battle-after-another-0-230-0-345-crop.jpg?v=d27c4cc662",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Sentimental Value",
@@ -56,7 +59,8 @@
         "rating": 5.0,
         "watch_date": "2026-04-19",
         "film_url": "https://letterboxd.com/film/sentimental-value-2025/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/pz9NCWxxOk3o0W3v1Zkhawrwb4i.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/0/1/3/3/5/7/1013357-sentimental-value-2025-0-230-0-345-crop.jpg?v=e89e64a309",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The Dark Knight",
@@ -64,7 +68,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-17",
         "film_url": "https://letterboxd.com/film/the-dark-knight/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/qJ2tW6WMUDux911r6m7haRef0WH.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/78/y5/zg/ej/oefdD26aey8GPdx7Rm45PNncJdU-0-230-0-345-crop.jpg?v=2d0ce4be25",
+        "poster_source": "letterboxd"
       }
     ]
   },

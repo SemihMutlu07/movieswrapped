@@ -44,7 +44,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-30",
         "film_url": "https://letterboxd.com/film/about-time/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/ls6zswrOZVhCXQBh96DlbnLBajM.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/uo/th/yf/uz/zSuh8dGwqpsWR7ccvYbfxbSZ37o-0-230-0-345-crop.jpg?v=7276b6e978",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Amadeus",
@@ -52,7 +53,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-01",
         "film_url": "https://letterboxd.com/film/amadeus/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/gQRfiyfGvr1az0quaYyMram3Aqt.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/bn/hr/ki/ay/eP2pJudgGzUlo2kZuh0tF1MInsb-0-230-0-345-crop.jpg?v=907dc282ae",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Being John Malkovich",
@@ -60,7 +62,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-25",
         "film_url": "https://letterboxd.com/film/being-john-malkovich/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/31FGQu3OnwdmS4COquENe0vMZc0.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/6/1/8/51618-being-john-malkovich-0-230-0-345-crop.jpg?v=aecbc04013",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Bugonia",
@@ -68,7 +71,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-17",
         "film_url": "https://letterboxd.com/film/bugonia/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/rSdOua3wKMEaFWDcKAYWRjXQWOt.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/6/2/5/4/0/0/625400-bugonia-0-230-0-345-crop.jpg?v=4c6649150e",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Burn After Reading",
@@ -76,7 +80,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-25",
         "film_url": "https://letterboxd.com/film/burn-after-reading/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/jdwSkQu3XirmX18MNj8CqFWsCk.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/9/0/5/4/49054-burn-after-reading-0-230-0-345-crop.jpg?v=1a29d1c090",
+        "poster_source": "letterboxd"
       }
     ]
   },

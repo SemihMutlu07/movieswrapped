@@ -38,7 +38,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-01",
         "film_url": "https://letterboxd.com/film/apocalypse-now/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/gQB8Y5RCMkv2zwzFHbUJX3kAhvA.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/2/6/9/0/2690-apocalypse-now-0-230-0-345-crop.jpg?v=d4f99c09a3",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Elevator to the Gallows",
@@ -46,7 +47,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-24",
         "film_url": "https://letterboxd.com/film/elevator-to-the-gallows/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/jgeZS97po2luaeElfUh07VAbVfV.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/j3/vo/o5/mu/gHoiRDEEOyoWhlYDAIZ0xYxlhVV-0-230-0-345-crop.jpg?v=38770c3997",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Free Fish",
@@ -54,7 +56,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-24",
         "film_url": "https://letterboxd.com/film/free-fish/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/qIUGzwhXQaISPleSbPdP5R9Jmge.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/4/4/9/4/1/0/1449410-free-fish-0-230-0-345-crop.jpg?v=2c34ab35cf",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Free Words: A Poet from Gaza",
@@ -62,7 +65,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-24",
         "film_url": "https://letterboxd.com/film/free-words-a-poet-from-gaza/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/vOhhSfHkKJh3juz1Zm7LsGaRw36.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/2/8/7/1/4/3/1287143-free-words-a-poet-from-gaza-0-230-0-345-crop.jpg?v=a494362cd5",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Kardeş Türküler ile 30 Yıl",
@@ -70,7 +74,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-24",
         "film_url": "https://letterboxd.com/film/kardes-turkuler-ile-30-yl/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/zw2VgRcMAcycv1Jbaw03XwnCwtP.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/4/2/4/3/7/4/1424374-kardes-turkuler-ile-30-yl-0-230-0-345-crop.jpg?v=015335e463",
+        "poster_source": "letterboxd"
       }
     ]
   },

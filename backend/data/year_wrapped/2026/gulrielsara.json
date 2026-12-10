@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-18",
         "film_url": "https://letterboxd.com/film/audition/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/zwGaUMm0wAqi0wkO7LJDlwoA5LP.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/d4/v1/sb/mo/uhfPMv88ccK5EfeMCHGgz2EiSSL-0-230-0-345-crop.jpg?v=15541a80bd",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Breathless",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-04",
         "film_url": "https://letterboxd.com/film/breathless/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/9Wx0Wdn2EOqeCZU4SP6tlS3LOml.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/7/8/7/51787-breathless-0-230-0-345-crop.jpg?v=53a2f150d5",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Cleopatra's Final Secret",
@@ -48,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-12",
         "film_url": "https://letterboxd.com/film/cleopatras-final-secret/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/3S1f8REqAu3kUjN6M8hWAgdQh8s.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/4/1/3/5/2/8/1413528-cleopatras-final-secret-0-230-0-345-crop.jpg?v=4ec9326311",
+        "poster_source": "letterboxd"
       },
       {
         "title": "She's the Man",
@@ -56,7 +59,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-15",
         "film_url": "https://letterboxd.com/film/shes-the-man/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/8exPgs8jLGh26BGSrAyHa9MeFyO.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/6/9/4/6/46946-she-s-the-man-0-230-0-345-crop.jpg?v=15a15f33fb",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The Masked Gang",
@@ -64,7 +68,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-23",
         "film_url": "https://letterboxd.com/film/the-masked-gang/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/oscpko0sZOhNvNdfvnjQjgIjaDZ.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/8/8/0/3/6/88036-maskeli-besler-intikam-pesinde-0-230-0-345-crop.jpg?v=e2363c03df",
+        "poster_source": "letterboxd"
       }
     ]
   },

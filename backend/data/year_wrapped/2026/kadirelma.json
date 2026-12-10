@@ -62,7 +62,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-14",
         "film_url": "https://letterboxd.com/film/19-mart-bir-kusagn-hikayesi/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/1tA0eGn3YazFAc7JBsPB5pootV7.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/5/1/5/2/6/7/1515267-19-mart-bir-kusagn-hikayesi-0-230-0-345-crop.jpg?v=e99fe28780",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Aftersun",
@@ -70,7 +71,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-09",
         "film_url": "https://letterboxd.com/film/aftersun/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/evKz85EKouVbIr51zy5fOtpNRPg.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/8/6/8/5/5/8/868558-aftersun-0-230-0-345-crop.jpg?v=5ce2118fca",
+        "poster_source": "letterboxd"
       },
       {
         "title": "American Beauty",
@@ -78,7 +80,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-02",
         "film_url": "https://letterboxd.com/film/american-beauty/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/wby9315QzVKdW9BonAefg8jGTTb.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/2/7/0/3/2703-american-beauty-0-230-0-345-crop.jpg?v=30329dd752",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Autumn Sonata",
@@ -86,7 +89,8 @@
         "rating": 5.0,
         "watch_date": "2026-04-30",
         "film_url": "https://letterboxd.com/film/autumn-sonata/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/6beNbtCXv3GkzHkxkGYf38ib7v8.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/dr/d3/nw/gv/m4I32itPMlRWqWJamFAwFDbrBXp-0-230-0-345-crop.jpg?v=45433653ca",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Barry Lyndon",
@@ -94,7 +98,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-07",
         "film_url": "https://letterboxd.com/film/barry-lyndon/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/gZFoY1aL5x7AlfCbLPp3ysAmHt6.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/0f/r6/bn/w7/x2JQCgLjieWOwvImeGtLmuNgsrq-0-230-0-345-crop.jpg?v=9c250ee969",
+        "poster_source": "letterboxd"
       }
     ]
   },

@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-21",
         "film_url": "https://letterboxd.com/film/inside-out-2-2024/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/vpnVM9B6NMmQpWeZvzLvDESb2QY.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/9/2/1/5/7/8/921578-inside-out-2-0-230-0-345-crop.jpg?v=efa25e5cca",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Scott Pilgrim vs. the World",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-27",
         "film_url": "https://letterboxd.com/film/scott-pilgrim-vs-the-world/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/g5IoYeudx9XBEfwNL0fHvSckLBz.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/vs/75/02/fx/2B5zjs5E3xerqAyowpw3QcOCyLq-0-230-0-345-crop.jpg?v=3aef2095df",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Braveheart",
@@ -48,7 +50,8 @@
         "rating": 4.5,
         "watch_date": "2026-06-01",
         "film_url": "https://letterboxd.com/film/braveheart/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/or1gBugydmjToAEq7OZY0owwFk.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/kd/dn/w8/u2/2qAgGeYdLjelOEqjW9FYvPHpplC-0-230-0-345-crop.jpg?v=4c238c1082",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Climax",
@@ -56,7 +59,8 @@
         "rating": 4.5,
         "watch_date": "2026-09-13",
         "film_url": "https://letterboxd.com/film/climax-2018/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/47IXH2iEWwX0F7vIyGXaKQ0psBG.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/3/6/8/7/3/436873-climax-0-230-0-345-crop.jpg?v=b3003b4908",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Enter the Void",
@@ -64,7 +68,8 @@
         "rating": 4.5,
         "watch_date": "2026-09-23",
         "film_url": "https://letterboxd.com/film/enter-the-void/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/krKnsfvSJM1PL40tLicRhVQ6kuG.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/2/9/0/4/1/29041-enter-the-void-0-230-0-345-crop.jpg?v=5a7c2754fb",
+        "poster_source": "letterboxd"
       }
     ]
   },

@@ -122,7 +122,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-08",
         "film_url": "https://letterboxd.com/film/101-dalmatians/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/8o2ADoAyG796UwTjwBFjPyBz0yG.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/5/0/7/9/45079-101-dalmatians-0-230-0-345-crop.jpg?v=20c15a79c3",
+        "poster_source": "letterboxd"
       },
       {
         "title": "27 Dresses",
@@ -130,7 +131,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-25",
         "film_url": "https://letterboxd.com/film/27-dresses/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/rEfourJfgEyKiewwH8ZkUYt9AqE.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/8/2/5/5/48255-27-dresses-0-230-0-345-crop.jpg?v=d632890d91",
+        "poster_source": "letterboxd"
       },
       {
         "title": "A Nightmare on Elm Street Part 2: Freddy's Revenge",
@@ -138,7 +140,8 @@
         "rating": 5.0,
         "watch_date": "2026-10-27",
         "film_url": "https://letterboxd.com/film/a-nightmare-on-elm-street-part-2-freddys-revenge/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/53kxYw0G3o55yJ23K7s7KMaOyAM.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/29/hz/3n/dz/r3fVcNVXsLdo8xZhoOSeUwMNM6B-0-230-0-345-crop.jpg?v=3beb4abd93",
+        "poster_source": "letterboxd"
       },
       {
         "title": "A Toxic Love Story",
@@ -146,7 +149,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-30",
         "film_url": "https://letterboxd.com/film/a-toxic-love-story/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/9CmyFXKqQRVbGGxyJE6kp7fhrHa.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/5/9/0/3/0/4/1590304-a-toxic-love-story-0-230-0-345-crop.jpg?v=ead75c9f9e",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Adile Naşit",
@@ -154,7 +158,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-24",
         "film_url": "https://letterboxd.com/film/adile-nasit/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/bgmSJ2fU3rLy0ozXSLWvPHesWMM.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/4/2/9/7/9/6/1429796-adile-0-230-0-345-crop.jpg?v=17b445fe0e",
+        "poster_source": "letterboxd"
       }
     ]
   },

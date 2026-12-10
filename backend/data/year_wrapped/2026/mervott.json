@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-10-25",
         "film_url": "https://letterboxd.com/film/the-unforgettable-actor-of-student-films/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/kZ5agjDsKHkQuVLqU7E2EPRGFDc.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/5/8/2/0/3/7/1582037-the-unforgettable-actor-of-student-films-0-230-0-345-crop.jpg?v=3ed8ee04df",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Avatar",
@@ -40,7 +41,8 @@
         "rating": 4.5,
         "watch_date": "2026-01-18",
         "film_url": "https://letterboxd.com/film/avatar/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/gKY6q7SjCkAU6FqvqWybDYgUKIF.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/1p/mh/li/l2/b7nR3eKeTOwHPKmDLUWunIGasKo-0-230-0-345-crop.jpg?v=0bb5ec98ec",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Avatar: Fire and Ash",
@@ -48,7 +50,8 @@
         "rating": 4.5,
         "watch_date": "2026-01-31",
         "film_url": "https://letterboxd.com/film/avatar-fire-and-ash/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/bRBeSHfGHwkEpImlhxPmOcUsaeg.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/7/0/0/0/7/70007-avatar-fire-and-ash-0-230-0-345-crop.jpg?v=5d2f8b35b1",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Hamnet",
@@ -56,7 +59,8 @@
         "rating": 4.5,
         "watch_date": "2026-03-06",
         "film_url": "https://letterboxd.com/film/hamnet/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/vbeyOZm2bvBXcbgPD3v6o94epPX.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/7/7/2/2/3/2/772232-hamnet-0-230-0-345-crop.jpg?v=631489314d",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Obsession",
@@ -64,7 +68,8 @@
         "rating": 4.5,
         "watch_date": "2026-07-18",
         "film_url": "https://letterboxd.com/film/obsession-2025/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/bRwnj8WEKBCvmfeUNOukJPwB43K.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/2/3/4/4/7/2/1234472-obsession-2025-2-0-230-0-345-crop.jpg?v=cff6fc00b6",
+        "poster_source": "letterboxd"
       }
     ]
   },

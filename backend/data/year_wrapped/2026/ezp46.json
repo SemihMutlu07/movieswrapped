@@ -44,7 +44,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-02",
         "film_url": "https://letterboxd.com/film/15-minutes-of-war/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/mHXzqCiAmgVhhJscGJIQH94vac0.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/1/5/4/8/9/415489-15-minutes-of-war-0-230-0-345-crop.jpg?v=e9fa522ad8",
+        "poster_source": "letterboxd"
       },
       {
         "title": "300",
@@ -52,7 +53,8 @@
         "rating": 5.0,
         "watch_date": "2026-10-08",
         "film_url": "https://letterboxd.com/film/300/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/h7Lcio0c9ohxPhSZg42eTlKIVVY.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/1/1/1/51111-300-0-230-0-345-crop.jpg?v=84df44bf2e",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Army of Thieves",
@@ -60,7 +62,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-14",
         "film_url": "https://letterboxd.com/film/army-of-thieves/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/j04Oepj3LGTWSb1ltXm0pcy50Xq.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/7/1/4/2/7/9/714279-army-of-thieves-0-230-0-345-crop.jpg?v=7a2e61004c",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Asterix and Obelix vs. Caesar",
@@ -68,7 +71,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-29",
         "film_url": "https://letterboxd.com/film/asterix-and-obelix-vs-caesar/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/sJ4zNakOuWcsW6ssH1qk80JehQ2.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/7/0/3/6/47036-asterix-obelix-take-on-caesar-0-230-0-345-crop.jpg?v=5eace31b17",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Back to the Future",
@@ -76,7 +80,8 @@
         "rating": 5.0,
         "watch_date": "2026-11-28",
         "film_url": "https://letterboxd.com/film/back-to-the-future/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/vN5B5WgYscRGcQpVhHl6p9DDTP0.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/9/4/5/51945-back-to-the-future-0-230-0-345-crop.jpg?v=b818c8ce28",
+        "poster_source": "letterboxd"
       }
     ]
   },

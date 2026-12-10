@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-21",
         "film_url": "https://letterboxd.com/film/peaky-blinders-the-immortal-man/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/gRMalasZEzsZi4w2VFuYusfSfqf.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/7/8/7/8/4/9/787849-peaky-blinders-the-immortal-man-0-230-0-345-crop.jpg?v=4236d354ae",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The Odyssey",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-17",
         "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/2/5/5/3/9/4/1255394-the-odyssey-2026-0-230-0-345-crop.jpg?v=1eed046d0c",
+        "poster_source": "letterboxd"
       },
       {
         "title": "You Can See Everything",
@@ -48,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-11-13",
         "film_url": "https://letterboxd.com/film/you-can-see-everything/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/1CfIdJEAm3m1bgZ0jgjmZRxiCi5.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/6/2/9/4/4/3/1629443-you-can-see-everything-0-230-0-345-crop.jpg?v=84f6724d74",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Marty Supreme",
@@ -56,7 +59,8 @@
         "rating": 4.5,
         "watch_date": "2026-01-12",
         "film_url": "https://letterboxd.com/film/marty-supreme/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/lYWEXbQgRTR4ZQleSXAgRbxAjvq.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/9/7/4/9/9/1197499-marty-supreme-0-230-0-345-crop.jpg?v=b14a26bb43",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Backrooms",
@@ -64,7 +68,8 @@
         "rating": 4.0,
         "watch_date": "2026-06-21",
         "film_url": "https://letterboxd.com/film/backrooms-2026/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/rhGx6E3qRNMgj3i5su2oukNHwIQ.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/9/7/6/4/1/9/976419-backrooms-2026-0-230-0-345-crop.jpg?v=f7a99e3fc8",
+        "poster_source": "letterboxd"
       }
     ]
   },

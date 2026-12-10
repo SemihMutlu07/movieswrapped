@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-18",
         "film_url": "https://letterboxd.com/film/biutiful/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/4BLshBMp8INRDhvfuKwxMlHDIIt.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/1p/k5/k3/rl/p5NWzd6DNvlJpt2gl1eOq6Wiemj-0-230-0-345-crop.jpg?v=f94c9f903e",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Lilya 4-ever",
@@ -40,7 +41,8 @@
         "rating": 4.0,
         "watch_date": "2026-06-20",
         "film_url": "https://letterboxd.com/film/lilya-4-ever/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/5i1uhvcdv2Iogx0Bb1znvUmkCvN.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/4/8/0/7/44807-lilya-4-ever-0-230-0-345-crop.jpg?v=d54f518af6",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Love",
@@ -48,7 +50,8 @@
         "rating": 4.0,
         "watch_date": "2026-10-07",
         "film_url": "https://letterboxd.com/film/love-2015/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/7QPeVsr9rcFU9Gl90yg0gTOTpVv.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/2/1/8/8/9/5/218895-love-0-230-0-345-crop.jpg?v=6d622e3fa8",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Jaws",
@@ -56,7 +59,8 @@
         "rating": 3.5,
         "watch_date": "2026-07-29",
         "film_url": "https://letterboxd.com/film/jaws/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/lxM6kqilAdpdhqUl2biYp5frUxE.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/5/4/2/51542-jaws-0-230-0-345-crop.jpg?v=03299455f6",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Sinners",
@@ -64,7 +68,8 @@
         "rating": 3.5,
         "watch_date": "2026-01-27",
         "film_url": "https://letterboxd.com/film/sinners-2025/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/fWPgbnt2LSqkQ6cdQc0SZN9CpLm.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/1/6/6/0/0/1116600-sinners-2025-0-230-0-345-crop.jpg?v=5996b7d555",
+        "poster_source": "letterboxd"
       }
     ]
   },

@@ -38,7 +38,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-25",
         "film_url": "https://letterboxd.com/film/aptallara-guzel-gelen-televizyon-dizileri/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/n9TF8crD83GeRcACjEEBAblGgfd.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/6/9/4/0/6/5/694065-aptallara-guzel-gelen-televizyon-dizileri-0-230-0-345-crop.jpg?v=6e4ec2415d",
+        "poster_source": "letterboxd"
       },
       {
         "title": "BABA",
@@ -46,7 +47,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-29",
         "film_url": "https://letterboxd.com/film/baba-2026/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/7XV2cL1dtDCVXLMmB5nRG4qYUh0.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/6/0/7/0/8/7/1607087-baba-2026-0-230-0-345-crop.jpg?v=c9177d214b",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Boğaziçi Bizimdir",
@@ -54,7 +56,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-17",
         "film_url": "https://letterboxd.com/film/bogazici-bizimdir/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/cDMLAoTld3wppCq0je7YEbqcpmY.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/5/1/5/9/3/3/1515933-bogazici-bizimdir-0-230-0-345-crop.jpg?v=449b853344",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Bütün Salakları Öldürmeliyiz",
@@ -62,7 +65,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-29",
         "film_url": "https://letterboxd.com/film/butun-salaklar-oldurmeliyiz/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/bQarO0JYPhr9bPxpJHhoeOjtHBk.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/5/8/5/4/9/5/1585495-butun-salaklar-oldurmeliyiz-0-230-0-345-crop.jpg?v=8317d180ff",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Elleri Var Özgürlüğün",
@@ -70,7 +74,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-09",
         "film_url": "https://letterboxd.com/film/elleri-var-ozgurlugun/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/iffay1PnSuIRwXGaHD6FkbgF1Df.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/6/0/6/0/5/0/1606050-elleri-var-ozgurlugun-0-230-0-345-crop.jpg?v=568d8a3781",
+        "poster_source": "letterboxd"
       }
     ]
   },

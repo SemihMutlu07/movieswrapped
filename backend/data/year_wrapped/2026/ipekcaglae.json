@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-20",
         "film_url": "https://letterboxd.com/film/get-out-2017/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/tFXcEccSQMf3lfhfXKSU9iRBpa3.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/3/5/3/1/1/7/353117-get-out-0-230-0-345-crop.jpg?v=136acec030",
+        "poster_source": "letterboxd"
       },
       {
         "title": "People We Meet on Vacation",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-05",
         "film_url": "https://letterboxd.com/film/people-we-meet-on-vacation/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/peG6482ALJQ9Tbvv2P38BquVk0f.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/9/3/2/8/5/6/932856-people-we-meet-on-vacation-0-230-0-345-crop.jpg?v=c98853a2fc",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The Break-Up",
@@ -48,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-24",
         "film_url": "https://letterboxd.com/film/the-break-up/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/ghCLIPRZNAndBoIZJ8f7lN5Mlly.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/6/8/4/3/46843-the-break-up-0-230-0-345-crop.jpg?v=b5e0137acc",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The Fall",
@@ -56,7 +59,8 @@
         "rating": 5.0,
         "watch_date": "2026-11-21",
         "film_url": "https://letterboxd.com/film/the-fall/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/ez7xavvDr5yDz4sSvI55xDp0BoU.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/2/8/2/2/42822-the-fall-0-230-0-345-crop.jpg?v=21978da70d",
+        "poster_source": "letterboxd"
       },
       {
         "title": "City of God",
@@ -64,7 +68,8 @@
         "rating": 4.5,
         "watch_date": "2026-06-23",
         "film_url": "https://letterboxd.com/film/city-of-god/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/k7eYdWvhYQyRQoU2TB2A2Xu2TfD.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/5/2/3/51523-city-of-god-0-230-0-345-crop.jpg?v=7517ea94ce",
+        "poster_source": "letterboxd"
       }
     ]
   },

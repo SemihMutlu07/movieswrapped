@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-21",
         "film_url": "https://letterboxd.com/film/all-about-my-mother/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/hjQhzhkGYXPNM96k0mOgob6HMmn.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/b3/fr/od/2f/jopVQl2gYGPeSfEfDX9ZktlG0In-0-230-0-345-crop.jpg?v=355ee6a895",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Bee Movie",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-15",
         "film_url": "https://letterboxd.com/film/bee-movie/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/tX2mgKFUkzFMZingSVD4vioZNz2.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/8/7/9/1/48791-bee-movie-0-230-0-345-crop.jpg?v=2b9ece5cba",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Coco",
@@ -48,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-10-08",
         "film_url": "https://letterboxd.com/film/coco-2017/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/6Ryitt95xrO8KXuqRGm1fUuNwqF.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/3p/mh/wq/v9/6Ryitt95xrO8KXuqRGm1fUuNwqF-0-230-0-345-crop.jpg?v=2a90bd6512",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Head-On",
@@ -56,7 +59,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-07",
         "film_url": "https://letterboxd.com/film/head-on-2004/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/9L5BBJiXZss58EBcbw0l4holdzZ.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/7/1/0/51710-head-on-0-230-0-345-crop.jpg?v=4abd0cadb3",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Love Likes Coincidences",
@@ -64,7 +68,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-23",
         "film_url": "https://letterboxd.com/film/love-likes-coincidences/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/yGGAVANrwyRILduyEl6godYCgqX.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/9/1/9/6/9196-love-likes-coincidences-0-230-0-345-crop.jpg?v=07e8188451",
+        "poster_source": "letterboxd"
       }
     ]
   },

@@ -38,7 +38,8 @@
         "rating": 5.0,
         "watch_date": "2026-11-20",
         "film_url": "https://letterboxd.com/film/10-things-i-hate-about-you/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/ujERk3aKABXU3NDXOAxEQYTHe9A.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/9/0/4/7/49047-10-things-i-hate-about-you-0-230-0-345-crop.jpg?v=55ccac3542",
+        "poster_source": "letterboxd"
       },
       {
         "title": "12 Angry Men",
@@ -46,7 +47,8 @@
         "rating": 5.0,
         "watch_date": "2026-11-14",
         "film_url": "https://letterboxd.com/film/12-angry-men/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/7/0/0/51700-12-angry-men-0-230-0-345-crop.jpg?v=b8aaf291a9",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Akira",
@@ -54,7 +56,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-28",
         "film_url": "https://letterboxd.com/film/akira/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/neZ0ykEsPqxamsX6o5QNUFILQrz.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/xk/25/lu/0m/mi2Axov7Hy20wieoGfrbqDWLjSr-0-230-0-345-crop.jpg?v=dd1e90619a",
+        "poster_source": "letterboxd"
       },
       {
         "title": "American Pie",
@@ -62,7 +65,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-26",
         "film_url": "https://letterboxd.com/film/american-pie/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/5P68by2Thn8wHAziyWGEw2O7hco.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/0/5/2/1/50521-american-pie-0-230-0-345-crop.jpg?v=fdda0fda98",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Blue Valentine",
@@ -70,7 +74,8 @@
         "rating": 5.0,
         "watch_date": "2026-11-18",
         "film_url": "https://letterboxd.com/film/blue-valentine/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/dc8BdKnDY5Iy28KzUGtHIXuqqFK.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/dn/ni/2p/7i/r8l15gDSQMupjKXEyXkOMkRpcsn-0-230-0-345-crop.jpg?v=6c93540868",
+        "poster_source": "letterboxd"
       }
     ]
   },

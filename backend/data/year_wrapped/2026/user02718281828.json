@@ -32,7 +32,8 @@
         "rating": 1.0,
         "watch_date": "2026-07-18",
         "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/2/5/5/3/9/4/1255394-the-odyssey-2026-0-230-0-345-crop.jpg?v=1eed046d0c",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Obsession",
@@ -40,7 +41,8 @@
         "rating": 0.0,
         "watch_date": "2026-07-06",
         "film_url": "https://letterboxd.com/film/obsession-2025/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/bRwnj8WEKBCvmfeUNOukJPwB43K.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/2/3/4/4/7/2/1234472-obsession-2025-2-0-230-0-345-crop.jpg?v=cff6fc00b6",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Oslo, August 31st",
@@ -48,7 +50,8 @@
         "rating": 0.0,
         "watch_date": "2026-08-31",
         "film_url": "https://letterboxd.com/film/oslo-august-31st/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/a9WUrw5Dkl8mumi2YlOlpt2f5Dc.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/e6/m1/vn/g6/nitgCJ1g0ebztZHG0KwcojWlyPA-0-230-0-345-crop.jpg?v=d5466d278c",
+        "poster_source": "letterboxd"
       }
     ]
   },

@@ -38,7 +38,8 @@
         "rating": 5.0,
         "watch_date": "2026-04-24",
         "film_url": "https://letterboxd.com/film/buena-vista-social-club/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/b8psTDXSelHiab1I7L8rFdYs0IC.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/5/0/1/6/45016-buena-vista-social-club-0-230-0-345-crop.jpg?v=77243f7059",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Citizen Vigilante",
@@ -46,7 +47,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-19",
         "film_url": "https://letterboxd.com/film/citizen-vigilante/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/6LmJD3Wohe0g4U62wgi7RyJqfE4.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/2/9/5/3/0/6/1295306-citizen-vigilante-0-230-0-345-crop.jpg?v=fd3d1803f2",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Hereditary",
@@ -54,7 +56,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-26",
         "film_url": "https://letterboxd.com/film/hereditary/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/4GFPuL14eXi66V96xBWY73Y9PfR.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/2/4/3/4/8/424348-hereditary-0-230-0-345-crop.jpg?v=470e48b681",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Route 666",
@@ -62,7 +65,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-21",
         "film_url": "https://letterboxd.com/film/route-666/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/mrTWXADgmrvPmXsC7PX7V7yAIEh.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/0/5/9/8/10598-route-666-0-230-0-345-crop.jpg?v=fe151ddbae",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Dead Poets Society",
@@ -70,7 +74,8 @@
         "rating": 4.5,
         "watch_date": "2026-09-07",
         "film_url": "https://letterboxd.com/film/dead-poets-society/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/erzbMlcNHOdx24AXOcn2ZKA7R1q.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/8/4/6/51846-dead-poets-society-0-230-0-345-crop.jpg?v=9273e8acf7",
+        "poster_source": "letterboxd"
       }
     ]
   },

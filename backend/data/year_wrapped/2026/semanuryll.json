@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-30",
         "film_url": "https://letterboxd.com/film/barbie-in-the-12-dancing-princesses/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/yBB7PwXRFJ29U8m8SnTcWVizFvM.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/4/2/2/5/44225-barbie-in-the-12-dancing-princesses-0-230-0-345-crop.jpg?v=50d2e7feaf",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Coraline",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-10-08",
         "film_url": "https://letterboxd.com/film/coraline/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/4jeFXQYytChdZYE9JYO7Un87IlW.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/2/7/7/9/42779-coraline-0-230-0-345-crop.jpg?v=b792483e2a",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Legally Blonde 2: Red, White & Blonde",
@@ -48,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-14",
         "film_url": "https://letterboxd.com/film/legally-blonde-2-red-white-blonde/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/4kC0UGTuJgFnlZq2ZM6OiY7nuY8.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/6/3/3/4/46334-legally-blonde-2-red-white-blonde-0-230-0-345-crop.jpg?v=478107aac7",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Lost in Translation",
@@ -56,7 +59,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-06",
         "film_url": "https://letterboxd.com/film/lost-in-translation/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/3jCLmYDIIiSMPujbwygNpqdpM8N.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/th/b5/6c/gl/5T8VvuFTdaawKLJk34i69Utaw7o-0-230-0-345-crop.jpg?v=ce6ae8e1b4",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The Incredible Hulk",
@@ -64,7 +68,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-14",
         "film_url": "https://letterboxd.com/film/the-incredible-hulk/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/gKzYx79y0AQTL4UAk1cBQJ3nvrm.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/0/8/2/7/50827-the-incredible-hulk-0-230-0-345-crop.jpg?v=f03c15122c",
+        "poster_source": "letterboxd"
       }
     ]
   },

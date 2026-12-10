@@ -38,7 +38,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-20",
         "film_url": "https://letterboxd.com/film/autumn/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/qR9eLd7Yi7A6gDzdxuQHNiQAeRF.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/4/6/0/3/44603-autumn-0-230-0-345-crop.jpg?v=ae3be91131",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Bee Movie",
@@ -46,7 +47,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-15",
         "film_url": "https://letterboxd.com/film/bee-movie/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/tX2mgKFUkzFMZingSVD4vioZNz2.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/8/7/9/1/48791-bee-movie-0-230-0-345-crop.jpg?v=2b9ece5cba",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Love Likes Coincidences",
@@ -54,7 +56,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-22",
         "film_url": "https://letterboxd.com/film/love-likes-coincidences/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/yGGAVANrwyRILduyEl6godYCgqX.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/9/1/9/6/9196-love-likes-coincidences-0-230-0-345-crop.jpg?v=07e8188451",
+        "poster_source": "letterboxd"
       },
       {
         "title": "North by Northwest",
@@ -62,7 +65,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-24",
         "film_url": "https://letterboxd.com/film/north-by-northwest/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/kNOFPQrel9YFCVzI0DF8FnCEpCw.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/8/4/3/51843-north-by-northwest-0-230-0-345-crop.jpg?v=b7064eeb7d",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Possession",
@@ -70,7 +74,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-11",
         "film_url": "https://letterboxd.com/film/possession/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/A9bnRn05riOKWftvQlLKa2gl51n.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/8c/pk/z8/4v/aIjO3kraeaD4MDBSef3rTO2vIuZ-0-230-0-345-crop.jpg?v=cb9f332628",
+        "poster_source": "letterboxd"
       }
     ]
   },

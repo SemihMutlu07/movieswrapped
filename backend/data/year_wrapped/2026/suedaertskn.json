@@ -38,7 +38,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-15",
         "film_url": "https://letterboxd.com/film/barry-lyndon/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/gZFoY1aL5x7AlfCbLPp3ysAmHt6.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/0f/r6/bn/w7/x2JQCgLjieWOwvImeGtLmuNgsrq-0-230-0-345-crop.jpg?v=9c250ee969",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Bring Her Back",
@@ -46,7 +47,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-12",
         "film_url": "https://letterboxd.com/film/bring-her-back/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/1Q3GlCXGYWELifxANYZ5OVMRVZl.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/0/3/7/6/2/7/1037627-bring-her-back-0-230-0-345-crop.jpg?v=defe1dae77",
+        "poster_source": "letterboxd"
       },
       {
         "title": "D.I.S.C.O.",
@@ -54,7 +56,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-21",
         "film_url": "https://letterboxd.com/film/disco-2026/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/jHXxVDqA130tXf8O20OHLDom4hD.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/4/2/9/3/1/7/1429317-disco-2026-0-230-0-345-crop.jpg?v=8f4cb1db4c",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Das Boot",
@@ -62,7 +65,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-14",
         "film_url": "https://letterboxd.com/film/das-boot/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/hNfAYNCMRthp9iruF5Q6S1z4bVA.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/7/0/2/51702-das-boot-0-230-0-345-crop.jpg?v=353abf1303",
+        "poster_source": "letterboxd"
       },
       {
         "title": "From Dusk Till Dawn",
@@ -70,7 +74,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-16",
         "film_url": "https://letterboxd.com/film/from-dusk-till-dawn/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/sV3kIAmvJ9tPz4Lq5fuf9LLMxte.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/3/9/7/51397-from-dusk-till-dawn-0-230-0-345-crop.jpg?v=8cdce617f0",
+        "poster_source": "letterboxd"
       }
     ]
   },

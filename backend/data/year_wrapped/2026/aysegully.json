@@ -44,7 +44,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-23",
         "film_url": "https://letterboxd.com/film/10-things-i-hate-about-you/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/ujERk3aKABXU3NDXOAxEQYTHe9A.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/9/0/4/7/49047-10-things-i-hate-about-you-0-230-0-345-crop.jpg?v=55ccac3542",
+        "poster_source": "letterboxd"
       },
       {
         "title": "A Cinderella Story",
@@ -52,7 +53,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-22",
         "film_url": "https://letterboxd.com/film/a-cinderella-story/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/ukwP7gDPWxj1R1dW5iN3mnxkL3D.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/5/4/6/4/45464-a-cinderella-story-0-230-0-345-crop.jpg?v=56abbbe59a",
+        "poster_source": "letterboxd"
       },
       {
         "title": "About Time",
@@ -60,7 +62,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-22",
         "film_url": "https://letterboxd.com/film/about-time/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/ls6zswrOZVhCXQBh96DlbnLBajM.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/uo/th/yf/uz/zSuh8dGwqpsWR7ccvYbfxbSZ37o-0-230-0-345-crop.jpg?v=7276b6e978",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Ayla: The Daughter of War",
@@ -68,7 +71,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-10",
         "film_url": "https://letterboxd.com/film/ayla-the-daughter-of-war/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/8RELLU0RK9hRIteLzHFZ0dK8YSi.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/0/3/8/3/4/403834-ayla-the-daughter-of-war-0-230-0-345-crop.jpg?v=a3e983026a",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Gone Girl",
@@ -76,7 +80,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-23",
         "film_url": "https://letterboxd.com/film/gone-girl/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/ts996lKsxvjkO2yiYG0ht4qAicO.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/4/9/8/5/7/149857-gone-girl-0-230-0-345-crop.jpg?v=dfe3c8018b",
+        "poster_source": "letterboxd"
       }
     ]
   },

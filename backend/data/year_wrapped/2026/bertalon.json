@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-29",
         "film_url": "https://letterboxd.com/film/backrooms-2026/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/rhGx6E3qRNMgj3i5su2oukNHwIQ.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/9/7/6/4/1/9/976419-backrooms-2026-0-230-0-345-crop.jpg?v=f7a99e3fc8",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The Odyssey",
@@ -40,7 +41,8 @@
         "rating": 4.5,
         "watch_date": "2026-08-15",
         "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/2/5/5/3/9/4/1255394-the-odyssey-2026-0-230-0-345-crop.jpg?v=1eed046d0c",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Obsession",
@@ -48,7 +50,8 @@
         "rating": 4.0,
         "watch_date": "2026-07-03",
         "film_url": "https://letterboxd.com/film/obsession-2025/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/bRwnj8WEKBCvmfeUNOukJPwB43K.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/2/3/4/4/7/2/1234472-obsession-2025-2-0-230-0-345-crop.jpg?v=cff6fc00b6",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Portrait of a Lady on Fire",
@@ -56,7 +59,8 @@
         "rating": 4.0,
         "watch_date": "2026-08-23",
         "film_url": "https://letterboxd.com/film/portrait-of-a-lady-on-fire/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/2LquGwEhbg3soxSCs9VNyh5VJd9.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/6/0/8/3/0/460830-portrait-of-a-lady-on-fire-0-230-0-345-crop.jpg?v=79b0f67aa9",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The Devil Wears Prada 2",
@@ -64,7 +68,8 @@
         "rating": 4.0,
         "watch_date": "2026-05-21",
         "film_url": "https://letterboxd.com/film/the-devil-wears-prada-2/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/fCAURTUx3YfsJ8k9I0UamjSILiR.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/9/5/5/8/6/1195586-the-devil-wears-prada-2-0-230-0-345-crop.jpg?v=0d955add69",
+        "poster_source": "letterboxd"
       }
     ]
   },

@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-11-17",
         "film_url": "https://letterboxd.com/film/apocalypse-now/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/gQB8Y5RCMkv2zwzFHbUJX3kAhvA.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/2/6/9/0/2690-apocalypse-now-0-230-0-345-crop.jpg?v=d4f99c09a3",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Barry Lyndon",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-21",
         "film_url": "https://letterboxd.com/film/barry-lyndon/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/gZFoY1aL5x7AlfCbLPp3ysAmHt6.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/0f/r6/bn/w7/x2JQCgLjieWOwvImeGtLmuNgsrq-0-230-0-345-crop.jpg?v=9c250ee969",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Chopin, a Sonata in Paris",
@@ -48,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-24",
         "film_url": "https://letterboxd.com/film/chopin-a-sonata-in-paris/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/gi3WvAR233g0CMgakiszl4h5oiG.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/8/1/9/6/2/1181962-chopin-a-sonata-in-paris-0-230-0-345-crop.jpg?v=3240fe66fb",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Climax",
@@ -56,7 +59,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-18",
         "film_url": "https://letterboxd.com/film/climax-2018/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/47IXH2iEWwX0F7vIyGXaKQ0psBG.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/3/6/8/7/3/436873-climax-0-230-0-345-crop.jpg?v=b3003b4908",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Contempt",
@@ -64,7 +68,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-04",
         "film_url": "https://letterboxd.com/film/contempt/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/kNElbRcp4Qz6wmJ9kH5vdY004Hq.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/pt/by/s9/xe/e8AFmkWiY6MS7Em4GmLuqjEDc1v-0-230-0-345-crop.jpg?v=9745581dd9",
+        "poster_source": "letterboxd"
       }
     ]
   },

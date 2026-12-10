@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-28",
         "film_url": "https://letterboxd.com/film/city-of-god/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/k7eYdWvhYQyRQoU2TB2A2Xu2TfD.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/5/2/3/51523-city-of-god-0-230-0-345-crop.jpg?v=7517ea94ce",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Deniz Göktaş: Ölü Deniz",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-25",
         "film_url": "https://letterboxd.com/film/deniz-goktas-olu-deniz/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/aN9BzLzCSsakDVJG2y2udpwKMYj.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/5/8/7/1/3/3/1587133-deniz-goktas-olu-deniz-0-230-0-345-crop.jpg?v=9a128b351d",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Esirgenenler",
@@ -48,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-27",
         "film_url": "https://letterboxd.com/film/esirgenenler/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/atpGUmM9PHzh8E1KC4a7coKFAfB.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/5/2/0/0/9/7/1520097-esirgenenler-0-230-0-345-crop.jpg?v=de394ade31",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Primer",
@@ -56,7 +59,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-03",
         "film_url": "https://letterboxd.com/film/primer/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/xEoq2WmDzpzxhkHEsmOYOg6BPg6.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/2/6/8/2/2682-primer-0-230-0-345-crop.jpg?v=0e02010779",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Stranger in My Pocket",
@@ -64,7 +68,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-27",
         "film_url": "https://letterboxd.com/film/stranger-in-my-pocket/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/1iWCVSE8nXpSZ3EnAGuPz3Bp6WH.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/2/7/4/7/3/427473-stranger-in-my-pocket-0-230-0-345-crop.jpg?v=e9713962b5",
+        "poster_source": "letterboxd"
       }
     ]
   },

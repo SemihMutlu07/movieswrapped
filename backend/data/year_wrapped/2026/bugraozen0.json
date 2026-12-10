@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-15",
         "film_url": "https://letterboxd.com/film/anora/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/cgXk2tNYhJZLXdBDO5DidAVzQ82.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/9/5/9/5/4/0/959540-anora-0-230-0-345-crop.jpg?v=6f92877033",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Dune",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-12-01",
         "film_url": "https://letterboxd.com/film/dune-2021/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/v1tRXZ4JtD2Iv6fjkPvT4GiwslV.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/nx/8b/vs/gc/cDbNAY0KM84cxXhmj8f0dLWza3t-0-230-0-345-crop.jpg?v=49eed12751",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Interstellar",
@@ -48,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-03",
         "film_url": "https://letterboxd.com/film/interstellar/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/6/2/1/117621-interstellar-0-230-0-345-crop.jpg?v=7ad89e6666",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Spider-Man: Brand New Day",
@@ -56,7 +59,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-31",
         "film_url": "https://letterboxd.com/film/spider-man-brand-new-day/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/8/7/2/8/7/1/872871-spider-man-brand-new-day-0-230-0-345-crop.jpg?v=ebe6beb4fc",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The Blind Side",
@@ -64,7 +68,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-14",
         "film_url": "https://letterboxd.com/film/the-blind-side/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/PhpAdRopu0sOWf0BY7vVtxrRD3.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/et/lu/jq/mu/the-blind-side-0-230-0-345-crop.jpg?v=075ead1c26",
+        "poster_source": "letterboxd"
       }
     ]
   },

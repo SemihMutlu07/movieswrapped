@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-12-03",
         "film_url": "https://letterboxd.com/film/crime-and-punishment/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/8e5It3XyWUigGNYNoEvgtLdm3P1.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/2/1/2/6/6/21266-crime-and-punishment-0-230-0-345-crop.jpg?v=ba78e8688a",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Crime and Punishment",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-11-29",
         "film_url": "https://letterboxd.com/film/crime-and-punishment-1923/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/3smcAE3nhfjNBgVllK2LtKpEbxG.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/2/8/5/8/8/128588-crime-and-punishment-1923-0-230-0-345-crop.jpg?v=8539a5dd43",
+        "poster_source": "letterboxd"
       },
       {
         "title": "M",
@@ -48,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-11-24",
         "film_url": "https://letterboxd.com/film/m/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/bTdZk3q2DWpBRnLiaaItKFWOVhI.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/3/2/0/51320-m-0-230-0-345-crop.jpg?v=8c52412b7a",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Primetime",
@@ -56,7 +59,8 @@
         "rating": 5.0,
         "watch_date": "2026-11-02",
         "film_url": "https://letterboxd.com/film/primetime-2026/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/lmrulvLbmaejTix1YaMxo1oGhH1.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/2/6/2/0/1/9/1262019-primetime-2026-0-230-0-345-crop.jpg?v=41640d6988",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Wild Horse Nine",
@@ -64,7 +68,8 @@
         "rating": 5.0,
         "watch_date": "2026-11-08",
         "film_url": "https://letterboxd.com/film/wild-horse-nine/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/dNJFRtVg3xLQ7dbNIQ55cmmIniD.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/8/0/2/6/3/2/802632-wild-horse-nine-0-230-0-345-crop.jpg?v=eade7a541c",
+        "poster_source": "letterboxd"
       }
     ]
   },

@@ -38,7 +38,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-22",
         "film_url": "https://letterboxd.com/film/one-fine-morning-2022/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/ekqrjI2w1xl7Q3OdexkFLz38BG8.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/6/6/9/1/9/8/669198-one-fine-morning-0-230-0-345-crop.jpg?v=79441094f0",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Six Feet Under: In Memoriam",
@@ -46,7 +47,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-08",
         "film_url": "https://letterboxd.com/film/six-feet-under-in-memoriam/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/kY9GIZrcpFD30ytJesHdVqrYjp.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/6/8/6/9/1/2/686912-six-feet-under-in-memoriam-0-230-0-345-crop.jpg?v=2cf9160b68",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The Best of Youth",
@@ -54,7 +56,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-06",
         "film_url": "https://letterboxd.com/film/the-best-of-youth/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/ltmcFRvTeAgBgMLUGa15KzDSQqs.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/5/0/9/4/45094-the-best-of-youth-0-230-0-345-crop.jpg?v=202934d561",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The French Dispatch of the Liberty, Kansas Evening Sun",
@@ -62,7 +65,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-04",
         "film_url": "https://letterboxd.com/film/the-french-dispatch-of-the-liberty-kansas/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/6JXR3KJH5roiBCjWFt09xfgxHZc.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/7/1/2/0/7/471207-the-french-dispatch-of-the-liberty-kansas-0-230-0-345-crop.jpg?v=e344a82574",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Kramer vs. Kramer",
@@ -70,7 +74,8 @@
         "rating": 4.5,
         "watch_date": "2026-03-09",
         "film_url": "https://letterboxd.com/film/kramer-vs-kramer/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/3CUP5V5SWfHSK4qvkZF7lMNyugY.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/f5/2a/8g/mv/oyYtH37h8rLUxlERoD49losVvlg-0-230-0-345-crop.jpg?v=eff55ab255",
+        "poster_source": "letterboxd"
       }
     ]
   },

@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-28",
         "film_url": "https://letterboxd.com/film/12-angry-men/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/7/0/0/51700-12-angry-men-0-230-0-345-crop.jpg?v=b8aaf291a9",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Ponyo",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-11-23",
         "film_url": "https://letterboxd.com/film/ponyo/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/yp8vEZflGynlEylxEesbYasc06i.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/4/5/9/4/44594-ponyo-0-230-0-345-crop.jpg?v=6e5faa20db",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Smiling Eyes",
@@ -48,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-04",
         "film_url": "https://letterboxd.com/film/smiling-eyes/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/p9rr1TO9soC5VWCUAoSMAbP0CF6.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/8/1/4/1814-smiling-eyes-0-230-0-345-crop.jpg?v=6e87af26d3",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Taxi Driver",
@@ -56,7 +59,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-10",
         "film_url": "https://letterboxd.com/film/taxi-driver/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/ekstpH614fwDX8DUln1a2Opz0N8.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/9/4/7/51947-taxi-driver-0-230-0-345-crop.jpg?v=3ae07cca2d",
+        "poster_source": "letterboxd"
       },
       {
         "title": "After Hours",
@@ -64,7 +68,8 @@
         "rating": 4.5,
         "watch_date": "2026-09-11",
         "film_url": "https://letterboxd.com/film/after-hours/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/8upjM945SVY99tu2Z8OG27Jd4m6.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/2z/7c/vx/lo/qpr5tRmvyx4rbv1gKMKbW1v5JUC-0-230-0-345-crop.jpg?v=3f65cdcb25",
+        "poster_source": "letterboxd"
       }
     ]
   },

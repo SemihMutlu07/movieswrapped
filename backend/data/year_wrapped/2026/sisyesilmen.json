@@ -38,7 +38,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-12",
         "film_url": "https://letterboxd.com/film/disco-2026/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/jHXxVDqA130tXf8O20OHLDom4hD.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/4/2/9/3/1/7/1429317-disco-2026-0-230-0-345-crop.jpg?v=8f4cb1db4c",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Hugo",
@@ -46,7 +47,8 @@
         "rating": 5.0,
         "watch_date": "2026-10-03",
         "film_url": "https://letterboxd.com/film/hugo/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/1dxRq3o3l3bVWNRvvSb7rRf68qp.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/kp/9v/8u/7j/rSmmVKeW3nsP86V2S6R7ePs4CFw-0-230-0-345-crop.jpg?v=2e7a1b811a",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Mine",
@@ -54,7 +56,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-01",
         "film_url": "https://letterboxd.com/film/mine-1982/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/7mzlay0miUkplT0EsKdR8znOVpe.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/2/2/7/3/1/4/227314-mine-0-230-0-345-crop.jpg?v=c5e44ca7d1",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Weapons",
@@ -62,7 +65,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-19",
         "film_url": "https://letterboxd.com/film/weapons-2025/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/cpf7vsRZ0MYRQcnLWteD5jK9ymT.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/9/7/2/1/0/9/972109-weapons-2025-0-230-0-345-crop.jpg?v=8100270337",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Wolfs",
@@ -70,7 +74,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-22",
         "film_url": "https://letterboxd.com/film/wolfs/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/vOX1Zng472PC2KnS0B9nRfM8aaZ.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/7/8/9/0/1/0/789010-wolfs-0-230-0-345-crop.jpg?v=dc5ee2be96",
+        "poster_source": "letterboxd"
       }
     ]
   },

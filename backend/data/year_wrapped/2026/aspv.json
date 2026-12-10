@@ -38,7 +38,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-30",
         "film_url": "https://letterboxd.com/film/1917/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/iZf0KyrE25z1sage4SYFLCCrMi9.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/6/0/1/5/5/460155-1917-0-230-0-345-crop.jpg?v=9eb1d95df5",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Beetlejuice",
@@ -46,7 +47,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-22",
         "film_url": "https://letterboxd.com/film/beetlejuice/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/nnl6OWkyPpuMm595hmAxNW3rZFn.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/rs/wk/3i/nt/gWnW7vxm8yr01TVLQhL4aI02orp-0-230-0-345-crop.jpg?v=f8250fbc59",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Bugonia",
@@ -54,7 +56,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-27",
         "film_url": "https://letterboxd.com/film/bugonia/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/rSdOua3wKMEaFWDcKAYWRjXQWOt.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/6/2/5/4/0/0/625400-bugonia-0-230-0-345-crop.jpg?v=4c6649150e",
+        "poster_source": "letterboxd"
       },
       {
         "title": "CMXXIV",
@@ -62,7 +65,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-04",
         "film_url": "https://letterboxd.com/film/cmxxiv/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/zN25h6zhlYLEnrCv1Zv3MWjtLoy.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/8/7/5/3/6/5/875365-cmxxiv-0-230-0-345-crop.jpg?v=6576e9b440",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Climax",
@@ -70,7 +74,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-01",
         "film_url": "https://letterboxd.com/film/climax-2018/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/47IXH2iEWwX0F7vIyGXaKQ0psBG.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/3/6/8/7/3/436873-climax-0-230-0-345-crop.jpg?v=b3003b4908",
+        "poster_source": "letterboxd"
       }
     ]
   },

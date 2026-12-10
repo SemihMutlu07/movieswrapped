@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-04-11",
         "film_url": "https://letterboxd.com/film/annem-hakknda/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/A9AbO5qfzntHkZqWDpB4f9YW0HW.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/4/6/1/8/9/5/1461895-annem-hakknda-0-230-0-345-crop.jpg?v=06bda4b9b5",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Ice Age",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-04-14",
         "film_url": "https://letterboxd.com/film/ice-age/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/gLhHHZUzeseRXShoDyC4VqLgsNv.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/6/7/0/51670-ice-age-0-230-0-345-crop.jpg?v=e24a5fb66e",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Ice Age: The Meltdown",
@@ -48,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-04-15",
         "film_url": "https://letterboxd.com/film/ice-age-the-meltdown/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/zDduhCHasKQ9YOTvlOreHem7Wbi.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/mo/zt/u1/sw/eEyTnhc3V5ggDaShQocn03gKRzu-0-230-0-345-crop.jpg?v=85ce364fd1",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Kajillionaire",
@@ -56,7 +59,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-18",
         "film_url": "https://letterboxd.com/film/kajillionaire/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/fkqJJDb4u9rEyJu8Jm8H1P2mux4.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/7/0/3/6/9/470369-kajillionaire-0-230-0-345-crop.jpg?v=25d122300c",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Lady Parts",
@@ -64,7 +68,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-21",
         "film_url": "https://letterboxd.com/film/lady-parts/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/9YcqOmFwqJ0XR8uwknSS7WnGl8o.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/6/5/4/3/8/8/654388-lady-parts-0-230-0-345-crop.jpg?v=dd838829a6",
+        "poster_source": "letterboxd"
       }
     ]
   },

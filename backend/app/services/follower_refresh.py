@@ -23,6 +23,12 @@ poster. It needs ``TMDB_API_KEY`` and never fetches diary HTML:
     export TMDB_API_KEY=...
     python -m app.services.follower_refresh --enrich-posters --year 2026
 
+Letterboxd's own poster for every top-rated film comes from the film page
+(--letterboxd-posters, run from a home IP). TMDB is only the fallback, and
+--overwrite replaces poster URLs that are already stored:
+
+    python -m app.services.follower_refresh --letterboxd-posters --overwrite --year 2026
+
 The client that read these diaries from a home network is curl_cffi with
 chrome131 impersonation. Followers pagination follows the ``a.next`` link only.
 Leave about 1.5 seconds between requests. On a Cloudflare 403, wait 90 seconds
@@ -53,6 +59,7 @@ from app.services.diary_year import (
     FetchedPage,
     HEADERS,
     _attach_posters,
+    _tmdb_poster,
     _classify,
     compute_year_stats,
     load_stored_year,
@@ -61,6 +68,8 @@ from app.services.diary_year import (
     stored_year_path,
     write_stored_year,
 )
+
+from app.services.letterboxd_posters import LetterboxdBlocked, PosterResolver, film_slug
 
 PAGE_DELAY_SECONDS = 1.5
 PAGE_RETRY_DELAY_SECONDS = 90.0
@@ -431,17 +440,17 @@ def _stored_usernames(year: int) -> list[str]:
             if name and name not in seen and stored_year_path(name, year).is_file():
                 seen.add(name)
                 ordered.append(name)
-        if ordered:
-            return ordered
     year_dir = store_root() / str(year)
-    if not year_dir.is_dir():
-        return []
-    names = []
-    for path in sorted(year_dir.glob("*.json")):
-        if path.name in ("index.json", "last_report.json"):
-            continue
-        names.append(path.stem.lower())
-    return names
+    on_disk: list[str] = []
+    if year_dir.is_dir():
+        for path in sorted(year_dir.glob("*.json")):
+            if path.name in ("index.json", "last_report.json", "last_poster_enrich_report.json"):
+                continue
+            on_disk.append(path.stem.lower())
+    if index_path.is_file() and ordered:
+        # A diary file the followers index does not list (for example a user added by hand) still counts.
+        return ordered + [name for name in on_disk if name not in seen]
+    return on_disk
 
 
 def enrich_stored_posters(
@@ -521,6 +530,106 @@ def enrich_stored_posters(
     return report
 
 
+def enrich_letterboxd_posters(
+    year: int,
+    *,
+    only: Optional[list[str]] = None,
+    overwrite: bool = False,
+    tmdb_fallback: bool = True,
+    resolver: Optional[PosterResolver] = None,
+    delay: float = 1.2,
+) -> dict[str, Any]:
+    """Set stats.top_rated[].poster_url to Letterboxd's poster for each film.
+
+    One film-page request per unique film (cached by slug). Without overwrite,
+    rows that already have a poster are left alone. A film Letterboxd cannot
+    give a poster for keeps its stored poster, or gets TMDB's when it has none.
+    """
+    started = time.perf_counter()
+    if only is None:
+        targets = _stored_usernames(year)
+    else:
+        targets = []
+        for name in only:
+            cleaned = name.strip().lstrip("@").lower()
+            if cleaned and cleaned not in targets:
+                targets.append(cleaned)
+    if resolver is None:
+        configured = os.getenv("LETTERBOXD_POSTER_CACHE", "").strip()
+        cache_path = Path(configured) if configured else Path(__file__).resolve().parents[2] / "tmdb_cache" / "letterboxd_posters.json"
+        resolver = PosterResolver(fetch=chrome131_fetch, delay=delay, cache_path=cache_path)
+    use_tmdb = tmdb_fallback and bool(os.getenv("TMDB_API_KEY", "").strip())
+    report: dict[str, Any] = {
+        "year": year,
+        "started_at": _now(),
+        "letterboxd_contacted": True,
+        "overwrite": overwrite,
+        "targets": targets,
+        "updated": [],
+        "unchanged": [],
+        "skipped": [],
+        "counts": {"letterboxd": 0, "tmdb_fallback": 0, "kept_existing": 0, "missing": 0},
+        "blocked": False,
+    }
+    counts = report["counts"]
+    try:
+        for username in targets:
+            if load_stored_year(username, year) is None:
+                report["skipped"].append({"username": username, "reason": "missing_or_invalid_store"})
+                continue
+            # Edit the file as stored: load_stored_year() rewrites cached/fetch_ms, and
+            # write_stored_year() would stamp a new generated_at on an unchanged diary.
+            path = stored_year_path(username, year)
+            payload = json.loads(path.read_text(encoding="utf-8"))
+            stats = payload.get("stats")
+            if not isinstance(stats, dict):
+                report["skipped"].append({"username": username, "reason": "missing_stats"})
+                continue
+            changed = 0
+            for row in stats.get("top_rated") or []:
+                if not isinstance(row, dict):
+                    continue
+                if row.get("poster_url") and not overwrite:
+                    counts["kept_existing"] += 1
+                    continue
+                slug = film_slug(row.get("film_url"))
+                poster = resolver.resolve(slug) if slug else None
+                source = "letterboxd"
+                if not poster:
+                    if row.get("poster_url"):
+                        counts["kept_existing"] += 1
+                        continue
+                    poster = _tmdb_poster(str(row.get("title") or ""), row.get("release_year")) if use_tmdb else None
+                    source = "tmdb"
+                if not poster:
+                    counts["missing"] += 1
+                    continue
+                counts["letterboxd" if source == "letterboxd" else "tmdb_fallback"] += 1
+                if row.get("poster_url") != poster or row.get("poster_source") != source:
+                    row["poster_url"] = poster
+                    row["poster_source"] = source
+                    changed += 1
+            if changed:
+                temporary = path.with_suffix(".json.tmp")
+                temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+                temporary.replace(path)
+                report["updated"].append({"username": username, "path": str(path), "posters_changed": changed})
+            else:
+                report["unchanged"].append({"username": username})
+    except LetterboxdBlocked as exc:
+        report["blocked"] = True
+        report["blocked_reason"] = str(exc)
+    finally:
+        resolver.close()
+    report["resolver"] = resolver.stats
+    report["finished_at"] = _now()
+    report["elapsed_ms"] = int((time.perf_counter() - started) * 1000)
+    report_path = store_root() / str(year) / "last_poster_enrich_report.json"
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    return report
+
+
 def main(argv: Optional[list[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Store full-year diaries for a member and their followers.")
     parser.add_argument("--seed", default="semihmutsuz")
@@ -534,6 +643,13 @@ def main(argv: Optional[list[str]] = None) -> int:
         action="store_true",
         help="Fill missing stats.top_rated posters via TMDB only. Does not scrape Letterboxd.",
     )
+    parser.add_argument(
+        "--letterboxd-posters",
+        action="store_true",
+        help="Set stats.top_rated posters from each Letterboxd film page (home IP only). TMDB is the fallback.",
+    )
+    parser.add_argument("--overwrite", action="store_true", help="With --letterboxd-posters: replace posters that are already stored.")
+    parser.add_argument("--film-delay", type=float, default=1.2, help="Seconds between Letterboxd film page requests.")
     args = parser.parse_args(argv)
     only = [part for part in args.users.split(",") if part.strip()] or None
     if args.import_path:
@@ -541,6 +657,24 @@ def main(argv: Optional[list[str]] = None) -> int:
         imported = import_prepared_export(document, year=args.year)
         print(json.dumps({"ok": True, "wrote": len(imported["wrote"]), "followers": imported["followers"]}, indent=2))
         return 0
+    if args.letterboxd_posters:
+        report = enrich_letterboxd_posters(
+            args.year,
+            only=only,
+            overwrite=args.overwrite,
+            delay=args.film_delay,
+        )
+        print(json.dumps({
+            "ok": not report["blocked"],
+            "blocked": report["blocked"],
+            "counts": report["counts"],
+            "updated": len(report["updated"]),
+            "unchanged": len(report["unchanged"]),
+            "skipped": report["skipped"],
+            "resolver": report["resolver"],
+            "elapsed_ms": report["elapsed_ms"],
+        }, ensure_ascii=False, indent=2))
+        return 2 if report["blocked"] else 0
     if args.enrich_posters:
         try:
             report = enrich_stored_posters(args.year, only=only)

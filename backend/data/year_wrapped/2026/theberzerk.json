@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-12",
         "film_url": "https://letterboxd.com/film/6-underground/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/lnWkyG3LLgbbrIEeyl5mK5VRFe4.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/3/9/7/1/7/439717-6-underground-0-230-0-345-crop.jpg?v=37580d3386",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Drug War",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-06",
         "film_url": "https://letterboxd.com/film/drug-war/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/2ndg350jismgWwag7RrDHb6zGo4.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/8/8/4/9/1/88491-drug-war-0-230-0-345-crop.jpg?v=f74ead1afc",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Parasite",
@@ -48,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-04",
         "film_url": "https://letterboxd.com/film/parasite-2019/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/2/6/4/0/6/426406-parasite-0-230-0-345-crop.jpg?v=8f5653f710",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The Lord of the Rings: The Fellowship of the Ring",
@@ -56,7 +59,8 @@
         "rating": 5.0,
         "watch_date": "2026-04-27",
         "film_url": "https://letterboxd.com/film/the-lord-of-the-rings-the-fellowship-of-the-ring/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/6oom5QYQ2yQTMJIbnvbkBL9cHo6.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/3t/vq/0u/m6/1tX9ZlgVvWjAQhMs1vAfsYpi7VK-0-230-0-345-crop.jpg?v=30bbb824e1",
+        "poster_source": "letterboxd"
       },
       {
         "title": "About Time",
@@ -64,7 +68,8 @@
         "rating": 4.5,
         "watch_date": "2026-03-25",
         "film_url": "https://letterboxd.com/film/about-time/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/ls6zswrOZVhCXQBh96DlbnLBajM.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/uo/th/yf/uz/zSuh8dGwqpsWR7ccvYbfxbSZ37o-0-230-0-345-crop.jpg?v=7276b6e978",
+        "poster_source": "letterboxd"
       }
     ]
   },

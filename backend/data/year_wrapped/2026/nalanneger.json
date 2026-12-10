@@ -38,7 +38,8 @@
         "rating": 5.0,
         "watch_date": "2026-11-12",
         "film_url": "https://letterboxd.com/film/red-eye/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/ba0v2Uluo5MZe3Yto3MH9NQq792.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/5/2/8/2/45282-red-eye-0-230-0-345-crop.jpg?v=7d7fb89685",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The Greatest Hits",
@@ -46,7 +47,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-27",
         "film_url": "https://letterboxd.com/film/the-greatest-hits/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/cve12HkI9psBUfmkx7FeBciaQN7.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/9/1/0/9/1/8/910918-the-greatest-hits-0-230-0-345-crop.jpg?v=450c6ff85c",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Hamnet",
@@ -54,7 +56,8 @@
         "rating": 4.5,
         "watch_date": "2026-02-08",
         "film_url": "https://letterboxd.com/film/hamnet/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/vbeyOZm2bvBXcbgPD3v6o94epPX.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/7/7/2/2/3/2/772232-hamnet-0-230-0-345-crop.jpg?v=631489314d",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Synecdoche, New York",
@@ -62,7 +65,8 @@
         "rating": 4.5,
         "watch_date": "2026-01-29",
         "film_url": "https://letterboxd.com/film/synecdoche-new-york/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/5UwdhrjXhUgsiDhe1dpS9z4yj7q.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/z9/j9/kx/ve/l3r5MgeN0UUySPbf6aWeUyKGdb2-0-230-0-345-crop.jpg?v=0185077fb6",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The Big Blue",
@@ -70,7 +74,8 @@
         "rating": 4.5,
         "watch_date": "2026-10-16",
         "film_url": "https://letterboxd.com/film/the-big-blue/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/3t5t7yaFiTJQlqxiTkXJMFZdkh3.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/8/7/6/51876-the-big-blue-0-230-0-345-crop.jpg?v=06765cb4f4",
+        "poster_source": "letterboxd"
       }
     ]
   },

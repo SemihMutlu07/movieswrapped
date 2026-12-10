@@ -38,7 +38,8 @@
         "rating": 5.0,
         "watch_date": "2026-10-30",
         "film_url": "https://letterboxd.com/film/aftersun/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/evKz85EKouVbIr51zy5fOtpNRPg.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/8/6/8/5/5/8/868558-aftersun-0-230-0-345-crop.jpg?v=5ce2118fca",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Autumn Sonata",
@@ -46,7 +47,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-26",
         "film_url": "https://letterboxd.com/film/autumn-sonata/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/6beNbtCXv3GkzHkxkGYf38ib7v8.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/dr/d3/nw/gv/m4I32itPMlRWqWJamFAwFDbrBXp-0-230-0-345-crop.jpg?v=45433653ca",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Backrooms",
@@ -54,7 +56,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-30",
         "film_url": "https://letterboxd.com/film/backrooms-2026/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/rhGx6E3qRNMgj3i5su2oukNHwIQ.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/9/7/6/4/1/9/976419-backrooms-2026-0-230-0-345-crop.jpg?v=f7a99e3fc8",
+        "poster_source": "letterboxd"
       },
       {
         "title": "It's Such a Beautiful Day",
@@ -62,7 +65,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-13",
         "film_url": "https://letterboxd.com/film/its-such-a-beautiful-day/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/hop0dsM4nxyNENGhBhpJWTCJ5rS.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/on/mj/ou/k4/such%20a%20beautiful-0-230-0-345-crop.jpg?v=70d7c20455",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Me Before You",
@@ -70,7 +74,8 @@
         "rating": 5.0,
         "watch_date": "2026-04-21",
         "film_url": "https://letterboxd.com/film/me-before-you/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/oo2Q3T8juOYFh2G1YJ3oSMAfUyq.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/2/2/3/3/9/3/223393-me-before-you-0-230-0-345-crop.jpg?v=710c5c01aa",
+        "poster_source": "letterboxd"
       }
     ]
   },

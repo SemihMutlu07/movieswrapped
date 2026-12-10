@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-27",
         "film_url": "https://letterboxd.com/film/amrum/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/z87OLGYXojP3bJjp0EpbutpvGTy.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/5/2/7/5/1/1152751-amrum-0-230-0-345-crop.jpg?v=3030abe919",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Cici",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-18",
         "film_url": "https://letterboxd.com/film/cici-2022/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/fxNW0JZdqy39IjYMJixn9vj7B1d.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/9/2/5/6/3/2/925632-cici-0-230-0-345-crop.jpg?v=a655fd83e6",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Die My Love",
@@ -48,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-29",
         "film_url": "https://letterboxd.com/film/die-my-love/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/kajpShbFhOdpl6yCrLezMrr9tB4.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/9/3/1/4/8/0/931480-die-my-love-0-230-0-345-crop.jpg?v=0aac5c73bb",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Marty Supreme",
@@ -56,7 +59,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-23",
         "film_url": "https://letterboxd.com/film/marty-supreme/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/lYWEXbQgRTR4ZQleSXAgRbxAjvq.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/9/7/4/9/9/1197499-marty-supreme-0-230-0-345-crop.jpg?v=b14a26bb43",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The Fall",
@@ -64,7 +68,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-23",
         "film_url": "https://letterboxd.com/film/the-fall/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/ez7xavvDr5yDz4sSvI55xDp0BoU.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/2/8/2/2/42822-the-fall-0-230-0-345-crop.jpg?v=21978da70d",
+        "poster_source": "letterboxd"
       }
     ]
   },

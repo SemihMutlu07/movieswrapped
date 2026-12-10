@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-10-08",
         "film_url": "https://letterboxd.com/film/before-i-fall/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/eowzonDJMCuNXoJGVkP9Z7oCmiM.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/3/3/2/1/2/6/332126-before-i-fall-0-230-0-345-crop.jpg?v=cc0f48c685",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Call Me by Your Name",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-12",
         "film_url": "https://letterboxd.com/film/call-me-by-your-name/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/gXiE0WveDnT0n5J4sW9TMxXF4oT.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/g9/9t/cc/7u/tcNniniS4rfqrLH0oORikJfnIwY-0-230-0-345-crop.jpg?v=f0c073f2b4",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Girl, Interrupted",
@@ -48,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-26",
         "film_url": "https://letterboxd.com/film/girl-interrupted/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/dOBdatHIVppvmRFw2z7bf9VKJr9.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/1x/ad/d5/5d/vp46lgVDiFdT4Hw5WIISOPwnMaH-0-230-0-345-crop.jpg?v=d07803f1c3",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Good Time",
@@ -56,7 +59,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-23",
         "film_url": "https://letterboxd.com/film/good-time/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/yE1c9hj5Hf8a9KplAdRdhADqUro.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/3/6/2/3/6/2/362362-good-time-0-230-0-345-crop.jpg?v=f7b17715d2",
+        "poster_source": "letterboxd"
       },
       {
         "title": "In the Family",
@@ -64,7 +68,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-20",
         "film_url": "https://letterboxd.com/film/in-the-family-2017/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/sN7K0hKpmafcyVv2x6M6Pp7fK4M.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/0/8/4/7/1/408471-aile-arasnda-0-230-0-345-crop.jpg?v=9309e64cf3",
+        "poster_source": "letterboxd"
       }
     ]
   },

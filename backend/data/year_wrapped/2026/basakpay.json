@@ -38,7 +38,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-01",
         "film_url": "https://letterboxd.com/film/black-swan/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/viWheBd44bouiLCHgNMvahLThqx.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/yt/ae/iz/kj/bIjkE9Og0nulRycj144sCcQcsZ6-0-230-0-345-crop.jpg?v=a571e4c644",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Blue Valentine",
@@ -46,7 +47,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-17",
         "film_url": "https://letterboxd.com/film/blue-valentine/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/dc8BdKnDY5Iy28KzUGtHIXuqqFK.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/dn/ni/2p/7i/r8l15gDSQMupjKXEyXkOMkRpcsn-0-230-0-345-crop.jpg?v=6c93540868",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Colony",
@@ -54,7 +56,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-20",
         "film_url": "https://letterboxd.com/film/colony-2026/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/enz3WLx5QU1FUyhXZld04QWIc6N.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/2/6/2/1/7/0/1262170-colony-2026-0-230-0-345-crop.jpg?v=cdc4b4bf4b",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Coraline",
@@ -62,7 +65,8 @@
         "rating": 5.0,
         "watch_date": "2026-11-19",
         "film_url": "https://letterboxd.com/film/coraline/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/4jeFXQYytChdZYE9JYO7Un87IlW.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/2/7/7/9/42779-coraline-0-230-0-345-crop.jpg?v=b792483e2a",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Creep",
@@ -70,7 +74,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-18",
         "film_url": "https://letterboxd.com/film/creep-2014/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/qn53D574tT0YRyLgirEFHQwGUXw.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/7/4/9/2/8/174928-creep-0-230-0-345-crop.jpg?v=d01c2ba3a8",
+        "poster_source": "letterboxd"
       }
     ]
   },

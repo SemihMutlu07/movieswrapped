@@ -38,7 +38,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-22",
         "film_url": "https://letterboxd.com/film/500-days-of-summer/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/qXAuQ9hF30sQRsXf40OfRVl0MJZ.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/3/9/3/5/0/39350--500-days-of-summer-0-230-0-345-crop.jpg?v=05995ae0b3",
+        "poster_source": "letterboxd"
       },
       {
         "title": "12 Angry Men",
@@ -46,7 +47,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-28",
         "film_url": "https://letterboxd.com/film/12-angry-men/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/7/0/0/51700-12-angry-men-0-230-0-345-crop.jpg?v=b8aaf291a9",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Alvin and the Chipmunks",
@@ -54,7 +56,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-30",
         "film_url": "https://letterboxd.com/film/alvin-and-the-chipmunks/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/3s3WvpKPXXeKAPketDDqiQTi20S.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/8/2/9/8/48298-alvin-and-the-chipmunks-0-230-0-345-crop.jpg?v=5ad5d3b4e2",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Braveheart",
@@ -62,7 +65,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-09",
         "film_url": "https://letterboxd.com/film/braveheart/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/or1gBugydmjToAEq7OZY0owwFk.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/kd/dn/w8/u2/2qAgGeYdLjelOEqjW9FYvPHpplC-0-230-0-345-crop.jpg?v=4c238c1082",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Coco",
@@ -70,7 +74,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-04",
         "film_url": "https://letterboxd.com/film/coco-2017/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/6Ryitt95xrO8KXuqRGm1fUuNwqF.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/3p/mh/wq/v9/6Ryitt95xrO8KXuqRGm1fUuNwqF-0-230-0-345-crop.jpg?v=2a90bd6512",
+        "poster_source": "letterboxd"
       }
     ]
   },

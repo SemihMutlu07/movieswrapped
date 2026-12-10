@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-06",
         "film_url": "https://letterboxd.com/film/ticket-2026/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/1tzERH50P5c2mFWtLbgixzLZS1L.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/4/9/5/8/1/1/1495811-bilet-0-230-0-345-crop.jpg?v=326d662b3a",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Esirgenenler",
@@ -40,7 +41,8 @@
         "rating": 4.5,
         "watch_date": "2026-03-27",
         "film_url": "https://letterboxd.com/film/esirgenenler/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/atpGUmM9PHzh8E1KC4a7coKFAfB.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/5/2/0/0/9/7/1520097-esirgenenler-0-230-0-345-crop.jpg?v=de394ade31",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Finding Dory",
@@ -48,7 +50,8 @@
         "rating": 4.5,
         "watch_date": "2026-07-03",
         "film_url": "https://letterboxd.com/film/finding-dory/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/3UVe8NL1E2ZdUZ9EDlKGJY5UzE.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/9/9/4/0/2/99402-finding-dory-0-230-0-345-crop.jpg?v=7f9734ec2d",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Spider-Man: Brand New Day",
@@ -56,7 +59,8 @@
         "rating": 4.5,
         "watch_date": "2026-08-04",
         "film_url": "https://letterboxd.com/film/spider-man-brand-new-day/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/8/7/2/8/7/1/872871-spider-man-brand-new-day-0-230-0-345-crop.jpg?v=ebe6beb4fc",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Toy Story 5",
@@ -64,7 +68,8 @@
         "rating": 4.5,
         "watch_date": "2026-07-03",
         "film_url": "https://letterboxd.com/film/toy-story-5/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/sfQtVlIHljToOwYjhe21KPGzZWK.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/9/7/7/1/8/6/977186-toy-story-5-0-230-0-345-crop.jpg?v=d0ac6a7d01",
+        "poster_source": "letterboxd"
       }
     ]
   },

@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-23",
         "film_url": "https://letterboxd.com/film/little-trouble-girls/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/etH5TJk18eua1i4xke8E2rYEpqB.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/9/1/9/0/1/7/919017-little-trouble-girls-0-230-0-345-crop.jpg?v=fb4d320382",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Red Beard",
@@ -40,7 +41,8 @@
         "rating": 4.5,
         "watch_date": "2026-05-21",
         "film_url": "https://letterboxd.com/film/red-beard/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/iYNH3Re0JSypoYaWvZtERUnNaJL.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/9/5/9/6/49596-red-beard-0-230-0-345-crop.jpg?v=7af28735a1",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Shoplifters",
@@ -48,7 +50,8 @@
         "rating": 4.0,
         "watch_date": "2026-10-24",
         "film_url": "https://letterboxd.com/film/shoplifters/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/4nfRUOv3LX5zLn98WS1WqVBk9E9.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/3/5/1/2/9/435129-shoplifters-0-230-0-345-crop.jpg?v=f4c3e34d37",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The Big Short",
@@ -56,7 +59,8 @@
         "rating": 4.0,
         "watch_date": "2026-03-21",
         "film_url": "https://letterboxd.com/film/the-big-short/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/scVEaJEwP8zUix8vgmMoJJ9Nq0w.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/2/4/6/0/1/3/246013-the-big-short-0-230-0-345-crop.jpg?v=53fc881989",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Time to Love",
@@ -64,7 +68,8 @@
         "rating": 4.0,
         "watch_date": "2026-03-02",
         "film_url": "https://letterboxd.com/film/time-to-love/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/9j4p13FyX0HDkpCfCk7XBmWsRuB.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/9/7/7/1/5/97715-time-to-love-0-230-0-345-crop.jpg?v=1225cbd69b",
+        "poster_source": "letterboxd"
       }
     ]
   },

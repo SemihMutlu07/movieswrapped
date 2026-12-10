@@ -38,7 +38,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-09",
         "film_url": "https://letterboxd.com/film/f1/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/9PXZIUsSDh4alB80jheWX4fhZmy.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/8/1/7/9/7/7/817977-f1-the-movie-0-230-0-345-crop.jpg?v=f5ae2b99b9",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Fatma of the Forest",
@@ -46,7 +47,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-14",
         "film_url": "https://letterboxd.com/film/fatma-of-the-forest/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/ejZ1GiGYYhGw0njf1sbMvjn9dkv.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/4/8/0/5/2/548052-fatma-of-the-forest-0-230-0-345-crop.jpg?v=64fe42f8e4",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The Fall",
@@ -54,7 +56,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-01",
         "film_url": "https://letterboxd.com/film/the-fall/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/ez7xavvDr5yDz4sSvI55xDp0BoU.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/2/8/2/2/42822-the-fall-0-230-0-345-crop.jpg?v=21978da70d",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The Hangover Part III",
@@ -62,7 +65,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-24",
         "film_url": "https://letterboxd.com/film/the-hangover-part-iii/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/vtxuPWkdllLNLVyGjKYa267ntuH.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/8/7/9/5/3/87953-the-hangover-part-iii-0-230-0-345-crop.jpg?v=f0e2a6655e",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Toy Story 5",
@@ -70,7 +74,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-29",
         "film_url": "https://letterboxd.com/film/toy-story-5/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/sfQtVlIHljToOwYjhe21KPGzZWK.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/9/7/7/1/8/6/977186-toy-story-5-0-230-0-345-crop.jpg?v=d0ac6a7d01",
+        "poster_source": "letterboxd"
       }
     ]
   },

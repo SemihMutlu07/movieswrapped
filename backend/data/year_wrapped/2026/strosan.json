@@ -38,7 +38,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-14",
         "film_url": "https://letterboxd.com/film/grave-of-the-fireflies/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/k9tv1rXZbOhH7eiCk378x61kNQ1.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/4/5/5/8/44558-grave-of-the-fireflies-0-230-0-345-crop.jpg?v=0c61fd55f0",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Mulan II",
@@ -46,7 +47,8 @@
         "rating": 5.0,
         "watch_date": "2026-10-02",
         "film_url": "https://letterboxd.com/film/mulan-ii/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/mIHE3BKyAKG8ocRAoZuCQN1NTv9.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/4/6/6/9/44669-mulan-ii-0-230-0-345-crop.jpg?v=04536c9a9e",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Obsession",
@@ -54,7 +56,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-13",
         "film_url": "https://letterboxd.com/film/obsession-2025/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/bRwnj8WEKBCvmfeUNOukJPwB43K.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/2/3/4/4/7/2/1234472-obsession-2025-2-0-230-0-345-crop.jpg?v=cff6fc00b6",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Raw",
@@ -62,7 +65,8 @@
         "rating": 5.0,
         "watch_date": "2026-11-12",
         "film_url": "https://letterboxd.com/film/raw-2016/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/kc8jT1MAiKM0iwdjAwC5lQrTNry.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/3/2/7/9/7/4/327974-raw-0-230-0-345-crop.jpg?v=fe5f9080d2",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The Edge of Heaven",
@@ -70,7 +74,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-22",
         "film_url": "https://letterboxd.com/film/the-edge-of-heaven/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/kqhVVpXFtOotSlK0npVaBHXUqxV.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/0/5/9/9/50599-the-edge-of-heaven-0-230-0-345-crop.jpg?v=3df29077a1",
+        "poster_source": "letterboxd"
       }
     ]
   },

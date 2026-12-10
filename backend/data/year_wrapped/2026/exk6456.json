@@ -50,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-01",
         "film_url": "https://letterboxd.com/film/10-things-i-hate-about-you/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/ujERk3aKABXU3NDXOAxEQYTHe9A.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/9/0/4/7/49047-10-things-i-hate-about-you-0-230-0-345-crop.jpg?v=55ccac3542",
+        "poster_source": "letterboxd"
       },
       {
         "title": "A Cup of Turkish Coffee",
@@ -58,7 +59,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-27",
         "film_url": "https://letterboxd.com/film/a-cup-of-turkish-coffee/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/7VOzQ9nOSrtTi8Gi4MrysqnRFH9.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/3/3/7/5/3/0/1337530-a-cup-of-turkish-coffee-0-230-0-345-crop.jpg?v=fceac3b932",
+        "poster_source": "letterboxd"
       },
       {
         "title": "A.R.O.G",
@@ -66,7 +68,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-21",
         "film_url": "https://letterboxd.com/film/arog/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/5v3xYyHyJJKIyraRyR64szqCTkO.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/3/6/7/8/0/36780-arog-0-230-0-345-crop.jpg?v=83978c804e",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Aftersun",
@@ -74,7 +77,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-07",
         "film_url": "https://letterboxd.com/film/aftersun/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/evKz85EKouVbIr51zy5fOtpNRPg.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/8/6/8/5/5/8/868558-aftersun-0-230-0-345-crop.jpg?v=5ce2118fca",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Alvin and the Chipmunks",
@@ -82,7 +86,8 @@
         "rating": 5.0,
         "watch_date": "2026-04-16",
         "film_url": "https://letterboxd.com/film/alvin-and-the-chipmunks/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/3s3WvpKPXXeKAPketDDqiQTi20S.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/8/2/9/8/48298-alvin-and-the-chipmunks-0-230-0-345-crop.jpg?v=5ad5d3b4e2",
+        "poster_source": "letterboxd"
       }
     ]
   },

@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-04-22",
         "film_url": "https://letterboxd.com/film/all-thats-left-of-you/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/iTGzHTKpb828Gbd7mcQqCjEYd5b.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/0/3/5/7/6/1103576-all-thats-left-of-you-0-230-0-345-crop.jpg?v=934acb8416",
+        "poster_source": "letterboxd"
       },
       {
         "title": "In the Mood for Love",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-10-25",
         "film_url": "https://letterboxd.com/film/in-the-mood-for-love/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/8BgGbbWiLNhPtkMkN0gGTnbtvBv.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/g1/7l/2j/qk/tSRdvZY1waXrTeMqeLBmq9IRs08-0-230-0-345-crop.jpg?v=938633fc19",
+        "poster_source": "letterboxd"
       },
       {
         "title": "La Haine",
@@ -48,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-03",
         "film_url": "https://letterboxd.com/film/la-haine/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/OHdz4GxlkcdLubyo7bSoIBkibu.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/6/8/4/51684-la-haine-0-230-0-345-crop.jpg?v=b6677cc136",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Wuthering Heights",
@@ -56,7 +59,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-13",
         "film_url": "https://letterboxd.com/film/wuthering-heights-2026/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/3YBce6dTh1D5oCMITXk2S5QhPt.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/9/6/9/1/1/1196911-wuthering-heights-2026-0-230-0-345-crop.jpg?v=7d02cf3bdc",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Where Do We Go Now?",
@@ -64,7 +68,8 @@
         "rating": 4.5,
         "watch_date": "2026-02-20",
         "film_url": "https://letterboxd.com/film/where-do-we-go-now/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/crYsh9vt7ujWoI4o91bfclYp7WM.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/6/3/9/1/5/63915-where-do-we-go-now--0-230-0-345-crop.jpg?v=e602455296",
+        "poster_source": "letterboxd"
       }
     ]
   },

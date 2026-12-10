@@ -38,7 +38,8 @@
         "rating": 5.0,
         "watch_date": "2026-04-21",
         "film_url": "https://letterboxd.com/film/barry-lyndon/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/gZFoY1aL5x7AlfCbLPp3ysAmHt6.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/0f/r6/bn/w7/x2JQCgLjieWOwvImeGtLmuNgsrq-0-230-0-345-crop.jpg?v=9c250ee969",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Blindness",
@@ -46,7 +47,8 @@
         "rating": 5.0,
         "watch_date": "2026-04-05",
         "film_url": "https://letterboxd.com/film/blindness/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/deBsx5IxyqCC217j3VY24TkkE0Z.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/7/7/9/7/47797-blindness-0-230-0-345-crop.jpg?v=f9a8ae197e",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Boğaziçi Bizimdir",
@@ -54,7 +56,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-19",
         "film_url": "https://letterboxd.com/film/bogazici-bizimdir/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/cDMLAoTld3wppCq0je7YEbqcpmY.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/5/1/5/9/3/3/1515933-bogazici-bizimdir-0-230-0-345-crop.jpg?v=449b853344",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Esirgenenler",
@@ -62,7 +65,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-27",
         "film_url": "https://letterboxd.com/film/esirgenenler/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/atpGUmM9PHzh8E1KC4a7coKFAfB.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/5/2/0/0/9/7/1520097-esirgenenler-0-230-0-345-crop.jpg?v=de394ade31",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Harry Potter and the Chamber of Secrets",
@@ -70,7 +74,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-24",
         "film_url": "https://letterboxd.com/film/harry-potter-and-the-chamber-of-secrets/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/sdEOH0992YZ0QSxgXNIGLq1ToUi.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/rj/yc/zl/ex/g8IQhqYYLERU0UxjVaySP46PFEZ-0-230-0-345-crop.jpg?v=d867145245",
+        "poster_source": "letterboxd"
       }
     ]
   },

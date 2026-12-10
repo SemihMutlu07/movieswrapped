@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-31",
         "film_url": "https://letterboxd.com/film/fighting-spirit-mashiba-vs-kimura/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/9UNq2kogJ0fNA6TfFJdJt0PXOwV.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/9/9/5/0/19950-hajime-no-ippo-mashiba-vs-kimura-0-230-0-345-crop.jpg?v=a9f4d93ba9",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Recep Ivedik",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-18",
         "film_url": "https://letterboxd.com/film/recep-ivedik/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/heKqSDyQuVzPrQIuvY5mqC3oc6M.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/3/1/5/0/3/31503-recep-ivedik-0-230-0-345-crop.jpg?v=30e7981aa6",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Warrior",
@@ -48,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-25",
         "film_url": "https://letterboxd.com/film/warrior/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/zeGvf99lr63RcvFXa6Woyq3iPs1.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/6/9/4/2/6942-warrior-0-230-0-345-crop.jpg?v=c1ab9c744a",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Ticket",
@@ -56,7 +59,8 @@
         "rating": 4.5,
         "watch_date": "2026-02-06",
         "film_url": "https://letterboxd.com/film/ticket-2026/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/1tzERH50P5c2mFWtLbgixzLZS1L.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/4/9/5/8/1/1/1495811-bilet-0-230-0-345-crop.jpg?v=326d662b3a",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Trainspotting",
@@ -64,7 +68,8 @@
         "rating": 4.5,
         "watch_date": "2026-08-15",
         "film_url": "https://letterboxd.com/film/trainspotting/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/1jUC02qsqS2NxBMFarbIhcQtazV.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/4/9/7/51497-trainspotting-0-230-0-345-crop.jpg?v=c8597f6cb5",
+        "poster_source": "letterboxd"
       }
     ]
   },

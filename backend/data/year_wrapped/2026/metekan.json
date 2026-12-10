@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-28",
         "film_url": "https://letterboxd.com/film/12-angry-men/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/7/0/0/51700-12-angry-men-0-230-0-345-crop.jpg?v=b8aaf291a9",
+        "poster_source": "letterboxd"
       },
       {
         "title": "A Clockwork Orange",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-24",
         "film_url": "https://letterboxd.com/film/a-clockwork-orange/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/4sHeTAp65WrSSuc05nRBKddhBxO.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/8/6/7/51867-a-clockwork-orange-0-230-0-345-crop.jpg?v=d6d5407b50",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Inside Job",
@@ -48,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-03",
         "film_url": "https://letterboxd.com/film/inside-job-2010/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/7yXXIWec24htucjsZS1sDuPLqw8.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/2/0/5/5/0/20550-inside-job-0-230-0-345-crop.jpg?v=c2edfc88d0",
+        "poster_source": "letterboxd"
       },
       {
         "title": "La Haine",
@@ -56,7 +59,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-26",
         "film_url": "https://letterboxd.com/film/la-haine/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/OHdz4GxlkcdLubyo7bSoIBkibu.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/6/8/4/51684-la-haine-0-230-0-345-crop.jpg?v=b6677cc136",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Lessons of Darkness",
@@ -64,7 +68,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-04",
         "film_url": "https://letterboxd.com/film/lessons-of-darkness/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/rSQaIbOQj6SUSOxr3BEiAmCoj1P.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/2/7/3/3/12733-lessons-of-darkness-0-230-0-345-crop.jpg?v=6946318b34",
+        "poster_source": "letterboxd"
       }
     ]
   },

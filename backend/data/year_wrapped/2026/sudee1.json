@@ -38,7 +38,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-18",
         "film_url": "https://letterboxd.com/film/breathless/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/9Wx0Wdn2EOqeCZU4SP6tlS3LOml.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/7/8/7/51787-breathless-0-230-0-345-crop.jpg?v=53a2f150d5",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Die My Love",
@@ -46,7 +47,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-09",
         "film_url": "https://letterboxd.com/film/die-my-love/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/kajpShbFhOdpl6yCrLezMrr9tB4.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/9/3/1/4/8/0/931480-die-my-love-0-230-0-345-crop.jpg?v=0aac5c73bb",
+        "poster_source": "letterboxd"
       },
       {
         "title": "He's Just Not That Into You",
@@ -54,7 +56,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-17",
         "film_url": "https://letterboxd.com/film/hes-just-not-that-into-you/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/jip2ap24Y6JxEgzVRyNqyYssnyR.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/6/4/6/7/46467-he-s-just-not-that-into-you-0-230-0-345-crop.jpg?v=efbe2a16a1",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Mulholland Drive",
@@ -62,7 +65,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-16",
         "film_url": "https://letterboxd.com/film/mulholland-drive/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/x7A59t6ySylr1L7aubOQEA480vM.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/kv/7n/p8/tv/fMC8JBWx2VjsJ53JopAcFjqmlYv-0-230-0-345-crop.jpg?v=3d69c00608",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Once Upon a Time in Anatolia",
@@ -70,7 +74,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-20",
         "film_url": "https://letterboxd.com/film/once-upon-a-time-in-anatolia/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/o08n2xyXGTkzKy122TTNat57SHb.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/6/1/0/0/6/61006-once-upon-a-time-in-anatolia-0-230-0-345-crop.jpg?v=71d455e4d7",
+        "poster_source": "letterboxd"
       }
     ]
   },

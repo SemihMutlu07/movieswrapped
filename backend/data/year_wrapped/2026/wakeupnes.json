@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-11-24",
         "film_url": "https://letterboxd.com/film/500-days-of-summer/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/qXAuQ9hF30sQRsXf40OfRVl0MJZ.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/3/9/3/5/0/39350--500-days-of-summer-0-230-0-345-crop.jpg?v=05995ae0b3",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Deniz Göktaş: Ölü Deniz",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-27",
         "film_url": "https://letterboxd.com/film/deniz-goktas-olu-deniz/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/aN9BzLzCSsakDVJG2y2udpwKMYj.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/5/8/7/1/3/3/1587133-deniz-goktas-olu-deniz-0-230-0-345-crop.jpg?v=9a128b351d",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Inside Out",
@@ -48,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-13",
         "film_url": "https://letterboxd.com/film/inside-out-2015/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/2H1TmgdfNtsKlU9jKdeNyYL5y8T.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/3/2/8/4/113284-inside-out-0-230-0-345-crop.jpg?v=de03b9b6ef",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Iron Man",
@@ -56,7 +59,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-27",
         "film_url": "https://letterboxd.com/film/iron-man-2008/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/78lPtwv72eTNqFW9COBYI0dWDJa.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/0/8/2/5/50825-iron-man-0-230-0-345-crop.jpg?v=f03c15122c",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Legally Blonde",
@@ -64,7 +68,8 @@
         "rating": 5.0,
         "watch_date": "2026-05-30",
         "film_url": "https://letterboxd.com/film/legally-blonde/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/9ohlMrJHQqKhfUKh7Zr3JQqHNLZ.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/7/5/8/6/47586-legally-blonde-0-230-0-345-crop.jpg?v=683a318854",
+        "poster_source": "letterboxd"
       }
     ]
   },

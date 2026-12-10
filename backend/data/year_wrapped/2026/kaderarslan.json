@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-03",
         "film_url": "https://letterboxd.com/film/backrooms-2026/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/rhGx6E3qRNMgj3i5su2oukNHwIQ.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/9/7/6/4/1/9/976419-backrooms-2026-0-230-0-345-crop.jpg?v=f7a99e3fc8",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The Dark and the Wicked",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-12",
         "film_url": "https://letterboxd.com/film/the-dark-and-the-wicked/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/4DB9VFVTp0IQEWFEIf9f3f2z3t5.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/6/0/4/9/6/7/604967-the-dark-and-the-wicked-0-230-0-345-crop.jpg?v=e5b95bc39e",
+        "poster_source": "letterboxd"
       },
       {
         "title": "These Are the Rules",
@@ -48,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-11",
         "film_url": "https://letterboxd.com/film/these-are-the-rules/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/d0yMYZ2EDXZaGg45LGfAwRtuSQQ.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/2/1/5/4/1/3/215413-these-are-the-rules-0-230-0-345-crop.jpg?v=03e7d485ec",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Van Gogh: Of Wheat Fields and Clouded Skies",
@@ -56,7 +59,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-07",
         "film_url": "https://letterboxd.com/film/van-gogh-of-wheat-fields-and-clouded-skies/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/pncw5d3U9OdvxwBUgjnJ1XIT7mO.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/4/7/1/0/9/447109-van-gogh-of-wheat-fields-and-clouded-skies-0-230-0-345-crop.jpg?v=6908bf94ef",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Bird Box",
@@ -64,7 +68,8 @@
         "rating": 4.0,
         "watch_date": "2026-03-12",
         "film_url": "https://letterboxd.com/film/bird-box/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/rGfGfgL2pEPCfhIvqHXieXFn7gp.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/3/4/0/2/0/2/340202-bird-box-0-230-0-345-crop.jpg?v=865f10f90a",
+        "poster_source": "letterboxd"
       }
     ]
   },

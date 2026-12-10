@@ -50,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-27",
         "film_url": "https://letterboxd.com/film/amadeus/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/gQRfiyfGvr1az0quaYyMram3Aqt.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/bn/hr/ki/ay/eP2pJudgGzUlo2kZuh0tF1MInsb-0-230-0-345-crop.jpg?v=907dc282ae",
+        "poster_source": "letterboxd"
       },
       {
         "title": "E.T. the Extra-Terrestrial",
@@ -58,7 +59,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-16",
         "film_url": "https://letterboxd.com/film/et-the-extra-terrestrial/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/an0nD6uq6byfxXCfk6lQBzdL2J1.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/5/2/0/51520-e-t-the-extra-terrestrial-0-230-0-345-crop.jpg?v=abed7069ac",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Fantastic Planet",
@@ -66,7 +68,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-26",
         "film_url": "https://letterboxd.com/film/fantastic-planet/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/prq0j1S0K07UjwLZLF6oMGflRUI.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/1/6/6/3/41663-fantastic-planet-0-230-0-345-crop.jpg?v=cd9e6f3917",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Funny Girl",
@@ -74,7 +77,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-04",
         "film_url": "https://letterboxd.com/film/funny-girl/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/ywjXHWUK0niM26UKy7DTCErWTFz.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/1/8/4/4/41844-funny-girl-0-230-0-345-crop.jpg?v=8cdff1ef59",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Grave of the Fireflies",
@@ -82,7 +86,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-02",
         "film_url": "https://letterboxd.com/film/grave-of-the-fireflies/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/k9tv1rXZbOhH7eiCk378x61kNQ1.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/4/5/5/8/44558-grave-of-the-fireflies-0-230-0-345-crop.jpg?v=0c61fd55f0",
+        "poster_source": "letterboxd"
       }
     ]
   },

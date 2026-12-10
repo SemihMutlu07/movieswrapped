@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-10-30",
         "film_url": "https://letterboxd.com/film/how-to-lose-a-guy-in-10-days/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/2dlftyPz7mTYbrsPvTogyFmYd7d.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/t0/2v/iy/9c/aiB7u6xZ9RWeDTQ7c92J8AoiHj3-0-230-0-345-crop.jpg?v=422ef264f8",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Palo Alto",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-18",
         "film_url": "https://letterboxd.com/film/palo-alto/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/yjcwwYP3eSigxLKKVBoVVz85ZWv.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/3/8/2/2/0/138220-palo-alto-0-230-0-345-crop.jpg?v=db092ce83f",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The Hunger Games",
@@ -48,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-11-25",
         "film_url": "https://letterboxd.com/film/the-hunger-games/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/apa5G43Hha7kH7wJG0gkkHT7FA9.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/x3/tw/wu/z4/vAkjFEm76Lu5hSevquxPgQ91OtI-0-230-0-345-crop.jpg?v=f4bfaf16df",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The Hunger Games: Catching Fire",
@@ -56,7 +59,8 @@
         "rating": 5.0,
         "watch_date": "2026-11-29",
         "film_url": "https://letterboxd.com/film/the-hunger-games-catching-fire/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/vrQHDXjVmbYzadOXQ0UaObunoy2.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/0a/6m/bl/rt/esWEsDI83IYqUBGSN69hb4A1Vfu-0-230-0-345-crop.jpg?v=a9ecd05d8f",
+        "poster_source": "letterboxd"
       },
       {
         "title": "The Hunger Games: Mockingjay – Part 1",
@@ -64,7 +68,8 @@
         "rating": 5.0,
         "watch_date": "2026-11-29",
         "film_url": "https://letterboxd.com/film/the-hunger-games-mockingjay-part-1/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/4FAA18ZIja70d1Tu5hr5cj2q1sB.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/0/1/9/9/1/101991-the-hunger-games-mockingjay-part-1-0-230-0-345-crop.jpg?v=2909b52c8c",
+        "poster_source": "letterboxd"
       }
     ]
   },

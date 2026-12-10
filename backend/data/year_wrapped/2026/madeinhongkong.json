@@ -86,7 +86,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-01",
         "film_url": "https://letterboxd.com/film/1917/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/iZf0KyrE25z1sage4SYFLCCrMi9.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/6/0/1/5/5/460155-1917-0-230-0-345-crop.jpg?v=9eb1d95df5",
+        "poster_source": "letterboxd"
       },
       {
         "title": "2001: A Space Odyssey",
@@ -94,7 +95,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-08",
         "film_url": "https://letterboxd.com/film/2001-a-space-odyssey/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/ve72VxNqjGM69Uky4WTo2bK6rfq.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/9/8/7/51987-2001-a-space-odyssey-0-230-0-345-crop.jpg?v=a69c46a272",
+        "poster_source": "letterboxd"
       },
       {
         "title": "25th Hour",
@@ -102,7 +104,8 @@
         "rating": 5.0,
         "watch_date": "2026-04-27",
         "film_url": "https://letterboxd.com/film/25th-hour/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/uW7tTRElr2tRhmAVESzvHy4ByXg.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/u7/my/x3/r6/tQb3wOKzo3XxFSY6ApO7OfLHGUM-0-230-0-345-crop.jpg?v=038db726da",
+        "poster_source": "letterboxd"
       },
       {
         "title": "28 Days Later",
@@ -110,7 +113,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-12",
         "film_url": "https://letterboxd.com/film/28-days-later/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/sQckQRt17VaWbo39GIu0TMOiszq.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/qr/28/nz/3f/xaYdxi1PBEAYvqknvAmMPK5Eff3-0-230-0-345-crop.jpg?v=22d7237ed9",
+        "poster_source": "letterboxd"
       },
       {
         "title": "3 Idiots",
@@ -118,7 +122,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-01",
         "film_url": "https://letterboxd.com/film/3-idiots/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/66A9MqXOyVFCssoloscw79z8Tew.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/3/8/9/9/9/38999-3-idiots-0-230-0-345-crop.jpg?v=890bae83d8",
+        "poster_source": "letterboxd"
       }
     ]
   },

@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-25",
         "film_url": "https://letterboxd.com/film/disclosure-day/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/AnJ8IQJI23hNpYXVNaythu061Ru.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/5/9/2/5/1/1159251-disclosure-day-0-230-0-345-crop.jpg?v=9ae810e4bb",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Ghost Rider",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-04-29",
         "film_url": "https://letterboxd.com/film/ghost-rider/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/4quwR1VwZouD0YF9AaD72kQAjxH.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/1/3/0/51130-ghost-rider-0-230-0-345-crop.jpg?v=f4c835f888",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Stranger Things 5: The Finale",
@@ -48,7 +50,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-03",
         "film_url": "https://letterboxd.com/film/stranger-things-5-the-finale/",
-        "poster_url": null
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/4/4/0/3/3/4/1440334-stranger-things-5-the-finale-0-230-0-345-crop.jpg?v=b9fef563bd",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Troll",
@@ -56,7 +59,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-17",
         "film_url": "https://letterboxd.com/film/troll-2022/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/ulgKdif3ubMACDltr8VZy6fyVjW.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/6/5/8/6/5/6/658656-troll-0-230-0-345-crop.jpg?v=b6121634aa",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Avatar Aang: The Last Airbender",
@@ -64,7 +68,8 @@
         "rating": 4.5,
         "watch_date": "2026-04-20",
         "film_url": "https://letterboxd.com/film/avatar-aang-the-last-airbender/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/3sgnSfNT27Bx5O5ukr7B26mhEQq.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/8/8/2/4/3/2/882432-avatar-aang-the-last-airbender-0-230-0-345-crop.jpg?v=7049f9a3e5",
+        "poster_source": "letterboxd"
       }
     ]
   },

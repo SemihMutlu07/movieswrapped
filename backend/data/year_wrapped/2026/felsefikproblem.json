@@ -44,7 +44,8 @@
         "rating": 5.0,
         "watch_date": "2026-11-05",
         "film_url": "https://letterboxd.com/film/dumplings/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/7btkd83yTWMyeAFei3ZlXiaiqu6.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/tn/jk/9z/l2/lQHTav8UhVImOymKbODGDfVC5l1-0-230-0-345-crop.jpg?v=f2005fa3f6",
+        "poster_source": "letterboxd"
       },
       {
         "title": "G.O.R.A.",
@@ -52,7 +53,8 @@
         "rating": 5.0,
         "watch_date": "2026-11-13",
         "film_url": "https://letterboxd.com/film/gora/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/k58f5o49jv3R9JXDTrGby53BLqf.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/3/4/6/6/1/34661-g-o-r-a--0-230-0-345-crop.jpg?v=da8b0921b4",
+        "poster_source": "letterboxd"
       },
       {
         "title": "High Heels",
@@ -60,7 +62,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-14",
         "film_url": "https://letterboxd.com/film/high-heels/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/xUpMr3ma8XMpdDhM27s4EuFxdyC.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/7/8/4/5/47845-high-heels-0-230-0-345-crop.jpg?v=578fb31b2c",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Kill Bill: Vol. 1",
@@ -68,7 +71,8 @@
         "rating": 5.0,
         "watch_date": "2026-10-12",
         "film_url": "https://letterboxd.com/film/kill-bill-vol-1/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/v7TaX8kXMXs5yFFGR41guUDNcnB.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/sw/w2/ep/v4/9O50TVszkz0dcP5g6Ej33UhR7vw-0-230-0-345-crop.jpg?v=5a65f5202f",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Meet the Parents",
@@ -76,7 +80,8 @@
         "rating": 5.0,
         "watch_date": "2026-08-10",
         "film_url": "https://letterboxd.com/film/meet-the-parents/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/5tXJ9ctuyEOMUFLaeqRisbXowWs.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/0/9/3/7/50937-meet-the-parents-0-230-0-345-crop.jpg?v=238ab9236a",
+        "poster_source": "letterboxd"
       }
     ]
   },

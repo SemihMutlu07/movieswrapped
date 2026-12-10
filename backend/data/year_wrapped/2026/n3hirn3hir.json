@@ -32,7 +32,8 @@
         "rating": 5.0,
         "watch_date": "2026-07-15",
         "film_url": "https://letterboxd.com/film/punch-drunk-love/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/htYp4yqFu4rzBEIa6j9jP8miDm3.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/7/9/1/4/47914-punch-drunk-love-0-230-0-345-crop.jpg?v=032fc20313",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Sentimental Value",
@@ -40,7 +41,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-16",
         "film_url": "https://letterboxd.com/film/sentimental-value-2025/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/pz9NCWxxOk3o0W3v1Zkhawrwb4i.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/0/1/3/3/5/7/1013357-sentimental-value-2025-0-230-0-345-crop.jpg?v=e89e64a309",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Gentle Monster",
@@ -48,7 +50,8 @@
         "rating": 4.5,
         "watch_date": "2026-10-13",
         "film_url": "https://letterboxd.com/film/gentle-monster/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/tZg30lLnTwXFayKbVdgtk69zMim.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/3/5/0/2/3/7/1350237-gentle-monster-0-230-0-345-crop.jpg?v=3a8449b8da",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Hamnet",
@@ -56,7 +59,8 @@
         "rating": 4.5,
         "watch_date": "2026-02-07",
         "film_url": "https://letterboxd.com/film/hamnet/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/vbeyOZm2bvBXcbgPD3v6o94epPX.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/7/7/2/2/3/2/772232-hamnet-0-230-0-345-crop.jpg?v=631489314d",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Fargo",
@@ -64,7 +68,8 @@
         "rating": 4.0,
         "watch_date": "2026-03-11",
         "film_url": "https://letterboxd.com/film/fargo/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/rt7cpEr1uP6RTZykBFhBTcRaKvG.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/7/8/1/51781-fargo-0-230-0-345-crop.jpg?v=44835e3b35",
+        "poster_source": "letterboxd"
       }
     ]
   },

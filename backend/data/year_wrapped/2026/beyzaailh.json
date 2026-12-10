@@ -38,7 +38,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-14",
         "film_url": "https://letterboxd.com/film/la-la-land/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/uDO8zWDhfWwoFdKS4fzkUJt0Rf0.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/2/4/0/3/4/4/240344-la-la-land-0-230-0-345-crop.jpg?v=053670ff84",
+        "poster_source": "letterboxd"
       },
       {
         "title": "But Muzeyyen That's the Deepest Desire",
@@ -46,7 +47,8 @@
         "rating": 4.0,
         "watch_date": "2026-08-07",
         "film_url": "https://letterboxd.com/film/but-muzeyyen-thats-the-deepest-desire/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/rgkGkH7aCUL4UrbrxpCqZLAuEQv.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/2/3/8/0/0/8/238008-but-muzeyyen-that-s-the-deepest-desire-0-230-0-345-crop.jpg?v=e63ba502cd",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Marty Supreme",
@@ -54,7 +56,8 @@
         "rating": 4.0,
         "watch_date": "2026-02-02",
         "film_url": "https://letterboxd.com/film/marty-supreme/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/lYWEXbQgRTR4ZQleSXAgRbxAjvq.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/9/7/4/9/9/1197499-marty-supreme-0-230-0-345-crop.jpg?v=b14a26bb43",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Souleymane's Story",
@@ -62,7 +65,8 @@
         "rating": 4.0,
         "watch_date": "2026-08-22",
         "film_url": "https://letterboxd.com/film/souleymanes-story/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/ns8tSpfBL63Y5Pi84C6Dzr3vlm4.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/0/4/5/1/5/6/1045156-souleymanes-story-0-230-0-345-crop.jpg?v=1f995b49ce",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Train Dreams",
@@ -70,7 +74,8 @@
         "rating": 4.0,
         "watch_date": "2026-03-18",
         "film_url": "https://letterboxd.com/film/train-dreams/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/jnaOmD9PmAkNjgVtCn17o7clOYe.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/2/5/3/8/3/1125383-train-dreams-0-230-0-345-crop.jpg?v=55740bb5b4",
+        "poster_source": "letterboxd"
       }
     ]
   },

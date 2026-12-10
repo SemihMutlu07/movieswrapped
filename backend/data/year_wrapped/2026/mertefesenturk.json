@@ -44,7 +44,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-05",
         "film_url": "https://letterboxd.com/film/28-weeks-later/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/oix0aNv1lvW3nUGspUyvSIBlpbs.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/0/9/7/2/50972-28-weeks-later-0-230-0-345-crop.jpg?v=811010e540",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Coyote vs. Acme",
@@ -52,7 +53,8 @@
         "rating": 5.0,
         "watch_date": "2026-10-06",
         "film_url": "https://letterboxd.com/film/coyote-vs-acme/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/kYDCl2y0VPvhT5eYWbMRInPoB03.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/0/8/9/0/8/8/1089088-coyote-vs-acme-0-230-0-345-crop.jpg?v=735eb10cc7",
+        "poster_source": "letterboxd"
       },
       {
         "title": "F1",
@@ -60,7 +62,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-04",
         "film_url": "https://letterboxd.com/film/f1/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/9PXZIUsSDh4alB80jheWX4fhZmy.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/8/1/7/9/7/7/817977-f1-the-movie-0-230-0-345-crop.jpg?v=f5ae2b99b9",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Inside",
@@ -68,7 +71,8 @@
         "rating": 5.0,
         "watch_date": "2026-01-28",
         "film_url": "https://letterboxd.com/film/inside-2012/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/ffMUgkDZICNiyaws1Jkv8qG8uFW.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/8/2/9/6/4/82964-inside-0-230-0-345-crop.jpg?v=2881da017f",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Notting Hill",
@@ -76,7 +80,8 @@
         "rating": 5.0,
         "watch_date": "2026-10-25",
         "film_url": "https://letterboxd.com/film/notting-hill/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/hHRIf2XHeQMbyRb3HUx19SF5Ujw.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/pa/ej/k3/ft/notting-hill-0-230-0-345-crop.jpg?v=a589bf6ce2",
+        "poster_source": "letterboxd"
       }
     ]
   },

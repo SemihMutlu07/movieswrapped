@@ -38,7 +38,8 @@
         "rating": 5.0,
         "watch_date": "2026-03-02",
         "film_url": "https://letterboxd.com/film/a-night-in-four-parts/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/7NsePQEH01eQb159AelUl8ISVj5.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/8/5/7/5/0/3/857503-a-night-in-four-parts-0-230-0-345-crop.jpg?v=7d2f702bf8",
+        "poster_source": "letterboxd"
       },
       {
         "title": "DJ Ahmet",
@@ -46,7 +47,8 @@
         "rating": 5.0,
         "watch_date": "2026-06-27",
         "film_url": "https://letterboxd.com/film/dj-ahmet/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/pYrGVzVMzQ2Urc7JNsao18lQS9O.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/2/8/4/1/3/9/1284139-dj-ahmet-0-230-0-345-crop.jpg?v=0d59d662e9",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Elbow",
@@ -54,7 +56,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-07",
         "film_url": "https://letterboxd.com/film/elbow/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/b7ww9HH0igumjoOr8eYmREzImIO.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/7/2/7/7/0/472770-elbow-0-230-0-345-crop.jpg?v=7cfda9bfab",
+        "poster_source": "letterboxd"
       },
       {
         "title": "Fight Club",
@@ -62,7 +65,8 @@
         "rating": 5.0,
         "watch_date": "2026-02-03",
         "film_url": "https://letterboxd.com/film/fight-club/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/jSziioSwPVrOy9Yow3XhWIBDjq1.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/5/6/8/51568-fight-club-0-230-0-345-crop.jpg?v=768b32dfa4",
+        "poster_source": "letterboxd"
       },
       {
         "title": "No Other Land",
@@ -70,7 +74,8 @@
         "rating": 5.0,
         "watch_date": "2026-09-18",
         "film_url": "https://letterboxd.com/film/no-other-land/",
-        "poster_url": "https://image.tmdb.org/t/p/w342/bVlXZnI24U4QPlGvggUbeShMhz8.jpg"
+        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/1/5/8/7/4/1115874-no-other-land-0-230-0-345-crop.jpg?v=7a96e00fce",
+        "poster_source": "letterboxd"
       }
     ]
   },
