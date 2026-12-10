@@ -540,7 +540,109 @@ def test_cli_dry_run_flag(monkeypatch):
     assert main(["--seeds", "semihmutsuz", "--dry-run", "--store", "json"]) == 0
 
 
-def test_cli_missing_seeds_exits():
-    with pytest.raises(SystemExit) as caught:
-        main([])
-    assert caught.value.code == 2
+def test_cli_without_any_targets_exits_2(capsys):
+    assert main([]) == 2
+    assert "no_targets" in capsys.readouterr().out
+
+
+def test_listed_users_are_fetched_without_reading_followers(tmp_path, monkeypatch):
+    seen: list[str] = []
+
+    def reader(*_a, **_k):
+        raise AssertionError("followers were read for a listed user")
+
+    def fake_scrape(username, year, **_kwargs):
+        seen.append(username)
+        return _payload(username, [_entry(f"film-{i}", date=f"2026-04-{i+1:02d}") for i in range(6)])
+
+    monkeypatch.setattr("app.services.batch_year.scrape_diary_year", fake_scrape)
+    result = _run(tmp_path, monkeypatch, seeds=[], users=["Alice", "@bob", "alice", "not a name"], read_followers_fn=reader)
+    assert seen == ["alice", "bob"]
+    assert {row["username"] for row in result["rows"]} == {"alice", "bob"}
+
+
+def test_users_file_reads_plain_lines_and_csv_first_column(tmp_path):
+    from app.services.batch_year import read_users_file
+
+    path = tmp_path / "signups.csv"
+    path.write_text("username,email\nAlice,a@x.com\n\n@bob,b@x.com\nalice,dup@x.com\n", encoding="utf-8")
+    assert read_users_file(path) == ["alice", "bob"]
+
+
+def test_cli_passes_users_file_to_the_batch(tmp_path, monkeypatch):
+    path = tmp_path / "signups.txt"
+    path.write_text("carol\ndave\n", encoding="utf-8")
+    captured = {}
+
+    def fake_run(**kwargs):
+        captured.update(kwargs)
+        return {"dry_run": True, "rows": []}
+
+    monkeypatch.setattr("app.services.batch_year.run_batch", fake_run)
+    assert main(["--users-file", str(path), "--users", "erin", "--dry-run", "--store", "json"]) == 0
+    assert captured["seeds"] == []
+    assert captured["users"] == ["erin", "carol", "dave"]
+    assert captured["page_delay"] == 4.0
+    assert captured["user_delay"] == 6.0
+
+
+def test_dry_run_prints_follower_read_failures(tmp_path, monkeypatch, capsys):
+    def reader(seed, **_k):
+        raise DiaryYearError("scrape_blocked", f"Could not read the followers list at /{seed}/followers/page/2/.")
+
+    result = _run(tmp_path, monkeypatch, dry_run=True, read_followers_fn=reader)
+    text = capsys.readouterr().out
+    assert result["follower_errors"][0]["code"] == "scrape_blocked"
+    assert "FOLLOWERS FAILED for semihmutsuz: scrape_blocked" in text
+
+
+def test_chrome131_fetch_drops_cookies_and_raises_a_retryable_error_on_network_failure(monkeypatch):
+    from app.services import follower_refresh
+
+    class _Cookies:
+        def __init__(self):
+            self.cleared = 0
+
+        def clear(self):
+            self.cleared += 1
+
+    class _Response:
+        def __init__(self):
+            self.status_code = 200
+            self.text = "<html><title>ok</title></html>"
+            self.headers = {"content-type": "text/html"}
+
+    class _Session:
+        def __init__(self):
+            self.cookies = _Cookies()
+            self.calls = 0
+
+        def get(self, url, timeout):
+            self.calls += 1
+            if self.calls == 2:
+                raise TimeoutError("Operation timed out after 12006 milliseconds")
+            return _Response()
+
+    session = _Session()
+    monkeypatch.setattr(follower_refresh, "_chrome", session)
+    assert follower_refresh.chrome131_fetch("https://letterboxd.com/a/", 20).status_code == 200
+    with pytest.raises(DiaryYearError) as caught:
+        follower_refresh.chrome131_fetch("https://letterboxd.com/a/page/2/", 20)
+    assert caught.value.code == "network_error"
+    assert "TimeoutError" in caught.value.message
+    assert session.cookies.cleared == 2
+
+
+def test_a_network_error_mid_run_is_retried_not_a_crash(tmp_path, monkeypatch):
+    calls: list[str] = []
+
+    def flaky_scrape(username, year, **_kwargs):
+        calls.append(username)
+        if len(calls) == 1:
+            raise DiaryYearError("network_error", "Network error fetching diary page 2: Timeout")
+        return _payload(username, [_entry(f"film-{i}", date=f"2026-04-{i+1:02d}") for i in range(6)])
+
+    monkeypatch.setattr("app.services.batch_year.scrape_diary_year", flaky_scrape)
+    result = _run(tmp_path, monkeypatch, seeds=[], users=["alice", "bob"])
+    assert calls == ["alice", "alice", "bob"]
+    assert {row["username"]: row["status"] for row in result["rows"]} == {"alice": "ok", "bob": "ok"}
