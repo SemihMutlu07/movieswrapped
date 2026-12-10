@@ -6,8 +6,9 @@ import { useEffect, useMemo, useRef, useState, type RefObject } from 'react'
 
 import { readPngDimensions } from '@/components/share/modal/exportUtils'
 import { getSemihStory } from '@/lib/story-lab/fixture'
+import { decodeNotes, encodeNotes, loadNotes, notesToMarkdown, saveNotes, type LabNote } from '@/lib/story-lab/notes'
 import { THEMES } from '@/lib/story-lab/variant'
-import { isWideStage, stageForViewport, STORY_VIEWPORTS, viewportById } from '@/lib/story-lab/viewports'
+import { orientedSize, STORY_VIEWPORTS, viewportById } from '@/lib/story-lab/viewports'
 import {
   approvedSide,
   CARD_IDS,
@@ -28,7 +29,7 @@ import {
   type VariantSide,
 } from '@/lib/story-lab/variant'
 
-import { StoryCard, type CardFrame } from './StoryCard'
+import { StoryCard } from './StoryCard'
 
 const EXPORTS = {
   story: { w: 1080, h: 1920, frame: 'story' as const, label: '9:16' },
@@ -92,6 +93,13 @@ function Controls({
   onCopy,
   onExport,
   copied,
+  onOrient,
+  soloHref,
+  noting,
+  onToggleNotes,
+  notes,
+  onCopyNotes,
+  onClearNotes,
 }: {
   variant: Variant
   onCard: (card: CardId) => void
@@ -104,6 +112,13 @@ function Controls({
   onCopy: () => void
   onExport: (format: ExportId) => void
   copied: boolean
+  onOrient: () => void
+  soloHref: string
+  noting: boolean
+  onToggleNotes: () => void
+  notes: LabNote[]
+  onCopyNotes: () => void
+  onClearNotes: () => void
 }) {
   return (
     <div className="slab-controls">
@@ -137,6 +152,12 @@ function Controls({
       <Choice legend="Hareket" value={variant.motion} options={[...MOTION_CHOICES]} onChange={(motion) => onSide({ motion })} />
       <fieldset>
         <legend>Cihaz</legend>
+        <div className="slab-text">
+          <button type="button" onClick={onOrient}>
+            {variant.orient === 'land' ? 'Yatay' : variant.orient === 'port' ? 'Dikey' : 'Cihaz yönü'}
+          </button>
+          <a className="slab-link" href={soloHref} target="_blank" rel="noreferrer">Tam ekran</a>
+        </div>
         <select className="slab-select" aria-label="Cihaz" value={variant.device} onChange={(event) => onDevice(event.target.value)}>
           <option value="live">Bu ekran</option>
           {STORY_VIEWPORTS.map((viewport) => (
@@ -150,7 +171,17 @@ function Controls({
         <button type="button" onClick={onApproved}>Onaylı hali</button>
         <button type="button" onClick={onReplay}>Yeniden oynat</button>
         <button type="button" onClick={onCopy}>{copied ? 'Kopyalandı' : 'Linki kopyala'}</button>
+        <button type="button" aria-pressed={noting} onClick={onToggleNotes}>{noting ? 'Not açık' : 'Not bırak'}</button>
+        <button type="button" onClick={onCopyNotes}>Notları kopyala</button>
+        <button type="button" onClick={onClearNotes}>Notları sil</button>
       </div>
+      {notes.length > 0 ? (
+        <ol className="slab-note-list">
+          {notes.map((note) => (
+            <li key={note.id}><a href={note.href}>{note.card}</a> · {note.device}: {note.text}</li>
+          ))}
+        </ol>
+      ) : <p className="slab-note">Not bırak açıkken karta tıklayınca iğne düşer. Liste bu tarayıcıda durur.</p>}
       <fieldset>
         <legend>PNG</legend>
         <div className="slab-text">
@@ -166,50 +197,70 @@ function Controls({
   )
 }
 
-function FitCard({
+function useNotes(encoded: string | null) {
+  const [notes, setNotes] = useState<LabNote[]>([])
+  useEffect(() => {
+    const fromUrl = decodeNotes(encoded)
+    const stored = loadNotes()
+    const next = fromUrl.length > 0 ? fromUrl : stored
+    setNotes(next)
+    if (fromUrl.length > 0) saveNotes(next)
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === 'mw-lab-notes') setNotes(loadNotes())
+    }
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
+  }, [encoded])
+  const update = (next: LabNote[]) => {
+    setNotes(next)
+    saveNotes(next)
+  }
+  return { notes, update }
+}
+
+function PreviewFrame({
   variant,
-  playKey,
-  onShare,
-  onSave,
+  noting,
 }: {
   variant: Variant
-  playKey: number
-  onShare: () => void
-  onSave: () => void
+  noting: boolean
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const box = useSize(ref)
-  const story = getSemihStory()
-  const preview = viewportById(variant.device)
-  const wide = !preview && box.h > 0 && isWideStage(box.w, box.h)
-  const live = wide
-    ? { width: box.w, height: box.h, frame: 'wide' as CardFrame }
-    : {
-      width: Math.min(box.w, box.h * 9 / 16),
-      height: 0,
-      frame: 'story' as CardFrame,
-    }
-  if (!wide) live.height = live.width * 16 / 9
-  const deviceStage = preview ? stageForViewport(preview.width, preview.height) : null
-  const scale = deviceStage
-    ? Math.min((box.w - 8) / deviceStage.width, (box.h - 28) / deviceStage.height)
-    : 1
-
+  const [live, setLive] = useState({ width: 1280, height: 800 })
+  useEffect(() => {
+    const read = () => setLive({ width: window.innerWidth, height: window.innerHeight })
+    read()
+    window.addEventListener('resize', read)
+    return () => window.removeEventListener('resize', read)
+  }, [])
+  const device = viewportById(variant.device)
+  const base = device ?? live
+  const size = orientedSize(base.width, base.height, variant.orient)
+  const scale = box.w > 0 && box.h > 0 ? Math.min((box.w - 8) / size.width, (box.h - 36) / size.height) : 0.2
+  const previewParams = new URLSearchParams(variantQuery({
+    ...variant,
+    solo: true,
+    device: 'live',
+    compare: false,
+  }).replace(/^\?/, ''))
+  previewParams.set('solo', '1')
+  if (noting) previewParams.set('note', '1')
+  const src = `/lab?${previewParams.toString()}`
+  const label = device ? device.label : 'Bu ekran'
   return (
     <div ref={ref} className="slab-cell">
-      {deviceStage && scale > 0 && box.w > 0 ? (
+      {scale > 0 ? (
         <div>
-          <div className="slab-device-slot" style={{ width: deviceStage.width * scale, height: deviceStage.height * scale }}>
-            <div className="slab-stage slab-device" style={{ width: deviceStage.width, height: deviceStage.height, transform: `scale(${scale})` }}>
-              <StoryCard key={playKey} story={story} card={variant.card} side={variant} frame={deviceStage.frame} play onShare={onShare} onSave={onSave} />
-            </div>
+          <div className="slab-iframe-slot" style={{ width: Math.round(size.width * scale), height: Math.round(size.height * scale) }}>
+            <iframe
+              key={`${size.width}x${size.height}-${src}`}
+              title={`${label} ${size.width}×${size.height}`}
+              src={src}
+              style={{ width: size.width, height: size.height, transform: `scale(${scale})` }}
+            />
           </div>
-          <p className="slab-device-label">{preview?.label} · {preview?.width}×{preview?.height}</p>
-        </div>
-      ) : null}
-      {!deviceStage && live.width > 0 && live.height > 0 ? (
-        <div className="slab-stage" style={{ width: live.width, height: live.height }}>
-          <StoryCard key={playKey} story={story} card={variant.card} side={variant} frame={live.frame} play onShare={onShare} onSave={onSave} />
+          <p className="slab-device-label">{label} · {size.width}×{size.height}</p>
         </div>
       ) : null}
     </div>
@@ -224,6 +275,10 @@ export default function LabApp() {
   const [open, setOpen] = useState(false)
   const [copied, setCopied] = useState(false)
   const [playKey, setPlayKey] = useState(0)
+  const [noting, setNoting] = useState(params.get('note') === '1')
+  const [draft, setDraft] = useState<{ x: number, y: number } | null>(null)
+  const [draftText, setDraftText] = useState('')
+  const { notes, update } = useNotes(params.get('notes'))
   const [job, setJob] = useState<ExportId | null>(null)
   const exportRef = useRef<HTMLDivElement>(null)
   const story = getSemihStory()
@@ -235,7 +290,39 @@ export default function LabApp() {
 
   const pickCard = (card: CardId) => {
     const stuck = variant.theme !== CARD_THEMES[variant.card]
-    commit({ ...variant, card, theme: stuck ? variant.theme : CARD_THEMES[card] })
+    const next = { ...variant, card, theme: stuck ? variant.theme : CARD_THEMES[card] }
+    const apply = () => commit(next)
+    const start = (document as Document & { startViewTransition?: (callback: () => void) => void }).startViewTransition
+    if (variant.motion === 'transit' && start) start.call(document, apply)
+    else apply()
+  }
+
+  const cycleOrient = () => {
+    const order = ['native', 'land', 'port'] as const
+    const next = order[(order.indexOf(variant.orient) + 1) % order.length]
+    commit({ ...variant, orient: next })
+  }
+
+  const soloHref = `/lab?${new URLSearchParams({
+    ...Object.fromEntries(new URLSearchParams(variantQuery({ ...variant, solo: true, device: 'live', compare: false }).replace(/^\?/, ''))),
+    solo: '1',
+  }).toString()}`
+
+  const saveDraft = () => {
+    if (!draft || !draftText.trim()) return
+    const note: LabNote = {
+      id: `${Date.now()}`,
+      text: draftText.trim(),
+      x: draft.x,
+      y: draft.y,
+      card: variant.card,
+      device: variant.device,
+      href: window.location.href,
+      at: new Date().toISOString(),
+    }
+    update([note, ...notes].slice(0, 40))
+    setDraft(null)
+    setDraftText('')
   }
 
   const share = async () => {
@@ -312,6 +399,68 @@ export default function LabApp() {
 
   const sideB: Variant = { ...variant, ...variant.b }
   const exportSpec = job ? EXPORTS[job] : null
+  const controlProps = {
+    variant,
+    onCard: pickCard,
+    onSide: (side: Partial<VariantSide>) => commit({ ...variant, ...side }),
+    onDevice: (device: string) => commit({ ...variant, device }),
+    onRandom: () => commit({ ...variant, ...randomSide() }),
+    onCompare: () => commit({ ...variant, compare: !variant.compare, b: variant.compare ? variant.b : randomSide() }),
+    onApproved: () => commit({ ...variant, ...approvedSide(variant.card), compare: false }),
+    onReplay: () => setPlayKey((value) => value + 1),
+    onCopy: () => { void share() },
+    onExport: (format: ExportId) => setJob(format),
+    copied,
+    onOrient: cycleOrient,
+    soloHref,
+    noting,
+    onToggleNotes: () => setNoting((value) => !value),
+    notes,
+    onCopyNotes: () => {
+      const encoded = encodeNotes(notes)
+      const page = `${window.location.origin}/lab?notes=${encoded}`
+      const body = encoded.length < 1600 ? `${notesToMarkdown(notes)}\n\n${page}` : notesToMarkdown(notes)
+      void navigator.clipboard.writeText(body)
+    },
+    onClearNotes: () => update([]),
+  }
+
+  if (variant.solo) {
+    return (
+      <div
+        className="slab-fill"
+        data-ready="true"
+        data-card={variant.card}
+        data-layout={variant.layout}
+        data-motion={variant.motion}
+        onClick={(event) => {
+          if (!noting) return
+          const target = event.target as HTMLElement
+          if (target.closest('button, a, textarea, input')) return
+          const card = (event.currentTarget.querySelector('.slab-card') ?? event.currentTarget) as HTMLElement
+          const rect = card.getBoundingClientRect()
+          setDraft({
+            x: Math.min(0.92, Math.max(0.04, (event.clientX - rect.left) / rect.width)),
+            y: Math.min(0.92, Math.max(0.04, (event.clientY - rect.top) / rect.height)),
+          })
+        }}
+      >
+        <div className="slab-stage" style={{ width: '100%', height: '100%' }}>
+          <StoryCard key={playKey} story={story} card={variant.card} side={variant} frame="story" play onShare={() => { void share() }} onSave={() => setJob('story')} />
+        </div>
+        {notes.filter((note) => note.card === variant.card).map((note, index) => (
+          <button key={note.id} type="button" className="slab-pin" style={{ left: `${note.x * 100}%`, top: `${note.y * 100}%` }} title={note.text}>{index + 1}</button>
+        ))}
+        {draft ? (
+          <form className="slab-note-pop" style={{ left: `${draft.x * 100}%`, top: `${draft.y * 100}%` }} onSubmit={(event) => { event.preventDefault(); saveDraft() }}>
+            <textarea aria-label="Not" value={draftText} onChange={(event) => setDraftText(event.target.value)} />
+            <button type="submit" className="slab-link">Kaydet</button>
+          </form>
+        ) : null}
+        <a className="slab-link slab-exit" href={variantQuery({ ...variant, solo: false }) || '/lab'}>Laboratuvar</a>
+      </div>
+    )
+  }
 
   return (
     <div
@@ -334,41 +483,17 @@ export default function LabApp() {
       </header>
       <div className="slab-main">
         <div className={variant.compare ? 'slab-compare' : 'slab-compare'} style={variant.compare ? undefined : { gridTemplateRows: '1fr', gridTemplateColumns: '1fr' }}>
-          <FitCard variant={variant} playKey={playKey} onShare={() => { void share() }} onSave={() => setJob('story')} />
-          {variant.compare ? <FitCard variant={sideB} playKey={playKey} onShare={() => { void share() }} onSave={() => setJob('story')} /> : null}
+          <PreviewFrame key={playKey} variant={variant} noting={noting} />
+          {variant.compare ? <PreviewFrame key={`b-${playKey}`} variant={sideB} noting={noting} /> : null}
         </div>
       </div>
       <aside className="slab-panel">
         <p className="slab-kicker" style={{ fontFamily: 'var(--slab-mono), monospace', letterSpacing: '0.08em', textTransform: 'uppercase', fontSize: 12 }}>Movies Wrapped · laboratuvar</p>
         <h1>{CARD_LABELS[variant.card]}</h1>
-        <Controls
-          variant={variant}
-          onCard={pickCard}
-          onSide={(side) => commit({ ...variant, ...side })}
-          onDevice={(device) => commit({ ...variant, device })}
-          onRandom={() => commit({ ...variant, ...randomSide() })}
-          onCompare={() => commit({ ...variant, compare: !variant.compare, b: variant.compare ? variant.b : randomSide() })}
-          onApproved={() => commit({ ...variant, ...approvedSide(variant.card), compare: false })}
-          onReplay={() => setPlayKey((value) => value + 1)}
-          onCopy={() => { void share() }}
-          onExport={(format) => setJob(format)}
-          copied={copied}
-        />
+        <Controls {...controlProps} onCard={(card) => { pickCard(card) }} />
       </aside>
       <aside className="slab-drawer" data-open={open ? 'true' : 'false'}>
-        <Controls
-          variant={variant}
-          onCard={(card) => { pickCard(card); setOpen(false) }}
-          onSide={(side) => commit({ ...variant, ...side })}
-          onDevice={(device) => commit({ ...variant, device })}
-          onRandom={() => commit({ ...variant, ...randomSide() })}
-          onCompare={() => commit({ ...variant, compare: !variant.compare, b: variant.compare ? variant.b : randomSide() })}
-          onApproved={() => commit({ ...variant, ...approvedSide(variant.card), compare: false })}
-          onReplay={() => setPlayKey((value) => value + 1)}
-          onCopy={() => { void share() }}
-          onExport={(format) => setJob(format)}
-          copied={copied}
-        />
+        <Controls {...controlProps} onCard={(card) => { pickCard(card); setOpen(false) }} />
       </aside>
       {exportSpec ? (
         <div

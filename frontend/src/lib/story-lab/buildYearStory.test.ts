@@ -94,7 +94,7 @@ describe('variant urls', () => {
       scale: 'lg',
       layout: 'flip',
       poster: 'mono',
-      motion: 'punch',
+      motion: 'kinetic',
       device: 'fold6-cover',
       compare: true,
       b: { theme: 'acid', scale: 'sm', layout: 'stack', poster: 'frame', motion: 'off' },
