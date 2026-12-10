@@ -70,6 +70,10 @@ export async function generateMetadata({
     metadataBase: new URL(site),
     title,
     description,
+    // Prepared diaries are real pages with share cards, but they are one
+    // person's watch history. Indexing them publishes that dossier in Google
+    // and dilutes the Letterboxd Wrapped query. Social previews ignore this.
+    robots: { index: false, follow: true },
     alternates: { canonical: `/u/${username}` },
     openGraph: {
       type: 'website',

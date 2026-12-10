@@ -31,7 +31,11 @@ describe('guide documents', () => {
     expect(urls).toContain('https://movieswrapped.com/letterboxd-wrapped-nedir');
     expect(urls).toContain('https://movieswrapped.com/letterboxd-verisi-disa-aktarma');
     expect(urls).toContain('https://movieswrapped.com/sinema-olcegi');
+    expect(urls).toContain('https://movieswrapped.com/join');
+    expect(urls).toContain('https://movieswrapped.com/upload');
     expect(urls.some((url) => url.includes('/story'))).toBe(false);
+    expect(urls.some((url) => url.includes('/year'))).toBe(false);
+    expect(urls.some((url) => url.includes('/u/'))).toBe(false);
     // No locale prefixes anywhere.
     expect(urls.some((url) => /\/(en|tr)(\/|$)/.test(url))).toBe(false);
     expect(new Set(urls).size).toBe(urls.length);
@@ -57,6 +61,28 @@ describe('guide documents', () => {
     expect(guideForPath('/join')).toBeNull();
   });
 
+  it('answers Letterboxd Wrapped questions in both languages and links the live tools', () => {
+    for (const locale of ['en', 'tr'] as const) {
+      const guide = getGuide(locale, 'letterboxd-wrapped');
+      expect(guide.h1).toContain('Letterboxd Wrapped');
+      expect(guide.h1).toContain('2026');
+      expect(guide.metaTitle.toLowerCase()).toContain('letterboxd wrapped');
+      const text = [guide.lede, ...guide.faqs.flatMap((item) => [item.question, item.answer])].join('\n');
+      expect(text).toMatch(/password|şifre/i);
+      expect(text).toMatch(/free|ücretsiz/i);
+      expect(text).toMatch(/not affiliated|bağlantılı değildir/i);
+      expect(text).toContain('https://movieswrapped.com/upload');
+      expect(text).toContain('https://movieswrapped.com/join');
+      expect(text).not.toMatch(/movieswrapped\.com\/(en|tr)(\/|\s|$)/);
+      expect(guide.links?.map((link) => link.href)).toEqual(
+        locale === 'en'
+          ? ['/join', '/upload', '/letterboxd-wrapped-nedir']
+          : ['/join', '/upload', '/letterboxd-wrapped'],
+      );
+    }
+    expect(getGuide('tr', 'letterboxd-wrapped').h1).toContain('Türkçe');
+  });
+
   it('points llms.txt at every guide and keeps the English headlines in llms-full.txt', () => {
     const root = resolve(__dirname, '../../public');
     const llms = readFileSync(resolve(root, 'llms.txt'), 'utf8');
@@ -66,5 +92,11 @@ describe('guide documents', () => {
       expect(llms).toContain(`https://movieswrapped.com${GUIDE_PATHS[slug].tr})`);
       expect(full).toContain(getGuide('en', slug).h1);
     }
+    expect(llms).toContain('Letterboxd Wrapped Türkçe');
+    expect(llms).toMatch(/password/i);
+    expect(llms).toContain('https://movieswrapped.com/upload');
+    expect(llms).toContain('https://movieswrapped.com/join');
+    expect(full).not.toContain('movieswrapped.com/en');
+    expect(full).not.toContain('movieswrapped.com/tr');
   });
 });

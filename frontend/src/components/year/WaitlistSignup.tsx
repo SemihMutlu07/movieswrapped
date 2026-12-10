@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import { useI18n } from '@/i18n/I18nProvider';
 import { trackEvent } from '@/lib/analytics';
+import PublicFacts from '@/components/seo/PublicFacts';
 import FitUsername from './FitUsername';
 import InviteModal from './InviteModal';
 import { fetchYearTeaser, joinWaitlist, type WaitlistJoin, type YearTeaser } from '@/lib/api';
@@ -326,6 +327,10 @@ export default function WaitlistSignup() {
           <p id="join-error" role="alert" className="rounded-md border border-[#ff8000]/60 bg-[#202830] p-4 text-sm leading-6 text-white/90">
             {failure.message}
           </p>
+        )}
+
+        {step === 'username' && (
+          <PublicFacts showFaq showJoinLink={false} />
         )}
       </div>
     </main>

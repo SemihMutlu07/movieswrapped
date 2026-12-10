@@ -9,11 +9,14 @@ import type { Locale } from './locales';
  * drift apart.
  */
 export const FAQ_ITEMS = [
+  { q: 'landing.faq.official.question', a: 'landing.faq.official.answer' },
+  { q: 'landing.faq.free.question', a: 'landing.faq.free.answer' },
+  { q: 'landing.faq.password.question', a: 'landing.faq.password.answer' },
+  { q: 'landing.faq.stats.question', a: 'landing.faq.stats.answer' },
   { q: 'landing.faq.whatIs.question', a: 'landing.faq.whatIs.answer' },
   { q: 'landing.faq.username.question', a: 'landing.faq.username.answer' },
   { q: 'landing.faq.data.question', a: 'landing.faq.data.answer' },
   { q: 'landing.faq.duration.question', a: 'landing.faq.duration.answer' },
-  { q: 'landing.faq.free.question', a: 'landing.faq.free.answer' },
   { q: 'landing.faq.csv.question', a: 'landing.faq.csv.answer' },
 ] as const satisfies readonly { q: MessageKey; a: MessageKey }[];
 

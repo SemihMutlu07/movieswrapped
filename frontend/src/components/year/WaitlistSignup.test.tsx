@@ -38,6 +38,16 @@ describe('WaitlistSignup', () => {
     window.history.replaceState(null, '', '/join?from=ig');
   });
 
+  it('puts Letterboxd Wrapped 2026 in the heading and links the Turkish guide', () => {
+    renderPage();
+    expect(screen.getByRole('heading', { level: 1, name: 'Letterboxd Wrapped 2026' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'What Letterboxd Wrapped 2026 is' })).toBeInTheDocument();
+    expect(screen.getAllByText(/not affiliated with, endorsed by, or sponsored by Letterboxd/i).length).toBeGreaterThan(0);
+    expect(screen.getByText('Does it need my Letterboxd password?')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Letterboxd Wrapped Türkçe' })).toHaveAttribute('href', '/letterboxd-wrapped-nedir');
+    expect(screen.getByRole('link', { name: 'Upload a Letterboxd ZIP for full stats' })).toHaveAttribute('href', '/upload');
+  });
+
   it('shows the teaser count, then saves the spot with consent', async () => {
     fetchYearTeaser.mockResolvedValue({ ok: true, username: 'semihmutsuz', year: 2026, film_count: 47, capped: false, source: 'rss' });
     joinWaitlist.mockResolvedValue({ ok: true, on_list: true, already_joined: false, position: null, username: 'semihmutsuz', film_count: 47, capped: false });

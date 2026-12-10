@@ -24,5 +24,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   );
 
-  return [{ url: SITE_URL, changeFrequency: 'monthly', priority: 1 }, ...guides];
+  // /year and /u/* stay out: those diaries are noindex (see the page metadata).
+  // / is the tool. Until Dec 31, 2026 Netlify 302s / to /join, so /join is the
+  // URL crawlers actually receive and /upload is where the ZIP tool stays.
+  return [
+    { url: SITE_URL, changeFrequency: 'weekly', priority: 1 },
+    { url: `${SITE_URL}/join`, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${SITE_URL}/upload`, changeFrequency: 'monthly', priority: 0.8 },
+    ...guides,
+  ];
 }

@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 // state, so it must not be offered to search as its own URL.
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
+  alternates: { canonical: '/story' },
 };
 
 export default function StoryLayout({ children }: { children: ReactNode }) {

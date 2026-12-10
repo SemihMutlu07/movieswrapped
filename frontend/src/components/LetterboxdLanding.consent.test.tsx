@@ -242,7 +242,9 @@ describe('LetterboxdLanding persistence', () => {
     expect(screen.getByRole('button', { name: /wrap my year/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /have a zip instead/i })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: /or try a public username/i })).not.toBeInTheDocument();
-    expect(screen.queryByText(/how it works/i)).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'How it works' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'What Letterboxd Wrapped 2026 is' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Letterboxd Wrapped Türkçe' })).toHaveAttribute('href', '/letterboxd-wrapped-nedir');
   });
 
   it('keeps Letterboxd Wrapped 2026 as the page heading', () => {
@@ -250,10 +252,13 @@ describe('LetterboxdLanding persistence', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Letterboxd Wrapped 2026' })).toBeInTheDocument();
   });
 
-  it('renders the FAQ section with all six questions from the catalog', () => {
+  it('renders the FAQ section with the Letterboxd Wrapped questions', () => {
     render(<I18nProvider locale="en"><LetterboxdLanding /></I18nProvider>);
 
     expect(screen.getByRole('heading', { name: 'Frequently asked questions' })).toBeInTheDocument();
+    expect(screen.getByText('Is this the official Letterboxd Wrapped?')).toBeInTheDocument();
+    expect(screen.getByText('Does it need my Letterboxd password?')).toBeInTheDocument();
+    expect(screen.getByText('How do I get my 2026 Letterboxd stats?')).toBeInTheDocument();
     expect(screen.getByText('What is Movies Wrapped?')).toBeInTheDocument();
     expect(screen.getByText('How do I get my Letterboxd export?')).toBeInTheDocument();
     expect(screen.getByText('Is my data stored?')).toBeInTheDocument();

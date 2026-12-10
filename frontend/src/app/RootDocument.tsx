@@ -77,8 +77,20 @@ export default function RootDocument({
         name: 'Movies Wrapped',
         url: SITE_URL,
         description,
+        // People search the product as Letterboxd Wrapped. The name stays
+        // Movies Wrapped; this line is the disambiguation answer engines quote.
+        alternateName: [
+          'Letterboxd Wrapped',
+          'Letterboxd Wrapped 2026',
+          'Letterboxd year in review',
+          'Letterboxd stats 2026',
+          'Letterboxd Wrapped Türkçe',
+        ],
+        disambiguatingDescription:
+          'Independent of Letterboxd. Not the official January recap. Does not ask for a Letterboxd password.',
         applicationCategory: 'EntertainmentApplication',
         operatingSystem: 'Any',
+        isAccessibleForFree: true,
         inLanguage: ['en', 'tr'],
         offers: {
           '@type': 'Offer',

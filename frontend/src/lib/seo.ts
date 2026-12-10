@@ -12,13 +12,13 @@ export const seoByLocale: Record<
   en: {
     title: 'Movies Wrapped — Letterboxd Wrapped 2026',
     description:
-      'Letterboxd Wrapped 2026: Movies Wrapped turns your Letterboxd watch history into a personal year-in-film dossier — film statistics, rating personality, favorite directors and actors, review analysis, and your cinema scale.',
+      'Free Letterboxd Wrapped 2026 and year-in-review. Letterboxd stats from a public diary or a ZIP — no password. Not affiliated with Letterboxd.',
     ogAlt: 'Movies Wrapped — Letterboxd Wrapped 2026',
   },
   tr: {
     title: 'Movies Wrapped — Letterboxd Wrapped 2026',
     description:
-      'Letterboxd Wrapped 2026: Movies Wrapped, Letterboxd izleme geçmişini kişisel bir yılın-film dosyasına dönüştürür — film istatistikleri, puanlama kişiliği, favori yönetmen ve oyuncular, inceleme analizi ve sinema ölçeğiniz.',
-    ogAlt: 'Movies Wrapped — Letterboxd Wrapped 2026',
+      'Ücretsiz Letterboxd Wrapped 2026 ve Letterboxd Wrapped Türkçe. Letterboxd istatistikleri, herkese açık günlük veya ZIP — şifre yok. Letterboxd ile bağlantılı değildir.',
+    ogAlt: 'Movies Wrapped — Letterboxd Wrapped Türkçe 2026',
   },
 };

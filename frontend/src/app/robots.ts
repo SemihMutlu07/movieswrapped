@@ -10,8 +10,9 @@ export default function robots(): MetadataRoute.Robots {
   const siteUrl = SITE_URL;
 
   // Personal results pages must never be indexed — they contain a user's
-  // private Letterboxd analysis. The rest of the site is open to everyone,
-  // including AI answer-engine crawlers (AEO).
+  // private Letterboxd analysis. /year and /u/* are noindex in their own
+  // HTML (a diary is one person's films) but stay crawlable so Google can
+  // see that tag. Disallowing them would hide the noindex.
   return {
     rules: [
       {
@@ -25,7 +26,7 @@ export default function robots(): MetadataRoute.Robots {
       // report for xAI. As of 2026-10-12 xAI had not published an official
       // crawler user-agent, so these two lines are a request, not a contract.
       {
-        userAgent: ['GPTBot', 'ChatGPT-User', 'OAI-SearchBot', 'ClaudeBot', 'Claude-User', 'anthropic-ai', 'PerplexityBot', 'Google-Extended', 'CCBot', 'cohere-ai', 'meta-externalagent', 'Bytespider', 'Applebot-Extended', 'Amazonbot', 'DuckAssistBot', 'YouBot', 'Googlebot', 'Bingbot', 'GrokBot', 'xAI-SearchBot'],
+        userAgent: ['GPTBot', 'ChatGPT-User', 'OAI-SearchBot', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'anthropic-ai', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'CCBot', 'cohere-ai', 'meta-externalagent', 'Bytespider', 'Applebot-Extended', 'Amazonbot', 'DuckAssistBot', 'YouBot', 'Googlebot', 'Bingbot', 'GrokBot', 'xAI-SearchBot'],
         allow: '/',
         disallow: ['/api/', '/results'],
       },

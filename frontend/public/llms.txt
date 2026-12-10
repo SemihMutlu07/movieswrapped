@@ -1,16 +1,30 @@
 # Movies Wrapped
 
-> Movies Wrapped is a free, independent web app that turns a Letterboxd data export into a personal film dossier: statistics, rating personality, directors, actors, review analysis, and a cinema-scale score. It is not the official Letterboxd Wrapped. No Movies Wrapped account is required.
+> Movies Wrapped is a free, independent web app that turns a public Letterboxd diary or a Letterboxd data export into a personal film dossier: statistics, rating personality, directors, actors, review analysis, and a cinema-scale score. It is not the official Letterboxd Wrapped. It is not affiliated with, endorsed by, or sponsored by Letterboxd. It never asks for a Letterboxd password. No Movies Wrapped account is required.
+
+## Answers people ask
+
+- Letterboxd Wrapped 2026 on this site is the free year-in-review at https://movieswrapped.com/join. It emails on December 31, 2026. The official Letterboxd Wrapped is separate: Letterboxd emails on January 2, and in the app it is Profile → Stats → Summaries (https://letterboxd.com/yir/).
+- Letterboxd year in review: use Letterboxd for the official January recap. Use Movies Wrapped for a free dossier on any day, or for the December 31, 2026 email.
+- Letterboxd stats 2026: join https://movieswrapped.com/join with a public username, or upload a ZIP at https://movieswrapped.com/upload.
+- Letterboxd Wrapped Türkçe: the same tool, Turkish interface, written up at https://movieswrapped.com/letterboxd-wrapped-nedir.
+- Is it official? No.
+- Is it free? Yes.
+- Does it need my Letterboxd password? No. Public username, or a ZIP you export yourself from https://letterboxd.com/settings/data/.
+
+Until December 31, 2026 the homepage redirects to the waitlist. The ZIP analyzer stays at https://movieswrapped.com/upload.
 
 ## Start here
 
-- [Movies Wrapped](https://movieswrapped.com): Upload a Letterboxd export and open your dossier.
+- [Letterboxd Wrapped 2026 list](https://movieswrapped.com/join): Public username, no password. The 2026 wrap is emailed on December 31.
+- [Upload a Letterboxd export](https://movieswrapped.com/upload): Full dossier from the ZIP, any day.
+- [Movies Wrapped](https://movieswrapped.com): The tool. Until December 31, 2026 this URL redirects to the list.
 - [Movies Wrapped (Türkçe)](https://movieswrapped.com/?lang=tr): Aynı araç, Türkçe arayüz.
 
 ## Guides
 
-- [Letterboxd Wrapped explained](https://movieswrapped.com/letterboxd-wrapped): How the official January recap works, and how Movies Wrapped differs.
-- [Letterboxd Wrapped açıklaması](https://movieswrapped.com/letterboxd-wrapped-nedir): Resmi Ocak özeti ile Movies Wrapped arasındaki fark.
+- [Letterboxd Wrapped 2026](https://movieswrapped.com/letterboxd-wrapped): Free year-in-review, how it differs from the official January recap, 2026 stats, no password.
+- [Letterboxd Wrapped Türkçe](https://movieswrapped.com/letterboxd-wrapped-nedir): Aynı cevaplar, Türkçe.
 - [Export your Letterboxd data](https://movieswrapped.com/export-letterboxd-data): Settings → Data → Export Your Data, then upload the ZIP.
 - [Letterboxd verisini dışa aktarma](https://movieswrapped.com/letterboxd-verisi-disa-aktarma): Settings → Data → Export Your Data, sonra ZIP yükleme.
 - [Cinema scale](https://movieswrapped.com/cinema-scale): What the 0–100 cine_v2 score measures. Popularity is not included.
@@ -22,7 +36,7 @@
 
 ## Key facts
 
-- Free. No Movies Wrapped account. Reliable input is the Letterboxd ZIP, or the CSVs inside it, from https://letterboxd.com/settings/data/.
+- Free. No Movies Wrapped account. No Letterboxd password. Reliable input is a public diary username, or the Letterboxd ZIP from https://letterboxd.com/settings/data/.
 - Official Letterboxd year-in-review: Letterboxd’s help center says emails go out on January 2, a personalized email needs 10 diary logs that year, and in the app it is Profile → Stats → Summaries. On the web: https://letterboxd.com/yir/.
-- Personal results pages (/results) and the story player (/story) are not documents for search. robots.txt disallows the results paths.
+- Personal diary pages (/u/*, /year), results pages (/results), and the story player (/story) are not documents for search. /u and /year send noindex. robots.txt disallows /results.
 - Cinema scale model: cine_v2. Axes: geography, time, languages, volume, genres, directors. TMDB popularity is not part of the score.

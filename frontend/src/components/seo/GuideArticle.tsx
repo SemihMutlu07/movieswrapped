@@ -36,6 +36,17 @@ export default function GuideArticle({ slug }: { slug: GuideSlug }) {
         {guide.h1}
       </h1>
       <p className="mt-5 text-lg leading-relaxed text-white/80">{guide.lede}</p>
+      {guide.links?.length ? (
+        <ul className="mt-6 space-y-2 text-base">
+          {guide.links.map((link) => (
+            <li key={link.href}>
+              <Link href={link.href} className="font-semibold text-orange-400 hover:text-orange-300">
+                {link.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : null}
       {guide.sections.map((section) => (
         <section key={section.heading} className="mt-10">
           <h2 className="text-2xl font-bold text-white">{section.heading}</h2>

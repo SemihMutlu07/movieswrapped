@@ -18,6 +18,7 @@ import {
   PersonPanel,
   Username,
 } from '@/components/share/variants/shared/LayoutPrimitives';
+import PublicFacts from '@/components/seo/PublicFacts';
 import { FAQ_ITEMS } from '@/i18n/faq';
 import { useI18n } from '@/i18n/I18nProvider';
 import { needsZipFallback } from '@/lib/errors';
@@ -262,6 +263,10 @@ export default function WrappedLanding({ view }: { view: LandingViewProps }) {
 
         <div className="mt-8 sm:mt-6">
           <SampleShareCard />
+        </div>
+
+        <div className="mt-14 sm:mt-20">
+          <PublicFacts />
         </div>
 
         <section aria-label={t('landing.faq.label')} className="mt-14 sm:mt-20">

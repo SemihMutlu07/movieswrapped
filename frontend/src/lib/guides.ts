@@ -33,7 +33,7 @@ export function guideLanguages(slug: GuideSlug): Record<string, string> {
 }
 
 export const GUIDE_SITEMAP_PRIORITY: Record<GuideSlug, number> = {
-  'letterboxd-wrapped': 0.8,
+  'letterboxd-wrapped': 0.9,
   'export-letterboxd-data': 0.7,
   'cinema-scale': 0.7,
 };
@@ -43,6 +43,7 @@ export const GUIDE_PUBLISHED = '2026-10-12';
 type GuideSection = { heading: string; paragraphs: string[] };
 type GuideFaq = { question: string; answer: string };
 type GuideStep = { name: string; text: string };
+type GuideLink = { href: string; label: string };
 
 export type GuideCopy = {
   metaTitle: string;
@@ -54,6 +55,7 @@ export type GuideCopy = {
   sections: GuideSection[];
   howTo?: { name: string; steps: GuideStep[] };
   faqs: GuideFaq[];
+  links?: GuideLink[];
   disclaimer: string;
 };
 
@@ -77,14 +79,14 @@ function catalogFaq(locale: Locale, key: 'data' | 'free' | 'csv'): GuideFaq {
 function englishGuides(): Record<GuideSlug, GuideCopy> {
   return {
     'letterboxd-wrapped': {
-      metaTitle: 'Letterboxd Wrapped Explained | Movies Wrapped',
+      metaTitle: 'Letterboxd Wrapped 2026 — Free Year in Review',
       description:
-        'Letterboxd Wrapped is the official January recap (10 diary films, email on January 2). Movies Wrapped builds a free dossier from your export on any day.',
+        'Letterboxd Wrapped 2026, year in review, and Letterboxd stats. Movies Wrapped is free and independent — no password, not the official Letterboxd recap.',
       kicker: 'Independent guide',
-      h1: 'What Letterboxd Wrapped is',
+      h1: 'Letterboxd Wrapped 2026',
       breadcrumb: 'Letterboxd Wrapped',
       lede:
-        'Letterboxd Wrapped is Letterboxd’s own year-in-review. Movies Wrapped is a separate, free tool that reads an export you download yourself. They answer different questions, and only one of them is official.',
+        'Movies Wrapped is a free Letterboxd year-in-review for 2026 stats. It is not Letterboxd’s official Wrapped. A public username or a ZIP you export yourself is enough, and it never asks for your Letterboxd password.',
       sections: [
         {
           heading: 'The official recap',
@@ -97,35 +99,76 @@ function englishGuides(): Record<GuideSlug, GuideCopy> {
         {
           heading: 'What Movies Wrapped adds',
           paragraphs: [
-            'Movies Wrapped runs on any day. You export your Letterboxd data and upload the ZIP, or the CSV files inside it. The dossier covers the history in that file: counts, ratings, directors, actors, genres, countries, review analysis, and a cinema-scale score.',
-            'There is no Movies Wrapped account. The upload is processed to build the results for that session. Review bodies and the full film list stay on your device.',
+            'Movies Wrapped runs on any day. You export your Letterboxd data and upload the ZIP at https://movieswrapped.com/upload, or the CSV files inside it. The dossier covers the history in that file: counts, ratings, directors, actors, genres, countries, review analysis, and a cinema-scale score.',
+            'There is no Movies Wrapped account and no Letterboxd password. The December 31, 2026 year-in-review is the list at https://movieswrapped.com/join: a public username, then an email when the wrap is ready. The upload is processed to build the results for that session. Review bodies and the full film list stay on your device.',
           ],
         },
         {
           heading: 'Which one to open',
           paragraphs: [
             'Use Letterboxd when you want the official year-in-review, the January email, or the summaries inside the Letterboxd app.',
-            'Use Movies Wrapped when January is months away, when you logged fewer than 10 films this year, or when you want a breakdown of a full export rather than a single diary year.',
+            'Use Movies Wrapped when January is months away, when you logged fewer than 10 films this year, or when you want 2026 Letterboxd stats from a full export rather than a single diary year.',
           ],
         },
       ],
+      howTo: {
+        name: 'Get your 2026 Letterboxd stats with Movies Wrapped',
+        steps: [
+          {
+            name: 'Choose the year-in-review or the full dossier',
+            text: 'For the December 31, 2026 Letterboxd Wrapped-style email, open https://movieswrapped.com/join. For a full dossier any day, open https://movieswrapped.com/upload.',
+          },
+          {
+            name: 'Skip the password',
+            text: 'Movies Wrapped never asks for your Letterboxd password. The waitlist needs a public username. The dossier needs the ZIP you export yourself.',
+          },
+          {
+            name: 'Join or upload',
+            text: 'On the waitlist, enter the public Letterboxd username and an email. On the upload page, drop the ZIP from Letterboxd Settings → Data → Export Your Data.',
+          },
+          {
+            name: 'Read the 2026 stats',
+            text: 'The waitlist email goes out on December 31, 2026. A ZIP upload builds the dossier in that session: counts, ratings, directors, actors, reviews, and the cinema scale.',
+          },
+        ],
+      },
       faqs: [
         {
           question: 'When does Letterboxd Wrapped come out?',
           answer:
-            'Letterboxd’s help center says the official emails go out on January 2. You need Call Sheet notifications turned on, and at least 10 films logged in your diary for that year, to receive the email. In the app, open Profile, then Stats, then Summaries. On the web, the year-in-review page is https://letterboxd.com/yir/.',
+            'Letterboxd’s help center says the official emails go out on January 2. You need Call Sheet notifications turned on, and at least 10 films logged in your diary for that year, to receive the email. In the app, open Profile, then Stats, then Summaries. On the web, the year-in-review page is https://letterboxd.com/yir/. Movies Wrapped’s own 2026 wrap emails go out on December 31 to people who joined https://movieswrapped.com/join.',
         },
         {
           question: 'Is Movies Wrapped the official Letterboxd Wrapped?',
           answer:
-            'No. Movies Wrapped is an independent project. It is not affiliated with, endorsed by, or sponsored by Letterboxd.',
+            'No. Movies Wrapped is an independent project. It is not affiliated with, endorsed by, or sponsored by Letterboxd. Letterboxd Wrapped is Letterboxd’s own January year-in-review.',
+        },
+        {
+          question: 'Is Letterboxd Wrapped on Movies Wrapped free?',
+          answer:
+            'Yes. Movies Wrapped is free. There is no payment and no Movies Wrapped account.',
+        },
+        {
+          question: 'Does it need my Letterboxd password?',
+          answer:
+            'No. Movies Wrapped never asks for your Letterboxd password. The 2026 year-in-review reads a public diary from the username you type. A full dossier uses the ZIP you download yourself from Letterboxd’s website.',
+        },
+        {
+          question: 'How do I get my 2026 Letterboxd stats?',
+          answer:
+            'Join https://movieswrapped.com/join with your public Letterboxd username and the 2026 wrap is emailed on December 31. Or export your data (Settings → Data → Export Your Data) and upload the ZIP at https://movieswrapped.com/upload for a full dossier any day. Official Letterboxd stats stay in the Letterboxd app under Profile → Stats.',
         },
         {
           question: 'Can I get a recap before January?',
           answer:
-            'Yes, in Movies Wrapped. Upload your Letterboxd export at https://movieswrapped.com/en and the dossier is built from that file. It does not wait for Letterboxd’s January email.',
+            'Yes, in Movies Wrapped. Upload your Letterboxd export at https://movieswrapped.com/upload and the dossier is built from that file. It does not need your password, and it does not wait for Letterboxd’s January email.',
         },
         catalogFaq('en', 'data'),
+      ],
+      links: [
+        { href: '/join', label: 'Join the Letterboxd Wrapped 2026 list' },
+        { href: '/upload', label: 'Upload a Letterboxd ZIP for full stats' },
+        { href: '/letterboxd-wrapped-nedir', label: 'Letterboxd Wrapped Türkçe' },
       ],
       disclaimer: disclaimer('en'),
     },
@@ -177,7 +220,7 @@ function englishGuides(): Record<GuideSlug, GuideCopy> {
           },
           {
             name: 'Upload it to Movies Wrapped',
-            text: 'On https://movieswrapped.com/en drop the ZIP, the extracted folder, or the CSV files.',
+            text: 'On https://movieswrapped.com/upload drop the ZIP, the extracted folder, or the CSV files.',
           },
         ],
       },
@@ -252,14 +295,14 @@ function englishGuides(): Record<GuideSlug, GuideCopy> {
 function turkishGuides(): Record<GuideSlug, GuideCopy> {
   return {
     'letterboxd-wrapped': {
-      metaTitle: 'Letterboxd Wrapped nedir? | Movies Wrapped',
+      metaTitle: 'Letterboxd Wrapped Türkçe 2026 — Ücretsiz Yıl Özeti',
       description:
-        'Letterboxd Wrapped, resmi Ocak özetidir (yılda 10 günlük kaydı, e-posta 2 Ocak). Movies Wrapped, dışa aktardığınız dosyadan istediğiniz gün ücretsiz bir dosya çıkarır.',
+        'Letterboxd Wrapped Türkçe 2026: ücretsiz yıl özeti ve Letterboxd istatistikleri. Movies Wrapped bağımsızdır — şifre yok, resmi Letterboxd özeti değildir.',
       kicker: 'Bağımsız rehber',
-      h1: 'Letterboxd Wrapped nedir?',
+      h1: 'Letterboxd Wrapped Türkçe 2026',
       breadcrumb: 'Letterboxd Wrapped',
       lede:
-        'Letterboxd Wrapped, Letterboxd’in kendi yıl özetidir. Movies Wrapped ise sizin indirdiğiniz dışa aktarımı okuyan ayrı ve ücretsiz bir araçtır. İkisi farklı sorulara cevap verir ve yalnızca biri resmidir.',
+        'Movies Wrapped, 2026 Letterboxd istatistikleri için ücretsiz bir yıl özetidir. Resmi Letterboxd Wrapped değildir. Herkese açık kullanıcı adı ya da kendin indirdiğin ZIP yeter; Letterboxd şifreni istemez.',
       sections: [
         {
           heading: 'Resmi özet',
@@ -272,35 +315,75 @@ function turkishGuides(): Record<GuideSlug, GuideCopy> {
         {
           heading: 'Movies Wrapped ne ekler?',
           paragraphs: [
-            'Movies Wrapped herhangi bir gün çalışır. Letterboxd verinizi dışa aktarır, ZIP’i veya içindeki CSV dosyalarını yüklersiniz. Dosya; sayılar, puanlar, yönetmenler, oyuncular, türler, ülkeler, inceleme analizi ve sinema ölçeği puanını kapsar.',
-            'Movies Wrapped hesabı yoktur. Yükleme, o oturumun sonucunu üretmek için işlenir. İnceleme metinleri ve tam film listesi cihazınızda kalır.',
+            'Movies Wrapped herhangi bir gün çalışır. Letterboxd verinizi dışa aktarır, ZIP’i https://movieswrapped.com/upload adresine ya da içindeki CSV dosyalarını yüklersiniz. Dosya; sayılar, puanlar, yönetmenler, oyuncular, türler, ülkeler, inceleme analizi ve sinema ölçeği puanını kapsar.',
+            'Movies Wrapped hesabı yoktur ve Letterboxd şifresi istenmez. 31 Aralık 2026 yıl özeti, https://movieswrapped.com/join listesidir: herkese açık kullanıcı adı, özet hazır olunca e-posta. Yükleme, o oturumun sonucunu üretmek için işlenir. İnceleme metinleri ve tam film listesi cihazınızda kalır.',
           ],
         },
         {
           heading: 'Hangisini açmalı?',
           paragraphs: [
             'Resmi yıl özetini, Ocak e-postasını veya Letterboxd uygulamasındaki özetleri istiyorsanız Letterboxd’i kullanın.',
-            'Ocak aylar sonra ise, bu yıl 10’dan az film kaydettiyseniz veya tek bir yıl yerine tüm dışa aktarımın dökümünü istiyorsanız Movies Wrapped’i kullanın.',
+            'Ocak aylar sonra ise, bu yıl 10’dan az film kaydettiyseniz veya 2026 Letterboxd istatistiklerini tek bir yıl yerine tüm dışa aktarımdan istiyorsanız Movies Wrapped’i kullanın.',
           ],
         },
       ],
+      howTo: {
+        name: '2026 Letterboxd istatistiklerini Movies Wrapped ile alın',
+        steps: [
+          {
+            name: 'Yıl özetini ya da tam dosyayı seçin',
+            text: '31 Aralık 2026 e-postası için https://movieswrapped.com/join adresini açın. İstediğiniz gün tam dosya için https://movieswrapped.com/upload adresini açın.',
+          },
+          {
+            name: 'Şifre yok',
+            text: 'Movies Wrapped Letterboxd şifrenizi istemez. Bekleme listesi herkese açık kullanıcı adı ister. Tam dosya, kendiniz indirdiğiniz ZIP’i ister.',
+          },
+          {
+            name: 'Katılın ya da yükleyin',
+            text: 'Listede herkese açık Letterboxd kullanıcı adını ve e-postayı yazın. Yükleme sayfasında Letterboxd Settings → Data → Export Your Data ZIP’ini bırakın.',
+          },
+          {
+            name: '2026 istatistiklerini okuyun',
+            text: 'Liste e-postası 31 Aralık 2026’da gider. ZIP yüklemesi o oturumda dosyayı çıkarır: sayılar, puanlar, yönetmenler, oyuncular, incelemeler ve sinema ölçeği.',
+          },
+        ],
+      },
       faqs: [
         {
           question: 'Letterboxd Wrapped ne zaman çıkar?',
           answer:
-            'Letterboxd yardım merkezi, resmi e-postaların 2 Ocak’ta gittiğini yazar. E-postayı almak için Call Sheet bildirimleri açık olmalı ve o yıl günlüğe en az 10 film kaydedilmiş olmalıdır. Uygulamada Profile → Stats → Summaries. Web’de yıl özeti: https://letterboxd.com/yir/.',
+            'Letterboxd yardım merkezi, resmi e-postaların 2 Ocak’ta gittiğini yazar. E-postayı almak için Call Sheet bildirimleri açık olmalı ve o yıl günlüğe en az 10 film kaydedilmiş olmalıdır. Uygulamada Profile → Stats → Summaries. Web’de yıl özeti: https://letterboxd.com/yir/. Movies Wrapped’in kendi 2026 özeti, https://movieswrapped.com/join listesine katılanlara 31 Aralık’ta gider.',
         },
         {
           question: 'Movies Wrapped, resmi Letterboxd Wrapped mı?',
           answer:
-            'Hayır. Movies Wrapped bağımsız bir projedir. Letterboxd ile bağlantılı değildir, Letterboxd tarafından onaylanmaz ve sponsorluğu yoktur.',
+            'Hayır. Movies Wrapped bağımsız bir projedir (Letterboxd Wrapped Türkçe arayüz dahil). Letterboxd ile bağlantılı değildir, Letterboxd tarafından onaylanmaz ve sponsorluğu yoktur. Letterboxd Wrapped, Letterboxd’in kendi Ocak yıl özetidir.',
+        },
+        {
+          question: 'Letterboxd Wrapped Türkçe ücretsiz mi?',
+          answer: 'Evet. Movies Wrapped ücretsizdir. Ödeme ve Movies Wrapped hesabı yoktur.',
+        },
+        {
+          question: 'Letterboxd şifrem gerekiyor mu?',
+          answer:
+            'Hayır. Movies Wrapped Letterboxd şifrenizi istemez. 2026 yıl özeti, yazdığınız herkese açık kullanıcı adının günlüğünü okur. Tam dosya, Letterboxd sitesinden kendiniz indirdiğiniz ZIP’i kullanır.',
+        },
+        {
+          question: '2026 Letterboxd istatistiklerimi nasıl alırım?',
+          answer:
+            'Herkese açık Letterboxd kullanıcı adınızla https://movieswrapped.com/join listesine katılın; 2026 özeti 31 Aralık’ta e-postanıza gelir. Ya da verinizi dışa aktarıp (Settings → Data → Export Your Data) ZIP’i https://movieswrapped.com/upload adresine yükleyin. Resmi Letterboxd istatistikleri uygulamada Profile → Stats altındadır.',
         },
         {
           question: 'Ocak’tan önce bir özet alabilir miyim?',
           answer:
-            'Evet, Movies Wrapped ile. Letterboxd dışa aktarımınızı https://movieswrapped.com/tr adresine yükleyin; dosya o ZIP’ten üretilir. Letterboxd’in Ocak e-postasını beklemez.',
+            'Evet, Movies Wrapped ile. Letterboxd dışa aktarımınızı https://movieswrapped.com/upload adresine yükleyin; dosya o ZIP’ten üretilir. Şifre gerekmez ve Letterboxd’in Ocak e-postasını beklemez.',
         },
         catalogFaq('tr', 'data'),
+      ],
+      links: [
+        { href: '/join', label: 'Letterboxd Wrapped 2026 listesine katıl' },
+        { href: '/upload', label: 'Letterboxd ZIP’ini yükle' },
+        { href: '/letterboxd-wrapped', label: 'Letterboxd Wrapped 2026 in English' },
       ],
       disclaimer: disclaimer('tr'),
     },
@@ -352,7 +435,7 @@ function turkishGuides(): Record<GuideSlug, GuideCopy> {
           },
           {
             name: 'Movies Wrapped’e yükleyin',
-            text: 'https://movieswrapped.com/tr adresinde ZIP’i, açılmış klasörü veya CSV dosyalarını bırakın.',
+            text: 'https://movieswrapped.com/upload adresinde ZIP’i, açılmış klasörü veya CSV dosyalarını bırakın.',
           },
         ],
       },
@@ -487,7 +570,7 @@ export function guideJsonLd(locale: Locale, slug: GuideSlug) {
       inLanguage: locale,
       mainEntityOfPage: url,
       datePublished: GUIDE_PUBLISHED,
-      dateModified: GUIDE_PUBLISHED,
+      dateModified: slug === 'letterboxd-wrapped' || slug === 'export-letterboxd-data' ? '2026-12-10' : GUIDE_PUBLISHED,
       author: { '@id': `${SITE_URL}/#organization` },
       publisher: { '@id': `${SITE_URL}/#organization` },
       isPartOf: { '@id': `${SITE_URL}/#website` },
