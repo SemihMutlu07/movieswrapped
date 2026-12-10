@@ -1,0 +1,56 @@
+{
+ "id": "diary-not-used",
+ "sourceNote": "Films logged with no diary date. The year cannot be ordered.",
+ "payload": {
+  "ok": true,
+  "username": "sarp",
+  "year": 2026,
+  "source": "diary_html",
+  "stored": true,
+  "stats": {
+   "entry_count": 2,
+   "unique_films": 2,
+   "rewatch_known": true,
+   "rewatch_count": 0,
+   "rated_count": 2,
+   "average_rating": 4.5,
+   "top_rated": [
+    {
+     "title": "Heat",
+     "release_year": 1995,
+     "rating": 5,
+     "watch_date": null,
+     "film_url": "https://letterboxd.com/film/heat/"
+    },
+    {
+     "title": "Ali: Fear Eats the Soul",
+     "release_year": 1974,
+     "rating": 4,
+     "watch_date": null,
+     "film_url": "https://letterboxd.com/film/ali-fear-eats-the-soul/"
+    }
+   ]
+  },
+  "entries": [
+   {
+    "title": "Heat",
+    "release_year": 1995,
+    "watch_date": null,
+    "rating": 5,
+    "rewatch": false,
+    "slug": "heat",
+    "film_url": "https://letterboxd.com/film/heat/"
+   },
+   {
+    "title": "Ali: Fear Eats the Soul",
+    "release_year": 1974,
+    "watch_date": null,
+    "rating": 4,
+    "rewatch": false,
+    "slug": "ali-fear-eats-the-soul",
+    "film_url": "https://letterboxd.com/film/ali-fear-eats-the-soul/"
+   }
+  ],
+  "reviews": []
+ }
+}

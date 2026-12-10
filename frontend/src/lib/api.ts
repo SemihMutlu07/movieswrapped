@@ -290,7 +290,33 @@ export interface YearWrappedEntry {
   rewatch?: boolean;
   film_url?: string;
   slug?: string;
+  /** Letterboxd poster when the stored diary has one. */
+  poster_url?: string | null;
+  poster_source?: string | null;
+  runtime?: number | null;
+  cast?: string[] | null;
+  directors?: string[] | null;
 }
+
+export interface YearWrappedReview {
+  title: string;
+  date?: string | null;
+  lang?: string | null;
+  text?: string | null;
+  rewatch?: boolean;
+  url?: string | null;
+}
+
+/** Account shape from the year payload. The backend may set this; the screen derives it when absent. */
+export type YearWrapStatus =
+  | 'ok'
+  | 'empty_year'
+  | 'tiny'
+  | 'private_or_missing'
+  | 'no_ratings'
+  | 'no_reviews'
+  | 'diary_not_used'
+  | 'partial';
 
 export interface YearWrappedPayload {
   ok: boolean;
@@ -319,9 +345,13 @@ export interface YearWrappedPayload {
       watch_date?: string | null;
       film_url?: string;
       poster_url?: string | null;
+      poster_source?: string | null;
     }[];
   };
   entries?: YearWrappedEntry[];
+  reviews?: YearWrappedReview[];
+  /** Set by the year API when it classifies the account. The screen derives the same labels if this is missing. */
+  status?: YearWrapStatus;
   error_code?: string;
   message?: string;
   evidence?: {

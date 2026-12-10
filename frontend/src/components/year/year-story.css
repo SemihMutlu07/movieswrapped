@@ -1,0 +1,88 @@
+.year-story {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+}
+
+.year-story-note {
+  width: min(100%, 36rem);
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(255, 74, 28, 0.12);
+  color: #f2ebdd;
+  font-family: var(--slab-sans), sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.year-story-note a {
+  color: #e6ff3d;
+  font-weight: 700;
+}
+
+.year-story-frame {
+  width: min(100%, calc(92dvh * 9 / 16));
+  aspect-ratio: 9 / 16;
+  max-height: 92dvh;
+  container-type: size;
+}
+
+.year-story-frame > div {
+  width: 100%;
+  height: 100%;
+}
+
+.year-story-frame .slab-kicker,
+.year-story-frame .slab-quote,
+.year-story-frame .slab-huge,
+.year-story-frame .slab-h1 {
+  overflow-wrap: anywhere;
+}
+
+/* One film must not become a full-width poster. A 2:3 poster at full width is taller than the 9:16 card. */
+.year-story-frame .slab-pair > div:only-child {
+  flex: 0 1 46%;
+}
+
+.year-story-harness {
+  min-height: 100dvh;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: #100e0c;
+  padding: 12px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.year-story-harness .year-story-frame {
+  width: min(100%, calc((100dvh - 24px) * 9 / 16));
+  max-height: calc(100dvh - 24px);
+}
+
+.year-story-hidden {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: #100e0c;
+  color: #f2ebdd;
+  font-family: var(--slab-mono), monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 24px;
+}
+
+.year-story-boot {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: #100e0c;
+  color: #f2ebdd;
+  font-family: var(--slab-mono), monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

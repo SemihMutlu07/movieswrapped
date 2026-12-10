@@ -95,6 +95,8 @@ export type YearStory = {
     ratedCount: number
     average: number
     fiveStarCount: number
+    /** False when the diary did not say which logs were rewatches. */
+    rewatchesKnown?: boolean
   }
   months: { month: number, name: string, letter: string, count: number }[]
   peakMonth: { name: string, count: number }
