@@ -3,7 +3,7 @@
 import { useReducedMotion } from 'framer-motion'
 import { useEffect, useState, type ReactNode } from 'react'
 
-import { bingeSentence } from '@/lib/story-lab/buildYearStory'
+import { bingeSentence, filmHasPoster } from '@/lib/story-lab/buildYearStory'
 import { cardSummary } from '@/lib/story-lab/summaries'
 import { filmCaption, formatDayMonth, numberPossessive, stars } from '@/lib/story-lab/turkish'
 import type { StoryFilm, StoryQuote, YearStory } from '@/lib/story-lab/types'
@@ -238,8 +238,9 @@ export function StoryCard({
       </>
     )
   } else if (card === '03-ilk-son') {
-    const first = story.opening
-    const last = story.closing
+    const first = story.firstWatch
+    const last = story.lastWatch
+    const showLast = Boolean(last && filmHasPoster(last) && !(first && last.slug === first.slug && last.date === first.date))
     body = (
       <>
         <p className="slab-kicker">İlk ve son</p>
@@ -247,10 +248,69 @@ export function StoryCard({
           {first?.rating === 5 ? <>Yıla 5 yıldızla<br /><span className="hi">girdin.</span></> : <>İlk ve son<br /><span className="hi">filmin.</span></>}
         </h2>
         <div className="slab-pair">
-          {first ? <div><Shot film={first} mode={mode} /><FilmMeta film={first} dateStyle="upper" /></div> : null}
-          {last && !(first && last.slug === first.slug && last.date === first.date) ? (
-            <div><Shot film={last} mode={mode} /><FilmMeta film={last} dateStyle="upper" /></div>
-          ) : null}
+          {first && filmHasPoster(first) ? <div><Shot film={first} mode={mode} /><FilmMeta film={first} dateStyle="upper" /></div> : null}
+          {showLast && last ? <div><Shot film={last} mode={mode} /><FilmMeta film={last} dateStyle="upper" /></div> : null}
+        </div>
+      </>
+    )
+  } else if (card === '16-tekrar') {
+    const films = story.rewatchFilms.filter((film) => filmHasPoster(film)).slice(0, 4)
+    body = (
+      <>
+        <p className="slab-kicker">Tekrar</p>
+        <p className="slab-huge"><CountUp value={story.rewatchFilms.length} play={motionOn} /></p>
+        <h2 className="slab-h1">yeniden izleme</h2>
+        <div className="slab-strip">
+          {films.map((film) => <Shot key={`${film.slug}-${film.date}`} film={film} mode={mode} />)}
+        </div>
+      </>
+    )
+  } else if (card === '13-seri') {
+    const streak = story.streak
+    body = (
+      <>
+        <p className="slab-kicker">Seri</p>
+        <p className="slab-huge"><CountUp value={streak?.days ?? 0} play={motionOn} /></p>
+        <h2 className="slab-h1">gün üst üste</h2>
+        <p className="slab-copy">{streak && streak.days > 1 ? <b>{streak.label}</b> : 'Bu yıl üst üste gün yok.'}</p>
+        <div className="slab-strip">
+          {(streak?.films ?? []).filter((film) => filmHasPoster(film)).map((film) => (
+            <Shot key={`${film.slug}-${film.date}`} film={film} mode={mode} />
+          ))}
+        </div>
+      </>
+    )
+  } else if (card === '14-en-uzun') {
+    const film = story.longest
+    body = (
+      <>
+        <p className="slab-kicker">En uzun</p>
+        <p className="slab-huge"><CountUp value={film?.runtime ?? 0} play={motionOn} /></p>
+        <h2 className="slab-h1">dakika</h2>
+        {film && filmHasPoster(film) ? (
+          <div className="slab-qrow">
+            <Shot film={film} mode={mode} />
+            <div>
+              <p className="slab-tt">{film.displayTitle}</p>
+              <p className="slab-date">{formatDayMonth(film.date, 'full')}</p>
+            </div>
+          </div>
+        ) : <p className="slab-copy">Süre bu veride yok.</p>}
+      </>
+    )
+  } else if (card === '15-kalpler') {
+    const films = story.hearted.filter((film) => filmHasPoster(film)).slice(0, 4)
+    body = (
+      <>
+        <p className="slab-kicker hi">Kalpler</p>
+        {story.hearts == null ? (
+          <p className="slab-copy">Bu günlükte kalp bilgisi yok.</p>
+        ) : (
+          <p className="slab-huge"><CountUp value={story.hearts} play={motionOn} /></p>
+        )}
+        <h2 className="slab-h1">{story.hearts == null ? <>kalp<br />yok</> : 'kalp'}</h2>
+        <div className="slab-strip">
+          {films.map((film) => <Shot key={`${film.slug}-${film.date}`} film={film} mode={mode} />)}
         </div>
       </>
     )

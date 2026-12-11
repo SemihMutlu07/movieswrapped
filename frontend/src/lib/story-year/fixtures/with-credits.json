@@ -1,6 +1,6 @@
 {
  "id": "with-credits",
- "sourceNote": "Synthetic diary: one actor in four films, a review line that names them, Letterboxd posters, and one TMDB-only poster that must not be used.",
+ "sourceNote": "Synthetic diary: one actor in four films, a review line that names them, Letterboxd posters, and one TMDB-only poster used when Letterboxd has none.",
  "payload": {
   "ok": true,
   "username": "yeliz",

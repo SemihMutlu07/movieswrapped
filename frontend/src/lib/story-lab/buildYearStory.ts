@@ -62,6 +62,8 @@ function toFilm(raw: DiaryFilm, index: number, localTitles: Record<string, strin
     runtime: raw.runtime ?? null,
     cast: (raw.cast ?? []).filter(Boolean),
     directors: (raw.directors ?? []).filter(Boolean),
+    genres: (raw.genres ?? []).filter((name): name is string => Boolean(name?.trim())),
+    liked: typeof raw.liked === 'boolean' ? raw.liked : null,
     posterPath: cleanPosterPath(raw.tmdb_poster) ?? cleanPosterPath(raw.poster_url),
     posterUrl: absolutePoster(raw.poster_url) ?? absolutePoster(raw.tmdb_poster),
   }
@@ -290,7 +292,10 @@ function isTmdbPoster(url: string): boolean {
   }
 }
 
-/** Letterboxd poster when the film has one. A TMDB url is not a substitute. */
+/**
+ * Letterboxd poster first. A TMDB path or URL is the fallback.
+ * Null means the film has no poster and must not be drawn as a title card.
+ */
 export function filmImageSrc(
   film: Pick<StoryFilm, 'posterPath' | 'posterUrl'>,
   mode: 'display' | 'export' = 'display',
@@ -304,8 +309,68 @@ export function filmImageSrc(
     }
     return `https://image.tmdb.org/t/p/w780/${clean}`
   }
-  if (film.posterUrl && !isTmdbPoster(film.posterUrl)) return film.posterUrl
+  if (film.posterUrl && isTmdbPoster(film.posterUrl)) return film.posterUrl
+  if (film.posterUrl) return film.posterUrl
   return null
+}
+
+export function filmHasPoster(film: Pick<StoryFilm, 'posterPath' | 'posterUrl'>): boolean {
+  return Boolean(filmImageSrc(film))
+}
+
+function laterFilm(left: StoryFilm | null, right: StoryFilm | null): StoryFilm | null {
+  if (!left) return right
+  if (!right) return left
+  return left.date >= right.date ? left : right
+}
+
+function watchingStreak(films: StoryFilm[]): YearStory['streak'] {
+  const dates = [...new Set(films.map((film) => film.date))].filter(Boolean).sort()
+  if (dates.length === 0) return null
+  let best = { start: dates[0], end: dates[0], days: 1 }
+  let runStart = dates[0]
+  let runDays = 1
+  for (let index = 1; index < dates.length; index += 1) {
+    if (dayDiff(dates[index - 1], dates[index]) === 1) {
+      runDays += 1
+    } else {
+      if (runDays > best.days) best = { start: runStart, end: dates[index - 1], days: runDays }
+      runStart = dates[index]
+      runDays = 1
+    }
+  }
+  if (runDays > best.days) best = { start: runStart, end: dates[dates.length - 1], days: runDays }
+  const inRun = films.filter((film) => film.date >= best.start && film.date <= best.end && filmHasPoster(film))
+  return {
+    days: best.days,
+    start: best.start,
+    end: best.end,
+    label: formatRange(best.start, best.end),
+    films: inRun.slice(0, 4),
+  }
+}
+
+function longestFilm(films: StoryFilm[]): StoryFilm | null {
+  return films.reduce<StoryFilm | null>((best, film) => {
+    const runtime = film.runtime ?? 0
+    if (runtime <= 0) return best
+    if (!best || runtime > (best.runtime ?? 0)) return film
+    return best
+  }, null)
+}
+
+function genreLeader(films: StoryFilm[]): YearStory['topGenre'] {
+  const counts = new Map<string, number>()
+  let seen = false
+  for (const film of films) {
+    for (const name of new Set(film.genres)) {
+      seen = true
+      counts.set(name, (counts.get(name) ?? 0) + 1)
+    }
+  }
+  if (!seen) return null
+  const top = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'tr'))[0]
+  return top ? { name: top[0], count: top[1] } : null
 }
 
 export function buildYearStory(input: StoryBuildInput): YearStory {
@@ -318,7 +383,7 @@ export function buildYearStory(input: StoryBuildInput): YearStory {
   const average = rated.length ? rated.reduce((sum, film) => sum + (film.rating ?? 0), 0) / rated.length : 0
   const minutes = ordered.reduce((sum, film) => sum + (film.runtime ?? 0), 0)
   const hours = Math.floor(minutes / 60)
-  const fiveStars = ordered.filter((film) => film.rating === 5 && (film.posterUrl || film.posterPath))
+  const fiveStars = ordered.filter((film) => film.rating === 5 && filmHasPoster(film))
   const months = Array.from({ length: 12 }, (_, index) => {
     const month = index + 1
     return {
@@ -392,6 +457,11 @@ export function buildYearStory(input: StoryBuildInput): YearStory {
   const ratedFilms = ordered.filter((film) => (film.rating ?? 0) > 0)
   const opening = ratedFilms[0] ?? ordered[0] ?? null
   const closing = ratedFilms.at(-1) ?? ordered.at(-1) ?? null
+  const firstWatch = ordered[0] ?? null
+  const lastWatch = laterFilm(ordered.at(-1) ?? null, extras.at(-1) ?? null)
+  const hearted = ordered.filter((film) => film.liked === true)
+  const hearts = ordered.some((film) => film.liked != null) ? hearted.length : null
+  const rewatchFilms = [...ordered, ...extras].filter((film) => film.rewatch)
   const displayName = input.displayName?.trim() || input.username
   const fanSource = [opening, ...fanIndexes].filter((film): film is StoryFilm => Boolean(film))
   const seenFan = new Set<string>()
@@ -411,6 +481,14 @@ export function buildYearStory(input: StoryBuildInput): YearStory {
     films: ordered,
     opening,
     closing,
+    firstWatch,
+    lastWatch,
+    streak: watchingStreak(ordered),
+    longest: longestFilm(ordered),
+    hearts,
+    hearted,
+    topGenre: genreLeader(ordered),
+    rewatchFilms,
     stats: {
       logs: ordered.length,
       uniqueFilms: slugs.size,

@@ -1,3 +1,4 @@
+import { filmHasPoster } from './buildYearStory'
 import type { CardId } from './variant'
 import type { StoryFilm, YearStory } from './types'
 
@@ -25,13 +26,21 @@ export function cardSummary(story: YearStory, card: CardId): CardSummary {
         detail: `${stats.hours} saat ekran`,
         posters: story.sharePosters,
       }
-    case '03-ilk-son':
+    case '03-ilk-son': {
+      const pair = [story.firstWatch, story.lastWatch].filter((film): film is StoryFilm => Boolean(film && filmHasPoster(film)))
+      const seen = new Set<string>()
       return {
         kicker: 'İLK VE SON',
-        headline: story.opening?.displayTitle ?? '',
-        detail: story.closing?.displayTitle ?? '',
-        posters: [story.opening, story.closing].filter((film): film is StoryFilm => Boolean(film)),
+        headline: story.firstWatch?.displayTitle ?? '',
+        detail: story.lastWatch?.displayTitle ?? '',
+        posters: pair.filter((film) => {
+          const key = `${film.slug}:${film.date}`
+          if (seen.has(key)) return false
+          seen.add(key)
+          return true
+        }),
       }
+    }
     case '04-tam-puan':
       return {
         kicker: 'TAM PUAN',
@@ -39,12 +48,40 @@ export function cardSummary(story: YearStory, card: CardId): CardSummary {
         detail: `Ortalama ${stats.average.toFixed(2)}`,
         posters: story.fiveStars,
       }
+    case '16-tekrar':
+      return {
+        kicker: 'TEKRAR',
+        headline: String(story.rewatchFilms.length),
+        detail: 'yeniden izleme',
+        posters: story.rewatchFilms,
+      }
+    case '13-seri':
+      return {
+        kicker: 'SERİ',
+        headline: String(story.streak?.days ?? 0),
+        detail: story.streak?.label ?? '',
+        posters: story.streak?.films ?? [],
+      }
     case '05-ritim':
       return {
         kicker: 'YILIN RİTMİ',
         headline: peakMonth.name,
         detail: binge ? `${binge.count} ${binge.noun}` : `${peakMonth.count} film`,
         posters: actor?.strip ?? story.sharePosters,
+      }
+    case '14-en-uzun':
+      return {
+        kicker: 'EN UZUN',
+        headline: String(story.longest?.runtime ?? ''),
+        detail: story.longest?.displayTitle ?? '',
+        posters: story.longest ? [story.longest] : [],
+      }
+    case '15-kalpler':
+      return {
+        kicker: 'KALPLER',
+        headline: story.hearts == null ? '—' : String(story.hearts),
+        detail: story.hearts == null ? 'Bu günlükte kalp yok' : 'kalp',
+        posters: story.hearted,
       }
     case '06-incelemeler':
       return {
