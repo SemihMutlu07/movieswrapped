@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 
 import sitemap from '@/app/sitemap';
 import { GUIDE_PATHS, GUIDE_SLUGS, getGuide, guideForPath, guideJsonLd, guideMetadata } from '@/lib/guides';
+import { renderLlmsFull, renderLlmsTxt } from '@/lib/llms';
 
 describe('guide documents', () => {
   it('publishes the same slugs in English and Turkish with matching FAQ schema', () => {
@@ -24,7 +25,8 @@ describe('guide documents', () => {
 
   it('lists guide URLs in the sitemap and leaves the story player out', () => {
     const urls = sitemap().map((entry) => entry.url);
-    expect(urls).toContain('https://movieswrapped.com');
+    expect(urls).toContain('https://movieswrapped.com/join');
+    expect(urls).not.toContain('https://movieswrapped.com');
     expect(urls).toContain('https://movieswrapped.com/letterboxd-wrapped');
     expect(urls).toContain('https://movieswrapped.com/cinema-scale');
     expect(urls).toContain('https://movieswrapped.com/export-letterboxd-data');
@@ -32,8 +34,7 @@ describe('guide documents', () => {
     expect(urls).toContain('https://movieswrapped.com/letterboxd-verisi-disa-aktarma');
     expect(urls).toContain('https://movieswrapped.com/sinema-olcegi');
     expect(urls.some((url) => url.includes('/story'))).toBe(false);
-    // No locale prefixes anywhere.
-    expect(urls.some((url) => /\/(en|tr)(\/|$)/.test(url))).toBe(false);
+    expect(urls.some((url) => url.includes('/en'))).toBe(false);
     expect(new Set(urls).size).toBe(urls.length);
     const turkish = sitemap().find((entry) => entry.url.endsWith('/sinema-olcegi'));
     expect(turkish?.alternates?.languages).toEqual({
@@ -57,14 +58,18 @@ describe('guide documents', () => {
     expect(guideForPath('/join')).toBeNull();
   });
 
-  it('points llms.txt at every guide and keeps the English headlines in llms-full.txt', () => {
+  it('points llms.txt at every guide and keeps the public files in sync', () => {
     const root = resolve(__dirname, '../../public');
     const llms = readFileSync(resolve(root, 'llms.txt'), 'utf8');
     const full = readFileSync(resolve(root, 'llms-full.txt'), 'utf8');
+    expect(llms).toBe(renderLlmsTxt());
+    expect(full).toBe(renderLlmsFull());
     for (const slug of GUIDE_SLUGS) {
       expect(llms).toContain(`https://movieswrapped.com${GUIDE_PATHS[slug].en})`);
       expect(llms).toContain(`https://movieswrapped.com${GUIDE_PATHS[slug].tr})`);
       expect(full).toContain(getGuide('en', slug).h1);
     }
+    expect(JSON.stringify(getGuide('en', 'letterboxd-wrapped'))).not.toContain('movieswrapped.com/en');
+    expect(JSON.stringify(getGuide('tr', 'export-letterboxd-data'))).not.toContain('movieswrapped.com/tr');
   });
 });

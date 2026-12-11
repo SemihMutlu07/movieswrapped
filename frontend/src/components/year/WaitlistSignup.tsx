@@ -183,10 +183,13 @@ export default function WaitlistSignup() {
               )}
               <h1
                 style={DISPLAY}
-                className={`uppercase leading-[0.98] text-[#14181c] ${step === 'email' ? 'mt-2 text-3xl sm:text-4xl' : 'mt-3 text-5xl sm:text-6xl'}`}
+                className={`uppercase leading-[0.98] text-[#14181c] ${step === 'email' ? 'mt-2 text-3xl sm:text-4xl' : 'mt-3 text-4xl sm:text-5xl'}`}
               >
                 {t('join.title')}
               </h1>
+              {step === 'username' ? (
+                <p className="mt-2 text-lg font-semibold text-[#14181c]/80">{t('join.tagline')}</p>
+              ) : null}
             </div>
             <FilmStrip />
           </header>

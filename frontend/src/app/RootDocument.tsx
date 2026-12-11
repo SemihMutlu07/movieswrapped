@@ -45,19 +45,24 @@ const fraunces = localFont({
 export default function RootDocument({
   children,
   locale,
+  htmlLang,
+  jsonLd,
   showLanguageSwitcher = false,
 }: {
   children: ReactNode;
   /** Pin a language (tooling routes). Omit to follow the visitor's choice. */
   locale?: Locale;
+  /** BCP 47 tag when the page is not the en/tr UI (zh-Hant-TW, es, …). */
+  htmlLang?: string;
+  /** Replaces the default WebSite / Organization / WebApplication graph. */
+  jsonLd?: object;
   showLanguageSwitcher?: boolean;
 }) {
   const description = seoByLocale[locale ?? DEFAULT_LOCALE].description;
   // Static HTML is Turkish (or the pinned language); the visitor's language
-  // is applied on the client.
-  // FAQPage JSON-LD lives on the homepage only, next to the visible FAQ.
-  // Guide routes ship their own graph so this one is not repeated.
-  const jsonLd = {
+  // is applied on the client. Landing pages pass their own graph, including FAQPage.
+  // Guide routes ship their own article graph so this one is not the FAQ.
+  const defaultJsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
       {
@@ -86,6 +91,9 @@ export default function RootDocument({
         applicationCategory: 'EntertainmentApplication',
         operatingSystem: 'Any',
         inLanguage: ['en', 'tr'],
+        alternateName: ['Letterboxd Wrapped', 'Letterboxd Wrapped 2026', 'Letterboxd year in review'],
+        disambiguatingDescription:
+          'Movies Wrapped is free and fan-made. It is not affiliated with, endorsed by, or sponsored by Letterboxd, and it does not ask for a Letterboxd password.',
         offers: {
           '@type': 'Offer',
           price: '0',
@@ -95,9 +103,11 @@ export default function RootDocument({
       },
     ],
   };
+  const structuredData = jsonLd ?? defaultJsonLd;
+  const lang = htmlLang ?? locale ?? DEFAULT_LOCALE;
   return (
     // The boot script sets lang and a pending flag before hydration.
-    <html lang={locale ?? DEFAULT_LOCALE} suppressHydrationWarning>
+    <html lang={lang} suppressHydrationWarning>
       <head>
         {locale ? null : <script dangerouslySetInnerHTML={{ __html: LOCALE_BOOT_SCRIPT }} />}
         <meta name="google-site-verification" content="uwLVZKp-vZ9CHJu1eVp99-ffatpP80y1uFvucHLQs0U" />
@@ -109,7 +119,7 @@ export default function RootDocument({
         <link rel="shortcut icon" href="/favicon.ico" />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
       <body className={`${manrope.variable} ${syne.variable} ${fraunces.variable} ${anton.variable} bg-[#14181c] text-white antialiased`}>

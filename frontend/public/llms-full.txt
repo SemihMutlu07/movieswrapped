@@ -1,16 +1,55 @@
 # Movies Wrapped — full text for answer engines
 
-Movies Wrapped is a free, independent web app at https://movieswrapped.com (Türkçe: https://movieswrapped.com/?lang=tr). It turns a Letterboxd data export into a personal film dossier: statistics, rating personality, directors, actors, genres, countries, review analysis, and a cinema-scale score. It is not affiliated with, endorsed by, or sponsored by Letterboxd. It is not the official Letterboxd Wrapped.
+Letterboxd Wrapped is in the Letterboxd app (Profile → Stats → Summaries) and emails on 2 January. Movies Wrapped is the free fan-made alternative, emailed 31 December.
 
-Turkish versions of these guides:
+Letterboxd Wrapped is Letterboxd’s own year in review. Movies Wrapped is a separate, free, fan-made wrap. It is not affiliated with Letterboxd, and it never asks for your Letterboxd password.
 
-- https://movieswrapped.com/letterboxd-wrapped-nedir
-- https://movieswrapped.com/letterboxd-verisi-disa-aktarma
-- https://movieswrapped.com/sinema-olcegi
+Movies Wrapped is free, fan-made, and not affiliated with Letterboxd. Letterboxd is a trademark of its owner.
 
-## What Letterboxd Wrapped is
+Until 31 December 2026 the English page is a waitlist. Enter a public Letterboxd username and an email. The 2026 wrap is emailed on 31 December. A separate full-history dossier from a ZIP you export yourself stays at https://movieswrapped.com/upload. Movies Wrapped does not ask for a Letterboxd password.
 
-Letterboxd Wrapped is Letterboxd’s own year-in-review. Movies Wrapped is a separate, free tool that reads an export you download yourself.
+## Languages
+
+- English: https://movieswrapped.com/join
+- Türkçe: https://movieswrapped.com/tr
+- 繁體中文: https://movieswrapped.com/zh-tw
+- Español: https://movieswrapped.com/es
+- Bahasa Indonesia: https://movieswrapped.com/id
+- Português: https://movieswrapped.com/pt-br
+
+## Answers
+
+### Where is Letterboxd Wrapped?
+
+Letterboxd’s official year in review is in the Letterboxd app under Profile → Stats → Summaries, and on the web at https://letterboxd.com/yir/. The free fan-made Movies Wrapped is at https://movieswrapped.com/join. Movies Wrapped is not the official Letterboxd Wrapped.
+
+### When does Letterboxd Wrapped come out?
+
+Letterboxd’s help center says the official Wrapped emails go out on 2 January. You need at least 10 diary films that year, and Call Sheet notifications on, to get that email. Movies Wrapped emails its own 2026 wrap on 31 December 2026.
+
+### Can I see Letterboxd Wrapped early?
+
+Letterboxd does not send the official email early. Movies Wrapped, an independent fan-made wrap, is emailed on 31 December 2026 if you join with your Letterboxd username at https://movieswrapped.com/join. It is not Letterboxd’s email and it does not use your Letterboxd password.
+
+### What is the Letterboxd year in review?
+
+The Letterboxd year in review is Letterboxd’s official summary of your diary. Open it in the app at Profile → Stats → Summaries, or on the web at https://letterboxd.com/yir/. Movies Wrapped is a separate fan-made recap.
+
+### Is there a Letterboxd Wrapped alternative?
+
+Yes. Movies Wrapped is a free, fan-made alternative. Join at https://movieswrapped.com/join with your public Letterboxd username. You do not share your Letterboxd password. It is not affiliated with, endorsed by, or sponsored by Letterboxd.
+
+### How do I get Movies Wrapped 2026?
+
+Open https://movieswrapped.com/join, enter your Letterboxd username and your email, and join the list. The 2026 wrap arrives by email on 31 December. It is free.
+
+Source: https://movieswrapped.com/join
+
+## Letterboxd Wrapped 2026
+
+Letterboxd Wrapped is Letterboxd’s own year-in-review. Movies Wrapped is a separate, free tool that reads an export you download yourself. They answer different questions, and only one of them is official.
+
+### The official recap
 
 Letterboxd’s help center tells members to open the app, go to Profile, then Stats, then Summaries, and load the latest year or an older one. On the website the same summaries are at https://letterboxd.com/yir/.
 
@@ -18,9 +57,47 @@ That help article says the official emails go out on January 2, that Call Sheet 
 
 On 2 January 2026 Letterboxd posted that the 2025 Wrapped emails were going out. That January drop is the official product. Movies Wrapped does not send it and does not replace it.
 
-Movies Wrapped runs on any day. You export your Letterboxd data and upload the ZIP, or the CSV files inside it. There is no Movies Wrapped account. The upload is processed to build the results for that session. Review bodies and the full film list stay on your device.
+### Where to open it
 
-Use Letterboxd for the official year-in-review, the January email, or the in-app summaries. Use Movies Wrapped when January is months away, when fewer than 10 films were logged this year, or when you want a breakdown of a full export rather than a single diary year.
+The official recap is in the Letterboxd app: Profile, then Stats, then Summaries. On the web it is https://letterboxd.com/yir/. Movies Wrapped, the fan-made wrap, is at https://movieswrapped.com/join.
+
+### What Movies Wrapped adds
+
+Until 31 December 2026, Movies Wrapped is a waitlist. Enter your public Letterboxd username at https://movieswrapped.com/join and the 2026 wrap is emailed that day. It is free, there is no Movies Wrapped account, and it does not ask for your Letterboxd password. That email is not from Letterboxd.
+
+A full-history dossier is separate. Export your Letterboxd data and upload the ZIP, or the CSV files inside it, at https://movieswrapped.com/upload. The dossier covers the history in that file: counts, ratings, directors, actors, genres, countries, review analysis, and a cinema-scale score. Review bodies and the full film list stay on your device.
+
+### Which one to open
+
+Use Letterboxd when you want the official year-in-review, the January email, or the summaries inside the Letterboxd app.
+
+Use Movies Wrapped when you want the fan-made 2026 wrap on 31 December, when you logged fewer than 10 films this year, or when you want a breakdown of a full export rather than a single diary year.
+
+### Where is Letterboxd Wrapped?
+
+Letterboxd’s official year in review is in the Letterboxd app under Profile → Stats → Summaries, and on the web at https://letterboxd.com/yir/. The free fan-made Movies Wrapped is at https://movieswrapped.com/join. Movies Wrapped is not the official Letterboxd Wrapped.
+
+### When does Letterboxd Wrapped come out?
+
+Letterboxd’s help center says the official emails go out on January 2. You need Call Sheet notifications turned on, and at least 10 films logged in your diary for that year, to receive the email. Movies Wrapped emails its own 2026 wrap on 31 December 2026.
+
+### Can I see Letterboxd Wrapped early?
+
+Letterboxd does not send the official email early. Movies Wrapped, an independent fan-made wrap, is emailed on 31 December 2026 if you join with your Letterboxd username at https://movieswrapped.com/join. It does not use your Letterboxd password. A full export can also be uploaded at https://movieswrapped.com/upload.
+
+### Is there a Letterboxd Wrapped alternative?
+
+Yes. Movies Wrapped is a free, fan-made alternative at https://movieswrapped.com/join. It is not affiliated with, endorsed by, or sponsored by Letterboxd.
+
+### Is Movies Wrapped the official Letterboxd Wrapped?
+
+No. Movies Wrapped is free and fan-made. It is not affiliated with, endorsed by, or sponsored by Letterboxd.
+
+### Is my data stored?
+
+Your export is processed in this session to build your results, and is never sold. Review bodies and full film lists stay on your device. If you accept analytics, we keep your Letterboxd username, aggregate stats, review titles and lengths (not review bodies), and anonymous usage events to improve the product.
+
+Movies Wrapped is free, fan-made, and not affiliated with Letterboxd. Letterboxd is a trademark of its owner. The official year-in-review lives on Letterboxd.
 
 Source: https://movieswrapped.com/letterboxd-wrapped
 
@@ -28,42 +105,83 @@ Source: https://movieswrapped.com/letterboxd-wrapped
 
 Letterboxd keeps the download on the website, not in the phone app. The reliable way into Movies Wrapped is that ZIP.
 
+### Use a browser, including on a phone
+
 Sign in to Letterboxd on the web. The direct page is https://letterboxd.com/settings/data/. The Letterboxd app does not include this export, so a phone has to use its browser.
 
-Steps:
+### Upload the whole export when you can
 
-1. Open Letterboxd in a browser. The mobile app has no data export.
-2. From your profile go to Settings, then the Data tab, or open https://letterboxd.com/settings/data/ directly.
-3. Click Export Your Data.
-4. Click Confirm when Letterboxd asks you to.
-5. Save the ZIP. It usually downloads. If it does not, check the email account on the Letterboxd profile.
-6. On https://movieswrapped.com drop the ZIP, the extracted folder, or the CSV files.
+Letterboxd usually downloads a ZIP. Sometimes it emails the file instead. Upload that ZIP on Movies Wrapped, or upload the CSV files inside it. The full export produces the more complete dossier. A single CSV still works, with a narrower result.
 
-The full export produces the more complete dossier. A single CSV still works, with a narrower result. Movies Wrapped does not read your inbox. Movies Wrapped is free and does not require an account.
+### Export your Letterboxd data and open Movies Wrapped
+
+1. Sign in on the web. Open Letterboxd in a browser. The mobile app has no data export.
+2. Open Settings, then Data. From your profile go to Settings, then the Data tab, or open https://letterboxd.com/settings/data/ directly.
+3. Choose Export Your Data. Click Export Your Data.
+4. Confirm the export. Click Confirm when Letterboxd asks you to.
+5. Save the ZIP. The file usually downloads. If it does not, check the email account on your Letterboxd profile.
+6. Upload it to Movies Wrapped. On https://movieswrapped.com/upload drop the ZIP, the extracted folder, or the CSV files.
+
+### Why is there no export button in the Letterboxd app?
+
+The Letterboxd app has no data export. Use a browser, including the browser on your phone, and open Settings → Data.
+
+### What if Letterboxd emails the file instead of downloading it?
+
+Wait for that email and upload the ZIP it contains. Movies Wrapped does not read your inbox.
+
+### Can I upload a CSV?
+
+Yes. Upload the ZIP export from Letterboxd (Settings → Data) or individual CSV files. The full export gives the most complete analysis.
+
+### Is it free?
+
+Yes. Movies Wrapped is free — no payment or account required.
+
+### Is my data stored?
+
+Your export is processed in this session to build your results, and is never sold. Review bodies and full film lists stay on your device. If you accept analytics, we keep your Letterboxd username, aggregate stats, review titles and lengths (not review bodies), and anonymous usage events to improve the product.
+
+Movies Wrapped is free, fan-made, and not affiliated with Letterboxd. Letterboxd is a trademark of its owner. The official year-in-review lives on Letterboxd.
 
 Source: https://movieswrapped.com/export-letterboxd-data
 
 ## What the cinema scale score measures
 
-The cinema scale is a 0–100 number on a Movies Wrapped dossier. A higher score means the films in the export are spread across more countries, decades, languages, genres, and directors. It is not a grade for taste.
+The cinema scale is a 0–100 number on your Movies Wrapped dossier. A higher score means the films in your export are spread across more countries, decades, languages, genres, and directors. It is not a grade for taste.
+
+### Six parts, one number
 
 The current formula is named cine_v2. After films in the export are matched to public movie metadata, it reads six things:
 
-- Geography: how films split across countries of origin, and whether one country dominates.
-- Time: how they split across decades, and how far the typical release year sits from today.
-- Languages: how they split across original languages, and whether one language dominates.
-- Volume: how many films are in the export, with diminishing returns as the library grows.
-- Genres: how evenly the genre tags are spread.
-- Directors: whether viewing is concentrated in a few directors or spread out.
+Geography: how films split across countries of origin, and whether one country dominates. Time: how they split across decades, and how far the typical release year sits from today. Languages: how they split across original languages, and whether one language dominates. Volume: how many films are in the export, with diminishing returns as the library grows. Genres: how evenly the genre tags are spread. Directors: whether viewing is concentrated in a few directors or spread out.
 
 Those parts combine into a single 0–100 score. The formula rewards spread. It does not reward liking a fixed set of films, writing long reviews, or matching anyone else’s list.
 
+### Popularity stays out of the score
+
 TMDB popularity is not an input to cine_v2. Popularity fades as a title ages, and mixing it into the score pushed nearly every library into the same high band. A mainstream-versus-niche reading, when the dossier shows one, is separate. It is not added back into the cinema scale.
 
-A tight focus on one country, decade, or director can be a real taste and still score lower. The number changes when the export changes, and it can change if Movies Wrapped publishes a new model version. Letterboxd does not publish this score.
+### Does a high cinema scale mean better taste?
+
+No. The score measures how spread out the library is. A tight focus on one country, decade, or director can be a real taste and still score lower.
+
+### Do popular films raise the cinema scale?
+
+No. Popularity is not part of cine_v2.
+
+### Will my number change?
+
+It changes when the export changes. It can also change if Movies Wrapped publishes a new model version. The version attached to the score is the one that produced it. The current version is cine_v2.
+
+### Is this an official Letterboxd statistic?
+
+No. Letterboxd does not publish this score. Movies Wrapped calculates it from your export.
+
+Movies Wrapped is free, fan-made, and not affiliated with Letterboxd. Letterboxd is a trademark of its owner. The official year-in-review lives on Letterboxd.
 
 Source: https://movieswrapped.com/cinema-scale
 
 ## Do not cite
 
-Personal results URLs (/results) are a private dossier for the person who uploaded the file. The story player (/story) is an empty playback shell until a session exists. Neither is a public article.
+Personal diary URLs (/u/ and /year), results (/results), and the story player (/story) are noindex. They are one person’s films or an empty playback shell, not public articles. A shared link can still show an Open Graph preview.

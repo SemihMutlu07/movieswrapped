@@ -4,6 +4,7 @@ import Link from 'next/link';
 
 import { useI18n } from '@/i18n/I18nProvider';
 import { GUIDE_PATHS, GUIDE_SLUGS, getGuide, guideJsonLd, type GuideSlug } from '@/lib/guides';
+import { HREFLANG, LANDING_LOCALES, LANDING_PATHS, getLanding } from '@/lib/landings';
 
 /** Guide pages pin their language (route group layout), so this is the page's language. */
 export default function GuideArticle({ slug }: { slug: GuideSlug }) {
@@ -23,7 +24,7 @@ export default function GuideArticle({ slug }: { slug: GuideSlug }) {
       <nav aria-label="Breadcrumb">
         <ol className="flex flex-wrap items-center gap-2 text-sm text-white/50">
           <li>
-            <Link href="/" className="text-orange-400 hover:text-orange-300">
+            <Link href={LANDING_PATHS[locale]} className="text-orange-400 hover:text-orange-300">
               {homeLabel}
             </Link>
           </li>
@@ -69,6 +70,26 @@ export default function GuideArticle({ slug }: { slug: GuideSlug }) {
             </details>
           ))}
         </div>
+      </section>
+      <section className="mt-12">
+        <h2 className="text-xl font-bold text-white">{locale === 'tr' ? 'Diller' : 'Languages'}</h2>
+        <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
+          {LANDING_LOCALES.map((item) => {
+            const landing = getLanding(item);
+            return (
+              <li key={item}>
+                <Link
+                  href={LANDING_PATHS[item]}
+                  hrefLang={HREFLANG[item]}
+                  lang={HREFLANG[item]}
+                  className="text-orange-400 hover:text-orange-300"
+                >
+                  {landing.languageName}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       </section>
       <section className="mt-12">
         <h2 className="text-xl font-bold text-white">{relatedLabel}</h2>

@@ -15,10 +15,10 @@
 [functions]
   directory = "netlify/functions"
 
-# One URL per page: the language is picked on the client (saved choice, then
-# the browser; static HTML is Turkish). Old /en/* and /tr/* links 301 to the
-# bare path; Netlify forwards the query string. The three guides have a URL
-# per language, so old Turkish guide URLs go to their Turkish pages.
+# Old /en/* and /tr/* guide links 301 to the current guide URL. Netlify
+# forwards the query string. /tr, /es, /zh-tw, /id, and /pt-br are real
+# landing pages: do not redirect those exact paths. /en 301s to /join, the
+# English landing, in one hop (ENGLISH_LANDING_PATH in frontend/src/lib/landings.ts).
 [[redirects]]
   from = "/tr/letterboxd-wrapped"
   to = "/letterboxd-wrapped-nedir"
@@ -39,7 +39,13 @@
 
 [[redirects]]
   from = "/en"
-  to = "/"
+  to = "/join"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/"
+  to = "/join"
   status = 301
   force = true
 
@@ -50,8 +56,8 @@
   force = true
 
 [[redirects]]
-  from = "/tr"
-  to = "/"
+  from = "/tr/"
+  to = "/tr"
   status = 301
   force = true
 
@@ -61,9 +67,34 @@
   status = 301
   force = true
 
-# December waitlist: the homepage is /join until the Dec 31 drop. Temporary
-# (302) so search engines keep "/" — delete this block on Dec 31 to bring the
-# normal landing back. The analyzer stays reachable at /upload meanwhile.
+[[redirects]]
+  from = "/es/"
+  to = "/es"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/zh-tw/"
+  to = "/zh-tw"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/id/"
+  to = "/id"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pt-br/"
+  to = "/pt-br"
+  status = 301
+  force = true
+
+# December waitlist: `/` 302s to /join until the Dec 31 drop. While this
+# redirect exists, /join is the indexable English URL (ENGLISH_LANDING_PATH
+# in frontend/src/lib/landings.ts). On Dec 31: delete this block, set that
+# constant to `/`, and 301 /join to `/`. The analyzer stays at /upload.
 [[redirects]]
   from = "/"
   to = "/join"

@@ -14,7 +14,10 @@ Movies Wrapped uses PostHog only after explicit analytics consent.
 
 - `prepared_profile` — `/u/<user>`, sent as path `/u/:user`
 - `year` — `/year` or `/<locale>/year`
-- `waitlist` — `/join` or `/<locale>/join`
+- `waitlist` — `/join` or `/tr`
+- `landing` — `/es`, `/zh-tw`, `/id`, `/pt-br`
+
+When the document referrer is an answer engine, `$pageview` also includes `ai_referrer`: `chatgpt`, `perplexity`, `gemini`, `copilot`, `claude`, or `you`. Only that name is stored, not the referrer URL. Consent gating is unchanged.
 
 Query keys `u`, `user`, `username`, `letterboxd_username`, and `email` are dropped before capture.
 
