@@ -17,9 +17,9 @@ function failure(code: string) {
   return Object.assign(new Error(code), { code });
 }
 
-function renderPage() {
+function renderPage(locale: 'en' | 'tr' = 'en') {
   render(
-    <I18nProvider locale="en">
+    <I18nProvider locale={locale}>
       <WaitlistSignup />
     </I18nProvider>,
   );
@@ -36,6 +36,8 @@ describe('WaitlistSignup', () => {
     joinWaitlist.mockReset();
     analyticsMocks.trackEvent.mockReset();
     window.history.replaceState(null, '', '/join?from=ig');
+    Object.defineProperty(document, 'referrer', { configurable: true, value: '' });
+    document.cookie = 'mw_country=; expires=Thu, 01 Jan 1970 00:00:00 GMT';
   });
 
   it('shows the teaser count, then saves the spot with consent', async () => {
@@ -59,16 +61,32 @@ describe('WaitlistSignup', () => {
       username: 'semihmutsuz',
       email: 'fan@example.com',
       consent: true,
-      source: 'ig',
       locale: 'en',
+      source: 'ig',
+      referrer: null,
+      utm_source: null,
+      utm_medium: null,
+      utm_campaign: null,
+      landing_path: '/join',
+      browser_language: navigator.language || null,
+      country: null,
+      heard_from: null,
+      heard_from_detail: null,
     });
-    expect(analyticsMocks.trackEvent).toHaveBeenCalledWith('waitlist_viewed', { locale: 'en', source: 'ig' });
+    expect(analyticsMocks.trackEvent).toHaveBeenCalledWith('waitlist_viewed', {
+      locale: 'en',
+      source: 'ig',
+      landing_path: '/join',
+      ...(navigator.language ? { browser_language: navigator.language } : {}),
+    });
     expect(analyticsMocks.trackEvent).toHaveBeenCalledWith('waitlist_username_checked', { outcome: 'found' });
     expect(analyticsMocks.trackEvent).toHaveBeenCalledWith('waitlist_joined', {
       already_joined: false,
       has_position: false,
       locale: 'en',
       source: 'ig',
+      landing_path: '/join',
+      ...(navigator.language ? { browser_language: navigator.language } : {}),
     });
     expect(JSON.stringify(analyticsMocks.trackEvent.mock.calls)).not.toMatch(/semihmutsuz|fan@example.com/);
   });
@@ -113,7 +131,12 @@ describe('WaitlistSignup', () => {
     fireEvent.click(screen.getByRole('button', { name: /save my spot/i }));
     expect(await screen.findByRole('alert')).toHaveTextContent(/tick the box/i);
     expect(joinWaitlist).not.toHaveBeenCalled();
-    expect(analyticsMocks.trackEvent).toHaveBeenCalledWith('waitlist_join_failed', { reason: 'consent_required' });
+    expect(analyticsMocks.trackEvent).toHaveBeenCalledWith('waitlist_join_failed', {
+      reason: 'consent_required',
+      source: 'ig',
+      landing_path: '/join',
+      ...(navigator.language ? { browser_language: navigator.language } : {}),
+    });
   });
 
   it('shows the queue number and the already-joined message', async () => {
@@ -137,7 +160,12 @@ describe('WaitlistSignup', () => {
     fireEvent.click(screen.getByRole('checkbox'));
     fireEvent.click(screen.getByRole('button', { name: /save my spot/i }));
     await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent(/valid email/i));
-    expect(analyticsMocks.trackEvent).toHaveBeenCalledWith('waitlist_join_failed', { reason: 'invalid_email' });
+    expect(analyticsMocks.trackEvent).toHaveBeenCalledWith('waitlist_join_failed', {
+      reason: 'invalid_email',
+      source: 'ig',
+      landing_path: '/join',
+      ...(navigator.language ? { browser_language: navigator.language } : {}),
+    });
   });
 
   async function reachDone() {
@@ -187,5 +215,73 @@ describe('WaitlistSignup', () => {
     fireEvent.click(within(dialog).getByRole('link', { name: /tiktok/i }));
     expect(writeText).toHaveBeenCalledWith(`${window.location.origin}/join?from=share-tt`);
     expect(analyticsMocks.trackEvent).toHaveBeenCalledWith('share_link_succeeded', { surface: 'waitlist', method: 'tiktok' });
+  });
+
+  it('asks how they heard, in Turkish, and does not require an answer', async () => {
+    fetchYearTeaser.mockResolvedValue({ ok: true, username: 'someone', year: 2026, film_count: 3, capped: false, source: 'rss' });
+    joinWaitlist.mockResolvedValue({ ok: true, on_list: true, already_joined: false, position: null, username: 'someone', film_count: 3, capped: false });
+    renderPage('tr');
+    fireEvent.change(screen.getByLabelText(/letterboxd kullanıcı adı/i), { target: { value: 'someone' } });
+    fireEvent.click(screen.getByRole('button', { name: /günlüğümü bul/i }));
+
+    const heard = await screen.findByRole('combobox', { name: /bizi nereden duydunuz/i });
+    expect(heard).not.toBeRequired();
+    expect(within(heard).getByRole('option', { name: 'Google' })).toBeInTheDocument();
+    expect(within(heard).getByRole('option', { name: 'ChatGPT / yapay zeka' })).toBeInTheDocument();
+    expect(within(heard).getByRole('option', { name: 'X' })).toBeInTheDocument();
+    expect(within(heard).getByRole('option', { name: 'Instagram' })).toBeInTheDocument();
+    expect(within(heard).getByRole('option', { name: 'TikTok' })).toBeInTheDocument();
+    expect(within(heard).getByRole('option', { name: 'Letterboxd' })).toBeInTheDocument();
+    expect(within(heard).getByRole('option', { name: 'Arkadaşım' })).toBeInTheDocument();
+    expect(within(heard).getByRole('option', { name: 'Diğer' })).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText(/^e-posta$/i), { target: { value: 'fan@example.com' } });
+    fireEvent.click(screen.getByRole('checkbox'));
+    fireEvent.click(screen.getByRole('button', { name: /yerimi ayır/i }));
+    expect(await screen.findByRole('heading', { name: /listedesin/i })).toBeInTheDocument();
+    expect(joinWaitlist).toHaveBeenCalledWith(expect.objectContaining({ heard_from: null, locale: 'tr', source: 'ig' }));
+  });
+
+  it('stores a google referrer and an optional other answer without sending the free text to analytics', async () => {
+    window.history.replaceState(null, '', '/join?utm_medium=cpc&utm_campaign=dec_launch');
+    Object.defineProperty(document, 'referrer', {
+      configurable: true,
+      value: 'https://www.google.com/search?q=secret-query',
+    });
+    document.cookie = 'mw_country=TW';
+    fetchYearTeaser.mockResolvedValue({ ok: true, username: 'someone', year: 2026, film_count: 3, capped: false, source: 'rss' });
+    joinWaitlist.mockResolvedValue({
+      ok: true, on_list: true, already_joined: false, position: null, username: 'someone', film_count: 3, capped: false, source: 'google',
+    });
+    renderPage();
+    await findDiary('someone');
+    fireEvent.change(await screen.findByLabelText(/^email$/i), { target: { value: 'fan@example.com' } });
+    fireEvent.change(screen.getByRole('combobox', { name: /how did you hear/i }), { target: { value: 'other' } });
+    fireEvent.change(screen.getByLabelText(/^where\?$/i), { target: { value: '  a podcast  ' } });
+    fireEvent.click(screen.getByRole('checkbox'));
+    fireEvent.click(screen.getByRole('button', { name: /save my spot/i }));
+
+    expect(await screen.findByRole('heading', { name: /you’re in, @someone/i })).toBeInTheDocument();
+    expect(joinWaitlist).toHaveBeenCalledWith(expect.objectContaining({
+      source: null,
+      referrer: 'google.com',
+      utm_medium: 'cpc',
+      utm_campaign: 'dec_launch',
+      country: 'TW',
+      heard_from: 'other',
+      heard_from_detail: 'a podcast',
+    }));
+    const analytics = JSON.stringify(analyticsMocks.trackEvent.mock.calls);
+    expect(analytics).not.toContain('secret-query');
+    expect(analytics).not.toContain('a podcast');
+    expect(analytics).not.toContain('fan@example.com');
+    expect(analyticsMocks.trackEvent).toHaveBeenCalledWith('waitlist_joined', expect.objectContaining({
+      source: 'google',
+      referrer: 'google.com',
+      utm_medium: 'cpc',
+      utm_campaign: 'dec_launch',
+      country: 'TW',
+      heard_from: 'other',
+    }));
   });
 });
