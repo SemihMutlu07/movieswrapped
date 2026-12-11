@@ -71,6 +71,7 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: `/u/${username}` },
+    robots: { index: false, follow: true },
     openGraph: {
       type: 'website',
       url: `${site}/u/${username}`,
