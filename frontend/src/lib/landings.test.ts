@@ -89,5 +89,10 @@ describe('language landings', () => {
     expect(netlify).toMatch(/from = "\/"\s+to = "\/join"\s+status = 302/);
     expect(netlify).toMatch(/from = "\/en"\s+to = "\/join"\s+status = 301/);
     expect(netlify).not.toMatch(/from = "\/tr"\s+to = "\/"/);
+    // A trailing-slash rule also matches the path without the slash on
+    // Netlify, so "/tr/" → "/tr" is a redirect loop.
+    for (const path of ['/tr', '/es', '/zh-tw', '/id', '/pt-br']) {
+      expect(netlify).not.toMatch(new RegExp(`from = "${path}/"\\s+to = "${path}"`));
+    }
   });
 });

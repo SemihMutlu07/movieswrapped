@@ -55,39 +55,13 @@
   status = 301
   force = true
 
-[[redirects]]
-  from = "/tr/"
-  to = "/tr"
-  status = 301
-  force = true
-
+# Do not 301 "/tr/" to "/tr" (or /es, /zh-tw, /id, /pt-br). Netlify also
+# applies a trailing-slash rule to the path without the slash, so that rule
+# 301s /tr to itself and the browser loops. Pretty URLs already serve
+# tr.html at /tr. /tr/* still sends old /tr/<page> links to the bare path.
 [[redirects]]
   from = "/tr/*"
   to = "/:splat"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/es/"
-  to = "/es"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/zh-tw/"
-  to = "/zh-tw"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/id/"
-  to = "/id"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/pt-br/"
-  to = "/pt-br"
   status = 301
   force = true
 
