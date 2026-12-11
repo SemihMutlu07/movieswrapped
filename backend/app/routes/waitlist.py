@@ -27,7 +27,7 @@ SHOW_POSITION_FROM = 100
 _USERNAME = re.compile(r"^[a-z0-9_]{1,30}$")
 _EMAIL = re.compile(r"^[^@\s]{1,64}@[^@\s]+\.[^@\s]{2,}$")
 _LOCALES = {"en", "tr"}
-# Columns from migration 013. Attribution columns (014) are omitted on retry
+# Columns from migration 013. Attribution columns (015) are omitted on retry
 # so a signup still saves if that migration has not been applied yet.
 _LEGACY_ROW_KEYS = (
     "username",
@@ -66,7 +66,7 @@ async def _insert_signup(row: dict[str, Any]) -> bool | None:
     extra = [key for key in row if key not in _LEGACY_ROW_KEYS]
     if inserted is not None or not extra:
         return inserted
-    # Migration 014 is not applied yet (or the write failed). Keep the person.
+    # Migration 015 is not applied yet (or the write failed). Keep the person.
     logger.warning("Waitlist insert failed with attribution columns; retrying without them")
     legacy = {key: row[key] for key in _LEGACY_ROW_KEYS if key in row}
     return await supabase_ops.insert_new(TABLE, legacy, on_conflict="username,email")

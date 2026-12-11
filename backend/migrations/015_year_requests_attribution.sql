@@ -1,4 +1,4 @@
--- Migration 014: where a waitlist signup came from.
+-- Migration 015: where a waitlist signup came from.
 -- Do NOT run this until Semih approves it. This file is the change; it is not applied.
 -- Run in: Supabase Dashboard (mw_new) → SQL Editor, before deploying the backend
 -- that writes these columns. Until then the API retries the insert without them,
