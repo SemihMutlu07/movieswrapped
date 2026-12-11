@@ -1,5 +1,6 @@
 import { Suspense, type ReactNode } from 'react';
-import { Anton, Fraunces, Manrope, Syne } from 'next/font/google';
+import localFont from 'next/font/local';
+import { Anton, Manrope, Syne } from 'next/font/google';
 
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
@@ -29,10 +30,15 @@ const anton = Anton({
   variable: '--font-anton',
 });
 
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  weight: ['700', '900'],
-  style: ['normal', 'italic'],
+// Checked-in latin files. next/font/google downloads Fraunces during `next build`,
+// and a non-CSS response from Google fails the whole frontend CI job.
+const fraunces = localFont({
+  src: [
+    { path: './fonts/Fraunces-latin.woff2', weight: '700 900', style: 'normal' },
+    { path: './fonts/Fraunces-latin-italic.woff2', weight: '700 900', style: 'italic' },
+  ],
+  display: 'swap',
+  adjustFontFallback: 'Times New Roman',
   variable: '--font-fraunces',
 });
 
