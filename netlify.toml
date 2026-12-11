@@ -57,8 +57,21 @@
 
 # Do not 301 "/tr/" to "/tr" (or /es, /zh-tw, /id, /pt-br). Netlify also
 # applies a trailing-slash rule to the path without the slash, so that rule
-# 301s /tr to itself and the browser loops. Pretty URLs already serve
-# tr.html at /tr. /tr/* still sends old /tr/<page> links to the bare path.
+# 301s /tr to itself and the browser loops. Pretty URLs serve the other
+# language .html files. /tr is special: /tr/* would also match /tr and /tr/
+# and send them to /. Rewrite those two paths to the file first.
+[[redirects]]
+  from = "/tr"
+  to = "/tr.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/tr/"
+  to = "/tr.html"
+  status = 200
+  force = true
+
 [[redirects]]
   from = "/tr/*"
   to = "/:splat"
