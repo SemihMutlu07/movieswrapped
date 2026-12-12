@@ -127,3 +127,66 @@ async def test_incident_loading_degrades_when_ops_table_is_unavailable(client, m
 
     assert response.status_code == 200
     assert "No operational incidents recorded" in response.text
+
+
+@pytest.mark.asyncio
+async def test_dashboard_shows_waitlist_source_country_and_heard_from(client, monkeypatch):
+    enabled = patch.object(type(settings), "supabase_enabled", new_callable=PropertyMock, return_value=True)
+    enabled.start()
+    monkeypatch.setattr("app.admin._load_analysis_runs", AsyncMock(return_value=[]))
+    monkeypatch.setattr("app.admin._load_operational_incidents", AsyncMock(return_value=[]))
+
+    async def fake_select(table, params):
+        assert table == "year_requests"
+        assert "email" not in params["select"]
+        return [
+            {"source": "google", "country": "TW", "heard_from": "google"},
+            {"source": "google", "country": "ES", "heard_from": None},
+            {"source": "direct", "country": "TR", "heard_from": "friend"},
+        ]
+
+    monkeypatch.setattr("app.admin.supabase_ops.select", fake_select)
+    try:
+        response = await client.get(
+            "/admin/dashboard",
+            headers={"Authorization": "Bearer test-admin-secret"},
+        )
+    finally:
+        enabled.stop()
+
+    assert response.status_code == 200
+    text = response.text
+    assert "Waitlist signups" in text
+    assert "How they heard" in text
+    assert "friend" in text
+    assert "TW" in text
+    assert "ES" in text
+    assert "not set" in text
+    assert ">2</span>" in text
+    assert "fan@example.com" not in text
+
+
+@pytest.mark.asyncio
+async def test_dashboard_still_shows_source_before_attribution_columns_exist(client, monkeypatch):
+    enabled = patch.object(type(settings), "supabase_enabled", new_callable=PropertyMock, return_value=True)
+    enabled.start()
+    monkeypatch.setattr("app.admin._load_analysis_runs", AsyncMock(return_value=[]))
+    monkeypatch.setattr("app.admin._load_operational_incidents", AsyncMock(return_value=[]))
+
+    async def fake_select(_table, params):
+        if "country" in params["select"]:
+            return []
+        return [{"source": "google"}, {"source": "google"}, {"source": "direct"}]
+
+    monkeypatch.setattr("app.admin.supabase_ops.select", fake_select)
+    try:
+        response = await client.get(
+            "/admin/dashboard",
+            headers={"Authorization": "Bearer test-admin-secret"},
+        )
+    finally:
+        enabled.stop()
+
+    assert response.status_code == 200
+    assert "new database columns" in response.text
+    assert ">2</span>" in response.text

@@ -410,6 +410,7 @@ export type WaitlistJoin = {
   username: string;
   film_count: number | null;
   capped: boolean;
+  source?: string;
 };
 
 type ApiFailure = { error_code?: string; message?: string; detail?: { error_code?: string; message?: string } };
@@ -438,6 +439,15 @@ export async function joinWaitlist(body: {
   consent: boolean;
   source?: string | null;
   locale?: string;
+  referrer?: string | null;
+  utm_source?: string | null;
+  utm_medium?: string | null;
+  utm_campaign?: string | null;
+  landing_path?: string | null;
+  browser_language?: string | null;
+  country?: string | null;
+  heard_from?: string | null;
+  heard_from_detail?: string | null;
 }): Promise<WaitlistJoin> {
   const response = await fetch(`${API_BASE}/api/waitlist`, {
     method: 'POST',

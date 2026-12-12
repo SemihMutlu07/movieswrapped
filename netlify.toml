@@ -94,3 +94,10 @@
   to = "/year?u=:username"
   status = 200
 
+# Country hint for the waitlist. The function sets a short-lived mw_country
+# cookie from Netlify geo. The page reads it; no IP is stored. Signup still
+# works when the cookie is missing.
+[[edge_functions]]
+  function = "join-country"
+  path = "/join"
+

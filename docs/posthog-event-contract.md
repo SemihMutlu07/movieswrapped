@@ -23,7 +23,7 @@ Query keys `u`, `user`, `username`, `letterboxd_username`, and `email` are dropp
 
 `year_viewed` fires when a diary is opened (`surface`: `prepared_profile` or `year`, plus `locale`). It does not include the username.
 
-Waitlist funnel, in order: `waitlist_viewed` → `waitlist_username_checked` (`outcome`: `found`, `unread`, `not_found`, `invalid`, `rate_limited`) → `waitlist_joined` or `waitlist_join_failed`. `source` is the `from` campaign token or `direct`. No username, email, or film count.
+Waitlist funnel, in order: `waitlist_viewed` → `waitlist_username_checked` (`outcome`: `found`, `unread`, `not_found`, `invalid`, `rate_limited`) → `waitlist_joined` or `waitlist_join_failed`. `source` is the first of: the `from` campaign token, `utm_source`, a known referrer host (`google`, `chatgpt`, `instagram`, …), or `direct`. Those events also carry `referrer` (host only), `utm_source`, `utm_medium`, `utm_campaign`, `landing_path`, `browser_language`, and `country` when the value exists. `waitlist_joined` and `waitlist_join_failed` add `heard_from` (`google`, `chatgpt`, `x`, `instagram`, `tiktok`, `letterboxd`, `friend`, `other`). The free-text answer for "other" stays on the signup row and is not sent here. No username, email, film count, referrer query, or IP. On `waitlist_joined`, `source` is the value the API stored when the response includes it.
 
 ZIP upload is the existing `analyze_started` event with `method: upload` and `upload_kind`: `zip`, `folder`, or `files`.
 

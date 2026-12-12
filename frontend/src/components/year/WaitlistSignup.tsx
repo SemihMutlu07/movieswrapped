@@ -3,13 +3,29 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { useI18n } from '@/i18n/I18nProvider';
+import type { MessageKey } from '@/i18n/catalogs';
 import { trackEvent } from '@/lib/analytics';
+import { fetchYearTeaser, joinWaitlist, type WaitlistJoin, type YearTeaser } from '@/lib/api';
+import {
+  attributionEventProps,
+  readAttribution,
+  waitlistJoinFields,
+  type SignupAttribution,
+} from '@/lib/signupAttribution';
 import FitUsername from './FitUsername';
 import InviteModal from './InviteModal';
-import { fetchYearTeaser, joinWaitlist, type WaitlistJoin, type YearTeaser } from '@/lib/api';
 
 const USERNAME_RE = /^[a-z0-9_]{1,30}$/;
-const SOURCE_RE = /^[a-z0-9_-]{1,20}$/;
+const HEARD_OPTIONS: { value: string; label: MessageKey }[] = [
+  { value: 'google', label: 'join.heard.google' },
+  { value: 'chatgpt', label: 'join.heard.chatgpt' },
+  { value: 'x', label: 'join.heard.x' },
+  { value: 'instagram', label: 'join.heard.instagram' },
+  { value: 'tiktok', label: 'join.heard.tiktok' },
+  { value: 'letterboxd', label: 'join.heard.letterboxd' },
+  { value: 'friend', label: 'join.heard.friend' },
+  { value: 'other', label: 'join.heard.other' },
+];
 
 type Step = 'username' | 'email' | 'done';
 
@@ -58,10 +74,14 @@ function cleanUsername(value: string): string {
   return value.trim().replace(/^@/, '').toLowerCase();
 }
 
-function readSource(): string | null {
-  if (typeof window === 'undefined') return null;
-  const from = (new URLSearchParams(window.location.search).get('from') || '').toLowerCase();
-  return SOURCE_RE.test(from) ? from : null;
+function currentAttribution(): SignupAttribution {
+  return readAttribution({
+    search: window.location.search,
+    referrer: document.referrer,
+    language: navigator.language || '',
+    cookie: document.cookie,
+    pathname: window.location.pathname,
+  });
 }
 
 export default function WaitlistSignup() {
@@ -77,15 +97,14 @@ export default function WaitlistSignup() {
   const [failure, setFailure] = useState<Failure>(null);
   const [joined, setJoined] = useState<WaitlistJoin | null>(null);
   const [inviteOpen, setInviteOpen] = useState(false);
-  const [source, setSource] = useState<string | null>(null);
+  const [heardFrom, setHeardFrom] = useState('');
+  const [heardDetail, setHeardDetail] = useState('');
 
   useEffect(() => {
     // Once, after the visitor's language is known (it is part of the event).
     if (!ready || viewTracked.current) return;
     viewTracked.current = true;
-    const next = readSource();
-    setSource(next);
-    trackEvent('waitlist_viewed', { locale, source: next || 'direct' });
+    trackEvent('waitlist_viewed', { locale, ...attributionEventProps(currentAttribution()) });
   }, [locale, ready]);
 
   async function checkUsername(event: React.FormEvent) {
@@ -125,22 +144,28 @@ export default function WaitlistSignup() {
 
   async function join(event: React.FormEvent) {
     event.preventDefault();
+    const attr = currentAttribution();
+    const fields = waitlistJoinFields(attr, heardFrom, heardDetail);
     if (!consent) {
       setFailure({ code: 'consent_required', message: t('join.error.consent') });
-      trackEvent('waitlist_join_failed', { reason: 'consent_required' });
+      trackEvent('waitlist_join_failed', {
+        reason: 'consent_required',
+        ...attributionEventProps(attr, fields.heard_from),
+      });
       return;
     }
     setBusy(true);
     setFailure(null);
     try {
-      const joinedResult = await joinWaitlist({ username, email: email.trim(), consent, source, locale });
+      const joinedResult = await joinWaitlist({ username, email: email.trim(), consent, locale, ...fields });
       setJoined(joinedResult);
       setStep('done');
       trackEvent('waitlist_joined', {
         already_joined: Boolean(joinedResult.already_joined),
         has_position: typeof joinedResult.position === 'number',
         locale,
-        source: source || 'direct',
+        ...attributionEventProps(attr, fields.heard_from),
+        source: joinedResult.source || attr.source,
       });
     } catch (error) {
       const code = (error as { code?: string }).code || 'request_failed';
@@ -151,7 +176,10 @@ export default function WaitlistSignup() {
         rate_limited: t('join.error.rateLimited'),
       };
       setFailure({ code, message: messages[code] || t('join.error.unavailable') });
-      trackEvent('waitlist_join_failed', { reason: code });
+      trackEvent('waitlist_join_failed', {
+        reason: code,
+        ...attributionEventProps(attr, fields.heard_from),
+      });
     } finally {
       setBusy(false);
     }
@@ -253,6 +281,40 @@ export default function WaitlistSignup() {
                 aria-describedby={failure ? 'join-error' : undefined}
                 className={inputClass}
               />
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <label htmlFor="join-heard" className="text-sm font-semibold">
+                {t('join.heard.label')}{' '}
+                <span className="font-normal text-white/50">({t('join.heard.optional')})</span>
+              </label>
+              <select
+                id="join-heard"
+                name="heard_from"
+                value={heardFrom}
+                onChange={(event) => setHeardFrom(event.target.value)}
+                className={inputClass}
+              >
+                <option value="">{t('join.heard.optional')}</option>
+                {HEARD_OPTIONS.map((option) => (
+                  <option key={option.value} value={option.value}>{t(option.label)}</option>
+                ))}
+              </select>
+              {heardFrom === 'other' && (
+                <>
+                  <label htmlFor="join-heard-detail" className="text-sm font-semibold">{t('join.heard.detail')}</label>
+                  <input
+                    id="join-heard-detail"
+                    name="heard_from_detail"
+                    value={heardDetail}
+                    maxLength={80}
+                    autoComplete="off"
+                    onChange={(event) => setHeardDetail(event.target.value)}
+                    placeholder={t('join.heard.detailPlaceholder')}
+                    className={inputClass}
+                  />
+                </>
+              )}
             </div>
 
             <label className="flex items-start gap-3 text-sm leading-6 text-[#99aabb]">
