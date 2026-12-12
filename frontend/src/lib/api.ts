@@ -296,6 +296,12 @@ export interface YearWrappedEntry {
   runtime?: number | null;
   cast?: string[] | null;
   directors?: string[] | null;
+  genres?: string[] | null;
+  /** Letterboxd heart. Absent when the stored diary did not record likes. */
+  liked?: boolean | null;
+  /** TMDB poster path (`/abc.jpg`) or absolute image URL, used only when Letterboxd has none. */
+  tmdb_poster?: string | null;
+  poster_path?: string | null;
 }
 
 export interface YearWrappedReview {

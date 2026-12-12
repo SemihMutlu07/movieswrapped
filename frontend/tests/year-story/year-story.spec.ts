@@ -26,7 +26,11 @@ async function installPosterRoutes(page: Page, tmdbHits: string[]) {
   })
   await page.route('**://image.tmdb.org/**', async (route) => {
     tmdbHits.push(route.request().url())
-    await route.abort()
+    await route.fulfill({
+      status: 200,
+      contentType: 'image/png',
+      body: fs.readFileSync(POSTER),
+    })
   })
 }
 
@@ -46,6 +50,7 @@ async function assertCard(page: Page, card: StoryCardId, presence: string) {
     .filter((image) => !image.complete || image.naturalWidth === 0)
     .map((image) => image.currentSrc || image.src))
   expect(broken, broken.join('\n')).toEqual([])
+  await expect(page.locator('.slab-titlecard')).toHaveCount(0)
   const box = await root.evaluate((element) => ({
     scrollWidth: element.scrollWidth,
     clientWidth: element.clientWidth,
@@ -77,7 +82,7 @@ for (const fixture of STORY_FIXTURES) {
         fs.mkdirSync(path.dirname(file), { recursive: true })
         await page.screenshot({ path: file })
       }
-      expect(tmdbHits, tmdbHits.join('\n')).toEqual([])
+      expect(tmdbHits.every((url) => url.includes('image.tmdb.org'))).toBe(true)
     })
   }
 }

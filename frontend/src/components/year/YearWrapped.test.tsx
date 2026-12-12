@@ -35,12 +35,12 @@ describe('YearWrapped', () => {
         rewatch_known: true,
         average_rating: 4.5,
         busiest_month: '2026-03',
-        top_rated: [{ title: 'Heat', rating: 5, watch_date: '2026-03-02', film_url: 'https://letterboxd.com/film/heat/' }],
+        top_rated: [{ title: 'Heat', rating: 5, watch_date: '2026-03-02', film_url: 'https://letterboxd.com/film/heat/', poster_url: 'https://a.ltrbxd.com/resized/film-poster/heat.jpg' }],
       },
       entries: [
-        { title: 'Heat', release_year: 1995, watch_date: '2026-03-02', rating: 5, rewatch: false, slug: 'heat', film_url: 'https://letterboxd.com/film/heat/' },
-        { title: 'Ali: Fear Eats the Soul', release_year: 1974, watch_date: '2026-03-04', rating: 4, rewatch: true, slug: 'ali-fear-eats-the-soul', film_url: 'https://letterboxd.com/film/ali-fear-eats-the-soul/' },
-        { title: 'Columbus', release_year: 2017, watch_date: '2026-01-02', rating: 4.5, rewatch: false, slug: 'columbus-2017', film_url: 'https://letterboxd.com/film/columbus-2017/' },
+        { title: 'Heat', release_year: 1995, watch_date: '2026-03-02', rating: 5, rewatch: false, slug: 'heat', film_url: 'https://letterboxd.com/film/heat/', poster_url: 'https://a.ltrbxd.com/resized/film-poster/heat.jpg' },
+        { title: 'Ali: Fear Eats the Soul', release_year: 1974, watch_date: '2026-03-04', rating: 4, rewatch: true, slug: 'ali-fear-eats-the-soul', film_url: 'https://letterboxd.com/film/ali-fear-eats-the-soul/', poster_url: 'https://a.ltrbxd.com/resized/film-poster/ali.jpg' },
+        { title: 'Columbus', release_year: 2017, watch_date: '2026-01-02', rating: 4.5, rewatch: false, slug: 'columbus-2017', film_url: 'https://letterboxd.com/film/columbus-2017/', tmdb_poster: '/columbus.jpg' },
       ],
     });
 
@@ -54,7 +54,9 @@ describe('YearWrapped', () => {
     const story = await screen.findByTestId('year-story');
     expect(story).toHaveAttribute('data-status', 'tiny');
     expect(story).toHaveTextContent('@semihmutsuz');
-    expect(story).toHaveTextContent('Heat');
+    expect(story.querySelector('img[alt="Heat"]')).not.toBeNull();
+    expect(story.querySelector('img[alt="Columbus"]')?.getAttribute('src')).toContain('image.tmdb.org');
+    expect(story.querySelector('.slab-titlecard')).toBeNull();
     expect(story).toHaveTextContent('4.50');
     expect(story).toHaveTextContent('3');
     expect(fetchYearWrapped.mock.calls[0][0]).toBe('semihmutsuz');

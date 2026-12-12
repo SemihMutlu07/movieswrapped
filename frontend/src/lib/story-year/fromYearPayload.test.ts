@@ -18,11 +18,11 @@ describe('letterboxd posters', () => {
     expect(src).toBe('https://a.ltrbxd.com/resized/film-poster/1/2/heat-0-230-0-345-crop.jpg')
   })
 
-  it('does not treat a TMDB url as the poster', () => {
+  it('uses a TMDB url when the film has no Letterboxd poster', () => {
     expect(filmImageSrc({
       posterPath: null,
       posterUrl: 'https://image.tmdb.org/t/p/w342/night.jpg',
-    })).toBeNull()
+    })).toBe('https://image.tmdb.org/t/p/w342/night.jpg')
   })
 
   it('keeps the lab TMDB path when no Letterboxd url is present', () => {
@@ -31,7 +31,7 @@ describe('letterboxd posters', () => {
 })
 
 describe('year story fixtures', () => {
-  it('classifies each account and drops TMDB posters', () => {
+  it('classifies each account and keeps a TMDB poster when Letterboxd has none', () => {
     const credits = yearStoryFromPayload(STORY_FIXTURES.find((fixture) => fixture.id === 'with-credits')!.payload)
     expect(credits.status).toBe('ok')
     expect(credits.spotlight?.person).toBe('Greta Lee')
@@ -40,7 +40,7 @@ describe('year story fixtures', () => {
     expect(credits.echo?.quote).toBeTruthy()
     expect(credits.echo?.quote).not.toBe(credits.quotes.hero?.text)
     expect(credits.echo?.quote).not.toBe(credits.spotlight?.quote)
-    expect(credits.films.find((film) => film.slug === 'night-moves')?.posterUrl).toBeNull()
+    expect(credits.films.find((film) => film.slug === 'night-moves')?.posterUrl).toContain('image.tmdb.org')
     expect(credits.films.find((film) => film.slug === 'heat')?.posterUrl).toContain('ltrbxd.com')
 
     const english = yearStoryFromPayload(STORY_FIXTURES.find((fixture) => fixture.id === 'english-reviews')!.payload)
@@ -67,20 +67,20 @@ describe('year story fixtures', () => {
     }))
     expect(matrix).toMatchInlineSnapshot(`
       {
-        "diary-not-used": "00-durum:shown 01-intro:hidden 02-toplam:hidden 03-ilk-son:hidden 04-tam-puan:hidden 05-ritim:hidden 06-incelemeler:hidden 07-cumlen:hidden 08-oyuncu:hidden 09-zendaya:hidden 10-you-can-see-everything:hidden 11-kulup:hidden 12-paylas:hidden",
-        "empty": "00-durum:shown 01-intro:hidden 02-toplam:hidden 03-ilk-son:hidden 04-tam-puan:hidden 05-ritim:hidden 06-incelemeler:hidden 07-cumlen:hidden 08-oyuncu:hidden 09-zendaya:hidden 10-you-can-see-everything:hidden 11-kulup:hidden 12-paylas:hidden",
-        "english-reviews": "00-durum:hidden 01-intro:shown 02-toplam:shown 03-ilk-son:shown 04-tam-puan:shown 05-ritim:shown 06-incelemeler:shown 07-cumlen:shown 08-oyuncu:hidden 09-zendaya:hidden 10-you-can-see-everything:shown 11-kulup:shown 12-paylas:shown",
-        "heavy": "00-durum:hidden 01-intro:shown 02-toplam:fallback 03-ilk-son:shown 04-tam-puan:shown 05-ritim:shown 06-incelemeler:hidden 07-cumlen:hidden 08-oyuncu:hidden 09-zendaya:hidden 10-you-can-see-everything:hidden 11-kulup:shown 12-paylas:fallback",
-        "missing-posters": "00-durum:hidden 01-intro:shown 02-toplam:fallback 03-ilk-son:shown 04-tam-puan:shown 05-ritim:shown 06-incelemeler:hidden 07-cumlen:hidden 08-oyuncu:hidden 09-zendaya:hidden 10-you-can-see-everything:hidden 11-kulup:shown 12-paylas:fallback",
-        "no-credits": "00-durum:hidden 01-intro:shown 02-toplam:fallback 03-ilk-son:shown 04-tam-puan:shown 05-ritim:shown 06-incelemeler:hidden 07-cumlen:hidden 08-oyuncu:hidden 09-zendaya:hidden 10-you-can-see-everything:hidden 11-kulup:shown 12-paylas:fallback",
-        "no-ratings": "00-durum:shown 01-intro:shown 02-toplam:fallback 03-ilk-son:shown 04-tam-puan:hidden 05-ritim:shown 06-incelemeler:hidden 07-cumlen:hidden 08-oyuncu:hidden 09-zendaya:hidden 10-you-can-see-everything:hidden 11-kulup:shown 12-paylas:fallback",
-        "no-reviews": "00-durum:shown 01-intro:shown 02-toplam:shown 03-ilk-son:shown 04-tam-puan:fallback 05-ritim:shown 06-incelemeler:hidden 07-cumlen:hidden 08-oyuncu:hidden 09-zendaya:hidden 10-you-can-see-everything:hidden 11-kulup:shown 12-paylas:fallback",
-        "no-rewatches": "00-durum:hidden 01-intro:shown 02-toplam:fallback 03-ilk-son:shown 04-tam-puan:shown 05-ritim:shown 06-incelemeler:hidden 07-cumlen:hidden 08-oyuncu:hidden 09-zendaya:hidden 10-you-can-see-everything:hidden 11-kulup:shown 12-paylas:fallback",
-        "partial": "00-durum:shown 01-intro:shown 02-toplam:shown 03-ilk-son:shown 04-tam-puan:shown 05-ritim:shown 06-incelemeler:hidden 07-cumlen:hidden 08-oyuncu:hidden 09-zendaya:hidden 10-you-can-see-everything:hidden 11-kulup:shown 12-paylas:fallback",
-        "private": "00-durum:shown 01-intro:hidden 02-toplam:hidden 03-ilk-son:hidden 04-tam-puan:hidden 05-ritim:hidden 06-incelemeler:hidden 07-cumlen:hidden 08-oyuncu:hidden 09-zendaya:hidden 10-you-can-see-everything:hidden 11-kulup:hidden 12-paylas:hidden",
-        "tiny-one": "00-durum:shown 01-intro:shown 02-toplam:fallback 03-ilk-son:fallback 04-tam-puan:fallback 05-ritim:shown 06-incelemeler:hidden 07-cumlen:hidden 08-oyuncu:hidden 09-zendaya:hidden 10-you-can-see-everything:hidden 11-kulup:hidden 12-paylas:fallback",
-        "tiny-three": "00-durum:shown 01-intro:shown 02-toplam:fallback 03-ilk-son:shown 04-tam-puan:shown 05-ritim:shown 06-incelemeler:hidden 07-cumlen:hidden 08-oyuncu:hidden 09-zendaya:hidden 10-you-can-see-everything:hidden 11-kulup:hidden 12-paylas:fallback",
-        "with-credits": "00-durum:hidden 01-intro:shown 02-toplam:shown 03-ilk-son:shown 04-tam-puan:shown 05-ritim:shown 06-incelemeler:shown 07-cumlen:shown 08-oyuncu:shown 09-zendaya:shown 10-you-can-see-everything:shown 11-kulup:shown 12-paylas:shown",
+        "diary-not-used": "00-durum:shown 01-intro:hidden 02-toplam:hidden 03-ilk-son:hidden 04-tam-puan:hidden 16-tekrar:hidden 13-seri:hidden 05-ritim:hidden 14-en-uzun:hidden 15-kalpler:hidden 06-incelemeler:hidden 07-cumlen:hidden 08-oyuncu:hidden 09-zendaya:hidden 10-you-can-see-everything:hidden 11-kulup:hidden 12-paylas:hidden",
+        "empty": "00-durum:shown 01-intro:hidden 02-toplam:hidden 03-ilk-son:hidden 04-tam-puan:hidden 16-tekrar:hidden 13-seri:hidden 05-ritim:hidden 14-en-uzun:hidden 15-kalpler:hidden 06-incelemeler:hidden 07-cumlen:hidden 08-oyuncu:hidden 09-zendaya:hidden 10-you-can-see-everything:hidden 11-kulup:hidden 12-paylas:hidden",
+        "english-reviews": "00-durum:hidden 01-intro:shown 02-toplam:shown 03-ilk-son:shown 04-tam-puan:shown 16-tekrar:shown 13-seri:hidden 05-ritim:shown 14-en-uzun:shown 15-kalpler:hidden 06-incelemeler:shown 07-cumlen:shown 08-oyuncu:hidden 09-zendaya:hidden 10-you-can-see-everything:shown 11-kulup:shown 12-paylas:shown",
+        "heavy": "00-durum:hidden 01-intro:shown 02-toplam:fallback 03-ilk-son:hidden 04-tam-puan:shown 16-tekrar:shown 13-seri:shown 05-ritim:shown 14-en-uzun:hidden 15-kalpler:hidden 06-incelemeler:hidden 07-cumlen:hidden 08-oyuncu:hidden 09-zendaya:hidden 10-you-can-see-everything:hidden 11-kulup:shown 12-paylas:fallback",
+        "missing-posters": "00-durum:hidden 01-intro:shown 02-toplam:fallback 03-ilk-son:hidden 04-tam-puan:shown 16-tekrar:shown 13-seri:shown 05-ritim:shown 14-en-uzun:hidden 15-kalpler:hidden 06-incelemeler:hidden 07-cumlen:hidden 08-oyuncu:hidden 09-zendaya:hidden 10-you-can-see-everything:hidden 11-kulup:shown 12-paylas:fallback",
+        "no-credits": "00-durum:hidden 01-intro:shown 02-toplam:fallback 03-ilk-son:hidden 04-tam-puan:shown 16-tekrar:shown 13-seri:shown 05-ritim:shown 14-en-uzun:hidden 15-kalpler:hidden 06-incelemeler:hidden 07-cumlen:hidden 08-oyuncu:hidden 09-zendaya:hidden 10-you-can-see-everything:hidden 11-kulup:shown 12-paylas:fallback",
+        "no-ratings": "00-durum:shown 01-intro:shown 02-toplam:fallback 03-ilk-son:shown 04-tam-puan:hidden 16-tekrar:hidden 13-seri:shown 05-ritim:shown 14-en-uzun:hidden 15-kalpler:hidden 06-incelemeler:hidden 07-cumlen:hidden 08-oyuncu:hidden 09-zendaya:hidden 10-you-can-see-everything:hidden 11-kulup:shown 12-paylas:fallback",
+        "no-reviews": "00-durum:shown 01-intro:shown 02-toplam:shown 03-ilk-son:shown 04-tam-puan:fallback 16-tekrar:hidden 13-seri:hidden 05-ritim:shown 14-en-uzun:shown 15-kalpler:hidden 06-incelemeler:hidden 07-cumlen:hidden 08-oyuncu:hidden 09-zendaya:hidden 10-you-can-see-everything:hidden 11-kulup:shown 12-paylas:fallback",
+        "no-rewatches": "00-durum:hidden 01-intro:shown 02-toplam:fallback 03-ilk-son:shown 04-tam-puan:shown 16-tekrar:hidden 13-seri:shown 05-ritim:shown 14-en-uzun:hidden 15-kalpler:hidden 06-incelemeler:hidden 07-cumlen:hidden 08-oyuncu:hidden 09-zendaya:hidden 10-you-can-see-everything:hidden 11-kulup:shown 12-paylas:fallback",
+        "partial": "00-durum:shown 01-intro:shown 02-toplam:shown 03-ilk-son:shown 04-tam-puan:shown 16-tekrar:hidden 13-seri:hidden 05-ritim:shown 14-en-uzun:shown 15-kalpler:hidden 06-incelemeler:hidden 07-cumlen:hidden 08-oyuncu:hidden 09-zendaya:hidden 10-you-can-see-everything:hidden 11-kulup:shown 12-paylas:fallback",
+        "private": "00-durum:shown 01-intro:hidden 02-toplam:hidden 03-ilk-son:hidden 04-tam-puan:hidden 16-tekrar:hidden 13-seri:hidden 05-ritim:hidden 14-en-uzun:hidden 15-kalpler:hidden 06-incelemeler:hidden 07-cumlen:hidden 08-oyuncu:hidden 09-zendaya:hidden 10-you-can-see-everything:hidden 11-kulup:hidden 12-paylas:hidden",
+        "tiny-one": "00-durum:shown 01-intro:shown 02-toplam:fallback 03-ilk-son:fallback 04-tam-puan:fallback 16-tekrar:shown 13-seri:hidden 05-ritim:shown 14-en-uzun:hidden 15-kalpler:hidden 06-incelemeler:hidden 07-cumlen:hidden 08-oyuncu:hidden 09-zendaya:hidden 10-you-can-see-everything:hidden 11-kulup:hidden 12-paylas:fallback",
+        "tiny-three": "00-durum:shown 01-intro:shown 02-toplam:fallback 03-ilk-son:shown 04-tam-puan:shown 16-tekrar:hidden 13-seri:shown 05-ritim:shown 14-en-uzun:hidden 15-kalpler:hidden 06-incelemeler:hidden 07-cumlen:hidden 08-oyuncu:hidden 09-zendaya:hidden 10-you-can-see-everything:hidden 11-kulup:hidden 12-paylas:fallback",
+        "with-credits": "00-durum:hidden 01-intro:shown 02-toplam:shown 03-ilk-son:shown 04-tam-puan:shown 16-tekrar:shown 13-seri:hidden 05-ritim:shown 14-en-uzun:shown 15-kalpler:hidden 06-incelemeler:shown 07-cumlen:shown 08-oyuncu:shown 09-zendaya:shown 10-you-can-see-everything:shown 11-kulup:shown 12-paylas:shown",
       }
     `)
   })

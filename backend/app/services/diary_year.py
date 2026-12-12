@@ -14,7 +14,7 @@ import threading
 import time
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Optional
 from urllib.parse import urlencode
@@ -439,8 +439,146 @@ def parse_rss(xml_text: str, year: int) -> tuple[list[dict[str, Any]], dict[str,
     return entries, coverage
 
 
+def _parse_iso(value: str) -> Optional[date]:
+    try:
+        year, month, day = (int(part) for part in value[:10].split("-"))
+        return date(year, month, day)
+    except (TypeError, ValueError):
+        return None
+
+
+def _rating_value(row: dict[str, Any]) -> Optional[float]:
+    """Diary `rating` wins, including an explicit 0. `rating_fixed` fills a missing rating and skips 0."""
+    rating = row.get("rating")
+    if isinstance(rating, (int, float)):
+        return float(rating)
+    fixed = row.get("rating_fixed")
+    if isinstance(fixed, (int, float)) and float(fixed) > 0:
+        return float(fixed)
+    return None
+
+
+def _names(value: Any) -> list[str]:
+    if isinstance(value, str) and value.strip():
+        return [value.strip()]
+    if not isinstance(value, list):
+        return []
+    names: list[str] = []
+    for item in value:
+        if isinstance(item, str) and item.strip():
+            names.append(item.strip())
+        elif isinstance(item, dict):
+            name = item.get("name")
+            if isinstance(name, str) and name.strip():
+                names.append(name.strip())
+    return names
+
+
+def _credit_names(row: dict[str, Any], field: str) -> list[str]:
+    names = _names(row.get(field))
+    if names:
+        return names
+    if field == "directors":
+        return _names(row.get("director"))
+    if field == "cast":
+        return _names(row.get("actors") or row.get("actor"))
+    return []
+
+
+def _top_name(entries: list[dict[str, Any]], field: str, *, shorter_span: bool) -> Optional[dict[str, Any]]:
+    groups: dict[str, dict[str, Any]] = {}
+    for row in entries:
+        seen: set[str] = set()
+        watch = str(row.get("watch_date") or "")[:10]
+        for name in _credit_names(row, field):
+            if name in seen:
+                continue
+            seen.add(name)
+            bucket = groups.setdefault(name, {"count": 0, "dates": []})
+            bucket["count"] += 1
+            if _parse_iso(watch):
+                bucket["dates"].append(watch)
+    if not groups:
+        return None
+
+    def sort_key(item: tuple[str, dict[str, Any]]) -> tuple[Any, ...]:
+        name, bucket = item
+        dates = sorted(bucket["dates"])
+        span = 10**9
+        if len(dates) >= 2:
+            start = _parse_iso(dates[0])
+            end = _parse_iso(dates[-1])
+            if start and end:
+                span = (end - start).days
+        elif dates:
+            span = 0
+        if shorter_span:
+            return (-bucket["count"], span, name.casefold())
+        return (-bucket["count"], name.casefold())
+
+    name, bucket = sorted(groups.items(), key=sort_key)[0]
+    return {"name": name, "count": bucket["count"]}
+
+
+def _film_ref(row: dict[str, Any]) -> dict[str, Any]:
+    runtime = row.get("runtime")
+    poster = row.get("tmdb_poster") if isinstance(row.get("tmdb_poster"), str) else None
+    if poster is None and isinstance(row.get("poster_path"), str):
+        poster = row.get("poster_path")
+    return {
+        "title": row.get("title"),
+        "release_year": row.get("release_year"),
+        "watch_date": row.get("watch_date"),
+        "rating": _rating_value(row),
+        "rewatch": row.get("rewatch") if isinstance(row.get("rewatch"), bool) else None,
+        "film_url": row.get("film_url"),
+        "slug": row.get("slug"),
+        "poster_url": row.get("poster_url") if isinstance(row.get("poster_url"), str) else None,
+        "tmdb_poster": poster,
+        "runtime": int(runtime) if isinstance(runtime, (int, float)) and runtime else None,
+    }
+
+
+def _longest_streak(dates: list[str]) -> Optional[dict[str, Any]]:
+    unique = sorted({day for day in dates if _parse_iso(day)})
+    if not unique:
+        return None
+    best = (1, unique[0], unique[0])
+    run_start = unique[0]
+    run_days = 1
+    previous = _parse_iso(unique[0])
+    for raw in unique[1:]:
+        current = _parse_iso(raw)
+        if previous and current and (current - previous).days == 1:
+            run_days += 1
+        else:
+            if run_days > best[0]:
+                best = (run_days, run_start, unique[unique.index(raw) - 1])
+            run_start = raw
+            run_days = 1
+        previous = current
+    if run_days > best[0]:
+        best = (run_days, run_start, unique[-1])
+    return {"days": best[0], "start": best[1], "end": best[2]}
+
+
+def _heart_count(entries: list[dict[str, Any]]) -> Optional[int]:
+    flags: list[bool] = []
+    for row in entries:
+        flag = None
+        for key in ("liked", "heart", "is_liked"):
+            if isinstance(row.get(key), bool):
+                flag = row[key]
+                break
+        if flag is not None:
+            flags.append(flag)
+    if not flags:
+        return None
+    return sum(1 for flag in flags if flag)
+
+
 def compute_year_stats(entries: list[dict[str, Any]]) -> dict[str, Any]:
-    ratings = [float(row["rating"]) for row in entries if isinstance(row.get("rating"), (int, float))]
+    ratings = [value for row in entries if (value := _rating_value(row)) is not None]
     months: dict[str, int] = {}
     by_film: dict[str, dict[str, Any]] = {}
     for row in entries:
@@ -480,9 +618,23 @@ def compute_year_stats(entries: list[dict[str, Any]]) -> dict[str, Any]:
         })
         if len(highlights) >= 5:
             break
-    dates = sorted(str(row["watch_date"]) for row in entries if row.get("watch_date"))
+    dated = [(index, row) for index, row in enumerate(entries) if _parse_iso(str(row.get("watch_date") or "")[:10])]
+    dated.sort(key=lambda item: (str(item[1]["watch_date"])[:10], -item[0]))
+    dates = [str(row["watch_date"])[:10] for _index, row in dated]
     known_rewatches = [row.get("rewatch") for row in entries if isinstance(row.get("rewatch"), bool)]
     rewatch_known = len(known_rewatches) == len(entries)
+    day_counts: dict[str, int] = {}
+    for day in dates:
+        day_counts[day] = day_counts.get(day, 0) + 1
+    busiest_day = None
+    if day_counts:
+        day, count = sorted(day_counts.items(), key=lambda item: (-item[1], item[0]))[0]
+        busiest_day = {"date": day, "count": count}
+    runtimes = [row for row in entries if isinstance(row.get("runtime"), (int, float)) and row.get("runtime")]
+    longest = sorted(runtimes, key=lambda row: (-int(row["runtime"]), str(row.get("title") or "")))[0] if runtimes else None
+    # Same calendar day keeps diary order: a newest-first log puts the earlier watch later in the list.
+    first_row = dated[0][1] if dated else None
+    last_row = dated[-1][1] if dated else None
     return {
         "entry_count": len(entries),
         "unique_films": len(by_film),
@@ -491,8 +643,19 @@ def compute_year_stats(entries: list[dict[str, Any]]) -> dict[str, Any]:
         "rated_count": len(ratings),
         "average_rating": average,
         "busiest_month": busiest,
+        "busiest_month_count": months.get(busiest) if busiest else None,
+        "busiest_day": busiest_day,
         "first_watch": dates[0] if dates else None,
         "last_watch": dates[-1] if dates else None,
+        "first_film": _film_ref(first_row) if first_row else None,
+        "last_film": _film_ref(last_row) if last_row else None,
+        "top_director": _top_name(entries, "directors", shorter_span=True),
+        "top_actor": _top_name(entries, "cast", shorter_span=False),
+        "top_genre": _top_name(entries, "genres", shorter_span=False),
+        "longest_streak": _longest_streak(dates),
+        "five_star_count": sum(1 for row in entries if _rating_value(row) == 5),
+        "longest_film": _film_ref(longest) if longest else None,
+        "heart_count": _heart_count(entries),
         "top_rated": highlights,
     }
 
