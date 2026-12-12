@@ -1,0 +1,182 @@
+{
+ "id": "no-reviews",
+ "sourceNote": "Ratings and runtimes, and an explicit no_reviews status. Review cards stay off.",
+ "payload": {
+  "ok": true,
+  "username": "berk",
+  "year": 2026,
+  "source": "diary_html",
+  "stored": true,
+  "stats": {
+   "entry_count": 8,
+   "unique_films": 8,
+   "rewatch_known": true,
+   "rewatch_count": 0,
+   "rated_count": 8,
+   "average_rating": 3.81,
+   "top_rated": [
+    {
+     "title": "Aftersun",
+     "release_year": 2022,
+     "rating": 4.5,
+     "watch_date": "2026-04-08",
+     "film_url": "https://letterboxd.com/film/aftersun/",
+     "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+     "poster_source": "letterboxd"
+    },
+    {
+     "title": "Columbus",
+     "release_year": 2017,
+     "rating": 4,
+     "watch_date": "2026-05-02",
+     "film_url": "https://letterboxd.com/film/columbus-2017/",
+     "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+     "poster_source": "letterboxd"
+    },
+    {
+     "title": "Heat",
+     "release_year": 1995,
+     "rating": 4,
+     "watch_date": "2026-01-04",
+     "film_url": "https://letterboxd.com/film/heat/",
+     "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+     "poster_source": "letterboxd"
+    },
+    {
+     "title": "Showing Up",
+     "release_year": 2022,
+     "rating": 4,
+     "watch_date": "2026-08-19",
+     "film_url": "https://letterboxd.com/film/showing-up/",
+     "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+     "poster_source": "letterboxd"
+    },
+    {
+     "title": "Wendy and Lucy",
+     "release_year": 2008,
+     "rating": 4,
+     "watch_date": "2026-11-21",
+     "film_url": "https://letterboxd.com/film/wendy-and-lucy/",
+     "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+     "poster_source": "letterboxd"
+    }
+   ]
+  },
+  "entries": [
+   {
+    "title": "Heat",
+    "release_year": 1995,
+    "watch_date": "2026-01-04",
+    "rating": 4,
+    "rewatch": false,
+    "slug": "heat",
+    "film_url": "https://letterboxd.com/film/heat/",
+    "runtime": 170,
+    "cast": [],
+    "directors": [],
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Past Lives",
+    "release_year": 2023,
+    "watch_date": "2026-03-02",
+    "rating": 3.5,
+    "rewatch": false,
+    "slug": "past-lives",
+    "film_url": "https://letterboxd.com/film/past-lives/",
+    "runtime": 106,
+    "cast": [],
+    "directors": [],
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Aftersun",
+    "release_year": 2022,
+    "watch_date": "2026-04-08",
+    "rating": 4.5,
+    "rewatch": false,
+    "slug": "aftersun",
+    "film_url": "https://letterboxd.com/film/aftersun/",
+    "runtime": 102,
+    "cast": [],
+    "directors": [],
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Columbus",
+    "release_year": 2017,
+    "watch_date": "2026-05-02",
+    "rating": 4,
+    "rewatch": false,
+    "slug": "columbus-2017",
+    "film_url": "https://letterboxd.com/film/columbus-2017/",
+    "runtime": 104,
+    "cast": [],
+    "directors": [],
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "First Cow",
+    "release_year": 2019,
+    "watch_date": "2026-06-14",
+    "rating": 3,
+    "rewatch": false,
+    "slug": "first-cow",
+    "film_url": "https://letterboxd.com/film/first-cow/",
+    "runtime": 122,
+    "cast": [],
+    "directors": [],
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Showing Up",
+    "release_year": 2022,
+    "watch_date": "2026-08-19",
+    "rating": 4,
+    "rewatch": false,
+    "slug": "showing-up",
+    "film_url": "https://letterboxd.com/film/showing-up/",
+    "runtime": 108,
+    "cast": [],
+    "directors": [],
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Old Joy",
+    "release_year": 2006,
+    "watch_date": "2026-09-03",
+    "rating": 3.5,
+    "rewatch": false,
+    "slug": "old-joy",
+    "film_url": "https://letterboxd.com/film/old-joy/",
+    "runtime": 76,
+    "cast": [],
+    "directors": [],
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Wendy and Lucy",
+    "release_year": 2008,
+    "watch_date": "2026-11-21",
+    "rating": 4,
+    "rewatch": false,
+    "slug": "wendy-and-lucy",
+    "film_url": "https://letterboxd.com/film/wendy-and-lucy/",
+    "runtime": 80,
+    "cast": [],
+    "directors": [],
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+    "poster_source": "letterboxd"
+   }
+  ],
+  "reviews": [],
+  "status": "no_reviews"
+ }
+}

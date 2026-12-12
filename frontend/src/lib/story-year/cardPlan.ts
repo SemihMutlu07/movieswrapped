@@ -1,0 +1,50 @@
+import { CARD_IDS, type CardId } from '@/lib/story-lab/variant'
+
+import type { WrappedStory } from './fromYearPayload'
+import { isStatusOnly } from './wrapStatus'
+
+export type CardPresence = 'shown' | 'hidden' | 'fallback'
+export type StoryCardId = CardId | '00-durum'
+
+const HIDDEN_DECK: Record<CardId, CardPresence> = Object.fromEntries(
+  CARD_IDS.map((id) => [id, 'hidden']),
+) as Record<CardId, CardPresence>
+
+export function cardPresence(story: WrappedStory): Record<StoryCardId, CardPresence> {
+  if (isStatusOnly(story.status)) {
+    return { '00-durum': 'shown', ...HIDDEN_DECK }
+  }
+  const logs = story.stats.logs
+  const opening = story.opening
+  const closing = story.closing
+  const sameFilm = Boolean(opening && closing && opening.slug === closing.slug && opening.date === closing.date)
+  const echoQuote = story.echo?.quote ?? null
+  return {
+    '00-durum': story.notice ? 'shown' : 'hidden',
+    '01-intro': logs > 0 ? 'shown' : 'hidden',
+    '02-toplam': logs === 0
+      ? 'hidden'
+      : story.stats.minutes > 0 && story.stats.rewatchesKnown !== false
+        ? 'shown'
+        : 'fallback',
+    '03-ilk-son': !opening ? 'hidden' : sameFilm ? 'fallback' : 'shown',
+    '04-tam-puan': story.stats.ratedCount === 0 ? 'hidden' : story.stats.fiveStarCount === 0 ? 'fallback' : 'shown',
+    '05-ritim': story.peakMonth.count > 0 ? 'shown' : 'hidden',
+    '06-incelemeler': story.reviews.count === 0 ? 'hidden' : story.reviews.topWord ? 'shown' : 'fallback',
+    '07-cumlen': story.quotes.hero ? 'shown' : 'hidden',
+    '08-oyuncu': story.actor || story.directors.length > 0 ? 'shown' : 'hidden',
+    '09-zendaya': story.spotlight && story.spotlight.films.length >= 3 ? 'shown' : 'hidden',
+    '10-you-can-see-everything': echoQuote && echoQuote !== story.quotes.hero?.text ? 'shown' : 'hidden',
+    '11-kulup': story.stats.uniqueFilms >= 8 ? 'shown' : 'hidden',
+    '12-paylas': logs > 0 ? (story.reviews.topWord ? 'shown' : 'fallback') : 'hidden',
+  }
+}
+
+export function visibleCards(story: WrappedStory): { id: StoryCardId, presence: Exclude<CardPresence, 'hidden'> }[] {
+  const presence = cardPresence(story)
+  const order: StoryCardId[] = ['00-durum', ...CARD_IDS]
+  return order.flatMap((id) => {
+    const state = presence[id]
+    return state === 'hidden' ? [] : [{ id, presence: state }]
+  })
+}

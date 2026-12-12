@@ -1,0 +1,98 @@
+import type { YearWrappedEntry, YearWrappedPayload } from '@/lib/api'
+import { buildYearStory, isLetterboxdPoster } from '@/lib/story-lab/buildYearStory'
+import type { DiaryFilm, DiaryReview, YearStory } from '@/lib/story-lab/types'
+
+import { withReviewSlots } from './reviewSlots'
+import { deriveWrapStatus, noticeFor, type StoryNotice, type WrapStatus } from './wrapStatus'
+
+export type { StoryNotice, WrapStatus }
+
+export type WrappedStory = YearStory & {
+  status: WrapStatus
+  notice: StoryNotice | null
+}
+
+function slugOf(entry: YearWrappedEntry): string {
+  if (entry.slug?.trim()) return entry.slug.trim()
+  const match = entry.film_url?.match(/\/film\/([^/?#]+)/)
+  return match?.[1] || entry.title?.trim() || 'film'
+}
+
+function letterboxdPoster(entry: YearWrappedEntry, payload: YearWrappedPayload): string | null {
+  if (isLetterboxdPoster(entry.poster_url)) return entry.poster_url ?? null
+  const slug = slugOf(entry)
+  const match = (payload.stats?.top_rated ?? []).find((row) => {
+    const topSlug = row.film_url?.match(/\/film\/([^/?#]+)/)?.[1]
+    return topSlug === slug || (row.title === entry.title && row.watch_date === entry.watch_date)
+  })
+  return isLetterboxdPoster(match?.poster_url) ? match?.poster_url ?? null : null
+}
+
+function toDiaryFilm(entry: YearWrappedEntry, payload: YearWrappedPayload): DiaryFilm | null {
+  if (!entry.watch_date) return null
+  return {
+    title: entry.title?.trim() || slugOf(entry),
+    release_year: entry.release_year ?? null,
+    watch_date: entry.watch_date,
+    rating: entry.rating ?? null,
+    rewatch: Boolean(entry.rewatch),
+    slug: slugOf(entry),
+    runtime: entry.runtime ?? null,
+    cast: entry.cast ?? null,
+    directors: entry.directors ?? null,
+    poster_url: letterboxdPoster(entry, payload),
+  }
+}
+
+function topCast(films: DiaryFilm[]): string | null {
+  const counts = new Map<string, number>()
+  for (const film of films) {
+    for (const name of new Set((film.cast ?? []).filter(Boolean))) {
+      counts.set(name, (counts.get(name) ?? 0) + 1)
+    }
+  }
+  const top = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'tr'))[0]
+  if (!top || top[1] < 3) return null
+  return top[0]
+}
+
+/**
+ * Year JSON → the lab's YearStory.
+ * Does not scrape, and does not fill a missing Letterboxd poster with TMDB.
+ */
+export function yearStoryFromPayload(payload: YearWrappedPayload, asOf?: string): WrappedStory {
+  const year = payload.year || 2026
+  const username = (payload.username || 'user').replace(/^@/, '')
+  const status = deriveWrapStatus(payload)
+  const films = (payload.entries ?? [])
+    .map((entry) => toDiaryFilm(entry, payload))
+    .filter((film): film is DiaryFilm => Boolean(film))
+  const reviews: DiaryReview[] = (payload.reviews ?? []).map((review) => ({
+    title: review.title,
+    date: review.date,
+    lang: review.lang,
+    text: review.text,
+    rewatch: review.rewatch,
+    url: review.url,
+  }))
+  const person = topCast(films)
+  const built = buildYearStory({
+    username,
+    displayName: username,
+    year,
+    asOf: asOf || `${year}-12-10`,
+    films,
+    reviews,
+    spotlight: person
+      ? { person, kicker: `BU YIL KAÇ DEFA ${person.toLocaleUpperCase('tr-TR')} İZLEDİN?` }
+      : undefined,
+  })
+  const story = withReviewSlots(built, reviews)
+  story.stats.rewatchesKnown = payload.stats?.rewatch_known !== false
+  const logs = story.stats.logs
+  return {
+    ...story,
+    status,
+    notice: noticeFor(status, logs),
+  }
+}

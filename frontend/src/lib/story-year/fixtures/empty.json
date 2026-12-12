@@ -1,0 +1,22 @@
+{
+ "id": "empty",
+ "sourceNote": "Stored diary with zero 2026 entries. Username removed.",
+ "payload": {
+  "ok": true,
+  "username": "nida",
+  "year": 2026,
+  "source": "diary_html",
+  "stored": true,
+  "stats": {
+   "entry_count": 0,
+   "unique_films": 0,
+   "rewatch_known": true,
+   "rewatch_count": 0,
+   "rated_count": 0,
+   "average_rating": null,
+   "top_rated": []
+  },
+  "entries": [],
+  "reviews": []
+ }
+}

@@ -4,6 +4,7 @@ import path from 'path';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
+import { YearStoryFonts } from '@/components/year/YearStoryFonts';
 import YearWrapped from '@/components/year/YearWrapped';
 import { yearOgImagePath, yearShareDescription, yearShareTitle, type YearShareStats } from '@/lib/yearShare';
 
@@ -96,5 +97,9 @@ export default async function PreparedUserPage({
 }) {
   const { username } = await params;
   if (!shareStats(username)) notFound();
-  return <YearWrapped initialUsername={username} />;
+  return (
+    <YearStoryFonts>
+      <YearWrapped initialUsername={username} />
+    </YearStoryFonts>
+  );
 }

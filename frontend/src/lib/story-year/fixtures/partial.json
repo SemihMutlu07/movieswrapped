@@ -1,0 +1,216 @@
+{
+ "id": "partial",
+ "sourceNote": "RSS-shaped partial year. Cards use the rows we have and say the year is incomplete.",
+ "payload": {
+  "ok": true,
+  "username": "kiyi",
+  "year": 2026,
+  "source": "rss",
+  "stored": true,
+  "stats": {
+   "entry_count": 10,
+   "unique_films": 10,
+   "rewatch_known": true,
+   "rewatch_count": 0,
+   "rated_count": 10,
+   "average_rating": 4.1,
+   "top_rated": [
+    {
+     "title": "Partial 1",
+     "release_year": 1991,
+     "rating": 5,
+     "watch_date": "2026-01-02",
+     "film_url": "https://letterboxd.com/film/partial-1/",
+     "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+     "poster_source": "letterboxd"
+    },
+    {
+     "title": "Partial 10",
+     "release_year": 2000,
+     "rating": 4,
+     "watch_date": "2026-10-02",
+     "film_url": "https://letterboxd.com/film/partial-10/",
+     "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+     "poster_source": "letterboxd"
+    },
+    {
+     "title": "Partial 2",
+     "release_year": 1992,
+     "rating": 4,
+     "watch_date": "2026-02-02",
+     "film_url": "https://letterboxd.com/film/partial-2/",
+     "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+     "poster_source": "letterboxd"
+    },
+    {
+     "title": "Partial 3",
+     "release_year": 1993,
+     "rating": 4,
+     "watch_date": "2026-03-02",
+     "film_url": "https://letterboxd.com/film/partial-3/",
+     "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+     "poster_source": "letterboxd"
+    },
+    {
+     "title": "Partial 4",
+     "release_year": 1994,
+     "rating": 4,
+     "watch_date": "2026-04-02",
+     "film_url": "https://letterboxd.com/film/partial-4/",
+     "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+     "poster_source": "letterboxd"
+    }
+   ]
+  },
+  "entries": [
+   {
+    "title": "Partial 1",
+    "release_year": 1991,
+    "watch_date": "2026-01-02",
+    "rating": 5,
+    "rewatch": false,
+    "slug": "partial-1",
+    "film_url": "https://letterboxd.com/film/partial-1/",
+    "runtime": 100,
+    "cast": [],
+    "directors": [],
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Partial 2",
+    "release_year": 1992,
+    "watch_date": "2026-02-02",
+    "rating": 4,
+    "rewatch": false,
+    "slug": "partial-2",
+    "film_url": "https://letterboxd.com/film/partial-2/",
+    "runtime": 100,
+    "cast": [],
+    "directors": [],
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Partial 3",
+    "release_year": 1993,
+    "watch_date": "2026-03-02",
+    "rating": 4,
+    "rewatch": false,
+    "slug": "partial-3",
+    "film_url": "https://letterboxd.com/film/partial-3/",
+    "runtime": 100,
+    "cast": [],
+    "directors": [],
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Partial 4",
+    "release_year": 1994,
+    "watch_date": "2026-04-02",
+    "rating": 4,
+    "rewatch": false,
+    "slug": "partial-4",
+    "film_url": "https://letterboxd.com/film/partial-4/",
+    "runtime": 100,
+    "cast": [],
+    "directors": [],
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Partial 5",
+    "release_year": 1995,
+    "watch_date": "2026-05-02",
+    "rating": 4,
+    "rewatch": false,
+    "slug": "partial-5",
+    "film_url": "https://letterboxd.com/film/partial-5/",
+    "runtime": 100,
+    "cast": [],
+    "directors": [],
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Partial 6",
+    "release_year": 1996,
+    "watch_date": "2026-06-02",
+    "rating": 4,
+    "rewatch": false,
+    "slug": "partial-6",
+    "film_url": "https://letterboxd.com/film/partial-6/",
+    "runtime": 100,
+    "cast": [],
+    "directors": [],
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Partial 7",
+    "release_year": 1997,
+    "watch_date": "2026-07-02",
+    "rating": 4,
+    "rewatch": false,
+    "slug": "partial-7",
+    "film_url": "https://letterboxd.com/film/partial-7/",
+    "runtime": 100,
+    "cast": [],
+    "directors": [],
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Partial 8",
+    "release_year": 1998,
+    "watch_date": "2026-08-02",
+    "rating": 4,
+    "rewatch": false,
+    "slug": "partial-8",
+    "film_url": "https://letterboxd.com/film/partial-8/",
+    "runtime": 100,
+    "cast": [],
+    "directors": [],
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Partial 9",
+    "release_year": 1999,
+    "watch_date": "2026-09-02",
+    "rating": 4,
+    "rewatch": false,
+    "slug": "partial-9",
+    "film_url": "https://letterboxd.com/film/partial-9/",
+    "runtime": 100,
+    "cast": [],
+    "directors": [],
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Partial 10",
+    "release_year": 2000,
+    "watch_date": "2026-10-02",
+    "rating": 4,
+    "rewatch": false,
+    "slug": "partial-10",
+    "film_url": "https://letterboxd.com/film/partial-10/",
+    "runtime": 100,
+    "cast": [],
+    "directors": [],
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+    "poster_source": "letterboxd"
+   }
+  ],
+  "reviews": [],
+  "coverage": {
+   "partial": true,
+   "source": "rss",
+   "oldest_watch": "2026-01-02",
+   "newest_watch": "2026-10-02",
+   "feed_items": 10
+  }
+ }
+}
