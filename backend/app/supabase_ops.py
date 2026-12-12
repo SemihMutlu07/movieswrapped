@@ -183,6 +183,9 @@ EXPECTED_OPS_TABLES = (
     "ops_tasks",
     "scrape_result_cache",
     "year_requests",
+    # Present after migration 014 is run by hand. The batch does not apply it.
+    "films",
+    "year_wrapped",
 )
 
 

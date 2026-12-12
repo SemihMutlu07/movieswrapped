@@ -84,9 +84,38 @@ def test_parse_normalizes_title_date_rating_rewatch_and_url():
         "rewatch": False,
         "film_url": "https://letterboxd.com/film/heat-1995/",
         "slug": "heat-1995",
+        "reviewed": False,
     }
     assert entries[1]["rewatch"] is True
     assert entries[1]["rating"] == 5.0
+    assert entries[1]["reviewed"] is False
+
+
+def test_review_link_is_a_review_and_an_off_icon_is_not():
+    reviewed = _diary(
+        """
+        <tr class="diary-entry-row">
+          <td class="col-production">
+            <div data-item-slug="heat-1995" data-item-name="Heat (1995)" data-item-link="/film/heat-1995/">
+              <h2><a href="/film/heat-1995/">Heat</a></h2>
+            </div>
+          </td>
+          <td class="col-daydate"><a class="daydate" href="/someone/diary/films/for/2026/01/02/">d</a></td>
+          <td class="col-review"><a class="icon-review" href="/someone/film/heat-1995/1/">review</a></td>
+        </tr>
+        <tr class="diary-entry-row">
+          <td class="col-production">
+            <div data-item-slug="alien" data-item-name="Alien (1979)" data-item-link="/film/alien/">
+              <h2><a href="/film/alien/">Alien</a></h2>
+            </div>
+          </td>
+          <td class="col-daydate"><a class="daydate" href="/someone/diary/films/for/2026/01/03/">d</a></td>
+          <td class="col-review icon-status-off"><span class="icon-review icon-status-off"></span></td>
+        </tr>
+        """
+    )
+    entries, _last = parse_diary_html(reviewed)
+    assert [row["reviewed"] for row in entries] == [True, False]
 
 
 def test_pagination_follows_every_page_and_drops_other_years():

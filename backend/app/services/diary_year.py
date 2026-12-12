@@ -219,6 +219,21 @@ def _rating(node) -> Optional[float]:
     return None
 
 
+def _reviewed(row) -> bool:
+    """True when the diary row links to a review. An empty review icon is not one."""
+    cell = row.select_one("td.col-review")
+    if cell is None:
+        return False
+    blob = " ".join(str(part) for part in (cell.get("class") or []))
+    if "icon-status-off" in blob:
+        return False
+    icon = cell.select_one("a[href]")
+    if icon is None:
+        return False
+    icon_blob = " ".join(str(part) for part in (icon.get("class") or []))
+    return "icon-status-off" not in icon_blob
+
+
 def _film_url(slug: str, href: str) -> str:
     path = href or ""
     if path.startswith("http"):
@@ -294,6 +309,7 @@ def parse_diary_html(html: str) -> tuple[list[dict[str, Any]], int]:
             "watch_date": watch_date,
             "rating": _rating(rating_node),
             "rewatch": rewatch,
+            "reviewed": _reviewed(row),
             "film_url": _film_url(slug, raw_href),
             "slug": slug,
         })
@@ -544,6 +560,7 @@ def scrape_diary_year(
     deadline_seconds: float = DEADLINE_SECONDS,
     allow_rss: bool = True,
     page_delay: float = PAGE_DELAY_SECONDS,
+    attach_posters: bool = True,
 ) -> dict[str, Any]:
     fetch = fetch or _default_fetch
     started = time.perf_counter()
@@ -597,6 +614,7 @@ def scrape_diary_year(
                     username, year, entries,
                     [{"page": 1, "count": len(entries), "url": rss_url, "elapsed_ms": rss_page.elapsed_ms}],
                     started, attempts, cached=False, source="rss", coverage=coverage,
+                    attach_posters=attach_posters,
                 )
                 return payload
             if rss_kind == "not_found":
@@ -609,7 +627,7 @@ def scrape_diary_year(
             )
         if attempts and all(item.get("http_status") == 404 or "not found" in str(item.get("page_title") or "").lower() for item in attempts):
             raise DiaryYearError("user_not_found", f"Letterboxd has no public diary for @{username}.", {"attempts": attempts})
-        return _payload(username, year, [], [], started, attempts, cached=False)
+        return _payload(username, year, [], [], started, attempts, cached=False, attach_posters=attach_posters)
 
     base, rows, reported_last, first_page = chosen
     pages = [{"page": 1, "count": len(rows), "url": base, "elapsed_ms": first_page.elapsed_ms}]
@@ -653,7 +671,10 @@ def scrape_diary_year(
             "diary_entries": len(entries),
             "pages_capped": MAX_PAGES,
         }
-    return _payload(username, year, entries, pages, started, attempts, cached=False, coverage=coverage)
+    return _payload(
+        username, year, entries, pages, started, attempts,
+        cached=False, coverage=coverage, attach_posters=attach_posters,
+    )
 
 
 def _payload(
