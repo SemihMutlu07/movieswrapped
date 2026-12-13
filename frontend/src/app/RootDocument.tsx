@@ -1,6 +1,5 @@
 import { Suspense, type ReactNode } from 'react';
 import localFont from 'next/font/local';
-import { Anton, Manrope, Syne } from 'next/font/google';
 
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
@@ -11,27 +10,37 @@ import { OG_SHARE_IMAGE, SITE_URL, seoByLocale } from '@/lib/seo';
 
 import './globals.css';
 
-const syne = Syne({
-  subsets: ['latin'],
-  weight: ['500', '700', '800'],
+// Checked-in woff2 files. A font download at build time fails the frontend CI
+// job when the response is not CSS. Each file is the latin subset plus
+// latin-ext so Turkish characters (ğ, ş, ı, İ) render in the same face.
+const syne = localFont({
+  src: './fonts/Syne-latin.woff2',
+  weight: '500 800',
+  style: 'normal',
+  display: 'swap',
+  adjustFontFallback: 'Arial',
   variable: '--font-syne',
 });
 
-const manrope = Manrope({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
+const manrope = localFont({
+  src: './fonts/Manrope-latin.woff2',
+  weight: '400 800',
+  style: 'normal',
+  display: 'swap',
+  adjustFontFallback: 'Arial',
   variable: '--font-manrope',
 });
 
 // Poster face for the 2026 waitlist, matching the waitlist emails.
-const anton = Anton({
-  subsets: ['latin', 'latin-ext'],
+const anton = localFont({
+  src: './fonts/Anton-latin.woff2',
   weight: '400',
+  style: 'normal',
+  display: 'swap',
+  adjustFontFallback: 'Arial',
   variable: '--font-anton',
 });
 
-// Checked-in latin files. next/font/google downloads Fraunces during `next build`,
-// and a non-CSS response from Google fails the whole frontend CI job.
 const fraunces = localFont({
   src: [
     { path: './fonts/Fraunces-latin.woff2', weight: '700 900', style: 'normal' },

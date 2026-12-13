@@ -9,9 +9,7 @@ describe('Fraunces font', () => {
     expect(src).toContain('./fonts/Fraunces-latin.woff2')
     expect(src).toContain('./fonts/Fraunces-latin-italic.woff2')
     expect(src).toContain("'--font-fraunces'")
-    const googleImport = src.split('\n').find((line) => line.includes("next/font/google"))
-    expect(googleImport).toBeDefined()
-    expect(googleImport).not.toMatch(/Fraunces/)
+    expect(src).not.toMatch(/next\/font\/google/)
     expect(src).not.toMatch(/Fraunces\s*\(/)
   })
 
