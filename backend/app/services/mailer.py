@@ -44,9 +44,11 @@ CONFETTI = ["#ff8000", "#40bcf4", "#ffffff", "#00c030", "#ff5a8a"]
 # Follow links in both emails (tracker #74). Label, URL.
 FOLLOW = [
     ("Instagram @berdan4real", "https://www.instagram.com/berdan4real/"),
+    ("Instagram @semihmutsuz", "https://www.instagram.com/semihmutsuz/"),
     ("Letterboxd @semihmutsuz", "https://letterboxd.com/semihmutsuz/"),
 ]
-TAG_HANDLE = "@berdan4real"
+TAG_HANDLES = ("@berdan4real", "@semihmutsuz")
+_AND = {"en": " & ", "tr": " ve "}
 
 DISPLAY = "font-family:Anton,Impact,'Arial Narrow Bold','Helvetica Neue',Arial,sans-serif;font-weight:normal"
 SANS = "font-family:'Helvetica Neue',Helvetica,Arial,sans-serif"
@@ -122,7 +124,7 @@ _COPY = {
         "follow": "Bizi takip et",
         "leave": "Abonelikten çık ve e-postamı sil",
         "fan": "MoviesWrapped bağımsız bir hayran projesidir, Letterboxd ile bağlantılı değildir.",
-        "share_tag": "Kartını paylaş, Instagram'da {handle} hesabını etiketle.",
+        "share_tag": "Kartını paylaş, Instagram'da {handle} hesaplarını etiketle.",
         "share_alt": "@{username} için MoviesWrapped 2026 kartın",
         "share_save": "Kartı açmak için dokun, sonra kaydedip paylaş.",
         # Dec 31 wrap
@@ -478,7 +480,7 @@ def build_wrap(username: str, locale: str, wrap: dict[str, Any], leave: Optional
     image = share_image_url(wrap) if count else None
     text_parts.append(f"{c['cta']}: {url}")
     if image:
-        text_parts.append(f"{c['share_tag'].format(handle=TAG_HANDLE)}\n{image}")
+        text_parts.append(f"{c['share_tag'].format(handle=_AND[lang].join(TAG_HANDLES))}\n{image}")
     text_parts.append(_footer_text(c, c["wrap_footer"], leave, lang))
     text = "\n\n".join(text_parts)
 
@@ -539,7 +541,7 @@ def build_wrap(username: str, locale: str, wrap: dict[str, Any], leave: Optional
             f'<img src="{_e(image)}" width="100%" alt="{_e(c["share_alt"].format(username=username))}" '
             f'style="display:block;width:100%;max-width:520px;height:auto;border:0;border-radius:12px"></a>'
             f'<p style="margin:14px 0 4px;{DISPLAY};font-size:22px;line-height:1.15;color:#ffffff;text-align:center">'
-            f'{_e(c["share_tag"].format(handle=TAG_HANDLE))}</p>'
+            f'{_e(c["share_tag"].format(handle=_AND[lang].join(TAG_HANDLES)))}</p>'
             + _paragraph(_e(c["share_save"]), MUTED, 13, "center")
         )
 

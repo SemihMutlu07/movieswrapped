@@ -190,6 +190,7 @@ def test_both_emails_have_follow_links_and_fan_note():
     for msg in (mailer.build_confirmation("someone", "en", 3), mailer.build_wrap("someone", "en", WRAP)):
         assert "https://www.instagram.com/berdan4real/" in msg["html"]
         assert "https://letterboxd.com/semihmutsuz/" in msg["html"]
+        assert "https://www.instagram.com/semihmutsuz/" in msg["html"]
         assert "not affiliated with Letterboxd" in msg["html"]
         assert "https://www.instagram.com/berdan4real/" in msg["text"]
     tr = mailer.build_wrap("someone", "tr", WRAP)
@@ -237,7 +238,9 @@ def test_share_image_shows_only_when_hosted():
     assert "<img" not in bad["html"]
     img = "https://cdn.example.com/2026/someone.png"
     msg = mailer.build_wrap("someone", "en", {**WRAP, "share_image_url": img})
-    assert f'src="{img}"' in msg["html"] and "tag us on Instagram @berdan4real" in msg["html"]
+    assert f'src="{img}"' in msg["html"] and "tag us on Instagram @berdan4real &amp; @semihmutsuz" in msg["html"]
     assert img in msg["text"]
+    tr = mailer.build_wrap("someone", "tr", {**WRAP, "share_image_url": img})
+    assert "@berdan4real ve @semihmutsuz hesaplarını etiketle" in tr["html"]
     empty = mailer.build_wrap("someone", "en", {"stats": {"entry_count": 0}, "share_image_url": img})
     assert "<img" not in empty["html"]  # no card for an empty year
