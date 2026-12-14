@@ -15,6 +15,14 @@
 [functions]
   directory = "netlify/functions"
 
+# Unsubscribe links in the emails live on movieswrapped.com but are served by
+# the backend (GET confirm page, POST one-click removal). Netlify proxies both.
+[[redirects]]
+  from = "/api/waitlist/leave"
+  to = "https://wrapped-backend.onrender.com/api/waitlist/leave"
+  status = 200
+  force = true
+
 # Old /en/* and /tr/* guide links 301 to the current guide URL. Netlify
 # forwards the query string. /tr, /es, /zh-tw, /id, and /pt-br are real
 # landing pages: do not redirect those exact paths. /en 301s to /join, the
