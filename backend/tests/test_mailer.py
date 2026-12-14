@@ -176,3 +176,68 @@ async def test_wrap_send_uses_its_own_idempotency_key(mail_on):
     (call,) = calls
     assert call["headers"]["Idempotency-Key"] == "wrap-2026-someone-fan@example.com"
     assert call["json"]["tags"] == [{"name": "kind", "value": "year_wrap"}]
+
+
+# ---------------------------------------------------------------- follow, leave, share image
+
+
+@pytest.fixture
+def leave_on(monkeypatch):
+    monkeypatch.setattr(settings, "unsubscribe_secret", "test-secret")
+
+
+def test_both_emails_have_follow_links_and_fan_note():
+    for msg in (mailer.build_confirmation("someone", "en", 3), mailer.build_wrap("someone", "en", WRAP)):
+        assert "https://www.instagram.com/berdan4real/" in msg["html"]
+        assert "https://letterboxd.com/semihmutsuz/" in msg["html"]
+        assert "not affiliated with Letterboxd" in msg["html"]
+        assert "https://www.instagram.com/berdan4real/" in msg["text"]
+    tr = mailer.build_wrap("someone", "tr", WRAP)
+    assert "Bizi takip et" in tr["html"] and "hayran projesidir" in tr["text"]
+
+
+def test_leave_link_is_signed_and_never_contains_the_address(leave_on):
+    url = mailer.leave_url("Someone", "Fan@Example.com", "tr")
+    assert url.startswith("https://movieswrapped.com/api/waitlist/leave?u=Someone&t=")
+    assert "example.com" not in url and url.endswith("&lang=tr")
+    assert mailer.leave_token("someone", "fan@example.com") == mailer.leave_token("SOMEONE", " fan@example.com ")
+    assert mailer.leave_token("someone", "fan@example.com") != mailer.leave_token("someone", "other@example.com")
+    msg = mailer.build_wrap("someone", "en", WRAP, leave=url)
+    assert "Unsubscribe and delete my email" in msg["html"] and url in msg["text"]
+
+
+def test_leave_link_omitted_when_nothing_can_sign(monkeypatch):
+    monkeypatch.setattr(settings, "unsubscribe_secret", "")
+    monkeypatch.setattr(settings, "supabase_ops_password", "")
+    assert mailer.leave_url("someone", "fan@example.com", "en") is None
+    assert "Unsubscribe" not in mailer.build_wrap("someone", "en", WRAP)["html"]
+
+
+def test_leave_key_falls_back_to_ops_password(monkeypatch):
+    monkeypatch.setattr(settings, "unsubscribe_secret", "")
+    monkeypatch.setattr(settings, "supabase_ops_password", "pw")
+    assert mailer.leave_token("someone", "fan@example.com")
+
+
+@pytest.mark.asyncio
+async def test_sends_one_click_unsubscribe_headers(mail_on, leave_on):
+    FakeClient, calls = _fake_client()
+    with patch.object(mailer.httpx, "AsyncClient", FakeClient):
+        assert await mailer.send_wrap_email("fan@example.com", "someone", "en", WRAP) is True
+        assert await mailer.send_waitlist_confirmation("fan@example.com", "someone", "en", 3) is True
+    for call in calls:
+        h = call["json"]["headers"]
+        assert h["List-Unsubscribe"].startswith("<https://movieswrapped.com/api/waitlist/leave?u=someone&t=")
+        assert h["List-Unsubscribe-Post"] == "List-Unsubscribe=One-Click"
+
+
+def test_share_image_shows_only_when_hosted():
+    assert "<img" not in mailer.build_wrap("someone", "en", WRAP)["html"]
+    bad = mailer.build_wrap("someone", "en", {**WRAP, "share_image_url": "javascript:alert(1)"})
+    assert "<img" not in bad["html"]
+    img = "https://cdn.example.com/2026/someone.png"
+    msg = mailer.build_wrap("someone", "en", {**WRAP, "share_image_url": img})
+    assert f'src="{img}"' in msg["html"] and "tag us on Instagram @berdan4real" in msg["html"]
+    assert img in msg["text"]
+    empty = mailer.build_wrap("someone", "en", {"stats": {"entry_count": 0}, "share_image_url": img})
+    assert "<img" not in empty["html"]  # no card for an empty year

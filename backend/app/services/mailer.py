@@ -12,6 +12,8 @@ falls back to Impact everywhere else.
 
 from __future__ import annotations
 
+import hashlib
+import hmac
 import html
 import logging
 from typing import Any, Optional
@@ -38,6 +40,13 @@ BLUE = "#40bcf4"
 STRIP = "#050607"
 HOLE = "#e9e2d0"
 CONFETTI = ["#ff8000", "#40bcf4", "#ffffff", "#00c030", "#ff5a8a"]
+
+# Follow links in both emails (tracker #74). Label, URL.
+FOLLOW = [
+    ("Instagram @berdan4real", "https://www.instagram.com/berdan4real/"),
+    ("Letterboxd @semihmutsuz", "https://letterboxd.com/semihmutsuz/"),
+]
+TAG_HANDLE = "@berdan4real"
 
 DISPLAY = "font-family:Anton,Impact,'Arial Narrow Bold','Helvetica Neue',Arial,sans-serif;font-weight:normal"
 SANS = "font-family:'Helvetica Neue',Helvetica,Arial,sans-serif"
@@ -67,6 +76,12 @@ _COPY = {
         "footer": "You got this because you joined the waitlist at movieswrapped.com. "
         "We only use your email for this and delete it after the drop.",
         "privacy": "How we handle your data",
+        "follow": "Follow us",
+        "leave": "Unsubscribe and delete my email",
+        "fan": "MoviesWrapped is an independent fan project, not affiliated with Letterboxd.",
+        "share_tag": "Post your card and tag us on Instagram {handle}.",
+        "share_alt": "Your MoviesWrapped 2026 card for @{username}",
+        "share_save": "Tap the card to open it, then save and post it.",
         # Dec 31 wrap
         "wrap_subject": "@{username}, your 2026 in film is here",
         "wrap_preheader": "{count} films, your busiest month and your top rated. Your 2026 wrap is ready.",
@@ -104,6 +119,12 @@ _COPY = {
         "footer": "Bu e-postayı movieswrapped.com'daki bekleme listesine katıldığın için aldın. "
         "E-postanı yalnızca bunun için kullanıyor ve çıkıştan sonra siliyoruz.",
         "privacy": "Verilerini nasıl işliyoruz",
+        "follow": "Bizi takip et",
+        "leave": "Abonelikten çık ve e-postamı sil",
+        "fan": "MoviesWrapped bağımsız bir hayran projesidir, Letterboxd ile bağlantılı değildir.",
+        "share_tag": "Kartını paylaş, Instagram'da {handle} hesabını etiketle.",
+        "share_alt": "@{username} için MoviesWrapped 2026 kartın",
+        "share_save": "Kartı açmak için dokun, sonra kaydedip paylaş.",
         # Dec 31 wrap
         "wrap_subject": "@{username}, 2026 film yılın hazır",
         "wrap_preheader": "{count} film, en yoğun ayın ve en yüksek puanların. 2026 özetin hazır.",
@@ -133,6 +154,23 @@ def _lang(locale: str) -> str:
 
 def _e(value: Any) -> str:
     return html.escape(str(value), quote=True)
+
+
+def leave_token(username: str, email: str) -> Optional[str]:
+    """Signature for one signup's leave link. The address itself never goes in the URL."""
+    key = settings.leave_key
+    if not key:
+        return None
+    msg = f"leave:{username.lower()}:{email.strip().lower()}".encode()
+    return hmac.new(key, msg, hashlib.sha256).hexdigest()[:32]
+
+
+def leave_url(username: str, email: str, locale: str) -> Optional[str]:
+    """One-click "unsubscribe and delete me" link, or None when links can't be signed."""
+    token = leave_token(username, email)
+    if not token:
+        return None
+    return f"{SITE}/api/waitlist/leave?u={username}&t={token}&lang={_lang(locale)}"
 
 
 # ---------------------------------------------------------------- building blocks
@@ -185,8 +223,35 @@ def _paragraph(text: str, color: str = BODY, size: int = 16, align: str = "left"
     )
 
 
-def _shell(lang: str, preheader: str, inner: str, footer_text: str, privacy_label: str) -> str:
+def _follow_html(label: str) -> str:
+    links = " &nbsp;·&nbsp; ".join(
+        f'<a href="{_e(url)}" target="_blank" style="color:#ffffff;text-decoration:none;font-weight:700">{_e(name)}</a>'
+        for name, url in FOLLOW
+    )
+    return (
+        f'<p style="margin:0 0 14px;{SANS};font-size:13px;line-height:1.6;color:{MUTED}">'
+        f'<span style="{SANS};font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:{ORANGE}">'
+        f"{_e(label)}</span><br>{links}</p>"
+    )
+
+
+def _footer_text(c: dict[str, str], footer: str, leave: Optional[str], lang: str) -> str:
+    """Plain-text tail shared by both emails: follow links, why you got this, leave + privacy."""
+    parts = [c["follow"] + ":\n" + "\n".join(f"{name}: {url}" for name, url in FOLLOW), f"{footer} {c['fan']}"]
+    if leave:
+        parts.append(f"{c['leave']}: {leave}")
+    parts.append(f"{c['privacy']}: {SITE}/privacy?lang={lang}")
+    return "\n\n".join(parts)
+
+
+def _shell(lang: str, preheader: str, inner: str, footer_text: str, leave: Optional[str] = None) -> str:
+    c = _COPY[lang]
     privacy_url = f"{SITE}/privacy?lang={lang}"
+    leave_html = (
+        f'<a href="{_e(leave)}" style="color:{BLUE};text-decoration:underline">{_e(c["leave"])}</a> &nbsp;·&nbsp; '
+        if leave
+        else ""
+    )
     # Zero-width spacers keep the inbox preview from pulling in body text after the preheader.
     pad = "&#847;&zwnj;&nbsp;" * 60
     return (
@@ -204,8 +269,10 @@ def _shell(lang: str, preheader: str, inner: str, footer_text: str, privacy_labe
         f"{inner}"
         f'<tr><td style="padding:28px 4px 0;border-top:1px solid {LINE}">'
         f'<p style="margin:0 0 10px;{DISPLAY};font-size:18px;letter-spacing:1px;color:#ffffff">MOVIES<span style="color:{ORANGE}">WRAPPED</span></p>'
-        f'<p style="margin:0;{SANS};font-size:12px;line-height:1.6;color:#8899aa">{_e(footer_text)} '
-        f'<a href="{privacy_url}" style="color:{BLUE};text-decoration:underline">{_e(privacy_label)}</a></p>'
+        f"{_follow_html(c['follow'])}"
+        f'<p style="margin:0 0 10px;{SANS};font-size:12px;line-height:1.6;color:#8899aa">{_e(footer_text)} {_e(c["fan"])}</p>'
+        f'<p style="margin:0;{SANS};font-size:12px;line-height:1.6;color:#8899aa">{leave_html}'
+        f'<a href="{privacy_url}" style="color:{BLUE};text-decoration:underline">{_e(c["privacy"])}</a></p>'
         "</td></tr></table></td></tr></table></body></html>"
     )
 
@@ -279,13 +346,15 @@ def _stars(rating: Optional[float]) -> str:
 
 
 def build_confirmation(
-    username: str, locale: str, film_count: int | None, capped: bool = False
+    username: str, locale: str, film_count: int | None, capped: bool = False, leave: Optional[str] = None
 ) -> dict[str, str]:
-    """Subject, HTML and plain-text bodies for the waitlist confirmation."""
+    """Subject, HTML and plain-text bodies for the waitlist confirmation.
+
+    `leave` is the signed unsubscribe link (leave_url); without it the link is left out.
+    """
     lang = _lang(locale)
     c = _COPY[lang]
     user = _e(username)
-    privacy_url = f"{SITE}/privacy?lang={lang}"
     invite_url = f"{SITE}/join?from=email&lang={lang}"
     count_text = f"{film_count}+" if film_count and capped else str(film_count or "")
 
@@ -294,7 +363,7 @@ def build_confirmation(
         lines.append(c["teaser"].format(count=count_text))
     lines.append(c["keep"])
     text = "\n\n".join(
-        [c["heading"], *lines, f"{c['invite_line']} {invite_url}", f"{c['footer']}\n{c['privacy']}: {privacy_url}"]
+        [c["heading"], *lines, f"{c['invite_line']} {invite_url}", _footer_text(c, c["footer"], leave, lang)]
     )
 
     ticket = (
@@ -346,7 +415,7 @@ def build_confirmation(
     preheader = c["preheader"].format(username=username)
     return {
         "subject": c["subject"],
-        "html": _shell(lang, preheader, inner, c["footer"], c["privacy"]),
+        "html": _shell(lang, preheader, inner, c["footer"], leave),
         "text": text,
     }
 
@@ -358,10 +427,18 @@ def wrap_url(username: str, locale: str) -> str:
     return f"{SITE}/year?u={username}&lang={_lang(locale)}"
 
 
-def build_wrap(username: str, locale: str, wrap: dict[str, Any]) -> dict[str, str]:
+def share_image_url(wrap: dict[str, Any]) -> Optional[str]:
+    """Hosted share card for this wrap (tracker #93), if the batch has rendered one."""
+    url = wrap.get("share_image_url")
+    return url if isinstance(url, str) and url.startswith("https://") else None
+
+
+def build_wrap(username: str, locale: str, wrap: dict[str, Any], leave: Optional[str] = None) -> dict[str, str]:
     """Subject, HTML and plain text for the Dec 31 wrap email.
 
-    `wrap` is the payload from diary_year.get_year_wrapped (only `stats` is read).
+    `wrap` is the payload from diary_year.get_year_wrapped (`stats`, plus an
+    optional `share_image_url` once #93 renders the cards). `leave` is the
+    signed unsubscribe link (leave_url); without it the link is left out.
     """
     lang = _lang(locale)
     c = _COPY[lang]
@@ -398,7 +475,11 @@ def build_wrap(username: str, locale: str, wrap: dict[str, Any]) -> dict[str, st
         text_parts.append(
             c["top"] + "\n" + "\n".join(f"{i}. {t['title']} {_stars(t.get('rating'))}" for i, t in enumerate(top, 1))
         )
-    text_parts += [f"{c['cta']}: {url}", f"{c['wrap_footer']}\n{c['privacy']}: {SITE}/privacy?lang={lang}"]
+    image = share_image_url(wrap) if count else None
+    text_parts.append(f"{c['cta']}: {url}")
+    if image:
+        text_parts.append(f"{c['share_tag'].format(handle=TAG_HANDLE)}\n{image}")
+    text_parts.append(_footer_text(c, c["wrap_footer"], leave, lang))
     text = "\n\n".join(text_parts)
 
     # HTML
@@ -451,6 +532,17 @@ def build_wrap(username: str, locale: str, wrap: dict[str, Any]) -> dict[str, st
             f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">{"".join(items)}</table>'
         )
 
+    share_html = ""
+    if image:
+        share_html = (
+            f'<a href="{_e(image)}" target="_blank" style="text-decoration:none">'
+            f'<img src="{_e(image)}" width="100%" alt="{_e(c["share_alt"].format(username=username))}" '
+            f'style="display:block;width:100%;max-width:520px;height:auto;border:0;border-radius:12px"></a>'
+            f'<p style="margin:14px 0 4px;{DISPLAY};font-size:22px;line-height:1.15;color:#ffffff;text-align:center">'
+            f'{_e(c["share_tag"].format(handle=TAG_HANDLE))}</p>'
+            + _paragraph(_e(c["share_save"]), MUTED, 13, "center")
+        )
+
     inner = (
         _row(_orange_header(c["wrap_kicker"], c["wrap_heading"], username))
         + _row(_confetti(2), "10px 0 0")
@@ -468,19 +560,98 @@ def build_wrap(username: str, locale: str, wrap: dict[str, Any]) -> dict[str, st
             ),
             "0 0 26px",
         ) if count else _row("", "0 0 12px"))
+        + (_row(share_html, "0 0 30px") if share_html else "")
     )
     preheader = (c["wrap_preheader"] if count else c["wrap_preheader_empty"]).format(count=count)
     return {
         "subject": c["wrap_subject"].format(username=username),
-        "html": _shell(lang, preheader, inner, c["wrap_footer"], c["privacy"]),
+        "html": _shell(lang, preheader, inner, c["wrap_footer"], leave),
         "text": text,
     }
+
+
+# ---------------------------------------------------------------- leave page
+
+
+_LEAVE_COPY = {
+    "en": {
+        "title": "Leave the 2026 waitlist?",
+        "ask": "This removes @{username} from the MoviesWrapped waitlist and deletes your email address. "
+        "You won't get the Dec 31 wrap email.",
+        "button": "Unsubscribe and delete my email",
+        "done_title": "You're off the list.",
+        "done": "Your email address is deleted and we won't email you again. "
+        "Your wrap is still on the site whenever you want it.",
+        "bad": "This link is broken or incomplete. Open it straight from the email, or reply to that email and we'll remove you.",
+        "back": "Back to MoviesWrapped",
+    },
+    "tr": {
+        "title": "2026 bekleme listesinden çıkılsın mı?",
+        "ask": "Bu işlem @{username} hesabını MoviesWrapped bekleme listesinden çıkarır ve e-posta adresini siler. "
+        "31 Aralık özet e-postası gelmez.",
+        "button": "Abonelikten çık ve e-postamı sil",
+        "done_title": "Listeden çıktın.",
+        "done": "E-posta adresin silindi, sana bir daha e-posta göndermeyeceğiz. "
+        "Özetin istediğin zaman sitede duruyor.",
+        "bad": "Bu link bozuk ya da eksik. Doğrudan e-postadan aç ya da o e-postayı yanıtla, seni biz çıkaralım.",
+        "back": "MoviesWrapped'e dön",
+    },
+}
+
+
+def build_leave_page(locale: str, state: str, username: str = "", action: str = "") -> str:
+    """Small web page for /api/waitlist/leave. state: 'ask' (with a POST form), 'done' or 'bad'."""
+    lang = _lang(locale)
+    c = _LEAVE_COPY[lang]
+    if state == "ask":
+        heading = c["title"]
+        body = (
+            _paragraph(_e(c["ask"].format(username=username)), BODY, 16, "center")
+            + f'<form method="post" action="{_e(action)}" style="margin:22px 0 0">'
+            f'<button type="submit" style="width:100%;padding:16px 20px;border:0;border-radius:6px;background:{ORANGE};'
+            f'color:{INK};{DISPLAY};font-size:20px;letter-spacing:1px;text-transform:uppercase;cursor:pointer">'
+            f'{_e(c["button"])}</button></form>'
+        )
+    elif state == "done":
+        heading = c["done_title"]
+        body = _paragraph(_e(c["done"]), BODY, 16, "center")
+    else:
+        heading = c["title"]
+        body = _paragraph(_e(c["bad"]), BODY, 16, "center")
+    return (
+        "<!DOCTYPE html>"
+        f'<html lang="{lang}"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<meta name="robots" content="noindex">'
+        f"<title>{_e(heading)} · MoviesWrapped</title></head>"
+        f'<body style="margin:0;padding:48px 16px;background:{INK}">'
+        '<div style="max-width:460px;margin:0 auto;text-align:center">'
+        f'<p style="margin:0 0 24px;{DISPLAY};font-size:22px;letter-spacing:1px;color:#ffffff">MOVIES<span style="color:{ORANGE}">WRAPPED</span></p>'
+        f'<h1 style="margin:0 0 16px;{DISPLAY};font-size:36px;line-height:1.05;text-transform:uppercase;color:#ffffff">{_e(heading)}</h1>'
+        f"{body}"
+        f'<p style="margin:28px 0 0;{SANS};font-size:14px"><a href="{SITE}/?lang={lang}" style="color:{BLUE}">{_e(c["back"])}</a></p>'
+        "</div></body></html>"
+    )
 
 
 # ---------------------------------------------------------------- sending
 
 
-async def _send(email: str, username: str, msg: dict[str, str], kind: str, idempotency_key: str) -> bool:
+def _list_headers(leave: Optional[str]) -> dict[str, str]:
+    """RFC 8058 one-click unsubscribe, which Gmail and Yahoo look for on bulk mail."""
+    if not leave:
+        return {}
+    return {"List-Unsubscribe": f"<{leave}>", "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"}
+
+
+async def _send(
+    email: str,
+    username: str,
+    msg: dict[str, str],
+    kind: str,
+    idempotency_key: str,
+    leave: Optional[str] = None,
+) -> bool:
     if not settings.mail_enabled:
         log.info("%s email skipped: RESEND_API_KEY or MAIL_FROM not set", kind)
         return False
@@ -494,6 +665,8 @@ async def _send(email: str, username: str, msg: dict[str, str], kind: str, idemp
     }
     if settings.mail_reply_to:
         payload["reply_to"] = settings.mail_reply_to
+    if leave:
+        payload["headers"] = _list_headers(leave)
     headers = {
         "Authorization": f"Bearer {settings.resend_api_key}",
         "Idempotency-Key": idempotency_key[:256],
@@ -515,12 +688,14 @@ async def send_waitlist_confirmation(
     email: str, username: str, locale: str, film_count: int | None, capped: bool = False
 ) -> bool:
     """Send the confirmation. Returns True when Resend accepted it."""
-    msg = build_confirmation(username, locale, film_count, capped)
+    leave = leave_url(username, email, locale)
+    msg = build_confirmation(username, locale, film_count, capped, leave)
     # Same person + username never gets the confirmation twice, even on retries.
-    return await _send(email, username, msg, "waitlist_confirmation", f"waitlist-{username}-{email}")
+    return await _send(email, username, msg, "waitlist_confirmation", f"waitlist-{username}-{email}", leave)
 
 
 async def send_wrap_email(email: str, username: str, locale: str, wrap: dict[str, Any]) -> bool:
     """Send the Dec 31 wrap. Returns True when Resend accepted it."""
-    msg = build_wrap(username, locale, wrap)
-    return await _send(email, username, msg, "year_wrap", f"wrap-2026-{username}-{email}")
+    leave = leave_url(username, email, locale)
+    msg = build_wrap(username, locale, wrap, leave)
+    return await _send(email, username, msg, "year_wrap", f"wrap-2026-{username}-{email}", leave)
