@@ -1,0 +1,61 @@
+name: DB migrations
+
+# Applies pending files from backend/migrations/ to Supabase mw_new.
+# Manual trigger only: nothing runs on push or merge.
+# Default mode is "plan", which only lists what would run.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "plan = list pending migrations only; apply = run them"
+        type: choice
+        options: [plan, apply]
+        default: plan
+      baseline_through:
+        description: "First run only: last migration already on the DB (e.g. 015). Recorded as applied without running."
+        type: string
+        default: ""
+
+concurrency:
+  group: db-migrations
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Only reviewed SQL on main may touch production.
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check secret
+        env:
+          DATABASE_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::error::Repo secret SUPABASE_DB_URL is not set (Settings → Secrets and variables → Actions). Use the Supabase Session pooler connection string."
+            exit 1
+          fi
+          psql --version
+
+      - name: Run migrations (${{ inputs.mode }})
+        env:
+          DATABASE_URL: ${{ secrets.SUPABASE_DB_URL }}
+          PGSSLMODE: require
+          BASELINE_THROUGH: ${{ inputs.baseline_through }}
+          APPLIED_BY: "${{ github.actor }} via Actions run ${{ github.run_id }}"
+          MODE: ${{ inputs.mode }}
+        run: |
+          set -o pipefail
+          scripts/apply_migrations.sh "$MODE" 2>&1 | tee migrate.log
+          {
+            echo "### DB migrations: $MODE"
+            echo '```'
+            cat migrate.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
