@@ -97,7 +97,19 @@ def chrome131_fetch(url: str, timeout: int) -> FetchedPage:
             "Referer": HEADERS["Referer"],
         })
         _chrome = session
-    response = _chrome.get(url, timeout=timeout)
+    # Letterboxd sets a cookie on the first response that gets every later request on
+    # this session a 403 (home pilot, Dec 10). Send each request without it.
+    _chrome.cookies.clear()
+    try:
+        response = _chrome.get(url, timeout=timeout)
+    except Exception as exc:  # timeout, reset, DNS
+        # Raise the batch's own error so callers retry it. A failed page returned as
+        # "not ok" would end a diary early and store it as if it were complete.
+        raise DiaryYearError(
+            "network_error",
+            f"Network error fetching {url}: {type(exc).__name__}: {exc}"[:300],
+            {"url": url, "elapsed_ms": int((time.perf_counter() - started) * 1000)},
+        ) from exc
     headers = {str(key): str(value) for key, value in dict(response.headers).items()}
     return FetchedPage(
         status_code=int(response.status_code),

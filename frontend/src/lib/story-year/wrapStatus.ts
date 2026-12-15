@@ -1,4 +1,5 @@
 import type { YearWrappedPayload, YearWrapStatus } from '@/lib/api'
+import { yearWrapState } from '@/lib/yearWrapState'
 
 export type WrapStatus = YearWrapStatus
 
@@ -26,8 +27,8 @@ export function isStatusOnly(status: WrapStatus): boolean {
 }
 
 export function deriveWrapStatus(payload: YearWrappedPayload): WrapStatus {
+  if (yearWrapState(payload) === 'being_prepared') return 'preparing'
   if (payload.status && (WRAP_STATUSES as readonly string[]).includes(payload.status)) return payload.status
-  if (payload.stored !== true && payload.source !== 'diary_html') return 'preparing'
   const entries = payload.entries ?? []
   const dated = entries.filter((entry) => entry.watch_date)
   if (payload.source === 'unavailable' || payload.ok === false) return 'private_or_missing'
@@ -44,6 +45,12 @@ export function deriveWrapStatus(payload: YearWrappedPayload): WrapStatus {
 
 export function noticeFor(status: WrapStatus, logs: number): StoryNotice | null {
   switch (status) {
+    case 'preparing':
+      return {
+        kicker: '2026',
+        title: 'Wrapped hazırlanıyor.',
+        body: 'Bu yılın günlüğü henüz hazır değil. Hazır olunca hikâye burada açılır.',
+      }
     case 'empty_year':
       return {
         kicker: '2026',

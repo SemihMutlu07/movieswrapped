@@ -26,8 +26,12 @@ function StatusCard({
   ctaLabel: string
 }) {
   const theme = THEMES.ink
-  const locale = useOptionalI18n()?.locale ?? 'tr'
+  const i18n = useOptionalI18n()
+  const locale = i18n?.locale ?? 'tr'
   const text = statusCopy(locale, story.status, story.stats.logs) ?? notice
+  const preparing = story.status === 'preparing'
+  const title = preparing && i18n ? i18n.t('year.preparingTitle') : text.title
+  const body = preparing && i18n ? i18n.t('year.preparingBody') : text.body
   return (
     <div className="year-story-frame">
       <div>
@@ -41,7 +45,7 @@ function StatusCard({
           data-poster="flat"
           data-motion="off"
           role="note"
-          aria-label={text.title}
+          aria-label={title}
           style={{
             ['--bg' as string]: theme.bg,
             ['--fg' as string]: theme.fg,
@@ -50,11 +54,11 @@ function StatusCard({
           }}
         >
           <div className="slab-body">
-            <p className="slab-kicker hi">{text.kicker}</p>
-            <h2 className="slab-h1">{text.title}</h2>
+            <p className="slab-kicker hi">{preparing ? '2026' : text.kicker}</p>
+            <h2 className="slab-h1">{title}</h2>
             <p className="slab-copy">@{story.username}</p>
-            <p className="slab-copy">{text.body}</p>
-            <Link href="/upload" className="slab-btn">{ctaLabel}</Link>
+            <p className="slab-copy">{body}</p>
+            {preparing ? null : <Link href="/upload" className="slab-btn">{ctaLabel}</Link>}
           </div>
         </article>
       </div>

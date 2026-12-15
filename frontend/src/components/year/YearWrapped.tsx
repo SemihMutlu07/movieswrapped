@@ -9,6 +9,7 @@ import { useI18n } from '@/i18n/I18nProvider';
 import { trackEvent } from '@/lib/analytics';
 import { fetchYearWrapped, type YearWrappedPayload } from '@/lib/api';
 import { shareUsernamePath } from '@/lib/routes';
+import { yearWrapState } from '@/lib/yearWrapState';
 
 type Failure = {
   code: string;
@@ -128,9 +129,13 @@ export default function YearWrapped({
 
   const stats = payload?.stats;
   const blocked = failure?.evidence?.blocked || failure?.evidence?.attempts || [];
+  const wrapState = payload ? yearWrapState(payload) : null;
 
   return (
-    <main className="min-h-screen overflow-x-clip bg-[#14181c] px-4 py-8 text-white sm:px-6 sm:py-12">
+    <main
+      data-year-state={wrapState || (loading ? 'loading' : 'idle')}
+      className="min-h-screen overflow-x-clip bg-[#14181c] px-4 py-8 text-white sm:px-6 sm:py-12"
+    >
       <div className="mx-auto flex w-full max-w-xl flex-col gap-6">
         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#678]">Movies Wrapped · 2026</p>
 
@@ -215,7 +220,7 @@ export default function YearWrapped({
         )}
 
         {payload?.source === 'rss' && deriveWrapStatus(payload) !== 'preparing' && (
-          <p role="note" className="rounded-2xl border border-[#ff8000]/40 bg-[#ff8000]/10 p-4 text-sm leading-6 text-white">
+          <div role="note" className="rounded-2xl border border-[#ff8000]/40 bg-[#ff8000]/10 p-4 text-sm leading-6 text-white">
             {stats && stats.entry_count > 0 && payload.coverage?.partial && t('year.rssPartial', {
               count: stats.entry_count,
               oldest: payload.coverage.oldest_watch || '—',
@@ -227,10 +232,13 @@ export default function YearWrapped({
               newest: payload.coverage?.newest_watch || '—',
             })}
             {stats && stats.entry_count === 0 && t('year.rssEmpty', { feed: payload.coverage?.feed_items || 0 })}
-          </p>
+            <Link href="/upload" className="mt-3 inline-block min-h-12 bg-[#00e054] px-4 py-3 text-sm font-bold text-[#14181c]">
+              {t('year.zip')}
+            </Link>
+          </div>
         )}
 
-        {payload?.stored && payload.source !== 'unavailable' ? (
+        {payload?.stored && yearWrapState(payload) === 'ready' ? (
           <p className="text-sm text-[#9ab]">{t('year.stored')}</p>
         ) : null}
       </div>

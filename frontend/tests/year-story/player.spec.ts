@@ -124,7 +124,7 @@ for (const viewport of [
     await shot(page, `${viewport.name}/empty`)
     await page.goto('/year?u=notstored')
     await expect(page.locator('[data-player="true"]')).toHaveAttribute('data-status', 'preparing', { timeout: 15_000 })
-    await expect(page.getByText(/Wrapped hazırlanıyor/i)).toBeVisible()
+    await expect(page.getByText(/hazırlanıyor/i)).toBeVisible()
     await shot(page, `${viewport.name}/preparing`)
   })
 }
