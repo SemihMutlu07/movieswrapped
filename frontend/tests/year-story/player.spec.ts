@@ -163,6 +163,15 @@ for (const viewport of [
           expect(poster.h).toBeGreaterThanOrEqual(120)
           expect(poster.w).toBeGreaterThanOrEqual(80)
         }
+        if (beat === '16-tekrar' && viewport.name === 'phone') {
+          const line = await page.locator('.year-player-stage .slab-card[data-card="16-tekrar"] .slab-lead .slab-h1').boundingBox()
+          expect(line && line.y + line.height).toBeLessThan(788)
+        }
+        if (beat === '03-ilk-son') {
+          expect(posters!.boxes.length).toBeGreaterThan(0)
+          const dates = await page.locator('.year-player-stage .slab-card[data-card="03-ilk-son"] .slab-date').count()
+          expect(dates).toBeGreaterThan(0)
+        }
       }
       await shot(page, `${viewport.name}/card-${beat}`)
       if (beat === 'share') break
@@ -194,10 +203,106 @@ for (const viewport of [
     await shot(page, `${viewport.name}/card-rhythm`)
   })
 
+  test(`ilk-son posters stay 2:3 ${viewport.name}`, async ({ page }) => {
+    await page.setViewportSize(viewport)
+    await page.goto('/dev/story-fixtures?fixture=english-reviews&beat=03-ilk-son')
+    await expect(page.locator('.year-player')).toHaveAttribute('data-beat', '03-ilk-son', { timeout: 20_000 })
+    await page.waitForTimeout(450)
+    const measured = await page.evaluate(() => {
+      const card = document.querySelector('.year-player-stage .slab-card[data-card="03-ilk-son"]')
+      if (!(card instanceof HTMLElement)) return null
+      const posters = [...card.querySelectorAll('.slab-poster')].map((node) => {
+        const rect = node.getBoundingClientRect()
+        return { w: rect.width, h: rect.height }
+      })
+      const titles = [...card.querySelectorAll('.slab-tt, .slab-date')].map((node) => {
+        const rect = node.getBoundingClientRect()
+        return { h: rect.height, text: (node.textContent || '').trim() }
+      })
+      const box = card.getBoundingClientRect()
+      const top = box.top + 64
+      const bottom = box.bottom - 56
+      const spans: [number, number][] = []
+      card.querySelectorAll('.slab-poster, .slab-h1, .slab-kicker, .slab-date, .slab-tt, .slab-stars').forEach((node) => {
+        if (!(node instanceof HTMLElement)) return
+        const rect = node.getBoundingClientRect()
+        if (rect.height < 2 || rect.width < 2 || rect.bottom < top || rect.top > bottom) return
+        spans.push([Math.max(rect.top, top), Math.min(rect.bottom, bottom)])
+      })
+      spans.sort((a, b) => a[0] - b[0])
+      const merged: [number, number][] = []
+      for (const span of spans) {
+        const last = merged[merged.length - 1]
+        if (!last || span[0] > last[1] + 4) merged.push([span[0], span[1]])
+        else last[1] = Math.max(last[1], span[1])
+      }
+      let cursor = top
+      let max = 0
+      for (const [start, end] of merged) {
+        max = Math.max(max, start - cursor)
+        cursor = Math.max(cursor, end)
+      }
+      max = Math.max(max, bottom - cursor)
+      const height = bottom - top
+      return { posters, titles, gap: height > 0 ? max / height : 0 }
+    })
+    expect(measured && measured.posters.length).toBeGreaterThan(0)
+    for (const poster of measured!.posters) {
+      const ratio = poster.w / poster.h
+      expect(ratio, `${viewport.name} ilk-son ${Math.round(poster.w)}x${Math.round(poster.h)}`).toBeGreaterThan(0.62)
+      expect(ratio).toBeLessThan(0.72)
+    }
+    expect(measured!.titles.filter((title) => title.text.length > 0 && title.h > 8).length).toBeGreaterThan(0)
+    expect(measured!.gap, `${viewport.name} ilk-son gap`).toBeLessThan(0.3)
+    await shot(page, `${viewport.name}/card-03-ilk-son`)
+  })
+
   test(`edge diaries ${viewport.name}`, async ({ page }) => {
     await page.setViewportSize(viewport)
-    await page.goto('/u/watchthemengo')
+    await page.goto('/u/watchthemengo?beat=01-intro')
     await expect(page.locator('[data-player="true"]')).toHaveAttribute('data-status', 'tiny')
+    await expect(page.locator('.year-player')).toHaveAttribute('data-beat', '01-intro')
+    await page.waitForTimeout(450)
+    const oneFilm = await page.evaluate(() => {
+      const card = document.querySelector('.year-player-stage .slab-card[data-card="01-intro"]')
+      if (!(card instanceof HTMLElement)) return null
+      const box = card.getBoundingClientRect()
+      const top = box.top + 64
+      const bottom = box.bottom - 56
+      const spans: [number, number][] = []
+      card.querySelectorAll('.slab-poster, .slab-h1, .slab-huge, .slab-kicker, .slab-copy, .slab-username, .slab-suffix').forEach((node) => {
+        if (!(node instanceof HTMLElement)) return
+        const rect = node.getBoundingClientRect()
+        if (rect.height < 2 || rect.width < 2 || rect.bottom < top || rect.top > bottom) return
+        spans.push([Math.max(rect.top, top), Math.min(rect.bottom, bottom)])
+      })
+      spans.sort((a, b) => a[0] - b[0])
+      const merged: [number, number][] = []
+      for (const span of spans) {
+        const last = merged[merged.length - 1]
+        if (!last || span[0] > last[1] + 4) merged.push([span[0], span[1]])
+        else last[1] = Math.max(last[1], span[1])
+      }
+      let cursor = top
+      let max = 0
+      for (const [start, end] of merged) {
+        max = Math.max(max, start - cursor)
+        cursor = Math.max(cursor, end)
+      }
+      max = Math.max(max, bottom - cursor)
+      const height = bottom - top
+      const posters = [...card.querySelectorAll('.slab-poster')].map((node) => {
+        const rect = node.getBoundingClientRect()
+        return { w: rect.width, h: rect.height, src: node.getAttribute('src') || '' }
+      })
+      return { ratio: height > 0 ? max / height : 0, posters, cardH: box.height }
+    })
+    expect(oneFilm && oneFilm.ratio < 0.3, `${viewport.name} one-film gap ${JSON.stringify(oneFilm)}`).toBeTruthy()
+    expect(oneFilm!.posters.length).toBe(1)
+    const solo = oneFilm!.posters[0]
+    expect(solo.w / solo.h).toBeGreaterThan(0.62)
+    expect(solo.w / solo.h).toBeLessThan(0.72)
+    expect(solo.h).toBeGreaterThan(oneFilm!.cardH * 0.5)
     await shot(page, `${viewport.name}/watchthemengo`)
     await page.goto('/u/mertefesenturk')
     await expect(page.locator('[data-player="true"]')).toHaveAttribute('data-status', 'ok')
