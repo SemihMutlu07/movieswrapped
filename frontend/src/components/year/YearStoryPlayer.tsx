@@ -3,7 +3,10 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 
+import { StoryLanguageSwitch } from '@/components/LanguageSwitcher'
 import { StoryCard } from '@/components/story-lab/StoryCard'
+import { useOptionalI18n } from '@/i18n/I18nProvider'
+import { storyCopy } from '@/lib/story-year/storyCopy'
 import { approvedSide, type CardId } from '@/lib/story-lab/variant'
 import type { WrappedStory } from '@/lib/story-year/fromYearPayload'
 import { SHARE_THEME_IDS, shareTheme, type ShareThemeId } from '@/lib/story-year/shareThemes'
@@ -31,6 +34,8 @@ export function YearStoryPlayer({
   const beats: Beat[] = [...cards.filter((card) => card !== '12-paylas'), 'share']
   const start = initialBeat && beats.includes(initialBeat) ? beats.indexOf(initialBeat) : 0
   const reduce = useReducedMotion()
+  const locale = useOptionalI18n()?.locale ?? 'tr'
+  const copy = storyCopy(locale)
   const [index, setIndex] = useState(start)
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
@@ -127,13 +132,13 @@ export function YearStoryPlayer({
       const filename = `${story.username}-${story.year}-${themeId}.png`
       if (kind === 'image') {
         const result = await shareImageFile(blob, `@${story.username} · ${story.year}`, filename)
-        setExportNote(result === 'shared' ? 'Paylaşıldı' : 'İndirildi')
+        setExportNote(result === 'shared' ? copy.shared : copy.downloaded)
       } else {
         downloadBlob(blob, filename)
-        setExportNote('İndirildi')
+        setExportNote(copy.downloaded)
       }
     } catch {
-      setExportNote('Görsel hazırlanamadı')
+      setExportNote(copy.exportFailed)
     } finally {
       setExporting(false)
     }
@@ -149,6 +154,7 @@ export function YearStoryPlayer({
       data-player="true"
       data-beat={beat}
       data-paused={paused ? 'true' : 'false'}
+      lang={locale}
     >
       <div
         className="year-player-stage"
@@ -156,6 +162,9 @@ export function YearStoryPlayer({
         onPointerUp={pointerUp}
         onPointerCancel={() => { holdRef.current = null; setPaused(false) }}
       >
+        <div className="year-lang">
+          <StoryLanguageSwitch />
+        </div>
         <div className="year-bars" aria-hidden="true">
           {beats.map((id, bar) => (
             <i key={id}>
@@ -194,30 +203,31 @@ export function YearStoryPlayer({
       </div>
       {onShare ? (
         <div className="year-share-ui">
-          <div className="year-share-themes" role="listbox" aria-label="Kart teması">
+          <div className="year-share-themes" role="listbox" aria-label={copy.themes}>
             {SHARE_THEME_IDS.map((id) => (
               <button
                 key={id}
                 type="button"
                 role="option"
                 aria-selected={id === themeId}
+                aria-label={shareTheme(id).label}
                 data-theme={id}
                 style={{ background: shareTheme(id).bg, color: shareTheme(id).fg }}
                 onClick={() => setThemeId(id)}
-              >
-                {shareTheme(id).label}
-              </button>
+              />
             ))}
           </div>
           <button type="button" className="year-share-go" onClick={() => { void exportCard('image') }} disabled={exporting}>
-            {exporting ? 'Hazırlanıyor' : 'Görseli paylaş'}
+            {exporting ? copy.shareImageBusy : copy.shareImage}
           </button>
-          <button type="button" className="year-share-go ghost" onClick={() => { void exportCard('download') }} disabled={exporting}>
-            PNG indir
-          </button>
-          <button type="button" className="year-share-go ghost" onClick={onShareLink}>
-            Hikâyeyi paylaş
-          </button>
+          <div className="year-share-secondary">
+            <button type="button" className="year-share-go ghost" onClick={() => { void exportCard('download') }} disabled={exporting}>
+              {copy.downloadPng}
+            </button>
+            <button type="button" className="year-share-go ghost" onClick={onShareLink}>
+              {copy.shareLink}
+            </button>
+          </div>
           {exportNote ? <p className="year-share-note">{exportNote}</p> : null}
         </div>
       ) : null}

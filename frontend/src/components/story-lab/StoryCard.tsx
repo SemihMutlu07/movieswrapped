@@ -3,9 +3,11 @@
 import { useReducedMotion } from 'framer-motion'
 import { useEffect, useState, type ReactNode } from 'react'
 
+import { useOptionalI18n } from '@/i18n/I18nProvider'
 import { bingeSentence, filmHasPoster } from '@/lib/story-lab/buildYearStory'
+import { storyCopy } from '@/lib/story-year/storyCopy'
 import { cardSummary } from '@/lib/story-lab/summaries'
-import { filmCaption, formatDayMonth, numberPossessive, stars } from '@/lib/story-lab/turkish'
+import { filmCaption, formatDayMonth, stars } from '@/lib/story-lab/turkish'
 import type { StoryFilm, StoryQuote, YearStory } from '@/lib/story-lab/types'
 import { CARD_IDS, CARD_LABELS, THEMES, type CardId, type VariantSide } from '@/lib/story-lab/variant'
 
@@ -45,6 +47,7 @@ function Shell({
   exportUnit,
   step,
   steps,
+  lang = 'tr',
   children,
 }: {
   story: YearStory
@@ -56,6 +59,7 @@ function Shell({
   /** Position in the visible deck. The lab omits these and keeps the 12-card index. */
   step?: number
   steps?: number
+  lang?: 'en' | 'tr'
   children: ReactNode
 }) {
   const theme = THEMES[side.theme]
@@ -64,7 +68,7 @@ function Shell({
   return (
     <article
       className="slab-card"
-      lang="tr"
+      lang={lang}
       data-card={card}
       data-frame={frame}
       data-scale={side.scale}
@@ -130,13 +134,13 @@ function WideCard({
   )
 }
 
-function FilmMeta({ film, dateStyle }: { film: StoryFilm, dateStyle: 'upper' | 'full' | 'short' }) {
+function FilmMeta({ film, dateStyle, repeat }: { film: StoryFilm, dateStyle: 'upper' | 'full' | 'short', repeat: string }) {
   return (
     <>
       <p className="slab-date">{formatDayMonth(film.date, dateStyle)}</p>
       <p className="slab-tt">{film.displayTitle}</p>
       {stars(film.rating) ? <p className="slab-stars">{stars(film.rating)}</p> : null}
-      {film.rewatch ? <p className="slab-kicker">tekrar</p> : null}
+      {film.rewatch ? <p className="slab-kicker">{repeat}</p> : null}
     </>
   )
 }
@@ -177,6 +181,8 @@ export function StoryCard({
   onSave?: () => void
 }) {
   const reduce = useReducedMotion()
+  const locale = useOptionalI18n()?.locale ?? 'tr'
+  const L = storyCopy(locale)
   const motionOn = play && side.motion !== 'off' && !reduce
   const [settled, setSettled] = useState(!motionOn)
   useEffect(() => {
@@ -207,33 +213,33 @@ export function StoryCard({
         <div className="slab-fan">
           {story.fan.map((film, index) => <Shot key={film.slug} film={film} index={index + 1} mode={mode} />)}
         </div>
-        <p className="slab-kicker hi">Movieswrapped · {story.year}</p>
-        <h2 className="slab-h1">{story.possessiveName}<br />{story.yearPossessive}</h2>
+        <p className="slab-kicker hi">Movies Wrapped · {story.year}</p>
+        <h2 className="slab-h1">
+          <span className="slab-username">{story.username}</span>
+          <span className="slab-suffix">{locale === 'tr' ? `${story.possessiveName.slice(story.username.length)} ${story.yearPossessive}` : story.year}</span>
+        </h2>
         {stats.logs > 0 ? (
-          <p className="slab-copy">Yılın, <b className="hi"><CountUp value={stats.logs} play={motionOn} /> kayıtta</b> sayıldı ve sıralandı.</p>
+          <p className="slab-copy"><b className="hi"><CountUp value={stats.logs} play={motionOn} /></b> {L.introCounted}</p>
         ) : (
-          <p className="slab-copy">Bu yıl günlüğe film düşmemiş.</p>
+          <p className="slab-copy">{L.introEmpty}</p>
         )}
-        <p className="slab-kicker">@{story.username} · dokun →</p>
+        <p className="slab-kicker">@{story.username} · {L.tap}</p>
       </>
     )
   } else if (card === '02-toplam') {
     body = (
       <>
-        <p className="slab-kicker">Bu yıl izlediğin</p>
         <p className="slab-huge"><CountUp value={stats.uniqueFilms} play={motionOn} /></p>
-        <h2 className="slab-h1">farklı film</h2>
+        <h2 className="slab-h1">{L.films}</h2>
         {stats.minutes > 0 ? (
-          <p className="slab-copy">En az <b>{stats.hours} saat</b> ekran.<br />Yani <b>{stats.days} gün {stats.leftoverHours} saat</b> hiç kalkmadın.</p>
-        ) : (
-          <p className="slab-copy">Süre bu veride yok. Kayıtlar duruyor.</p>
-        )}
+          <p className="slab-copy">{L.hours(stats.hours, stats.days, stats.leftoverHours)}</p>
+        ) : null}
         <div className="slab-row3">
-          <div><b><CountUp value={stats.logs} play={motionOn} /></b><span>kayıt</span></div>
-          {stats.rewatchesKnown === false ? null : (
-            <div><b><CountUp value={stats.rewatches} play={motionOn} /></b><span>tekrar</span></div>
+          <div><b><CountUp value={stats.logs} play={motionOn} /></b><span>{L.logs}</span></div>
+          {stats.rewatchesKnown === false || stats.logs < 2 ? null : (
+            <div><b><CountUp value={stats.rewatches} play={motionOn} /></b><span>{L.rewatches}</span></div>
           )}
-          <div><b><CountUp value={stats.releasesThisYear} play={motionOn} /></b><span>{story.year} yapımı</span></div>
+          <div><b><CountUp value={stats.releasesThisYear} play={motionOn} /></b><span>{L.madeIn(story.year)}</span></div>
         </div>
       </>
     )
@@ -243,13 +249,13 @@ export function StoryCard({
     const showLast = Boolean(last && filmHasPoster(last) && !(first && last.slug === first.slug && last.date === first.date))
     body = (
       <>
-        <p className="slab-kicker">İlk ve son</p>
+        <p className="slab-kicker">{L.firstLast}</p>
         <h2 className="slab-h1">
-          {first?.rating === 5 ? <>Yıla 5 yıldızla<br /><span className="hi">girdin.</span></> : <>İlk ve son<br /><span className="hi">filmin.</span></>}
+          {first?.rating === 5 ? <>{L.firstLastFive}<br /><span className="hi">★</span></> : <>{L.firstLastPlain}<br /><span className="hi">{L.filmsWord}</span></>}
         </h2>
         <div className="slab-pair">
-          {first && filmHasPoster(first) ? <div><Shot film={first} mode={mode} /><FilmMeta film={first} dateStyle="upper" /></div> : null}
-          {showLast && last ? <div><Shot film={last} mode={mode} /><FilmMeta film={last} dateStyle="upper" /></div> : null}
+          {first && filmHasPoster(first) ? <div><Shot film={first} mode={mode} /><FilmMeta film={first} dateStyle="upper" repeat={L.repeat} /></div> : null}
+          {showLast && last ? <div><Shot film={last} mode={mode} /><FilmMeta film={last} dateStyle="upper" repeat={L.repeat} /></div> : null}
         </div>
       </>
     )
@@ -257,9 +263,9 @@ export function StoryCard({
     const films = story.rewatchFilms.filter((film) => filmHasPoster(film)).slice(0, 4)
     body = (
       <>
-        <p className="slab-kicker">Tekrar</p>
+        <p className="slab-kicker">{L.again}</p>
         <p className="slab-huge"><CountUp value={story.rewatchFilms.length} play={motionOn} /></p>
-        <h2 className="slab-h1">yeniden izleme</h2>
+        <h2 className="slab-h1">{L.rewatchesTitle}</h2>
         <div className="slab-strip">
           {films.map((film) => <Shot key={`${film.slug}-${film.date}`} film={film} mode={mode} />)}
         </div>
@@ -267,14 +273,17 @@ export function StoryCard({
     )
   } else if (card === '13-seri') {
     const streak = story.streak
+    const used = new Set(story.rewatchFilms.slice(0, 4).map((film) => film.slug))
+    const streakFilms = (streak?.films ?? []).filter((film) => filmHasPoster(film) && !used.has(film.slug))
+    const streakShown = streakFilms.length > 0 ? streakFilms : (streak?.films ?? []).filter((film) => filmHasPoster(film)).slice(1)
     body = (
       <>
-        <p className="slab-kicker">Seri</p>
+        <p className="slab-kicker">{L.streak}</p>
         <p className="slab-huge"><CountUp value={streak?.days ?? 0} play={motionOn} /></p>
-        <h2 className="slab-h1">gün üst üste</h2>
-        <p className="slab-copy">{streak && streak.days > 1 ? <b>{streak.label}</b> : 'Bu yıl üst üste gün yok.'}</p>
+        <h2 className="slab-h1">{L.streakDays}</h2>
+        {streak && streak.days > 1 ? <p className="slab-copy"><b>{streak.label}</b></p> : null}
         <div className="slab-strip">
-          {(streak?.films ?? []).filter((film) => filmHasPoster(film)).map((film) => (
+          {streakShown.map((film) => (
             <Shot key={`${film.slug}-${film.date}`} film={film} mode={mode} />
           ))}
         </div>
@@ -284,9 +293,9 @@ export function StoryCard({
     const film = story.longest
     body = (
       <>
-        <p className="slab-kicker">En uzun</p>
+        <p className="slab-kicker">{L.longest}</p>
         <p className="slab-huge"><CountUp value={film?.runtime ?? 0} play={motionOn} /></p>
-        <h2 className="slab-h1">dakika</h2>
+        <h2 className="slab-h1">{L.minutes}</h2>
         {film && filmHasPoster(film) ? (
           <div className="slab-qrow">
             <Shot film={film} mode={mode} />
@@ -295,20 +304,20 @@ export function StoryCard({
               <p className="slab-date">{formatDayMonth(film.date, 'full')}</p>
             </div>
           </div>
-        ) : <p className="slab-copy">Süre bu veride yok.</p>}
+        ) : null}
       </>
     )
   } else if (card === '15-kalpler') {
     const films = story.hearted.filter((film) => filmHasPoster(film)).slice(0, 4)
     body = (
       <>
-        <p className="slab-kicker hi">Kalpler</p>
+        <p className="slab-kicker hi">{L.hearts}</p>
         {story.hearts == null ? (
-          <p className="slab-copy">Bu günlükte kalp bilgisi yok.</p>
+          <p className="slab-copy">{L.noHearts}</p>
         ) : (
           <p className="slab-huge"><CountUp value={story.hearts} play={motionOn} /></p>
         )}
-        <h2 className="slab-h1">{story.hearts == null ? <>kalp<br />yok</> : 'kalp'}</h2>
+        <h2 className="slab-h1">{story.hearts == null ? L.noHeartsTitle : L.heartsTitle}</h2>
         <div className="slab-strip">
           {films.map((film) => <Shot key={`${film.slug}-${film.date}`} film={film} mode={mode} />)}
         </div>
@@ -322,46 +331,48 @@ export function StoryCard({
     const averageLabel = stats.ratedCount > 0 && Number.isFinite(stats.average) ? stats.average.toFixed(2) : '—'
     body = (
       <>
-        <p className="slab-kicker hi">Puan</p>
+        <p className="slab-kicker hi">{L.rating}</p>
         <p className="slab-h1">{averageLabel}</p>
-        <h2 className="slab-h1">{stats.ratedCount ? 'ortalama' : 'puan yok'}</h2>
+        <h2 className="slab-h1">{stats.ratedCount ? L.average : L.noRating}</h2>
         <div className="slab-grid">
           {highlights.map((film) => <Shot key={`${film.slug}-${film.date}`} film={film} mode={mode} />)}
         </div>
-        <p className="slab-copy">{stats.ratedCount ? <>{stats.ratedCount} puanlı film. <b className="hi">5 yıldız yok.</b></> : 'Bu yıl puanlanmamış.'}</p>
+        <p className="slab-copy">{stats.ratedCount ? <>{L.ratedLine(stats.ratedCount)} <b className="hi">{L.noFives}</b></> : L.unratedYear}</p>
       </>
     )
   } else if (card === '04-tam-puan') {
     const averageLabel = Number.isFinite(stats.average) ? stats.average.toFixed(2) : '—'
     body = (
       <>
-        <p className="slab-kicker hi">Tam puan</p>
+        <p className="slab-kicker hi">{L.perfect}</p>
         <p className="slab-huge"><CountUp value={stats.fiveStarCount} play={motionOn} /></p>
-        <h2 className="slab-h1">kez 5 yıldız</h2>
+        <h2 className="slab-h1">{L.timesFive}</h2>
         <div className="slab-grid">
           {story.fiveStars.map((film) => <Shot key={`${film.slug}-${film.date}`} film={film} mode={mode} />)}
         </div>
-        <p className="slab-copy">{stats.ratedCount} puanlı filmde ortalaman <b className="hi">{averageLabel}</b>.</p>
+        <p className="slab-copy">{L.averageLine(stats.ratedCount, averageLabel)}</p>
       </>
     )
   } else if (card === '05-ritim') {
     const peak = Math.max(...story.months.map((month) => month.count), 1)
+    const peakMonth = story.months.find((month) => month.count === story.peakMonth.count) ?? story.months[0]
+    const quietMonth = story.months.find((month) => month.count === story.quietMonth.count) ?? story.months[0]
     body = (
       <>
-        <p className="slab-kicker">Yılın ritmi</p>
-        <h2 className="slab-h1">{story.peakMonth.name}<br /><span className="hi">{story.peakMonth.count} film</span></h2>
+        <p className="slab-kicker">{L.rhythm}</p>
+        <h2 className="slab-h1">{L.month(peakMonth?.month ?? 1)}<br /><span className="hi">{story.peakMonth.count} {L.filmsWord}</span></h2>
         <div className="slab-chart" aria-hidden="true">
           {story.months.map((month) => (
-            <div key={month.month} className={`slab-col${month.count === peak && month.name === story.peakMonth.name ? ' peak' : ''}`}>
+            <div key={month.month} className={`slab-col${month.count === peak && month.month === peakMonth?.month ? ' peak' : ''}`}>
               <em>{month.count}</em>
-              <div className="slab-track"><b style={{ height: `${Math.max(4, Math.round((month.count / peak) * 100))}%` }} /></div>
-              <span>{month.letter}</span>
+              <div className="slab-track"><b style={{ height: `${Math.max(8, Math.round((month.count / peak) * 100))}%` }} /></div>
+              <span>{L.shortMonth(month.month)}</span>
             </div>
           ))}
         </div>
         <p className="slab-copy">
           {binge ? <><b>{bingeSentence(story)?.replace(/\.$/, '')}.</b><br /></> : null}
-          En sakin ay {story.quietMonth.name}: {story.quietMonth.count}.
+          {L.quiet(L.month(quietMonth?.month ?? 1), story.quietMonth.count)}
         </p>
       </>
     )
@@ -369,12 +380,12 @@ export function StoryCard({
     const top = reviews.topWord
     body = (
       <>
-        <p className="slab-kicker hi">İncelemelerin</p>
+        <p className="slab-kicker hi">{L.reviews}</p>
         <p className="slab-huge"><CountUp value={reviews.count} play={motionOn} /></p>
-        <p className="slab-copy">{reviews.words.toLocaleString('tr-TR')} kelime · ortalama {reviews.avgChars} karakter · %{reviews.turkishPct} Türkçe</p>
-        <p className="slab-kicker">En çok yazdığın kelime</p>
+        <p className="slab-copy">{L.reviewMeta(reviews.words.toLocaleString(locale), reviews.avgChars, reviews.turkishPct)}</p>
+        <p className="slab-kicker">{L.topWord}</p>
         <p className="slab-huge hi">{top?.word ?? '—'}</p>
-        <p className="slab-copy"><b>{top ? `${top.count} kez.` : 'Henüz yok.'}</b></p>
+        <p className="slab-copy"><b>{top ? L.times(top.count) : L.noneYet}</b></p>
         <div className="slab-chips">
           {reviews.chips.map((chip) => <span key={chip.word}>{chip.word} {chip.count}</span>)}
         </div>
@@ -384,8 +395,8 @@ export function StoryCard({
     const hero = story.quotes.hero
     body = (
       <>
-        <p className="slab-kicker">Senin cümlen</p>
-        <blockquote className="slab-quote">“{hero?.text ?? 'Bu yıl kısa bir cümle yok.'}”</blockquote>
+        <p className="slab-kicker">{L.yourLine}</p>
+        <blockquote className="slab-quote">“{hero?.text ?? L.noLine}”</blockquote>
         {hero ? (
           <div className="slab-qrow">
             <Shot film={hero.film} mode={mode} />
@@ -402,21 +413,21 @@ export function StoryCard({
     const actor = story.actor
     body = (
       <>
-        <p className="slab-kicker hi2">En çok izlediğin oyuncu</p>
+        <p className="slab-kicker hi2">{L.actor}</p>
         <h2 className="slab-h1">{actor?.name ?? '—'}</h2>
         {actor ? (
           <div className="slab-row">
             <p className="slab-huge hi2"><CountUp value={actor.count} play={motionOn} /></p>
             <p className="slab-copy">
-              film.
-              {actor.binge ? <><br /><b>{numberPossessive(actor.binge.count)} tek haftada:</b><br />{actor.binge.rangeLabel}.</> : null}
+              {L.filmWord}
+              {actor.binge ? <><br /><b>{L.inAWeek(actor.binge.rangeLabel)}</b></> : null}
             </p>
           </div>
-        ) : <p className="slab-copy">Bu dışa aktarımda oyuncu listesi yok.</p>}
+        ) : <p className="slab-copy">{L.noCast}</p>}
         <div className="slab-strip">
           {(actor?.strip ?? []).map((film) => <Shot key={`${film.slug}-${film.date}`} film={film} mode={mode} />)}
         </div>
-        <p className="slab-kicker hi2">Yönetmenler</p>
+        <p className="slab-kicker hi2">{L.directors}</p>
         <div className="slab-copy">
           {story.directors.map((director) => (
             <p key={director.name} className="slab-copy"><b>{director.shortName} {director.count}</b> — {director.spanLabel}</p>
@@ -436,7 +447,7 @@ export function StoryCard({
         <div className="slab-caps">
           {(spot?.films ?? []).map((film) => (
             <span key={`${film.slug}-cap`}>
-              {formatDayMonth(film.date, 'short')} · {film.displayTitle}{film.rewatch ? ' (tekrar)' : ''}
+              {formatDayMonth(film.date, 'short')} · {film.displayTitle}{film.rewatch ? ` (${L.repeat})` : ''}
             </span>
           ))}
         </div>
@@ -458,9 +469,9 @@ export function StoryCard({
           </h2>
         </div>
         <div className="slab-facts">
-          <div><b><CountUp value={story.busiestDay.count} play={motionOn} /></b><span>film tek günde · {story.busiestDay.label}</span></div>
-          <div><b><CountUp value={stats.hours} play={motionOn} /></b><span>saat ekran</span></div>
-          <div><b><CountUp value={reviews.youtubeMentions} play={motionOn} /></b><span>incelemede youtube linki</span></div>
+          <div><b><CountUp value={story.busiestDay.count} play={motionOn} /></b><span>{L.dayFilms} · {story.busiestDay.label}</span></div>
+          <div><b><CountUp value={stats.hours} play={motionOn} /></b><span>{L.hoursScreen}</span></div>
+          <div><b><CountUp value={reviews.youtubeMentions} play={motionOn} /></b><span>{L.youtube}</span></div>
         </div>
         {echo?.quote ? <blockquote className="slab-quote">“{echo.quote}”</blockquote> : null}
         {echo?.credit ? <p className="slab-kicker">— {echo.credit}</p> : null}
@@ -472,9 +483,9 @@ export function StoryCard({
     const place = (value: number) => Math.min(92, Math.max(4, 8 + (value / span) * 84))
     body = (
       <>
-        <p className="slab-kicker">Kulübün</p>
+        <p className="slab-kicker">{L.club}</p>
         <p className="slab-huge">{club.label}</p>
-        <h2 className="slab-h1">kulübü</h2>
+        <h2 className="slab-h1">{L.clubTitle}</h2>
         <div className="slab-meter" aria-hidden="true">
           <b style={{ width: `${place(club.count)}%` }} />
           <u style={{ left: `${place(club.count)}%` }}>{club.count}</u>
@@ -483,8 +494,8 @@ export function StoryCard({
           ))}
         </div>
         <p className="slab-copy">
-          {club.next ? <><b>{club.next} kulübüne {club.remaining} film</b> kaldı.<br /></> : null}
-          31 Aralık’a {club.daysLeft} gün var. Günde {club.perDay} film.
+          {club.next ? <><b>{L.clubNext(club.next, club.remaining)}</b><br /></> : null}
+          {L.clubPace(club.daysLeft, String(club.perDay))}
         </p>
       </>
     )
@@ -494,23 +505,23 @@ export function StoryCard({
       <>
         <p className="slab-kicker hi">{story.year} · @{story.username}</p>
         <div className="slab-sh">
-          <div><b><CountUp value={stats.uniqueFilms} play={motionOn} /></b><span>film</span></div>
-          <div><b><CountUp value={stats.hours} play={motionOn} /></b><span>saat</span></div>
-          <div><b><CountUp value={reviews.count} play={motionOn} /></b><span>inceleme</span></div>
-          <div><b className="word hi">{word}</b><span>en sevdiğin kelime</span></div>
+          <div><b><CountUp value={stats.uniqueFilms} play={motionOn} /></b><span>{L.filmsWord}</span></div>
+          <div><b><CountUp value={stats.hours} play={motionOn} /></b><span>{L.shareHours}</span></div>
+          <div><b><CountUp value={reviews.count} play={motionOn} /></b><span>{L.shareReviews}</span></div>
+          <div><b className="word hi">{word}</b><span>{L.shareWord}</span></div>
         </div>
         <div className="slab-strip">
           {story.sharePosters.map((film) => <Shot key={film.slug} film={film} mode={mode} />)}
         </div>
-        {onShare ? <button type="button" className="slab-btn" onClick={onShare}>Hikâyeyi paylaş</button> : null}
-        {onSave ? <button type="button" className="slab-btn ghost" onClick={onSave}>Tüm kartları kaydet</button> : null}
+        {onShare ? <button type="button" className="slab-btn" onClick={onShare}>{L.shareLink}</button> : null}
+        {onSave ? <button type="button" className="slab-btn ghost" onClick={onSave}>{L.saveCards}</button> : null}
       </>
     )
   }
 
   return (
     <div data-settled={settled ? 'true' : 'false'} style={{ width: '100%', height: '100%', opacity: motionOn && !settled ? undefined : 1 }}>
-      <Shell story={story} card={card} side={side} frame="story" mode={mode} exportUnit={exportUnit} step={step} steps={steps}>
+      <Shell story={story} card={card} side={side} frame="story" mode={mode} exportUnit={exportUnit} step={step} steps={steps} lang={locale}>
         <div className="slab-body">{body}</div>
       </Shell>
     </div>

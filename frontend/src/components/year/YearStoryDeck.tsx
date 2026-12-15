@@ -2,8 +2,11 @@
 
 import Link from 'next/link'
 
+import { StoryLanguageSwitch } from '@/components/LanguageSwitcher'
 import { StoryCard } from '@/components/story-lab/StoryCard'
 import { YearStoryPlayer } from '@/components/year/YearStoryPlayer'
+import { useOptionalI18n } from '@/i18n/I18nProvider'
+import { statusCopy } from '@/lib/story-year/storyCopy'
 import type { YearWrappedPayload } from '@/lib/api'
 import { yearStoryFromPayload, type WrappedStory } from '@/lib/story-year/fromYearPayload'
 import { visibleCards, type StoryCardId } from '@/lib/story-year/cardPlan'
@@ -23,12 +26,14 @@ function StatusCard({
   ctaLabel: string
 }) {
   const theme = THEMES.ink
+  const locale = useOptionalI18n()?.locale ?? 'tr'
+  const text = statusCopy(locale, story.status, story.stats.logs) ?? notice
   return (
     <div className="year-story-frame">
       <div>
         <article
           className="slab-card"
-          lang="tr"
+          lang={locale}
           data-card="00-durum"
           data-frame="story"
           data-scale="md"
@@ -36,7 +41,7 @@ function StatusCard({
           data-poster="flat"
           data-motion="off"
           role="note"
-          aria-label={notice.title}
+          aria-label={text.title}
           style={{
             ['--bg' as string]: theme.bg,
             ['--fg' as string]: theme.fg,
@@ -45,10 +50,10 @@ function StatusCard({
           }}
         >
           <div className="slab-body">
-            <p className="slab-kicker hi">{notice.kicker}</p>
-            <h2 className="slab-h1">{notice.title}</h2>
+            <p className="slab-kicker hi">{text.kicker}</p>
+            <h2 className="slab-h1">{text.title}</h2>
             <p className="slab-copy">@{story.username}</p>
-            <p className="slab-copy">{notice.body}</p>
+            <p className="slab-copy">{text.body}</p>
             <Link href="/upload" className="slab-btn">{ctaLabel}</Link>
           </div>
         </article>
@@ -93,7 +98,10 @@ export function YearStoryDeck({
     }
     return (
       <div className="year-player" data-testid="year-story" data-status={story.status} data-player="true" data-presence="shown">
-        <div className="year-player-stage">{card}</div>
+        <div className="year-player-stage">
+          <div className="year-lang"><StoryLanguageSwitch /></div>
+          {card}
+        </div>
       </div>
     )
   }

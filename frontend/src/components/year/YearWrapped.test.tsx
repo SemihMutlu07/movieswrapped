@@ -17,6 +17,7 @@ vi.mock('@/lib/analytics', () => analyticsMocks);
 
 describe('YearWrapped', () => {
   beforeEach(() => {
+    localStorage.setItem('mw_locale', 'tr');
     fetchYearWrapped.mockReset();
     analyticsMocks.trackEvent.mockReset();
   });
@@ -116,7 +117,7 @@ describe('YearWrapped', () => {
         <YearWrapped initialUsername="quiet" />
       </I18nProvider>,
     );
-    expect(await screen.findByRole('note')).toHaveTextContent(/bu yıl sessiz/i);
+    expect(await screen.findByRole('note')).toHaveTextContent(/a quiet year/i);
     expect(screen.getByRole('link', { name: /upload a zip instead/i })).toHaveAttribute('href', '/upload');
     expect(screen.queryByText('Heat')).not.toBeInTheDocument();
   });
@@ -172,7 +173,7 @@ describe('YearWrapped', () => {
     );
     const story = await screen.findByTestId('year-story');
     expect(story).toHaveAttribute('data-status', 'preparing');
-    expect(story).toHaveTextContent(/wrapped hazırlanıyor/i);
+    expect(story).toHaveTextContent(/your wrapped is being prepared/i);
     expect(screen.queryByText(/latest 50 diary entries/i)).not.toBeInTheDocument();
   });
 
@@ -236,8 +237,8 @@ describe('YearWrapped', () => {
     );
     const story = await screen.findByTestId('year-story');
     expect(story).toHaveAttribute('data-status', 'ok');
-    expect(story).toHaveTextContent('kayıt');
-    expect(screen.queryByText('tekrar')).not.toBeInTheDocument();
+    expect(story).toHaveTextContent(/logs/i);
+    expect(screen.queryByText(/rewatches/i)).not.toBeInTheDocument();
   });
 
   it('explains a missing diary instead of showing a scrape error', async () => {
@@ -254,7 +255,7 @@ describe('YearWrapped', () => {
         <YearWrapped initialUsername="nobody" />
       </I18nProvider>,
     );
-    expect(await screen.findByRole('note')).toHaveTextContent(/wrapped hazırlanıyor/i);
+    expect(await screen.findByRole('note')).toHaveTextContent(/your wrapped is being prepared/i);
     expect(screen.getByRole('link', { name: /upload a zip instead/i })).toHaveAttribute('href', '/upload');
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
@@ -298,10 +299,10 @@ describe('YearWrapped', () => {
       </I18nProvider>,
     );
     const next = await screen.findByRole('button', { name: 'Next story' });
-    for (let step = 0; step < 16 && !screen.queryByRole('button', { name: /hikâyeyi paylaş/i }); step += 1) {
+    for (let step = 0; step < 16 && !screen.queryByRole('button', { name: /share the story/i }); step += 1) {
       fireEvent.click(next);
     }
-    fireEvent.click(await screen.findByRole('button', { name: /hikâyeyi paylaş/i }));
+    fireEvent.click(await screen.findByRole('button', { name: /share the story/i }));
     await waitFor(() => {
       expect(analyticsMocks.trackEvent).toHaveBeenCalledWith('share_link_succeeded', {
         surface: 'year',

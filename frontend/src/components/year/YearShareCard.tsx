@@ -3,7 +3,9 @@
 import { filmHasPoster, filmImageSrc } from '@/lib/story-lab/buildYearStory'
 import { scoreOf } from '@/lib/story-lab/rating'
 import type { WrappedStory } from '@/lib/story-year/fromYearPayload'
+import { useOptionalI18n } from '@/i18n/I18nProvider'
 import { posterExportSrc } from '@/lib/story-year/posterExport'
+import { storyCopy } from '@/lib/story-year/storyCopy'
 import type { ShareTheme } from '@/lib/story-year/shareThemes'
 
 export function shareFilms(story: WrappedStory) {
@@ -26,6 +28,7 @@ export function YearShareCard({
   mode?: 'display' | 'export'
 }) {
   const films = shareFilms(story)
+  const copy = storyCopy(useOptionalI18n()?.locale ?? 'tr')
   const average = scoreOf(story.stats.average)
   const count = story.stats.uniqueFilms || story.stats.logs
   return (
@@ -44,8 +47,8 @@ export function YearShareCard({
       <p className="share-kicker">Movies Wrapped · {story.year}</p>
       <h2 className="share-name">@{story.username}</h2>
       <p className="share-count">{count.toLocaleString('tr-TR')}</p>
-      <p className="share-label">film</p>
-      {average != null ? <p className="share-avg">ortalama {average.toFixed(2)}</p> : null}
+      <p className="share-label">{copy.filmsWord}</p>
+      {average != null ? <p className="share-avg">{copy.average} {average.toFixed(2)}</p> : null}
       <div className="share-row">
         {films.map((film) => {
           const src = mode === 'export' ? posterExportSrc(film) : filmImageSrc(film)

@@ -15,7 +15,6 @@ import {
   stars,
   utcDay,
 } from './turkish'
-import { scoreOf } from './rating'
 import type {
   DiaryFilm,
   DiaryReview,

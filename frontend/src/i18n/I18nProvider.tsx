@@ -93,4 +93,9 @@ export function useI18n(): I18nValue {
   return value;
 }
 
+/** Story cards also render in the lab, which has no provider. */
+export function useOptionalI18n(): I18nValue | null {
+  return useContext(I18nContext);
+}
+
 export type { MessageKey, MessageValues, PluralForms };
