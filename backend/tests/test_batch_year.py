@@ -431,6 +431,30 @@ def test_checkpoint_resumes_without_rereading_followers(tmp_path, monkeypatch):
     assert statuses == {"semihmutsuz": "scrape_blocked", "pal": "ok"}
 
 
+def test_batch_upsert_keeps_null_rating_and_needs_rescrape_flag(tmp_path, monkeypatch):
+    saved: list[tuple] = []
+    monkeypatch.setenv("YEAR_WRAPPED_DIR", str(tmp_path / "store"))
+    body = _payload("semihmutsuz", [_entry("heat", rating=None), _entry("fargo", rating=4.0, date="2026-02-02")])
+    body["needs_rescrape"] = True
+    write_stored_year(body)
+
+    def explode(*_a, **_k):
+        raise AssertionError("diary was scraped")
+
+    monkeypatch.setattr("app.services.batch_year.scrape_diary_year", explode)
+    _run(
+        tmp_path,
+        monkeypatch,
+        store="supabase",
+        load_wraps=lambda _year: {},
+        upsert_rows=lambda table, rows, on_conflict: saved.append((table, rows, on_conflict)) or True,
+    )
+    wrap = next(call[1][0] for call in saved if call[0] == "year_wrapped")
+    assert wrap["status"] == "needs_rescrape"
+    assert [row["rating"] for row in wrap["payload"]["entries"]] == [None, 4.0]
+    assert wrap["payload"]["needs_rescrape"] is True
+
+
 def test_failed_upsert_does_not_replace_a_good_payload(tmp_path, monkeypatch):
     saved: list[tuple] = []
     previous = _payload("semihmutsuz", [_entry("heat", rating=2.5)])

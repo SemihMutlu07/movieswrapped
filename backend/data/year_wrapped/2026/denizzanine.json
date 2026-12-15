@@ -20,8 +20,8 @@
     "unique_films": 23,
     "rewatch_known": true,
     "rewatch_count": 5,
-    "rated_count": 23,
-    "average_rating": 3.7,
+    "rated_count": 21,
+    "average_rating": 4.05,
     "busiest_month": "2026-01",
     "first_watch": "2026-01-03",
     "last_watch": "2026-11-02",
@@ -132,7 +132,7 @@
       "title": "Ken Park",
       "release_year": 2002,
       "watch_date": "2026-09-05",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/ken-park/",
       "slug": "ken-park"
@@ -168,7 +168,7 @@
       "title": "Backrooms",
       "release_year": 2026,
       "watch_date": "2026-06-04",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/backrooms-2026/",
       "slug": "backrooms-2026"
@@ -301,5 +301,6 @@
     "diary_entries": 23
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:53:36Z"
+  "generated_at": "2026-12-04T11:53:36Z",
+  "needs_rescrape": true
 }

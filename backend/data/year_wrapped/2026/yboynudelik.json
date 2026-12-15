@@ -20,8 +20,8 @@
     "unique_films": 18,
     "rewatch_known": true,
     "rewatch_count": 0,
-    "rated_count": 18,
-    "average_rating": 3.5,
+    "rated_count": 17,
+    "average_rating": 3.71,
     "busiest_month": "2026-10",
     "first_watch": "2026-02-24",
     "last_watch": "2026-10-27",
@@ -87,7 +87,7 @@
       "title": "NAZA",
       "release_year": 2026,
       "watch_date": "2026-10-18",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/naza/",
       "slug": "naza"
@@ -256,5 +256,6 @@
     "diary_entries": 18
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:59:27Z"
+  "generated_at": "2026-12-04T11:59:27Z",
+  "needs_rescrape": true
 }

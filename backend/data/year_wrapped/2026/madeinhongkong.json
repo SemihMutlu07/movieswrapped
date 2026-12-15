@@ -74,8 +74,8 @@
     "unique_films": 461,
     "rewatch_known": true,
     "rewatch_count": 73,
-    "rated_count": 500,
-    "average_rating": 4.41,
+    "rated_count": 488,
+    "average_rating": 4.52,
     "busiest_month": "2026-04",
     "first_watch": "2026-01-06",
     "last_watch": "2026-12-04",
@@ -1689,7 +1689,7 @@
       "title": "Citizen Vigilante",
       "release_year": 2026,
       "watch_date": "2026-06-28",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/citizen-vigilante/",
       "slug": "citizen-vigilante"
@@ -2049,7 +2049,7 @@
       "title": "Scary Movie",
       "release_year": 2026,
       "watch_date": "2026-06-07",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/scary-movie-2026/",
       "slug": "scary-movie-2026"
@@ -2121,7 +2121,7 @@
       "title": "The Apprentice",
       "release_year": 2024,
       "watch_date": "2026-06-03",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-apprentice-2024/",
       "slug": "the-apprentice-2024"
@@ -2256,7 +2256,7 @@
       "title": "Raise the Red Lantern",
       "release_year": 1991,
       "watch_date": "2026-05-23",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/raise-the-red-lantern/",
       "slug": "raise-the-red-lantern"
@@ -2724,7 +2724,7 @@
       "title": "Paint Drying",
       "release_year": 2016,
       "watch_date": "2026-04-28",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/paint-drying/",
       "slug": "paint-drying"
@@ -2877,7 +2877,7 @@
       "title": "David Lynch Cooks Quinoa",
       "release_year": 2007,
       "watch_date": "2026-04-19",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/david-lynch-cooks-quinoa/",
       "slug": "david-lynch-cooks-quinoa"
@@ -2931,7 +2931,7 @@
       "title": "Johanne Sacreblu",
       "release_year": 2025,
       "watch_date": "2026-04-18",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/johanne-sacreblu/",
       "slug": "johanne-sacreblu"
@@ -2985,7 +2985,7 @@
       "title": "The Secret Garden",
       "release_year": 1988,
       "watch_date": "2026-04-16",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-secret-garden-1988/",
       "slug": "the-secret-garden-1988"
@@ -3012,7 +3012,7 @@
       "title": "Hail, Sarajevo",
       "release_year": 1993,
       "watch_date": "2026-04-16",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/hail-sarajevo/",
       "slug": "hail-sarajevo"
@@ -3903,7 +3903,7 @@
       "title": "Tampopo",
       "release_year": 1985,
       "watch_date": "2026-02-28",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/tampopo/",
       "slug": "tampopo"
@@ -4326,7 +4326,7 @@
       "title": "The Moment",
       "release_year": 2026,
       "watch_date": "2026-01-30",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-moment-2026/",
       "slug": "the-moment-2026"
@@ -4533,7 +4533,7 @@
       "title": "Click",
       "release_year": 2006,
       "watch_date": "2026-01-12",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/click/",
       "slug": "click"
@@ -4747,5 +4747,6 @@
     "diary_entries": 500
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:58:51Z"
+  "generated_at": "2026-12-04T11:58:51Z",
+  "needs_rescrape": true
 }

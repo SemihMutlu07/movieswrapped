@@ -20,56 +20,19 @@
     "unique_films": 4,
     "rewatch_known": true,
     "rewatch_count": 0,
-    "rated_count": 4,
-    "average_rating": 0.0,
+    "rated_count": 0,
+    "average_rating": null,
     "busiest_month": "2026-04",
     "first_watch": "2026-04-13",
     "last_watch": "2026-04-19",
-    "top_rated": [
-      {
-        "title": "Carol",
-        "release_year": 2015,
-        "rating": 0.0,
-        "watch_date": "2026-04-19",
-        "film_url": "https://letterboxd.com/film/carol-2015/",
-        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/8/2/1/4/2/182142-carol-0-230-0-345-crop.jpg?v=41ac88b68e",
-        "poster_source": "letterboxd"
-      },
-      {
-        "title": "Project Hail Mary",
-        "release_year": 2026,
-        "rating": 0.0,
-        "watch_date": "2026-04-18",
-        "film_url": "https://letterboxd.com/film/project-hail-mary/",
-        "poster_url": "https://a.ltrbxd.com/resized/film-poster/6/1/1/2/8/8/611288-project-hail-mary-0-230-0-345-crop.jpg?v=ac31b6ec03",
-        "poster_source": "letterboxd"
-      },
-      {
-        "title": "Sinners",
-        "release_year": 2025,
-        "rating": 0.0,
-        "watch_date": "2026-04-13",
-        "film_url": "https://letterboxd.com/film/sinners-2025/",
-        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/1/6/6/0/0/1116600-sinners-2025-0-230-0-345-crop.jpg?v=5996b7d555",
-        "poster_source": "letterboxd"
-      },
-      {
-        "title": "We Live in Time",
-        "release_year": 2024,
-        "rating": 0.0,
-        "watch_date": "2026-04-19",
-        "film_url": "https://letterboxd.com/film/we-live-in-time/",
-        "poster_url": "https://a.ltrbxd.com/resized/film-poster/9/9/1/7/8/6/991786-we-live-in-time-0-230-0-345-crop.jpg?v=14245ba118",
-        "poster_source": "letterboxd"
-      }
-    ]
+    "top_rated": []
   },
   "entries": [
     {
       "title": "We Live in Time",
       "release_year": 2024,
       "watch_date": "2026-04-19",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/we-live-in-time/",
       "slug": "we-live-in-time"
@@ -78,7 +41,7 @@
       "title": "Carol",
       "release_year": 2015,
       "watch_date": "2026-04-19",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/carol-2015/",
       "slug": "carol-2015"
@@ -87,7 +50,7 @@
       "title": "Project Hail Mary",
       "release_year": 2026,
       "watch_date": "2026-04-18",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/project-hail-mary/",
       "slug": "project-hail-mary"
@@ -96,7 +59,7 @@
       "title": "Sinners",
       "release_year": 2025,
       "watch_date": "2026-04-13",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/sinners-2025/",
       "slug": "sinners-2025"
@@ -121,5 +84,6 @@
     "diary_entries": 4
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:50:17Z"
+  "generated_at": "2026-12-04T11:50:17Z",
+  "needs_rescrape": false
 }

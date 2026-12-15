@@ -82,6 +82,37 @@ describe('YearWrapped', () => {
     expect(screen.queryByRole('link', { name: /upload a zip instead/i })).not.toBeInTheDocument();
   });
 
+  it('does not show a zero or missing rating as stars', async () => {
+    fetchYearWrapped.mockResolvedValue({
+      ok: true,
+      username: 'semihmutsuz',
+      year: 2026,
+      source: 'diary_html',
+      stored: true,
+      stats: {
+        entry_count: 3,
+        average_rating: 0,
+        busiest_month: '2026-01',
+        top_rated: [
+          { title: 'Unrated', rating: 0, watch_date: '2026-01-01', film_url: 'https://letterboxd.com/film/unrated/' },
+          { title: 'Blank', rating: null, watch_date: '2026-01-02', film_url: 'https://letterboxd.com/film/blank/' },
+          { title: 'Heat', rating: 4.5, watch_date: '2026-01-03', film_url: 'https://letterboxd.com/film/heat/' },
+        ],
+      },
+    });
+    render(
+      <I18nProvider locale="en">
+        <YearWrapped initialUsername="semihmutsuz" />
+      </I18nProvider>,
+    );
+    expect(await screen.findByText('Heat')).toBeInTheDocument();
+    expect(screen.getByText('4.5')).toBeInTheDocument();
+    expect(screen.getAllByText('—').length).toBeGreaterThanOrEqual(3);
+    expect(screen.queryByText('0')).not.toBeInTheDocument();
+    expect(screen.queryByText('0.0')).not.toBeInTheDocument();
+    expect(screen.queryByText(/★/)).not.toBeInTheDocument();
+  });
+
   it('shows an empty diary without inventing films', async () => {
     fetchYearWrapped.mockResolvedValue({
       ok: true,

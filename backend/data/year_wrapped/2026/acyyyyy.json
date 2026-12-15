@@ -20,65 +20,19 @@
     "unique_films": 45,
     "rewatch_known": true,
     "rewatch_count": 3,
-    "rated_count": 45,
-    "average_rating": 0.0,
+    "rated_count": 0,
+    "average_rating": null,
     "busiest_month": "2026-01",
     "first_watch": "2026-01-01",
     "last_watch": "2026-10-30",
-    "top_rated": [
-      {
-        "title": "A Clockwork Orange",
-        "release_year": 1971,
-        "rating": 0.0,
-        "watch_date": "2026-09-01",
-        "film_url": "https://letterboxd.com/film/a-clockwork-orange/",
-        "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1/8/6/7/51867-a-clockwork-orange-0-230-0-345-crop.jpg?v=d6d5407b50",
-        "poster_source": "letterboxd"
-      },
-      {
-        "title": "A Woman Under the Influence",
-        "release_year": 1974,
-        "rating": 0.0,
-        "watch_date": "2026-01-18",
-        "film_url": "https://letterboxd.com/film/a-woman-under-the-influence/",
-        "poster_url": "https://a.ltrbxd.com/resized/film-poster/3/2/5/0/2/32502-a-woman-under-the-influence-0-230-0-345-crop.jpg?v=b86a71d9ea",
-        "poster_source": "letterboxd"
-      },
-      {
-        "title": "Alone",
-        "release_year": 2008,
-        "rating": 0.0,
-        "watch_date": "2026-01-26",
-        "film_url": "https://letterboxd.com/film/alone-2008/",
-        "poster_url": "https://a.ltrbxd.com/resized/film-poster/3/4/0/5/5/34055-alone-2008-0-230-0-345-crop.jpg?v=f5e89587c6",
-        "poster_source": "letterboxd"
-      },
-      {
-        "title": "American Psycho",
-        "release_year": 2000,
-        "rating": 0.0,
-        "watch_date": "2026-05-27",
-        "film_url": "https://letterboxd.com/film/american-psycho/",
-        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/5b/u9/av/il/ecoY7zJL6Ub3URP1oPhPfGflEjV-0-230-0-345-crop.jpg?v=8126850315",
-        "poster_source": "letterboxd"
-      },
-      {
-        "title": "Angel's Egg",
-        "release_year": 1985,
-        "rating": 0.0,
-        "watch_date": "2026-10-14",
-        "film_url": "https://letterboxd.com/film/angels-egg/",
-        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/1/9/9/0/41990-angel-s-egg-0-230-0-345-crop.jpg?v=98f9bf2def",
-        "poster_source": "letterboxd"
-      }
-    ]
+    "top_rated": []
   },
   "entries": [
     {
       "title": "You Can See Everything",
       "release_year": 2026,
       "watch_date": "2026-10-30",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/you-can-see-everything/",
       "slug": "you-can-see-everything"
@@ -87,7 +41,7 @@
       "title": "Angel's Egg",
       "release_year": 1985,
       "watch_date": "2026-10-14",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/angels-egg/",
       "slug": "angels-egg"
@@ -96,7 +50,7 @@
       "title": "Iron Boy",
       "release_year": 2026,
       "watch_date": "2026-10-12",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/iron-boy/",
       "slug": "iron-boy"
@@ -105,7 +59,7 @@
       "title": "I Want Your Sex",
       "release_year": 2026,
       "watch_date": "2026-10-09",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/i-want-your-sex/",
       "slug": "i-want-your-sex"
@@ -114,7 +68,7 @@
       "title": "Ghost in the Shell",
       "release_year": 1995,
       "watch_date": "2026-10-08",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/ghost-in-the-shell/",
       "slug": "ghost-in-the-shell"
@@ -123,7 +77,7 @@
       "title": "Neon Genesis Evangelion: The End of Evangelion",
       "release_year": 1997,
       "watch_date": "2026-09-18",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/neon-genesis-evangelion-the-end-of-evangelion/",
       "slug": "neon-genesis-evangelion-the-end-of-evangelion"
@@ -132,7 +86,7 @@
       "title": "Neon Genesis Evangelion",
       "release_year": 1995,
       "watch_date": "2026-09-18",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/neon-genesis-evangelion/",
       "slug": "neon-genesis-evangelion"
@@ -141,7 +95,7 @@
       "title": "Mysterious Skin",
       "release_year": 2004,
       "watch_date": "2026-09-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/mysterious-skin/",
       "slug": "mysterious-skin"
@@ -150,7 +104,7 @@
       "title": "In the Mood for Love",
       "release_year": 2000,
       "watch_date": "2026-09-03",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/in-the-mood-for-love/",
       "slug": "in-the-mood-for-love"
@@ -159,7 +113,7 @@
       "title": "A Clockwork Orange",
       "release_year": 1971,
       "watch_date": "2026-09-01",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/a-clockwork-orange/",
       "slug": "a-clockwork-orange"
@@ -168,7 +122,7 @@
       "title": "The Odyssey",
       "release_year": 2026,
       "watch_date": "2026-08-01",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
       "slug": "the-odyssey-2026"
@@ -177,7 +131,7 @@
       "title": "Toy Story 5",
       "release_year": 2026,
       "watch_date": "2026-07-18",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/toy-story-5/",
       "slug": "toy-story-5"
@@ -186,7 +140,7 @@
       "title": "Punch-Drunk Love",
       "release_year": 2002,
       "watch_date": "2026-07-09",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/punch-drunk-love/",
       "slug": "punch-drunk-love"
@@ -195,7 +149,7 @@
       "title": "Deniz Göktaş: Ölü Deniz",
       "release_year": 2026,
       "watch_date": "2026-06-26",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/deniz-goktas-olu-deniz/",
       "slug": "deniz-goktas-olu-deniz"
@@ -204,7 +158,7 @@
       "title": "Obsession",
       "release_year": 2025,
       "watch_date": "2026-06-20",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/obsession-2025/",
       "slug": "obsession-2025"
@@ -213,7 +167,7 @@
       "title": "Backrooms",
       "release_year": 2026,
       "watch_date": "2026-06-13",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/backrooms-2026/",
       "slug": "backrooms-2026"
@@ -222,7 +176,7 @@
       "title": "American Psycho",
       "release_year": 2000,
       "watch_date": "2026-05-27",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/american-psycho/",
       "slug": "american-psycho"
@@ -231,7 +185,7 @@
       "title": "The Devil Wears Prada",
       "release_year": 2006,
       "watch_date": "2026-05-07",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-devil-wears-prada/",
       "slug": "the-devil-wears-prada"
@@ -240,7 +194,7 @@
       "title": "Bleach the Movie: Memories of Nobody",
       "release_year": 2006,
       "watch_date": "2026-05-05",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/bleach-the-movie-memories-of-nobody/",
       "slug": "bleach-the-movie-memories-of-nobody"
@@ -249,7 +203,7 @@
       "title": "Sick of Myself",
       "release_year": 2022,
       "watch_date": "2026-04-19",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/sick-of-myself/",
       "slug": "sick-of-myself"
@@ -258,7 +212,7 @@
       "title": "Nirvanna the Band the Show the Movie",
       "release_year": 2025,
       "watch_date": "2026-04-13",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/nirvanna-the-band-the-show-the-movie/",
       "slug": "nirvanna-the-band-the-show-the-movie"
@@ -267,7 +221,7 @@
       "title": "The Adults",
       "release_year": 2023,
       "watch_date": "2026-04-12",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-adults/",
       "slug": "the-adults"
@@ -276,7 +230,7 @@
       "title": "Esirgenenler",
       "release_year": 2026,
       "watch_date": "2026-04-11",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/esirgenenler/",
       "slug": "esirgenenler"
@@ -285,7 +239,7 @@
       "title": "The Drama",
       "release_year": 2026,
       "watch_date": "2026-04-09",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-drama/",
       "slug": "the-drama"
@@ -294,7 +248,7 @@
       "title": "Project Hail Mary",
       "release_year": 2026,
       "watch_date": "2026-04-09",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/project-hail-mary/",
       "slug": "project-hail-mary"
@@ -303,7 +257,7 @@
       "title": "The Fly",
       "release_year": 1986,
       "watch_date": "2026-04-08",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-fly-1986/",
       "slug": "the-fly-1986"
@@ -312,7 +266,7 @@
       "title": "Sirāt",
       "release_year": 2025,
       "watch_date": "2026-04-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/sirat-2025/",
       "slug": "sirat-2025"
@@ -321,7 +275,7 @@
       "title": "The Whale",
       "release_year": 2022,
       "watch_date": "2026-03-13",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-whale-2022/",
       "slug": "the-whale-2022"
@@ -330,7 +284,7 @@
       "title": "Hamnet",
       "release_year": 2025,
       "watch_date": "2026-02-07",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/hamnet/",
       "slug": "hamnet"
@@ -339,7 +293,7 @@
       "title": "Ticket",
       "release_year": 2026,
       "watch_date": "2026-02-05",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/ticket-2026/",
       "slug": "ticket-2026"
@@ -348,7 +302,7 @@
       "title": "Caught Stealing",
       "release_year": 2025,
       "watch_date": "2026-02-04",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/caught-stealing/",
       "slug": "caught-stealing"
@@ -357,7 +311,7 @@
       "title": "Destiny",
       "release_year": 2006,
       "watch_date": "2026-02-03",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/destiny-2006/",
       "slug": "destiny-2006"
@@ -366,7 +320,7 @@
       "title": "Innocence",
       "release_year": 1997,
       "watch_date": "2026-02-03",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/innocence-1997/",
       "slug": "innocence-1997"
@@ -375,7 +329,7 @@
       "title": "Eyes Wide Shut",
       "release_year": 1999,
       "watch_date": "2026-02-02",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/eyes-wide-shut/",
       "slug": "eyes-wide-shut"
@@ -384,7 +338,7 @@
       "title": "Sinners",
       "release_year": 2025,
       "watch_date": "2026-02-02",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/sinners-2025/",
       "slug": "sinners-2025"
@@ -393,7 +347,7 @@
       "title": "Alone",
       "release_year": 2008,
       "watch_date": "2026-01-26",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/alone-2008/",
       "slug": "alone-2008"
@@ -402,7 +356,7 @@
       "title": "My Father and My Son",
       "release_year": 2005,
       "watch_date": "2026-01-25",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/my-father-and-my-son/",
       "slug": "my-father-and-my-son"
@@ -411,7 +365,7 @@
       "title": "A Woman Under the Influence",
       "release_year": 1974,
       "watch_date": "2026-01-18",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/a-woman-under-the-influence/",
       "slug": "a-woman-under-the-influence"
@@ -420,7 +374,7 @@
       "title": "Mad Max: Fury Road",
       "release_year": 2015,
       "watch_date": "2026-01-13",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/mad-max-fury-road/",
       "slug": "mad-max-fury-road"
@@ -429,7 +383,7 @@
       "title": "It's Never Over, Jeff Buckley",
       "release_year": 2025,
       "watch_date": "2026-01-12",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/its-never-over-jeff-buckley/",
       "slug": "its-never-over-jeff-buckley"
@@ -438,7 +392,7 @@
       "title": "Sound of Metal",
       "release_year": 2019,
       "watch_date": "2026-01-11",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/sound-of-metal/",
       "slug": "sound-of-metal"
@@ -447,7 +401,7 @@
       "title": "The Godfather Part II",
       "release_year": 1974,
       "watch_date": "2026-01-10",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-godfather-part-ii/",
       "slug": "the-godfather-part-ii"
@@ -456,7 +410,7 @@
       "title": "The Perks of Being a Wallflower",
       "release_year": 2012,
       "watch_date": "2026-01-08",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-perks-of-being-a-wallflower/",
       "slug": "the-perks-of-being-a-wallflower"
@@ -465,7 +419,7 @@
       "title": "Detachment",
       "release_year": 2011,
       "watch_date": "2026-01-08",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/detachment/",
       "slug": "detachment"
@@ -474,7 +428,7 @@
       "title": "Blue Velvet",
       "release_year": 1986,
       "watch_date": "2026-01-01",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/blue-velvet/",
       "slug": "blue-velvet"
@@ -499,5 +453,6 @@
     "diary_entries": 45
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:58:15Z"
+  "generated_at": "2026-12-04T11:58:15Z",
+  "needs_rescrape": false
 }

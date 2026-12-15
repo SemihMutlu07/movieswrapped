@@ -50,6 +50,13 @@ def servable_payload(payload: Any) -> bool:
 
 
 def payload_is_good(payload: Any, status: Optional[str] = None) -> bool:
+    """A diary we store. A needs_rescrape flag on a full diary is still that diary.
+
+    The flag means some star values may be doubled. It is not a failed scrape,
+    so the entries, including rating null, are the payload to keep.
+    """
+    if isinstance(payload, dict) and payload.get("needs_rescrape") is True and servable_payload(payload):
+        return True
     if (status or "") in UNTRUSTWORTHY:
         return False
     return servable_payload(payload)
@@ -127,6 +134,9 @@ def apply_wrap_result(previous: Optional[dict[str, Any]], attempt: dict[str, Any
         entry_count=int(attempt.get("entry_count") or 0),
     )
     if status == "empty" and not keep:
+        last_error = None
+    if isinstance(payload, dict) and payload.get("needs_rescrape") is True and servable_payload(payload):
+        status = "needs_rescrape"
         last_error = None
     username = str(attempt.get("username") or previous.get("username") or "")
     year = attempt.get("year") if attempt.get("year") is not None else previous.get("year")

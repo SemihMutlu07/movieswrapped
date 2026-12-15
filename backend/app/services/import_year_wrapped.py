@@ -92,6 +92,7 @@ def plan_import(directory: Path, year: int) -> dict[str, Any]:
     """Count JSON files. Does not open a database connection."""
     good = 0
     empty = 0
+    needs_rescrape = 0
     skipped: list[str] = []
     attempts: list[dict[str, Any]] = []
     films: dict[str, dict[str, Any]] = {}
@@ -113,10 +114,16 @@ def plan_import(directory: Path, year: int) -> dict[str, Any]:
             skipped.append(path.name)
             continue
         entries = payload.get("entries") if isinstance(payload.get("entries"), list) else []
-        detail = "ok" if entries else "empty_year"
-        if entries:
+        flagged = payload.get("needs_rescrape") is True and len(entries) > 0
+        if flagged:
+            detail = "needs_rescrape"
+            needs_rescrape += 1
+            good += 1
+        elif entries:
+            detail = "ok"
             good += 1
         else:
+            detail = "empty_year"
             empty += 1
         attempt = {
             "username": username,
@@ -138,6 +145,7 @@ def plan_import(directory: Path, year: int) -> dict[str, Any]:
         "files": len(paths),
         "good": good,
         "empty": empty,
+        "needs_rescrape": needs_rescrape,
         "skipped": skipped,
         "films": len(films),
         "attempts": attempts,
@@ -152,6 +160,7 @@ def format_plan(plan: dict[str, Any], *, commit: bool) -> str:
         f"files {plan['files']}",
         f"good {plan['good']}",
         f"empty {plan['empty']}",
+        f"needs_rescrape {plan.get('needs_rescrape', 0)}",
         f"skipped {len(plan['skipped'])}",
         f"films {plan['films']}",
     ]
@@ -175,7 +184,10 @@ def rows_for_commit(
         # It still must not replace a payload that already has entries.
         if servable_payload(attempt.get("payload")):
             attempt = dict(attempt)
-            attempt["detail_status"] = "ok"
+            # A flagged file is the diary to store. rating null stays null.
+            # Status needs_rescrape is the flag, not a reason to drop the payload.
+            flagged = attempt["payload"].get("needs_rescrape") is True
+            attempt["detail_status"] = "needs_rescrape" if flagged else "ok"
         else:
             attempt = dict(attempt)
             attempt["detail_status"] = "empty_year"

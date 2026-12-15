@@ -137,6 +137,44 @@ def test_last_good_payload_survives_any_later_attempt(attempts):
         assert stored["last_error"]
 
 
+def test_flagged_diary_keeps_null_rating_and_needs_rescrape_status():
+    flagged = {
+        "username": "ada",
+        "year": 2026,
+        "detail_status": "needs_rescrape",
+        "payload": {
+            "ok": True,
+            "needs_rescrape": True,
+            "source": "diary_html",
+            "entries": [
+                {"title": "Heat", "slug": "heat", "rating": None},
+                {"title": "Fargo", "slug": "fargo", "rating": 4.0},
+            ],
+        },
+        "stats": {"entry_count": 2, "rated_count": 1, "average_rating": 4.0},
+        "entry_count": 2,
+        "source": "diary_html",
+        "last_error": None,
+    }
+    stored = apply_wrap_result(None, flagged)
+    assert stored["status"] == "needs_rescrape"
+    assert stored["last_error"] is None
+    assert [row["rating"] for row in stored["payload"]["entries"]] == [None, 4.0]
+    assert stored["payload"]["needs_rescrape"] is True
+    failed = {
+        "username": "ada",
+        "year": 2026,
+        "detail_status": "scrape_blocked",
+        "payload": None,
+        "entry_count": 0,
+        "reason": "challenged",
+        "last_error": "challenged",
+    }
+    kept = apply_wrap_result(stored, failed)
+    assert [row["rating"] for row in kept["payload"]["entries"]] == [None, 4.0]
+    assert kept["status"] == "needs_rescrape"
+
+
 def test_failed_attempt_keeps_entries_and_records_the_error():
     good = {
         "username": "ada",
@@ -290,6 +328,7 @@ def test_import_dry_run_counts_and_does_not_rewrite_ratings(tmp_path, capsys):
     printed = capsys.readouterr().out
     assert "good 1" in printed
     assert "empty 1" in printed
+    assert "needs_rescrape 0" in printed
     assert "skipped 1" in printed
     assert "dry-run: nothing written" in printed
 

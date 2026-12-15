@@ -32,8 +32,8 @@
     "unique_films": 113,
     "rewatch_known": true,
     "rewatch_count": 43,
-    "rated_count": 116,
-    "average_rating": 3.86,
+    "rated_count": 105,
+    "average_rating": 4.26,
     "busiest_month": "2026-05",
     "first_watch": "2026-01-01",
     "last_watch": "2026-11-26",
@@ -261,7 +261,7 @@
       "title": "Spider-Man: No Way Home",
       "release_year": 2021,
       "watch_date": "2026-08-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/spider-man-no-way-home/",
       "slug": "spider-man-no-way-home"
@@ -279,7 +279,7 @@
       "title": "Spider-Man: Far From Home",
       "release_year": 2019,
       "watch_date": "2026-08-04",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/spider-man-far-from-home/",
       "slug": "spider-man-far-from-home"
@@ -288,7 +288,7 @@
       "title": "Spider-Man: Homecoming",
       "release_year": 2017,
       "watch_date": "2026-08-03",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/spider-man-homecoming/",
       "slug": "spider-man-homecoming"
@@ -495,7 +495,7 @@
       "title": "Rocky IV",
       "release_year": 1985,
       "watch_date": "2026-06-20",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/rocky-iv/",
       "slug": "rocky-iv"
@@ -522,7 +522,7 @@
       "title": "Trickster",
       "release_year": 1981,
       "watch_date": "2026-05-27",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/trickster/",
       "slug": "trickster"
@@ -576,7 +576,7 @@
       "title": "A CNN & Variety Town Hall Event: Timothée Chalamet and Matthew McConaughey",
       "release_year": 2026,
       "watch_date": "2026-05-14",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/a-cnn-variety-town-hall-event-timothee-chalamet/",
       "slug": "a-cnn-variety-town-hall-event-timothee-chalamet"
@@ -729,7 +729,7 @@
       "title": "Freddy Frogface",
       "release_year": 2011,
       "watch_date": "2026-04-29",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/freddy-frogface/",
       "slug": "freddy-frogface"
@@ -756,7 +756,7 @@
       "title": "G.O.R.A.",
       "release_year": 2004,
       "watch_date": "2026-04-24",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/gora/",
       "slug": "gora"
@@ -783,7 +783,7 @@
       "title": "Saving Private Ryan",
       "release_year": 1998,
       "watch_date": "2026-04-21",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/saving-private-ryan/",
       "slug": "saving-private-ryan"
@@ -1098,7 +1098,7 @@
       "title": "Atla Gel Şaban",
       "release_year": 1984,
       "watch_date": "2026-01-05",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/atla-gel-saban/",
       "slug": "atla-gel-saban"
@@ -1125,7 +1125,7 @@
       "title": "Stranger Things 5: The Finale",
       "release_year": 2025,
       "watch_date": "2026-01-01",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/stranger-things-5-the-finale/",
       "slug": "stranger-things-5-the-finale"
@@ -1172,5 +1172,6 @@
     "diary_entries": 116
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:50:35Z"
+  "generated_at": "2026-12-04T11:50:35Z",
+  "needs_rescrape": true
 }

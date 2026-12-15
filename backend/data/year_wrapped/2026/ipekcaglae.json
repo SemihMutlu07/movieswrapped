@@ -20,8 +20,8 @@
     "unique_films": 46,
     "rewatch_known": true,
     "rewatch_count": 2,
-    "rated_count": 47,
-    "average_rating": 3.2,
+    "rated_count": 40,
+    "average_rating": 3.76,
     "busiest_month": "2026-07",
     "first_watch": "2026-01-10",
     "last_watch": "2026-12-03",
@@ -438,7 +438,7 @@
       "title": "Kramer vs. Kramer",
       "release_year": 1979,
       "watch_date": "2026-01-26",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/kramer-vs-kramer/",
       "slug": "kramer-vs-kramer"
@@ -447,7 +447,7 @@
       "title": "D.I.S.C.O.",
       "release_year": 2026,
       "watch_date": "2026-01-25",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/disco-2026/",
       "slug": "disco-2026"
@@ -456,7 +456,7 @@
       "title": "Hunting Season",
       "release_year": 2010,
       "watch_date": "2026-01-19",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/hunting-season/",
       "slug": "hunting-season"
@@ -465,7 +465,7 @@
       "title": "Sinners",
       "release_year": 2025,
       "watch_date": "2026-01-15",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/sinners-2025/",
       "slug": "sinners-2025"
@@ -474,7 +474,7 @@
       "title": "Weapons",
       "release_year": 2025,
       "watch_date": "2026-01-15",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/weapons-2025/",
       "slug": "weapons-2025"
@@ -483,7 +483,7 @@
       "title": "Eyes Wide Shut",
       "release_year": 1999,
       "watch_date": "2026-01-14",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/eyes-wide-shut/",
       "slug": "eyes-wide-shut"
@@ -492,7 +492,7 @@
       "title": "D.I.S.C.O.",
       "release_year": 2026,
       "watch_date": "2026-01-10",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/disco-2026/",
       "slug": "disco-2026"
@@ -517,5 +517,6 @@
     "diary_entries": 47
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:56:49Z"
+  "generated_at": "2026-12-04T11:56:49Z",
+  "needs_rescrape": true
 }

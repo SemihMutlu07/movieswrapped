@@ -20,8 +20,8 @@
     "unique_films": 49,
     "rewatch_known": true,
     "rewatch_count": 3,
-    "rated_count": 49,
-    "average_rating": 3.61,
+    "rated_count": 45,
+    "average_rating": 3.93,
     "busiest_month": "2026-02",
     "first_watch": "2026-02-01",
     "last_watch": "2026-11-14",
@@ -276,7 +276,7 @@
       "title": "Cunk on Life",
       "release_year": 2024,
       "watch_date": "2026-04-18",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/cunk-on-life/",
       "slug": "cunk-on-life"
@@ -321,7 +321,7 @@
       "title": "Lake Mungo",
       "release_year": 2008,
       "watch_date": "2026-03-17",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/lake-mungo/",
       "slug": "lake-mungo"
@@ -393,7 +393,7 @@
       "title": "Hereditary",
       "release_year": 2018,
       "watch_date": "2026-03-01",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/hereditary/",
       "slug": "hereditary"
@@ -501,7 +501,7 @@
       "title": "Polaroid",
       "release_year": 2019,
       "watch_date": "2026-02-04",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/polaroid-2019/",
       "slug": "polaroid-2019"
@@ -535,5 +535,6 @@
     "diary_entries": 49
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:51:25Z"
+  "generated_at": "2026-12-04T11:51:25Z",
+  "needs_rescrape": true
 }

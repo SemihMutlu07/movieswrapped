@@ -32,8 +32,8 @@
     "unique_films": 114,
     "rewatch_known": true,
     "rewatch_count": 8,
-    "rated_count": 115,
-    "average_rating": 2.6,
+    "rated_count": 80,
+    "average_rating": 3.74,
     "busiest_month": "2026-06",
     "first_watch": "2026-01-01",
     "last_watch": "2026-12-01",
@@ -90,7 +90,7 @@
       "title": "The Consequences of Feminism",
       "release_year": 1906,
       "watch_date": "2026-12-01",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-consequences-of-feminism/",
       "slug": "the-consequences-of-feminism"
@@ -99,7 +99,7 @@
       "title": "Suburbs of Eden",
       "release_year": 1992,
       "watch_date": "2026-12-01",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/suburbs-of-eden/",
       "slug": "suburbs-of-eden"
@@ -108,7 +108,7 @@
       "title": "High School Musical",
       "release_year": 2006,
       "watch_date": "2026-11-30",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/high-school-musical/",
       "slug": "high-school-musical"
@@ -126,7 +126,7 @@
       "title": "Un Chien Andalou",
       "release_year": 1929,
       "watch_date": "2026-11-25",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/un-chien-andalou/",
       "slug": "un-chien-andalou"
@@ -216,7 +216,7 @@
       "title": "Fortune Tellers Inc.",
       "release_year": 2026,
       "watch_date": "2026-10-31",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/fortune-tellers-inc/",
       "slug": "fortune-tellers-inc"
@@ -261,7 +261,7 @@
       "title": "Lives of Performers",
       "release_year": 1972,
       "watch_date": "2026-10-17",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/lives-of-performers/",
       "slug": "lives-of-performers"
@@ -297,7 +297,7 @@
       "title": "White Chicks",
       "release_year": 2004,
       "watch_date": "2026-10-09",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/white-chicks/",
       "slug": "white-chicks"
@@ -540,7 +540,7 @@
       "title": "The Boss Baby",
       "release_year": 2017,
       "watch_date": "2026-07-26",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/the-boss-baby/",
       "slug": "the-boss-baby"
@@ -567,7 +567,7 @@
       "title": "Despicable Me 4",
       "release_year": 2024,
       "watch_date": "2026-07-26",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/despicable-me-4/",
       "slug": "despicable-me-4"
@@ -594,7 +594,7 @@
       "title": "The Barbie Diaries",
       "release_year": 2006,
       "watch_date": "2026-07-18",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/the-barbie-diaries/",
       "slug": "the-barbie-diaries"
@@ -603,7 +603,7 @@
       "title": "Rubber",
       "release_year": 2010,
       "watch_date": "2026-07-12",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/rubber/",
       "slug": "rubber"
@@ -684,7 +684,7 @@
       "title": "The Class of Chaos 3,5",
       "release_year": 2006,
       "watch_date": "2026-06-21",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-class-of-chaos-35/",
       "slug": "the-class-of-chaos-35"
@@ -729,7 +729,7 @@
       "title": "Zoolander",
       "release_year": 2001,
       "watch_date": "2026-06-09",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/zoolander/",
       "slug": "zoolander"
@@ -747,7 +747,7 @@
       "title": "Guess Who",
       "release_year": 2005,
       "watch_date": "2026-06-07",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/guess-who/",
       "slug": "guess-who"
@@ -756,7 +756,7 @@
       "title": "Celal and Ceren",
       "release_year": 2013,
       "watch_date": "2026-06-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/celal-and-ceren/",
       "slug": "celal-and-ceren"
@@ -765,7 +765,7 @@
       "title": "The Hangover Part III",
       "release_year": 2013,
       "watch_date": "2026-06-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-hangover-part-iii/",
       "slug": "the-hangover-part-iii"
@@ -783,7 +783,7 @@
       "title": "The Lego Movie 2: The Second Part",
       "release_year": 2019,
       "watch_date": "2026-06-02",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-lego-movie-2-the-second-part/",
       "slug": "the-lego-movie-2-the-second-part"
@@ -828,7 +828,7 @@
       "title": "Y Tu Mamá También",
       "release_year": 2001,
       "watch_date": "2026-05-12",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/y-tu-mama-tambien/",
       "slug": "y-tu-mama-tambien"
@@ -837,7 +837,7 @@
       "title": "Dreams",
       "release_year": 1990,
       "watch_date": "2026-05-05",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/dreams/",
       "slug": "dreams"
@@ -846,7 +846,7 @@
       "title": "Nosema",
       "release_year": 2021,
       "watch_date": "2026-05-03",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/nosema/",
       "slug": "nosema"
@@ -855,7 +855,7 @@
       "title": "Last Things",
       "release_year": 2023,
       "watch_date": "2026-05-03",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/last-things/",
       "slug": "last-things"
@@ -864,7 +864,7 @@
       "title": "The International",
       "release_year": 2006,
       "watch_date": "2026-04-27",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-international-2006/",
       "slug": "the-international-2006"
@@ -909,7 +909,7 @@
       "title": "The Lego Movie",
       "release_year": 2014,
       "watch_date": "2026-03-20",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/the-lego-movie/",
       "slug": "the-lego-movie"
@@ -936,7 +936,7 @@
       "title": "Mad Max: Fury Road",
       "release_year": 2015,
       "watch_date": "2026-03-14",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/mad-max-fury-road/",
       "slug": "mad-max-fury-road"
@@ -972,7 +972,7 @@
       "title": "Shrek",
       "release_year": 2001,
       "watch_date": "2026-03-07",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/shrek/",
       "slug": "shrek"
@@ -981,7 +981,7 @@
       "title": "Duvarlar-Mauern-Walls",
       "release_year": 2000,
       "watch_date": "2026-02-19",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/duvarlar-mauern-walls/",
       "slug": "duvarlar-mauern-walls"
@@ -990,7 +990,7 @@
       "title": "Redline",
       "release_year": 2009,
       "watch_date": "2026-02-17",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/redline/",
       "slug": "redline"
@@ -999,7 +999,7 @@
       "title": "A Charlie Brown Valentine",
       "release_year": 2002,
       "watch_date": "2026-02-15",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/a-charlie-brown-valentine/",
       "slug": "a-charlie-brown-valentine"
@@ -1008,7 +1008,7 @@
       "title": "And The Rest Will Follow",
       "release_year": 2025,
       "watch_date": "2026-02-12",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/and-the-rest-will-follow/",
       "slug": "and-the-rest-will-follow"
@@ -1035,7 +1035,7 @@
       "title": "Who is Mihri",
       "release_year": 2022,
       "watch_date": "2026-01-11",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/who-is-mihri/",
       "slug": "who-is-mihri"
@@ -1071,7 +1071,7 @@
       "title": "The Cat in the Hat",
       "release_year": 1971,
       "watch_date": "2026-01-08",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-cat-in-the-hat/",
       "slug": "the-cat-in-the-hat"
@@ -1080,7 +1080,7 @@
       "title": "Rudolph the Red-Nosed Reindeer",
       "release_year": 1964,
       "watch_date": "2026-01-01",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/rudolph-the-red-nosed-reindeer/",
       "slug": "rudolph-the-red-nosed-reindeer"
@@ -1089,7 +1089,7 @@
       "title": "Shaun the Sheep: The Flight Before Christmas",
       "release_year": 2021,
       "watch_date": "2026-01-01",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/shaun-the-sheep-the-flight-before-christmas/",
       "slug": "shaun-the-sheep-the-flight-before-christmas"
@@ -1098,7 +1098,7 @@
       "title": "A Charlie Brown Christmas",
       "release_year": 1965,
       "watch_date": "2026-01-01",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/a-charlie-brown-christmas/",
       "slug": "a-charlie-brown-christmas"
@@ -1107,7 +1107,7 @@
       "title": "How the Grinch Stole Christmas!",
       "release_year": 1966,
       "watch_date": "2026-01-01",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/how-the-grinch-stole-christmas/",
       "slug": "how-the-grinch-stole-christmas"
@@ -1163,5 +1163,6 @@
     "diary_entries": 115
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:50:28Z"
+  "generated_at": "2026-12-04T11:50:28Z",
+  "needs_rescrape": true
 }

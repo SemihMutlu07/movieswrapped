@@ -20,8 +20,8 @@
     "unique_films": 3,
     "rewatch_known": true,
     "rewatch_count": 2,
-    "rated_count": 3,
-    "average_rating": 2.67,
+    "rated_count": 2,
+    "average_rating": 4.0,
     "busiest_month": "2026-11",
     "first_watch": "2026-08-08",
     "last_watch": "2026-11-01",
@@ -43,15 +43,6 @@
         "film_url": "https://letterboxd.com/film/a-small-september-affair/",
         "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/8/0/3/7/5/180375-a-small-september-affair-0-230-0-345-crop.jpg?v=0d2593c2d8",
         "poster_source": "letterboxd"
-      },
-      {
-        "title": "Hilda Hurricane",
-        "release_year": 1998,
-        "rating": 0.0,
-        "watch_date": "2026-11-01",
-        "film_url": "https://letterboxd.com/film/hilda-hurricane/",
-        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/0/3/4/1/2/9/1034129-hilda-furacao-0-230-0-345-crop.jpg?v=e37f0f5ded",
-        "poster_source": "letterboxd"
       }
     ]
   },
@@ -60,7 +51,7 @@
       "title": "Hilda Hurricane",
       "release_year": 1998,
       "watch_date": "2026-11-01",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/hilda-hurricane/",
       "slug": "hilda-hurricane"
@@ -103,5 +94,6 @@
     "diary_entries": 3
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:57:38Z"
+  "generated_at": "2026-12-04T11:57:38Z",
+  "needs_rescrape": false
 }

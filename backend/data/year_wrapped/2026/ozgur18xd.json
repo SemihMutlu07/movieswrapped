@@ -26,8 +26,8 @@
     "unique_films": 82,
     "rewatch_known": true,
     "rewatch_count": 3,
-    "rated_count": 83,
-    "average_rating": 3.13,
+    "rated_count": 70,
+    "average_rating": 3.71,
     "busiest_month": "2026-01",
     "first_watch": "2026-01-03",
     "last_watch": "2026-11-28",
@@ -93,7 +93,7 @@
       "title": "The Hunger Games: Mockingjay – Part 2",
       "release_year": 2015,
       "watch_date": "2026-11-21",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-hunger-games-mockingjay-part-2/",
       "slug": "the-hunger-games-mockingjay-part-2"
@@ -147,7 +147,7 @@
       "title": "The Hunger Games: Catching Fire",
       "release_year": 2013,
       "watch_date": "2026-10-30",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-hunger-games-catching-fire/",
       "slug": "the-hunger-games-catching-fire"
@@ -156,7 +156,7 @@
       "title": "The Tenant",
       "release_year": 1976,
       "watch_date": "2026-10-29",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-tenant/",
       "slug": "the-tenant"
@@ -219,7 +219,7 @@
       "title": "Grave Encounters 2",
       "release_year": 2012,
       "watch_date": "2026-08-21",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/grave-encounters-2/",
       "slug": "grave-encounters-2"
@@ -228,7 +228,7 @@
       "title": "Whisper of the Heart",
       "release_year": 1995,
       "watch_date": "2026-08-21",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/whisper-of-the-heart/",
       "slug": "whisper-of-the-heart"
@@ -273,7 +273,7 @@
       "title": "Deniz Göktaş: Ölü Deniz",
       "release_year": 2026,
       "watch_date": "2026-07-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/deniz-goktas-olu-deniz/",
       "slug": "deniz-goktas-olu-deniz"
@@ -318,7 +318,7 @@
       "title": "Sight",
       "release_year": 2012,
       "watch_date": "2026-06-24",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/sight-2012/",
       "slug": "sight-2012"
@@ -381,7 +381,7 @@
       "title": "Perfect Days",
       "release_year": 2023,
       "watch_date": "2026-06-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/perfect-days-2023/",
       "slug": "perfect-days-2023"
@@ -435,7 +435,7 @@
       "title": "The Meg",
       "release_year": 2018,
       "watch_date": "2026-05-04",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-meg/",
       "slug": "the-meg"
@@ -444,7 +444,7 @@
       "title": "Twilight",
       "release_year": 2008,
       "watch_date": "2026-05-01",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/twilight-2008/",
       "slug": "twilight-2008"
@@ -642,7 +642,7 @@
       "title": "Possession",
       "release_year": 1981,
       "watch_date": "2026-01-29",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/possession/",
       "slug": "possession"
@@ -714,7 +714,7 @@
       "title": "Vanilla Sky",
       "release_year": 2001,
       "watch_date": "2026-01-17",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/vanilla-sky/",
       "slug": "vanilla-sky"
@@ -786,7 +786,7 @@
       "title": "The Coffee Table",
       "release_year": 2022,
       "watch_date": "2026-01-05",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-coffee-table/",
       "slug": "the-coffee-table"
@@ -858,5 +858,6 @@
     "diary_entries": 83
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:56:53Z"
+  "generated_at": "2026-12-04T11:56:53Z",
+  "needs_rescrape": true
 }

@@ -20,8 +20,8 @@
     "unique_films": 49,
     "rewatch_known": true,
     "rewatch_count": 1,
-    "rated_count": 49,
-    "average_rating": 3.86,
+    "rated_count": 48,
+    "average_rating": 3.94,
     "busiest_month": "2026-07",
     "first_watch": "2026-01-28",
     "last_watch": "2026-10-08",
@@ -402,7 +402,7 @@
       "title": "Unchosen",
       "release_year": 2026,
       "watch_date": "2026-05-04",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/unchosen-2026/",
       "slug": "unchosen-2026"
@@ -535,5 +535,6 @@
     "diary_entries": 49
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:49:21Z"
+  "generated_at": "2026-12-04T11:49:21Z",
+  "needs_rescrape": true
 }
