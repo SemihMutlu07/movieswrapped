@@ -134,6 +134,18 @@ function WideCard({
   )
 }
 
+function posterFilms(story: YearStory, limit: number) {
+  const seen = new Set<string>()
+  const unique: StoryFilm[] = []
+  for (const film of story.films) {
+    if (!filmHasPoster(film) || seen.has(film.slug)) continue
+    seen.add(film.slug)
+    unique.push(film)
+  }
+  if (unique.length === 0) return []
+  return Array.from({ length: limit }, (_, index) => unique[index % unique.length])
+}
+
 function FilmMeta({ film, dateStyle, repeat, locale }: { film: StoryFilm, dateStyle: 'upper' | 'full' | 'short', repeat: string, locale: 'en' | 'tr' }) {
   return (
     <>
@@ -227,11 +239,17 @@ export function StoryCard({
           <p className="slab-copy">{L.introEmpty}</p>
         )}
         <p className="slab-kicker">@{story.username} · {L.tap}</p>
+        <div className="slab-collage" aria-hidden="true">
+          {posterFilms(story, 8).map((film, index) => <Shot key={`${film.slug}-c${index}`} film={film} mode={mode} />)}
+        </div>
       </>
     )
   } else if (card === '02-toplam') {
     body = (
       <>
+        <div className="slab-wall" aria-hidden="true">
+          {posterFilms(story, 12).map((film, index) => <Shot key={`${film.slug}-w${index}`} film={film} mode={mode} />)}
+        </div>
         <div className="slab-lead">
           <p className="slab-huge"><CountUp value={stats.uniqueFilms} play={motionOn} /></p>
           <h2 className="slab-h1">{L.films(stats.uniqueFilms)}</h2>
@@ -506,8 +524,8 @@ export function StoryCard({
     body = (
       <>
         <div className="slab-wall" aria-hidden="true">
-          {story.films.filter((film) => filmHasPoster(film)).slice(0, 9).map((film) => (
-            <Shot key={`${film.slug}-${film.date}`} film={film} mode={mode} />
+          {posterFilms(story, 9).map((film, index) => (
+            <Shot key={`${film.slug}-k${index}`} film={film} mode={mode} />
           ))}
         </div>
         <p className="slab-kicker">{L.club}</p>

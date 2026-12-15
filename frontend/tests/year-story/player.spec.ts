@@ -86,6 +86,58 @@ for (const viewport of [
         const clear = await textIsUncovered(page)
         expect(clear.ok, `${beat} ${JSON.stringify(clear)}`).toBe(true)
       }
+      if (beat !== 'share') {
+        const gap = await page.evaluate(() => {
+          const card = document.querySelector('.year-player-stage .slab-card')
+          if (!(card instanceof HTMLElement)) return null
+          const box = card.getBoundingClientRect()
+          const top = box.top + 64
+          const bottom = box.bottom - 56
+          const spans: [number, number][] = []
+          card.querySelectorAll('.slab-poster, .slab-h1, .slab-huge, .slab-kicker, .slab-copy, .slab-row3, .slab-chart, .slab-meter, .slab-username, .slab-suffix, .slab-lead').forEach((node) => {
+            if (!(node instanceof HTMLElement)) return
+            const rect = node.getBoundingClientRect()
+            if (rect.height < 2 || rect.width < 2 || rect.bottom < top || rect.top > bottom) return
+            spans.push([Math.max(rect.top, top), Math.min(rect.bottom, bottom)])
+          })
+          spans.sort((a, b) => a[0] - b[0])
+          const merged: [number, number][] = []
+          for (const span of spans) {
+            const last = merged[merged.length - 1]
+            if (!last || span[0] > last[1] + 4) merged.push([span[0], span[1]])
+            else last[1] = Math.max(last[1], span[1])
+          }
+          let cursor = top
+          let max = 0
+          for (const [start, end] of merged) {
+            max = Math.max(max, start - cursor)
+            cursor = Math.max(cursor, end)
+          }
+          max = Math.max(max, bottom - cursor)
+          const height = bottom - top
+          return { max, height, ratio: height > 0 ? max / height : 0 }
+        })
+        expect(gap && gap.ratio < 0.3, `${beat} gap ${JSON.stringify(gap)}`).toBeTruthy()
+        if (beat === '13-seri' || beat === '16-tekrar') {
+          const posters = await page.evaluate((card) => {
+            const root = document.querySelector('.year-player-stage .slab-card')
+            const selector = card === '16-tekrar' ? '.slab-mini .slab-poster' : '.slab-strip .slab-poster'
+            return [...(root?.querySelectorAll(selector) ?? [])].map((node) => {
+              const rect = node.getBoundingClientRect()
+              return { w: rect.width, h: rect.height }
+            })
+          }, beat)
+          for (const poster of posters) {
+            const ratio = poster.w > 0 ? poster.h / poster.w : 0
+            expect(ratio, `${beat} poster ${poster.w}x${poster.h}`).toBeGreaterThan(1.45)
+            expect(ratio).toBeLessThan(1.55)
+            if (beat === '16-tekrar') {
+              expect(poster.h).toBeGreaterThanOrEqual(120)
+              expect(poster.w).toBeGreaterThanOrEqual(80)
+            }
+          }
+        }
+      }
       await shot(page, `${viewport.name}/card-${beat}`)
       if (beat === 'share') break
       await page.keyboard.press('ArrowRight')
