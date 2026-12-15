@@ -32,8 +32,8 @@
     "unique_films": 104,
     "rewatch_known": true,
     "rewatch_count": 13,
-    "rated_count": 109,
-    "average_rating": 3.65,
+    "rated_count": 106,
+    "average_rating": 3.75,
     "busiest_month": "2026-01",
     "first_watch": "2026-01-02",
     "last_watch": "2026-11-30",
@@ -180,7 +180,7 @@
       "title": "Waltz with Bashir",
       "release_year": 2008,
       "watch_date": "2026-09-23",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/waltz-with-bashir/",
       "slug": "waltz-with-bashir"
@@ -450,7 +450,7 @@
       "title": "Meshes of the Afternoon",
       "release_year": 1943,
       "watch_date": "2026-07-02",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/meshes-of-the-afternoon/",
       "slug": "meshes-of-the-afternoon"
@@ -459,7 +459,7 @@
       "title": "Tokyo Story",
       "release_year": 1953,
       "watch_date": "2026-07-02",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/tokyo-story/",
       "slug": "tokyo-story"
@@ -1109,5 +1109,6 @@
     "diary_entries": 109
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:52:50Z"
+  "generated_at": "2026-12-04T11:52:50Z",
+  "needs_rescrape": true
 }

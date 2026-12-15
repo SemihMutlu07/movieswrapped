@@ -20,8 +20,8 @@
     "unique_films": 49,
     "rewatch_known": true,
     "rewatch_count": 3,
-    "rated_count": 49,
-    "average_rating": 2.99,
+    "rated_count": 38,
+    "average_rating": 3.86,
     "busiest_month": "2026-04",
     "first_watch": "2026-04-07",
     "last_watch": "2026-11-26",
@@ -357,7 +357,7 @@
       "title": "There Will Be No Leave Today",
       "release_year": 1959,
       "watch_date": "2026-05-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/there-will-be-no-leave-today/",
       "slug": "there-will-be-no-leave-today"
@@ -366,7 +366,7 @@
       "title": "The Steamroller and the Violin",
       "release_year": 1961,
       "watch_date": "2026-05-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-steamroller-and-the-violin/",
       "slug": "the-steamroller-and-the-violin"
@@ -375,7 +375,7 @@
       "title": "La Jetée",
       "release_year": 1962,
       "watch_date": "2026-05-01",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/la-jetee/",
       "slug": "la-jetee"
@@ -402,7 +402,7 @@
       "title": "Life in a Fishbowl",
       "release_year": 2014,
       "watch_date": "2026-04-27",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/life-in-a-fishbowl/",
       "slug": "life-in-a-fishbowl"
@@ -411,7 +411,7 @@
       "title": "Guest of Honour",
       "release_year": 2019,
       "watch_date": "2026-04-26",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/guest-of-honour/",
       "slug": "guest-of-honour"
@@ -420,7 +420,7 @@
       "title": "The Teachers' Lounge",
       "release_year": 2023,
       "watch_date": "2026-04-25",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-teachers-lounge-2023/",
       "slug": "the-teachers-lounge-2023"
@@ -429,7 +429,7 @@
       "title": "Secret Sunshine",
       "release_year": 2007,
       "watch_date": "2026-04-23",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/secret-sunshine/",
       "slug": "secret-sunshine"
@@ -438,7 +438,7 @@
       "title": "The Piano Accident",
       "release_year": 2025,
       "watch_date": "2026-04-15",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-piano-accident/",
       "slug": "the-piano-accident"
@@ -447,7 +447,7 @@
       "title": "Sound of Falling",
       "release_year": 2025,
       "watch_date": "2026-04-11",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/sound-of-falling/",
       "slug": "sound-of-falling"
@@ -474,7 +474,7 @@
       "title": "The Dante Quartet",
       "release_year": 1987,
       "watch_date": "2026-04-10",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-dante-quartet/",
       "slug": "the-dante-quartet"
@@ -510,7 +510,7 @@
       "title": "Pieta",
       "release_year": 1999,
       "watch_date": "2026-04-07",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/pieta-1999/",
       "slug": "pieta-1999"
@@ -535,5 +535,6 @@
     "diary_entries": 49
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:51:17Z"
+  "generated_at": "2026-12-04T11:51:17Z",
+  "needs_rescrape": true
 }

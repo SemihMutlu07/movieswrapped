@@ -26,8 +26,8 @@
     "unique_films": 52,
     "rewatch_known": true,
     "rewatch_count": 2,
-    "rated_count": 52,
-    "average_rating": 3.69,
+    "rated_count": 50,
+    "average_rating": 3.84,
     "busiest_month": "2026-10",
     "first_watch": "2026-01-07",
     "last_watch": "2026-12-02",
@@ -426,7 +426,7 @@
       "title": "The Devil Wears Prada",
       "release_year": 2006,
       "watch_date": "2026-05-05",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/the-devil-wears-prada/",
       "slug": "the-devil-wears-prada"
@@ -435,7 +435,7 @@
       "title": "Casablanca",
       "release_year": 1942,
       "watch_date": "2026-04-15",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/casablanca/",
       "slug": "casablanca"
@@ -579,5 +579,6 @@
     "diary_entries": 52
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:56:37Z"
+  "generated_at": "2026-12-04T11:56:37Z",
+  "needs_rescrape": true
 }

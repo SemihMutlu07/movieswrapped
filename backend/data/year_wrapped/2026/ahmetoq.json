@@ -20,8 +20,8 @@
     "unique_films": 11,
     "rewatch_known": true,
     "rewatch_count": 0,
-    "rated_count": 11,
-    "average_rating": 2.68,
+    "rated_count": 8,
+    "average_rating": 3.69,
     "busiest_month": "2026-06",
     "first_watch": "2026-01-27",
     "last_watch": "2026-10-07",
@@ -96,7 +96,7 @@
       "title": "Deniz Göktaş: Ölü Deniz",
       "release_year": 2026,
       "watch_date": "2026-06-26",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/deniz-goktas-olu-deniz/",
       "slug": "deniz-goktas-olu-deniz"
@@ -114,7 +114,7 @@
       "title": "The Fabulous Time Machine",
       "release_year": 2026,
       "watch_date": "2026-06-03",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-fabulous-time-machine/",
       "slug": "the-fabulous-time-machine"
@@ -141,7 +141,7 @@
       "title": "Esirgenenler",
       "release_year": 2026,
       "watch_date": "2026-03-28",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/esirgenenler/",
       "slug": "esirgenenler"
@@ -193,5 +193,6 @@
     "diary_entries": 11
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:49:52Z"
+  "generated_at": "2026-12-04T11:49:52Z",
+  "needs_rescrape": true
 }

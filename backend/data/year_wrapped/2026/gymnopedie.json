@@ -86,8 +86,8 @@
     "unique_films": 550,
     "rewatch_known": true,
     "rewatch_count": 299,
-    "rated_count": 562,
-    "average_rating": 3.69,
+    "rated_count": 561,
+    "average_rating": 3.7,
     "busiest_month": "2026-01",
     "first_watch": "2026-01-01",
     "last_watch": "2026-12-02",
@@ -1278,7 +1278,7 @@
       "title": "The Best You Can",
       "release_year": 2025,
       "watch_date": "2026-09-19",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-best-you-can/",
       "slug": "the-best-you-can"
@@ -5339,5 +5339,6 @@
     "diary_entries": 562
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:59:18Z"
+  "generated_at": "2026-12-04T11:59:18Z",
+  "needs_rescrape": true
 }

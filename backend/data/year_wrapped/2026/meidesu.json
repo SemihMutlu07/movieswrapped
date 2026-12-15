@@ -26,8 +26,8 @@
     "unique_films": 65,
     "rewatch_known": true,
     "rewatch_count": 1,
-    "rated_count": 65,
-    "average_rating": 2.48,
+    "rated_count": 45,
+    "average_rating": 3.58,
     "busiest_month": "2026-07",
     "first_watch": "2026-01-04",
     "last_watch": "2026-11-27",
@@ -84,7 +84,7 @@
       "title": "Mortal World",
       "release_year": 2018,
       "watch_date": "2026-11-27",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/mortal-world/",
       "slug": "mortal-world"
@@ -102,7 +102,7 @@
       "title": "The Amazing Spider-Man 2",
       "release_year": 2014,
       "watch_date": "2026-08-23",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-amazing-spider-man-2/",
       "slug": "the-amazing-spider-man-2"
@@ -129,7 +129,7 @@
       "title": "The Amazing Spider-Man",
       "release_year": 2012,
       "watch_date": "2026-08-17",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-amazing-spider-man/",
       "slug": "the-amazing-spider-man"
@@ -219,7 +219,7 @@
       "title": "30 Minutes or Less",
       "release_year": 2011,
       "watch_date": "2026-07-18",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/30-minutes-or-less/",
       "slug": "30-minutes-or-less"
@@ -273,7 +273,7 @@
       "title": "Interstellar",
       "release_year": 2014,
       "watch_date": "2026-07-11",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/interstellar/",
       "slug": "interstellar"
@@ -327,7 +327,7 @@
       "title": "Deniz Göktaş: Ölü Deniz",
       "release_year": 2026,
       "watch_date": "2026-07-04",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/deniz-goktas-olu-deniz/",
       "slug": "deniz-goktas-olu-deniz"
@@ -363,7 +363,7 @@
       "title": "Inside Out",
       "release_year": 2012,
       "watch_date": "2026-06-22",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/inside-out-2012/",
       "slug": "inside-out-2012"
@@ -372,7 +372,7 @@
       "title": "Démolition d'un mur",
       "release_year": 1896,
       "watch_date": "2026-06-22",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/demolition-dun-mur/",
       "slug": "demolition-dun-mur"
@@ -381,7 +381,7 @@
       "title": "Yuki's Sun",
       "release_year": 1972,
       "watch_date": "2026-06-22",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/yukis-sun/",
       "slug": "yukis-sun"
@@ -390,7 +390,7 @@
       "title": "Albatross Soup",
       "release_year": 2018,
       "watch_date": "2026-06-22",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/albatross-soup/",
       "slug": "albatross-soup"
@@ -399,7 +399,7 @@
       "title": "D.I.S.C.O.",
       "release_year": 2026,
       "watch_date": "2026-06-21",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/disco-2026/",
       "slug": "disco-2026"
@@ -444,7 +444,7 @@
       "title": "The Singers",
       "release_year": 2025,
       "watch_date": "2026-06-15",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-singers-2025/",
       "slug": "the-singers-2025"
@@ -453,7 +453,7 @@
       "title": "The Rat Catcher",
       "release_year": 2023,
       "watch_date": "2026-06-15",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-rat-catcher-2023/",
       "slug": "the-rat-catcher-2023"
@@ -480,7 +480,7 @@
       "title": "Sisters-In-Law",
       "release_year": 2020,
       "watch_date": "2026-06-11",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/sisters-in-law-2020/",
       "slug": "sisters-in-law-2020"
@@ -543,7 +543,7 @@
       "title": "Talk to Me",
       "release_year": 2022,
       "watch_date": "2026-01-31",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/talk-to-me-2022/",
       "slug": "talk-to-me-2022"
@@ -570,7 +570,7 @@
       "title": "Over the Moon",
       "release_year": 2020,
       "watch_date": "2026-01-27",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/over-the-moon-2020/",
       "slug": "over-the-moon-2020"
@@ -597,7 +597,7 @@
       "title": "#HandballStrive",
       "release_year": 2020,
       "watch_date": "2026-01-18",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/handballstrive/",
       "slug": "handballstrive"
@@ -606,7 +606,7 @@
       "title": "The House Bunny",
       "release_year": 2008,
       "watch_date": "2026-01-17",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-house-bunny/",
       "slug": "the-house-bunny"
@@ -615,7 +615,7 @@
       "title": "Kung Fu Panda 4",
       "release_year": 2024,
       "watch_date": "2026-01-15",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/kung-fu-panda-4/",
       "slug": "kung-fu-panda-4"
@@ -651,7 +651,7 @@
       "title": "Stranger Things 5: The Finale",
       "release_year": 2025,
       "watch_date": "2026-01-08",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/stranger-things-5-the-finale/",
       "slug": "stranger-things-5-the-finale"
@@ -696,5 +696,6 @@
     "diary_entries": 65
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:49:49Z"
+  "generated_at": "2026-12-04T11:49:49Z",
+  "needs_rescrape": true
 }

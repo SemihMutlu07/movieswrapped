@@ -26,8 +26,8 @@
     "unique_films": 82,
     "rewatch_known": true,
     "rewatch_count": 5,
-    "rated_count": 82,
-    "average_rating": 3.46,
+    "rated_count": 78,
+    "average_rating": 3.63,
     "busiest_month": "2026-03",
     "first_watch": "2026-01-03",
     "last_watch": "2026-12-02",
@@ -219,7 +219,7 @@
       "title": "Grand Theft Auto VI: An Extended Look",
       "release_year": 2026,
       "watch_date": "2026-08-28",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/grand-theft-auto-vi-an-extended-look/",
       "slug": "grand-theft-auto-vi-an-extended-look"
@@ -516,7 +516,7 @@
       "title": "future",
       "release_year": 2018,
       "watch_date": "2026-03-24",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/future-2018/",
       "slug": "future-2018"
@@ -624,7 +624,7 @@
       "title": "Fitna",
       "release_year": 2008,
       "watch_date": "2026-03-01",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/fitna/",
       "slug": "fitna"
@@ -813,7 +813,7 @@
       "title": "Miracles Still Happen",
       "release_year": 1974,
       "watch_date": "2026-01-03",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/miracles-still-happen/",
       "slug": "miracles-still-happen"
@@ -849,5 +849,6 @@
     "diary_entries": 82
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:55:03Z"
+  "generated_at": "2026-12-04T11:55:03Z",
+  "needs_rescrape": true
 }

@@ -26,8 +26,8 @@
     "unique_films": 88,
     "rewatch_known": true,
     "rewatch_count": 8,
-    "rated_count": 89,
-    "average_rating": 3.36,
+    "rated_count": 76,
+    "average_rating": 3.93,
     "busiest_month": "2026-02",
     "first_watch": "2026-01-02",
     "last_watch": "2026-11-22",
@@ -228,7 +228,7 @@
       "title": "Getürkt",
       "release_year": 1997,
       "watch_date": "2026-08-09",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/geturkt/",
       "slug": "geturkt"
@@ -552,7 +552,7 @@
       "title": "Twin Peaks: The Missing Pieces",
       "release_year": 2014,
       "watch_date": "2026-02-28",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/twin-peaks-the-missing-pieces/",
       "slug": "twin-peaks-the-missing-pieces"
@@ -597,7 +597,7 @@
       "title": "Premonitions Following an Evil Deed",
       "release_year": 1995,
       "watch_date": "2026-02-20",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/premonitions-following-an-evil-deed/",
       "slug": "premonitions-following-an-evil-deed"
@@ -606,7 +606,7 @@
       "title": "The Amputee",
       "release_year": 1974,
       "watch_date": "2026-02-20",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-amputee/",
       "slug": "the-amputee"
@@ -615,7 +615,7 @@
       "title": "The Grandmother",
       "release_year": 1970,
       "watch_date": "2026-02-20",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-grandmother/",
       "slug": "the-grandmother"
@@ -624,7 +624,7 @@
       "title": "The Alphabet",
       "release_year": 1969,
       "watch_date": "2026-02-19",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-alphabet/",
       "slug": "the-alphabet"
@@ -633,7 +633,7 @@
       "title": "Absurd Encounter with Fear",
       "release_year": 1967,
       "watch_date": "2026-02-19",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/absurd-encounter-with-fear/",
       "slug": "absurd-encounter-with-fear"
@@ -642,7 +642,7 @@
       "title": "Sailing with Bushnell Keeler",
       "release_year": 1967,
       "watch_date": "2026-02-19",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/sailing-with-bushnell-keeler/",
       "slug": "sailing-with-bushnell-keeler"
@@ -651,7 +651,7 @@
       "title": "Six Men Getting Sick",
       "release_year": 1967,
       "watch_date": "2026-02-19",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/six-men-getting-sick/",
       "slug": "six-men-getting-sick"
@@ -777,7 +777,7 @@
       "title": "To My Mother and Father",
       "release_year": 2010,
       "watch_date": "2026-01-26",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/to-my-mother-and-father/",
       "slug": "to-my-mother-and-father"
@@ -786,7 +786,7 @@
       "title": "My Grandmother",
       "release_year": 2009,
       "watch_date": "2026-01-26",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/my-grandmother-2009/",
       "slug": "my-grandmother-2009"
@@ -795,7 +795,7 @@
       "title": "Festival of the Sacrifice",
       "release_year": 2008,
       "watch_date": "2026-01-26",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/festival-of-the-sacrifice/",
       "slug": "festival-of-the-sacrifice"
@@ -804,7 +804,7 @@
       "title": "The Chest",
       "release_year": 2007,
       "watch_date": "2026-01-26",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-chest/",
       "slug": "the-chest"
@@ -912,5 +912,6 @@
     "diary_entries": 89
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:55:14Z"
+  "generated_at": "2026-12-04T11:55:14Z",
+  "needs_rescrape": true
 }
