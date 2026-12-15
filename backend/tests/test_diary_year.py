@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import threading
 import time
-from unittest.mock import patch
+from unittest.mock import AsyncMock, patch
 
 import pytest
 from httpx import ASGITransport, AsyncClient
@@ -243,9 +243,38 @@ def test_parse_normalizes_title_date_rating_rewatch_and_url():
         "rewatch": False,
         "film_url": "https://letterboxd.com/film/heat-1995/",
         "slug": "heat-1995",
+        "reviewed": False,
     }
     assert entries[1]["rewatch"] is True
     assert entries[1]["rating"] == 5.0
+    assert entries[1]["reviewed"] is False
+
+
+def test_review_link_is_a_review_and_an_off_icon_is_not():
+    reviewed = _diary(
+        """
+        <tr class="diary-entry-row">
+          <td class="col-production">
+            <div data-item-slug="heat-1995" data-item-name="Heat (1995)" data-item-link="/film/heat-1995/">
+              <h2><a href="/film/heat-1995/">Heat</a></h2>
+            </div>
+          </td>
+          <td class="col-daydate"><a class="daydate" href="/someone/diary/films/for/2026/01/02/">d</a></td>
+          <td class="col-review"><a class="icon-review" href="/someone/film/heat-1995/1/">review</a></td>
+        </tr>
+        <tr class="diary-entry-row">
+          <td class="col-production">
+            <div data-item-slug="alien" data-item-name="Alien (1979)" data-item-link="/film/alien/">
+              <h2><a href="/film/alien/">Alien</a></h2>
+            </div>
+          </td>
+          <td class="col-daydate"><a class="daydate" href="/someone/diary/films/for/2026/01/03/">d</a></td>
+          <td class="col-review icon-status-off"><span class="icon-review icon-status-off"></span></td>
+        </tr>
+        """
+    )
+    entries, _last = parse_diary_html(reviewed)
+    assert [row["reviewed"] for row in entries] == [True, False]
 
 
 def test_pagination_follows_every_page_and_drops_other_years():
@@ -530,6 +559,7 @@ async def client():
 async def test_year_wrapped_route_returns_entries(client):
     payload = {
         "ok": True,
+        "state": "ready",
         "cached": False,
         "username": "semihmutsuz",
         "year": 2026,
@@ -537,31 +567,26 @@ async def test_year_wrapped_route_returns_entries(client):
         "pages": [{"page": 1, "count": 1}],
         "page_count": 1,
         "stats": {"entry_count": 1, "average_rating": 4.0, "top_rated": []},
-        "entries": [{"title": "Heat", "watch_date": "2026-01-02", "rating": 4, "rewatch": False, "film_url": "https://letterboxd.com/film/heat/"}],
+        "entries": [{"title": "Heat", "watch_date": "2026-01-02", "rating": 4, "rewatch": False, "film_url": "https://letterboxd.com/film/heat/", "poster_url": "https://a.ltrbxd.com/heat.jpg"}],
         "attempts": [],
     }
-    with patch("app.routes.diary_year.get_year_wrapped", return_value=payload):
+    with patch("app.routes.diary_year.read_published_year", new_callable=AsyncMock, return_value=payload):
         response = await client.get("/api/year-wrapped", params={"username": "SemihMutsuz"})
     assert response.status_code == 200
     assert response.json()["username"] == "semihmutsuz"
     assert response.json()["stats"]["entry_count"] == 1
+    assert response.json()["entries"][0]["poster_url"].endswith("/heat.jpg")
 
 
 @pytest.mark.asyncio
-async def test_year_wrapped_route_surfaces_block(client):
-    def explode(*_args, **_kwargs):
-        raise DiaryYearError(
-            "scrape_blocked",
-            "Letterboxd blocked the diary request before any films could be read.",
-            {"blocked": [{"http_status": 403, "cf_ray": "ray", "page_title": "Just a moment..."}]},
-        )
-
-    with patch("app.routes.diary_year.get_year_wrapped", side_effect=explode):
-        response = await client.get("/api/year-wrapped", params={"username": "semihmutsuz"})
-    assert response.status_code == 403
+async def test_year_wrapped_route_unknown_user_is_being_prepared(client, monkeypatch, tmp_path):
+    monkeypatch.setenv("YEAR_WRAPPED_DIR", str(tmp_path))
+    response = await client.get("/api/year-wrapped", params={"username": "zzznone"})
+    assert response.status_code == 200
     body = response.json()
-    assert body["error_code"] == "scrape_blocked"
-    assert body["evidence"]["blocked"][0]["cf_ray"] == "ray"
+    assert body["state"] == "being_prepared"
+    assert body["entries"] == []
+    assert body["username"] == "zzznone"
 
 
 @pytest.mark.asyncio

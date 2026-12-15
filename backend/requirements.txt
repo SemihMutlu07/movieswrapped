@@ -7,6 +7,7 @@ pydantic-settings
 # dev/test
 pytest
 pytest-asyncio
+hypothesis==6.175.0
 httpx
 aiofiles==24.1.0
 aiohappyeyeballs==2.6.1

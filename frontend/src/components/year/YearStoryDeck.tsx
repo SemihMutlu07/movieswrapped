@@ -3,6 +3,7 @@
 import Link from 'next/link'
 
 import { StoryCard } from '@/components/story-lab/StoryCard'
+import { useOptionalI18n } from '@/i18n/I18nProvider'
 import type { YearWrappedPayload } from '@/lib/api'
 import { yearStoryFromPayload, type WrappedStory } from '@/lib/story-year/fromYearPayload'
 import { visibleCards, type StoryCardId } from '@/lib/story-year/cardPlan'
@@ -22,12 +23,16 @@ function StatusCard({
   ctaLabel: string
 }) {
   const theme = THEMES.ink
+  const i18n = useOptionalI18n()
+  const preparing = story.status === 'preparing'
+  const title = preparing && i18n ? i18n.t('year.preparingTitle') : notice.title
+  const body = preparing && i18n ? i18n.t('year.preparingBody') : notice.body
   return (
     <div className="year-story-frame">
       <div>
         <article
           className="slab-card"
-          lang="tr"
+          lang={i18n?.locale ?? 'tr'}
           data-card="00-durum"
           data-frame="story"
           data-scale="md"
@@ -35,7 +40,7 @@ function StatusCard({
           data-poster="flat"
           data-motion="off"
           role="note"
-          aria-label={notice.title}
+          aria-label={title}
           style={{
             ['--bg' as string]: theme.bg,
             ['--fg' as string]: theme.fg,
@@ -45,10 +50,10 @@ function StatusCard({
         >
           <div className="slab-body">
             <p className="slab-kicker hi">{notice.kicker}</p>
-            <h2 className="slab-h1">{notice.title}</h2>
+            <h2 className="slab-h1">{title}</h2>
             <p className="slab-copy">@{story.username}</p>
-            <p className="slab-copy">{notice.body}</p>
-            <Link href="/upload" className="slab-btn">{ctaLabel}</Link>
+            <p className="slab-copy">{body}</p>
+            {preparing ? null : <Link href="/upload" className="slab-btn">{ctaLabel}</Link>}
           </div>
         </article>
       </div>

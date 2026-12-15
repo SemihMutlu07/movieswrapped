@@ -9,19 +9,12 @@ from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 
 from app.security import enforce_rate_limit
-from app.services.diary_year import DiaryYearError, WRAPPED_YEAR, get_year_teaser, get_year_wrapped
+from app.services.diary_year import DiaryYearError, WRAPPED_YEAR, get_year_teaser
+from app.services.year_store import read_published_year
 
 router = APIRouter()
 
 _USERNAME = re.compile(r"^[a-z0-9_]{1,30}$")
-_STATUS = {
-    "user_not_found": 404,
-    "private_diary": 403,
-    "scrape_blocked": 403,
-    "rate_limited": 429,
-    "timeout": 504,
-    "scrape_failed": 502,
-}
 
 
 @router.get("/api/year-wrapped")
@@ -42,22 +35,9 @@ async def year_wrapped(
             "error_code": "invalid_year",
             "message": f"Year must be between 2010 and {WRAPPED_YEAR}.",
         })
-    try:
-        payload = await asyncio.to_thread(get_year_wrapped, handle, year)
-    except DiaryYearError as exc:
-        return JSONResponse(
-            status_code=_STATUS.get(exc.code, 502),
-            content={
-                "ok": False,
-                "error_code": exc.code,
-                "message": exc.message,
-                "username": handle,
-                "year": year,
-                "evidence": exc.evidence,
-            },
-        )
+    payload = await read_published_year(handle, year)
     response = JSONResponse(content=payload)
-    if payload.get("ok") and payload.get("entries") is not None:
+    if payload.get("state") == "ready":
         response.headers["Cache-Control"] = "public, s-maxage=300, stale-while-revalidate=3600"
     return response
 
