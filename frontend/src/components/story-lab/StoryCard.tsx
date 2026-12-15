@@ -238,10 +238,12 @@ export function StoryCard({
         </div>
         <div className="slab-row3">
           <div><b><CountUp value={stats.logs} play={motionOn} /></b><span>{L.logs(stats.logs)}</span></div>
-          {stats.rewatchesKnown === false || stats.logs < 2 ? null : (
+          {stats.rewatchesKnown === false || stats.logs < 2 || stats.rewatches === 0 ? null : (
             <div><b><CountUp value={stats.rewatches} play={motionOn} /></b><span>{L.rewatches(stats.rewatches)}</span></div>
           )}
-          <div><b><CountUp value={stats.releasesThisYear} play={motionOn} /></b><span>{L.madeIn(story.year)}</span></div>
+          {stats.releasesThisYear > 0 ? (
+            <div><b><CountUp value={stats.releasesThisYear} play={motionOn} /></b><span>{L.madeIn(story.year)}</span></div>
+          ) : null}
         </div>
       </>
     )
@@ -267,21 +269,21 @@ export function StoryCard({
     const films = story.rewatchFilms.filter((film) => filmHasPoster(film)).slice(0, 4)
     body = (
       <>
-        <div className="slab-lead">
-          <p className="slab-kicker">{L.again}</p>
-          <p className="slab-huge"><CountUp value={story.rewatchFilms.length} play={motionOn} /></p>
-          <h2 className="slab-h1">{L.rewatchesTitle}</h2>
+        <div className="slab-hero">
+          {films[0] ? <Shot film={films[0]} mode={mode} /> : null}
         </div>
-        <div className="slab-strip">
-          {films.map((film) => <Shot key={`${film.slug}-${film.date}`} film={film} mode={mode} />)}
+        <div className="slab-lead">
+          <p className="slab-huge"><CountUp value={story.rewatchFilms.length} play={motionOn} /></p>
+          <h2 className="slab-h1">× {L.timesWord}</h2>
         </div>
       </>
     )
   } else if (card === '13-seri') {
     const streak = story.streak
-    const used = new Set(story.rewatchFilms.slice(0, 4).map((film) => film.slug))
-    const streakFilms = (streak?.films ?? []).filter((film) => filmHasPoster(film) && !used.has(film.slug))
-    const streakShown = streakFilms.length > 0 ? streakFilms : (streak?.films ?? []).filter((film) => filmHasPoster(film)).slice(1)
+    const used = new Set(story.rewatchFilms.slice(0, 1).map((film) => film.slug))
+    const withPosters = (streak?.films ?? []).filter((film) => filmHasPoster(film))
+    const unused = withPosters.filter((film) => !used.has(film.slug))
+    const streakShown = (unused.length > 0 ? unused : withPosters).slice(0, 4)
     body = (
       <>
         <div className="slab-lead">
@@ -495,6 +497,11 @@ export function StoryCard({
     const place = (value: number) => Math.min(92, Math.max(4, 8 + (value / span) * 84))
     body = (
       <>
+        <div className="slab-wall" aria-hidden="true">
+          {story.films.filter((film) => filmHasPoster(film)).slice(0, 9).map((film) => (
+            <Shot key={`${film.slug}-${film.date}`} film={film} mode={mode} />
+          ))}
+        </div>
         <p className="slab-kicker">{L.club}</p>
         <div className="slab-club-title">
           <p className="slab-huge">{club.label}</p>

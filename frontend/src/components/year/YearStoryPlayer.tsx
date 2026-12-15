@@ -156,15 +156,30 @@ export function YearStoryPlayer({
       data-paused={paused ? 'true' : 'false'}
       lang={locale}
     >
-      <div className="year-lang">
-        <StoryLanguageSwitch />
-      </div>
       <div
         className="year-player-stage"
         onPointerDown={pointerDown}
         onPointerUp={pointerUp}
         onPointerCancel={() => { holdRef.current = null; setPaused(false) }}
       >
+        {beat !== 'share' ? (
+          <div
+            className="year-chrome"
+            onPointerDown={(event) => event.stopPropagation()}
+            onPointerUp={(event) => event.stopPropagation()}
+          >
+            <StoryLanguageSwitch />
+            <button
+              type="button"
+              className="year-pause"
+              aria-pressed={paused}
+              aria-label={paused ? copy.play : copy.pause}
+              onClick={() => setPaused((value) => !value)}
+            >
+              {paused ? '▶' : '❚❚'}
+            </button>
+          </div>
+        ) : null}
         <div className="year-bars" aria-hidden="true">
           {beats.map((id, bar) => (
             <i key={id}>
@@ -203,6 +218,9 @@ export function YearStoryPlayer({
       </div>
       {onShare ? (
         <div className="year-share-ui">
+          <div className="year-share-tools">
+            <StoryLanguageSwitch />
+          </div>
           <div className="year-share-themes" role="listbox" aria-label={copy.themes}>
             {SHARE_THEME_IDS.map((id) => (
               <button

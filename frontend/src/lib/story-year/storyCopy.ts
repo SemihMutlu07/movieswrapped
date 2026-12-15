@@ -53,6 +53,7 @@ export type StoryCopy = {
   reviewMeta: (words: string, chars: number, pct: number) => string
   topWord: string
   times: (count: number) => string
+  timesWord: string
   noneYet: string
   yourLine: string
   noLine: string
@@ -94,6 +95,8 @@ export type StoryCopy = {
   downloaded: string
   exportFailed: string
   themes: string
+  pause: string
+  play: string
   dayFilms: string
   hoursScreen: string
   youtube: string
@@ -141,6 +144,7 @@ export function storyCopy(locale: Locale): StoryCopy {
       reviewMeta: (words, chars, pct) => `${words} words · ${chars} characters on average · ${pct}% Turkish`,
       topWord: 'The word you wrote most',
       times: (count) => `${count} times.`,
+      timesWord: 'times',
       noneYet: 'Not yet.',
       yourLine: 'Your line',
       noLine: 'No short line this year.',
@@ -182,6 +186,8 @@ export function storyCopy(locale: Locale): StoryCopy {
       downloaded: 'Downloaded',
       exportFailed: 'Couldn’t make the image',
       themes: 'Card theme',
+      pause: 'Pause',
+      play: 'Play',
       dayFilms: 'films in one day',
       hoursScreen: 'hours on screen',
       youtube: 'reviews with a YouTube link',
@@ -227,6 +233,7 @@ export function storyCopy(locale: Locale): StoryCopy {
     reviewMeta: (words, chars, pct) => `${words} kelime · ortalama ${chars} karakter · %${pct} Türkçe`,
     topWord: 'En çok yazdığın kelime',
     times: (count) => `${count} kez.`,
+    timesWord: 'kez',
     noneYet: 'Henüz yok.',
     yourLine: 'Senin cümlen',
     noLine: 'Bu yıl kısa bir cümle yok.',
@@ -268,6 +275,8 @@ export function storyCopy(locale: Locale): StoryCopy {
     downloaded: 'İndirildi',
     exportFailed: 'Görsel hazırlanamadı',
     themes: 'Kart teması',
+    pause: 'Duraklat',
+    play: 'Oynat',
     dayFilms: 'film tek günde',
     hoursScreen: 'saat ekran',
     youtube: 'incelemede youtube linki',

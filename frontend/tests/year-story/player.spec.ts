@@ -37,7 +37,7 @@ async function textIsUncovered(page: Page) {
     const title = stage?.querySelector('.slab-username, .slab-h1, .slab-huge, .share-count')
     if (!stage || !title) return { ok: false, reason: 'missing' }
     const rect = title.getBoundingClientRect()
-    const stack = document.elementsFromPoint(rect.left + Math.min(rect.width / 2, 40), rect.top + Math.min(rect.height / 2, 10))
+    const stack = document.elementsFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2)
     const top = stack[0]
     const covered = Boolean(top?.closest('.year-share-export'))
     const textInStack = stack.some((el) => el === title || title.contains(el))
@@ -74,25 +74,30 @@ for (const viewport of [
       expect(box!.x).toBeGreaterThan(200)
     } else {
       expect(box!.width).toBeGreaterThan(370)
-      expect(box!.height).toBeGreaterThan(740)
+      expect(box!.height).toBeGreaterThan(800)
     }
     await shot(page, `${viewport.name}/intro`)
-    if (viewport.name === 'phone') {
-      const seen = new Set<string>()
-      for (let step = 0; step < 24; step += 1) {
-        const beat = await page.locator('.year-player').getAttribute('data-beat')
-        if (!beat || seen.has(beat)) break
-        seen.add(beat)
+    const seenBeats = new Set<string>()
+    for (let step = 0; step < 24; step += 1) {
+      const beat = await page.locator('.year-player').getAttribute('data-beat')
+      if (!beat || seenBeats.has(beat)) break
+      seenBeats.add(beat)
+      if (viewport.name === 'phone') {
         const clear = await textIsUncovered(page)
         expect(clear.ok, `${beat} ${JSON.stringify(clear)}`).toBe(true)
-        if (beat === 'share') break
-        await page.keyboard.press('ArrowRight')
-        await page.waitForTimeout(250)
       }
-      expect(seen.size).toBeGreaterThan(4)
+      await shot(page, `${viewport.name}/card-${beat}`)
+      if (beat === 'share') break
+      await page.keyboard.press('ArrowRight')
+      await page.waitForTimeout(200)
+    }
+    expect(seenBeats.size).toBeGreaterThan(4)
+    if (viewport.name === 'phone') {
       const stageBox = await page.locator('.year-player-stage').boundingBox()
       const uiBox = await page.locator('.year-share-ui').boundingBox()
       expect(stageBox && uiBox && uiBox.y >= stageBox.y + stageBox.height - 2).toBeTruthy()
+      const lang = await page.locator('[data-testid="story-language-switch"]').boundingBox()
+      expect(lang && uiBox && lang.y >= uiBox.y - 2).toBeTruthy()
     }
     await page.keyboard.press('ArrowRight')
     await expect(page.locator('.year-player')).not.toHaveAttribute('data-beat', '01-intro')

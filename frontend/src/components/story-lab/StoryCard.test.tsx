@@ -18,6 +18,14 @@ describe('StoryCard', () => {
       </div>,
     )
     expect(screen.getByText('farklı film')).toBeInTheDocument()
+    const quiet = { ...story, stats: { ...story.stats, releasesThisYear: 0, rewatches: 0 } }
+    const hidden = render(
+      <div style={{ width: 390, height: 844 }}>
+        <StoryCard story={quiet} card="02-toplam" side={approvedSide('02-toplam')} frame="story" play={false} />
+      </div>,
+    )
+    expect(hidden.container.textContent || '').not.toMatch(/yapımı/)
+    hidden.unmount()
     expect(screen.getByText('165')).toBeInTheDocument()
     expect(screen.getByText('262 saat', { exact: false })).toBeInTheDocument()
   })
