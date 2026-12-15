@@ -158,6 +158,55 @@ test('semihmutsuz share png is 1080x1920 for every theme', async ({ page }) => {
   expect(proxied.every((url) => !url.includes('onrender.com'))).toBe(true)
 })
 
+test('long usernames and the share handle stay inside their boxes', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/u/watchthemengo')
+  await page.waitForSelector('.slab-username')
+  const name = await page.evaluate(() => {
+    const node = document.querySelector('.slab-username')
+    if (!(node instanceof HTMLElement)) return null
+    const style = getComputedStyle(node)
+    return {
+      text: node.textContent || '',
+      family: style.fontFamily,
+      stretch: style.fontStretch,
+      scroll: node.scrollWidth,
+      client: node.clientWidth,
+    }
+  })
+  expect(name?.text.length).toBeGreaterThanOrEqual(13)
+  expect(name?.family.toLowerCase()).toContain('archivo')
+  expect(name?.stretch).toBe('72%')
+  expect(name!.scroll).toBeLessThanOrEqual(name!.client + 1)
+
+  await page.goto('/u/semihmutsuz?beat=share&theme=ink')
+  await expect(page.locator('.year-player')).toHaveAttribute('data-beat', 'share')
+  const handle = await page.evaluate(() => {
+    const node = document.querySelector('.share-name')
+    if (!(node instanceof HTMLElement)) return null
+    const text = node.textContent || ''
+    const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT)
+    const first = walker.nextNode()
+    const range = document.createRange()
+    range.setStart(first!, 0)
+    range.setEnd(first!, 1)
+    const at = range.getBoundingClientRect()
+    const second = walker.nextNode()
+    range.setStart(second!, 0)
+    range.setEnd(second!, 1)
+    const letter = range.getBoundingClientRect()
+    return {
+      text,
+      scroll: node.scrollWidth,
+      client: node.clientWidth,
+      gap: letter.left - at.right,
+    }
+  })
+  expect(handle?.text.startsWith('@')).toBe(true)
+  expect(handle!.scroll).toBeLessThanOrEqual(handle!.client + 1)
+  expect(handle!.gap).toBeGreaterThanOrEqual(0)
+})
+
 test('english copy follows the language toggle', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/u/semihmutsuz?lang=en')

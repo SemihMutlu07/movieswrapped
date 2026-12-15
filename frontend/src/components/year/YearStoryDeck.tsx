@@ -55,7 +55,7 @@ function StatusCard({
         >
           <div className="slab-body">
             <p className="slab-kicker hi">{preparing ? '2026' : text.kicker}</p>
-            <h2 className="slab-h1">{title}</h2>
+            <h2 className={`slab-h1${preparing ? ' slab-prepare' : ''}`}>{title}</h2>
             <p className="slab-copy">@{story.username}</p>
             <p className="slab-copy">{body}</p>
             {preparing ? null : <Link href="/upload" className="slab-btn">{ctaLabel}</Link>}

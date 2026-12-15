@@ -45,7 +45,7 @@ export function YearShareCard({
       }}
     >
       <p className="share-kicker">Movies Wrapped · {story.year}</p>
-      <h2 className="share-name">@{story.username}</h2>
+      <h2 className="share-name"><span className="share-at">@</span>{story.username}</h2>
       <p className="share-count">{count.toLocaleString('tr-TR')}</p>
       <p className="share-label">{copy.filmsWord(count)}</p>
       {average != null ? <p className="share-avg">{copy.average} {average.toFixed(2)}</p> : null}

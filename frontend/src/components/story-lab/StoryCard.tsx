@@ -215,7 +215,10 @@ export function StoryCard({
         </div>
         <p className="slab-kicker hi">Movies Wrapped · {story.year}</p>
         <h2 className="slab-h1">
-          <span className="slab-username">{story.username}</span>
+          <span
+            className="slab-username"
+            style={{ fontSize: `clamp(16px, ${(82 / Math.max(story.username.length, 8)).toFixed(2)}cqw, 64px)` }}
+          >{story.username}</span>
           <span className="slab-suffix">{story.year}</span>
         </h2>
         {stats.logs > 0 ? (
@@ -272,6 +275,11 @@ export function StoryCard({
         <div className="slab-hero">
           {films[0] ? <Shot film={films[0]} mode={mode} /> : null}
         </div>
+        {films.length > 1 ? (
+          <div className="slab-strip slab-mini">
+            {films.slice(1, 5).map((film) => <Shot key={`${film.slug}-${film.date}`} film={film} mode={mode} />)}
+          </div>
+        ) : null}
         <div className="slab-lead">
           <p className="slab-huge"><CountUp value={story.rewatchFilms.length} play={motionOn} /></p>
           <h2 className="slab-h1">× {L.timesWord}</h2>

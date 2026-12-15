@@ -110,14 +110,37 @@
 
 .year-player .slab-club-title .slab-huge,
 .year-story-frame .slab-club-title .slab-huge {
-  line-height: 0.72;
+  line-height: 0.9;
   margin: 0;
 }
 
 .year-player .slab-club-title .slab-h1,
 .year-story-frame .slab-club-title .slab-h1 {
   margin: 0;
-  line-height: 0.82;
+  line-height: 0.95;
+}
+
+.year-player .slab-card[data-card='11-kulup'] .slab-kicker,
+.year-player .slab-card[data-card='11-kulup'] .slab-club-title,
+.year-player .slab-card[data-card='11-kulup'] .slab-meter,
+.year-player .slab-card[data-card='11-kulup'] .slab-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.year-player .slab-card[data-card='11-kulup'] .slab-club-title {
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  padding: 0.05em 0;
+}
+
+.year-player .slab-card {
+  padding-bottom: max(56px, calc(env(safe-area-inset-bottom) + 28px));
+}
+
+.year-player .slab-prepare {
+  font-size: clamp(20px, 6.4cqw, 44px);
+  line-height: 0.95;
+  white-space: normal;
 }
 
 .year-player .slab-chart,
@@ -253,17 +276,21 @@
   inset: 0;
   z-index: 0;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  align-content: start;
   gap: 4px;
-  opacity: 0.5;
+  opacity: 0.32;
   pointer-events: none;
 }
 
-.year-player .slab-wall .slab-shot,
+.year-player .slab-wall .slab-shot {
+  width: 100%;
+}
+
 .year-player .slab-wall .slab-poster {
   width: 100%;
-  height: 100%;
-  aspect-ratio: auto;
+  height: auto;
+  aspect-ratio: 2 / 3;
   object-fit: cover;
 }
 
@@ -289,7 +316,7 @@
 }
 
 .year-player .slab-card[data-card='03-ilk-son'] .slab-poster,
-.year-player .slab-card[data-card='16-tekrar'] .slab-poster {
+.year-player .slab-card[data-card='16-tekrar'] .slab-hero .slab-poster {
   width: auto;
   height: 100%;
   max-width: 100%;
@@ -298,16 +325,41 @@
   object-fit: cover;
 }
 
-.year-player .slab-card[data-card='13-seri'] .slab-strip .slab-shot {
-  height: 100%;
+.year-player .slab-card[data-card='13-seri'] .slab-strip {
   display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.year-player .slab-card[data-card='13-seri'] .slab-shot {
+  width: 22%;
+  flex: 0 0 auto;
+}
+
+.year-player .slab-card[data-card='13-seri'] .slab-strip:has(.slab-shot:only-child) .slab-shot {
+  width: 58%;
 }
 
 .year-player .slab-card[data-card='13-seri'] .slab-poster {
   width: 100%;
-  height: 100%;
-  aspect-ratio: auto;
+  height: auto;
+  aspect-ratio: 2 / 3;
   object-fit: cover;
+}
+
+.year-player .slab-mini {
+  flex: 0 0 auto;
+  height: 64px;
+  align-items: flex-end;
+}
+
+.year-player .slab-mini .slab-poster {
+  width: auto;
+  height: 64px;
+  aspect-ratio: 2 / 3;
 }
 
 .year-player .slab-card[data-card='16-tekrar'] .slab-body,
@@ -469,11 +521,16 @@
 
 .share-name {
   margin: 0;
-  font-size: clamp(18px, 7cqw, 64px);
-  line-height: 0.9;
+  font-size: clamp(18px, 6.2cqw, 56px);
+  line-height: 0.95;
   font-weight: 800;
+  font-stretch: 72%;
   white-space: nowrap;
   overflow: hidden;
+}
+
+.share-at {
+  margin-right: 0.08em;
 }
 
 .share-count {

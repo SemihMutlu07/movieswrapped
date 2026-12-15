@@ -54,9 +54,8 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
-  --font-syne: "Syne";
-  --font-manrope: "Manrope";
-  --font-anton: "Anton";
+  /* These stay unset on :root. Headings use var(--font-display), which only
+     resolves where --font-syne exists. Story cards then keep Archivo. */
   --font-display: var(--font-syne), "Avenir Next", "Segoe UI", sans-serif;
   --font-body: var(--font-manrope), "Avenir Next", "Segoe UI", sans-serif;
   /* Language switcher occupies a reserved top-right band. Loading (and any
@@ -68,6 +67,13 @@
   --mw-top-chrome-reserve: calc(var(--mw-top-chrome-offset) + var(--mw-top-chrome-height) + 0.75rem);
   /* Isolated modals sit above page chrome (language z-90, share was 100). */
   --mw-modal-z: 200;
+}
+
+body {
+  --font-syne: "Syne";
+  --font-manrope: "Manrope";
+  --font-anton: "Anton";
+  --font-body: "Manrope", "Avenir Next", "Segoe UI", sans-serif;
 }
 
 html[data-mw-scroll-locked] {
