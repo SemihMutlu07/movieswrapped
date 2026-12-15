@@ -32,9 +32,23 @@ Posters: one Letterboxd film page per slug that is not already cached
 (PosterResolver). TMDB runtime / directors / top cast / genres go through the
 disk-cached tmdb client, once per slug, and only fill a poster the film page
 did not give. Every diary entry gets that poster, not only the top 5.
+Ratings come from ``diary_year._rating`` inside the diary scrape. This command
+does not parse them again.
 
 ``--store json`` writes the static files only, ``supabase`` upserts only,
-``both`` (default) does both. Migration 014 is applied by hand in the SQL editor.
+``both`` (default) does both. Apply migration 014 (already on mw_new) and
+``016_year_wrapped_attempt.sql`` by hand before ``--store supabase`` or
+``both``. A failed attempt writes status and last_error and does not replace
+a payload that already has entries.
+
+Waitlist only, from the home network (reads year_requests, writes nothing)::
+
+    cd backend
+    python -m app.services.batch_year --include-waitlist --year 2026 --dry-run
+
+Same usernames, Supabase only, resumable::
+
+    python -m app.services.batch_year --include-waitlist --year 2026 --store supabase
 """
 
 from __future__ import annotations
@@ -51,6 +65,14 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable, Optional
 
+from app.services.year_store import (
+    apply_wrap_result,
+    attempt_bucket,
+    load_films_sync,
+    load_wraps_sync,
+    merge_film,
+    payload_is_good,
+)
 from app.services.diary_year import (
     BASE_URL,
     DiaryYearError,
@@ -1026,6 +1048,13 @@ def _format_summary(rows: list[dict[str, Any]]) -> str:
         counts[row["status"]] = counts.get(row["status"], 0) + 1
     lines.append("")
     lines.append("counts: " + (", ".join(f"{key}={counts[key]}" for key in STATUS_ORDER if key in counts) or "none"))
+    buckets = {name: 0 for name in ("success", "failed", "private", "empty", "needs_rescrape")}
+    for row in rows:
+        bucket = attempt_bucket(str(row.get("status") or ""), int(row.get("entry_count") or 0))
+        buckets[bucket] = buckets.get(bucket, 0) + 1
+    lines.append(
+        "attempt: " + ", ".join(f"{name}={buckets[name]}" for name in ("success", "failed", "private", "empty", "needs_rescrape"))
+    )
     return "\n".join(lines)
 
 
@@ -1159,6 +1188,7 @@ def run_batch(
     load_waitlist: Optional[Callable[[], list[str]]] = None,
     read_followers_fn: Optional[Callable[..., dict[str, Any]]] = None,
     upsert_rows: Optional[Callable[[str, list[dict[str, Any]], str], bool]] = None,
+    load_wraps: Optional[Callable[[int], Optional[dict[str, dict[str, Any]]]]] = None,
     enrich_film: Optional[Callable[[str, str, Optional[int], Optional[str]], dict[str, Any]]] = None,
     resolver: Optional[PosterResolver] = None,
     checkpoint: Optional[Path] = None,
@@ -1452,13 +1482,22 @@ def run_batch(
     wraps_upserted = 0
     if _writes_db(store):
         film_rows = [_film_row(meta[slug]) for slug in film_map if isinstance(meta.get(slug), dict)]
-        for start in range(0, len(film_rows), 100):
-            chunk = film_rows[start:start + 100]
+        existing_films = load_films_sync([row["slug"] for row in film_rows if row.get("slug")])
+        safe_films: list[dict[str, Any]] = []
+        for film in film_rows:
+            if existing_films is None:
+                if not film.get("poster_url"):
+                    continue
+                safe_films.append(film)
+            else:
+                safe_films.append(merge_film(existing_films.get(film["slug"]), film))
+        for start in range(0, len(safe_films), 100):
+            chunk = safe_films[start:start + 100]
             if writer("films", chunk, "slug"):
                 films_upserted += len(chunk)
             else:
                 supabase_errors.append({"table": "films", "count": len(chunk)})
-        by_status = {row["username"]: row for row in rows}
+        previous_wraps = (load_wraps or load_wraps_sync)(year)
         seen_upsert: set[str] = set()
         for row in rows:
             username = row["username"]
@@ -1466,17 +1505,30 @@ def run_batch(
                 continue
             seen_upsert.add(username)
             body = payloads.get(username)
-            record = {
+            detail = str(row.get("status") or "failed")
+            if isinstance(body, dict) and (body.get("coverage") or {}).get("partial"):
+                detail = "partial"
+            attempt = {
                 "username": username,
                 "year": year,
+                "detail_status": detail,
                 "payload": body,
                 "stats": body.get("stats") if isinstance(body, dict) else None,
                 "entry_count": int(row.get("entry_count") or 0),
-                "status": row["status"],
                 "reason": row.get("reason"),
                 "source": row.get("source"),
-                "generated_at": _now(),
+                "last_error": None if payload_is_good(body, detail) else (row.get("reason") or detail),
             }
+            if previous_wraps is None and not payload_is_good(body, detail):
+                supabase_errors.append({
+                    "table": "year_wrapped",
+                    "username": username,
+                    "skipped": "previous_unreadable",
+                })
+                continue
+            previous = None if previous_wraps is None else previous_wraps.get(username)
+            record = apply_wrap_result(previous, attempt)
+            record["generated_at"] = _now()
             if writer("year_wrapped", [record], "username,year"):
                 wraps_upserted += 1
             else:

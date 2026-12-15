@@ -7,6 +7,7 @@ import { useI18n } from '@/i18n/I18nProvider';
 import { trackEvent } from '@/lib/analytics';
 import { fetchYearWrapped, type YearWrappedPayload } from '@/lib/api';
 import { shareUsernamePath } from '@/lib/routes';
+import { yearWrapState } from '@/lib/yearWrapState';
 
 type Failure = {
   code: string;
@@ -130,9 +131,13 @@ export default function YearWrapped({
 
   const stats = payload?.stats;
   const blocked = failure?.evidence?.blocked || failure?.evidence?.attempts || [];
+  const wrapState = payload ? yearWrapState(payload) : null;
 
   return (
-    <main className="min-h-screen overflow-x-clip bg-[#14181c] px-4 py-8 text-white sm:px-6 sm:py-12">
+    <main
+      data-year-state={wrapState || (loading ? 'loading' : 'idle')}
+      className="min-h-screen overflow-x-clip bg-[#14181c] px-4 py-8 text-white sm:px-6 sm:py-12"
+    >
       <div className="mx-auto flex w-full max-w-xl flex-col gap-6">
         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#678]">Movies Wrapped · 2026</p>
 
@@ -232,6 +237,14 @@ export default function YearWrapped({
           </p>
         )}
 
+        {wrapState === 'being_prepared' && payload?.source !== 'unavailable' && (
+          <section role="status" className={`${CARD} p-6`}>
+            <h1 className="text-2xl font-semibold">@{payload?.username}</h1>
+            <p className="mt-3 text-lg">{t('year.preparingTitle')}</p>
+            <p className="mt-2 text-sm leading-6 text-white/80">{t('year.preparingBody')}</p>
+          </section>
+        )}
+
         {payload?.source === 'unavailable' && (
           <section role="note" className="rounded-2xl border border-[#ff8000]/40 bg-[#ff8000]/10 p-6">
             <h1 className="text-2xl font-semibold">@{payload.username}</h1>
@@ -243,7 +256,7 @@ export default function YearWrapped({
           </section>
         )}
 
-        {payload && stats && stats.entry_count === 0 && payload.source !== 'unavailable' && (
+        {payload && stats && stats.entry_count === 0 && payload.source !== 'unavailable' && wrapState !== 'being_prepared' && (
           <section className={`${CARD} p-6`}>
             <h1 className="text-2xl font-semibold">@{payload.username}</h1>
             <p className="mt-3 text-lg">{t('year.emptyTitle')}</p>

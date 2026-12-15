@@ -1,0 +1,350 @@
+"""Stored year wraps keep the last good payload across any later failed attempt."""
+
+from __future__ import annotations
+
+import copy
+import json
+from pathlib import Path
+
+import pytest
+from hypothesis import given, settings
+from hypothesis import strategies as st
+
+from app.services.diary_year import write_stored_year
+from app.services.import_year_wrapped import format_plan, main, plan_import, rows_for_commit
+from app.services.year_store import (
+    UNTRUSTWORTHY,
+    apply_wrap_result,
+    assigned_poster,
+    fill_posters,
+    fold_wrap_results,
+    read_published_year,
+)
+
+# The property below uses this set, not the helper, so a change to either side fails.
+BAD = frozenset({
+    "failed",
+    "private",
+    "empty",
+    "needs_rescrape",
+    "empty_year",
+    "private_or_missing",
+    "scrape_blocked",
+    "partial",
+    "scrape_failed",
+    "timeout",
+    "network_error",
+    "rate_limited",
+    "user_not_found",
+    "private_diary",
+})
+
+DETAILS = [
+    "ok",
+    "tiny",
+    "no_ratings",
+    "no_reviews",
+    "diary_not_used",
+    "empty_year",
+    "private_or_missing",
+    "scrape_blocked",
+    "partial",
+    "failed",
+    "private",
+    "empty",
+    "needs_rescrape",
+]
+
+
+def _good(attempt: dict) -> bool:
+    if attempt["detail_status"] in BAD:
+        return False
+    payload = attempt.get("payload")
+    if not isinstance(payload, dict) or payload.get("ok") is False:
+        return False
+    entries = payload.get("entries")
+    return isinstance(entries, list) and len(entries) > 0
+
+
+def test_untrustworthy_statuses_match_the_property_set():
+    assert UNTRUSTWORTHY == BAD
+
+
+slug_text = st.from_regex(r"[a-z][a-z0-9_]{0,7}", fullmatch=True)
+entry_strategy = st.fixed_dictionaries({
+    "title": st.text(min_size=1, max_size=20),
+    "slug": slug_text,
+    "rating": st.one_of(st.none(), st.just(2.5), st.just(0), st.just(5.0)),
+})
+payload_strategy = st.one_of(
+    st.none(),
+    st.just({}),
+    st.just({"ok": True, "entries": []}),
+    st.just({"ok": False, "entries": [{"title": "nope", "slug": "nope"}]}),
+    st.lists(entry_strategy, min_size=1, max_size=3).map(
+        lambda entries: {"ok": True, "source": "diary_html", "entries": entries}
+    ),
+)
+
+
+def _attempt(draw_payload, detail, last_error):
+    entries = draw_payload.get("entries") if isinstance(draw_payload, dict) else None
+    count = len(entries) if isinstance(entries, list) else 0
+    return {
+        "username": "ada",
+        "year": 2026,
+        "detail_status": detail,
+        "payload": draw_payload,
+        "stats": {"entry_count": count},
+        "entry_count": count,
+        "reason": last_error,
+        "source": "diary_html",
+        "last_error": last_error,
+    }
+
+
+attempt_strategy = st.builds(
+    _attempt,
+    payload_strategy,
+    st.sampled_from(DETAILS),
+    st.one_of(st.none(), st.text(min_size=1, max_size=40)),
+)
+
+
+@settings(max_examples=80)
+@given(st.lists(attempt_strategy, min_size=1, max_size=8))
+def test_last_good_payload_survives_any_later_attempt(attempts):
+    attempts = copy.deepcopy(attempts)
+    last_entries = None
+    for attempt in attempts:
+        if _good(attempt):
+            last_entries = copy.deepcopy(attempt["payload"]["entries"])
+    last_was_good = _good(attempts[-1])
+    stored = fold_wrap_results(attempts)
+    for attempt in attempts:
+        payload = attempt.get("payload")
+        if isinstance(payload, dict) and isinstance(payload.get("entries"), list):
+            payload["entries"].append({"title": "mutated-after-fold"})
+    got = stored["payload"]["entries"] if isinstance(stored.get("payload"), dict) else None
+    assert got == last_entries
+    assert stored["status"] in {"ok", "failed", "private", "empty", "needs_rescrape"}
+    if last_was_good:
+        assert stored["last_error"] is None
+        assert stored["status"] == "ok"
+    elif stored["status"] == "empty" and not last_entries:
+        assert stored["last_error"] is None
+    else:
+        assert stored["last_error"]
+
+
+def test_failed_attempt_keeps_entries_and_records_the_error():
+    good = {
+        "username": "ada",
+        "year": 2026,
+        "detail_status": "ok",
+        "payload": {"ok": True, "entries": [{"title": "Heat", "slug": "heat", "rating": 2.5}]},
+        "stats": {"entry_count": 1},
+        "entry_count": 1,
+        "source": "diary_html",
+        "last_error": None,
+    }
+    failed = {
+        "username": "ada",
+        "year": 2026,
+        "detail_status": "scrape_blocked",
+        "payload": None,
+        "entry_count": 0,
+        "reason": "Letterboxd challenged the diary.",
+        "last_error": "Letterboxd challenged the diary.",
+        "source": None,
+    }
+    stored = apply_wrap_result(apply_wrap_result(None, good), failed)
+    assert stored["payload"]["entries"] == [{"title": "Heat", "slug": "heat", "rating": 2.5}]
+    assert stored["status"] == "needs_rescrape"
+    assert stored["last_error"] == "Letterboxd challenged the diary."
+    assert stored["entry_count"] == 1
+
+
+def test_letterboxd_poster_wins_over_tmdb():
+    row = {"slug": "heat", "title": "Heat", "poster_url": "https://image.tmdb.org/t/p/w342/old.jpg", "poster_source": "tmdb"}
+    film = {"poster_url": "https://a.ltrbxd.com/heat.jpg", "poster_source": "letterboxd"}
+    assert assigned_poster(row, film) == ("https://a.ltrbxd.com/heat.jpg", "letterboxd")
+
+
+def test_tmdb_fills_only_a_blank_top_rated_row():
+    payload = {
+        "entries": [
+            {"title": "Heat", "slug": "heat", "release_year": 1995},
+            {"title": "Fargo", "slug": "fargo"},
+        ],
+        "stats": {"top_rated": [{"title": "Heat", "slug": "heat", "release_year": 1995}]},
+    }
+    calls: list[str] = []
+
+    def lookup(title, year):
+        calls.append(title)
+        return "https://image.tmdb.org/t/p/w342/heat.jpg"
+
+    fill_posters(payload, {}, tmdb_lookup=lookup)
+    assert calls == ["Heat"]
+    assert payload["stats"]["top_rated"][0]["poster_source"] == "tmdb"
+    assert payload["entries"][0]["poster_url"].endswith("/heat.jpg")
+    assert "poster_url" not in payload["entries"][1]
+
+
+def _diary(username: str, entries: list[dict]) -> dict:
+    return {
+        "ok": True,
+        "username": username,
+        "year": 2026,
+        "source": "diary_html",
+        "stats": {
+            "entry_count": len(entries),
+            "top_rated": [
+                {
+                    "title": entries[0]["title"],
+                    "film_url": entries[0]["film_url"],
+                    "poster_url": "https://a.ltrbxd.com/heat.jpg",
+                    "poster_source": "letterboxd",
+                }
+            ] if entries else [],
+        },
+        "entries": entries,
+        "coverage": {"source": "diary_html", "partial": False},
+    }
+
+
+@pytest.mark.asyncio
+async def test_read_uses_supabase_payload_and_catalog_poster(monkeypatch):
+    body = _diary("ada", [{
+        "title": "Heat",
+        "slug": "heat",
+        "rating": 2.5,
+        "film_url": "https://letterboxd.com/film/heat/",
+    }])
+
+    async def row(username, year):
+        return {"username": username, "year": year, "status": "ok", "payload": body}
+
+    async def films(slugs):
+        assert "heat" in slugs
+        return {"heat": {"slug": "heat", "poster_url": "https://a.ltrbxd.com/heat.jpg", "poster_source": "letterboxd"}}
+
+    monkeypatch.setattr("app.services.year_store.load_wrap_row", row)
+    monkeypatch.setattr("app.services.year_store.load_film_map", films)
+    monkeypatch.setattr("app.services.diary_year._tmdb_poster", lambda *_a, **_k: (_ for _ in ()).throw(AssertionError("tmdb")))
+
+    published = await read_published_year("ada", 2026)
+    assert published["state"] == "ready"
+    assert published["store"] == "supabase"
+    assert published["entries"][0]["rating"] == 2.5
+    assert published["entries"][0]["poster_source"] == "letterboxd"
+    assert published["stats"]["top_rated"][0]["poster_url"].endswith("/heat.jpg")
+
+
+@pytest.mark.asyncio
+async def test_read_falls_back_to_static_json_then_being_prepared(monkeypatch, tmp_path):
+    monkeypatch.setenv("YEAR_WRAPPED_DIR", str(tmp_path))
+
+    async def no_row(_username, _year):
+        return None
+
+    async def no_films(_slugs):
+        return {}
+
+    monkeypatch.setattr("app.services.year_store.load_wrap_row", no_row)
+    monkeypatch.setattr("app.services.year_store.load_film_map", no_films)
+    monkeypatch.setattr("app.services.diary_year._tmdb_poster", lambda *_a, **_k: None)
+
+    missing = await read_published_year("zzznone", 2026)
+    assert missing["state"] == "being_prepared"
+    assert missing["entries"] == []
+
+    write_stored_year(_diary("ada", [{
+        "title": "Heat",
+        "slug": "heat",
+        "rating": 2.5,
+        "film_url": "https://letterboxd.com/film/heat/",
+    }]))
+    stored = await read_published_year("ada", 2026)
+    assert stored["state"] == "ready"
+    assert stored["store"] == "static"
+    assert stored["entries"][0]["rating"] == 2.5
+
+
+def test_import_dry_run_counts_and_does_not_rewrite_ratings(tmp_path, capsys):
+    directory = tmp_path / "2026"
+    directory.mkdir()
+    (directory / "index.json").write_text("{}", encoding="utf-8")
+    ada = _diary("ada", [{
+        "title": "Heat",
+        "slug": "heat",
+        "rating": 2.5,
+        "film_url": "https://letterboxd.com/film/heat/",
+    }])
+    ada["entries"].append({"title": "Unrated", "slug": "unrated", "rating": None, "film_url": "https://letterboxd.com/film/unrated/"})
+    (directory / "ada.json").write_text(json.dumps(ada), encoding="utf-8")
+    (directory / "quiet.json").write_text(json.dumps(_diary("quiet", [])), encoding="utf-8")
+
+    assert main(["--year", "2026", "--dir", str(directory)]) == 0
+    printed = capsys.readouterr().out
+    assert "good 1" in printed
+    assert "empty 1" in printed
+    assert "skipped 1" in printed
+    assert "dry-run: nothing written" in printed
+
+    plan = plan_import(directory, 2026)
+    assert "index.json" in plan["skipped"]
+    wraps, films = rows_for_commit(plan, {}, {})
+    by_user = {row["username"]: row for row in wraps}
+    ratings = [row["rating"] for row in by_user["ada"]["payload"]["entries"]]
+    assert ratings == [2.5, None]
+    assert by_user["quiet"]["status"] == "empty"
+    assert by_user["quiet"]["payload"] is None
+    assert films[0]["poster_source"] == "letterboxd"
+
+    kept, _films = rows_for_commit(plan, {"ada": by_user["ada"], "quiet": by_user["quiet"]}, {})
+    again = {row["username"]: row for row in kept}
+    assert again["ada"]["payload"]["entries"][0]["rating"] == 2.5
+    assert again["quiet"]["payload"] is None
+    assert "nothing written" in format_plan(plan, commit=False)
+
+
+def test_commit_refuses_without_supabase_credentials(tmp_path, capsys):
+    directory = tmp_path / "2026"
+    _write_one(directory, "ada", entries=[{
+        "title": "Heat",
+        "slug": "heat",
+        "rating": 2.5,
+        "film_url": "https://letterboxd.com/film/heat/",
+    }])
+    assert main(["--year", "2026", "--dir", str(directory), "--commit"]) == 2
+    assert "refusing to write" in capsys.readouterr().out
+
+
+def test_import_empty_file_does_not_replace_a_good_payload(tmp_path):
+    directory = tmp_path / "2026"
+    directory.mkdir()
+    previous = rows_for_commit(
+        plan_import(_write_one(directory, "ada", entries=[{
+            "title": "Heat",
+            "slug": "heat",
+            "rating": 2.5,
+            "film_url": "https://letterboxd.com/film/heat/",
+        }]), 2026),
+        {},
+        {},
+    )[0][0]
+    empty_dir = tmp_path / "empty"
+    plan = plan_import(_write_one(empty_dir, "ada", entries=[]), 2026)
+    stored = rows_for_commit(plan, {"ada": previous}, {})[0][0]
+    assert stored["payload"]["entries"][0]["rating"] == 2.5
+    assert stored["status"] == "empty"
+    assert stored["last_error"]
+
+
+def _write_one(directory: Path, username: str, *, entries: list[dict]) -> Path:
+    directory.mkdir(parents=True, exist_ok=True)
+    payload = _diary(username, entries)
+    (directory / f"{username}.json").write_text(json.dumps(payload), encoding="utf-8")
+    return directory

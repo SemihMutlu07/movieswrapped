@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import threading
 import time
-from unittest.mock import patch
+from unittest.mock import AsyncMock, patch
 
 import pytest
 from httpx import ASGITransport, AsyncClient
@@ -400,6 +400,7 @@ async def client():
 async def test_year_wrapped_route_returns_entries(client):
     payload = {
         "ok": True,
+        "state": "ready",
         "cached": False,
         "username": "semihmutsuz",
         "year": 2026,
@@ -407,31 +408,26 @@ async def test_year_wrapped_route_returns_entries(client):
         "pages": [{"page": 1, "count": 1}],
         "page_count": 1,
         "stats": {"entry_count": 1, "average_rating": 4.0, "top_rated": []},
-        "entries": [{"title": "Heat", "watch_date": "2026-01-02", "rating": 4, "rewatch": False, "film_url": "https://letterboxd.com/film/heat/"}],
+        "entries": [{"title": "Heat", "watch_date": "2026-01-02", "rating": 4, "rewatch": False, "film_url": "https://letterboxd.com/film/heat/", "poster_url": "https://a.ltrbxd.com/heat.jpg"}],
         "attempts": [],
     }
-    with patch("app.routes.diary_year.get_year_wrapped", return_value=payload):
+    with patch("app.routes.diary_year.read_published_year", new_callable=AsyncMock, return_value=payload):
         response = await client.get("/api/year-wrapped", params={"username": "SemihMutsuz"})
     assert response.status_code == 200
     assert response.json()["username"] == "semihmutsuz"
     assert response.json()["stats"]["entry_count"] == 1
+    assert response.json()["entries"][0]["poster_url"].endswith("/heat.jpg")
 
 
 @pytest.mark.asyncio
-async def test_year_wrapped_route_surfaces_block(client):
-    def explode(*_args, **_kwargs):
-        raise DiaryYearError(
-            "scrape_blocked",
-            "Letterboxd blocked the diary request before any films could be read.",
-            {"blocked": [{"http_status": 403, "cf_ray": "ray", "page_title": "Just a moment..."}]},
-        )
-
-    with patch("app.routes.diary_year.get_year_wrapped", side_effect=explode):
-        response = await client.get("/api/year-wrapped", params={"username": "semihmutsuz"})
-    assert response.status_code == 403
+async def test_year_wrapped_route_unknown_user_is_being_prepared(client, monkeypatch, tmp_path):
+    monkeypatch.setenv("YEAR_WRAPPED_DIR", str(tmp_path))
+    response = await client.get("/api/year-wrapped", params={"username": "zzznone"})
+    assert response.status_code == 200
     body = response.json()
-    assert body["error_code"] == "scrape_blocked"
-    assert body["evidence"]["blocked"][0]["cf_ray"] == "ray"
+    assert body["state"] == "being_prepared"
+    assert body["entries"] == []
+    assert body["username"] == "zzznone"
 
 
 @pytest.mark.asyncio

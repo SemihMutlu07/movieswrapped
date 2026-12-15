@@ -431,6 +431,41 @@ def test_checkpoint_resumes_without_rereading_followers(tmp_path, monkeypatch):
     assert statuses == {"semihmutsuz": "scrape_blocked", "pal": "ok"}
 
 
+def test_failed_upsert_does_not_replace_a_good_payload(tmp_path, monkeypatch):
+    saved: list[tuple] = []
+    previous = _payload("semihmutsuz", [_entry("heat", rating=2.5)])
+
+    def blocked(username, year, **_kwargs):
+        raise DiaryYearError("scrape_blocked", "challenged")
+
+    monkeypatch.setattr("app.services.batch_year.scrape_diary_year", blocked)
+    result = _run(
+        tmp_path,
+        monkeypatch,
+        store="supabase",
+        load_wraps=lambda year: {
+            "semihmutsuz": {
+                "username": "semihmutsuz",
+                "year": year,
+                "payload": previous,
+                "stats": previous["stats"],
+                "entry_count": 1,
+                "status": "ok",
+                "source": "diary_html",
+            }
+        },
+        upsert_rows=lambda table, rows, on_conflict: saved.append((table, rows, on_conflict)) or True,
+    )
+    assert result["rows"][0]["status"] == "scrape_blocked"
+    assert "needs_rescrape=1" in result["summary"]
+    wrap = next(call[1][0] for call in saved if call[0] == "year_wrapped")
+    assert wrap["payload"]["entries"][0]["slug"] == "heat"
+    assert wrap["payload"]["entries"][0]["rating"] == 2.5
+    assert wrap["status"] == "needs_rescrape"
+    assert wrap["last_error"]
+    assert wrap["entry_count"] == 1
+
+
 def test_store_flag_chooses_json_or_supabase(tmp_path, monkeypatch):
     saved: list[tuple] = []
 
