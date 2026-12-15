@@ -102,10 +102,8 @@ export function YearStoryDeck({
     }
     return (
       <div className="year-player" data-testid="year-story" data-status={story.status} data-player="true" data-presence="shown">
-        <div className="year-player-stage">
-          <div className="year-lang"><StoryLanguageSwitch /></div>
-          {card}
-        </div>
+        <div className="year-lang"><StoryLanguageSwitch /></div>
+        <div className="year-player-stage">{card}</div>
       </div>
     )
   }

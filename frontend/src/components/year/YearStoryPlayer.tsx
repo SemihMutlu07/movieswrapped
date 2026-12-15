@@ -156,15 +156,15 @@ export function YearStoryPlayer({
       data-paused={paused ? 'true' : 'false'}
       lang={locale}
     >
+      <div className="year-lang">
+        <StoryLanguageSwitch />
+      </div>
       <div
         className="year-player-stage"
         onPointerDown={pointerDown}
         onPointerUp={pointerUp}
         onPointerCancel={() => { holdRef.current = null; setPaused(false) }}
       >
-        <div className="year-lang">
-          <StoryLanguageSwitch />
-        </div>
         <div className="year-bars" aria-hidden="true">
           {beats.map((id, bar) => (
             <i key={id}>

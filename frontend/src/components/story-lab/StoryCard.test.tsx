@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
+import { I18nProvider } from '@/i18n/I18nProvider'
 import { buildYearStory } from '@/lib/story-lab/buildYearStory'
 import { getSemihStory } from '@/lib/story-lab/fixture'
 import { approvedSide, type CardId } from '@/lib/story-lab/variant'
@@ -19,6 +20,18 @@ describe('StoryCard', () => {
     expect(screen.getByText('farklı film')).toBeInTheDocument()
     expect(screen.getByText('165')).toBeInTheDocument()
     expect(screen.getByText('262 saat', { exact: false })).toBeInTheDocument()
+  })
+
+  it('writes the streak range in the active language', () => {
+    render(
+      <I18nProvider locale="en">
+        <div style={{ width: 390, height: 844 }}>
+          <StoryCard story={story} card="13-seri" side={approvedSide('13-seri')} frame="story" play={false} />
+        </div>
+      </I18nProvider>,
+    )
+    expect(screen.getByText('11–18 February')).toBeInTheDocument()
+    expect(screen.queryByText(/Şubat/)).not.toBeInTheDocument()
   })
 
   it('keeps the owner’s joke copy on the Zendaya card', () => {

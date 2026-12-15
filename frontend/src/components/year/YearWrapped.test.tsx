@@ -333,6 +333,32 @@ describe('YearWrapped', () => {
     expect(JSON.stringify(analyticsMocks.trackEvent.mock.calls)).not.toMatch(/semihmutsuz|Heat/);
   });
 
+  it('keeps the share step when the language changes', async () => {
+    fetchYearWrapped.mockResolvedValue({
+      ok: true,
+      username: 'ada',
+      year: 2026,
+      source: 'diary_html',
+      stored: true,
+      stats: { entry_count: 1, rewatch_known: false, average_rating: 4, top_rated: [] },
+      entries: [{ title: 'Heat', watch_date: '2026-01-02', rating: 4, rewatch: false, slug: 'heat' }],
+    });
+    render(
+      <I18nProvider locale="en">
+        <YearWrapped initialUsername="ada" />
+      </I18nProvider>,
+    );
+    const next = await screen.findByRole('button', { name: 'Next story' });
+    for (let step = 0; step < 12 && screen.getByTestId('year-story').getAttribute('data-beat') !== 'share'; step += 1) {
+      fireEvent.click(next);
+    }
+    expect(screen.getByTestId('year-story')).toHaveAttribute('data-beat', 'share');
+    fireEvent.click(screen.getByRole('button', { name: 'Turkish' }));
+    expect(screen.getByTestId('year-story')).toHaveAttribute('data-beat', 'share');
+    expect(fetchYearWrapped).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('button', { name: 'Hikâyeyi paylaş' })).toBeInTheDocument();
+  });
+
   it('records an in-page year lookup without the username', () => {
     fetchYearWrapped.mockReturnValue(new Promise(() => undefined));
     render(

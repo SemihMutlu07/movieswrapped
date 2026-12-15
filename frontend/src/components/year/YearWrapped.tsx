@@ -39,6 +39,8 @@ export default function YearWrapped({
   initialUsername?: string;
 }) {
   const { t, locale, ready } = useI18n();
+  const copyRef = useRef(t);
+  copyRef.current = t;
   const viewTracked = useRef(false);
   // First render must match the static HTML, which has no URL to read: only
   // the prop counts until mount. ?u= and /u/<name> are read in the effect.
@@ -99,13 +101,13 @@ export default function YearWrapped({
         if (err.name === 'AbortError') return;
         setFailure({
           code: err.code || 'scrape_failed',
-          message: err.message || t('year.failedTitle'),
+          message: err.message || copyRef.current('year.failedTitle'),
           evidence: err.evidence,
         });
         setLoading(false);
       });
     return () => controller.abort();
-  }, [username, t]);
+  }, [username]);
 
   async function share() {
     const name = payload?.username || username;

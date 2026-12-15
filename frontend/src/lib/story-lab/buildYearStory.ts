@@ -143,6 +143,8 @@ function personRun(name: string, films: StoryFilm[]): PersonRun {
     fromTitle: window[0].title,
     toTitle: window[window.length - 1].title,
     rangeLabel: formatRange(window[0].date, window[window.length - 1].date),
+    start: window[0].date,
+    end: window[window.length - 1].date,
   } : null
   const strip = [
     window[0],
@@ -410,6 +412,8 @@ export function buildYearStory(input: StoryBuildInput): YearStory {
   const actor = topActorName ? personRun(topActorName, ordered) : null
   const binge = actor?.binge ? {
     rangeLabel: actor.binge.rangeLabel,
+    start: actor.binge.start,
+    end: actor.binge.end,
     fromTitle: actor.binge.fromTitle,
     toTitle: actor.binge.toTitle,
     days: actor.binge.days,
@@ -552,10 +556,12 @@ export function spokenTitle(title: string): string {
   return title
 }
 
-export function bingeSentence(story: YearStory): string | null {
+export function bingeSentence(story: YearStory, locale: 'en' | 'tr' = 'tr'): string | null {
   if (!story.binge) return null
-  const { rangeLabel, fromTitle, toTitle, days, count, noun } = story.binge
-  return `${rangeLabel}: ${ablative(spokenTitle(fromTitle))} ${dative(spokenTitle(toTitle))} ${days} günde ${count} ${noun}.`
+  const { fromTitle, toTitle, days, count, noun, start, end, rangeLabel } = story.binge
+  const range = start && end ? formatRange(start, end, locale) : rangeLabel
+  if (locale === 'en') return `${range}: ${count} ${count === 1 ? 'film' : 'films'} in ${days} ${days === 1 ? 'day' : 'days'}.`
+  return `${range}: ${ablative(spokenTitle(fromTitle))} ${dative(spokenTitle(toTitle))} ${days} günde ${count} ${noun}.`
 }
 
 export { stars, filmCaption, utcDay }

@@ -72,10 +72,52 @@
 }
 
 .year-player .slab-card[data-card='05-ritim'] .slab-body,
-.year-player .slab-card[data-card='11-kulup'] .slab-body,
 .year-story-frame .slab-card[data-card='05-ritim'] .slab-body,
-.year-story-frame .slab-card[data-card='11-kulup'] .slab-body {
+.year-player .slab-card[data-card='02-toplam'] .slab-body,
+.year-player .slab-card[data-card='03-ilk-son'] .slab-body,
+.year-player .slab-card[data-card='04-tam-puan'] .slab-body,
+.year-player .slab-card[data-card='16-tekrar'] .slab-body,
+.year-player .slab-card[data-card='13-seri'] .slab-body {
   justify-content: space-between;
+}
+
+.year-player .slab-pair,
+.year-player .slab-strip,
+.year-player .slab-grid {
+  flex: 1 1 auto;
+  min-height: 0;
+  align-content: center;
+}
+
+.year-player .slab-grid:has(> :only-child) {
+  grid-template-columns: minmax(0, 62%);
+  justify-content: center;
+}
+
+.year-player .slab-strip:has(> :only-child) {
+  justify-content: center;
+}
+
+.year-player .slab-strip:has(> :only-child) .slab-shot {
+  flex: 0 1 62%;
+}
+
+.slab-lead,
+.slab-club-title {
+  display: flex;
+  flex-direction: column;
+}
+
+.year-player .slab-club-title .slab-huge,
+.year-story-frame .slab-club-title .slab-huge {
+  line-height: 0.72;
+  margin: 0;
+}
+
+.year-player .slab-club-title .slab-h1,
+.year-story-frame .slab-club-title .slab-h1 {
+  margin: 0;
+  line-height: 0.82;
 }
 
 .year-player .slab-chart,
@@ -141,12 +183,13 @@
   justify-content: center;
   background: #070605;
   box-sizing: border-box;
+  padding-top: max(52px, env(safe-area-inset-top));
 }
 
 .year-player-stage {
   position: relative;
-  height: 100dvh;
-  width: min(100vw, calc(100dvh * 9 / 16));
+  height: calc(100dvh - max(52px, env(safe-area-inset-top)));
+  width: min(100vw, calc((100dvh - max(52px, env(safe-area-inset-top))) * 9 / 16));
   max-width: 100vw;
   container-type: size;
   overflow: hidden;
@@ -170,9 +213,9 @@
 
 .year-lang {
   position: absolute;
-  z-index: 6;
-  top: calc(max(10px, env(safe-area-inset-top)) + 16px);
-  right: 4%;
+  z-index: 8;
+  top: max(6px, env(safe-area-inset-top));
+  right: 12px;
 }
 
 .year-player-slide,
@@ -331,22 +374,27 @@
 }
 
 .share-row {
-  display: flex;
-  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  flex: 1 1 auto;
   align-items: center;
-  justify-content: center;
-  gap: calc(1.2 * var(--u));
+  justify-items: center;
+  min-height: 0;
+  gap: calc(1.6 * var(--u));
+  container-type: size;
 }
 
 .share-row img {
-  width: 22%;
+  width: auto;
+  height: min(100cqh, calc(46cqw * 1.5));
   aspect-ratio: 2 / 3;
   object-fit: cover;
   border-radius: calc(1 * var(--u));
 }
 
 .share-row img:only-child {
-  width: 46%;
+  grid-column: 1 / -1;
+  height: min(92cqh, calc(70cqw * 1.5));
 }
 
 .year-share-export {

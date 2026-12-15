@@ -7,7 +7,7 @@ import { useOptionalI18n } from '@/i18n/I18nProvider'
 import { bingeSentence, filmHasPoster } from '@/lib/story-lab/buildYearStory'
 import { storyCopy } from '@/lib/story-year/storyCopy'
 import { cardSummary } from '@/lib/story-lab/summaries'
-import { filmCaption, formatDayMonth, stars } from '@/lib/story-lab/turkish'
+import { filmCaption, formatDayMonth, formatRange, stars } from '@/lib/story-lab/turkish'
 import type { StoryFilm, StoryQuote, YearStory } from '@/lib/story-lab/types'
 import { CARD_IDS, CARD_LABELS, THEMES, type CardId, type VariantSide } from '@/lib/story-lab/variant'
 
@@ -134,10 +134,10 @@ function WideCard({
   )
 }
 
-function FilmMeta({ film, dateStyle, repeat }: { film: StoryFilm, dateStyle: 'upper' | 'full' | 'short', repeat: string }) {
+function FilmMeta({ film, dateStyle, repeat, locale }: { film: StoryFilm, dateStyle: 'upper' | 'full' | 'short', repeat: string, locale: 'en' | 'tr' }) {
   return (
     <>
-      <p className="slab-date">{formatDayMonth(film.date, dateStyle)}</p>
+      <p className="slab-date">{formatDayMonth(film.date, dateStyle, locale)}</p>
       <p className="slab-tt">{film.displayTitle}</p>
       {stars(film.rating) ? <p className="slab-stars">{stars(film.rating)}</p> : null}
       {film.rewatch ? <p className="slab-kicker">{repeat}</p> : null}
@@ -216,10 +216,10 @@ export function StoryCard({
         <p className="slab-kicker hi">Movies Wrapped · {story.year}</p>
         <h2 className="slab-h1">
           <span className="slab-username">{story.username}</span>
-          <span className="slab-suffix">{locale === 'tr' ? `${story.possessiveName.slice(story.username.length)} ${story.yearPossessive}` : story.year}</span>
+          <span className="slab-suffix">{story.year}</span>
         </h2>
         {stats.logs > 0 ? (
-          <p className="slab-copy"><b className="hi"><CountUp value={stats.logs} play={motionOn} /></b> {L.introCounted}</p>
+          <p className="slab-copy"><b className="hi"><CountUp value={stats.logs} play={motionOn} /></b> {L.introCounted(stats.logs)}</p>
         ) : (
           <p className="slab-copy">{L.introEmpty}</p>
         )}
@@ -229,15 +229,17 @@ export function StoryCard({
   } else if (card === '02-toplam') {
     body = (
       <>
-        <p className="slab-huge"><CountUp value={stats.uniqueFilms} play={motionOn} /></p>
-        <h2 className="slab-h1">{L.films}</h2>
-        {stats.minutes > 0 ? (
-          <p className="slab-copy">{L.hours(stats.hours, stats.days, stats.leftoverHours)}</p>
-        ) : null}
+        <div className="slab-lead">
+          <p className="slab-huge"><CountUp value={stats.uniqueFilms} play={motionOn} /></p>
+          <h2 className="slab-h1">{L.films(stats.uniqueFilms)}</h2>
+          {stats.minutes > 0 ? (
+            <p className="slab-copy">{L.hours(stats.hours, stats.days, stats.leftoverHours)}</p>
+          ) : null}
+        </div>
         <div className="slab-row3">
-          <div><b><CountUp value={stats.logs} play={motionOn} /></b><span>{L.logs}</span></div>
+          <div><b><CountUp value={stats.logs} play={motionOn} /></b><span>{L.logs(stats.logs)}</span></div>
           {stats.rewatchesKnown === false || stats.logs < 2 ? null : (
-            <div><b><CountUp value={stats.rewatches} play={motionOn} /></b><span>{L.rewatches}</span></div>
+            <div><b><CountUp value={stats.rewatches} play={motionOn} /></b><span>{L.rewatches(stats.rewatches)}</span></div>
           )}
           <div><b><CountUp value={stats.releasesThisYear} play={motionOn} /></b><span>{L.madeIn(story.year)}</span></div>
         </div>
@@ -249,13 +251,15 @@ export function StoryCard({
     const showLast = Boolean(last && filmHasPoster(last) && !(first && last.slug === first.slug && last.date === first.date))
     body = (
       <>
-        <p className="slab-kicker">{L.firstLast}</p>
-        <h2 className="slab-h1">
-          {first?.rating === 5 ? <>{L.firstLastFive}<br /><span className="hi">★</span></> : <>{L.firstLastPlain}<br /><span className="hi">{L.filmsWord}</span></>}
-        </h2>
+        <div className="slab-lead">
+          <p className="slab-kicker">{L.firstLast}</p>
+          <h2 className="slab-h1">
+            {first?.rating === 5 ? <>{L.firstLastFive}<br /><span className="hi">★</span></> : <>{L.firstLastPlain}<br /><span className="hi">{L.filmsWord(2)}</span></>}
+          </h2>
+        </div>
         <div className="slab-pair">
-          {first && filmHasPoster(first) ? <div><Shot film={first} mode={mode} /><FilmMeta film={first} dateStyle="upper" repeat={L.repeat} /></div> : null}
-          {showLast && last ? <div><Shot film={last} mode={mode} /><FilmMeta film={last} dateStyle="upper" repeat={L.repeat} /></div> : null}
+          {first && filmHasPoster(first) ? <div><Shot film={first} mode={mode} /><FilmMeta film={first} dateStyle="upper" repeat={L.repeat} locale={locale} /></div> : null}
+          {showLast && last ? <div><Shot film={last} mode={mode} /><FilmMeta film={last} dateStyle="upper" repeat={L.repeat} locale={locale} /></div> : null}
         </div>
       </>
     )
@@ -263,9 +267,11 @@ export function StoryCard({
     const films = story.rewatchFilms.filter((film) => filmHasPoster(film)).slice(0, 4)
     body = (
       <>
-        <p className="slab-kicker">{L.again}</p>
-        <p className="slab-huge"><CountUp value={story.rewatchFilms.length} play={motionOn} /></p>
-        <h2 className="slab-h1">{L.rewatchesTitle}</h2>
+        <div className="slab-lead">
+          <p className="slab-kicker">{L.again}</p>
+          <p className="slab-huge"><CountUp value={story.rewatchFilms.length} play={motionOn} /></p>
+          <h2 className="slab-h1">{L.rewatchesTitle}</h2>
+        </div>
         <div className="slab-strip">
           {films.map((film) => <Shot key={`${film.slug}-${film.date}`} film={film} mode={mode} />)}
         </div>
@@ -278,10 +284,12 @@ export function StoryCard({
     const streakShown = streakFilms.length > 0 ? streakFilms : (streak?.films ?? []).filter((film) => filmHasPoster(film)).slice(1)
     body = (
       <>
-        <p className="slab-kicker">{L.streak}</p>
-        <p className="slab-huge"><CountUp value={streak?.days ?? 0} play={motionOn} /></p>
-        <h2 className="slab-h1">{L.streakDays}</h2>
-        {streak && streak.days > 1 ? <p className="slab-copy"><b>{streak.label}</b></p> : null}
+        <div className="slab-lead">
+          <p className="slab-kicker">{L.streak}</p>
+          <p className="slab-huge"><CountUp value={streak?.days ?? 0} play={motionOn} /></p>
+          <h2 className="slab-h1">{L.streakDays}</h2>
+          {streak && streak.days > 1 ? <p className="slab-copy"><b>{formatRange(streak.start, streak.end, locale)}</b></p> : null}
+        </div>
         <div className="slab-strip">
           {streakShown.map((film) => (
             <Shot key={`${film.slug}-${film.date}`} film={film} mode={mode} />
@@ -301,7 +309,7 @@ export function StoryCard({
             <Shot film={film} mode={mode} />
             <div>
               <p className="slab-tt">{film.displayTitle}</p>
-              <p className="slab-date">{formatDayMonth(film.date, 'full')}</p>
+              <p className="slab-date">{formatDayMonth(film.date, 'full', locale)}</p>
             </div>
           </div>
         ) : null}
@@ -331,9 +339,11 @@ export function StoryCard({
     const averageLabel = stats.ratedCount > 0 && Number.isFinite(stats.average) ? stats.average.toFixed(2) : '—'
     body = (
       <>
-        <p className="slab-kicker hi">{L.rating}</p>
-        <p className="slab-h1">{averageLabel}</p>
-        <h2 className="slab-h1">{stats.ratedCount ? L.average : L.noRating}</h2>
+        <div className="slab-lead">
+          <p className="slab-kicker hi">{L.rating}</p>
+          <p className="slab-h1">{averageLabel}</p>
+          <h2 className="slab-h1">{stats.ratedCount ? L.average : L.noRating}</h2>
+        </div>
         <div className="slab-grid">
           {highlights.map((film) => <Shot key={`${film.slug}-${film.date}`} film={film} mode={mode} />)}
         </div>
@@ -344,9 +354,11 @@ export function StoryCard({
     const averageLabel = Number.isFinite(stats.average) ? stats.average.toFixed(2) : '—'
     body = (
       <>
-        <p className="slab-kicker hi">{L.perfect}</p>
-        <p className="slab-huge"><CountUp value={stats.fiveStarCount} play={motionOn} /></p>
-        <h2 className="slab-h1">{L.timesFive}</h2>
+        <div className="slab-lead">
+          <p className="slab-kicker hi">{L.perfect}</p>
+          <p className="slab-huge"><CountUp value={stats.fiveStarCount} play={motionOn} /></p>
+          <h2 className="slab-h1">{L.timesFive}</h2>
+        </div>
         <div className="slab-grid">
           {story.fiveStars.map((film) => <Shot key={`${film.slug}-${film.date}`} film={film} mode={mode} />)}
         </div>
@@ -360,7 +372,7 @@ export function StoryCard({
     body = (
       <>
         <p className="slab-kicker">{L.rhythm}</p>
-        <h2 className="slab-h1">{L.month(peakMonth?.month ?? 1)}<br /><span className="hi">{story.peakMonth.count} {L.filmsWord}</span></h2>
+        <h2 className="slab-h1">{L.month(peakMonth?.month ?? 1)}<br /><span className="hi">{story.peakMonth.count} {L.filmsWord(story.peakMonth.count)}</span></h2>
         <div className="slab-chart" aria-hidden="true">
           {story.months.map((month) => (
             <div key={month.month} className={`slab-col${month.count === peak && month.month === peakMonth?.month ? ' peak' : ''}`}>
@@ -371,7 +383,7 @@ export function StoryCard({
           ))}
         </div>
         <p className="slab-copy">
-          {binge ? <><b>{bingeSentence(story)?.replace(/\.$/, '')}.</b><br /></> : null}
+          {binge ? <><b>{bingeSentence(story, locale)?.replace(/\.$/, '')}.</b><br /></> : null}
           {L.quiet(L.month(quietMonth?.month ?? 1), story.quietMonth.count)}
         </p>
       </>
@@ -402,7 +414,7 @@ export function StoryCard({
             <Shot film={hero.film} mode={mode} />
             <div>
               <p className="slab-tt">{filmCaption(hero.film)}</p>
-              <p className="slab-stars">{hero.dateLabel}{hero.stars ? ` · ${hero.stars}` : ''}</p>
+              <p className="slab-stars">{formatDayMonth(hero.film.date, 'full', locale)}{hero.stars ? ` · ${hero.stars}` : ''}</p>
             </div>
           </div>
         ) : null}
@@ -420,7 +432,7 @@ export function StoryCard({
             <p className="slab-huge hi2"><CountUp value={actor.count} play={motionOn} /></p>
             <p className="slab-copy">
               {L.filmWord}
-              {actor.binge ? <><br /><b>{L.inAWeek(actor.binge.rangeLabel)}</b></> : null}
+              {actor.binge ? <><br /><b>{L.inAWeek(formatRange(actor.binge.start, actor.binge.end, locale))}</b></> : null}
             </p>
           </div>
         ) : <p className="slab-copy">{L.noCast}</p>}
@@ -430,7 +442,7 @@ export function StoryCard({
         <p className="slab-kicker hi2">{L.directors}</p>
         <div className="slab-copy">
           {story.directors.map((director) => (
-            <p key={director.name} className="slab-copy"><b>{director.shortName} {director.count}</b> — {director.spanLabel}</p>
+            <p key={director.name} className="slab-copy"><b>{director.shortName} {director.count}</b> — {locale === 'en' && director.films.length > 0 ? formatRange(director.films[0].date, director.films[director.films.length - 1].date, 'en') : director.spanLabel}</p>
           ))}
         </div>
       </>
@@ -447,7 +459,7 @@ export function StoryCard({
         <div className="slab-caps">
           {(spot?.films ?? []).map((film) => (
             <span key={`${film.slug}-cap`}>
-              {formatDayMonth(film.date, 'short')} · {film.displayTitle}{film.rewatch ? ` (${L.repeat})` : ''}
+              {formatDayMonth(film.date, 'short', locale)} · {film.displayTitle}{film.rewatch ? ` (${L.repeat})` : ''}
             </span>
           ))}
         </div>
@@ -469,7 +481,7 @@ export function StoryCard({
           </h2>
         </div>
         <div className="slab-facts">
-          <div><b><CountUp value={story.busiestDay.count} play={motionOn} /></b><span>{L.dayFilms} · {story.busiestDay.label}</span></div>
+          <div><b><CountUp value={story.busiestDay.count} play={motionOn} /></b><span>{L.dayFilms} · {story.busiestDay.date ? formatDayMonth(story.busiestDay.date, 'full', locale) : story.busiestDay.label}</span></div>
           <div><b><CountUp value={stats.hours} play={motionOn} /></b><span>{L.hoursScreen}</span></div>
           <div><b><CountUp value={reviews.youtubeMentions} play={motionOn} /></b><span>{L.youtube}</span></div>
         </div>
@@ -484,8 +496,10 @@ export function StoryCard({
     body = (
       <>
         <p className="slab-kicker">{L.club}</p>
-        <p className="slab-huge">{club.label}</p>
-        <h2 className="slab-h1">{L.clubTitle}</h2>
+        <div className="slab-club-title">
+          <p className="slab-huge">{club.label}</p>
+          <h2 className="slab-h1">{L.clubTitle}</h2>
+        </div>
         <div className="slab-meter" aria-hidden="true">
           <b style={{ width: `${place(club.count)}%` }} />
           <u style={{ left: `${place(club.count)}%` }}>{club.count}</u>
@@ -495,7 +509,7 @@ export function StoryCard({
         </div>
         <p className="slab-copy">
           {club.next ? <><b>{L.clubNext(club.next, club.remaining)}</b><br /></> : null}
-          {L.clubPace(club.daysLeft, String(club.perDay))}
+          {L.clubPace(club.daysLeft, club.daysLeft > 0 ? club.remaining / club.daysLeft : 0)}
         </p>
       </>
     )
@@ -505,9 +519,9 @@ export function StoryCard({
       <>
         <p className="slab-kicker hi">{story.year} · @{story.username}</p>
         <div className="slab-sh">
-          <div><b><CountUp value={stats.uniqueFilms} play={motionOn} /></b><span>{L.filmsWord}</span></div>
-          <div><b><CountUp value={stats.hours} play={motionOn} /></b><span>{L.shareHours}</span></div>
-          <div><b><CountUp value={reviews.count} play={motionOn} /></b><span>{L.shareReviews}</span></div>
+          <div><b><CountUp value={stats.uniqueFilms} play={motionOn} /></b><span>{L.filmsWord(stats.uniqueFilms)}</span></div>
+          <div><b><CountUp value={stats.hours} play={motionOn} /></b><span>{L.shareHours(stats.hours)}</span></div>
+          <div><b><CountUp value={reviews.count} play={motionOn} /></b><span>{L.shareReviews(reviews.count)}</span></div>
           <div><b className="word hi">{word}</b><span>{L.shareWord}</span></div>
         </div>
         <div className="slab-strip">

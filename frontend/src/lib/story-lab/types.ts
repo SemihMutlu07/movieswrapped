@@ -64,6 +64,8 @@ export type PersonRun = {
     fromTitle: string
     toTitle: string
     rangeLabel: string
+    start: string
+    end: string
   } | null
 }
 
@@ -126,6 +128,8 @@ export type YearStory = {
   quietMonth: { name: string, count: number }
   binge: {
     rangeLabel: string
+    start: string
+    end: string
     fromTitle: string
     toTitle: string
     days: number

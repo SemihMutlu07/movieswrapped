@@ -74,7 +74,7 @@ for (const viewport of [
       expect(box!.x).toBeGreaterThan(200)
     } else {
       expect(box!.width).toBeGreaterThan(370)
-      expect(box!.height).toBeGreaterThan(800)
+      expect(box!.height).toBeGreaterThan(740)
     }
     await shot(page, `${viewport.name}/intro`)
     if (viewport.name === 'phone') {

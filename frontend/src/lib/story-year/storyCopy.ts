@@ -1,5 +1,13 @@
 import type { Locale } from '@/i18n/locales'
 
+export function storyPlural(locale: Locale, count: number, one: string, other: string): string {
+  return new Intl.PluralRules(locale).select(count) === 'one' ? one : other
+}
+
+export function storyDecimal(locale: Locale, value: number): string {
+  return new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(value)
+}
+
 const EN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 const TR_MONTHS = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']
 const EN_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -9,11 +17,11 @@ export type StoryCopy = {
   month: (index: number) => string
   shortMonth: (index: number) => string
   introEmpty: string
-  introCounted: string
+  introCounted: (count: number) => string
   tap: string
-  films: string
-  logs: string
-  rewatches: string
+  films: (count: number) => string
+  logs: (count: number) => string
+  rewatches: (count: number) => string
   madeIn: (year: number) => string
   hours: (hours: number, days: number, leftover: number) => string
   firstLast: string
@@ -40,7 +48,7 @@ export type StoryCopy = {
   timesFive: string
   averageLine: (count: number, average: string) => string
   rhythm: string
-  filmsWord: string
+  filmsWord: (count: number) => string
   reviews: string
   reviewMeta: (words: string, chars: number, pct: number) => string
   topWord: string
@@ -57,10 +65,10 @@ export type StoryCopy = {
   club: string
   clubTitle: string
   clubNext: (next: number, remaining: number) => string
-  clubPace: (days: number, perDay: string) => string
+  clubPace: (days: number, perDay: number) => string
   shareWord: string
-  shareReviews: string
-  shareHours: string
+  shareReviews: (count: number) => string
+  shareHours: (count: number) => string
   saveCards: string
   preparingTitle: string
   preparingBody: string
@@ -97,11 +105,11 @@ export function storyCopy(locale: Locale): StoryCopy {
       month: (index) => EN_MONTHS[index - 1] || '',
       shortMonth: (index) => EN_SHORT[index - 1] || '',
       introEmpty: 'Nothing logged this year.',
-      introCounted: 'logs, counted and lined up.',
+      introCounted: (count) => `${storyPlural('en', count, 'log', 'logs')}, counted and lined up.`,
       tap: 'tap →',
-      films: 'different films',
-      logs: 'logs',
-      rewatches: 'rewatches',
+      films: (count) => storyPlural('en', count, 'different film', 'different films'),
+      logs: (count) => storyPlural('en', count, 'log', 'logs'),
+      rewatches: (count) => storyPlural('en', count, 'rewatch', 'rewatches'),
       madeIn: (year) => `${year} releases`,
       hours: (hours, days, leftover) => `At least ${hours} hours. That’s ${days} days and ${leftover} hours.`,
       firstLast: 'First and last',
@@ -121,14 +129,14 @@ export function storyCopy(locale: Locale): StoryCopy {
       rating: 'Rating',
       average: 'average',
       noRating: 'no rating',
-      ratedLine: (count) => `${count} rated films.`,
+      ratedLine: (count) => `${count} ${storyPlural('en', count, 'rated film', 'rated films')}.`,
       noFives: 'No five stars.',
       unratedYear: 'Nothing was rated.',
       perfect: 'Top marks',
       timesFive: 'times you gave 5',
-      averageLine: (count, average) => `Average ${average} across ${count} rated films.`,
+      averageLine: (count, average) => `Average ${average} across ${count} ${storyPlural('en', count, 'rated film', 'rated films')}.`,
       rhythm: 'The year’s rhythm',
-      filmsWord: 'films',
+      filmsWord: (count) => storyPlural('en', count, 'film', 'films'),
       reviews: 'Your reviews',
       reviewMeta: (words, chars, pct) => `${words} words · ${chars} characters on average · ${pct}% Turkish`,
       topWord: 'The word you wrote most',
@@ -145,10 +153,10 @@ export function storyCopy(locale: Locale): StoryCopy {
       club: 'Your club',
       clubTitle: 'club',
       clubNext: (next, remaining) => `${remaining} films to the ${next} club.`,
-      clubPace: (days, perDay) => `${days} days until 31 December. ${perDay} films a day.`,
+      clubPace: (days, perDay) => `${days} days until 31 December. ${storyDecimal('en', perDay)} ${storyPlural('en', perDay, 'film', 'films')} a day.`,
       shareWord: 'favorite word',
-      shareReviews: 'reviews',
-      shareHours: 'hours',
+      shareReviews: (count) => storyPlural('en', count, 'review', 'reviews'),
+      shareHours: (count) => storyPlural('en', count, 'hour', 'hours'),
       saveCards: 'Save every card',
       preparingTitle: 'Your Wrapped is being prepared.',
       preparingBody: 'This year’s diary isn’t ready yet. The story will open here when it is.',
@@ -183,11 +191,11 @@ export function storyCopy(locale: Locale): StoryCopy {
     month: (index) => TR_MONTHS[index - 1] || '',
     shortMonth: (index) => TR_SHORT[index - 1] || '',
     introEmpty: 'Bu yıl günlüğe film düşmemiş.',
-    introCounted: 'kayıtta sayıldı ve sıralandı.',
+    introCounted: (count) => `${storyPlural('tr', count, 'kayıtta', 'kayıtta')} sayıldı ve sıralandı.`,
     tap: 'dokun →',
-    films: 'farklı film',
-    logs: 'kayıt',
-    rewatches: 'tekrar',
+    films: () => 'farklı film',
+    logs: (count) => storyPlural('tr', count, 'kayıt', 'kayıt'),
+    rewatches: (count) => storyPlural('tr', count, 'tekrar', 'tekrar'),
     madeIn: (year) => `${year} yapımı`,
     hours: (hours, days, leftover) => `En az ${hours} saat ekran. Yani ${days} gün ${leftover} saat.`,
     firstLast: 'İlk ve son',
@@ -214,7 +222,7 @@ export function storyCopy(locale: Locale): StoryCopy {
     timesFive: 'kez 5 yıldız',
     averageLine: (count, average) => `${count} puanlı filmde ortalaman ${average}.`,
     rhythm: 'Yılın ritmi',
-    filmsWord: 'film',
+    filmsWord: (count) => storyPlural('tr', count, 'film', 'film'),
     reviews: 'İncelemelerin',
     reviewMeta: (words, chars, pct) => `${words} kelime · ortalama ${chars} karakter · %${pct} Türkçe`,
     topWord: 'En çok yazdığın kelime',
@@ -231,10 +239,10 @@ export function storyCopy(locale: Locale): StoryCopy {
     club: 'Kulübün',
     clubTitle: 'kulübü',
     clubNext: (next, remaining) => `${next} kulübüne ${remaining} film kaldı.`,
-    clubPace: (days, perDay) => `31 Aralık’a ${days} gün var. Günde ${perDay} film.`,
+    clubPace: (days, perDay) => `31 Aralık’a ${days} gün var. Günde ${storyDecimal('tr', perDay)} ${storyPlural('tr', perDay, 'film', 'film')}.`,
     shareWord: 'en sevdiğin kelime',
-    shareReviews: 'inceleme',
-    shareHours: 'saat',
+    shareReviews: (count) => storyPlural('tr', count, 'inceleme', 'inceleme'),
+    shareHours: (count) => storyPlural('tr', count, 'saat', 'saat'),
     saveCards: 'Tüm kartları kaydet',
     preparingTitle: 'Wrapped hazırlanıyor.',
     preparingBody: 'Bu yılın günlüğü henüz hazır değil. Hazır olunca hikâye burada açılır.',
