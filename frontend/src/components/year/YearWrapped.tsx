@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 
 import { YearStoryDeck } from '@/components/year/YearStoryDeck';
+import { deriveWrapStatus } from '@/lib/story-year/wrapStatus';
 import { useI18n } from '@/i18n/I18nProvider';
 import { trackEvent } from '@/lib/analytics';
 import { fetchYearWrapped, type YearWrappedPayload } from '@/lib/api';
@@ -213,7 +214,7 @@ export default function YearWrapped({
           </section>
         )}
 
-        {payload?.source === 'rss' && (
+        {payload?.source === 'rss' && deriveWrapStatus(payload) !== 'preparing' && (
           <p role="note" className="rounded-2xl border border-[#ff8000]/40 bg-[#ff8000]/10 p-4 text-sm leading-6 text-white">
             {stats && stats.entry_count > 0 && payload.coverage?.partial && t('year.rssPartial', {
               count: stats.entry_count,

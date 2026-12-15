@@ -17,15 +17,17 @@ export const WRAP_STATUSES: readonly WrapStatus[] = [
   'no_reviews',
   'diary_not_used',
   'partial',
+  'preparing',
 ]
 
 /** Full deck is the wrong shape: say what happened and offer the ZIP. */
 export function isStatusOnly(status: WrapStatus): boolean {
-  return status === 'empty_year' || status === 'private_or_missing' || status === 'diary_not_used'
+  return status === 'empty_year' || status === 'private_or_missing' || status === 'diary_not_used' || status === 'preparing'
 }
 
 export function deriveWrapStatus(payload: YearWrappedPayload): WrapStatus {
   if (payload.status && (WRAP_STATUSES as readonly string[]).includes(payload.status)) return payload.status
+  if (payload.stored !== true && payload.source !== 'diary_html') return 'preparing'
   const entries = payload.entries ?? []
   const dated = entries.filter((entry) => entry.watch_date)
   if (payload.source === 'unavailable' || payload.ok === false) return 'private_or_missing'
@@ -47,6 +49,12 @@ export function noticeFor(status: WrapStatus, logs: number): StoryNotice | null 
         kicker: '2026',
         title: 'Bu yıl sessiz.',
         body: 'Günlükte 2026 filmi yok. Bir kayıt düştüğünde hikâye burada başlar.',
+      }
+    case 'preparing':
+      return {
+        kicker: '2026',
+        title: 'Wrapped hazırlanıyor.',
+        body: 'Bu yılın günlüğü henüz hazır değil. Hazır olunca hikâye burada açılır.',
       }
     case 'private_or_missing':
       return {

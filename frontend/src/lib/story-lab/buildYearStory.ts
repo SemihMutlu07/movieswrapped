@@ -1,3 +1,4 @@
+import { scoreOf } from './rating'
 import {
   ablative,
   dayDiff,
@@ -49,14 +50,13 @@ function toFilm(raw: DiaryFilm, index: number, localTitles: Record<string, strin
   const slug = (raw.slug || raw.title || `film-${index}`).trim()
   const localTitle = localTitles[slug] ?? null
   const title = raw.title?.trim() || slug
-  const rating = raw.rating_fixed ?? raw.rating ?? null
   return {
     title,
     localTitle,
     displayTitle: localTitle || title,
     year: raw.release_year ?? null,
     date: raw.watch_date,
-    rating: typeof rating === 'number' ? rating : null,
+    rating: scoreOf(raw.rating_fixed ?? raw.rating ?? null),
     rewatch: Boolean(raw.rewatch),
     slug,
     runtime: raw.runtime ?? null,

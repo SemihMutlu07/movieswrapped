@@ -5,6 +5,7 @@ import re
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import Response
 
+from app.services.poster_proxy import allowed_poster_src
 from app.services.tmdb_client import pick_movie_result_id, tmdb_get
 from app.security import enforce_rate_limit
 
@@ -95,6 +96,39 @@ async def search_tmdb_movie(request: Request, title: str, year: int | None = Non
 
     except Exception as exc:
         raise HTTPException(status_code=502, detail="TMDB lookup failed") from exc
+
+
+@router.get("/poster-proxy")
+async def poster_proxy(request: Request, src: str):
+    """Proxy a Letterboxd poster so the share PNG can include it."""
+    enforce_rate_limit(request, "poster_proxy", limit=80, window=60)
+    try:
+        url = allowed_poster_src(src)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail="Invalid poster URL") from exc
+    session = request.app.state.aiohttp_session
+    try:
+        async with session.get(url) as resp:
+            if resp.status != 200:
+                raise HTTPException(status_code=404, detail="Image not found")
+            data = await resp.read()
+            if len(data) > 8 * 1024 * 1024:
+                raise HTTPException(status_code=413, detail="Image is too large")
+            media_type = resp.headers.get("Content-Type", "")
+            if not media_type.startswith("image/"):
+                raise HTTPException(status_code=502, detail="Upstream response was not an image")
+            return Response(
+                content=data,
+                media_type=media_type,
+                headers={
+                    "Access-Control-Allow-Origin": "*",
+                    "Cache-Control": "public, max-age=86400",
+                },
+            )
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail="Poster proxy failed") from exc
 
 
 @router.get("/tmdb-proxy/{path:path}")

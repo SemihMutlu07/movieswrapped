@@ -30,6 +30,12 @@
   container-type: size;
 }
 
+.year-player .year-story-frame {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+}
+
 .year-story-frame > div {
   width: 100%;
   height: 100%;
@@ -74,6 +80,204 @@
   text-transform: uppercase;
   text-align: center;
   padding: 24px;
+}
+
+.year-player {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  background: #070605;
+}
+
+.year-player-stage {
+  position: relative;
+  height: 100dvh;
+  width: min(100vw, calc(100dvh * 9 / 16));
+  max-width: 100vw;
+  container-type: size;
+  overflow: hidden;
+  background: #14110f;
+}
+
+.year-player[data-beat='share'] .year-player-stage {
+  height: calc(100dvh - 196px);
+  width: min(100vw, calc((100dvh - 196px) * 9 / 16));
+}
+
+.year-player-slide,
+.year-player-slide > div {
+  width: 100%;
+  height: 100%;
+}
+
+.year-player .slab-bars { display: none; }
+
+.year-bars {
+  position: absolute;
+  z-index: 5;
+  left: 4%;
+  right: 4%;
+  top: max(10px, env(safe-area-inset-top));
+  display: flex;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.year-bars i {
+  flex: 1;
+  height: 3px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.28);
+  overflow: hidden;
+}
+
+.year-bars b {
+  display: block;
+  height: 100%;
+  background: #fff;
+}
+
+.year-hit {
+  position: absolute;
+  z-index: 4;
+  top: 28px;
+  bottom: 0;
+  width: 32%;
+  border: 0;
+  background: transparent;
+  color: transparent;
+}
+
+.year-hit-back { left: 0; }
+.year-hit-next { right: 0; width: 68%; }
+
+.year-share {
+  height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.year-share .share-card { min-height: 0; }
+
+.year-share-ui {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  width: min(100vw, calc((100dvh - 196px) * 9 / 16));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 8px;
+  box-sizing: border-box;
+}
+
+.year-share-themes {
+  display: flex;
+  gap: 6px;
+}
+
+.year-share-themes button {
+  flex: 1;
+  min-height: 36px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.year-share-themes button[aria-selected='true'] {
+  outline: 2px solid #fff;
+}
+
+.year-share-go {
+  min-height: 42px;
+  border: 0;
+  border-radius: 999px;
+  background: #00e054;
+  color: #14110f;
+  font-weight: 800;
+}
+
+.year-share-go.ghost {
+  background: transparent;
+  color: #f4efe4;
+  border: 1px solid rgba(244, 239, 228, 0.4);
+}
+
+.year-share-note {
+  margin: 0;
+  text-align: center;
+  color: #f4efe4;
+  font-size: 12px;
+}
+
+.share-card {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  container-type: size;
+  --u: calc(min(1cqw, 0.5625cqh));
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: calc(1.2 * var(--u));
+  padding: calc(6 * var(--u)) calc(5 * var(--u));
+}
+
+.share-kicker,
+.share-foot,
+.share-label,
+.share-avg {
+  margin: 0;
+  font-size: calc(2.6 * var(--u));
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.share-name {
+  margin: 0;
+  font-size: calc(7 * var(--u));
+  line-height: 0.9;
+  font-weight: 800;
+}
+
+.share-count {
+  margin: 0;
+  font-size: calc(22 * var(--u));
+  line-height: 0.8;
+  font-weight: 900;
+  color: var(--hi);
+}
+
+.share-row {
+  display: flex;
+  gap: calc(1.2 * var(--u));
+}
+
+.share-row img {
+  width: 22%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: calc(1 * var(--u));
+}
+
+.year-share-export {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 1080px;
+  height: 1920px;
+  transform: translateX(-120vw);
+  pointer-events: none;
+}
+
+.year-share-export .share-card {
+  width: 1080px;
+  height: 1920px;
 }
 
 .year-story-boot {

@@ -1,0 +1,229 @@
+'use client'
+
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
+
+import { StoryCard } from '@/components/story-lab/StoryCard'
+import { approvedSide, type CardId } from '@/lib/story-lab/variant'
+import type { WrappedStory } from '@/lib/story-year/fromYearPayload'
+import { SHARE_THEME_IDS, shareTheme, type ShareThemeId } from '@/lib/story-year/shareThemes'
+import { downloadBlob, exportSharePng, shareImageFile } from '@/lib/story-year/exportShareCard'
+
+import { YearShareCard } from './YearShareCard'
+
+const BEAT_MS = 5600
+
+type Beat = CardId | 'share'
+
+export function YearStoryPlayer({
+  story,
+  cards,
+  onShareLink,
+  initialBeat = null,
+  initialTheme = null,
+}: {
+  story: WrappedStory
+  cards: CardId[]
+  onShareLink?: () => void
+  initialBeat?: Beat | null
+  initialTheme?: ShareThemeId | null
+}) {
+  const beats: Beat[] = [...cards.filter((card) => card !== '12-paylas'), 'share']
+  const start = initialBeat && beats.includes(initialBeat) ? beats.indexOf(initialBeat) : 0
+  const reduce = useReducedMotion()
+  const [index, setIndex] = useState(start)
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const theme = params.get('theme')
+    const requested = params.get('beat')
+    if (theme && (SHARE_THEME_IDS as readonly string[]).includes(theme)) setThemeId(theme as ShareThemeId)
+    if (requested && beats.includes(requested as Beat)) setIndex(beats.indexOf(requested as Beat))
+    // The address bar chooses the opening beat once.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  const [paused, setPaused] = useState(false)
+  const [progress, setProgress] = useState(0)
+  const [themeId, setThemeId] = useState<ShareThemeId>(initialTheme ?? 'ink')
+  const [exporting, setExporting] = useState(false)
+  const [exportNote, setExportNote] = useState('')
+  const exportRef = useRef<HTMLDivElement>(null)
+  const holdRef = useRef<{ x: number, y: number, at: number, held: boolean } | null>(null)
+
+  const beat = beats[index] ?? 'share'
+  const onShare = beat === 'share'
+
+  const go = useCallback((next: number) => {
+    setIndex(Math.max(0, Math.min(beats.length - 1, next)))
+    setProgress(0)
+  }, [beats.length])
+
+  useEffect(() => {
+    if (paused || onShare || reduce) return
+    let frame = 0
+    const started = performance.now()
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - started) / BEAT_MS)
+      setProgress(t)
+      if (t >= 1) {
+        setIndex((current) => Math.min(beats.length - 1, current + 1))
+        setProgress(0)
+        return
+      }
+      frame = requestAnimationFrame(tick)
+    }
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+  }, [beat, beats.length, onShare, paused, reduce])
+
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      if (event.key === 'ArrowRight') go(index + 1)
+      if (event.key === 'ArrowLeft') go(index - 1)
+      if (event.key === ' ') {
+        event.preventDefault()
+        setPaused((value) => !value)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [go, index])
+
+  function pointerDown(event: ReactPointerEvent) {
+    if (onShare) return
+    holdRef.current = { x: event.clientX, y: event.clientY, at: performance.now(), held: false }
+    window.setTimeout(() => {
+      const hold = holdRef.current
+      if (hold && performance.now() - hold.at >= 220) {
+        hold.held = true
+        setPaused(true)
+      }
+    }, 220)
+  }
+
+  function pointerUp(event: ReactPointerEvent) {
+    const hold = holdRef.current
+    holdRef.current = null
+    if (!hold || onShare || (event.target as HTMLElement).closest('button')) return
+    if (hold.held) {
+      setPaused(false)
+      return
+    }
+    const dx = event.clientX - hold.x
+    if (Math.abs(dx) > 48) {
+      go(index + (dx < 0 ? 1 : -1))
+      return
+    }
+    const bounds = (event.currentTarget as HTMLElement).getBoundingClientRect()
+    go(index + (event.clientX - bounds.left < bounds.width * 0.32 ? -1 : 1))
+  }
+
+  async function exportCard(kind: 'image' | 'download') {
+    const node = exportRef.current?.querySelector('[data-share-card="true"]')
+    if (!(node instanceof HTMLElement) || exporting) return
+    setExporting(true)
+    setExportNote('')
+    try {
+      const blob = await exportSharePng(node)
+      const filename = `${story.username}-${story.year}-${themeId}.png`
+      if (kind === 'image') {
+        const result = await shareImageFile(blob, `@${story.username} · ${story.year}`, filename)
+        setExportNote(result === 'shared' ? 'Paylaşıldı' : 'İndirildi')
+      } else {
+        downloadBlob(blob, filename)
+        setExportNote('İndirildi')
+      }
+    } catch {
+      setExportNote('Görsel hazırlanamadı')
+    } finally {
+      setExporting(false)
+    }
+  }
+
+  const theme = shareTheme(themeId)
+
+  return (
+    <div
+      className="year-player"
+      data-testid="year-story"
+      data-status={story.status}
+      data-player="true"
+      data-beat={beat}
+      data-paused={paused ? 'true' : 'false'}
+    >
+      <div
+        className="year-player-stage"
+        onPointerDown={pointerDown}
+        onPointerUp={pointerUp}
+        onPointerCancel={() => { holdRef.current = null; setPaused(false) }}
+      >
+        <div className="year-bars" aria-hidden="true">
+          {beats.map((id, bar) => (
+            <i key={id}>
+              <b style={{ width: bar < index ? '100%' : bar === index ? `${Math.round((onShare ? 1 : progress) * 100)}%` : '0%' }} />
+            </i>
+          ))}
+        </div>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={beat}
+            className="year-player-slide"
+            initial={reduce ? { opacity: 0 } : { opacity: 0, x: 36 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, x: -28 }}
+            transition={{ duration: reduce ? 0.01 : 0.38, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {beat === 'share' ? <YearShareCard story={story} theme={theme} /> : (
+              <StoryCard
+                story={story}
+                card={beat}
+                side={{ ...approvedSide(beat), motion: reduce ? 'off' : 'soft' }}
+                frame="story"
+                play={!paused && !reduce}
+                step={index}
+                steps={beats.length}
+              />
+            )}
+          </motion.div>
+        </AnimatePresence>
+        {beat !== 'share' ? (
+          <>
+            <button type="button" className="year-hit year-hit-back" aria-label="Previous story" onPointerDown={(event) => event.stopPropagation()} onClick={() => go(index - 1)} />
+            <button type="button" className="year-hit year-hit-next" aria-label="Next story" onPointerDown={(event) => event.stopPropagation()} onClick={() => go(index + 1)} />
+          </>
+        ) : null}
+      </div>
+      {onShare ? (
+        <div className="year-share-ui">
+          <div className="year-share-themes" role="listbox" aria-label="Kart teması">
+            {SHARE_THEME_IDS.map((id) => (
+              <button
+                key={id}
+                type="button"
+                role="option"
+                aria-selected={id === themeId}
+                data-theme={id}
+                style={{ background: shareTheme(id).bg, color: shareTheme(id).fg }}
+                onClick={() => setThemeId(id)}
+              >
+                {shareTheme(id).label}
+              </button>
+            ))}
+          </div>
+          <button type="button" className="year-share-go" onClick={() => { void exportCard('image') }} disabled={exporting}>
+            {exporting ? 'Hazırlanıyor' : 'Görseli paylaş'}
+          </button>
+          <button type="button" className="year-share-go ghost" onClick={() => { void exportCard('download') }} disabled={exporting}>
+            PNG indir
+          </button>
+          <button type="button" className="year-share-go ghost" onClick={onShareLink}>
+            Hikâyeyi paylaş
+          </button>
+          {exportNote ? <p className="year-share-note">{exportNote}</p> : null}
+        </div>
+      ) : null}
+      <div className="year-share-export" ref={exportRef} aria-hidden="true">
+        <YearShareCard story={story} theme={theme} mode="export" />
+      </div>
+    </div>
+  )
+}

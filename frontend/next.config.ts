@@ -30,6 +30,7 @@ const nextConfig: NextConfig = {
     return [
       { source: '/u/:username', destination: '/year?u=:username' },
       { source: '/tmdb-proxy/:path*',    destination: `${apiBase.replace(/\/$/, '')}/tmdb-proxy/:path*` },
+      { source: '/poster-proxy',         destination: `${apiBase.replace(/\/$/, '')}/poster-proxy` },
       { source: '/ingest/array/:path*', destination: 'https://us-assets.i.posthog.com/array/:path*' },
       { source: '/ingest/:path*',        destination: 'https://us.i.posthog.com/:path*' },
     ];

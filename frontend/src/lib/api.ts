@@ -322,7 +322,8 @@ export type YearWrapStatus =
   | 'no_ratings'
   | 'no_reviews'
   | 'diary_not_used'
-  | 'partial';
+  | 'partial'
+  | 'preparing';
 
 export interface YearWrappedPayload {
   ok: boolean;

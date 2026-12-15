@@ -27,6 +27,8 @@ describe('YearWrapped', () => {
       cached: false,
       username: 'semihmutsuz',
       year: 2026,
+      source: 'diary_html',
+      stored: true,
       fetch_ms: 840,
       page_count: 2,
       stats: {
@@ -53,11 +55,8 @@ describe('YearWrapped', () => {
     expect(screen.getByRole('status')).toHaveTextContent(/reading your 2026 diary/i);
     const story = await screen.findByTestId('year-story');
     expect(story).toHaveAttribute('data-status', 'tiny');
+    expect(story).toHaveAttribute('data-player', 'true');
     expect(story).toHaveTextContent('@semihmutsuz');
-    expect(story.querySelector('img[alt="Heat"]')).not.toBeNull();
-    expect(story.querySelector('img[alt="Columbus"]')?.getAttribute('src')).toContain('image.tmdb.org');
-    expect(story.querySelector('.slab-titlecard')).toBeNull();
-    expect(story).toHaveTextContent('4.50');
     expect(story).toHaveTextContent('3');
     expect(fetchYearWrapped.mock.calls[0][0]).toBe('semihmutsuz');
     expect(fetchYearWrapped.mock.calls[0][1].aborted).toBe(false);
@@ -73,6 +72,8 @@ describe('YearWrapped', () => {
       ok: true,
       username: 'quiet',
       year: 2026,
+      source: 'diary_html',
+      stored: true,
       stats: { entry_count: 0, top_rated: [] },
     });
     render(
@@ -134,10 +135,10 @@ describe('YearWrapped', () => {
         <YearWrapped initialUsername="semihmutsuz" />
       </I18nProvider>,
     );
-    expect(await screen.findByRole('note')).toHaveTextContent(/latest 50 diary entries/i);
-    expect(screen.getByRole('note')).toHaveTextContent('2026-08-09');
-    expect(screen.getByTestId('year-story')).toHaveAttribute('data-status', 'partial');
-    expect(screen.getByRole('link', { name: /upload a zip instead/i })).toHaveAttribute('href', '/upload');
+    const story = await screen.findByTestId('year-story');
+    expect(story).toHaveAttribute('data-status', 'preparing');
+    expect(story).toHaveTextContent(/wrapped hazırlanıyor/i);
+    expect(screen.queryByText(/latest 50 diary entries/i)).not.toBeInTheDocument();
   });
 
   it('labels a prepared full diary without the RSS note', async () => {
@@ -218,7 +219,7 @@ describe('YearWrapped', () => {
         <YearWrapped initialUsername="nobody" />
       </I18nProvider>,
     );
-    expect(await screen.findByRole('note')).toHaveTextContent(/bu günlüğü açamadık/i);
+    expect(await screen.findByRole('note')).toHaveTextContent(/wrapped hazırlanıyor/i);
     expect(screen.getByRole('link', { name: /upload a zip instead/i })).toHaveAttribute('href', '/upload');
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
@@ -261,6 +262,10 @@ describe('YearWrapped', () => {
         <YearWrapped initialUsername="semihmutsuz" />
       </I18nProvider>,
     );
+    const next = await screen.findByRole('button', { name: 'Next story' });
+    for (let step = 0; step < 16 && !screen.queryByRole('button', { name: /hikâyeyi paylaş/i }); step += 1) {
+      fireEvent.click(next);
+    }
     fireEvent.click(await screen.findByRole('button', { name: /hikâyeyi paylaş/i }));
     await waitFor(() => {
       expect(analyticsMocks.trackEvent).toHaveBeenCalledWith('share_link_succeeded', {
