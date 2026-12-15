@@ -87,8 +87,9 @@ for (const viewport of [
         expect(clear.ok, `${beat} ${JSON.stringify(clear)}`).toBe(true)
       }
       if (beat !== 'share') {
-        const gap = await page.evaluate(() => {
-          const card = document.querySelector('.year-player-stage .slab-card')
+        await page.waitForTimeout(450)
+        const gap = await page.evaluate((cardBeat) => {
+          const card = document.querySelector(`.year-player-stage .slab-card[data-card="${cardBeat}"]`)
           if (!(card instanceof HTMLElement)) return null
           const box = card.getBoundingClientRect()
           const top = box.top + 64
@@ -116,26 +117,51 @@ for (const viewport of [
           max = Math.max(max, bottom - cursor)
           const height = bottom - top
           return { max, height, ratio: height > 0 ? max / height : 0 }
-        })
+        }, beat)
         expect(gap && gap.ratio < 0.3, `${beat} gap ${JSON.stringify(gap)}`).toBeTruthy()
-        if (beat === '13-seri' || beat === '16-tekrar') {
-          const posters = await page.evaluate((card) => {
-            const root = document.querySelector('.year-player-stage .slab-card')
-            const selector = card === '16-tekrar' ? '.slab-mini .slab-poster' : '.slab-strip .slab-poster'
-            return [...(root?.querySelectorAll(selector) ?? [])].map((node) => {
+        const posters = await page.evaluate((cardBeat) => {
+          const card = document.querySelector(`.year-player-stage .slab-card[data-card="${cardBeat}"]`)
+          if (!(card instanceof HTMLElement)) return null
+          const headings = [...card.querySelectorAll('.slab-h1, .slab-huge, .slab-username')].map((node) => {
+            const rect = node.getBoundingClientRect()
+            return { top: rect.top, right: rect.right, bottom: rect.bottom, left: rect.left, text: (node.textContent || '').trim().slice(0, 40) }
+          })
+          const boxes = [...card.querySelectorAll('.slab-poster')].map((node) => {
+            const rect = node.getBoundingClientRect()
+            return {
+              w: rect.width,
+              h: rect.height,
+              top: rect.top,
+              right: rect.right,
+              bottom: rect.bottom,
+              left: rect.left,
+              src: node.getAttribute('src') || '',
+            }
+          })
+          const mini = cardBeat === '16-tekrar'
+            ? [...card.querySelectorAll('.slab-mini .slab-poster')].map((node) => {
               const rect = node.getBoundingClientRect()
               return { w: rect.width, h: rect.height }
             })
-          }, beat)
-          for (const poster of posters) {
-            const ratio = poster.w > 0 ? poster.h / poster.w : 0
-            expect(ratio, `${beat} poster ${poster.w}x${poster.h}`).toBeGreaterThan(1.45)
-            expect(ratio).toBeLessThan(1.55)
-            if (beat === '16-tekrar') {
-              expect(poster.h).toBeGreaterThanOrEqual(120)
-              expect(poster.w).toBeGreaterThanOrEqual(80)
-            }
+            : []
+          return { boxes, headings, mini, viewport: window.innerHeight }
+        }, beat)
+        expect(posters, beat).toBeTruthy()
+        const srcs = posters!.boxes.map((poster) => poster.src).filter(Boolean)
+        expect(new Set(srcs).size, `${beat} repeated poster`).toBe(srcs.length)
+        for (const poster of posters!.boxes) {
+          const ratio = poster.h > 0 ? poster.w / poster.h : 0
+          expect(ratio, `${beat} poster ${Math.round(poster.w)}x${Math.round(poster.h)}`).toBeGreaterThan(0.62)
+          expect(ratio).toBeLessThan(0.72)
+          expect(poster.bottom, `${beat} poster past viewport`).toBeLessThanOrEqual(posters!.viewport + 1)
+          for (const heading of posters!.headings) {
+            const hits = poster.left < heading.right - 1 && poster.right > heading.left + 1 && poster.top < heading.bottom - 1 && poster.bottom > heading.top + 1
+            expect(hits, `${beat} poster covers ${heading.text}`).toBe(false)
           }
+        }
+        for (const poster of posters!.mini) {
+          expect(poster.h).toBeGreaterThanOrEqual(120)
+          expect(poster.w).toBeGreaterThanOrEqual(80)
         }
       }
       await shot(page, `${viewport.name}/card-${beat}`)

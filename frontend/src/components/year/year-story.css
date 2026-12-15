@@ -270,25 +270,8 @@
   justify-content: flex-end;
 }
 
-.year-player .slab-card[data-card='11-kulup'] .slab-body::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: linear-gradient(to bottom, transparent 18%, color-mix(in srgb, var(--bg) 62%, transparent) 58%, color-mix(in srgb, var(--bg) 84%, transparent));
-}
-
-.year-player .slab-body > .slab-wall {
-  display: grid;
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-auto-rows: 1fr;
-  gap: 4px;
-  opacity: 0.62;
-  pointer-events: none;
+.year-player .slab-card[data-poster='tilt'] .slab-fan .slab-rot {
+  transform: none;
 }
 
 .year-player .slab-card[data-card='03-ilk-son'] .slab-pair {
@@ -312,8 +295,7 @@
   justify-content: center;
 }
 
-.year-player .slab-card[data-card='03-ilk-son'] .slab-poster,
-.year-player .slab-card[data-card='16-tekrar'] .slab-hero .slab-poster {
+.year-player .slab-card[data-card='03-ilk-son'] .slab-poster {
   width: auto;
   height: 100%;
   max-width: 100%;
@@ -333,38 +315,32 @@
   margin-bottom: calc(1.2 * var(--u));
 }
 
-.year-player .slab-card[data-card='13-seri'] .slab-strip {
+.year-player .slab-mosaic {
+  --gap: 8px;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-auto-rows: 1fr;
-  align-items: center;
-  justify-items: center;
-  flex: 1 1 auto;
+  flex: 1 1 0;
   min-height: 0;
+  align-self: stretch;
   container-type: size;
-  gap: 8px;
+  gap: var(--gap);
+  align-content: center;
+  justify-content: center;
+  grid-template-columns: repeat(var(--cols, 1), max-content);
 }
 
-.year-player .slab-card[data-card='13-seri'] .slab-shot {
-  width: auto;
-  height: min(100%, calc(46cqw * 1.5));
-  max-width: 100%;
-  aspect-ratio: 2 / 3;
+.year-player .slab-mosaic {
+  --poster-h: min(
+    calc((100cqh - (var(--rows, 1) - 1) * var(--gap)) / var(--rows, 1)),
+    calc((100cqw - (var(--cols, 1) - 1) * var(--gap)) / var(--cols, 1) * 3 / 2)
+  );
 }
 
-.year-player .slab-card[data-card='13-seri'] .slab-strip:has(.slab-shot:only-child) {
-  grid-template-columns: 1fr;
-}
-
-.year-player .slab-card[data-card='13-seri'] .slab-strip:has(.slab-shot:only-child) .slab-shot {
-  height: min(96cqh, calc(90cqw * 1.5));
-}
-
-.year-player .slab-card[data-card='13-seri'] .slab-rot,
-.year-player .slab-card[data-card='13-seri'] .slab-poster {
-  width: 100%;
-  height: 100%;
-  aspect-ratio: 2 / 3;
+.year-player .slab-mosaic .slab-poster {
+  width: calc(var(--poster-h) * 2 / 3);
+  height: var(--poster-h);
+  max-width: none;
+  max-height: none;
+  aspect-ratio: auto;
   object-fit: cover;
 }
 
@@ -390,63 +366,31 @@
   aspect-ratio: 2 / 3;
 }
 
-.slab-collage { display: none; }
+.slab-collage,
+.slab-wall { display: none; }
 
 .year-player .slab-collage,
-.year-player .slab-card[data-card='04-tam-puan'] .slab-grid {
+.year-player .slab-wall {
   display: grid;
-  flex: 1 1 auto;
-  min-height: 0;
-  align-content: stretch;
-  gap: 6px;
 }
 
-.year-player .slab-collage {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-auto-rows: 1fr;
-  margin-top: calc(1.2 * var(--u));
-}
-
-.year-player .slab-card[data-card='04-tam-puan'] .slab-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: minmax(0, 1fr);
-}
-
-.year-player .slab-card[data-card='04-tam-puan'] .slab-grid:has(> :only-child) {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.year-player .slab-wall .slab-shot,
-.year-player .slab-collage .slab-shot,
-.year-player .slab-card[data-card='04-tam-puan'] .slab-shot {
-  position: relative;
-  min-height: 0;
-  height: 100%;
-  width: 100%;
-}
-
-.year-player .slab-wall .slab-rot,
-.year-player .slab-collage .slab-rot,
-.year-player .slab-card[data-card='04-tam-puan'] .slab-rot {
-  position: absolute;
-  inset: 0;
-}
-
-.year-player .slab-wall .slab-poster,
-.year-player .slab-collage .slab-poster,
-.year-player .slab-card[data-card='04-tam-puan'] .slab-poster {
-  width: 100%;
-  height: 100%;
-  max-height: none;
-  aspect-ratio: auto;
-  object-fit: cover;
-}
-
-.year-player .slab-card[data-card='02-toplam'] .slab-lead,
 .year-player .slab-card[data-card='02-toplam'] .slab-row3 {
   position: relative;
   z-index: 1;
-  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  flex: 0 0 auto;
+  background: var(--bg);
+  padding-top: calc(1.4 * var(--u));
+}
+
+.year-player .slab-card[data-card='02-toplam'] .slab-row3::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: calc(7 * var(--u));
+  background: linear-gradient(to top, var(--bg), transparent);
+  pointer-events: none;
 }
 
 .year-player .slab-card[data-card='16-tekrar'] .slab-body,
@@ -454,13 +398,32 @@
   min-height: 0;
 }
 
-.year-player .slab-hero {
-  flex: 1 1 auto;
+.year-player .slab-card[data-card='16-tekrar'] .slab-hero {
+  flex: 1 1 0;
   min-height: 0;
+  width: 100%;
   display: flex;
   justify-content: center;
-  align-items: stretch;
+  align-items: center;
   overflow: hidden;
+  container-type: size;
+}
+
+.year-player .slab-card[data-card='16-tekrar'] .slab-hero .slab-shot {
+  display: block;
+  flex: 0 0 auto;
+  width: min(100cqw, calc(100cqh * 2 / 3));
+  height: min(100cqh, calc(100cqw * 3 / 2));
+}
+
+.year-player .slab-card[data-card='16-tekrar'] .slab-hero .slab-rot,
+.year-player .slab-card[data-card='16-tekrar'] .slab-hero .slab-poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
 }
 
 

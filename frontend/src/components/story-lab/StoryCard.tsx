@@ -134,16 +134,25 @@ function WideCard({
   )
 }
 
-function posterFilms(story: YearStory, limit: number) {
+function uniquePosters(films: StoryFilm[], limit: number) {
   const seen = new Set<string>()
   const unique: StoryFilm[] = []
-  for (const film of story.films) {
+  for (const film of films) {
     if (!filmHasPoster(film) || seen.has(film.slug)) continue
     seen.add(film.slug)
     unique.push(film)
+    if (unique.length >= limit) break
   }
-  if (unique.length === 0) return []
-  return Array.from({ length: limit }, (_, index) => unique[index % unique.length])
+  return unique
+}
+
+function mosaicStyle(count: number, maxColumns: number) {
+  const cols = count <= 1 ? 1 : count === 2 ? 1 : Math.min(maxColumns, Math.ceil(count / 2))
+  const rows = Math.max(1, Math.ceil(count / cols))
+  return {
+    ['--cols' as string]: String(cols),
+    ['--rows' as string]: String(rows),
+  }
 }
 
 function FilmMeta({ film, dateStyle, repeat, locale }: { film: StoryFilm, dateStyle: 'upper' | 'full' | 'short', repeat: string, locale: 'en' | 'tr' }) {
@@ -239,17 +248,20 @@ export function StoryCard({
           <p className="slab-copy">{L.introEmpty}</p>
         )}
         <p className="slab-kicker">@{story.username} · {L.tap}</p>
-        <div className="slab-collage" aria-hidden="true">
-          {posterFilms(story, 8).map((film, index) => <Shot key={`${film.slug}-c${index}`} film={film} mode={mode} />)}
-        </div>
+        {(() => {
+          const fanSlugs = new Set(story.fan.map((film) => film.slug))
+          const films = uniquePosters(story.films.filter((film) => !fanSlugs.has(film.slug)), 8)
+          return films.length > 0 ? (
+            <div className="slab-collage slab-mosaic" style={mosaicStyle(films.length, 4)} aria-hidden="true">
+              {films.map((film) => <Shot key={film.slug} film={film} mode={mode} />)}
+            </div>
+          ) : null
+        })()}
       </>
     )
   } else if (card === '02-toplam') {
     body = (
       <>
-        <div className="slab-wall" aria-hidden="true">
-          {posterFilms(story, 12).map((film, index) => <Shot key={`${film.slug}-w${index}`} film={film} mode={mode} />)}
-        </div>
         <div className="slab-lead">
           <p className="slab-huge"><CountUp value={stats.uniqueFilms} play={motionOn} /></p>
           <h2 className="slab-h1">{L.films(stats.uniqueFilms)}</h2>
@@ -257,6 +269,14 @@ export function StoryCard({
             <p className="slab-copy">{L.hours(stats.hours, stats.days, stats.leftoverHours)}</p>
           ) : null}
         </div>
+        {(() => {
+          const films = uniquePosters(story.films, 9)
+          return films.length > 0 ? (
+            <div className="slab-wall slab-mosaic" style={mosaicStyle(films.length, 3)} aria-hidden="true">
+              {films.map((film) => <Shot key={film.slug} film={film} mode={mode} />)}
+            </div>
+          ) : null
+        })()}
         <div className="slab-row3">
           <div><b><CountUp value={stats.logs} play={motionOn} /></b><span>{L.logs(stats.logs)}</span></div>
           {stats.rewatchesKnown === false || stats.logs < 2 || stats.rewatches === 0 ? null : (
@@ -318,9 +338,9 @@ export function StoryCard({
           <h2 className="slab-h1">{L.streakDays}</h2>
           {streak && streak.days > 1 ? <p className="slab-copy"><b>{formatRange(streak.start, streak.end, locale)}</b></p> : null}
         </div>
-        <div className="slab-strip">
+        <div className="slab-strip slab-mosaic" style={mosaicStyle(streakShown.length, 2)}>
           {streakShown.map((film) => (
-            <Shot key={`${film.slug}-${film.date}`} film={film} mode={mode} />
+            <Shot key={film.slug} film={film} mode={mode} />
           ))}
         </div>
       </>
@@ -372,9 +392,14 @@ export function StoryCard({
           <p className="slab-h1">{averageLabel}</p>
           <h2 className="slab-h1">{stats.ratedCount ? L.average : L.noRating}</h2>
         </div>
-        <div className="slab-grid">
-          {highlights.map((film) => <Shot key={`${film.slug}-${film.date}`} film={film} mode={mode} />)}
-        </div>
+        {(() => {
+          const films = uniquePosters(highlights, 6)
+          return (
+            <div className="slab-grid slab-mosaic" style={mosaicStyle(films.length, 2)}>
+              {films.map((film) => <Shot key={film.slug} film={film} mode={mode} />)}
+            </div>
+          )
+        })()}
         <p className="slab-copy">{stats.ratedCount ? <>{L.ratedLine(stats.ratedCount)} <b className="hi">{L.noFives}</b></> : L.unratedYear}</p>
       </>
     )
@@ -387,9 +412,14 @@ export function StoryCard({
           <p className="slab-huge"><CountUp value={stats.fiveStarCount} play={motionOn} /></p>
           <h2 className="slab-h1">{L.timesFive}</h2>
         </div>
-        <div className="slab-grid">
-          {story.fiveStars.map((film) => <Shot key={`${film.slug}-${film.date}`} film={film} mode={mode} />)}
-        </div>
+        {(() => {
+          const films = uniquePosters(story.fiveStars, 6)
+          return (
+            <div className="slab-grid slab-mosaic" style={mosaicStyle(films.length, 2)}>
+              {films.map((film) => <Shot key={film.slug} film={film} mode={mode} />)}
+            </div>
+          )
+        })()}
         <p className="slab-copy">{L.averageLine(stats.ratedCount, averageLabel)}</p>
       </>
     )
@@ -523,11 +553,14 @@ export function StoryCard({
     const place = (value: number) => Math.min(92, Math.max(4, 8 + (value / span) * 84))
     body = (
       <>
-        <div className="slab-wall" aria-hidden="true">
-          {posterFilms(story, 9).map((film, index) => (
-            <Shot key={`${film.slug}-k${index}`} film={film} mode={mode} />
-          ))}
-        </div>
+        {(() => {
+          const films = uniquePosters(story.films, 9)
+          return films.length > 0 ? (
+            <div className="slab-wall slab-mosaic" style={mosaicStyle(films.length, 3)} aria-hidden="true">
+              {films.map((film) => <Shot key={film.slug} film={film} mode={mode} />)}
+            </div>
+          ) : null
+        })()}
         <p className="slab-kicker">{L.club}</p>
         <div className="slab-club-title">
           <p className="slab-huge">{club.label}</p>
