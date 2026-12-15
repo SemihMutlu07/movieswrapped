@@ -20,8 +20,8 @@
     "unique_films": 43,
     "rewatch_known": true,
     "rewatch_count": 9,
-    "rated_count": 43,
-    "average_rating": 3.69,
+    "rated_count": 40,
+    "average_rating": 3.96,
     "busiest_month": "2026-01",
     "first_watch": "2026-01-12",
     "last_watch": "2026-11-20",
@@ -150,7 +150,7 @@
       "title": "Loose Cannons",
       "release_year": 2010,
       "watch_date": "2026-09-12",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/loose-cannons-2010/",
       "slug": "loose-cannons-2010"
@@ -177,7 +177,7 @@
       "title": "Only Yesterday",
       "release_year": 1991,
       "watch_date": "2026-08-25",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/only-yesterday/",
       "slug": "only-yesterday"
@@ -276,7 +276,7 @@
       "title": "Deniz Göktaş: Ölü Deniz",
       "release_year": 2026,
       "watch_date": "2026-06-27",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/deniz-goktas-olu-deniz/",
       "slug": "deniz-goktas-olu-deniz"
@@ -481,5 +481,6 @@
     "diary_entries": 43
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:49:16Z"
+  "generated_at": "2026-12-04T11:49:16Z",
+  "needs_rescrape": true
 }

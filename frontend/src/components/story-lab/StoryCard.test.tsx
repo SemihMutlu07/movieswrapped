@@ -109,5 +109,28 @@ describe('StoryCard', () => {
     )
     expect(blank.container.querySelector('img')).toBeNull()
     expect(blank.container.querySelector('.slab-titlecard')).toBeNull()
+    blank.unmount()
+  })
+
+  it('does not paint stars for a zero or missing rating', () => {
+    const story = buildYearStory({
+      username: 'ada',
+      year: 2026,
+      asOf: '2026-06-01',
+      films: [
+        { title: 'Blank', watch_date: '2026-01-01', rating: 0, slug: 'blank' },
+        { title: 'Missing', watch_date: '2026-01-02', rating: null, slug: 'missing' },
+      ],
+      reviews: [],
+    })
+    const { container } = render(
+      <div style={{ width: 390, height: 844 }}>
+        <StoryCard story={story} card="03-ilk-son" side={approvedSide('03-ilk-son')} frame="story" play={false} />
+      </div>,
+    )
+    expect(container.querySelector('.slab-stars')).toBeNull()
+    expect(container.querySelector('.slab-titlecard')).toBeNull()
+    expect(container.querySelector('img')).toBeNull()
+    expect(container.textContent).not.toMatch(/★/)
   })
 })

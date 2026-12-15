@@ -50,8 +50,8 @@
     "unique_films": 296,
     "rewatch_known": true,
     "rewatch_count": 21,
-    "rated_count": 300,
-    "average_rating": 3.67,
+    "rated_count": 268,
+    "average_rating": 4.11,
     "busiest_month": "2026-09",
     "first_watch": "2026-01-13",
     "last_watch": "2026-11-29",
@@ -252,7 +252,7 @@
       "title": "The Boy, the Mole, the Fox and the Horse",
       "release_year": 2022,
       "watch_date": "2026-10-21",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-boy-the-mole-the-fox-and-the-horse/",
       "slug": "the-boy-the-mole-the-fox-and-the-horse"
@@ -333,7 +333,7 @@
       "title": "Nosferatu",
       "release_year": 1922,
       "watch_date": "2026-10-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/nosferatu/",
       "slug": "nosferatu"
@@ -675,7 +675,7 @@
       "title": "Shiva Baby",
       "release_year": 2018,
       "watch_date": "2026-09-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/shiva-baby/",
       "slug": "shiva-baby"
@@ -684,7 +684,7 @@
       "title": "Yes, God, Yes",
       "release_year": 2017,
       "watch_date": "2026-09-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/yes-god-yes/",
       "slug": "yes-god-yes"
@@ -693,7 +693,7 @@
       "title": "Blue Christmas",
       "release_year": 2017,
       "watch_date": "2026-09-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/blue-christmas/",
       "slug": "blue-christmas"
@@ -702,7 +702,7 @@
       "title": "The Grey Matter",
       "release_year": 2014,
       "watch_date": "2026-09-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-grey-matter/",
       "slug": "the-grey-matter"
@@ -711,7 +711,7 @@
       "title": "Laps",
       "release_year": 2017,
       "watch_date": "2026-09-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/laps/",
       "slug": "laps"
@@ -720,7 +720,7 @@
       "title": "Tuesday",
       "release_year": 2015,
       "watch_date": "2026-09-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/tuesday-2015-1/",
       "slug": "tuesday-2015-1"
@@ -1296,7 +1296,7 @@
       "title": "Scott Pilgrim Takes Off",
       "release_year": 2023,
       "watch_date": "2026-07-10",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/scott-pilgrim-takes-off-2023/",
       "slug": "scott-pilgrim-takes-off-2023"
@@ -1341,7 +1341,7 @@
       "title": "KPop Demon Hunters",
       "release_year": 2025,
       "watch_date": "2026-07-02",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/kpop-demon-hunters/",
       "slug": "kpop-demon-hunters"
@@ -1395,7 +1395,7 @@
       "title": "Deniz Göktaş: Ölü Deniz",
       "release_year": 2026,
       "watch_date": "2026-06-25",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/deniz-goktas-olu-deniz/",
       "slug": "deniz-goktas-olu-deniz"
@@ -1404,7 +1404,7 @@
       "title": "Deniz Göktaş: Selam Selam",
       "release_year": 2023,
       "watch_date": "2026-06-25",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/deniz-goktas-selam-selam/",
       "slug": "deniz-goktas-selam-selam"
@@ -1521,7 +1521,7 @@
       "title": "The Backrooms (Found Footage)",
       "release_year": 2022,
       "watch_date": "2026-06-18",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-backrooms-found-footage/",
       "slug": "the-backrooms-found-footage"
@@ -1566,7 +1566,7 @@
       "title": "Scary Movie",
       "release_year": 2000,
       "watch_date": "2026-06-09",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/scary-movie-2000/",
       "slug": "scary-movie-2000"
@@ -1620,7 +1620,7 @@
       "title": "Ghost Rider",
       "release_year": 2007,
       "watch_date": "2026-05-30",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/ghost-rider/",
       "slug": "ghost-rider"
@@ -1728,7 +1728,7 @@
       "title": "The Palu Family: Under a Dark Spell",
       "release_year": 2026,
       "watch_date": "2026-05-17",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-palu-family-under-a-dark-spell/",
       "slug": "the-palu-family-under-a-dark-spell"
@@ -2205,7 +2205,7 @@
       "title": "World of Tomorrow",
       "release_year": 2015,
       "watch_date": "2026-03-23",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/world-of-tomorrow/",
       "slug": "world-of-tomorrow"
@@ -2241,7 +2241,7 @@
       "title": "Twin Peaks Festival Greeting 2008",
       "release_year": 2008,
       "watch_date": "2026-03-20",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/twin-peaks-festival-greeting-2008/",
       "slug": "twin-peaks-festival-greeting-2008"
@@ -2268,7 +2268,7 @@
       "title": "Rabbits",
       "release_year": 2002,
       "watch_date": "2026-03-15",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/rabbits/",
       "slug": "rabbits"
@@ -2277,7 +2277,7 @@
       "title": "Attack on Titan: THE LAST ATTACK",
       "release_year": 2024,
       "watch_date": "2026-03-13",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/attack-on-titan-the-last-attack/",
       "slug": "attack-on-titan-the-last-attack"
@@ -2304,7 +2304,7 @@
       "title": "Ticky Tacky",
       "release_year": 2014,
       "watch_date": "2026-03-09",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/ticky-tacky/",
       "slug": "ticky-tacky"
@@ -2313,7 +2313,7 @@
       "title": "David Lynch Cooks Quinoa",
       "release_year": 2007,
       "watch_date": "2026-03-08",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/david-lynch-cooks-quinoa/",
       "slug": "david-lynch-cooks-quinoa"
@@ -2349,7 +2349,7 @@
       "title": "Paris Is Burning",
       "release_year": 1990,
       "watch_date": "2026-03-03",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/paris-is-burning/",
       "slug": "paris-is-burning"
@@ -2448,7 +2448,7 @@
       "title": "The Matrix",
       "release_year": 1999,
       "watch_date": "2026-02-22",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-matrix/",
       "slug": "the-matrix"
@@ -2529,7 +2529,7 @@
       "title": "Marley",
       "release_year": 2012,
       "watch_date": "2026-02-13",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/marley/",
       "slug": "marley"
@@ -2538,7 +2538,7 @@
       "title": "Behzat Ç.: Ankara Is on Fire",
       "release_year": 2013,
       "watch_date": "2026-02-13",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/behzat-c-ankara-is-on-fire/",
       "slug": "behzat-c-ankara-is-on-fire"
@@ -2547,7 +2547,7 @@
       "title": "The Bandit",
       "release_year": 1996,
       "watch_date": "2026-02-12",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-bandit/",
       "slug": "the-bandit"
@@ -2556,7 +2556,7 @@
       "title": "Behzat Ç.: I Buried You in My Heart",
       "release_year": 2011,
       "watch_date": "2026-02-11",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/behzat-c-i-buried-you-in-my-heart/",
       "slug": "behzat-c-i-buried-you-in-my-heart"
@@ -2583,7 +2583,7 @@
       "title": "Corpse Bride",
       "release_year": 2005,
       "watch_date": "2026-02-08",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/corpse-bride/",
       "slug": "corpse-bride"
@@ -2592,7 +2592,7 @@
       "title": "Un Chien Andalou",
       "release_year": 1929,
       "watch_date": "2026-02-08",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/un-chien-andalou/",
       "slug": "un-chien-andalou"
@@ -2646,7 +2646,7 @@
       "title": "Heist School",
       "release_year": 2006,
       "watch_date": "2026-02-02",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/heist-school-2006/",
       "slug": "heist-school-2006"
@@ -2790,7 +2790,7 @@
       "title": "WHAT DID JACK DO?",
       "release_year": 2017,
       "watch_date": "2026-01-14",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/what-did-jack-do/",
       "slug": "what-did-jack-do"
@@ -2879,5 +2879,6 @@
     "diary_entries": 300
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:57:08Z"
+  "generated_at": "2026-12-04T11:57:08Z",
+  "needs_rescrape": true
 }

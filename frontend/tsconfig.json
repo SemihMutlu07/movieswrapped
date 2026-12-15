@@ -3,7 +3,8 @@
     "node_modules",
     "dist",
     ".next",
-    "_graveyard"
+    "_graveyard",
+    "netlify"
   ],
   "compilerOptions": {
     "target": "ES2017",

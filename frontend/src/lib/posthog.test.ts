@@ -48,6 +48,7 @@ describe('PostHog default-on analytics', () => {
       username: 'example-user',
       letterboxd_username: 'example-user',
       email: 'example@example.com',
+      heard_from_detail: 'a friend named Ada',
       method: 'scrape',
     });
 

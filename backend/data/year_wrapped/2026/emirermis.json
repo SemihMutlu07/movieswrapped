@@ -20,8 +20,8 @@
     "unique_films": 33,
     "rewatch_known": true,
     "rewatch_count": 4,
-    "rated_count": 33,
-    "average_rating": 4.0,
+    "rated_count": 32,
+    "average_rating": 4.12,
     "busiest_month": "2026-02",
     "first_watch": "2026-01-31",
     "last_watch": "2026-11-27",
@@ -267,7 +267,7 @@
       "title": "Cocoon",
       "release_year": 1995,
       "watch_date": "2026-04-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/cocoon-1995/",
       "slug": "cocoon-1995"
@@ -391,5 +391,6 @@
     "diary_entries": 33
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:55:08Z"
+  "generated_at": "2026-12-04T11:55:08Z",
+  "needs_rescrape": true
 }

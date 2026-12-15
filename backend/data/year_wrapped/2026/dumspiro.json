@@ -20,8 +20,8 @@
     "unique_films": 41,
     "rewatch_known": true,
     "rewatch_count": 4,
-    "rated_count": 41,
-    "average_rating": 2.63,
+    "rated_count": 28,
+    "average_rating": 3.86,
     "busiest_month": "2026-06",
     "first_watch": "2026-01-04",
     "last_watch": "2026-11-28",
@@ -105,7 +105,7 @@
       "title": "Don't Talk",
       "release_year": 2020,
       "watch_date": "2026-11-21",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/dont-talk-2020/",
       "slug": "dont-talk-2020"
@@ -114,7 +114,7 @@
       "title": "On Horseback",
       "release_year": 2026,
       "watch_date": "2026-11-09",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/on-horseback/",
       "slug": "on-horseback"
@@ -132,7 +132,7 @@
       "title": "İstanbul Tales",
       "release_year": 2005,
       "watch_date": "2026-10-28",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/istanbul-tales/",
       "slug": "istanbul-tales"
@@ -159,7 +159,7 @@
       "title": "4N1K",
       "release_year": 2017,
       "watch_date": "2026-08-29",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/4n1k/",
       "slug": "4n1k"
@@ -168,7 +168,7 @@
       "title": "İnatçı",
       "release_year": 1988,
       "watch_date": "2026-07-22",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/inatc/",
       "slug": "inatc"
@@ -186,7 +186,7 @@
       "title": "Barbie as The Princess & the Pauper",
       "release_year": 2004,
       "watch_date": "2026-07-10",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/barbie-as-the-princess-and-the-pauper/",
       "slug": "barbie-as-the-princess-and-the-pauper"
@@ -204,7 +204,7 @@
       "title": "Enemies with Benefits",
       "release_year": 2026,
       "watch_date": "2026-07-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/enemies-with-benefits/",
       "slug": "enemies-with-benefits"
@@ -222,7 +222,7 @@
       "title": "Deniz Göktaş: Ölü Deniz",
       "release_year": 2026,
       "watch_date": "2026-06-27",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/deniz-goktas-olu-deniz/",
       "slug": "deniz-goktas-olu-deniz"
@@ -240,7 +240,7 @@
       "title": "A Lonely Woman",
       "release_year": 1985,
       "watch_date": "2026-06-14",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/a-lonely-woman/",
       "slug": "a-lonely-woman"
@@ -249,7 +249,7 @@
       "title": "Time to Love",
       "release_year": 1965,
       "watch_date": "2026-06-13",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/time-to-love/",
       "slug": "time-to-love"
@@ -357,7 +357,7 @@
       "title": "Us",
       "release_year": 2025,
       "watch_date": "2026-03-18",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/us-2025-1/",
       "slug": "us-2025-1"
@@ -384,7 +384,7 @@
       "title": "A Bird Hit My Window and Now I'm a Lesbian",
       "release_year": 2024,
       "watch_date": "2026-02-22",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/a-bird-hit-my-window-and-now-im-a-lesbian/",
       "slug": "a-bird-hit-my-window-and-now-im-a-lesbian"
@@ -411,7 +411,7 @@
       "title": "Queendom",
       "release_year": 2025,
       "watch_date": "2026-02-03",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/queendom-2025/",
       "slug": "queendom-2025"
@@ -463,5 +463,6 @@
     "diary_entries": 41
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:56:56Z"
+  "generated_at": "2026-12-04T11:56:56Z",
+  "needs_rescrape": true
 }

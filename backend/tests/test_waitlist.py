@@ -118,6 +118,97 @@ async def test_blocked_feed_still_lets_a_person_join(client, supabase_on):
 
 
 @pytest.mark.asyncio
+async def test_google_referrer_is_stored_without_the_query(client, supabase_on):
+    t, ins, cnt = _patches()
+    with t, ins as insert_mock, cnt:
+        resp = await client.post("/api/waitlist", json={
+            **GOOD,
+            "source": None,
+            "referrer": "https://www.google.com/search?q=secret",
+            "landing_path": "/join",
+            "browser_language": "zh-TW",
+            "heard_from": "other",
+            "heard_from_detail": "  a podcast  ",
+        })
+    assert resp.status_code == 200
+    assert resp.json()["source"] == "google"
+    row = insert_mock.await_args.args[1]
+    assert row["source"] == "google"
+    assert row["referrer"] == "google.com"
+    assert row["landing_path"] == "/join"
+    assert row["browser_language"] == "zh-TW"
+    assert row["heard_from"] == "other"
+    assert row["heard_from_detail"] == "a podcast"
+    assert "secret" not in str(row)
+
+
+@pytest.mark.asyncio
+async def test_campaign_token_still_wins_over_a_google_referrer(client, supabase_on):
+    t, ins, cnt = _patches()
+    with t, ins as insert_mock, cnt:
+        await client.post("/api/waitlist", json={**GOOD, "referrer": "https://www.google.com/"})
+    row = insert_mock.await_args.args[1]
+    assert row["source"] == "x"
+    assert row["referrer"] == "google.com"
+
+
+@pytest.mark.asyncio
+async def test_country_uses_the_body_then_a_geo_header(client, supabase_on):
+    t, ins, cnt = _patches()
+    with t, ins as insert_mock, cnt:
+        await client.post("/api/waitlist", json={**GOOD, "country": "es"}, headers={"cf-ipcountry": "TW"})
+    assert insert_mock.await_args.args[1]["country"] == "ES"
+
+    t, ins, cnt = _patches()
+    with t, ins as insert_mock, cnt:
+        await client.post("/api/waitlist", json=GOOD, headers={"cf-ipcountry": "tw"})
+    assert insert_mock.await_args.args[1]["country"] == "TW"
+
+    t, ins, cnt = _patches()
+    with t, ins as insert_mock, cnt:
+        await client.post("/api/waitlist", json=GOOD, headers={"cf-ipcountry": "XX"})
+    assert "country" not in insert_mock.await_args.args[1]
+
+
+@pytest.mark.asyncio
+async def test_a_bad_heard_from_answer_does_not_block_the_signup(client, supabase_on):
+    t, ins, cnt = _patches()
+    with t, ins as insert_mock, cnt:
+        resp = await client.post("/api/waitlist", json={
+            **GOOD, "heard_from": "email me", "heard_from_detail": "ada@example.com",
+        })
+    assert resp.status_code == 200
+    row = insert_mock.await_args.args[1]
+    assert "heard_from" not in row
+    assert "ada@example.com" not in str(row)
+
+
+@pytest.mark.asyncio
+async def test_signup_still_saves_when_attribution_columns_are_missing(client, supabase_on):
+    calls = []
+
+    async def insert_new(_table, row, on_conflict=""):
+        calls.append(dict(row))
+        if "referrer" in row:
+            return None
+        return True
+
+    t, _ins, cnt = _patches()
+    with t, cnt, patch.object(supabase_ops, "insert_new", insert_new):
+        resp = await client.post(
+            "/api/waitlist",
+            json={**GOOD, "referrer": "https://www.google.com/search?q=secret"},
+        )
+    assert resp.status_code == 200
+    assert resp.json()["source"] == "x"
+    assert calls[0]["referrer"] == "google.com"
+    assert "referrer" not in calls[1]
+    assert calls[1]["username"] == "someone"
+    assert calls[1]["source"] == "x"
+    assert "secret" not in str(calls)
+
+
+@pytest.mark.asyncio
 async def test_unknown_source_and_locale_fall_back(client, supabase_on):
     t, ins, cnt = _patches()
     with t, ins as insert_mock, cnt:

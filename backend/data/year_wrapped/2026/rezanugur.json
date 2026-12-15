@@ -20,8 +20,8 @@
     "unique_films": 27,
     "rewatch_known": true,
     "rewatch_count": 5,
-    "rated_count": 27,
-    "average_rating": 3.0,
+    "rated_count": 21,
+    "average_rating": 3.86,
     "busiest_month": "2026-08",
     "first_watch": "2026-01-12",
     "last_watch": "2026-11-21",
@@ -96,7 +96,7 @@
       "title": "Karadeniz Biter Mi?",
       "release_year": 2025,
       "watch_date": "2026-11-09",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/karadeniz-biter-mi/",
       "slug": "karadeniz-biter-mi"
@@ -159,7 +159,7 @@
       "title": "Sex Kittens Go to College",
       "release_year": 1960,
       "watch_date": "2026-09-13",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/sex-kittens-go-to-college/",
       "slug": "sex-kittens-go-to-college"
@@ -204,7 +204,7 @@
       "title": "The Night, Angel and Our Children",
       "release_year": 1994,
       "watch_date": "2026-08-11",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-night-angel-and-our-children/",
       "slug": "the-night-angel-and-our-children"
@@ -249,7 +249,7 @@
       "title": "Tuesday",
       "release_year": 2015,
       "watch_date": "2026-07-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/tuesday-2015/",
       "slug": "tuesday-2015"
@@ -258,7 +258,7 @@
       "title": "Deniz Göktaş: Selam Selam",
       "release_year": 2023,
       "watch_date": "2026-06-29",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/deniz-goktas-selam-selam/",
       "slug": "deniz-goktas-selam-selam"
@@ -285,7 +285,7 @@
       "title": "The Lodger: A Story of the London Fog",
       "release_year": 1927,
       "watch_date": "2026-03-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-lodger-a-story-of-the-london-fog/",
       "slug": "the-lodger-a-story-of-the-london-fog"
@@ -337,5 +337,6 @@
     "diary_entries": 27
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:56:32Z"
+  "generated_at": "2026-12-04T11:56:32Z",
+  "needs_rescrape": true
 }

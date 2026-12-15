@@ -20,8 +20,8 @@
     "unique_films": 39,
     "rewatch_known": true,
     "rewatch_count": 6,
-    "rated_count": 40,
-    "average_rating": 3.46,
+    "rated_count": 37,
+    "average_rating": 3.74,
     "busiest_month": "2026-03",
     "first_watch": "2026-01-28",
     "last_watch": "2026-09-22",
@@ -96,7 +96,7 @@
       "title": "Şöhret Sandalı",
       "release_year": 2001,
       "watch_date": "2026-09-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/sohret-sandal/",
       "slug": "sohret-sandal"
@@ -222,7 +222,7 @@
       "title": "Kutsal Damacana 4",
       "release_year": 2023,
       "watch_date": "2026-03-02",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/kutsal-damacana-4/",
       "slug": "kutsal-damacana-4"
@@ -276,7 +276,7 @@
       "title": "Aşk Sadece Bir An",
       "release_year": 2025,
       "watch_date": "2026-03-02",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/ask-sadece-bir-an/",
       "slug": "ask-sadece-bir-an"
@@ -454,5 +454,6 @@
     "diary_entries": 40
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:52:18Z"
+  "generated_at": "2026-12-04T11:52:18Z",
+  "needs_rescrape": true
 }

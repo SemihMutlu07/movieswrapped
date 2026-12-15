@@ -20,8 +20,8 @@
     "unique_films": 48,
     "rewatch_known": true,
     "rewatch_count": 1,
-    "rated_count": 48,
-    "average_rating": 3.62,
+    "rated_count": 42,
+    "average_rating": 4.14,
     "busiest_month": "2026-04",
     "first_watch": "2026-01-07",
     "last_watch": "2026-12-02",
@@ -213,7 +213,7 @@
       "title": "Iron Man 2",
       "release_year": 2010,
       "watch_date": "2026-08-28",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/iron-man-2/",
       "slug": "iron-man-2"
@@ -249,7 +249,7 @@
       "title": "Harry Potter and the Half-Blood Prince",
       "release_year": 2009,
       "watch_date": "2026-07-08",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/harry-potter-and-the-half-blood-prince/",
       "slug": "harry-potter-and-the-half-blood-prince"
@@ -258,7 +258,7 @@
       "title": "Harry Potter and the Order of the Phoenix",
       "release_year": 2007,
       "watch_date": "2026-07-08",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/harry-potter-and-the-order-of-the-phoenix/",
       "slug": "harry-potter-and-the-order-of-the-phoenix"
@@ -267,7 +267,7 @@
       "title": "Harry Potter and the Deathly Hallows: Part 2",
       "release_year": 2011,
       "watch_date": "2026-07-08",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/harry-potter-and-the-deathly-hallows-part-2/",
       "slug": "harry-potter-and-the-deathly-hallows-part-2"
@@ -339,7 +339,7 @@
       "title": "The Balconettes",
       "release_year": 2024,
       "watch_date": "2026-04-28",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-balconettes/",
       "slug": "the-balconettes"
@@ -429,7 +429,7 @@
       "title": "The Terminator",
       "release_year": 1984,
       "watch_date": "2026-02-07",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-terminator/",
       "slug": "the-terminator"
@@ -526,5 +526,6 @@
     "diary_entries": 48
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:59:56Z"
+  "generated_at": "2026-12-04T11:59:56Z",
+  "needs_rescrape": true
 }

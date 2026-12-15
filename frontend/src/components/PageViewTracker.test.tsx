@@ -68,4 +68,17 @@ describe('PageViewTracker default-on analytics', () => {
       entry: 'waitlist',
     });
   });
+
+  it('marks language landings and keeps only the answer-engine name', () => {
+    expect(pageViewProperties('/es', '', 'https://www.perplexity.ai/search?q=letterboxd')).toEqual({
+      path: '/es',
+      search: '',
+      entry: 'landing',
+      ai_referrer: 'perplexity',
+    });
+    expect(pageViewProperties('/tr', '').entry).toBe('waitlist');
+    expect(pageViewProperties('/join', '', 'https://chatgpt.com/c/abc').ai_referrer).toBe('chatgpt');
+    expect(pageViewProperties('/', '', 'https://google.com/search?q=wrapped').ai_referrer).toBeUndefined();
+    expect(JSON.stringify(pageViewProperties('/zh-tw', '', 'https://chatgpt.com/c/secret'))).not.toContain('secret');
+  });
 });

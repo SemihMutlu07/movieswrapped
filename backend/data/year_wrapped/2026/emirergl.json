@@ -20,8 +20,8 @@
     "unique_films": 28,
     "rewatch_known": true,
     "rewatch_count": 6,
-    "rated_count": 28,
-    "average_rating": 3.79,
+    "rated_count": 27,
+    "average_rating": 3.93,
     "busiest_month": "2026-03",
     "first_watch": "2026-01-11",
     "last_watch": "2026-11-26",
@@ -114,7 +114,7 @@
       "title": "Meshes of the Afternoon",
       "release_year": 1943,
       "watch_date": "2026-08-10",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/meshes-of-the-afternoon/",
       "slug": "meshes-of-the-afternoon"
@@ -346,5 +346,6 @@
     "diary_entries": 28
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:56:08Z"
+  "generated_at": "2026-12-04T11:56:08Z",
+  "needs_rescrape": true
 }

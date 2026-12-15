@@ -26,8 +26,8 @@
     "unique_films": 67,
     "rewatch_known": true,
     "rewatch_count": 22,
-    "rated_count": 70,
-    "average_rating": 3.5,
+    "rated_count": 61,
+    "average_rating": 4.02,
     "busiest_month": "2026-04",
     "first_watch": "2026-01-12",
     "last_watch": "2026-12-04",
@@ -462,7 +462,7 @@
       "title": "Kikos",
       "release_year": 1979,
       "watch_date": "2026-04-24",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/kikos/",
       "slug": "kikos"
@@ -471,7 +471,7 @@
       "title": "Wow, Butter Week!",
       "release_year": 1985,
       "watch_date": "2026-04-24",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/wow-butter-week/",
       "slug": "wow-butter-week"
@@ -480,7 +480,7 @@
       "title": "In the Blue Sea, in the White Foam...",
       "release_year": 1984,
       "watch_date": "2026-04-24",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/in-the-blue-sea-in-the-white-foam/",
       "slug": "in-the-blue-sea-in-the-white-foam"
@@ -489,7 +489,7 @@
       "title": "Wow! A Talking Fish!",
       "release_year": 1983,
       "watch_date": "2026-04-23",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/wow-a-talking-fish/",
       "slug": "wow-a-talking-fish"
@@ -525,7 +525,7 @@
       "title": "Sing Street",
       "release_year": 2016,
       "watch_date": "2026-04-13",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/sing-street/",
       "slug": "sing-street"
@@ -543,7 +543,7 @@
       "title": "Dinlence 10",
       "release_year": null,
       "watch_date": "2026-04-08",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/dinlence-10/",
       "slug": "dinlence-10"
@@ -570,7 +570,7 @@
       "title": "dinlence 5",
       "release_year": null,
       "watch_date": "2026-03-30",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/dinlence-5/",
       "slug": "dinlence-5"
@@ -606,7 +606,7 @@
       "title": "EARLY TREATMENT",
       "release_year": 2025,
       "watch_date": "2026-03-04",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/early-treatment/",
       "slug": "early-treatment"
@@ -669,7 +669,7 @@
       "title": "Hamnet",
       "release_year": 2025,
       "watch_date": "2026-02-12",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/hamnet/",
       "slug": "hamnet"
@@ -741,5 +741,6 @@
     "diary_entries": 70
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:51:56Z"
+  "generated_at": "2026-12-04T11:51:56Z",
+  "needs_rescrape": true
 }

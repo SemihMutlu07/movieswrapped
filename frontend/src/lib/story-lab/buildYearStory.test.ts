@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { bingeSentence, buildYearStory } from './buildYearStory'
 import { semihStory } from './fixture'
-import { namePossessive, numberPossessive } from './turkish'
+import { namePossessive, numberPossessive, stars } from './turkish'
 import { parseVariant, variantQuery } from './variant'
 
 describe('semih 2026 story', () => {
@@ -132,5 +132,25 @@ describe('buildYearStory with a tiny diary', () => {
     expect(story.quotes.hero).toBeNull()
     expect(story.spotlight).toBeNull()
     expect(story.club.label).toBe('50+')
+  })
+
+  it('drops zero and null ratings from the average and from star labels', () => {
+    const story = buildYearStory({
+      username: 'ada',
+      year: 2026,
+      asOf: '2026-12-01',
+      films: [
+        { title: 'Heat', watch_date: '2026-01-03', rating: 4, slug: 'heat' },
+        { title: 'Blank', watch_date: '2026-01-01', rating: 0, slug: 'blank' },
+        { title: 'Missing', watch_date: '2026-01-02', rating: null, slug: 'missing' },
+      ],
+      reviews: [],
+    })
+    expect(story.stats.ratedCount).toBe(1)
+    expect(story.stats.average).toBe(4)
+    expect(story.films.map((film) => film.rating)).toEqual([null, null, 4])
+    expect(stars(0)).toBe('')
+    expect(stars(null)).toBe('')
+    expect(stars(4)).toBe('★★★★')
   })
 })

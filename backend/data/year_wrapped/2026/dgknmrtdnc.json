@@ -26,8 +26,8 @@
     "unique_films": 78,
     "rewatch_known": true,
     "rewatch_count": 13,
-    "rated_count": 80,
-    "average_rating": 3.79,
+    "rated_count": 73,
+    "average_rating": 4.16,
     "busiest_month": "2026-03",
     "first_watch": "2026-01-01",
     "last_watch": "2026-11-29",
@@ -264,7 +264,7 @@
       "title": "The Twilight Saga: New Moon",
       "release_year": 2009,
       "watch_date": "2026-08-30",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-twilight-saga-new-moon/",
       "slug": "the-twilight-saga-new-moon"
@@ -282,7 +282,7 @@
       "title": "Twilight",
       "release_year": 2008,
       "watch_date": "2026-08-28",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/twilight-2008/",
       "slug": "twilight-2008"
@@ -291,7 +291,7 @@
       "title": "The Odyssey",
       "release_year": 2026,
       "watch_date": "2026-08-27",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
       "slug": "the-odyssey-2026"
@@ -318,7 +318,7 @@
       "title": "The Good, the Bad and the Ugly",
       "release_year": 1966,
       "watch_date": "2026-07-28",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-good-the-bad-and-the-ugly/",
       "slug": "the-good-the-bad-and-the-ugly"
@@ -345,7 +345,7 @@
       "title": "Little by Little",
       "release_year": 1970,
       "watch_date": "2026-07-20",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/little-by-little/",
       "slug": "little-by-little"
@@ -615,7 +615,7 @@
       "title": "Nosferatu",
       "release_year": 1922,
       "watch_date": "2026-03-11",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/nosferatu/",
       "slug": "nosferatu"
@@ -687,7 +687,7 @@
       "title": "Love, Deutschmarks and Death",
       "release_year": 2022,
       "watch_date": "2026-02-03",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/love-deutschmarks-and-death/",
       "slug": "love-deutschmarks-and-death"
@@ -831,5 +831,6 @@
     "diary_entries": 80
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:56:41Z"
+  "generated_at": "2026-12-04T11:56:41Z",
+  "needs_rescrape": true
 }

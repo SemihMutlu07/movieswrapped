@@ -20,8 +20,8 @@
     "unique_films": 24,
     "rewatch_known": true,
     "rewatch_count": 2,
-    "rated_count": 24,
-    "average_rating": 3.54,
+    "rated_count": 23,
+    "average_rating": 3.7,
     "busiest_month": "2026-06",
     "first_watch": "2026-01-17",
     "last_watch": "2026-10-19",
@@ -87,7 +87,7 @@
       "title": "It Was Just an Accident",
       "release_year": 2025,
       "watch_date": "2026-10-08",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/it-was-just-an-accident/",
       "slug": "it-was-just-an-accident"
@@ -310,5 +310,6 @@
     "diary_entries": 24
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:59:58Z"
+  "generated_at": "2026-12-04T11:59:58Z",
+  "needs_rescrape": true
 }

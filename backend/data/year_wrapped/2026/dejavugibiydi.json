@@ -32,8 +32,8 @@
     "unique_films": 105,
     "rewatch_known": true,
     "rewatch_count": 7,
-    "rated_count": 107,
-    "average_rating": 2.9,
+    "rated_count": 82,
+    "average_rating": 3.78,
     "busiest_month": "2026-08",
     "first_watch": "2026-01-03",
     "last_watch": "2026-11-26",
@@ -153,7 +153,7 @@
       "title": "The Queen",
       "release_year": 2025,
       "watch_date": "2026-11-03",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-queen-2025/",
       "slug": "the-queen-2025"
@@ -162,7 +162,7 @@
       "title": "My Grandpa's Moustache",
       "release_year": null,
       "watch_date": "2026-11-03",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/my-grandpas-moustache/",
       "slug": "my-grandpas-moustache"
@@ -171,7 +171,7 @@
       "title": "Cepgöz",
       "release_year": null,
       "watch_date": "2026-11-03",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/cepgoz/",
       "slug": "cepgoz"
@@ -207,7 +207,7 @@
       "title": "Three Monkeys",
       "release_year": 2008,
       "watch_date": "2026-10-19",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/three-monkeys/",
       "slug": "three-monkeys"
@@ -270,7 +270,7 @@
       "title": "Ballet Mécanique",
       "release_year": 1924,
       "watch_date": "2026-10-08",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/ballet-mecanique/",
       "slug": "ballet-mecanique"
@@ -279,7 +279,7 @@
       "title": "Orochi",
       "release_year": 1925,
       "watch_date": "2026-09-26",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/orochi-1925/",
       "slug": "orochi-1925"
@@ -315,7 +315,7 @@
       "title": "Tatsuki Fujimoto 17-26",
       "release_year": 2025,
       "watch_date": "2026-09-13",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/tatsuki-fujimoto-17-26/",
       "slug": "tatsuki-fujimoto-17-26"
@@ -324,7 +324,7 @@
       "title": "The Girl Who Cried Pearls",
       "release_year": 2025,
       "watch_date": "2026-09-13",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-girl-who-cried-pearls/",
       "slug": "the-girl-who-cried-pearls"
@@ -387,7 +387,7 @@
       "title": "Grand Theft Auto VI: An Extended Look",
       "release_year": 2026,
       "watch_date": "2026-08-27",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/grand-theft-auto-vi-an-extended-look/",
       "slug": "grand-theft-auto-vi-an-extended-look"
@@ -414,7 +414,7 @@
       "title": "Orb: On the Movements of the Earth",
       "release_year": 2024,
       "watch_date": "2026-08-21",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/orb-on-the-movements-of-the-earth/",
       "slug": "orb-on-the-movements-of-the-earth"
@@ -423,7 +423,7 @@
       "title": "Rough Sea at Dover",
       "release_year": 1895,
       "watch_date": "2026-08-18",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/rough-sea-at-dover/",
       "slug": "rough-sea-at-dover"
@@ -441,7 +441,7 @@
       "title": "EVANGELION 30th Anniversary Special Screening",
       "release_year": 2026,
       "watch_date": "2026-08-16",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/evangelion-30th-anniversary-special-screening/",
       "slug": "evangelion-30th-anniversary-special-screening"
@@ -450,7 +450,7 @@
       "title": "One Piece Heroines",
       "release_year": 2026,
       "watch_date": "2026-08-14",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/one-piece-heroines/",
       "slug": "one-piece-heroines"
@@ -459,7 +459,7 @@
       "title": "You're Not Supposed to Be Here",
       "release_year": 2001,
       "watch_date": "2026-08-14",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/youre-not-supposed-to-be-here-2001/",
       "slug": "youre-not-supposed-to-be-here-2001"
@@ -495,7 +495,7 @@
       "title": "False Memory",
       "release_year": 2020,
       "watch_date": "2026-08-04",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/false-memory/",
       "slug": "false-memory"
@@ -531,7 +531,7 @@
       "title": "Takopi's Original Sin",
       "release_year": 2025,
       "watch_date": "2026-07-27",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/takopis-original-sin/",
       "slug": "takopis-original-sin"
@@ -576,7 +576,7 @@
       "title": "Over the Garden Wall",
       "release_year": 2014,
       "watch_date": "2026-07-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/over-the-garden-wall-2014/",
       "slug": "over-the-garden-wall-2014"
@@ -594,7 +594,7 @@
       "title": "Deniz Göktaş: Ölü Deniz",
       "release_year": 2026,
       "watch_date": "2026-06-28",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/deniz-goktas-olu-deniz/",
       "slug": "deniz-goktas-olu-deniz"
@@ -621,7 +621,7 @@
       "title": "The Penguin",
       "release_year": 2024,
       "watch_date": "2026-06-24",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-penguin-2024/",
       "slug": "the-penguin-2024"
@@ -711,7 +711,7 @@
       "title": "Kick-Off",
       "release_year": 2025,
       "watch_date": "2026-04-27",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/kick-off/",
       "slug": "kick-off"
@@ -720,7 +720,7 @@
       "title": "The House with No Address",
       "release_year": 2024,
       "watch_date": "2026-04-27",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-house-with-no-address/",
       "slug": "the-house-with-no-address"
@@ -729,7 +729,7 @@
       "title": "Mother of Rose",
       "release_year": 2025,
       "watch_date": "2026-04-27",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/mother-of-rose/",
       "slug": "mother-of-rose"
@@ -792,7 +792,7 @@
       "title": "Within Our Gates",
       "release_year": 1920,
       "watch_date": "2026-03-23",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/within-our-gates/",
       "slug": "within-our-gates"
@@ -900,7 +900,7 @@
       "title": "Terror in Resonance",
       "release_year": 2014,
       "watch_date": "2026-02-21",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/terror-in-resonance/",
       "slug": "terror-in-resonance"
@@ -945,7 +945,7 @@
       "title": "Elfen Lied",
       "release_year": 2004,
       "watch_date": "2026-02-12",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/elfen-lied-2004/",
       "slug": "elfen-lied-2004"
@@ -1091,5 +1091,6 @@
     "diary_entries": 107
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:50:42Z"
+  "generated_at": "2026-12-04T11:50:42Z",
+  "needs_rescrape": true
 }
