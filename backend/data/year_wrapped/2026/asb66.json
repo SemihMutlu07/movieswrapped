@@ -20,8 +20,8 @@
     "unique_films": 25,
     "rewatch_known": true,
     "rewatch_count": 0,
-    "rated_count": 25,
-    "average_rating": 1.64,
+    "rated_count": 11,
+    "average_rating": 3.73,
     "busiest_month": "2026-03",
     "first_watch": "2026-01-03",
     "last_watch": "2026-11-22",
@@ -78,7 +78,7 @@
       "title": "[REC]",
       "release_year": 2007,
       "watch_date": "2026-11-22",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/rec/",
       "slug": "rec"
@@ -96,7 +96,7 @@
       "title": "Spirited Away",
       "release_year": 2001,
       "watch_date": "2026-10-27",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/spirited-away/",
       "slug": "spirited-away"
@@ -105,7 +105,7 @@
       "title": "The Working Class Goes to Heaven",
       "release_year": 1971,
       "watch_date": "2026-09-30",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-working-class-goes-to-heaven/",
       "slug": "the-working-class-goes-to-heaven"
@@ -114,7 +114,7 @@
       "title": "Michael",
       "release_year": 2026,
       "watch_date": "2026-09-28",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/michael-2026/",
       "slug": "michael-2026"
@@ -132,7 +132,7 @@
       "title": "The Sixth Sense",
       "release_year": 1999,
       "watch_date": "2026-09-08",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-sixth-sense/",
       "slug": "the-sixth-sense"
@@ -141,7 +141,7 @@
       "title": "Thrash",
       "release_year": 2026,
       "watch_date": "2026-09-08",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/thrash-2026/",
       "slug": "thrash-2026"
@@ -186,7 +186,7 @@
       "title": "Climax",
       "release_year": 2018,
       "watch_date": "2026-04-09",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/climax-2018/",
       "slug": "climax-2018"
@@ -195,7 +195,7 @@
       "title": "Child's Play",
       "release_year": 1988,
       "watch_date": "2026-04-08",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/childs-play/",
       "slug": "childs-play"
@@ -204,7 +204,7 @@
       "title": "Mad Max: Fury Road",
       "release_year": 2015,
       "watch_date": "2026-03-14",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/mad-max-fury-road/",
       "slug": "mad-max-fury-road"
@@ -213,7 +213,7 @@
       "title": "La La Land",
       "release_year": 2016,
       "watch_date": "2026-03-14",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/la-la-land/",
       "slug": "la-la-land"
@@ -222,7 +222,7 @@
       "title": "If I Had Legs I'd Kick You",
       "release_year": 2025,
       "watch_date": "2026-03-13",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/if-i-had-legs-id-kick-you/",
       "slug": "if-i-had-legs-id-kick-you"
@@ -231,7 +231,7 @@
       "title": "An American in Paris",
       "release_year": 1951,
       "watch_date": "2026-03-08",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/an-american-in-paris/",
       "slug": "an-american-in-paris"
@@ -240,7 +240,7 @@
       "title": "G.O.R.A.",
       "release_year": 2004,
       "watch_date": "2026-03-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/gora/",
       "slug": "gora"
@@ -249,7 +249,7 @@
       "title": "Block C",
       "release_year": 1994,
       "watch_date": "2026-02-22",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/block-c/",
       "slug": "block-c"
@@ -319,5 +319,6 @@
     "diary_entries": 25
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:52:16Z"
+  "generated_at": "2026-12-04T11:52:16Z",
+  "needs_rescrape": true
 }

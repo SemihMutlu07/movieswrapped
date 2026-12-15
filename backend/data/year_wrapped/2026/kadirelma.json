@@ -50,8 +50,8 @@
     "unique_films": 249,
     "rewatch_known": true,
     "rewatch_count": 19,
-    "rated_count": 254,
-    "average_rating": 3.73,
+    "rated_count": 236,
+    "average_rating": 4.01,
     "busiest_month": "2026-04",
     "first_watch": "2026-01-01",
     "last_watch": "2026-11-30",
@@ -180,7 +180,7 @@
       "title": "Harry Potter and the Chamber of Secrets",
       "release_year": 2002,
       "watch_date": "2026-10-04",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/harry-potter-and-the-chamber-of-secrets/",
       "slug": "harry-potter-and-the-chamber-of-secrets"
@@ -270,7 +270,7 @@
       "title": "The Wind Rises",
       "release_year": 2013,
       "watch_date": "2026-09-19",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-wind-rises/",
       "slug": "the-wind-rises"
@@ -324,7 +324,7 @@
       "title": "Bad Cat",
       "release_year": 2016,
       "watch_date": "2026-09-13",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/bad-cat/",
       "slug": "bad-cat"
@@ -369,7 +369,7 @@
       "title": "Harry Potter and the Philosopher's Stone",
       "release_year": 2001,
       "watch_date": "2026-09-09",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/harry-potter-and-the-philosophers-stone/",
       "slug": "harry-potter-and-the-philosophers-stone"
@@ -378,7 +378,7 @@
       "title": "Shrek 2",
       "release_year": 2004,
       "watch_date": "2026-09-09",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/shrek-2/",
       "slug": "shrek-2"
@@ -396,7 +396,7 @@
       "title": "Shrek",
       "release_year": 2001,
       "watch_date": "2026-09-08",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/shrek/",
       "slug": "shrek"
@@ -567,7 +567,7 @@
       "title": "Pinched",
       "release_year": 2012,
       "watch_date": "2026-08-26",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/pinched/",
       "slug": "pinched"
@@ -630,7 +630,7 @@
       "title": "Oh Dear 3",
       "release_year": 2014,
       "watch_date": "2026-08-21",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/oh-dear-3/",
       "slug": "oh-dear-3"
@@ -657,7 +657,7 @@
       "title": "Oh Dear 2",
       "release_year": 2011,
       "watch_date": "2026-08-18",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/oh-dear-2/",
       "slug": "oh-dear-2"
@@ -666,7 +666,7 @@
       "title": "Oh Dear",
       "release_year": 2010,
       "watch_date": "2026-08-15",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/oh-dear-2010/",
       "slug": "oh-dear-2010"
@@ -981,7 +981,7 @@
       "title": "F Tipi Film",
       "release_year": 2012,
       "watch_date": "2026-07-12",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/f-tipi-film/",
       "slug": "f-tipi-film"
@@ -990,7 +990,7 @@
       "title": "Entranced Earth",
       "release_year": 1967,
       "watch_date": "2026-07-10",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/entranced-earth/",
       "slug": "entranced-earth"
@@ -1170,7 +1170,7 @@
       "title": "The Backrooms (Found Footage)",
       "release_year": 2022,
       "watch_date": "2026-06-05",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-backrooms-found-footage/",
       "slug": "the-backrooms-found-footage"
@@ -1188,7 +1188,7 @@
       "title": "The Foster Brothers",
       "release_year": 1976,
       "watch_date": "2026-06-02",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/the-foster-brothers/",
       "slug": "the-foster-brothers"
@@ -1314,7 +1314,7 @@
       "title": "Desire Pie",
       "release_year": 1977,
       "watch_date": "2026-05-18",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/desire-pie/",
       "slug": "desire-pie"
@@ -1908,7 +1908,7 @@
       "title": "Erman Yaşar: The Media Giant",
       "release_year": 2023,
       "watch_date": "2026-03-22",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/erman-yasar-the-media-giant/",
       "slug": "erman-yasar-the-media-giant"
@@ -2133,7 +2133,7 @@
       "title": "The House Is Black",
       "release_year": 1963,
       "watch_date": "2026-02-04",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-house-is-black/",
       "slug": "the-house-is-black"
@@ -2295,7 +2295,7 @@
       "title": "WHAT DID JACK DO?",
       "release_year": 2017,
       "watch_date": "2026-01-21",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/what-did-jack-do/",
       "slug": "what-did-jack-do"
@@ -2465,5 +2465,6 @@
     "diary_entries": 254
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:50:57Z"
+  "generated_at": "2026-12-04T11:50:57Z",
+  "needs_rescrape": true
 }

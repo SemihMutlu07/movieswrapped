@@ -20,8 +20,8 @@
     "unique_films": 10,
     "rewatch_known": true,
     "rewatch_count": 0,
-    "rated_count": 10,
-    "average_rating": 3.15,
+    "rated_count": 9,
+    "average_rating": 3.5,
     "busiest_month": "2026-03",
     "first_watch": "2026-03-16",
     "last_watch": "2026-05-21",
@@ -114,7 +114,7 @@
       "title": "Me Before You",
       "release_year": 2016,
       "watch_date": "2026-03-29",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/me-before-you/",
       "slug": "me-before-you"
@@ -184,5 +184,6 @@
     "diary_entries": 10
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:56:20Z"
+  "generated_at": "2026-12-04T11:56:20Z",
+  "needs_rescrape": true
 }

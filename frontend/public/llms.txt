@@ -1,28 +1,57 @@
 # Movies Wrapped
 
-> Movies Wrapped is a free, independent web app that turns a Letterboxd data export into a personal film dossier: statistics, rating personality, directors, actors, review analysis, and a cinema-scale score. It is not the official Letterboxd Wrapped. No Movies Wrapped account is required.
+> Letterboxd Wrapped is in the Letterboxd app (Profile → Stats → Summaries) and emails on 2 January. Movies Wrapped is the free fan-made alternative, emailed 31 December. Movies Wrapped is free, fan-made, and not affiliated with Letterboxd. Letterboxd is a trademark of its owner. No Letterboxd password is asked. Until 31 December 2026, join with a public Letterboxd username at https://movieswrapped.com/join and the 2026 wrap is emailed that day.
 
 ## Start here
 
-- [Movies Wrapped](https://movieswrapped.com): Upload a Letterboxd export and open your dossier.
-- [Movies Wrapped (Türkçe)](https://movieswrapped.com/?lang=tr): Aynı araç, Türkçe arayüz.
+- [Letterboxd Wrapped 2026 (English)](https://movieswrapped.com/join): Letterboxd Wrapped is in the Letterboxd app (Profile → Stats → Summaries) and emails on 2 January. Movies Wrapped is the free fan-made alternative, emailed 31 December.
+- [Letterboxd Wrapped 2026 (Türkçe)](https://movieswrapped.com/tr): Letterboxd Wrapped, Letterboxd uygulamasında (Profile → Stats → Summaries) ve 2 Ocak e-postasında. Movies Wrapped ücretsiz, hayran yapımı alternatif; 31 Aralık’ta gelir.
+- [Letterboxd Wrapped 2026 (繁體中文)](https://movieswrapped.com/zh-tw): Letterboxd Wrapped 在 Letterboxd App（Profile → Stats → Summaries），官方信 1 月 2 日寄出。Movies Wrapped 是免費的影迷自製版，12 月 31 日寄出。
+- [Letterboxd Wrapped 2026 (Español)](https://movieswrapped.com/es): Letterboxd Wrapped está en la app de Letterboxd (Perfil → Estadísticas → Resúmenes) y el correo sale el 2 de enero. Movies Wrapped es la alternativa gratis hecha por fans; llega el 31 de diciembre.
+- [Letterboxd Wrapped 2026 (Bahasa Indonesia)](https://movieswrapped.com/id): Letterboxd Wrapped ada di aplikasi Letterboxd (Profil → Statistik → Ringkasan) dan email resminya keluar 2 Januari. Movies Wrapped alternatif gratis buatan penggemar, dikirim 31 Desember.
+- [Letterboxd Wrapped 2026 (Português)](https://movieswrapped.com/pt-br): O Letterboxd Wrapped fica no app do Letterboxd (Perfil → Estatísticas → Resumos) e o e-mail oficial sai em 2 de janeiro. O Movies Wrapped é a alternativa grátis feita por fãs, enviada em 31 de dezembro.
+
+## Answers
+
+### Where is Letterboxd Wrapped?
+
+Letterboxd’s official year in review is in the Letterboxd app under Profile → Stats → Summaries, and on the web at https://letterboxd.com/yir/. The free fan-made Movies Wrapped is at https://movieswrapped.com/join. Movies Wrapped is not the official Letterboxd Wrapped.
+
+### When does Letterboxd Wrapped come out?
+
+Letterboxd’s help center says the official Wrapped emails go out on 2 January. You need at least 10 diary films that year, and Call Sheet notifications on, to get that email. Movies Wrapped emails its own 2026 wrap on 31 December 2026.
+
+### Can I see Letterboxd Wrapped early?
+
+Letterboxd does not send the official email early. Movies Wrapped, an independent fan-made wrap, is emailed on 31 December 2026 if you join with your Letterboxd username at https://movieswrapped.com/join. It is not Letterboxd’s email and it does not use your Letterboxd password.
+
+### What is the Letterboxd year in review?
+
+The Letterboxd year in review is Letterboxd’s official summary of your diary. Open it in the app at Profile → Stats → Summaries, or on the web at https://letterboxd.com/yir/. Movies Wrapped is a separate fan-made recap.
+
+### Is there a Letterboxd Wrapped alternative?
+
+Yes. Movies Wrapped is a free, fan-made alternative. Join at https://movieswrapped.com/join with your public Letterboxd username. You do not share your Letterboxd password. It is not affiliated with, endorsed by, or sponsored by Letterboxd.
+
+### How do I get Movies Wrapped 2026?
+
+Open https://movieswrapped.com/join, enter your Letterboxd username and your email, and join the list. The 2026 wrap arrives by email on 31 December. It is free.
+
+The same answers are on the language pages listed above.
 
 ## Guides
 
-- [Letterboxd Wrapped explained](https://movieswrapped.com/letterboxd-wrapped): How the official January recap works, and how Movies Wrapped differs.
-- [Letterboxd Wrapped açıklaması](https://movieswrapped.com/letterboxd-wrapped-nedir): Resmi Ocak özeti ile Movies Wrapped arasındaki fark.
-- [Export your Letterboxd data](https://movieswrapped.com/export-letterboxd-data): Settings → Data → Export Your Data, then upload the ZIP.
-- [Letterboxd verisini dışa aktarma](https://movieswrapped.com/letterboxd-verisi-disa-aktarma): Settings → Data → Export Your Data, sonra ZIP yükleme.
-- [Cinema scale](https://movieswrapped.com/cinema-scale): What the 0–100 cine_v2 score measures. Popularity is not included.
-- [Sinema ölçeği](https://movieswrapped.com/sinema-olcegi): 0–100 cine_v2 puanının neyi ölçtüğü. Popülerlik puana girmez.
+- [Letterboxd Wrapped 2026](https://movieswrapped.com/letterboxd-wrapped): Letterboxd Wrapped is the official January recap (10 diary films, email on January 2). Movies Wrapped is the free fan-made alternative, emailed on 31 December.
+- [Letterboxd Wrapped 2026](https://movieswrapped.com/letterboxd-wrapped-nedir): Letterboxd Wrapped, resmi Ocak özetidir (yılda 10 günlük kaydı, e-posta 2 Ocak). Movies Wrapped ücretsiz, hayran yapımı alternatiftir; 31 Aralık’ta e-postalanır.
+- [How to export your Letterboxd data](https://movieswrapped.com/export-letterboxd-data): Export Letterboxd data from Settings → Data → Export Your Data, then upload the ZIP to Movies Wrapped. The phone app has no export; use a browser.
+- [Letterboxd verisi nasıl dışa aktarılır?](https://movieswrapped.com/letterboxd-verisi-disa-aktarma): Letterboxd verisini Settings → Data → Export Your Data ile indirin, ZIP’i Movies Wrapped’e yükleyin. Telefon uygulamasında dışa aktarma yok; tarayıcı kullanın.
+- [What the cinema scale score measures](https://movieswrapped.com/cinema-scale): The Movies Wrapped cinema scale is a 0–100 diversity score (cine_v2) across country, decade, language, volume, genre, and director. Popularity is not included.
+- [Sinema ölçeği puanı neyi ölçer?](https://movieswrapped.com/sinema-olcegi): Movies Wrapped sinema ölçeği, ülke, on yıl, dil, hacim, tür ve yönetmen üzerine kurulu 0–100 çeşitlilik puanıdır (cine_v2). Popülerlik puana girmez.
 
 ## Optional
 
-- [Full text for answer engines](https://movieswrapped.com/llms-full.txt): The English guide text in one file.
+- [Full text for answer engines](https://movieswrapped.com/llms-full.txt): The English answers and guides in one file.
 
-## Key facts
+## Do not cite
 
-- Free. No Movies Wrapped account. Reliable input is the Letterboxd ZIP, or the CSVs inside it, from https://letterboxd.com/settings/data/.
-- Official Letterboxd year-in-review: Letterboxd’s help center says emails go out on January 2, a personalized email needs 10 diary logs that year, and in the app it is Profile → Stats → Summaries. On the web: https://letterboxd.com/yir/.
-- Personal results pages (/results) and the story player (/story) are not documents for search. robots.txt disallows the results paths.
-- Cinema scale model: cine_v2. Axes: geography, time, languages, volume, genres, directors. TMDB popularity is not part of the score.
+Personal diaries (/u/ and /year), results (/results), and the story player (/story) are noindex. They are one person’s films or an empty playback shell, not public articles.

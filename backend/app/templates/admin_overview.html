@@ -28,6 +28,43 @@
       {% endif %}
     </section>
 
+    <section class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden" aria-labelledby="waitlist-title">
+      <div class="px-4 py-3 border-b border-slate-800">
+        <h2 id="waitlist-title" class="text-sm font-bold text-white">Waitlist signups</h2>
+        <p class="text-[10px] text-slate-500 mt-0.5">
+          {% if waitlist.total %}
+            {{ waitlist.total }} recent signup{{ "s" if waitlist.total != 1 else "" }}{% if waitlist.rows_capped %}, latest 1000{% endif %}. Counts only — no email addresses.
+          {% else %}
+            No waitlist signups loaded.
+          {% endif %}
+        </p>
+        {% if waitlist.total and not waitlist.columns_ready %}
+        <p class="text-[10px] text-amber-300/90 mt-1">Country and how they heard need the new database columns. Source below is the existing column.</p>
+        {% endif %}
+      </div>
+      {% if waitlist.total %}
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-slate-800">
+        {% for title, items in [("Source", waitlist.by_source), ("Country", waitlist.by_country), ("How they heard", waitlist.by_heard_from)] %}
+        <div class="bg-slate-900 p-4">
+          <p class="text-[10px] uppercase tracking-wider text-slate-500 font-medium mb-2">{{ title }}</p>
+          {% if items %}
+          <ul class="space-y-1 max-h-64 overflow-y-auto scrollbar">
+            {% for item in items %}
+            <li class="flex items-center justify-between gap-3 text-xs">
+              <span class="text-slate-300 truncate">{{ item.label }}</span>
+              <span class="text-white font-semibold shrink-0">{{ item.count }}</span>
+            </li>
+            {% endfor %}
+          </ul>
+          {% else %}
+          <p class="text-xs text-slate-600">—</p>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </section>
+
     <div class="grid grid-cols-2 md:grid-cols-2 gap-3">
       <a href="/admin/analysis" class="bg-slate-900 border border-slate-800 rounded-xl p-4 hover:border-orange-400/40 transition-colors">
         <p class="text-[10px] uppercase tracking-wider text-slate-500 font-medium mb-1">Analysis Runs</p>

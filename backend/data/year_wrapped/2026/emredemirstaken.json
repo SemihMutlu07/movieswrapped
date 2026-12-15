@@ -26,8 +26,8 @@
     "unique_films": 56,
     "rewatch_known": true,
     "rewatch_count": 3,
-    "rated_count": 56,
-    "average_rating": 3.78,
+    "rated_count": 55,
+    "average_rating": 3.85,
     "busiest_month": "2026-01",
     "first_watch": "2026-01-13",
     "last_watch": "2026-11-30",
@@ -255,7 +255,7 @@
       "title": "Spider-Man: Brand New Day",
       "release_year": 2026,
       "watch_date": "2026-08-02",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/spider-man-brand-new-day/",
       "slug": "spider-man-brand-new-day"
@@ -615,5 +615,6 @@
     "diary_entries": 56
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:52:01Z"
+  "generated_at": "2026-12-04T11:52:01Z",
+  "needs_rescrape": true
 }

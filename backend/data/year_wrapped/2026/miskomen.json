@@ -20,8 +20,8 @@
     "unique_films": 9,
     "rewatch_known": true,
     "rewatch_count": 0,
-    "rated_count": 9,
-    "average_rating": 3.72,
+    "rated_count": 8,
+    "average_rating": 4.19,
     "busiest_month": "2026-07",
     "first_watch": "2026-03-14",
     "last_watch": "2026-08-04",
@@ -150,7 +150,7 @@
       "title": "One Piece Fan Letter",
       "release_year": 2024,
       "watch_date": "2026-03-14",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/one-piece-fan-letter/",
       "slug": "one-piece-fan-letter"
@@ -175,5 +175,6 @@
     "diary_entries": 9
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:49:19Z"
+  "generated_at": "2026-12-04T11:49:19Z",
+  "needs_rescrape": true
 }

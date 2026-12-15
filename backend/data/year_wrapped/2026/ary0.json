@@ -38,8 +38,8 @@
     "unique_films": 162,
     "rewatch_known": true,
     "rewatch_count": 9,
-    "rated_count": 163,
-    "average_rating": 2.84,
+    "rated_count": 124,
+    "average_rating": 3.73,
     "busiest_month": "2026-03",
     "first_watch": "2026-01-01",
     "last_watch": "2026-12-04",
@@ -114,7 +114,7 @@
       "title": "Flow",
       "release_year": 2024,
       "watch_date": "2026-11-24",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/flow-2024/",
       "slug": "flow-2024"
@@ -132,7 +132,7 @@
       "title": "Chère fin,",
       "release_year": 2025,
       "watch_date": "2026-11-21",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/chere-fin-2025/",
       "slug": "chere-fin-2025"
@@ -159,7 +159,7 @@
       "title": "The Boat of Creed",
       "release_year": 1969,
       "watch_date": "2026-11-12",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-boat-of-creed/",
       "slug": "the-boat-of-creed"
@@ -222,7 +222,7 @@
       "title": "Hello My Dear",
       "release_year": 2021,
       "watch_date": "2026-10-29",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/hello-my-dear/",
       "slug": "hello-my-dear"
@@ -231,7 +231,7 @@
       "title": "A Woman in a Fashion Building",
       "release_year": 2015,
       "watch_date": "2026-10-29",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/a-woman-in-a-fashion-building/",
       "slug": "a-woman-in-a-fashion-building"
@@ -285,7 +285,7 @@
       "title": "Lawrence of Arabia",
       "release_year": 1962,
       "watch_date": "2026-10-21",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/lawrence-of-arabia/",
       "slug": "lawrence-of-arabia"
@@ -294,7 +294,7 @@
       "title": "Fishboy",
       "release_year": 2018,
       "watch_date": "2026-10-05",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/fishboy/",
       "slug": "fishboy"
@@ -312,7 +312,7 @@
       "title": "The Shore",
       "release_year": 2023,
       "watch_date": "2026-09-29",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-shore-2023/",
       "slug": "the-shore-2023"
@@ -348,7 +348,7 @@
       "title": "The Invite",
       "release_year": 2026,
       "watch_date": "2026-09-14",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/the-invite-2026/",
       "slug": "the-invite-2026"
@@ -366,7 +366,7 @@
       "title": "Passionless Moments",
       "release_year": 1983,
       "watch_date": "2026-09-13",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/passionless-moments/",
       "slug": "passionless-moments"
@@ -375,7 +375,7 @@
       "title": "Sanki Birden İkimiz",
       "release_year": 2026,
       "watch_date": "2026-09-10",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/sanki-birden-ikimiz/",
       "slug": "sanki-birden-ikimiz"
@@ -384,7 +384,7 @@
       "title": "The Small Town",
       "release_year": 1997,
       "watch_date": "2026-09-09",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-small-town/",
       "slug": "the-small-town"
@@ -402,7 +402,7 @@
       "title": "Cocoon",
       "release_year": 1995,
       "watch_date": "2026-09-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/cocoon-1995/",
       "slug": "cocoon-1995"
@@ -411,7 +411,7 @@
       "title": "Dandelion",
       "release_year": 2025,
       "watch_date": "2026-08-31",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/dandelion-2025/",
       "slug": "dandelion-2025"
@@ -501,7 +501,7 @@
       "title": "Bride Squad 2",
       "release_year": 2025,
       "watch_date": "2026-07-27",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/bride-squad-2/",
       "slug": "bride-squad-2"
@@ -519,7 +519,7 @@
       "title": "Thrash",
       "release_year": 2026,
       "watch_date": "2026-07-21",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/thrash-2026/",
       "slug": "thrash-2026"
@@ -582,7 +582,7 @@
       "title": "Big Take",
       "release_year": 2024,
       "watch_date": "2026-07-12",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/big-take/",
       "slug": "big-take"
@@ -591,7 +591,7 @@
       "title": "9 Variations on a Dance Theme",
       "release_year": 1967,
       "watch_date": "2026-07-12",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/9-variations-on-a-dance-theme/",
       "slug": "9-variations-on-a-dance-theme"
@@ -618,7 +618,7 @@
       "title": "God Is Shy",
       "release_year": 2025,
       "watch_date": "2026-06-30",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/god-is-shy/",
       "slug": "god-is-shy"
@@ -627,7 +627,7 @@
       "title": "Deniz Göktaş: Ölü Deniz",
       "release_year": 2026,
       "watch_date": "2026-06-27",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/deniz-goktas-olu-deniz/",
       "slug": "deniz-goktas-olu-deniz"
@@ -645,7 +645,7 @@
       "title": "The Day He Arrives",
       "release_year": 2011,
       "watch_date": "2026-06-24",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-day-he-arrives/",
       "slug": "the-day-he-arrives"
@@ -663,7 +663,7 @@
       "title": "Look Back",
       "release_year": 2024,
       "watch_date": "2026-06-20",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/look-back-2024/",
       "slug": "look-back-2024"
@@ -690,7 +690,7 @@
       "title": "Tour Eiffel",
       "release_year": 2006,
       "watch_date": "2026-06-18",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/tour-eiffel-2006/",
       "slug": "tour-eiffel-2006"
@@ -717,7 +717,7 @@
       "title": "Koyaanisqatsi",
       "release_year": 1982,
       "watch_date": "2026-06-10",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/koyaanisqatsi/",
       "slug": "koyaanisqatsi"
@@ -735,7 +735,7 @@
       "title": "Adicolor Yellow",
       "release_year": 2006,
       "watch_date": "2026-06-07",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/adicolor-yellow/",
       "slug": "adicolor-yellow"
@@ -744,7 +744,7 @@
       "title": "Adicolor Red",
       "release_year": 2006,
       "watch_date": "2026-06-07",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/adicolor-red/",
       "slug": "adicolor-red"
@@ -753,7 +753,7 @@
       "title": "Adicolor Black",
       "release_year": 2006,
       "watch_date": "2026-06-07",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/adicolor-black/",
       "slug": "adicolor-black"
@@ -834,7 +834,7 @@
       "title": "The SpongeBob Movie: Sponge on the Run",
       "release_year": 2020,
       "watch_date": "2026-05-13",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-spongebob-movie-sponge-on-the-run/",
       "slug": "the-spongebob-movie-sponge-on-the-run"
@@ -933,7 +933,7 @@
       "title": "Camp Alec",
       "release_year": 2025,
       "watch_date": "2026-04-07",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/camp-alec/",
       "slug": "camp-alec"
@@ -1104,7 +1104,7 @@
       "title": "BoxBallet",
       "release_year": 2020,
       "watch_date": "2026-03-17",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/boxballet/",
       "slug": "boxballet"
@@ -1185,7 +1185,7 @@
       "title": "Morî",
       "release_year": 2024,
       "watch_date": "2026-03-07",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/mori-2024/",
       "slug": "mori-2024"
@@ -1212,7 +1212,7 @@
       "title": "Neredesin",
       "release_year": 2017,
       "watch_date": "2026-03-02",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/neredesin/",
       "slug": "neredesin"
@@ -1221,7 +1221,7 @@
       "title": "Emilie Muller",
       "release_year": 1993,
       "watch_date": "2026-03-02",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/emilie-muller/",
       "slug": "emilie-muller"
@@ -1230,7 +1230,7 @@
       "title": "Scream 7",
       "release_year": 2026,
       "watch_date": "2026-02-28",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/scream-7/",
       "slug": "scream-7"
@@ -1266,7 +1266,7 @@
       "title": "Lal",
       "release_year": 2020,
       "watch_date": "2026-02-23",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/lal-2020/",
       "slug": "lal-2020"
@@ -1275,7 +1275,7 @@
       "title": "Golden Shot",
       "release_year": 2015,
       "watch_date": "2026-02-23",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/golden-shot/",
       "slug": "golden-shot"
@@ -1365,7 +1365,7 @@
       "title": "The Dictator",
       "release_year": 2012,
       "watch_date": "2026-02-09",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-dictator-2012/",
       "slug": "the-dictator-2012"
@@ -1392,7 +1392,7 @@
       "title": "Die My Love",
       "release_year": 2025,
       "watch_date": "2026-01-29",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/die-my-love/",
       "slug": "die-my-love"
@@ -1536,7 +1536,7 @@
       "title": "CMXXIV",
       "release_year": 2025,
       "watch_date": "2026-01-02",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/cmxxiv/",
       "slug": "cmxxiv"
@@ -1612,5 +1612,6 @@
     "diary_entries": 163
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:49:06Z"
+  "generated_at": "2026-12-04T11:49:06Z",
+  "needs_rescrape": true
 }

@@ -26,8 +26,8 @@
     "unique_films": 84,
     "rewatch_known": true,
     "rewatch_count": 20,
-    "rated_count": 85,
-    "average_rating": 3.81,
+    "rated_count": 83,
+    "average_rating": 3.9,
     "busiest_month": "2026-06",
     "first_watch": "2026-01-05",
     "last_watch": "2026-11-30",
@@ -345,7 +345,7 @@
       "title": "Deniz Göktaş: Ölü Deniz",
       "release_year": 2026,
       "watch_date": "2026-06-27",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/deniz-goktas-olu-deniz/",
       "slug": "deniz-goktas-olu-deniz"
@@ -777,7 +777,7 @@
       "title": "CMXXIV",
       "release_year": 2025,
       "watch_date": "2026-01-20",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/cmxxiv/",
       "slug": "cmxxiv"
@@ -876,5 +876,6 @@
     "diary_entries": 85
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:53:24Z"
+  "generated_at": "2026-12-04T11:53:24Z",
+  "needs_rescrape": true
 }
