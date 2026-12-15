@@ -32,8 +32,8 @@
     "unique_films": 130,
     "rewatch_known": true,
     "rewatch_count": 8,
-    "rated_count": 131,
-    "average_rating": 3.56,
+    "rated_count": 119,
+    "average_rating": 3.92,
     "busiest_month": "2026-04",
     "first_watch": "2026-01-06",
     "last_watch": "2026-12-01",
@@ -90,7 +90,7 @@
       "title": "Brutal",
       "release_year": 2017,
       "watch_date": "2026-12-01",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/brutal-2017/",
       "slug": "brutal-2017"
@@ -189,7 +189,7 @@
       "title": "Get Over It",
       "release_year": 2001,
       "watch_date": "2026-10-09",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/get-over-it/",
       "slug": "get-over-it"
@@ -243,7 +243,7 @@
       "title": "Ill Fortune",
       "release_year": 2023,
       "watch_date": "2026-09-28",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/ill-fortune/",
       "slug": "ill-fortune"
@@ -288,7 +288,7 @@
       "title": "Deliha 2",
       "release_year": 2018,
       "watch_date": "2026-08-07",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/deliha-2/",
       "slug": "deliha-2"
@@ -324,7 +324,7 @@
       "title": "The Death of David Cronenberg",
       "release_year": 2021,
       "watch_date": "2026-06-07",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-death-of-david-cronenberg/",
       "slug": "the-death-of-david-cronenberg"
@@ -351,7 +351,7 @@
       "title": "Secret Weapons",
       "release_year": 1972,
       "watch_date": "2026-06-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/secret-weapons-1972/",
       "slug": "secret-weapons-1972"
@@ -810,7 +810,7 @@
       "title": "Absent-Minded Giovanni",
       "release_year": 1969,
       "watch_date": "2026-04-11",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/absent-minded-giovanni/",
       "slug": "absent-minded-giovanni"
@@ -954,7 +954,7 @@
       "title": "Tram",
       "release_year": 2012,
       "watch_date": "2026-04-03",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/tram/",
       "slug": "tram"
@@ -963,7 +963,7 @@
       "title": "Dead Knot",
       "release_year": 1969,
       "watch_date": "2026-04-03",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/dead-knot/",
       "slug": "dead-knot"
@@ -1215,7 +1215,7 @@
       "title": "Kajillionaire",
       "release_year": 2020,
       "watch_date": "2026-01-09",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/kajillionaire/",
       "slug": "kajillionaire"
@@ -1242,7 +1242,7 @@
       "title": "Lady Jellyfish",
       "release_year": 2023,
       "watch_date": "2026-01-07",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/lady-jellyfish/",
       "slug": "lady-jellyfish"
@@ -1251,7 +1251,7 @@
       "title": "Influenced",
       "release_year": 2024,
       "watch_date": "2026-01-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/influenced-2024/",
       "slug": "influenced-2024"
@@ -1307,5 +1307,6 @@
     "diary_entries": 131
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:54:53Z"
+  "generated_at": "2026-12-04T11:54:53Z",
+  "needs_rescrape": true
 }

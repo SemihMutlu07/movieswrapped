@@ -26,8 +26,8 @@
     "unique_films": 53,
     "rewatch_known": true,
     "rewatch_count": 13,
-    "rated_count": 54,
-    "average_rating": 2.81,
+    "rated_count": 37,
+    "average_rating": 4.11,
     "busiest_month": "2026-09",
     "first_watch": "2026-01-08",
     "last_watch": "2026-11-20",
@@ -102,7 +102,7 @@
       "title": "Not Another Teen Movie",
       "release_year": 2001,
       "watch_date": "2026-11-15",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/not-another-teen-movie/",
       "slug": "not-another-teen-movie"
@@ -111,7 +111,7 @@
       "title": "The Lord of the Rings: The Two Towers",
       "release_year": 2002,
       "watch_date": "2026-11-05",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/the-lord-of-the-rings-the-two-towers/",
       "slug": "the-lord-of-the-rings-the-two-towers"
@@ -147,7 +147,7 @@
       "title": "The Lord of the Rings: The Fellowship of the Ring",
       "release_year": 2001,
       "watch_date": "2026-10-18",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/the-lord-of-the-rings-the-fellowship-of-the-ring/",
       "slug": "the-lord-of-the-rings-the-fellowship-of-the-ring"
@@ -156,7 +156,7 @@
       "title": "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",
       "release_year": 2005,
       "watch_date": "2026-10-13",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-chronicles-of-narnia-the-lion-the-witch-and-the-wardrobe/",
       "slug": "the-chronicles-of-narnia-the-lion-the-witch-and-the-wardrobe"
@@ -183,7 +183,7 @@
       "title": "Harry Potter and the Deathly Hallows: Part 2",
       "release_year": 2011,
       "watch_date": "2026-09-27",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/harry-potter-and-the-deathly-hallows-part-2/",
       "slug": "harry-potter-and-the-deathly-hallows-part-2"
@@ -192,7 +192,7 @@
       "title": "Harry Potter and the Deathly Hallows: Part 1",
       "release_year": 2010,
       "watch_date": "2026-09-26",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/harry-potter-and-the-deathly-hallows-part-1/",
       "slug": "harry-potter-and-the-deathly-hallows-part-1"
@@ -201,7 +201,7 @@
       "title": "Harry Potter and the Half-Blood Prince",
       "release_year": 2009,
       "watch_date": "2026-09-20",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/harry-potter-and-the-half-blood-prince/",
       "slug": "harry-potter-and-the-half-blood-prince"
@@ -210,7 +210,7 @@
       "title": "Harry Potter and the Order of the Phoenix",
       "release_year": 2007,
       "watch_date": "2026-09-19",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/harry-potter-and-the-order-of-the-phoenix/",
       "slug": "harry-potter-and-the-order-of-the-phoenix"
@@ -219,7 +219,7 @@
       "title": "The Twilight Saga: New Moon",
       "release_year": 2009,
       "watch_date": "2026-09-15",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-twilight-saga-new-moon/",
       "slug": "the-twilight-saga-new-moon"
@@ -228,7 +228,7 @@
       "title": "Twilight",
       "release_year": 2008,
       "watch_date": "2026-09-15",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/twilight-2008/",
       "slug": "twilight-2008"
@@ -246,7 +246,7 @@
       "title": "Harry Potter and the Goblet of Fire",
       "release_year": 2005,
       "watch_date": "2026-09-11",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/harry-potter-and-the-goblet-of-fire/",
       "slug": "harry-potter-and-the-goblet-of-fire"
@@ -255,7 +255,7 @@
       "title": "Harry Potter and the Prisoner of Azkaban",
       "release_year": 2004,
       "watch_date": "2026-09-10",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/harry-potter-and-the-prisoner-of-azkaban/",
       "slug": "harry-potter-and-the-prisoner-of-azkaban"
@@ -264,7 +264,7 @@
       "title": "Harry Potter and the Chamber of Secrets",
       "release_year": 2002,
       "watch_date": "2026-09-10",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/harry-potter-and-the-chamber-of-secrets/",
       "slug": "harry-potter-and-the-chamber-of-secrets"
@@ -273,7 +273,7 @@
       "title": "Harry Potter and the Philosopher's Stone",
       "release_year": 2001,
       "watch_date": "2026-09-09",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/harry-potter-and-the-philosophers-stone/",
       "slug": "harry-potter-and-the-philosophers-stone"
@@ -399,7 +399,7 @@
       "title": "The Devil Wears Prada",
       "release_year": 2006,
       "watch_date": "2026-05-07",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-devil-wears-prada/",
       "slug": "the-devil-wears-prada"
@@ -444,7 +444,7 @@
       "title": "The Hunger Games",
       "release_year": 2012,
       "watch_date": "2026-03-07",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/the-hunger-games/",
       "slug": "the-hunger-games"
@@ -552,7 +552,7 @@
       "title": "The Gentlemen",
       "release_year": 2019,
       "watch_date": "2026-01-17",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-gentlemen/",
       "slug": "the-gentlemen"
@@ -597,5 +597,6 @@
     "diary_entries": 54
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:58:24Z"
+  "generated_at": "2026-12-04T11:58:24Z",
+  "needs_rescrape": true
 }

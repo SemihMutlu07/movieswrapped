@@ -26,8 +26,8 @@
     "unique_films": 77,
     "rewatch_known": true,
     "rewatch_count": 20,
-    "rated_count": 79,
-    "average_rating": 2.85,
+    "rated_count": 56,
+    "average_rating": 4.02,
     "busiest_month": "2026-02",
     "first_watch": "2026-01-10",
     "last_watch": "2026-12-01",
@@ -111,7 +111,7 @@
       "title": "Water Girl",
       "release_year": 2025,
       "watch_date": "2026-11-15",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/water-girl-2025/",
       "slug": "water-girl-2025"
@@ -120,7 +120,7 @@
       "title": "Once Upon a Time in Cyberspace",
       "release_year": 2026,
       "watch_date": "2026-11-15",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/once-upon-a-time-in-cyberspace/",
       "slug": "once-upon-a-time-in-cyberspace"
@@ -129,7 +129,7 @@
       "title": "God Is Shy",
       "release_year": 2025,
       "watch_date": "2026-11-15",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/god-is-shy/",
       "slug": "god-is-shy"
@@ -138,7 +138,7 @@
       "title": "Distant Blue",
       "release_year": 2026,
       "watch_date": "2026-11-15",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/distant-blue/",
       "slug": "distant-blue"
@@ -156,7 +156,7 @@
       "title": "A Man of His Time",
       "release_year": 2026,
       "watch_date": "2026-10-27",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/a-man-of-his-time/",
       "slug": "a-man-of-his-time"
@@ -165,7 +165,7 @@
       "title": "NAZA",
       "release_year": 2026,
       "watch_date": "2026-10-25",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/naza/",
       "slug": "naza"
@@ -318,7 +318,7 @@
       "title": "My Father's Friend",
       "release_year": 2025,
       "watch_date": "2026-04-03",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/my-fathers-friend/",
       "slug": "my-fathers-friend"
@@ -435,7 +435,7 @@
       "title": "BELT",
       "release_year": 2025,
       "watch_date": "2026-03-04",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/belt/",
       "slug": "belt"
@@ -444,7 +444,7 @@
       "title": "A Freedom",
       "release_year": null,
       "watch_date": "2026-03-04",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/a-freedom/",
       "slug": "a-freedom"
@@ -453,7 +453,7 @@
       "title": "Appetite for Destruction",
       "release_year": 2025,
       "watch_date": "2026-03-04",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/appetite-for-destruction/",
       "slug": "appetite-for-destruction"
@@ -462,7 +462,7 @@
       "title": "Chicken Heads",
       "release_year": 2024,
       "watch_date": "2026-03-04",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/chicken-heads-2024/",
       "slug": "chicken-heads-2024"
@@ -516,7 +516,7 @@
       "title": "Daisies",
       "release_year": 1966,
       "watch_date": "2026-02-18",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/daisies/",
       "slug": "daisies"
@@ -534,7 +534,7 @@
       "title": "Harry Potter and the Deathly Hallows: Part 2",
       "release_year": 2011,
       "watch_date": "2026-02-17",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/harry-potter-and-the-deathly-hallows-part-2/",
       "slug": "harry-potter-and-the-deathly-hallows-part-2"
@@ -543,7 +543,7 @@
       "title": "Harry Potter and the Deathly Hallows: Part 1",
       "release_year": 2010,
       "watch_date": "2026-02-17",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/harry-potter-and-the-deathly-hallows-part-1/",
       "slug": "harry-potter-and-the-deathly-hallows-part-1"
@@ -552,7 +552,7 @@
       "title": "Harry Potter and the Half-Blood Prince",
       "release_year": 2009,
       "watch_date": "2026-02-16",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/harry-potter-and-the-half-blood-prince/",
       "slug": "harry-potter-and-the-half-blood-prince"
@@ -561,7 +561,7 @@
       "title": "Harry Potter and the Order of the Phoenix",
       "release_year": 2007,
       "watch_date": "2026-02-15",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/harry-potter-and-the-order-of-the-phoenix/",
       "slug": "harry-potter-and-the-order-of-the-phoenix"
@@ -570,7 +570,7 @@
       "title": "The Supplement",
       "release_year": 2026,
       "watch_date": "2026-02-15",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-supplement-2026/",
       "slug": "the-supplement-2026"
@@ -579,7 +579,7 @@
       "title": "Harry Potter and the Goblet of Fire",
       "release_year": 2005,
       "watch_date": "2026-02-15",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/harry-potter-and-the-goblet-of-fire/",
       "slug": "harry-potter-and-the-goblet-of-fire"
@@ -633,7 +633,7 @@
       "title": "Harry Potter and the Prisoner of Azkaban",
       "release_year": 2004,
       "watch_date": "2026-02-11",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/harry-potter-and-the-prisoner-of-azkaban/",
       "slug": "harry-potter-and-the-prisoner-of-azkaban"
@@ -669,7 +669,7 @@
       "title": "The Voice of Hind Rajab",
       "release_year": 2025,
       "watch_date": "2026-02-07",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-voice-of-hind-rajab/",
       "slug": "the-voice-of-hind-rajab"
@@ -732,7 +732,7 @@
       "title": "All the Empty Rooms",
       "release_year": 2025,
       "watch_date": "2026-01-28",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/all-the-empty-rooms/",
       "slug": "all-the-empty-rooms"
@@ -759,7 +759,7 @@
       "title": "Harry Potter and the Chamber of Secrets",
       "release_year": 2002,
       "watch_date": "2026-01-21",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/harry-potter-and-the-chamber-of-secrets/",
       "slug": "harry-potter-and-the-chamber-of-secrets"
@@ -768,7 +768,7 @@
       "title": "Harry Potter and the Philosopher's Stone",
       "release_year": 2001,
       "watch_date": "2026-01-20",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/harry-potter-and-the-philosophers-stone/",
       "slug": "harry-potter-and-the-philosophers-stone"
@@ -822,5 +822,6 @@
     "diary_entries": 79
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:57:49Z"
+  "generated_at": "2026-12-04T11:57:49Z",
+  "needs_rescrape": true
 }

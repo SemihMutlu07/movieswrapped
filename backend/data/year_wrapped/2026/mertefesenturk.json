@@ -32,8 +32,8 @@
     "unique_films": 102,
     "rewatch_known": true,
     "rewatch_count": 5,
-    "rated_count": 102,
-    "average_rating": 3.25,
+    "rated_count": 85,
+    "average_rating": 3.89,
     "busiest_month": "2026-01",
     "first_watch": "2026-01-01",
     "last_watch": "2026-11-07",
@@ -90,7 +90,7 @@
       "title": "A.R.O.G",
       "release_year": 2008,
       "watch_date": "2026-11-07",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/arog/",
       "slug": "arog"
@@ -108,7 +108,7 @@
       "title": "Coming Soon",
       "release_year": 2014,
       "watch_date": "2026-11-03",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/coming-soon-2014/",
       "slug": "coming-soon-2014"
@@ -207,7 +207,7 @@
       "title": "The Twilight Saga: New Moon",
       "release_year": 2009,
       "watch_date": "2026-10-15",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-twilight-saga-new-moon/",
       "slug": "the-twilight-saga-new-moon"
@@ -297,7 +297,7 @@
       "title": "Winx Club: The Secret of the Lost Kingdom",
       "release_year": 2007,
       "watch_date": "2026-09-15",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/winx-club-the-secret-of-the-lost-kingdom/",
       "slug": "winx-club-the-secret-of-the-lost-kingdom"
@@ -342,7 +342,7 @@
       "title": "ERSATZ Short | \"Trench Dogs\"",
       "release_year": 2026,
       "watch_date": "2026-09-05",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/ersatz-short-trench-dogs/",
       "slug": "ersatz-short-trench-dogs"
@@ -540,7 +540,7 @@
       "title": "Esirgenenler",
       "release_year": 2026,
       "watch_date": "2026-03-28",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/esirgenenler/",
       "slug": "esirgenenler"
@@ -549,7 +549,7 @@
       "title": "G.O.R.A.",
       "release_year": 2004,
       "watch_date": "2026-03-08",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/gora/",
       "slug": "gora"
@@ -594,7 +594,7 @@
       "title": "Saw",
       "release_year": 2003,
       "watch_date": "2026-02-20",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/saw-2003/",
       "slug": "saw-2003"
@@ -621,7 +621,7 @@
       "title": "The Supplement",
       "release_year": 2026,
       "watch_date": "2026-02-16",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-supplement-2026/",
       "slug": "the-supplement-2026"
@@ -657,7 +657,7 @@
       "title": "Meshes of the Afternoon",
       "release_year": 1943,
       "watch_date": "2026-02-08",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/meshes-of-the-afternoon/",
       "slug": "meshes-of-the-afternoon"
@@ -684,7 +684,7 @@
       "title": "Ticket",
       "release_year": 2026,
       "watch_date": "2026-02-05",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/ticket-2026/",
       "slug": "ticket-2026"
@@ -720,7 +720,7 @@
       "title": "2 Fast 2 Furious",
       "release_year": 2003,
       "watch_date": "2026-02-02",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/2-fast-2-furious/",
       "slug": "2-fast-2-furious"
@@ -756,7 +756,7 @@
       "title": "Nimic",
       "release_year": 2019,
       "watch_date": "2026-01-28",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/nimic/",
       "slug": "nimic"
@@ -846,7 +846,7 @@
       "title": "Un Chien Andalou",
       "release_year": 1929,
       "watch_date": "2026-01-19",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/un-chien-andalou/",
       "slug": "un-chien-andalou"
@@ -882,7 +882,7 @@
       "title": "CMXXIV",
       "release_year": 2025,
       "watch_date": "2026-01-14",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/cmxxiv/",
       "slug": "cmxxiv"
@@ -909,7 +909,7 @@
       "title": "Six Shooter",
       "release_year": 2004,
       "watch_date": "2026-01-12",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/six-shooter/",
       "slug": "six-shooter"
@@ -918,7 +918,7 @@
       "title": "Next Floor",
       "release_year": 2008,
       "watch_date": "2026-01-10",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/next-floor/",
       "slug": "next-floor"
@@ -1046,5 +1046,6 @@
     "diary_entries": 102
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:53:31Z"
+  "generated_at": "2026-12-04T11:53:31Z",
+  "needs_rescrape": true
 }

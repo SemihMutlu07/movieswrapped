@@ -17,6 +17,8 @@ const BLOCKED_ANALYTICS_KEYS = new Set([
   'username',
   'letterboxd_username',
   'email',
+  // Free-text "how did you hear about us?" can name a person. The select code is fine.
+  'heard_from_detail',
 ]);
 
 interface QueuedEvent {

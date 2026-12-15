@@ -256,6 +256,54 @@ async def _load_run_supabase(run_id: str) -> dict[str, Any] | None:
     return data
 
 
+def _tally(rows: list[dict[str, Any]], key: str) -> list[dict[str, Any]]:
+    counts: dict[str, int] = {}
+    for row in rows:
+        raw = row.get(key)
+        label = raw.strip() if isinstance(raw, str) and raw.strip() else "not set"
+        counts[label] = counts.get(label, 0) + 1
+    ranked = sorted(counts.items(), key=lambda item: (-item[1], item[0]))
+    return [{"label": label, "count": count} for label, count in ranked]
+
+
+async def _load_waitlist_breakdown() -> dict[str, Any]:
+    """Source, country, and heard-from counts. No email addresses.
+
+    If the attribution columns are not migrated yet, fall back to `source`.
+    """
+    empty: dict[str, Any] = {
+        "total": 0,
+        "rows_capped": False,
+        "columns_ready": False,
+        "by_source": [],
+        "by_country": [],
+        "by_heard_from": [],
+    }
+    if not settings.supabase_enabled:
+        return empty
+    rows = await supabase_ops.select(
+        "year_requests",
+        {"select": "source,country,heard_from", "order": "created_at.desc", "limit": "1000"},
+    )
+    columns_ready = True
+    if not rows:
+        rows = await supabase_ops.select(
+            "year_requests",
+            {"select": "source", "order": "created_at.desc", "limit": "1000"},
+        )
+        columns_ready = False
+    if not rows:
+        return empty
+    return {
+        "total": len(rows),
+        "rows_capped": len(rows) >= 1000,
+        "columns_ready": columns_ready,
+        "by_source": _tally(rows, "source"),
+        "by_country": _tally(rows, "country") if columns_ready else [],
+        "by_heard_from": _tally(rows, "heard_from") if columns_ready else [],
+    }
+
+
 async def _load_analysis_runs(limit: int = ANALYSIS_RUNS_LIMIT) -> list[dict[str, Any]]:
     limit = _clamp_analysis_limit(limit)
     if settings.supabase_enabled:
@@ -299,12 +347,14 @@ async def admin_dashboard(request: Request, limit: int = ANALYSIS_RUNS_LIMIT):
         return guard
     runs = await _load_analysis_runs(limit=limit)
     incidents = await _load_operational_incidents()
+    waitlist = await _load_waitlist_breakdown()
     return templates.TemplateResponse(
         "admin_overview.html",
         {
             "request": request,
             "runs_count": len(runs),
             "incidents": incidents,
+            "waitlist": waitlist,
             "active_page": "dashboard",
             "key": "",
         },

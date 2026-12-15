@@ -20,8 +20,8 @@
     "unique_films": 47,
     "rewatch_known": true,
     "rewatch_count": 9,
-    "rated_count": 47,
-    "average_rating": 3.74,
+    "rated_count": 42,
+    "average_rating": 4.19,
     "busiest_month": "2026-10",
     "first_watch": "2026-01-02",
     "last_watch": "2026-11-22",
@@ -114,7 +114,7 @@
       "title": "Harry Potter and the Order of the Phoenix",
       "release_year": 2007,
       "watch_date": "2026-10-30",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/harry-potter-and-the-order-of-the-phoenix/",
       "slug": "harry-potter-and-the-order-of-the-phoenix"
@@ -231,7 +231,7 @@
       "title": "The Meg",
       "release_year": 2018,
       "watch_date": "2026-08-24",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-meg/",
       "slug": "the-meg"
@@ -240,7 +240,7 @@
       "title": "Speak No Evil",
       "release_year": 2024,
       "watch_date": "2026-08-21",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/speak-no-evil-2024/",
       "slug": "speak-no-evil-2024"
@@ -267,7 +267,7 @@
       "title": "War of the Worlds",
       "release_year": 2005,
       "watch_date": "2026-06-19",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/war-of-the-worlds/",
       "slug": "war-of-the-worlds"
@@ -411,7 +411,7 @@
       "title": "The Backrooms (Found Footage)",
       "release_year": 2022,
       "watch_date": "2026-04-04",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-backrooms-found-footage/",
       "slug": "the-backrooms-found-footage"
@@ -517,5 +517,6 @@
     "diary_entries": 47
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:59:44Z"
+  "generated_at": "2026-12-04T11:59:44Z",
+  "needs_rescrape": true
 }

@@ -20,8 +20,8 @@
     "unique_films": 21,
     "rewatch_known": true,
     "rewatch_count": 0,
-    "rated_count": 21,
-    "average_rating": 1.88,
+    "rated_count": 10,
+    "average_rating": 3.95,
     "busiest_month": "2026-03",
     "first_watch": "2026-01-23",
     "last_watch": "2026-10-24",
@@ -87,7 +87,7 @@
       "title": "Incendies",
       "release_year": 2010,
       "watch_date": "2026-10-22",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/incendies/",
       "slug": "incendies"
@@ -96,7 +96,7 @@
       "title": "Mississippi Burning",
       "release_year": 1988,
       "watch_date": "2026-10-16",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/mississippi-burning/",
       "slug": "mississippi-burning"
@@ -132,7 +132,7 @@
       "title": "Bottoms",
       "release_year": 2023,
       "watch_date": "2026-08-11",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/bottoms/",
       "slug": "bottoms"
@@ -159,7 +159,7 @@
       "title": "The Return of Superman",
       "release_year": 1979,
       "watch_date": "2026-05-14",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-return-of-superman/",
       "slug": "the-return-of-superman"
@@ -168,7 +168,7 @@
       "title": "Vice",
       "release_year": 2018,
       "watch_date": "2026-05-04",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/vice-2018/",
       "slug": "vice-2018"
@@ -177,7 +177,7 @@
       "title": "Bad Boys",
       "release_year": 1995,
       "watch_date": "2026-05-03",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/bad-boys-1995/",
       "slug": "bad-boys-1995"
@@ -204,7 +204,7 @@
       "title": "After Hours",
       "release_year": 1985,
       "watch_date": "2026-03-21",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/after-hours/",
       "slug": "after-hours"
@@ -231,7 +231,7 @@
       "title": "Duvarlar-Mauern-Walls",
       "release_year": 2000,
       "watch_date": "2026-02-19",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/duvarlar-mauern-walls/",
       "slug": "duvarlar-mauern-walls"
@@ -240,7 +240,7 @@
       "title": "And The Rest Will Follow",
       "release_year": 2025,
       "watch_date": "2026-02-12",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/and-the-rest-will-follow/",
       "slug": "and-the-rest-will-follow"
@@ -249,7 +249,7 @@
       "title": "8 Women",
       "release_year": 2002,
       "watch_date": "2026-02-04",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/8-women/",
       "slug": "8-women"
@@ -258,7 +258,7 @@
       "title": "The Voice of Hind Rajab",
       "release_year": 2025,
       "watch_date": "2026-01-23",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-voice-of-hind-rajab/",
       "slug": "the-voice-of-hind-rajab"
@@ -283,5 +283,6 @@
     "diary_entries": 21
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:56:18Z"
+  "generated_at": "2026-12-04T11:56:18Z",
+  "needs_rescrape": true
 }

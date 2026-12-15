@@ -1,3 +1,5 @@
+import { scoreOf } from './rating'
+
 const MONTHS = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'] as const
 const MONTH_LETTERS = ['O', 'Ş', 'M', 'N', 'M', 'H', 'T', 'A', 'E', 'E', 'K', 'A'] as const
 const MONTH_SHORT = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'] as const
@@ -122,9 +124,10 @@ export function dative(title: string): string {
 }
 
 export function stars(rating: number | null): string {
-  if (!rating || rating <= 0) return ''
-  const full = Math.floor(rating)
-  const half = rating - full >= 0.5
+  const score = scoreOf(rating)
+  if (score == null) return ''
+  const full = Math.floor(score)
+  const half = score - full >= 0.5
   return `${'★'.repeat(full)}${half ? '½' : ''}`
 }
 

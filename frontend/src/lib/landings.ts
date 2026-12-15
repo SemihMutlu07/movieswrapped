@@ -1,0 +1,683 @@
+import type { Metadata } from 'next';
+
+import { OG_LANDING_IMAGE, OG_SHARE_IMAGE, SITE_URL } from '@/lib/seo';
+
+/**
+ * Indexable landing pages for "Letterboxd Wrapped" queries.
+ *
+ * English stays on /join while Netlify 302s `/` → `/join` (netlify.toml) through
+ * the 31 Dec 2026 drop. On that day: set ENGLISH_LANDING_PATH to `/`, 301
+ * `/join` → `/`, delete the 302, and rewrite the December sentences below.
+ * The other language URLs stay.
+ */
+export const ENGLISH_LANDING_PATH = '/join';
+
+export const LANDING_LOCALES = ['en', 'tr', 'zh-TW', 'es', 'id', 'pt-BR'] as const;
+
+export type LandingLocale = (typeof LANDING_LOCALES)[number];
+
+export const LANDING_PATHS: Record<LandingLocale, string> = {
+  en: ENGLISH_LANDING_PATH,
+  tr: '/tr',
+  'zh-TW': '/zh-tw',
+  es: '/es',
+  id: '/id',
+  'pt-BR': '/pt-br',
+};
+
+/** URL slug for every landing except English, which lives at /join. */
+export const LANDING_SLUG: Record<Exclude<LandingLocale, 'en'>, string> = {
+  tr: 'tr',
+  'zh-TW': 'zh-tw',
+  es: 'es',
+  id: 'id',
+  'pt-BR': 'pt-br',
+};
+
+/** BCP 47 tag for <html lang> and hreflang. */
+export const HREFLANG: Record<LandingLocale, string> = {
+  en: 'en',
+  tr: 'tr',
+  'zh-TW': 'zh-Hant-TW',
+  es: 'es',
+  id: 'id',
+  'pt-BR': 'pt-BR',
+};
+
+const OG_LOCALE: Record<LandingLocale, string> = {
+  en: 'en_US',
+  tr: 'tr_TR',
+  'zh-TW': 'zh_TW',
+  es: 'es_ES',
+  id: 'id_ID',
+  'pt-BR': 'pt_BR',
+};
+
+export function landingFromSlug(slug: string): LandingLocale | null {
+  for (const locale of LANDING_LOCALES) {
+    if (locale === 'en') continue;
+    if (LANDING_SLUG[locale] === slug) return locale;
+  }
+  return null;
+}
+
+export function showsWaitlistForm(locale: LandingLocale): boolean {
+  return locale === 'en' || locale === 'tr';
+}
+
+/** hreflang map relative to metadataBase. x-default is English. */
+export function landingLanguages(): Record<string, string> {
+  const languages: Record<string, string> = {};
+  for (const locale of LANDING_LOCALES) {
+    languages[HREFLANG[locale]] = LANDING_PATHS[locale];
+  }
+  languages['x-default'] = LANDING_PATHS.en;
+  return languages;
+}
+
+type LandingSection = { heading: string; paragraphs: string[] };
+type LandingFaq = { question: string; answer: string };
+type LandingLink = { href: string; label: string };
+
+export type LandingCopy = {
+  metaTitle: string;
+  description: string;
+  languageName: string;
+  shortLabel: string;
+  kicker: string;
+  h1: string;
+  tagline: string;
+  lede: string;
+  sections: LandingSection[];
+  faqLabel: string;
+  faqs: LandingFaq[];
+  cta: string;
+  ctaHref: string;
+  /** Shown when the signup form itself is only in English. */
+  formNote: string | null;
+  guidesLabel: string;
+  guideLinks: LandingLink[];
+  languagesLabel: string;
+  privacyLabel: string;
+  disclaimer: string;
+  alternateName: string[];
+};
+
+const JOIN = `${SITE_URL}/join`;
+const UPLOAD = `${SITE_URL}/upload`;
+const YIR = 'https://letterboxd.com/yir/';
+
+function english(): LandingCopy {
+  return {
+    metaTitle: 'Letterboxd Wrapped 2026 — where it is and when',
+    description:
+      'Letterboxd Wrapped is in the Letterboxd app (Profile → Stats → Summaries) and emails on 2 January. Movies Wrapped is the free fan-made alternative, emailed 31 December.',
+    languageName: 'English',
+    shortLabel: 'EN',
+    kicker: 'Free · fan-made · 31 Dec 2026',
+    h1: 'Letterboxd Wrapped 2026',
+    tagline: 'Your 2026, wrapped.',
+    lede:
+      'Letterboxd Wrapped is Letterboxd’s own year in review. Movies Wrapped is a separate, free, fan-made wrap. It is not affiliated with Letterboxd, and it never asks for your Letterboxd password.',
+    sections: [
+      {
+        heading: 'Where is Letterboxd Wrapped?',
+        paragraphs: [
+          `The official year in review is inside Letterboxd. In the app, open Profile, then Stats, then Summaries. On the web, the same page is ${YIR}. Movies Wrapped is the fan-made one, and this page is it.`,
+        ],
+      },
+      {
+        heading: 'When does Letterboxd Wrapped come out?',
+        paragraphs: [
+          'Letterboxd’s help center says the official emails go out on 2 January. A personalized email needs at least 10 films logged in the diary for that year, and Call Sheet notifications left on. A watch without a diary date does not count.',
+          'Movies Wrapped sends a different email: its own 2026 wrap, on 31 December 2026, to people who join the list. That message is not from Letterboxd.',
+        ],
+      },
+      {
+        heading: 'How do I get a 2026 wrap?',
+        paragraphs: [
+          `For the fan-made wrap, open ${JOIN}, type your public Letterboxd username, and leave an email. It is free, there is no Movies Wrapped account, and your Letterboxd password is never asked. On 31 December the wrap arrives by email.`,
+          `A full-history dossier, built from a ZIP you export yourself, is separate and stays at ${UPLOAD}.`,
+        ],
+      },
+    ],
+    faqLabel: 'Frequently asked questions',
+    faqs: [
+      {
+        question: 'Where is Letterboxd Wrapped?',
+        answer: `Letterboxd’s official year in review is in the Letterboxd app under Profile → Stats → Summaries, and on the web at ${YIR}. The free fan-made Movies Wrapped is at ${JOIN}. Movies Wrapped is not the official Letterboxd Wrapped.`,
+      },
+      {
+        question: 'When does Letterboxd Wrapped come out?',
+        answer:
+          'Letterboxd’s help center says the official Wrapped emails go out on 2 January. You need at least 10 diary films that year, and Call Sheet notifications on, to get that email. Movies Wrapped emails its own 2026 wrap on 31 December 2026.',
+      },
+      {
+        question: 'Can I see Letterboxd Wrapped early?',
+        answer: `Letterboxd does not send the official email early. Movies Wrapped, an independent fan-made wrap, is emailed on 31 December 2026 if you join with your Letterboxd username at ${JOIN}. It is not Letterboxd’s email and it does not use your Letterboxd password.`,
+      },
+      {
+        question: 'What is the Letterboxd year in review?',
+        answer: `The Letterboxd year in review is Letterboxd’s official summary of your diary. Open it in the app at Profile → Stats → Summaries, or on the web at ${YIR}. Movies Wrapped is a separate fan-made recap.`,
+      },
+      {
+        question: 'Is there a Letterboxd Wrapped alternative?',
+        answer: `Yes. Movies Wrapped is a free, fan-made alternative. Join at ${JOIN} with your public Letterboxd username. You do not share your Letterboxd password. It is not affiliated with, endorsed by, or sponsored by Letterboxd.`,
+      },
+      {
+        question: 'How do I get Movies Wrapped 2026?',
+        answer: `Open ${JOIN}, enter your Letterboxd username and your email, and join the list. The 2026 wrap arrives by email on 31 December. It is free.`,
+      },
+    ],
+    cta: 'Join the list',
+    ctaHref: '/join',
+    formNote: null,
+    guidesLabel: 'Guides',
+    guideLinks: [
+      { href: '/letterboxd-wrapped', label: 'Letterboxd Wrapped, explained' },
+      { href: '/export-letterboxd-data', label: 'How to export your Letterboxd data' },
+      { href: '/cinema-scale', label: 'What the cinema scale score measures' },
+    ],
+    languagesLabel: 'Languages',
+    privacyLabel: 'Privacy',
+    disclaimer:
+      'Movies Wrapped is free, fan-made, and not affiliated with Letterboxd. Letterboxd is a trademark of its owner.',
+    alternateName: [
+      'Letterboxd Wrapped',
+      'Letterboxd Wrapped 2026',
+      'Letterboxd year in review',
+      'Letterboxd Wrapped alternative',
+    ],
+  };
+}
+
+function turkish(): LandingCopy {
+  return {
+    metaTitle: 'Letterboxd Wrapped 2026 — nerede ve ne zaman',
+    description:
+      'Letterboxd Wrapped, Letterboxd uygulamasında (Profile → Stats → Summaries) ve 2 Ocak e-postasında. Movies Wrapped ücretsiz, hayran yapımı alternatif; 31 Aralık’ta gelir.',
+    languageName: 'Türkçe',
+    shortLabel: 'TR',
+    kicker: 'Ücretsiz · hayran yapımı · 31 Ara 2026',
+    h1: 'Letterboxd Wrapped 2026',
+    tagline: '2026 özetin geliyor.',
+    lede:
+      'Letterboxd Wrapped, Letterboxd’in kendi yıl özetidir. Movies Wrapped ayrı, ücretsiz ve hayran yapımı bir özettir. Letterboxd ile bağlantılı değildir ve Letterboxd şifreni istemez.',
+    sections: [
+      {
+        heading: 'Letterboxd Wrapped nerede?',
+        paragraphs: [
+          `Resmi yıl özeti Letterboxd’in içinde. Uygulamada Profile, sonra Stats, sonra Summaries. Web’de aynı sayfa ${YIR}. Hayran yapımı olan Movies Wrapped bu sitede.`,
+        ],
+      },
+      {
+        heading: 'Letterboxd Wrapped ne zaman çıkar?',
+        paragraphs: [
+          'Letterboxd yardım merkezi, resmi e-postaların 2 Ocak’ta çıktığını yazar. Kişisel e-posta için o yıl günlüğe en az 10 film işlenmiş olmalı ve Call Sheet bildirimleri açık kalmalıdır. Tarihi olmayan bir izleme sayılmaz.',
+          'Movies Wrapped başka bir e-posta gönderir: kendi 2026 özetini, 31 Aralık 2026’da, listeye katılanlara. O mesaj Letterboxd’den gelmez.',
+        ],
+      },
+      {
+        heading: '2026 özetini nasıl alırım?',
+        paragraphs: [
+          `${JOIN} adresini aç, herkese açık Letterboxd kullanıcı adını yaz ve bir e-posta bırak. Ücretsizdir, Movies Wrapped hesabı yoktur ve Letterboxd şifren istenmez. 31 Aralık’ta özet e-postayla gelir.`,
+          `Tüm geçmişinin dosyasını, kendin indirdiğin bir ZIP’ten kurmak ayrıdır ve ${UPLOAD} adresinde durur.`,
+        ],
+      },
+    ],
+    faqLabel: 'Sıkça sorulan sorular',
+    faqs: [
+      {
+        question: 'Letterboxd Wrapped nerede?',
+        answer: `Letterboxd’in resmi yıl özeti uygulamada Profile → Stats → Summaries altında, web’de ise ${YIR} adresindedir. Ücretsiz ve hayran yapımı Movies Wrapped ${JOIN} adresindedir. Movies Wrapped, resmi Letterboxd Wrapped değildir.`,
+      },
+      {
+        question: 'Letterboxd Wrapped ne zaman çıkar?',
+        answer:
+          'Letterboxd yardım merkezi, resmi Wrapped e-postalarının 2 Ocak’ta çıktığını yazar. O e-posta için o yıl en az 10 günlük filmi ve açık Call Sheet bildirimi gerekir. Movies Wrapped kendi 2026 özetini 31 Aralık 2026’da e-postalar.',
+      },
+      {
+        question: 'Letterboxd Wrapped’i erken görebilir miyim?',
+        answer: `Letterboxd resmi e-postayı erken göndermez. Bağımsız ve hayran yapımı Movies Wrapped, ${JOIN} adresinde Letterboxd kullanıcı adınla katılırsan 31 Aralık 2026’da gelir. Bu, Letterboxd’in e-postası değildir ve Letterboxd şifreni kullanmaz.`,
+      },
+      {
+        question: 'Letterboxd yıl özeti nedir?',
+        answer: `Letterboxd yıl özeti, günlüğünün resmi özetidir. Uygulamada Profile → Stats → Summaries, web’de ${YIR}. Movies Wrapped bundan ayrı, hayran yapımı bir özettir.`,
+      },
+      {
+        question: 'Letterboxd Wrapped alternatifi var mı?',
+        answer: `Evet. Movies Wrapped ücretsiz, hayran yapımı bir alternatiftir. Herkese açık Letterboxd kullanıcı adınla ${JOIN} adresinden katıl. Letterboxd şifreni paylaşmazsın. Letterboxd ile bağlantılı değildir, onaylı veya sponsorlu değildir.`,
+      },
+      {
+        question: 'Movies Wrapped 2026’ya nasıl katılırım?',
+        answer: `${JOIN} adresini aç, Letterboxd kullanıcı adını ve e-postanı yaz, listeye katıl. 2026 özeti 31 Aralık’ta e-postayla gelir. Ücretsizdir.`,
+      },
+    ],
+    cta: 'Listeye katıl',
+    ctaHref: '/join',
+    formNote: null,
+    guidesLabel: 'Rehberler',
+    guideLinks: [
+      { href: '/letterboxd-wrapped-nedir', label: 'Letterboxd Wrapped açıklaması' },
+      { href: '/letterboxd-verisi-disa-aktarma', label: 'Letterboxd verisini dışa aktarma' },
+      { href: '/sinema-olcegi', label: 'Sinema ölçeği neyi ölçer?' },
+    ],
+    languagesLabel: 'Diller',
+    privacyLabel: 'Gizlilik',
+    disclaimer:
+      'Movies Wrapped ücretsizdir, hayran yapımıdır ve Letterboxd ile bağlantılı değildir. Letterboxd, sahibinin ticari markasıdır.',
+    alternateName: ['Letterboxd Wrapped', 'Letterboxd Wrapped nedir', 'Letterboxd Wrapped ne zaman', 'Letterboxd Wrapped nerede'],
+  };
+}
+
+function traditionalChinese(): LandingCopy {
+  return {
+    metaTitle: 'Letterboxd Wrapped 2026 — 在哪裡、什麼時候',
+    description:
+      'Letterboxd Wrapped 在 Letterboxd App（Profile → Stats → Summaries），官方信 1 月 2 日寄出。Movies Wrapped 是免費的影迷自製版，12 月 31 日寄出。',
+    languageName: '繁體中文',
+    shortLabel: '繁中',
+    kicker: '免費 · 影迷自製 · 2026年12月31日',
+    h1: 'Letterboxd Wrapped 2026',
+    tagline: '你的 2026，一份回顧。',
+    lede:
+      'Letterboxd Wrapped 是 Letterboxd 官方的年度回顧。Movies Wrapped 是另一回事：免費、影迷自製，和 Letterboxd 沒有關係，也不會問你的 Letterboxd 密碼。',
+    sections: [
+      {
+        heading: 'Letterboxd Wrapped 在哪裡？',
+        paragraphs: [
+          `官方年度回顧在 Letterboxd 裡面。App 路徑是個人檔案（Profile）→ 統計（Stats）→ 摘要（Summaries）。網頁版在 ${YIR}。影迷自製的 Movies Wrapped 就是這個網站。`,
+        ],
+      },
+      {
+        heading: 'Letterboxd Wrapped 什麼時候出？',
+        paragraphs: [
+          'Letterboxd 說明中心寫，官方信件在 1 月 2 日寄出。個人化信件需要該年日記至少記錄 10 部電影，而且 Call Sheet 通知要開著。沒有日記日期的觀看不算。',
+          'Movies Wrapped 寄的是另一封信：自己做的 2026 年度回顧，在 2026 年 12 月 31 日寄給有加入名單的人。那封信不是 Letterboxd 寄的。',
+        ],
+      },
+      {
+        heading: '怎麼拿到 2026 的回顧？',
+        paragraphs: [
+          `想要影迷自製版，打開 ${JOIN}，輸入公開的 Letterboxd 使用者名稱和電子郵件。免費，沒有 Movies Wrapped 帳號，也不會要 Letterboxd 密碼。12 月 31 日回顧會寄到信箱。`,
+          `若要一份涵蓋整個匯出檔的紀錄，那是另一件事，在 ${UPLOAD}，用你自己下載的 ZIP。`,
+        ],
+      },
+    ],
+    faqLabel: '常見問題',
+    faqs: [
+      {
+        question: 'Letterboxd Wrapped 在哪裡？',
+        answer: `Letterboxd 官方年度回顧在 App 的個人檔案（Profile）→ 統計（Stats）→ 摘要（Summaries），網頁版在 ${YIR}。免費、影迷自製的 Movies Wrapped 在 ${JOIN}。Movies Wrapped 不是官方的 Letterboxd Wrapped。`,
+      },
+      {
+        question: 'Letterboxd Wrapped 什麼時候出？',
+        answer:
+          'Letterboxd 說明中心寫，官方 Wrapped 信件在 1 月 2 日寄出。要收到那封信，該年日記至少要有 10 部電影，而且 Call Sheet 通知要開著。Movies Wrapped 會在 2026 年 12 月 31 日寄出自己做的 2026 回顧。',
+      },
+      {
+        question: '可以提早看 Letterboxd Wrapped 嗎？',
+        answer: `Letterboxd 不會提早寄官方信。獨立的影迷自製版 Movies Wrapped，用 Letterboxd 使用者名稱到 ${JOIN} 加入，就會在 2026 年 12 月 31 日寄出。那不是 Letterboxd 的信，也不會用到你的 Letterboxd 密碼。`,
+      },
+      {
+        question: 'Letterboxd 年度回顧是什麼？',
+        answer: `Letterboxd 年度回顧是 Letterboxd 對你日記的官方摘要。App：個人檔案（Profile）→ 統計（Stats）→ 摘要（Summaries）。網頁：${YIR}。Movies Wrapped 是另一份影迷自製的回顧。`,
+      },
+      {
+        question: '有 Letterboxd Wrapped 的替代嗎？',
+        answer: `有。Movies Wrapped 是免費、影迷自製的替代。用公開的 Letterboxd 使用者名稱到 ${JOIN} 加入。不用交出 Letterboxd 密碼。它和 Letterboxd 無關，沒有得到認可，也沒有接受贊助。`,
+      },
+      {
+        question: '怎麼取得 Movies Wrapped 2026？',
+        answer: `打開 ${JOIN}，輸入 Letterboxd 使用者名稱和電子郵件，加入名單。2026 回顧在 12 月 31 日寄到信箱。免費。`,
+      },
+    ],
+    cta: '加入名單',
+    ctaHref: '/join',
+    formNote: '報名表是英文的。用你的 Letterboxd 使用者名稱就能加入。',
+    guidesLabel: '說明（英文）',
+    guideLinks: [
+      { href: '/letterboxd-wrapped', label: 'Letterboxd Wrapped 說明（英文）' },
+      { href: '/export-letterboxd-data', label: '如何匯出 Letterboxd 資料（英文）' },
+      { href: '/cinema-scale', label: '電影尺度分數在量什麼（英文）' },
+    ],
+    languagesLabel: '語言',
+    privacyLabel: '隱私權',
+    disclaimer: 'Movies Wrapped 免費、影迷自製，與 Letterboxd 無關，亦未獲其認可或贊助。Letterboxd 是其所有者的商標。',
+    alternateName: ['Letterboxd Wrapped', 'Letterboxd 年度回顧', 'Letterboxd Wrapped 2026'],
+  };
+}
+
+function spanish(): LandingCopy {
+  return {
+    metaTitle: 'Letterboxd Wrapped 2026 — dónde está y cuándo sale',
+    description:
+      'Letterboxd Wrapped está en la app de Letterboxd (Perfil → Estadísticas → Resúmenes) y el correo sale el 2 de enero. Movies Wrapped es la alternativa gratis hecha por fans; llega el 31 de diciembre.',
+    languageName: 'Español',
+    shortLabel: 'ES',
+    kicker: 'Gratis · hecho por fans · 31 dic 2026',
+    h1: 'Letterboxd Wrapped 2026',
+    tagline: 'Tu 2026, en un resumen.',
+    lede:
+      'Letterboxd Wrapped es el resumen del año de Letterboxd. Movies Wrapped es otra cosa: gratis, hecho por fans, sin relación con Letterboxd y sin pedir tu contraseña de Letterboxd.',
+    sections: [
+      {
+        heading: '¿Dónde está Letterboxd Wrapped?',
+        paragraphs: [
+          `El resumen oficial está dentro de Letterboxd. En la app: Perfil, luego Estadísticas, luego Resúmenes (Profile → Stats → Summaries). En la web es ${YIR}. Movies Wrapped, el de los fans, es esta página.`,
+        ],
+      },
+      {
+        heading: '¿Cuándo sale Letterboxd Wrapped?',
+        paragraphs: [
+          'El centro de ayuda de Letterboxd dice que los correos oficiales salen el 2 de enero. El correo personal pide al menos 10 películas registradas en el diario ese año, y las notificaciones de Call Sheet activadas. Ver una película sin fecha en el diario no cuenta.',
+          'Movies Wrapped manda otro correo: su propio resumen de 2026, el 31 de diciembre de 2026, a quien se apunte. Ese mensaje no lo envía Letterboxd.',
+        ],
+      },
+      {
+        heading: '¿Cómo consigo el resumen de 2026?',
+        paragraphs: [
+          `Para el resumen de fans, abre ${JOIN}, escribe tu usuario público de Letterboxd y deja un correo. Es gratis, no hay cuenta de Movies Wrapped y no se pide la contraseña de Letterboxd. El 31 de diciembre llega por correo.`,
+          `Un dossier de todo el historial, armado con un ZIP que exportas tú, es aparte y está en ${UPLOAD}.`,
+        ],
+      },
+    ],
+    faqLabel: 'Preguntas frecuentes',
+    faqs: [
+      {
+        question: '¿Dónde está Letterboxd Wrapped?',
+        answer: `El resumen oficial de Letterboxd está en la app, en Perfil → Estadísticas → Resúmenes (Profile → Stats → Summaries), y en la web en ${YIR}. Movies Wrapped, gratis y hecho por fans, está en ${JOIN}. Movies Wrapped no es el Letterboxd Wrapped oficial.`,
+      },
+      {
+        question: '¿Cuándo sale Letterboxd Wrapped?',
+        answer:
+          'El centro de ayuda de Letterboxd dice que los correos oficiales de Wrapped salen el 2 de enero. Para recibir ese correo hacen falta al menos 10 películas en el diario ese año y las notificaciones de Call Sheet activadas. Movies Wrapped envía su propio resumen de 2026 el 31 de diciembre de 2026.',
+      },
+      {
+        question: '¿Puedo ver Letterboxd Wrapped antes?',
+        answer: `Letterboxd no adelanta el correo oficial. Movies Wrapped, un resumen independiente hecho por fans, se envía el 31 de diciembre de 2026 si te apuntas con tu usuario de Letterboxd en ${JOIN}. No es el correo de Letterboxd y no usa tu contraseña.`,
+      },
+      {
+        question: '¿Qué es el resumen del año de Letterboxd?',
+        answer: `El resumen del año de Letterboxd es el repaso oficial de tu diario. En la app: Perfil → Estadísticas → Resúmenes. En la web: ${YIR}. Movies Wrapped es un resumen distinto, hecho por fans.`,
+      },
+      {
+        question: '¿Hay una alternativa a Letterboxd Wrapped?',
+        answer: `Sí. Movies Wrapped es una alternativa gratis y hecha por fans. Apúntate en ${JOIN} con tu usuario público de Letterboxd. No compartes la contraseña de Letterboxd. No está afiliado, respaldado ni patrocinado por Letterboxd.`,
+      },
+      {
+        question: '¿Cómo consigo Movies Wrapped 2026?',
+        answer: `Abre ${JOIN}, escribe tu usuario de Letterboxd y tu correo, y entra en la lista. El resumen de 2026 llega por correo el 31 de diciembre. Es gratis.`,
+      },
+    ],
+    cta: 'Apúntate',
+    ctaHref: '/join',
+    formNote: 'El formulario está en inglés. Entras con tu usuario de Letterboxd.',
+    guidesLabel: 'Guías (en inglés)',
+    guideLinks: [
+      { href: '/letterboxd-wrapped', label: 'Letterboxd Wrapped, explicado (inglés)' },
+      { href: '/export-letterboxd-data', label: 'Cómo exportar tus datos de Letterboxd (inglés)' },
+      { href: '/cinema-scale', label: 'Qué mide la escala de cine (inglés)' },
+    ],
+    languagesLabel: 'Idiomas',
+    privacyLabel: 'Privacidad',
+    disclaimer:
+      'Movies Wrapped es gratis, está hecho por fans y no está afiliado a Letterboxd. Letterboxd es una marca de su propietario.',
+    alternateName: ['Letterboxd Wrapped', 'Letterboxd resumen del año', 'Letterboxd Wrapped 2026'],
+  };
+}
+
+function indonesian(): LandingCopy {
+  return {
+    metaTitle: 'Letterboxd Wrapped 2026 — di mana dan kapan',
+    description:
+      'Letterboxd Wrapped ada di aplikasi Letterboxd (Profil → Statistik → Ringkasan) dan email resminya keluar 2 Januari. Movies Wrapped alternatif gratis buatan penggemar, dikirim 31 Desember.',
+    languageName: 'Bahasa Indonesia',
+    shortLabel: 'ID',
+    kicker: 'Gratis · buatan penggemar · 31 Des 2026',
+    h1: 'Letterboxd Wrapped 2026',
+    tagline: '2026-mu, dirangkum.',
+    lede:
+      'Letterboxd Wrapped adalah ringkasan tahun resmi dari Letterboxd. Movies Wrapped itu hal lain: gratis, buatan penggemar, tidak terkait dengan Letterboxd, dan tidak pernah minta kata sandi Letterboxd-mu.',
+    sections: [
+      {
+        heading: 'Letterboxd Wrapped ada di mana?',
+        paragraphs: [
+          `Ringkasan resmi ada di dalam Letterboxd. Di aplikasi: Profil, lalu Statistik, lalu Ringkasan (Profile → Stats → Summaries). Di web, halamannya ${YIR}. Movies Wrapped, yang buatan penggemar, adalah situs ini.`,
+        ],
+      },
+      {
+        heading: 'Letterboxd Wrapped kapan rilis?',
+        paragraphs: [
+          'Pusat bantuan Letterboxd menyebut email resmi terkirim pada 2 Januari. Email personal butuh minimal 10 film yang dicatat di diary pada tahun itu, dan notifikasi Call Sheet yang tetap nyala. Menonton tanpa tanggal diary tidak dihitung.',
+          'Movies Wrapped mengirim email yang berbeda: ringkasan 2026 versinya sendiri, pada 31 Desember 2026, untuk yang masuk daftar. Pesan itu bukan dari Letterboxd.',
+        ],
+      },
+      {
+        heading: 'Bagaimana cara mendapat ringkasan 2026?',
+        paragraphs: [
+          `Untuk ringkasan buatan penggemar, buka ${JOIN}, ketik username Letterboxd yang publik, dan isi email. Gratis, tidak ada akun Movies Wrapped, dan kata sandi Letterboxd tidak diminta. Pada 31 Desember ringkasannya masuk ke email.`,
+          `Dossier seluruh riwayat, yang dibuat dari ZIP yang kamu unduh sendiri, itu terpisah dan ada di ${UPLOAD}.`,
+        ],
+      },
+    ],
+    faqLabel: 'Pertanyaan yang sering diajukan',
+    faqs: [
+      {
+        question: 'Letterboxd Wrapped ada di mana?',
+        answer: `Ringkasan tahun resmi Letterboxd ada di aplikasi, di Profil → Statistik → Ringkasan (Profile → Stats → Summaries), dan di web pada ${YIR}. Movies Wrapped yang gratis dan buatan penggemar ada di ${JOIN}. Movies Wrapped bukan Letterboxd Wrapped resmi.`,
+      },
+      {
+        question: 'Letterboxd Wrapped kapan keluar?',
+        answer:
+          'Pusat bantuan Letterboxd menyebut email resmi Wrapped terkirim pada 2 Januari. Email itu butuh minimal 10 film di diary pada tahun itu dan notifikasi Call Sheet yang aktif. Movies Wrapped mengirim ringkasan 2026 versinya sendiri pada 31 Desember 2026.',
+      },
+      {
+        question: 'Bisakah saya melihat Letterboxd Wrapped lebih awal?',
+        answer: `Letterboxd tidak mengirim email resmi lebih awal. Movies Wrapped, ringkasan independen buatan penggemar, dikirim pada 31 Desember 2026 kalau kamu mendaftar dengan username Letterboxd di ${JOIN}. Itu bukan email Letterboxd dan tidak memakai kata sandimu.`,
+      },
+      {
+        question: 'Apa itu ringkasan tahun Letterboxd?',
+        answer: `Ringkasan tahun Letterboxd adalah rangkuman resmi diary-mu. Di aplikasi: Profil → Statistik → Ringkasan. Di web: ${YIR}. Movies Wrapped adalah rangkuman terpisah buatan penggemar.`,
+      },
+      {
+        question: 'Ada alternatif Letterboxd Wrapped?',
+        answer: `Ada. Movies Wrapped adalah alternatif gratis buatan penggemar. Daftar di ${JOIN} dengan username Letterboxd yang publik. Kamu tidak membagikan kata sandi Letterboxd. Tidak berafiliasi, tidak direstui, dan tidak disponsori Letterboxd.`,
+      },
+      {
+        question: 'Bagaimana cara mendapat Movies Wrapped 2026?',
+        answer: `Buka ${JOIN}, isi username Letterboxd dan emailmu, lalu masuk daftar. Ringkasan 2026 datang lewat email pada 31 Desember. Gratis.`,
+      },
+    ],
+    cta: 'Daftar',
+    ctaHref: '/join',
+    formNote: 'Formulirnya dalam bahasa Inggris. Kamu daftar dengan username Letterboxd.',
+    guidesLabel: 'Panduan (bahasa Inggris)',
+    guideLinks: [
+      { href: '/letterboxd-wrapped', label: 'Penjelasan Letterboxd Wrapped (Inggris)' },
+      { href: '/export-letterboxd-data', label: 'Cara mengekspor data Letterboxd (Inggris)' },
+      { href: '/cinema-scale', label: 'Apa yang diukur skor cinema scale (Inggris)' },
+    ],
+    languagesLabel: 'Bahasa',
+    privacyLabel: 'Privasi',
+    disclaimer:
+      'Movies Wrapped gratis, buatan penggemar, dan tidak berafiliasi dengan Letterboxd. Letterboxd adalah merek dagang pemiliknya.',
+    alternateName: ['Letterboxd Wrapped', 'Letterboxd Wrapped 2026', 'ringkasan tahun Letterboxd'],
+  };
+}
+
+function portugueseBrazil(): LandingCopy {
+  return {
+    metaTitle: 'Letterboxd Wrapped 2026 — onde está e quando sai',
+    description:
+      'O Letterboxd Wrapped fica no app do Letterboxd (Perfil → Estatísticas → Resumos) e o e-mail oficial sai em 2 de janeiro. O Movies Wrapped é a alternativa grátis feita por fãs, enviada em 31 de dezembro.',
+    languageName: 'Português',
+    shortLabel: 'PT',
+    kicker: 'Grátis · feito por fãs · 31 dez 2026',
+    h1: 'Letterboxd Wrapped 2026',
+    tagline: 'Seu 2026, em uma retrospectiva.',
+    lede:
+      'O Letterboxd Wrapped é a retrospectiva oficial do Letterboxd. O Movies Wrapped é outra coisa: grátis, feito por fãs, sem ligação com o Letterboxd e sem pedir a sua senha do Letterboxd.',
+    sections: [
+      {
+        heading: 'Onde está o Letterboxd Wrapped?',
+        paragraphs: [
+          `A retrospectiva oficial fica dentro do Letterboxd. No app: Perfil, depois Estatísticas, depois Resumos (Profile → Stats → Summaries). Na web é ${YIR}. O Movies Wrapped, o dos fãs, é esta página.`,
+        ],
+      },
+      {
+        heading: 'Quando sai o Letterboxd Wrapped?',
+        paragraphs: [
+          'A central de ajuda do Letterboxd diz que os e-mails oficiais saem em 2 de janeiro. O e-mail personalizado pede pelo menos 10 filmes registrados no diário naquele ano, e as notificações do Call Sheet ligadas. Assistir sem data no diário não conta.',
+          'O Movies Wrapped manda outro e-mail: a própria retrospectiva de 2026, em 31 de dezembro de 2026, para quem entrar na lista. Essa mensagem não vem do Letterboxd.',
+        ],
+      },
+      {
+        heading: 'Como eu recebo a retrospectiva de 2026?',
+        paragraphs: [
+          `Para a versão dos fãs, abra ${JOIN}, digite seu usuário público do Letterboxd e deixe um e-mail. É grátis, não há conta do Movies Wrapped e a senha do Letterboxd não é pedida. Em 31 de dezembro a retrospectiva chega por e-mail.`,
+          `Um dossiê do histórico inteiro, montado com um ZIP que você mesmo exporta, é separado e fica em ${UPLOAD}.`,
+        ],
+      },
+    ],
+    faqLabel: 'Perguntas frequentes',
+    faqs: [
+      {
+        question: 'Onde está o Letterboxd Wrapped?',
+        answer: `A retrospectiva oficial do Letterboxd fica no app, em Perfil → Estatísticas → Resumos (Profile → Stats → Summaries), e na web em ${YIR}. O Movies Wrapped, grátis e feito por fãs, está em ${JOIN}. O Movies Wrapped não é o Letterboxd Wrapped oficial.`,
+      },
+      {
+        question: 'Quando sai o Letterboxd Wrapped?',
+        answer:
+          'A central de ajuda do Letterboxd diz que os e-mails oficiais do Wrapped saem em 2 de janeiro. Esse e-mail pede pelo menos 10 filmes no diário naquele ano e as notificações do Call Sheet ligadas. O Movies Wrapped envia a própria retrospectiva de 2026 em 31 de dezembro de 2026.',
+      },
+      {
+        question: 'Dá para ver o Letterboxd Wrapped antes?',
+        answer: `O Letterboxd não adianta o e-mail oficial. O Movies Wrapped, uma retrospectiva independente feita por fãs, é enviado em 31 de dezembro de 2026 se você entrar com o seu usuário do Letterboxd em ${JOIN}. Não é o e-mail do Letterboxd e não usa a sua senha.`,
+      },
+      {
+        question: 'O que é a retrospectiva do ano do Letterboxd?',
+        answer: `A retrospectiva do ano do Letterboxd é o resumo oficial do seu diário. No app: Perfil → Estatísticas → Resumos. Na web: ${YIR}. O Movies Wrapped é uma retrospectiva separada, feita por fãs.`,
+      },
+      {
+        question: 'Existe uma alternativa ao Letterboxd Wrapped?',
+        answer: `Sim. O Movies Wrapped é uma alternativa grátis, feita por fãs. Entre na lista em ${JOIN} com o seu usuário público do Letterboxd. Você não entrega a senha do Letterboxd. Não é afiliado, endossado nem patrocinado pelo Letterboxd.`,
+      },
+      {
+        question: 'Como eu recebo o Movies Wrapped 2026?',
+        answer: `Abra ${JOIN}, digite seu usuário do Letterboxd e seu e-mail, e entre na lista. A retrospectiva de 2026 chega por e-mail em 31 de dezembro. É grátis.`,
+      },
+    ],
+    cta: 'Entrar na lista',
+    ctaHref: '/join',
+    formNote: 'O formulário está em inglês. A entrada é o seu usuário do Letterboxd.',
+    guidesLabel: 'Guias (em inglês)',
+    guideLinks: [
+      { href: '/letterboxd-wrapped', label: 'Letterboxd Wrapped explicado (inglês)' },
+      { href: '/export-letterboxd-data', label: 'Como exportar seus dados do Letterboxd (inglês)' },
+      { href: '/cinema-scale', label: 'O que a escala de cinema mede (inglês)' },
+    ],
+    languagesLabel: 'Idiomas',
+    privacyLabel: 'Privacidade',
+    disclaimer:
+      'O Movies Wrapped é grátis, feito por fãs e não tem ligação com o Letterboxd. Letterboxd é uma marca do seu dono.',
+    alternateName: ['Letterboxd Wrapped', 'retrospectiva Letterboxd', 'Letterboxd Wrapped 2026'],
+  };
+}
+
+const COPY: Record<LandingLocale, LandingCopy> = {
+  en: english(),
+  tr: turkish(),
+  'zh-TW': traditionalChinese(),
+  es: spanish(),
+  id: indonesian(),
+  'pt-BR': portugueseBrazil(),
+};
+
+export function getLanding(locale: LandingLocale): LandingCopy {
+  return COPY[locale];
+}
+
+export function landingMetadata(locale: LandingLocale): Metadata {
+  const copy = getLanding(locale);
+  const path = LANDING_PATHS[locale];
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { absolute: copy.metaTitle },
+    description: copy.description,
+    alternates: { canonical: path, languages: landingLanguages() },
+    openGraph: {
+      type: 'website',
+      url: `${SITE_URL}${path}`,
+      siteName: 'Movies Wrapped',
+      title: copy.metaTitle,
+      description: copy.description,
+      locale: OG_LOCALE[locale],
+      images: [{ url: OG_LANDING_IMAGE, width: 1200, height: 630, alt: copy.h1 }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: copy.metaTitle,
+      description: copy.description,
+      images: [OG_LANDING_IMAGE],
+    },
+    robots: { index: true, follow: true },
+  };
+}
+
+export function landingJsonLd(locale: LandingLocale) {
+  const copy = getLanding(locale);
+  const url = `${SITE_URL}${LANDING_PATHS[locale]}`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE_URL}/#website`,
+        url: SITE_URL,
+        name: 'Movies Wrapped',
+        description: copy.description,
+        inLanguage: LANDING_LOCALES.map((item) => HREFLANG[item]),
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      {
+        '@type': 'Organization',
+        '@id': `${SITE_URL}/#organization`,
+        name: 'Movies Wrapped',
+        url: SITE_URL,
+        logo: `${SITE_URL}${OG_SHARE_IMAGE}`,
+        description: copy.disclaimer,
+      },
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/#webapp`,
+        name: 'Movies Wrapped',
+        alternateName: copy.alternateName,
+        url: SITE_URL,
+        description: copy.description,
+        disambiguatingDescription: copy.disclaimer,
+        applicationCategory: 'EntertainmentApplication',
+        operatingSystem: 'Any',
+        inLanguage: HREFLANG[locale],
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+          availability: 'https://schema.org/InStock',
+        },
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${url}#faq`,
+        url,
+        inLanguage: HREFLANG[locale],
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        mainEntity: copy.faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+        })),
+      },
+    ],
+  };
+}

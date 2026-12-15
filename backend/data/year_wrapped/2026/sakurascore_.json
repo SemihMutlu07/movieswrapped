@@ -20,8 +20,8 @@
     "unique_films": 39,
     "rewatch_known": true,
     "rewatch_count": 2,
-    "rated_count": 39,
-    "average_rating": 3.49,
+    "rated_count": 37,
+    "average_rating": 3.68,
     "busiest_month": "2026-09",
     "first_watch": "2026-07-02",
     "last_watch": "2026-12-02",
@@ -258,7 +258,7 @@
       "title": "Pink Flamingos",
       "release_year": 1972,
       "watch_date": "2026-09-15",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/pink-flamingos/",
       "slug": "pink-flamingos"
@@ -267,7 +267,7 @@
       "title": "A Serbian Film",
       "release_year": 2010,
       "watch_date": "2026-09-15",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/a-serbian-film/",
       "slug": "a-serbian-film"
@@ -445,5 +445,6 @@
     "diary_entries": 39
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:47:55Z"
+  "generated_at": "2026-12-04T11:47:55Z",
+  "needs_rescrape": true
 }

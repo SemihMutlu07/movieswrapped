@@ -26,8 +26,8 @@
     "unique_films": 83,
     "rewatch_known": true,
     "rewatch_count": 11,
-    "rated_count": 85,
-    "average_rating": 2.39,
+    "rated_count": 52,
+    "average_rating": 3.9,
     "busiest_month": "2026-01",
     "first_watch": "2026-01-03",
     "last_watch": "2026-12-03",
@@ -93,7 +93,7 @@
       "title": "But I'm a Cheerleader",
       "release_year": 1999,
       "watch_date": "2026-12-01",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/but-im-a-cheerleader/",
       "slug": "but-im-a-cheerleader"
@@ -120,7 +120,7 @@
       "title": "Primetime",
       "release_year": 2026,
       "watch_date": "2026-11-16",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/primetime-2026/",
       "slug": "primetime-2026"
@@ -147,7 +147,7 @@
       "title": "Tuner",
       "release_year": 2025,
       "watch_date": "2026-11-03",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/tuner/",
       "slug": "tuner"
@@ -210,7 +210,7 @@
       "title": "The Love Hypothesis",
       "release_year": 2026,
       "watch_date": "2026-09-29",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-love-hypothesis/",
       "slug": "the-love-hypothesis"
@@ -219,7 +219,7 @@
       "title": "Scary Movie",
       "release_year": 2026,
       "watch_date": "2026-09-23",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/scary-movie-2026/",
       "slug": "scary-movie-2026"
@@ -228,7 +228,7 @@
       "title": "Tony",
       "release_year": 2026,
       "watch_date": "2026-09-21",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/tony-2026/",
       "slug": "tony-2026"
@@ -237,7 +237,7 @@
       "title": "The Insider",
       "release_year": 1999,
       "watch_date": "2026-09-19",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-insider/",
       "slug": "the-insider"
@@ -255,7 +255,7 @@
       "title": "The Souvenir",
       "release_year": 2019,
       "watch_date": "2026-09-14",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-souvenir/",
       "slug": "the-souvenir"
@@ -264,7 +264,7 @@
       "title": "The Devil Wears Prada 2",
       "release_year": 2026,
       "watch_date": "2026-09-03",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-devil-wears-prada-2/",
       "slug": "the-devil-wears-prada-2"
@@ -273,7 +273,7 @@
       "title": "The Invite",
       "release_year": 2026,
       "watch_date": "2026-08-19",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-invite-2026/",
       "slug": "the-invite-2026"
@@ -282,7 +282,7 @@
       "title": "Spider-Man: Brand New Day",
       "release_year": 2026,
       "watch_date": "2026-08-04",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/spider-man-brand-new-day/",
       "slug": "spider-man-brand-new-day"
@@ -291,7 +291,7 @@
       "title": "The Odyssey",
       "release_year": 2026,
       "watch_date": "2026-07-29",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
       "slug": "the-odyssey-2026"
@@ -318,7 +318,7 @@
       "title": "Decalogue I",
       "release_year": 1989,
       "watch_date": "2026-06-28",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/decalogue-i/",
       "slug": "decalogue-i"
@@ -345,7 +345,7 @@
       "title": "Your Fault: London",
       "release_year": 2026,
       "watch_date": "2026-06-23",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/your-fault-london/",
       "slug": "your-fault-london"
@@ -399,7 +399,7 @@
       "title": "Office Romance",
       "release_year": 2026,
       "watch_date": "2026-06-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/office-romance-2026/",
       "slug": "office-romance-2026"
@@ -408,7 +408,7 @@
       "title": "Requiem for a Dream",
       "release_year": 2000,
       "watch_date": "2026-06-05",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/requiem-for-a-dream/",
       "slug": "requiem-for-a-dream"
@@ -417,7 +417,7 @@
       "title": "Backrooms",
       "release_year": 2026,
       "watch_date": "2026-06-02",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/backrooms-2026/",
       "slug": "backrooms-2026"
@@ -435,7 +435,7 @@
       "title": "Magazine Dreams",
       "release_year": 2023,
       "watch_date": "2026-05-18",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/magazine-dreams/",
       "slug": "magazine-dreams"
@@ -480,7 +480,7 @@
       "title": "Inside Out 2",
       "release_year": 2024,
       "watch_date": "2026-04-28",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/inside-out-2-2024/",
       "slug": "inside-out-2-2024"
@@ -498,7 +498,7 @@
       "title": "About Time",
       "release_year": 2013,
       "watch_date": "2026-04-23",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/about-time/",
       "slug": "about-time"
@@ -516,7 +516,7 @@
       "title": "The Drama",
       "release_year": 2026,
       "watch_date": "2026-04-20",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-drama/",
       "slug": "the-drama"
@@ -534,7 +534,7 @@
       "title": "Dune: Part Two",
       "release_year": 2024,
       "watch_date": "2026-04-14",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/dune-part-two/",
       "slug": "dune-part-two"
@@ -561,7 +561,7 @@
       "title": "The Backrooms (Found Footage)",
       "release_year": 2022,
       "watch_date": "2026-04-03",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-backrooms-found-footage/",
       "slug": "the-backrooms-found-footage"
@@ -570,7 +570,7 @@
       "title": "Chungking Express",
       "release_year": 1994,
       "watch_date": "2026-03-30",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/chungking-express/",
       "slug": "chungking-express"
@@ -642,7 +642,7 @@
       "title": "A Serious Man",
       "release_year": 2009,
       "watch_date": "2026-02-23",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/a-serious-man/",
       "slug": "a-serious-man"
@@ -651,7 +651,7 @@
       "title": "Tropic Thunder",
       "release_year": 2008,
       "watch_date": "2026-02-19",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/tropic-thunder/",
       "slug": "tropic-thunder"
@@ -741,7 +741,7 @@
       "title": "Crash",
       "release_year": 1996,
       "watch_date": "2026-01-30",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/crash/",
       "slug": "crash"
@@ -750,7 +750,7 @@
       "title": "It's Not Me",
       "release_year": 2024,
       "watch_date": "2026-01-29",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/its-not-me-2024/",
       "slug": "its-not-me-2024"
@@ -759,7 +759,7 @@
       "title": "Jerry Maguire",
       "release_year": 1996,
       "watch_date": "2026-01-27",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/jerry-maguire/",
       "slug": "jerry-maguire"
@@ -786,7 +786,7 @@
       "title": "Ramy Youssef: More Feelings",
       "release_year": 2024,
       "watch_date": "2026-01-23",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/ramy-youssef-more-feelings/",
       "slug": "ramy-youssef-more-feelings"
@@ -804,7 +804,7 @@
       "title": "People We Meet on Vacation",
       "release_year": 2026,
       "watch_date": "2026-01-18",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/people-we-meet-on-vacation/",
       "slug": "people-we-meet-on-vacation"
@@ -813,7 +813,7 @@
       "title": "Moonlight",
       "release_year": 2016,
       "watch_date": "2026-01-09",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/moonlight-2016/",
       "slug": "moonlight-2016"
@@ -822,7 +822,7 @@
       "title": "Ricky Gervais: Mortality",
       "release_year": 2025,
       "watch_date": "2026-01-07",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/ricky-gervais-mortality/",
       "slug": "ricky-gervais-mortality"
@@ -876,5 +876,6 @@
     "diary_entries": 85
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:54:14Z"
+  "generated_at": "2026-12-04T11:54:14Z",
+  "needs_rescrape": true
 }

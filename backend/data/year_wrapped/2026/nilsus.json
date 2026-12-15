@@ -26,8 +26,8 @@
     "unique_films": 62,
     "rewatch_known": true,
     "rewatch_count": 4,
-    "rated_count": 63,
-    "average_rating": 2.06,
+    "rated_count": 31,
+    "average_rating": 4.18,
     "busiest_month": "2026-06",
     "first_watch": "2026-01-08",
     "last_watch": "2026-11-25",
@@ -84,7 +84,7 @@
       "title": "Meshes of the Afternoon",
       "release_year": 1943,
       "watch_date": "2026-11-25",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/meshes-of-the-afternoon/",
       "slug": "meshes-of-the-afternoon"
@@ -138,7 +138,7 @@
       "title": "Our Lady of the Sphere",
       "release_year": 1969,
       "watch_date": "2026-06-30",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/our-lady-of-the-sphere/",
       "slug": "our-lady-of-the-sphere"
@@ -147,7 +147,7 @@
       "title": "Deniz Göktaş: Ölü Deniz",
       "release_year": 2026,
       "watch_date": "2026-06-30",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/deniz-goktas-olu-deniz/",
       "slug": "deniz-goktas-olu-deniz"
@@ -156,7 +156,7 @@
       "title": "Deniz Göktaş: Selam Selam",
       "release_year": 2023,
       "watch_date": "2026-06-28",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/deniz-goktas-selam-selam/",
       "slug": "deniz-goktas-selam-selam"
@@ -183,7 +183,7 @@
       "title": "Emak-Bakia",
       "release_year": 1926,
       "watch_date": "2026-06-27",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/emak-bakia/",
       "slug": "emak-bakia"
@@ -192,7 +192,7 @@
       "title": "Deniz Göktaş: Ölü Deniz",
       "release_year": 2026,
       "watch_date": "2026-06-26",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/deniz-goktas-olu-deniz/",
       "slug": "deniz-goktas-olu-deniz"
@@ -228,7 +228,7 @@
       "title": "Rage",
       "release_year": 2025,
       "watch_date": "2026-06-20",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/rage-2025-2/",
       "slug": "rage-2025-2"
@@ -237,7 +237,7 @@
       "title": "Actually Everyone",
       "release_year": 2025,
       "watch_date": "2026-06-20",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/actually-everyone/",
       "slug": "actually-everyone"
@@ -246,7 +246,7 @@
       "title": "Crimes De Facto",
       "release_year": 2025,
       "watch_date": "2026-06-20",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/crimes-de-facto/",
       "slug": "crimes-de-facto"
@@ -255,7 +255,7 @@
       "title": "Bu Bir Kültür Ürünüdür",
       "release_year": 2025,
       "watch_date": "2026-06-20",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/bu-bir-kultur-urunudur/",
       "slug": "bu-bir-kultur-urunudur"
@@ -264,7 +264,7 @@
       "title": "Gravity",
       "release_year": 2026,
       "watch_date": "2026-06-20",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/gravity-2026/",
       "slug": "gravity-2026"
@@ -273,7 +273,7 @@
       "title": "Appetite for Destruction",
       "release_year": 2025,
       "watch_date": "2026-06-20",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/appetite-for-destruction/",
       "slug": "appetite-for-destruction"
@@ -282,7 +282,7 @@
       "title": "Salman Wants To Go",
       "release_year": 2025,
       "watch_date": "2026-06-20",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/salman-wants-to-go/",
       "slug": "salman-wants-to-go"
@@ -291,7 +291,7 @@
       "title": "Circe the Enchantress",
       "release_year": 1924,
       "watch_date": "2026-06-18",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/circe-the-enchantress/",
       "slug": "circe-the-enchantress"
@@ -309,7 +309,7 @@
       "title": "Razeh-del",
       "release_year": 2024,
       "watch_date": "2026-06-13",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/razeh-del/",
       "slug": "razeh-del"
@@ -318,7 +318,7 @@
       "title": "Mast-Del",
       "release_year": 2023,
       "watch_date": "2026-06-13",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/mast-del/",
       "slug": "mast-del"
@@ -327,7 +327,7 @@
       "title": "Nazarbazi",
       "release_year": 2022,
       "watch_date": "2026-06-13",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/nazarbazi/",
       "slug": "nazarbazi"
@@ -336,7 +336,7 @@
       "title": "Irani Bag",
       "release_year": 2021,
       "watch_date": "2026-06-13",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/irani-bag/",
       "slug": "irani-bag"
@@ -372,7 +372,7 @@
       "title": "In Pursuit of a Collective",
       "release_year": 2025,
       "watch_date": "2026-05-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/in-pursuit-of-a-collective/",
       "slug": "in-pursuit-of-a-collective"
@@ -381,7 +381,7 @@
       "title": "Missing Home",
       "release_year": 2025,
       "watch_date": "2026-05-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/missing-home-2025/",
       "slug": "missing-home-2025"
@@ -390,7 +390,7 @@
       "title": "Block E, No. 5",
       "release_year": 2025,
       "watch_date": "2026-05-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/block-e-no-5/",
       "slug": "block-e-no-5"
@@ -399,7 +399,7 @@
       "title": "Karanlıkta Uyananlar",
       "release_year": 1964,
       "watch_date": "2026-04-30",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/karanlkta-uyananlar/",
       "slug": "karanlkta-uyananlar"
@@ -408,7 +408,7 @@
       "title": "The Lumber's Here",
       "release_year": 2025,
       "watch_date": "2026-04-22",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-lumbers-here/",
       "slug": "the-lumbers-here"
@@ -417,7 +417,7 @@
       "title": "I Found a Box",
       "release_year": 2025,
       "watch_date": "2026-04-22",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/i-found-a-box/",
       "slug": "i-found-a-box"
@@ -426,7 +426,7 @@
       "title": "Sphere Supreme",
       "release_year": 2024,
       "watch_date": "2026-04-22",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/sphere-supreme/",
       "slug": "sphere-supreme"
@@ -435,7 +435,7 @@
       "title": "On Hold",
       "release_year": 2024,
       "watch_date": "2026-04-22",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/on-hold-2024/",
       "slug": "on-hold-2024"
@@ -444,7 +444,7 @@
       "title": "Eyelash",
       "release_year": 2025,
       "watch_date": "2026-04-22",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/eyelash-2025/",
       "slug": "eyelash-2025"
@@ -453,7 +453,7 @@
       "title": "The Voice of the Sirens",
       "release_year": 2024,
       "watch_date": "2026-04-22",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-voice-of-the-sirens/",
       "slug": "the-voice-of-the-sirens"
@@ -462,7 +462,7 @@
       "title": "I Swear",
       "release_year": 2025,
       "watch_date": "2026-04-21",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/i-swear/",
       "slug": "i-swear"
@@ -471,7 +471,7 @@
       "title": "And The Rest Will Follow",
       "release_year": 2025,
       "watch_date": "2026-02-12",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/and-the-rest-will-follow/",
       "slug": "and-the-rest-will-follow"
@@ -489,7 +489,7 @@
       "title": "Tavern Man",
       "release_year": 2012,
       "watch_date": "2026-01-31",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/tavern-man/",
       "slug": "tavern-man"
@@ -597,7 +597,7 @@
       "title": "The Grinch",
       "release_year": 2018,
       "watch_date": "2026-01-21",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-grinch/",
       "slug": "the-grinch"
@@ -678,5 +678,6 @@
     "diary_entries": 63
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:56:46Z"
+  "generated_at": "2026-12-04T11:56:46Z",
+  "needs_rescrape": true
 }

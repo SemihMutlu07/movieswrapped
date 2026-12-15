@@ -29,20 +29,21 @@ function parseRss(xml, year) {
     const title = tag(item, 'filmTitle');
     if (!title) continue;
     const ratingText = tag(item, 'memberRating');
-    const rating = ratingText ? Number(ratingText) : null;
+    const parsed = ratingText ? Number(ratingText) : null;
+    const rating = Number.isFinite(parsed) && parsed > 0 ? parsed : null;
     const link = (item.match(/<link>([^<]*)<\/link>/) || [])[1] || '';
     const slug = (link.match(/\/film\/([^/?#]+)/) || [])[1] || '';
     entries.push({
       title,
       watch_date: watch,
-      rating: Number.isFinite(rating) ? rating : null,
+      rating,
       rewatch: tag(item, 'rewatch').toLowerCase() === 'yes',
       film_url: slug ? `https://letterboxd.com/film/${slug}/` : link,
       slug,
     });
   }
   const dates = entries.map((row) => row.watch_date).filter(Boolean).sort();
-  const ratings = entries.map((row) => row.rating).filter((value) => typeof value === 'number');
+  const ratings = entries.map((row) => row.rating).filter((value) => typeof value === 'number' && value > 0);
   const months = {};
   for (const date of dates) months[date.slice(0, 7)] = (months[date.slice(0, 7)] || 0) + 1;
   const busiest = Object.entries(months).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0];

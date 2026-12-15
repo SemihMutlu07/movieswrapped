@@ -20,8 +20,8 @@
     "unique_films": 11,
     "rewatch_known": true,
     "rewatch_count": 0,
-    "rated_count": 11,
-    "average_rating": 3.5,
+    "rated_count": 10,
+    "average_rating": 3.85,
     "busiest_month": "2026-04",
     "first_watch": "2026-01-04",
     "last_watch": "2026-11-03",
@@ -168,7 +168,7 @@
       "title": "Marty Supreme",
       "release_year": 2025,
       "watch_date": "2026-01-04",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/marty-supreme/",
       "slug": "marty-supreme"
@@ -193,5 +193,6 @@
     "diary_entries": 11
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:57:44Z"
+  "generated_at": "2026-12-04T11:57:44Z",
+  "needs_rescrape": true
 }

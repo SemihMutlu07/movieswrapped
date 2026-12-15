@@ -28,10 +28,24 @@ class Settings(BaseSettings):
     resend_api_key: str = ""
     mail_from: str = ""  # e.g. "MoviesWrapped <wrap@mail.movieswrapped.com>"
     mail_reply_to: str = ""
+    # Signs the "unsubscribe / delete me" links. Optional: when unset, a key is
+    # derived from SUPABASE_OPS_PASSWORD so no new Render variable is needed.
+    unsubscribe_secret: str = ""
 
     @property
     def mail_enabled(self) -> bool:
         return bool(self.resend_api_key and self.mail_from)
+
+    @property
+    def leave_key(self) -> bytes | None:
+        """HMAC key for waitlist leave links, or None when nothing can sign them."""
+        if self.unsubscribe_secret:
+            return self.unsubscribe_secret.encode()
+        if self.supabase_ops_password:
+            import hashlib
+
+            return hashlib.sha256(b"mw-leave-v1:" + self.supabase_ops_password.encode()).digest()
+        return None
 
     @property
     def supabase_enabled(self) -> bool:

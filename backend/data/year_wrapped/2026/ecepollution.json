@@ -20,8 +20,8 @@
     "unique_films": 24,
     "rewatch_known": true,
     "rewatch_count": 2,
-    "rated_count": 24,
-    "average_rating": 4.27,
+    "rated_count": 23,
+    "average_rating": 4.46,
     "busiest_month": "2026-07",
     "first_watch": "2026-01-06",
     "last_watch": "2026-09-17",
@@ -231,7 +231,7 @@
       "title": "Bee Movie",
       "release_year": 2007,
       "watch_date": "2026-05-14",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/bee-movie/",
       "slug": "bee-movie"
@@ -310,5 +310,6 @@
     "diary_entries": 24
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:48:21Z"
+  "generated_at": "2026-12-04T11:48:21Z",
+  "needs_rescrape": true
 }

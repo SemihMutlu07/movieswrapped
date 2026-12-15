@@ -68,6 +68,41 @@ describe('YearWrapped', () => {
     expect(JSON.stringify(analyticsMocks.trackEvent.mock.calls)).not.toMatch(/semihmutsuz|Heat/);
   });
 
+  it('does not show a zero or missing rating as stars', async () => {
+    fetchYearWrapped.mockResolvedValue({
+      ok: true,
+      username: 'semihmutsuz',
+      year: 2026,
+      source: 'diary_html',
+      stored: true,
+      stats: {
+        entry_count: 3,
+        average_rating: 0,
+        busiest_month: '2026-01',
+        top_rated: [
+          { title: 'Unrated', rating: 0, watch_date: '2026-01-01', film_url: 'https://letterboxd.com/film/unrated/' },
+          { title: 'Blank', rating: null, watch_date: '2026-01-02', film_url: 'https://letterboxd.com/film/blank/' },
+          { title: 'Heat', rating: 4.5, watch_date: '2026-01-03', film_url: 'https://letterboxd.com/film/heat/' },
+        ],
+      },
+      entries: [
+        { title: 'Unrated', rating: 0, watch_date: '2026-01-01', slug: 'unrated', film_url: 'https://letterboxd.com/film/unrated/' },
+        { title: 'Blank', rating: null, watch_date: '2026-01-02', slug: 'blank', film_url: 'https://letterboxd.com/film/blank/' },
+        { title: 'Heat', rating: 4.5, watch_date: '2026-01-03', slug: 'heat', film_url: 'https://letterboxd.com/film/heat/' },
+      ],
+    });
+    render(
+      <I18nProvider locale="en">
+        <YearWrapped initialUsername="semihmutsuz" />
+      </I18nProvider>,
+    );
+    const story = await screen.findByTestId('year-story');
+    expect(story).toHaveTextContent('4.50');
+    expect(story.textContent).not.toMatch(/0\.0/);
+    expect(story.textContent).not.toMatch(/★/);
+    expect(story.querySelector('.slab-stars')).toBeNull();
+  });
+
   it('shows an empty diary without inventing films', async () => {
     fetchYearWrapped.mockResolvedValue({
       ok: true,

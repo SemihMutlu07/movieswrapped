@@ -20,8 +20,8 @@
     "unique_films": 41,
     "rewatch_known": true,
     "rewatch_count": 0,
-    "rated_count": 42,
-    "average_rating": 3.6,
+    "rated_count": 41,
+    "average_rating": 3.68,
     "busiest_month": "2026-01",
     "first_watch": "2026-01-16",
     "last_watch": "2026-11-27",
@@ -240,7 +240,7 @@
       "title": "Spider-Man",
       "release_year": 2002,
       "watch_date": "2026-08-08",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/spider-man/",
       "slug": "spider-man"
@@ -472,5 +472,6 @@
     "diary_entries": 42
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:55:49Z"
+  "generated_at": "2026-12-04T11:55:49Z",
+  "needs_rescrape": true
 }
