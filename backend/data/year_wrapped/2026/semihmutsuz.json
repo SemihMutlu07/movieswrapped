@@ -38,8 +38,8 @@
     "unique_films": 165,
     "rewatch_known": true,
     "rewatch_count": 15,
-    "rated_count": 166,
-    "average_rating": 3.08,
+    "rated_count": 134,
+    "average_rating": 3.81,
     "busiest_month": "2026-08",
     "first_watch": "2026-01-01",
     "last_watch": "2026-12-02",
@@ -141,7 +141,7 @@
       "title": "Delivery Dancer's Sphere",
       "release_year": 2023,
       "watch_date": "2026-11-21",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/delivery-dancers-sphere/",
       "slug": "delivery-dancers-sphere"
@@ -150,7 +150,7 @@
       "title": "Agrilogistics",
       "release_year": 2022,
       "watch_date": "2026-11-21",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/agrilogistics/",
       "slug": "agrilogistics"
@@ -159,7 +159,7 @@
       "title": "You Can See Everything",
       "release_year": 2026,
       "watch_date": "2026-11-14",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/you-can-see-everything/",
       "slug": "you-can-see-everything"
@@ -411,7 +411,7 @@
       "title": "Grand Theft Auto VI: An Extended Look",
       "release_year": 2026,
       "watch_date": "2026-08-28",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/grand-theft-auto-vi-an-extended-look/",
       "slug": "grand-theft-auto-vi-an-extended-look"
@@ -420,7 +420,7 @@
       "title": "At Eternity's Gate",
       "release_year": 2018,
       "watch_date": "2026-08-28",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/at-eternitys-gate/",
       "slug": "at-eternitys-gate"
@@ -456,7 +456,7 @@
       "title": "Pi",
       "release_year": 1998,
       "watch_date": "2026-08-19",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/pi/",
       "slug": "pi"
@@ -510,7 +510,7 @@
       "title": "The Masked Gang: Cyprus",
       "release_year": 2008,
       "watch_date": "2026-08-11",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-masked-gang-cyprus/",
       "slug": "the-masked-gang-cyprus"
@@ -528,7 +528,7 @@
       "title": "Avengers: Endgame",
       "release_year": 2019,
       "watch_date": "2026-08-10",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/avengers-endgame/",
       "slug": "avengers-endgame"
@@ -537,7 +537,7 @@
       "title": "Avengers: Infinity War",
       "release_year": 2018,
       "watch_date": "2026-08-10",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/avengers-infinity-war/",
       "slug": "avengers-infinity-war"
@@ -546,7 +546,7 @@
       "title": "Iron Man 3",
       "release_year": 2013,
       "watch_date": "2026-08-09",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/iron-man-3/",
       "slug": "iron-man-3"
@@ -591,7 +591,7 @@
       "title": "The Avengers",
       "release_year": 2012,
       "watch_date": "2026-08-04",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/the-avengers-2012/",
       "slug": "the-avengers-2012"
@@ -600,7 +600,7 @@
       "title": "Iron Man 2",
       "release_year": 2010,
       "watch_date": "2026-08-04",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/iron-man-2/",
       "slug": "iron-man-2"
@@ -609,7 +609,7 @@
       "title": "Iron Man",
       "release_year": 2008,
       "watch_date": "2026-08-03",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/iron-man-2008/",
       "slug": "iron-man-2008"
@@ -717,7 +717,7 @@
       "title": "Tuesday",
       "release_year": 2015,
       "watch_date": "2026-07-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/tuesday-2015/",
       "slug": "tuesday-2015"
@@ -726,7 +726,7 @@
       "title": "Grounded",
       "release_year": 2019,
       "watch_date": "2026-07-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/grounded-2019/",
       "slug": "grounded-2019"
@@ -735,7 +735,7 @@
       "title": "Chicken",
       "release_year": 2001,
       "watch_date": "2026-07-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/chicken-2001/",
       "slug": "chicken-2001"
@@ -744,7 +744,7 @@
       "title": "Dream Kitchen",
       "release_year": 1999,
       "watch_date": "2026-07-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/dream-kitchen/",
       "slug": "dream-kitchen"
@@ -780,7 +780,7 @@
       "title": "Nimic",
       "release_year": 2019,
       "watch_date": "2026-06-29",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/nimic/",
       "slug": "nimic"
@@ -825,7 +825,7 @@
       "title": "Petite Maman",
       "release_year": 2021,
       "watch_date": "2026-06-21",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/petite-maman/",
       "slug": "petite-maman"
@@ -879,7 +879,7 @@
       "title": "Black Girl",
       "release_year": 1966,
       "watch_date": "2026-06-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/black-girl-1966/",
       "slug": "black-girl-1966"
@@ -1032,7 +1032,7 @@
       "title": "Blood Tea and Red String",
       "release_year": 2006,
       "watch_date": "2026-04-18",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/blood-tea-and-red-string/",
       "slug": "blood-tea-and-red-string"
@@ -1041,7 +1041,7 @@
       "title": "Master of Brains: Gazi Yasargil",
       "release_year": 2025,
       "watch_date": "2026-04-10",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/master-of-brains-gazi-yasargil/",
       "slug": "master-of-brains-gazi-yasargil"
@@ -1149,7 +1149,7 @@
       "title": "Block E, No. 5",
       "release_year": 2025,
       "watch_date": "2026-03-14",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/block-e-no-5/",
       "slug": "block-e-no-5"
@@ -1338,7 +1338,7 @@
       "title": "Ricky Gervais: Mortality",
       "release_year": 2025,
       "watch_date": "2026-02-08",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/ricky-gervais-mortality/",
       "slug": "ricky-gervais-mortality"
@@ -1374,7 +1374,7 @@
       "title": "Wolf",
       "release_year": 1994,
       "watch_date": "2026-02-05",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/wolf/",
       "slug": "wolf"
@@ -1410,7 +1410,7 @@
       "title": "Ticket",
       "release_year": 2025,
       "watch_date": "2026-02-04",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/ticket-2025/",
       "slug": "ticket-2025"
@@ -1437,7 +1437,7 @@
       "title": "Mean Streets",
       "release_year": 1973,
       "watch_date": "2026-01-27",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/mean-streets/",
       "slug": "mean-streets"
@@ -1455,7 +1455,7 @@
       "title": "The Voice of Hind Rajab",
       "release_year": 2025,
       "watch_date": "2026-01-24",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-voice-of-hind-rajab/",
       "slug": "the-voice-of-hind-rajab"
@@ -1482,7 +1482,7 @@
       "title": "The King of the Street Cleaners",
       "release_year": 1977,
       "watch_date": "2026-01-18",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-king-of-the-street-cleaners/",
       "slug": "the-king-of-the-street-cleaners"
@@ -1491,7 +1491,7 @@
       "title": "A.R.O.G",
       "release_year": 2008,
       "watch_date": "2026-01-17",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/arog/",
       "slug": "arog"
@@ -1500,7 +1500,7 @@
       "title": "Where Have You Gone, Girl?",
       "release_year": 2025,
       "watch_date": "2026-01-15",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/where-have-you-gone-girl/",
       "slug": "where-have-you-gone-girl"
@@ -1581,7 +1581,7 @@
       "title": "CMXXIV",
       "release_year": 2025,
       "watch_date": "2026-01-01",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/cmxxiv/",
       "slug": "cmxxiv"
@@ -1639,5 +1639,6 @@
     "diary_entries": 166
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:47:30Z"
+  "generated_at": "2026-12-04T11:47:30Z",
+  "needs_rescrape": true
 }

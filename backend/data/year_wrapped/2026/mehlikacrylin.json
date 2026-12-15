@@ -26,8 +26,8 @@
     "unique_films": 58,
     "rewatch_known": true,
     "rewatch_count": 0,
-    "rated_count": 58,
-    "average_rating": 3.85,
+    "rated_count": 57,
+    "average_rating": 3.92,
     "busiest_month": "2026-07",
     "first_watch": "2026-01-13",
     "last_watch": "2026-11-21",
@@ -111,7 +111,7 @@
       "title": "Dersu Uzala",
       "release_year": 1975,
       "watch_date": "2026-10-31",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/dersu-uzala/",
       "slug": "dersu-uzala"
@@ -633,5 +633,6 @@
     "diary_entries": 58
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:50:21Z"
+  "generated_at": "2026-12-04T11:50:21Z",
+  "needs_rescrape": true
 }

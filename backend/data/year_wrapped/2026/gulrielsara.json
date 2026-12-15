@@ -20,8 +20,8 @@
     "unique_films": 44,
     "rewatch_known": true,
     "rewatch_count": 6,
-    "rated_count": 44,
-    "average_rating": 3.67,
+    "rated_count": 42,
+    "average_rating": 3.85,
     "busiest_month": "2026-05",
     "first_watch": "2026-01-04",
     "last_watch": "2026-08-17",
@@ -78,7 +78,7 @@
       "title": "Buried Truth of the Maya",
       "release_year": 2020,
       "watch_date": "2026-08-17",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/buried-truth-of-the-maya/",
       "slug": "buried-truth-of-the-maya"
@@ -447,7 +447,7 @@
       "title": "Where Have You Gone, Girl?",
       "release_year": 2025,
       "watch_date": "2026-01-11",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/where-have-you-gone-girl/",
       "slug": "where-have-you-gone-girl"
@@ -490,5 +490,6 @@
     "diary_entries": 44
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:55:06Z"
+  "generated_at": "2026-12-04T11:55:06Z",
+  "needs_rescrape": true
 }

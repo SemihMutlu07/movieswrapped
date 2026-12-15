@@ -38,8 +38,8 @@
     "unique_films": 173,
     "rewatch_known": true,
     "rewatch_count": 62,
-    "rated_count": 188,
-    "average_rating": 3.77,
+    "rated_count": 178,
+    "average_rating": 3.99,
     "busiest_month": "2026-09",
     "first_watch": "2026-01-01",
     "last_watch": "2026-12-03",
@@ -213,7 +213,7 @@
       "title": "Only Lovers Left Alive",
       "release_year": 2013,
       "watch_date": "2026-10-25",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/only-lovers-left-alive/",
       "slug": "only-lovers-left-alive"
@@ -357,7 +357,7 @@
       "title": "The Pencil",
       "release_year": 2012,
       "watch_date": "2026-09-29",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-pencil-2012/",
       "slug": "the-pencil-2012"
@@ -420,7 +420,7 @@
       "title": "Ela and Hilmi with Ali",
       "release_year": 2022,
       "watch_date": "2026-09-24",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/ela-and-hilmi-with-ali/",
       "slug": "ela-and-hilmi-with-ali"
@@ -492,7 +492,7 @@
       "title": "Any Time in October",
       "release_year": 2006,
       "watch_date": "2026-09-16",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/any-time-in-october/",
       "slug": "any-time-in-october"
@@ -537,7 +537,7 @@
       "title": "I Saw the Sun",
       "release_year": 2009,
       "watch_date": "2026-09-12",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/i-saw-the-sun/",
       "slug": "i-saw-the-sun"
@@ -582,7 +582,7 @@
       "title": "The Resistance",
       "release_year": 2022,
       "watch_date": "2026-09-08",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-resistance-2022/",
       "slug": "the-resistance-2022"
@@ -672,7 +672,7 @@
       "title": "Normal People",
       "release_year": 2020,
       "watch_date": "2026-08-31",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/normal-people-2020/",
       "slug": "normal-people-2020"
@@ -834,7 +834,7 @@
       "title": "Motherland Hotel",
       "release_year": 1987,
       "watch_date": "2026-08-07",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/motherland-hotel/",
       "slug": "motherland-hotel"
@@ -843,7 +843,7 @@
       "title": "The Masked Gang: Iraq",
       "release_year": 2007,
       "watch_date": "2026-08-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-masked-gang-iraq/",
       "slug": "the-masked-gang-iraq"
@@ -852,7 +852,7 @@
       "title": "Kutsal Damacana 2: İtmen",
       "release_year": 2010,
       "watch_date": "2026-08-04",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/kutsal-damacana-2-itmen/",
       "slug": "kutsal-damacana-2-itmen"
@@ -1837,5 +1837,6 @@
     "diary_entries": 188
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:53:02Z"
+  "generated_at": "2026-12-04T11:53:02Z",
+  "needs_rescrape": true
 }

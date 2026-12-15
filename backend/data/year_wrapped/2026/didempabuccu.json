@@ -20,8 +20,8 @@
     "unique_films": 46,
     "rewatch_known": true,
     "rewatch_count": 4,
-    "rated_count": 46,
-    "average_rating": 3.4,
+    "rated_count": 41,
+    "average_rating": 3.82,
     "busiest_month": "2026-01",
     "first_watch": "2026-01-05",
     "last_watch": "2026-11-12",
@@ -141,7 +141,7 @@
       "title": "My Travel Buddy",
       "release_year": 2017,
       "watch_date": "2026-07-11",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/my-travel-buddy/",
       "slug": "my-travel-buddy"
@@ -204,7 +204,7 @@
       "title": "barrunto",
       "release_year": 2024,
       "watch_date": "2026-05-17",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/barrunto-2024/",
       "slug": "barrunto-2024"
@@ -321,7 +321,7 @@
       "title": "Ticket",
       "release_year": 2026,
       "watch_date": "2026-02-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/ticket-2026/",
       "slug": "ticket-2026"
@@ -411,7 +411,7 @@
       "title": "Ricky Gervais: Mortality",
       "release_year": 2025,
       "watch_date": "2026-01-21",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/ricky-gervais-mortality/",
       "slug": "ricky-gervais-mortality"
@@ -465,7 +465,7 @@
       "title": "CMXXIV",
       "release_year": 2025,
       "watch_date": "2026-01-07",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/cmxxiv/",
       "slug": "cmxxiv"
@@ -508,5 +508,6 @@
     "diary_entries": 46
   },
   "stored": true,
-  "generated_at": "2026-12-04T12:00:11Z"
+  "generated_at": "2026-12-04T12:00:11Z",
+  "needs_rescrape": true
 }

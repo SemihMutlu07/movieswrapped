@@ -199,24 +199,55 @@ def evidence_for(page: FetchedPage) -> dict[str, Any]:
     }
 
 
-def _rating(node) -> Optional[float]:
-    if node is None:
-        return None
+# Half-star counts the buggy value parser can store as either a real star
+# or a doubled rating at or below 2.5. 3.5 and 4.5 only come from 7 and 9.
+_AMBIGUOUS_STARS = {1.0, 2.0, 3.0, 4.0, 5.0}
+# The value parser cannot emit these from an integer 0–10 field.
+_STAR_SCALE_PROOF = {0.5, 1.5, 2.5}
+
+
+def _rating_units(node) -> Optional[float]:
+    """0–10 half-star count from a diary cell. 10 is five stars."""
     classes = node.get("class") or []
     for cls in classes:
         match = re.match(r"rated-(\d+)$", str(cls))
         if match:
-            return int(match.group(1)) / 2
+            return float(match.group(1))
     value = node.get("value")
-    if value not in (None, ""):
-        try:
-            number = float(value)
-        except (TypeError, ValueError):
-            return None
-        if number > 5:
-            return number / 2
-        return number
-    return None
+    if value in (None, ""):
+        return None
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def _rating(node) -> Optional[float]:
+    """Stars from a diary cell, or None when the film is unrated.
+
+    ``rated-N`` and ``input.rateit-field`` are both a 0–10 half-star count.
+    Halving only values above 5 stored a real 2.5 as 5. Zero is an empty
+    widget, not a rating.
+    """
+    if node is None:
+        return None
+    units = _rating_units(node)
+    if units is None or units <= 0:
+        return None
+    stars = units / 2
+    if stars > 5:
+        return None
+    return stars
+
+
+def _counted_rating(value: Any) -> Optional[float]:
+    """A real star rating. Missing and 0 are unrated and stay out of averages."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    number = float(value)
+    if number != number or number <= 0:
+        return None
+    return number
 
 
 def _film_url(slug: str, href: str) -> str:
@@ -408,6 +439,10 @@ def parse_rss(xml_text: str, year: int) -> tuple[list[dict[str, Any]], dict[str,
                 rating = float(rating_text)
             except ValueError:
                 rating = None
+            else:
+                # RSS memberRating is already stars out of 5. 0 means unrated.
+                if rating <= 0:
+                    rating = None
         rewatch = (item.findtext(f"{LB_NS}rewatch") or "").strip().lower() == "yes"
         link = (item.findtext("link") or "").strip()
         slug_match = re.search(r"/film/([^/?#]+)/?", link)
@@ -440,7 +475,7 @@ def parse_rss(xml_text: str, year: int) -> tuple[list[dict[str, Any]], dict[str,
 
 
 def compute_year_stats(entries: list[dict[str, Any]]) -> dict[str, Any]:
-    ratings = [float(row["rating"]) for row in entries if isinstance(row.get("rating"), (int, float))]
+    ratings = [number for row in entries if (number := _counted_rating(row.get("rating"))) is not None]
     months: dict[str, int] = {}
     by_film: dict[str, dict[str, Any]] = {}
     for row in entries:
@@ -449,10 +484,11 @@ def compute_year_stats(entries: list[dict[str, Any]]) -> dict[str, Any]:
             month = watch_date[:7]
             months[month] = months.get(month, 0) + 1
         key = str(row.get("slug") or row.get("film_url") or row.get("title") or "").lower()
-        bucket = by_film.setdefault(key, {"title": row.get("title"), "count": 0, "film_url": row.get("film_url"), "rating": row.get("rating")})
+        counted = _counted_rating(row.get("rating"))
+        bucket = by_film.setdefault(key, {"title": row.get("title"), "count": 0, "film_url": row.get("film_url"), "rating": counted})
         bucket["count"] += 1
-        if isinstance(row.get("rating"), (int, float)):
-            bucket["rating"] = row["rating"]
+        if counted is not None:
+            bucket["rating"] = counted
     busiest = None
     if months:
         busiest = sorted(months.items(), key=lambda item: (-item[1], item[0]))[0][0]
@@ -460,7 +496,7 @@ def compute_year_stats(entries: list[dict[str, Any]]) -> dict[str, Any]:
     if ratings:
         average = round(sum(ratings) / len(ratings), 2)
     top_rated = sorted(
-        [row for row in entries if isinstance(row.get("rating"), (int, float))],
+        [row for row in entries if _counted_rating(row.get("rating")) is not None],
         key=lambda row: (-float(row["rating"]), str(row.get("title") or "")),
     )
     seen: set[str] = set()
@@ -495,6 +531,83 @@ def compute_year_stats(entries: list[dict[str, Any]]) -> dict[str, Any]:
         "last_watch": dates[-1] if dates else None,
         "top_rated": highlights,
     }
+
+
+def _highlight_signature(rows: list[Any]) -> list[tuple[Any, ...]]:
+    signature = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        signature.append((row.get("title"), row.get("watch_date"), row.get("rating"), row.get("film_url")))
+    return signature
+
+
+def merge_top_rated_posters(previous: list[Any], fresh: list[Any]) -> list[dict[str, Any]]:
+    """Keep a poster already stored for the same film when a rebuild has none."""
+    index: dict[tuple[Any, ...], dict[str, Any]] = {}
+    for row in previous:
+        if isinstance(row, dict):
+            index[(row.get("title"), row.get("watch_date"), row.get("film_url"))] = row
+    merged: list[dict[str, Any]] = []
+    for row in fresh:
+        if not isinstance(row, dict):
+            continue
+        item = dict(row)
+        earlier = index.get((item.get("title"), item.get("watch_date"), item.get("film_url")))
+        if earlier:
+            for key in ("poster_url", "poster_source"):
+                if not item.get(key) and earlier.get(key):
+                    item[key] = earlier[key]
+        merged.append(item)
+    return merged
+
+
+def stored_diary_needs_rescrape(entries: list[dict[str, Any]]) -> bool:
+    """True when a stored star might still be a doubled rating of 2.5 or below.
+
+    The buggy parser halved a 0–10 rateit value only when it was above 5, so a
+    stored 5.0 is either a real 5 (raw 10) or a real 2.5 (raw 5). The files do
+    not keep that raw value. 3.5 and 4.5 are only raw 7 and 9, so they are not
+    ambiguous. A 0.5, 1.5, or 2.5 cannot come from that parser, so a file that
+    contains one was parsed on the star scale and does not need a rescrape.
+    """
+    keys: list[float] = []
+    for row in entries:
+        number = _counted_rating(row.get("rating"))
+        if number is not None:
+            keys.append(round(number, 1))
+    if any(key in _STAR_SCALE_PROOF for key in keys):
+        return False
+    return any(key in _AMBIGUOUS_STARS for key in keys)
+
+
+def repair_stored_diary(payload: dict[str, Any]) -> dict[str, Any]:
+    """Null unrated 0.0 ratings and recompute rating stats. Do not guess the rest.
+
+    Stored diaries have no raw 0–10 value. 0.0 is an empty widget. 1 through 5
+    can be a real star or a doubled rating of 2.5 or below, so those numbers
+    stay until a residential rescrape. ``needs_rescrape`` records that.
+    """
+    entries = payload.get("entries")
+    if not isinstance(entries, list):
+        return payload
+    diary_rows = [row for row in entries if isinstance(row, dict)]
+    for row in diary_rows:
+        rating = row.get("rating")
+        if isinstance(rating, bool):
+            continue
+        if isinstance(rating, (int, float)) and float(rating) <= 0:
+            row["rating"] = None
+    stats = payload.get("stats")
+    if isinstance(stats, dict):
+        fresh = compute_year_stats(diary_rows)
+        old_top = stats.get("top_rated") if isinstance(stats.get("top_rated"), list) else []
+        if _highlight_signature(old_top) != _highlight_signature(fresh["top_rated"]):
+            stats["top_rated"] = merge_top_rated_posters(old_top, fresh["top_rated"])
+        stats["rated_count"] = fresh["rated_count"]
+        stats["average_rating"] = fresh["average_rating"]
+    payload["needs_rescrape"] = stored_diary_needs_rescrape(diary_rows)
+    return payload
 
 
 def _tmdb_poster(title: str, year: Optional[int]) -> Optional[str]:

@@ -26,8 +26,8 @@
     "unique_films": 91,
     "rewatch_known": true,
     "rewatch_count": 13,
-    "rated_count": 92,
-    "average_rating": 2.48,
+    "rated_count": 57,
+    "average_rating": 4.01,
     "busiest_month": "2026-01",
     "first_watch": "2026-01-01",
     "last_watch": "2026-04-26",
@@ -84,7 +84,7 @@
       "title": "Mind Game",
       "release_year": 2004,
       "watch_date": "2026-04-26",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/mind-game/",
       "slug": "mind-game"
@@ -93,7 +93,7 @@
       "title": "Giraffada",
       "release_year": 2013,
       "watch_date": "2026-04-23",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/giraffada/",
       "slug": "giraffada"
@@ -237,7 +237,7 @@
       "title": "Marketa Lazarová",
       "release_year": 1967,
       "watch_date": "2026-04-03",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/marketa-lazarova/",
       "slug": "marketa-lazarova"
@@ -246,7 +246,7 @@
       "title": "Man with a Movie Camera",
       "release_year": 1929,
       "watch_date": "2026-04-02",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/man-with-a-movie-camera/",
       "slug": "man-with-a-movie-camera"
@@ -264,7 +264,7 @@
       "title": "Purple Noon",
       "release_year": 1960,
       "watch_date": "2026-03-24",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/purple-noon/",
       "slug": "purple-noon"
@@ -318,7 +318,7 @@
       "title": "Block E, No. 5",
       "release_year": 2025,
       "watch_date": "2026-03-14",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/block-e-no-5/",
       "slug": "block-e-no-5"
@@ -345,7 +345,7 @@
       "title": "The Slope",
       "release_year": 2025,
       "watch_date": "2026-03-14",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-slope-2025/",
       "slug": "the-slope-2025"
@@ -390,7 +390,7 @@
       "title": "Dreamt by Another",
       "release_year": 2025,
       "watch_date": "2026-03-12",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/dreamt-by-another/",
       "slug": "dreamt-by-another"
@@ -408,7 +408,7 @@
       "title": "Eyelash",
       "release_year": 2025,
       "watch_date": "2026-03-12",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/eyelash-2025/",
       "slug": "eyelash-2025"
@@ -453,7 +453,7 @@
       "title": "City of Pirates",
       "release_year": 1983,
       "watch_date": "2026-03-02",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/city-of-pirates/",
       "slug": "city-of-pirates"
@@ -489,7 +489,7 @@
       "title": "Rear Window",
       "release_year": 1954,
       "watch_date": "2026-03-01",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/rear-window/",
       "slug": "rear-window"
@@ -498,7 +498,7 @@
       "title": "The Seventh Seal",
       "release_year": 1957,
       "watch_date": "2026-02-08",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-seventh-seal/",
       "slug": "the-seventh-seal"
@@ -507,7 +507,7 @@
       "title": "The Devil, Probably",
       "release_year": 1977,
       "watch_date": "2026-02-07",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-devil-probably/",
       "slug": "the-devil-probably"
@@ -516,7 +516,7 @@
       "title": "Lost and Found",
       "release_year": 1996,
       "watch_date": "2026-02-07",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/lost-and-found-1996/",
       "slug": "lost-and-found-1996"
@@ -534,7 +534,7 @@
       "title": "Kes",
       "release_year": 1969,
       "watch_date": "2026-02-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/kes/",
       "slug": "kes"
@@ -543,7 +543,7 @@
       "title": "Fire of Love",
       "release_year": 2022,
       "watch_date": "2026-02-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/fire-of-love-2022/",
       "slug": "fire-of-love-2022"
@@ -552,7 +552,7 @@
       "title": "The Secret Face",
       "release_year": 1991,
       "watch_date": "2026-02-04",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-secret-face/",
       "slug": "the-secret-face"
@@ -570,7 +570,7 @@
       "title": "Tokyo-Ga",
       "release_year": 1985,
       "watch_date": "2026-02-03",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/tokyo-ga/",
       "slug": "tokyo-ga"
@@ -579,7 +579,7 @@
       "title": "Room 666",
       "release_year": 1982,
       "watch_date": "2026-02-02",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/room-666/",
       "slug": "room-666"
@@ -588,7 +588,7 @@
       "title": "Elephants and Grass",
       "release_year": 2000,
       "watch_date": "2026-02-02",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/elephants-and-grass/",
       "slug": "elephants-and-grass"
@@ -633,7 +633,7 @@
       "title": "The Story of the Weeping Camel",
       "release_year": 2003,
       "watch_date": "2026-02-01",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-story-of-the-weeping-camel/",
       "slug": "the-story-of-the-weeping-camel"
@@ -669,7 +669,7 @@
       "title": "Harry Potter and the Deathly Hallows: Part 2",
       "release_year": 2011,
       "watch_date": "2026-01-26",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/harry-potter-and-the-deathly-hallows-part-2/",
       "slug": "harry-potter-and-the-deathly-hallows-part-2"
@@ -678,7 +678,7 @@
       "title": "Harry Potter and the Half-Blood Prince",
       "release_year": 2009,
       "watch_date": "2026-01-26",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/harry-potter-and-the-half-blood-prince/",
       "slug": "harry-potter-and-the-half-blood-prince"
@@ -687,7 +687,7 @@
       "title": "Harry Potter and the Deathly Hallows: Part 1",
       "release_year": 2010,
       "watch_date": "2026-01-26",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/harry-potter-and-the-deathly-hallows-part-1/",
       "slug": "harry-potter-and-the-deathly-hallows-part-1"
@@ -696,7 +696,7 @@
       "title": "Harry Potter and the Order of the Phoenix",
       "release_year": 2007,
       "watch_date": "2026-01-25",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/harry-potter-and-the-order-of-the-phoenix/",
       "slug": "harry-potter-and-the-order-of-the-phoenix"
@@ -705,7 +705,7 @@
       "title": "Harry Potter and the Goblet of Fire",
       "release_year": 2005,
       "watch_date": "2026-01-25",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/harry-potter-and-the-goblet-of-fire/",
       "slug": "harry-potter-and-the-goblet-of-fire"
@@ -759,7 +759,7 @@
       "title": "71 Fragments of a Chronology of Chance",
       "release_year": 1994,
       "watch_date": "2026-01-13",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/71-fragments-of-a-chronology-of-chance/",
       "slug": "71-fragments-of-a-chronology-of-chance"
@@ -804,7 +804,7 @@
       "title": "The Gleaners and I",
       "release_year": 2000,
       "watch_date": "2026-01-11",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-gleaners-and-i/",
       "slug": "the-gleaners-and-i"
@@ -813,7 +813,7 @@
       "title": "Grizzly Man",
       "release_year": 2005,
       "watch_date": "2026-01-11",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/grizzly-man/",
       "slug": "grizzly-man"
@@ -822,7 +822,7 @@
       "title": "Paris, Texas",
       "release_year": 1984,
       "watch_date": "2026-01-11",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/paris-texas/",
       "slug": "paris-texas"
@@ -831,7 +831,7 @@
       "title": "Waiting for Happiness",
       "release_year": 2002,
       "watch_date": "2026-01-10",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/waiting-for-happiness/",
       "slug": "waiting-for-happiness"
@@ -849,7 +849,7 @@
       "title": "Autumn",
       "release_year": 2008,
       "watch_date": "2026-01-07",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/autumn/",
       "slug": "autumn"
@@ -867,7 +867,7 @@
       "title": "To Each His Own Cinema",
       "release_year": 2007,
       "watch_date": "2026-01-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/to-each-his-own-cinema/",
       "slug": "to-each-his-own-cinema"
@@ -885,7 +885,7 @@
       "title": "8 Mile",
       "release_year": 2002,
       "watch_date": "2026-01-05",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/8-mile/",
       "slug": "8-mile"
@@ -903,7 +903,7 @@
       "title": "Paddington",
       "release_year": 2014,
       "watch_date": "2026-01-01",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/paddington/",
       "slug": "paddington"
@@ -939,5 +939,6 @@
     "diary_entries": 92
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:51:47Z"
+  "generated_at": "2026-12-04T11:51:47Z",
+  "needs_rescrape": true
 }

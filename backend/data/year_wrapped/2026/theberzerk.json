@@ -20,8 +20,8 @@
     "unique_films": 47,
     "rewatch_known": true,
     "rewatch_count": 4,
-    "rated_count": 47,
-    "average_rating": 3.78,
+    "rated_count": 45,
+    "average_rating": 3.94,
     "busiest_month": "2026-01",
     "first_watch": "2026-01-02",
     "last_watch": "2026-11-29",
@@ -411,7 +411,7 @@
       "title": "Vizontele",
       "release_year": 2001,
       "watch_date": "2026-02-04",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/vizontele/",
       "slug": "vizontele"
@@ -492,7 +492,7 @@
       "title": "Kaçak",
       "release_year": 1982,
       "watch_date": "2026-01-02",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/kacak/",
       "slug": "kacak"
@@ -517,5 +517,6 @@
     "diary_entries": 47
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:52:53Z"
+  "generated_at": "2026-12-04T11:52:53Z",
+  "needs_rescrape": true
 }

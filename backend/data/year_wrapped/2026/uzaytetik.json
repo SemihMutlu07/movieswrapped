@@ -38,8 +38,8 @@
     "unique_films": 176,
     "rewatch_known": true,
     "rewatch_count": 32,
-    "rated_count": 179,
-    "average_rating": 3.52,
+    "rated_count": 169,
+    "average_rating": 3.72,
     "busiest_month": "2026-01",
     "first_watch": "2026-01-01",
     "last_watch": "2026-12-01",
@@ -231,7 +231,7 @@
       "title": "Everything Will Be OK",
       "release_year": 2006,
       "watch_date": "2026-10-18",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/everything-will-be-ok/",
       "slug": "everything-will-be-ok"
@@ -303,7 +303,7 @@
       "title": "Out-Takes from the Life of a Happy Man",
       "release_year": 2012,
       "watch_date": "2026-10-01",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/out-takes-from-the-life-of-a-happy-man/",
       "slug": "out-takes-from-the-life-of-a-happy-man"
@@ -564,7 +564,7 @@
       "title": "Eternal Sunshine of the Spotless Mind",
       "release_year": 2004,
       "watch_date": "2026-07-25",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/eternal-sunshine-of-the-spotless-mind/",
       "slug": "eternal-sunshine-of-the-spotless-mind"
@@ -717,7 +717,7 @@
       "title": "Butterfly",
       "release_year": 2001,
       "watch_date": "2026-05-29",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/butterfly-2001/",
       "slug": "butterfly-2001"
@@ -1104,7 +1104,7 @@
       "title": "The Rat Catcher",
       "release_year": 2023,
       "watch_date": "2026-03-19",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-rat-catcher-2023/",
       "slug": "the-rat-catcher-2023"
@@ -1113,7 +1113,7 @@
       "title": "Poison",
       "release_year": 2023,
       "watch_date": "2026-03-19",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/poison-2023/",
       "slug": "poison-2023"
@@ -1122,7 +1122,7 @@
       "title": "The Wonderful Story of Henry Sugar",
       "release_year": 2023,
       "watch_date": "2026-03-19",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-wonderful-story-of-henry-sugar/",
       "slug": "the-wonderful-story-of-henry-sugar"
@@ -1149,7 +1149,7 @@
       "title": "Do You Like to Read?",
       "release_year": 2012,
       "watch_date": "2026-03-18",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/do-you-like-to-read/",
       "slug": "do-you-like-to-read"
@@ -1221,7 +1221,7 @@
       "title": "Baraka",
       "release_year": 1992,
       "watch_date": "2026-02-24",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/baraka/",
       "slug": "baraka"
@@ -1257,7 +1257,7 @@
       "title": "The Genius of Charles Darwin",
       "release_year": 2008,
       "watch_date": "2026-02-16",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-genius-of-charles-darwin/",
       "slug": "the-genius-of-charles-darwin"
@@ -1756,5 +1756,6 @@
     "diary_entries": 179
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:54:23Z"
+  "generated_at": "2026-12-04T11:54:23Z",
+  "needs_rescrape": true
 }

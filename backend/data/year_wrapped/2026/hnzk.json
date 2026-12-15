@@ -26,8 +26,8 @@
     "unique_films": 54,
     "rewatch_known": true,
     "rewatch_count": 3,
-    "rated_count": 55,
-    "average_rating": 3.48,
+    "rated_count": 48,
+    "average_rating": 3.99,
     "busiest_month": "2026-05",
     "first_watch": "2026-01-02",
     "last_watch": "2026-12-04",
@@ -111,7 +111,7 @@
       "title": "Nuremberg",
       "release_year": 2025,
       "watch_date": "2026-11-17",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/nuremberg-2025/",
       "slug": "nuremberg-2025"
@@ -345,7 +345,7 @@
       "title": "The Rite",
       "release_year": 2011,
       "watch_date": "2026-06-13",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-rite-2011/",
       "slug": "the-rite-2011"
@@ -363,7 +363,7 @@
       "title": "Spellbound",
       "release_year": 1945,
       "watch_date": "2026-05-29",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/spellbound/",
       "slug": "spellbound"
@@ -462,7 +462,7 @@
       "title": "The Wedding of the Pirs",
       "release_year": 2025,
       "watch_date": "2026-03-14",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-wedding-of-the-pirs/",
       "slug": "the-wedding-of-the-pirs"
@@ -471,7 +471,7 @@
       "title": "Blue, Revolution and VHS Tapes",
       "release_year": 2025,
       "watch_date": "2026-03-14",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/blue-revolution-and-vhs-tapes/",
       "slug": "blue-revolution-and-vhs-tapes"
@@ -480,7 +480,7 @@
       "title": "Just Like Before",
       "release_year": 2025,
       "watch_date": "2026-03-14",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/just-like-before/",
       "slug": "just-like-before"
@@ -489,7 +489,7 @@
       "title": "Tenet",
       "release_year": 2020,
       "watch_date": "2026-03-08",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/tenet/",
       "slug": "tenet"
@@ -606,5 +606,6 @@
     "diary_entries": 55
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:51:43Z"
+  "generated_at": "2026-12-04T11:51:43Z",
+  "needs_rescrape": true
 }

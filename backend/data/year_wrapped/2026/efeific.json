@@ -74,8 +74,8 @@
     "unique_films": 481,
     "rewatch_known": true,
     "rewatch_count": 51,
-    "rated_count": 481,
-    "average_rating": 3.64,
+    "rated_count": 479,
+    "average_rating": 3.65,
     "busiest_month": "2026-07",
     "first_watch": "2026-01-01",
     "last_watch": "2026-12-04",
@@ -942,7 +942,7 @@
       "title": "Paint Drying",
       "release_year": 2016,
       "watch_date": "2026-09-09",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/paint-drying/",
       "slug": "paint-drying"
@@ -1788,7 +1788,7 @@
       "title": "Irreversible",
       "release_year": 2002,
       "watch_date": "2026-08-02",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/irreversible/",
       "slug": "irreversible"
@@ -4576,5 +4576,6 @@
     "diary_entries": 481
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:55:35Z"
+  "generated_at": "2026-12-04T11:55:35Z",
+  "needs_rescrape": true
 }

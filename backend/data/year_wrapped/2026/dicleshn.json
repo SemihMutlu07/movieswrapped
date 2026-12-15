@@ -38,8 +38,8 @@
     "unique_films": 157,
     "rewatch_known": true,
     "rewatch_count": 42,
-    "rated_count": 162,
-    "average_rating": 3.75,
+    "rated_count": 158,
+    "average_rating": 3.84,
     "busiest_month": "2026-10",
     "first_watch": "2026-02-10",
     "last_watch": "2026-12-03",
@@ -843,7 +843,7 @@
       "title": "Twin Peaks",
       "release_year": 1989,
       "watch_date": "2026-09-19",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/twin-peaks/",
       "slug": "twin-peaks"
@@ -1302,7 +1302,7 @@
       "title": "Mia",
       "release_year": 2017,
       "watch_date": "2026-06-14",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/mia-2017/",
       "slug": "mia-2017"
@@ -1410,7 +1410,7 @@
       "title": "Obsession",
       "release_year": 2025,
       "watch_date": "2026-05-29",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/obsession-2025/",
       "slug": "obsession-2025"
@@ -1419,7 +1419,7 @@
       "title": "The Woman From The Streets",
       "release_year": 1984,
       "watch_date": "2026-05-25",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-woman-from-the-streets/",
       "slug": "the-woman-from-the-streets"
@@ -1603,5 +1603,6 @@
     "diary_entries": 162
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:48:36Z"
+  "generated_at": "2026-12-04T11:48:36Z",
+  "needs_rescrape": true
 }

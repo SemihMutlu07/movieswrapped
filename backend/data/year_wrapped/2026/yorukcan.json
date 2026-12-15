@@ -32,8 +32,8 @@
     "unique_films": 140,
     "rewatch_known": true,
     "rewatch_count": 2,
-    "rated_count": 140,
-    "average_rating": 3.0,
+    "rated_count": 111,
+    "average_rating": 3.78,
     "busiest_month": "2026-04",
     "first_watch": "2026-01-17",
     "last_watch": "2026-12-02",
@@ -198,7 +198,7 @@
       "title": "Asterix & Obelix: Mission Cleopatra",
       "release_year": 2002,
       "watch_date": "2026-11-05",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/asterix-obelix-mission-cleopatra/",
       "slug": "asterix-obelix-mission-cleopatra"
@@ -225,7 +225,7 @@
       "title": "The Masked Gang: Cyprus",
       "release_year": 2008,
       "watch_date": "2026-10-29",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-masked-gang-cyprus/",
       "slug": "the-masked-gang-cyprus"
@@ -279,7 +279,7 @@
       "title": "Couch",
       "release_year": 2003,
       "watch_date": "2026-10-11",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/couch/",
       "slug": "couch"
@@ -360,7 +360,7 @@
       "title": "Grim",
       "release_year": 1985,
       "watch_date": "2026-09-17",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/grim-1985/",
       "slug": "grim-1985"
@@ -423,7 +423,7 @@
       "title": "Grand Theft Auto VI: An Extended Look",
       "release_year": 2026,
       "watch_date": "2026-09-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/grand-theft-auto-vi-an-extended-look/",
       "slug": "grand-theft-auto-vi-an-extended-look"
@@ -432,7 +432,7 @@
       "title": "Idiot Saban",
       "release_year": 1980,
       "watch_date": "2026-08-24",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/idiot-saban/",
       "slug": "idiot-saban"
@@ -441,7 +441,7 @@
       "title": "The Fish and I",
       "release_year": 2014,
       "watch_date": "2026-08-22",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-fish-and-i/",
       "slug": "the-fish-and-i"
@@ -450,7 +450,7 @@
       "title": "Sakar Şakir",
       "release_year": 1977,
       "watch_date": "2026-08-15",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/sakar-sakir/",
       "slug": "sakar-sakir"
@@ -513,7 +513,7 @@
       "title": "Exorcist",
       "release_year": 2000,
       "watch_date": "2026-07-21",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/exorcist/",
       "slug": "exorcist"
@@ -522,7 +522,7 @@
       "title": "Thunder",
       "release_year": 1982,
       "watch_date": "2026-07-21",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/thunder-1982/",
       "slug": "thunder-1982"
@@ -603,7 +603,7 @@
       "title": "The Masked Gang: Iraq",
       "release_year": 2007,
       "watch_date": "2026-07-03",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-masked-gang-iraq/",
       "slug": "the-masked-gang-iraq"
@@ -612,7 +612,7 @@
       "title": "Spacy",
       "release_year": 1981,
       "watch_date": "2026-07-03",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/spacy/",
       "slug": "spacy"
@@ -621,7 +621,7 @@
       "title": "The Masked Gang",
       "release_year": 2005,
       "watch_date": "2026-07-01",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-masked-gang/",
       "slug": "the-masked-gang"
@@ -630,7 +630,7 @@
       "title": "Joy Street",
       "release_year": 1995,
       "watch_date": "2026-06-30",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/joy-street/",
       "slug": "joy-street"
@@ -648,7 +648,7 @@
       "title": "Deniz Göktaş: Ölü Deniz",
       "release_year": 2026,
       "watch_date": "2026-06-27",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/deniz-goktas-olu-deniz/",
       "slug": "deniz-goktas-olu-deniz"
@@ -720,7 +720,7 @@
       "title": "Next Floor",
       "release_year": 2008,
       "watch_date": "2026-06-04",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/next-floor/",
       "slug": "next-floor"
@@ -855,7 +855,7 @@
       "title": "Coffee and Cigarettes III",
       "release_year": 1993,
       "watch_date": "2026-05-04",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/coffee-and-cigarettes-iii/",
       "slug": "coffee-and-cigarettes-iii"
@@ -864,7 +864,7 @@
       "title": "Coffee and Cigarettes II",
       "release_year": 1989,
       "watch_date": "2026-05-04",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/coffee-and-cigarettes-ii/",
       "slug": "coffee-and-cigarettes-ii"
@@ -873,7 +873,7 @@
       "title": "Coffee and Cigarettes",
       "release_year": 1987,
       "watch_date": "2026-05-04",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/coffee-and-cigarettes/",
       "slug": "coffee-and-cigarettes"
@@ -954,7 +954,7 @@
       "title": "Shaolin Soccer",
       "release_year": 2001,
       "watch_date": "2026-04-18",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/shaolin-soccer/",
       "slug": "shaolin-soccer"
@@ -972,7 +972,7 @@
       "title": "Doodlebug",
       "release_year": 1997,
       "watch_date": "2026-04-13",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/doodlebug/",
       "slug": "doodlebug"
@@ -981,7 +981,7 @@
       "title": "Safety Last!",
       "release_year": 1923,
       "watch_date": "2026-04-12",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/safety-last/",
       "slug": "safety-last"
@@ -999,7 +999,7 @@
       "title": "Un Chien Andalou",
       "release_year": 1929,
       "watch_date": "2026-04-10",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/un-chien-andalou/",
       "slug": "un-chien-andalou"
@@ -1017,7 +1017,7 @@
       "title": "Diary of a Wimpy Kid",
       "release_year": 2010,
       "watch_date": "2026-04-09",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/diary-of-a-wimpy-kid/",
       "slug": "diary-of-a-wimpy-kid"
@@ -1071,7 +1071,7 @@
       "title": "NOT BAD",
       "release_year": 2026,
       "watch_date": "2026-04-02",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/not-bad-2026/",
       "slug": "not-bad-2026"
@@ -1107,7 +1107,7 @@
       "title": "World of Glory",
       "release_year": 1991,
       "watch_date": "2026-03-27",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/world-of-glory/",
       "slug": "world-of-glory"
@@ -1188,7 +1188,7 @@
       "title": "Transporter 2",
       "release_year": 2005,
       "watch_date": "2026-03-04",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/transporter-2/",
       "slug": "transporter-2"
@@ -1251,7 +1251,7 @@
       "title": "Man with a Movie Camera",
       "release_year": 1929,
       "watch_date": "2026-02-22",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/man-with-a-movie-camera/",
       "slug": "man-with-a-movie-camera"
@@ -1332,7 +1332,7 @@
       "title": "Thingu",
       "release_year": 2012,
       "watch_date": "2026-01-21",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/thingu/",
       "slug": "thingu"
@@ -1388,5 +1388,6 @@
     "diary_entries": 140
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:55:42Z"
+  "generated_at": "2026-12-04T11:55:42Z",
+  "needs_rescrape": true
 }

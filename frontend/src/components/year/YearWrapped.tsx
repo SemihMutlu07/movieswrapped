@@ -21,6 +21,11 @@ const DISPLAY = {
 const CARD = 'rounded-2xl border border-white/10 bg-white/[0.04]';
 const LABEL = 'text-[10px] font-bold uppercase leading-tight tracking-normal text-neutral-400';
 
+function ratingText(rating: number | null | undefined): string {
+  if (typeof rating !== 'number' || !Number.isFinite(rating) || rating <= 0) return '—';
+  return String(rating);
+}
+
 function readUsername(initial?: string): string {
   if (initial) return initial.trim().replace(/^@/, '').toLowerCase();
   if (typeof window === 'undefined') return '';
@@ -279,7 +284,7 @@ export default function YearWrapped({
             <div className={`grid grid-cols-1 gap-2 ${typeof stats.rewatch_count === 'number' ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
               <article className="rounded-2xl bg-black/30 px-3 py-3">
                 <p className={LABEL}>{t('year.average')}</p>
-                <p className="mt-1.5 text-3xl font-black leading-none tabular-nums text-[#00e054]">{stats.average_rating ?? '—'}</p>
+                <p className="mt-1.5 text-3xl font-black leading-none tabular-nums text-[#00e054]">{ratingText(stats.average_rating)}</p>
               </article>
               {typeof stats.rewatch_count === 'number' && (
                 <article className="rounded-2xl bg-black/30 px-3 py-3">
@@ -307,7 +312,7 @@ export default function YearWrapped({
                       )}
                       <div>
                         <p className="font-semibold">{film.title}</p>
-                        <p className="text-sm text-[#00e054]">{film.rating ?? '—'}</p>
+                        <p className="text-sm text-[#00e054]">{ratingText(film.rating)}</p>
                         {film.watch_date && <p className="text-xs text-white/50">{film.watch_date}</p>}
                       </div>
                     </li>

@@ -26,8 +26,8 @@
     "unique_films": 75,
     "rewatch_known": true,
     "rewatch_count": 7,
-    "rated_count": 75,
-    "average_rating": 3.55,
+    "rated_count": 71,
+    "average_rating": 3.75,
     "busiest_month": "2026-01",
     "first_watch": "2026-01-01",
     "last_watch": "2026-11-21",
@@ -93,7 +93,7 @@
       "title": "I Saw the Sun",
       "release_year": 2009,
       "watch_date": "2026-11-21",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/i-saw-the-sun/",
       "slug": "i-saw-the-sun"
@@ -183,7 +183,7 @@
       "title": "The Tenant",
       "release_year": 1976,
       "watch_date": "2026-10-30",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-tenant/",
       "slug": "the-tenant"
@@ -327,7 +327,7 @@
       "title": "SHIBOYUGI: Playing Death Games to Put Food on the Table",
       "release_year": 2026,
       "watch_date": "2026-07-17",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/shiboyugi-playing-death-games-to-put-food/",
       "slug": "shiboyugi-playing-death-games-to-put-food"
@@ -651,7 +651,7 @@
       "title": "Possession",
       "release_year": 1981,
       "watch_date": "2026-01-27",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/possession/",
       "slug": "possession"
@@ -786,5 +786,6 @@
     "diary_entries": 75
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:56:03Z"
+  "generated_at": "2026-12-04T11:56:03Z",
+  "needs_rescrape": true
 }

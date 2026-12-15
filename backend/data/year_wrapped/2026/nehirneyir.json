@@ -20,8 +20,8 @@
     "unique_films": 7,
     "rewatch_known": true,
     "rewatch_count": 1,
-    "rated_count": 7,
-    "average_rating": 1.93,
+    "rated_count": 3,
+    "average_rating": 4.5,
     "busiest_month": "2026-08",
     "first_watch": "2026-06-27",
     "last_watch": "2026-10-14",
@@ -52,24 +52,6 @@
         "film_url": "https://letterboxd.com/film/recep-ivedik/",
         "poster_url": "https://a.ltrbxd.com/resized/film-poster/3/1/5/0/3/31503-recep-ivedik-0-230-0-345-crop.jpg?v=30e7981aa6",
         "poster_source": "letterboxd"
-      },
-      {
-        "title": "Dunkirk",
-        "release_year": 2017,
-        "rating": 0.0,
-        "watch_date": "2026-09-07",
-        "film_url": "https://letterboxd.com/film/dunkirk-2017/",
-        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/md/nb/pu/3i/bOXBV303Fgkzn2K4FeKDc0O31q4-0-230-0-345-crop.jpg?v=7307b1ff5b",
-        "poster_source": "letterboxd"
-      },
-      {
-        "title": "In the Family",
-        "release_year": 2017,
-        "rating": 0.0,
-        "watch_date": "2026-08-07",
-        "film_url": "https://letterboxd.com/film/in-the-family-2017/",
-        "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/0/8/4/7/1/408471-aile-arasnda-0-230-0-345-crop.jpg?v=9309e64cf3",
-        "poster_source": "letterboxd"
       }
     ]
   },
@@ -78,7 +60,7 @@
       "title": "Recep Ivedik 2",
       "release_year": 2009,
       "watch_date": "2026-10-14",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/recep-ivedik-2/",
       "slug": "recep-ivedik-2"
@@ -96,7 +78,7 @@
       "title": "Dunkirk",
       "release_year": 2017,
       "watch_date": "2026-09-07",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/dunkirk-2017/",
       "slug": "dunkirk-2017"
@@ -123,7 +105,7 @@
       "title": "In the Family",
       "release_year": 2017,
       "watch_date": "2026-08-07",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/in-the-family-2017/",
       "slug": "in-the-family-2017"
@@ -132,7 +114,7 @@
       "title": "Obsession",
       "release_year": 2025,
       "watch_date": "2026-06-27",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/obsession-2025/",
       "slug": "obsession-2025"
@@ -157,5 +139,6 @@
     "diary_entries": 7
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:57:53Z"
+  "generated_at": "2026-12-04T11:57:53Z",
+  "needs_rescrape": true
 }

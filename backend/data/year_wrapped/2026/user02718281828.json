@@ -20,8 +20,8 @@
     "unique_films": 3,
     "rewatch_known": true,
     "rewatch_count": 0,
-    "rated_count": 3,
-    "average_rating": 0.33,
+    "rated_count": 1,
+    "average_rating": 1.0,
     "busiest_month": "2026-07",
     "first_watch": "2026-07-06",
     "last_watch": "2026-08-31",
@@ -34,24 +34,6 @@
         "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
         "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/2/5/5/3/9/4/1255394-the-odyssey-2026-0-230-0-345-crop.jpg?v=1eed046d0c",
         "poster_source": "letterboxd"
-      },
-      {
-        "title": "Obsession",
-        "release_year": 2025,
-        "rating": 0.0,
-        "watch_date": "2026-07-06",
-        "film_url": "https://letterboxd.com/film/obsession-2025/",
-        "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/2/3/4/4/7/2/1234472-obsession-2025-2-0-230-0-345-crop.jpg?v=cff6fc00b6",
-        "poster_source": "letterboxd"
-      },
-      {
-        "title": "Oslo, August 31st",
-        "release_year": 2011,
-        "rating": 0.0,
-        "watch_date": "2026-08-31",
-        "film_url": "https://letterboxd.com/film/oslo-august-31st/",
-        "poster_url": "https://a.ltrbxd.com/resized/sm/upload/e6/m1/vn/g6/nitgCJ1g0ebztZHG0KwcojWlyPA-0-230-0-345-crop.jpg?v=d5466d278c",
-        "poster_source": "letterboxd"
       }
     ]
   },
@@ -60,7 +42,7 @@
       "title": "Oslo, August 31st",
       "release_year": 2011,
       "watch_date": "2026-08-31",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/oslo-august-31st/",
       "slug": "oslo-august-31st"
@@ -78,7 +60,7 @@
       "title": "Obsession",
       "release_year": 2025,
       "watch_date": "2026-07-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/obsession-2025/",
       "slug": "obsession-2025"
@@ -103,5 +85,6 @@
     "diary_entries": 3
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:54:55Z"
+  "generated_at": "2026-12-04T11:54:55Z",
+  "needs_rescrape": true
 }

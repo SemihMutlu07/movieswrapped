@@ -352,5 +352,6 @@
     "rewatch_known": false
   },
   "stored": true,
-  "generated_at": "2026-12-04T08:20:42Z"
+  "generated_at": "2026-12-04T08:20:42Z",
+  "needs_rescrape": false
 }

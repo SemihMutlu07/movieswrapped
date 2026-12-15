@@ -20,8 +20,8 @@
     "unique_films": 43,
     "rewatch_known": true,
     "rewatch_count": 7,
-    "rated_count": 44,
-    "average_rating": 3.14,
+    "rated_count": 35,
+    "average_rating": 3.94,
     "busiest_month": "2026-08",
     "first_watch": "2026-01-07",
     "last_watch": "2026-11-23",
@@ -96,7 +96,7 @@
       "title": "The Cat in the Hat",
       "release_year": 2026,
       "watch_date": "2026-11-18",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-cat-in-the-hat-2026/",
       "slug": "the-cat-in-the-hat-2026"
@@ -195,7 +195,7 @@
       "title": "Harry Potter and the Goblet of Fire",
       "release_year": 2005,
       "watch_date": "2026-08-31",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/harry-potter-and-the-goblet-of-fire/",
       "slug": "harry-potter-and-the-goblet-of-fire"
@@ -204,7 +204,7 @@
       "title": "Harry Potter and the Prisoner of Azkaban",
       "release_year": 2004,
       "watch_date": "2026-08-29",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/harry-potter-and-the-prisoner-of-azkaban/",
       "slug": "harry-potter-and-the-prisoner-of-azkaban"
@@ -231,7 +231,7 @@
       "title": "Harry Potter and the Chamber of Secrets",
       "release_year": 2002,
       "watch_date": "2026-08-24",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/harry-potter-and-the-chamber-of-secrets/",
       "slug": "harry-potter-and-the-chamber-of-secrets"
@@ -240,7 +240,7 @@
       "title": "Harry Potter and the Philosopher's Stone",
       "release_year": 2001,
       "watch_date": "2026-08-23",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/harry-potter-and-the-philosophers-stone/",
       "slug": "harry-potter-and-the-philosophers-stone"
@@ -294,7 +294,7 @@
       "title": "Deniz Göktaş: Ölü Deniz",
       "release_year": 2026,
       "watch_date": "2026-06-26",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/deniz-goktas-olu-deniz/",
       "slug": "deniz-goktas-olu-deniz"
@@ -312,7 +312,7 @@
       "title": "Your Fault: London",
       "release_year": 2026,
       "watch_date": "2026-06-19",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/your-fault-london/",
       "slug": "your-fault-london"
@@ -429,7 +429,7 @@
       "title": "Zootopia 2",
       "release_year": 2025,
       "watch_date": "2026-01-28",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/zootopia-2/",
       "slug": "zootopia-2"
@@ -456,7 +456,7 @@
       "title": "Zootopia 2",
       "release_year": 2025,
       "watch_date": "2026-01-14",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/zootopia-2/",
       "slug": "zootopia-2"
@@ -490,5 +490,6 @@
     "diary_entries": 44
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:59:33Z"
+  "generated_at": "2026-12-04T11:59:33Z",
+  "needs_rescrape": true
 }

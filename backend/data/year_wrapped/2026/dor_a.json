@@ -20,8 +20,8 @@
     "unique_films": 24,
     "rewatch_known": true,
     "rewatch_count": 1,
-    "rated_count": 24,
-    "average_rating": 2.54,
+    "rated_count": 15,
+    "average_rating": 4.07,
     "busiest_month": "2026-05",
     "first_watch": "2026-01-13",
     "last_watch": "2026-05-31",
@@ -87,7 +87,7 @@
       "title": "Shrooms",
       "release_year": 2023,
       "watch_date": "2026-05-13",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/shrooms-2023/",
       "slug": "shrooms-2023"
@@ -168,7 +168,7 @@
       "title": "The Night Shift",
       "release_year": 2025,
       "watch_date": "2026-03-29",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-night-shift-2025/",
       "slug": "the-night-shift-2025"
@@ -186,7 +186,7 @@
       "title": "I, Tonya",
       "release_year": 2017,
       "watch_date": "2026-03-16",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/i-tonya/",
       "slug": "i-tonya"
@@ -204,7 +204,7 @@
       "title": "Erin Brockovich",
       "release_year": 2000,
       "watch_date": "2026-02-27",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/erin-brockovich/",
       "slug": "erin-brockovich"
@@ -222,7 +222,7 @@
       "title": "The Wild Robot",
       "release_year": 2024,
       "watch_date": "2026-02-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-wild-robot/",
       "slug": "the-wild-robot"
@@ -249,7 +249,7 @@
       "title": "The Holiday",
       "release_year": 2006,
       "watch_date": "2026-01-25",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-holiday/",
       "slug": "the-holiday"
@@ -258,7 +258,7 @@
       "title": "Death and the Winemaker",
       "release_year": 2021,
       "watch_date": "2026-01-21",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/death-and-the-winemaker/",
       "slug": "death-and-the-winemaker"
@@ -267,7 +267,7 @@
       "title": "My Grandfather's People",
       "release_year": 2011,
       "watch_date": "2026-01-18",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/my-grandfathers-people/",
       "slug": "my-grandfathers-people"
@@ -276,7 +276,7 @@
       "title": "All About Steve",
       "release_year": 2009,
       "watch_date": "2026-01-15",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/all-about-steve/",
       "slug": "all-about-steve"
@@ -310,5 +310,6 @@
     "diary_entries": 24
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:53:08Z"
+  "generated_at": "2026-12-04T11:53:08Z",
+  "needs_rescrape": true
 }

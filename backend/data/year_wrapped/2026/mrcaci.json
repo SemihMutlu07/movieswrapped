@@ -32,8 +32,8 @@
     "unique_films": 124,
     "rewatch_known": true,
     "rewatch_count": 12,
-    "rated_count": 125,
-    "average_rating": 3.8,
+    "rated_count": 123,
+    "average_rating": 3.87,
     "busiest_month": "2026-01",
     "first_watch": "2026-01-01",
     "last_watch": "2026-11-12",
@@ -108,7 +108,7 @@
       "title": "Possibly in Michigan",
       "release_year": 1983,
       "watch_date": "2026-11-07",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/possibly-in-michigan/",
       "slug": "possibly-in-michigan"
@@ -1071,7 +1071,7 @@
       "title": "The Boxing Cats (Prof. Welton's)",
       "release_year": 1894,
       "watch_date": "2026-01-23",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-boxing-cats-prof-weltons/",
       "slug": "the-boxing-cats-prof-weltons"
@@ -1253,5 +1253,6 @@
     "diary_entries": 125
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:52:08Z"
+  "generated_at": "2026-12-04T11:52:08Z",
+  "needs_rescrape": true
 }
