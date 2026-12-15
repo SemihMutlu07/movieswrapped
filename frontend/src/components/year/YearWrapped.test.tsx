@@ -68,6 +68,27 @@ describe('YearWrapped', () => {
     expect(JSON.stringify(analyticsMocks.trackEvent.mock.calls)).not.toMatch(/semihmutsuz|Heat/);
   });
 
+  it('exposes a being-prepared state without an empty-diary upload prompt', async () => {
+    fetchYearWrapped.mockResolvedValue({
+      ok: true,
+      state: 'being_prepared',
+      source: 'pending',
+      username: 'quiet',
+      year: 2026,
+      stats: { entry_count: 0, top_rated: [] },
+      entries: [],
+    });
+    render(
+      <I18nProvider locale="en">
+        <YearWrapped initialUsername="quiet" />
+      </I18nProvider>,
+    );
+    expect(await screen.findByText(/your 2026 wrap is being prepared/i)).toBeInTheDocument();
+    expect(screen.getByRole('main')).toHaveAttribute('data-year-state', 'being_prepared');
+    expect(screen.queryByText(/no 2026 diary entries/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /upload a zip instead/i })).not.toBeInTheDocument();
+  });
+
   it('does not show a zero or missing rating as stars', async () => {
     fetchYearWrapped.mockResolvedValue({
       ok: true,
@@ -253,8 +274,8 @@ describe('YearWrapped', () => {
         <YearWrapped initialUsername="nobody" />
       </I18nProvider>,
     );
-    expect(await screen.findByRole('note')).toHaveTextContent(/bu günlüğü açamadık/i);
-    expect(screen.getByRole('link', { name: /upload a zip instead/i })).toHaveAttribute('href', '/upload');
+    expect(await screen.findByRole('note')).toHaveTextContent(/your 2026 wrap is being prepared/i);
+    expect(screen.queryByRole('link', { name: /upload a zip instead/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 
