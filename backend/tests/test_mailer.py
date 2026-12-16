@@ -244,3 +244,19 @@ def test_share_image_shows_only_when_hosted():
     assert "@berdan4real ve @semihmutsuz hesaplarını etiketle" in tr["html"]
     empty = mailer.build_wrap("someone", "en", {"stats": {"entry_count": 0}, "share_image_url": img})
     assert "<img" not in empty["html"]  # no card for an empty year
+
+
+def test_wrap_email_shows_months_and_days_from_the_diary():
+    days = ["2026-01-03", "2026-03-14", "2026-03-14", "2026-03-14", "2026-05-01", "2025-12-31", "", None]
+    wrap = {**WRAP, "year": 2026, "entries": [{"watch_date": d} for d in days]}
+    en = mailer.build_wrap("someone", "en", wrap)
+    assert "MONTH BY MONTH" in en["html"]
+    assert "You watched something on 3 days. Your biggest was Mar 14, with 3 films logged." in en["text"]
+    assert "14 Mart: 3 film" in mailer.build_wrap("someone", "tr", wrap)["html"]
+    # No diary rows saved: no chart and no day line.
+    assert "MONTH BY MONTH" not in mailer.build_wrap("someone", "en", WRAP)["html"]
+
+
+def test_turkish_headings_keep_their_dotted_i():
+    assert mailer._upper("2026 özetin hazır", "tr") == "2026 ÖZETİN HAZIR"
+    assert mailer._upper("This is it", "en") == "THIS IS IT"
