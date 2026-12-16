@@ -5,7 +5,8 @@ import { Check, Copy, X } from 'lucide-react';
 
 import IsolatedModal from '@/components/IsolatedModal';
 import { getPlatformInfo } from '@/components/share/modal/platform';
-import { useI18n } from '@/i18n/I18nProvider';
+import { JOIN_PATHS } from '@/i18n/joinCatalogs';
+import { useJoinI18n } from '@/i18n/JoinI18n';
 import { trackEvent } from '@/lib/analytics';
 
 // Every way out of the dialog gets its own `from` tag, so the waitlist's
@@ -17,8 +18,8 @@ const SOURCE: Record<Channel, string> = {
   instagram: 'share-ig',
   tiktok: 'share-tt',
 };
-export function inviteUrl(origin: string, channel: Channel): string {
-  return `${origin}/join?from=${SOURCE[channel]}`;
+export function inviteUrl(origin: string, channel: Channel, path = JOIN_PATHS.en): string {
+  return `${origin}${path}?from=${SOURCE[channel]}`;
 }
 
 // Outline brand glyphs in the same stroke style as lucide (paths from Tabler Icons, MIT).
@@ -51,7 +52,9 @@ const TikTokIcon = () => (
 type Props = { open: boolean; onClose: () => void };
 
 export default function InviteModal({ open, onClose }: Props) {
-  const { t } = useI18n();
+  const { t, locale } = useJoinI18n();
+  // Friends land on the page in the language of the person who invited them.
+  const path = JOIN_PATHS[locale];
   const inputRef = useRef<HTMLInputElement>(null);
   const [origin, setOrigin] = useState('');
   const [copied, setCopied] = useState(false);
@@ -79,9 +82,9 @@ export default function InviteModal({ open, onClose }: Props) {
   }, [copied]);
 
   const text = t('join.share.text');
-  const linkUrl = inviteUrl(origin, 'link');
+  const linkUrl = inviteUrl(origin, 'link', path);
   // The field shows the clean address; Copy still copies the tagged link.
-  const shown = `${origin.replace(/^https?:\/\//, '')}/join`;
+  const shown = `${origin.replace(/^https?:\/\//, '')}${path}`;
 
   function done(channel: Channel) {
     trackEvent('share_link_succeeded', { surface: 'waitlist', method: channel === 'link' ? 'clipboard' : channel });
@@ -104,7 +107,7 @@ export default function InviteModal({ open, onClose }: Props) {
   // Instagram and TikTok have no web link that pre-fills a message, so the
   // tap copies their tagged link and then opens the app (universal link).
   function copyForApp(channel: Channel) {
-    void navigator.clipboard?.writeText(inviteUrl(origin, channel)).catch(() => undefined);
+    void navigator.clipboard?.writeText(inviteUrl(origin, channel, path)).catch(() => undefined);
     setPasteHint(true);
     done(channel);
   }
@@ -113,7 +116,7 @@ export default function InviteModal({ open, onClose }: Props) {
     {
       channel: 'whatsapp',
       label: 'WhatsApp',
-      href: `https://wa.me/?text=${encodeURIComponent(`${text} ${inviteUrl(origin, 'whatsapp')}`)}`,
+      href: `https://wa.me/?text=${encodeURIComponent(`${text} ${inviteUrl(origin, 'whatsapp', path)}`)}`,
       icon: <WhatsAppIcon />,
     },
     { channel: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/direct/inbox/', icon: <InstagramIcon />, copyFirst: true },
@@ -147,21 +150,21 @@ export default function InviteModal({ open, onClose }: Props) {
 
         <div className="flex flex-col gap-2">
           <label htmlFor="invite-link" className="sr-only">{t('join.invite.linkLabel')}</label>
-          <div className="flex items-stretch gap-2">
+          <div className="flex flex-col gap-2 min-[440px]:flex-row">
             <input
               ref={inputRef}
               id="invite-link"
               readOnly
               value={shown}
               onFocus={(event) => event.currentTarget.select()}
-              className="mwj-field min-w-0 flex-1" style={{ fontSize: 15, padding: '0 18px', minHeight: 52 }}
+              className="mwj-field min-w-0 min-[440px]:flex-1" style={{ fontSize: 16, padding: '0 18px', minHeight: 52 }}
             />
             <button
               type="button"
               onClick={() => void copyLink()}
               aria-live="polite"
-              className="mwj-button flex shrink-0 items-center gap-2"
-              style={{ width: 'auto', minHeight: 52, padding: '0 20px', fontSize: 16, ...(copied ? { background: '#fff' } : null) }}
+              className="mwj-button flex shrink-0 items-center justify-center gap-2 min-[440px]:w-auto!"
+              style={{ minHeight: 52, padding: '0 20px', fontSize: 16, ...(copied ? { background: '#fff' } : null) }}
             >
               {copied ? <Check aria-hidden="true" className="h-4 w-4" /> : <Copy aria-hidden="true" className="h-4 w-4" />}
               {copied ? t('join.invite.copied') : t('join.invite.copy')}

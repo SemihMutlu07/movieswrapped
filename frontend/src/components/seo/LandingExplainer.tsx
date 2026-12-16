@@ -8,13 +8,7 @@ import {
   type LandingLocale,
 } from '@/lib/landings';
 
-export default function LandingExplainer({
-  locale,
-  showPoster,
-}: {
-  locale: LandingLocale;
-  showPoster: boolean;
-}) {
+export default function LandingExplainer({ locale }: { locale: LandingLocale }) {
   const copy = getLanding(locale);
   const cjk =
     locale === 'zh-TW'
@@ -24,7 +18,7 @@ export default function LandingExplainer({
   return (
     <div
       style={cjk}
-      className={`mwj px-5 pb-24 ${showPoster ? 'overflow-clip pt-20' : 'pt-16'}`}
+      className="mwj px-5 pb-24 pt-16"
     >
       <nav
         aria-label={copy.languagesLabel}
@@ -48,28 +42,7 @@ export default function LandingExplainer({
       </nav>
 
       <article className="mx-auto flex w-full max-w-2xl flex-col gap-12">
-        {showPoster ? (
-          <header className="mwj-hero">
-            <i aria-hidden="true" className="mwj-sunset" />
-            <p className="font-bold">{copy.kicker}</p>
-            <h1 className="mwj-display mwj-tilt mt-8 text-[clamp(40px,11vw,76px)]">{copy.h1}</h1>
-            <p className="mwj-lime mt-8 text-2xl font-extrabold">{copy.tagline}</p>
-          </header>
-        ) : null}
-
         <p className="text-lg leading-relaxed font-medium">{copy.lede}</p>
-
-        {showPoster ? (
-          <div className="flex flex-col gap-3">
-            <Link
-              href={copy.ctaHref}
-              className="mwj-button flex items-center justify-center text-center"
-            >
-              {copy.cta}
-            </Link>
-            {copy.formNote ? <p className="text-[15px] leading-6 text-[#cfc8da]">{copy.formNote}</p> : null}
-          </div>
-        ) : null}
 
         {copy.sections.map((section) => (
           <section key={section.heading}>

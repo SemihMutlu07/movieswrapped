@@ -22,6 +22,7 @@ from typing import Any, Optional
 import httpx
 
 from app.config import settings
+from app.services import mailer_copy
 
 log = logging.getLogger(__name__)
 
@@ -165,8 +166,22 @@ _COPY = {
 }
 
 
+_COPY |= mailer_copy.COPY
+_MONTHS |= mailer_copy.MONTHS
+_AND |= mailer_copy.AND
+
+# Signup page per language, for the invite link.
+_JOIN_PATHS = {"en": "/join"}
+
+
 def _lang(locale: str) -> str:
-    return locale if locale in _COPY else "en"
+    code = (locale or "").strip().lower()
+    return code if code in _COPY else "en"
+
+
+def _site_lang(lang: str) -> str:
+    """The site itself (privacy, year wrap) only speaks English and Turkish."""
+    return lang if lang in ("en", "tr") else "en"
 
 
 def _upper(text: str, lang: str) -> str:
@@ -287,13 +302,13 @@ def _footer_text(c: dict[str, str], footer: str, leave: Optional[str], lang: str
     parts = [c["follow"] + ":\n" + "\n".join(f"{name}: {url}" for name, url in FOLLOW), f"{footer} {c['fan']}"]
     if leave:
         parts.append(f"{c['leave']}: {leave}")
-    parts.append(f"{c['privacy']}: {SITE}/privacy?lang={lang}")
+    parts.append(f"{c['privacy']}: {SITE}/privacy?lang={_site_lang(lang)}")
     return "\n\n".join(parts)
 
 
 def _shell(lang: str, preheader: str, inner: str, footer_text: str, leave: Optional[str] = None) -> str:
     c = _COPY[lang]
-    privacy_url = f"{SITE}/privacy?lang={lang}"
+    privacy_url = f"{SITE}/privacy?lang={_site_lang(lang)}"
     leave_html = (
         f'<a href="{_e(leave)}" style="color:{LILAC};text-decoration:underline">{_e(c["leave"])}</a> &nbsp;·&nbsp; '
         if leave
@@ -303,7 +318,7 @@ def _shell(lang: str, preheader: str, inner: str, footer_text: str, leave: Optio
     pad = "&#847;&zwnj;&nbsp;" * 60
     return (
         "<!DOCTYPE html>"
-        f'<html lang="{lang}"><head><meta charset="utf-8">'
+        f'<html lang="{mailer_copy.HTML_LANG.get(lang, lang)}"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
         '<meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark">'
         '<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,600;0,700;0,800;1,900&amp;display=swap" rel="stylesheet">'
@@ -312,7 +327,7 @@ def _shell(lang: str, preheader: str, inner: str, footer_text: str, leave: Optio
         f'<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:{INK}">{_e(preheader)}{pad}</div>'
         f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{INK}" style="background:{INK}">'
         '<tr><td align="center" style="padding:16px 16px 36px">'
-        f'<table role="presentation" lang="{lang}" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px">'
+        f'<table role="presentation" lang="{mailer_copy.HTML_LANG.get(lang, lang)}" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px">'
         f"{inner}"
         f'<tr><td style="padding:28px 4px 0;border-top:1px solid {LINE}">'
         f'<p style="margin:0 0 10px;{SANS};font-size:18px;font-weight:800;letter-spacing:-0.02em;color:#ffffff">movieswrapped</p>'
@@ -343,7 +358,7 @@ def _hero(kicker: str, heading: str, username: str, lang: str, colors: str = SUN
 
 def _fmt_number(value: float, lang: str) -> str:
     text = f"{value:.1f}"
-    return text.replace(".", ",") if lang == "tr" else text
+    return text if lang in ("en", "zh-tw") else text.replace(".", ",")
 
 
 def _fmt_day(iso: Optional[str], lang: str) -> Optional[str]:
@@ -354,6 +369,8 @@ def _fmt_day(iso: Optional[str], lang: str) -> Optional[str]:
         name = _MONTHS[lang][month - 1]
     except (ValueError, IndexError):
         return None
+    if lang in mailer_copy.DAY_FORMAT:
+        return mailer_copy.DAY_FORMAT[lang].format(day=day, month=name)
     return f"{day} {name}" if lang == "tr" else f"{name[:3]} {day}"
 
 
@@ -411,7 +428,7 @@ def _month_chart(months: list[int], lang: str) -> str:
         cells.append(
             f'<td width="8.33%" valign="bottom" align="center" style="padding:0 3px">'
             f'<p style="margin:0 0 5px;{SANS};font-size:12px;line-height:1;font-weight:700;color:{tone}">{n or "&nbsp;"}</p>{bar}'
-            f'<p style="margin:7px 0 0;{SANS};font-size:12px;line-height:1;color:{MUTED}">{_MONTHS[lang][i][0]}</p></td>'
+            f'<p style="margin:7px 0 0;{SANS};font-size:12px;line-height:1;color:{MUTED}">{i + 1 if lang == "zh-tw" else _MONTHS[lang][i][0].upper()}</p></td>'
         )
     return (
         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed">'
@@ -439,7 +456,7 @@ def build_confirmation(
     lang = _lang(locale)
     c = _COPY[lang]
     user = _e(username)
-    invite_url = f"{SITE}/join?from=email&lang={lang}"
+    invite_url = f"{SITE}{_JOIN_PATHS.get(lang, '/' + lang)}?from=email"
     count_text = f"{film_count}+" if film_count and capped else str(film_count or "")
 
     lines = [c["body"].format(username=username)]
@@ -495,7 +512,7 @@ def build_confirmation(
 
 
 def wrap_url(username: str, locale: str) -> str:
-    return f"{SITE}/year?u={username}&lang={_lang(locale)}"
+    return f"{SITE}/year?u={username}&lang={_site_lang(_lang(locale))}"
 
 
 def share_image_url(wrap: dict[str, Any]) -> Optional[str]:
@@ -683,6 +700,9 @@ _LEAVE_COPY = {
 }
 
 
+_LEAVE_COPY |= mailer_copy.LEAVE_COPY
+
+
 def build_leave_page(locale: str, state: str, username: str = "", action: str = "") -> str:
     """Small web page for /api/waitlist/leave. state: 'ask' (with a POST form), 'done' or 'bad'."""
     lang = _lang(locale)
@@ -704,7 +724,7 @@ def build_leave_page(locale: str, state: str, username: str = "", action: str = 
         body = _paragraph(_e(c["bad"]), BODY, 17)
     return (
         "<!DOCTYPE html>"
-        f'<html lang="{lang}"><head><meta charset="utf-8">'
+        f'<html lang="{mailer_copy.HTML_LANG.get(lang, lang)}"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
         '<meta name="robots" content="noindex">'
         f"<title>{_e(heading)} · MoviesWrapped</title>"

@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen, waitFor, within } from '@testing-librar
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { I18nProvider } from '@/i18n/I18nProvider';
+import { JoinLocaleProvider } from '@/i18n/JoinI18n';
 import { DROP_AT, timeToDrop } from './DropCountdown';
 import WaitlistSignup from './WaitlistSignup';
 
@@ -316,5 +317,31 @@ describe('WaitlistSignup', () => {
       country: 'TW',
       heard_from: 'other',
     }));
+  });
+
+  it('signs up in Spanish and invites friends to the Spanish page', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText } });
+    fetchYearTeaser.mockResolvedValue({ ok: true, username: 'someone', year: 2026, film_count: 3, capped: false, source: 'rss' });
+    joinWaitlist.mockResolvedValue({ ok: true, on_list: true, already_joined: false, position: 143, username: 'someone', film_count: 3, capped: false });
+    render(
+      <I18nProvider locale="en">
+        <JoinLocaleProvider locale="es">
+          <WaitlistSignup />
+        </JoinLocaleProvider>
+      </I18nProvider>,
+    );
+    fireEvent.change(screen.getByLabelText(/usuario de letterboxd/i), { target: { value: 'someone' } });
+    fireEvent.click(screen.getByRole('button', { name: /buscar mi diario/i }));
+    fireEvent.change(await screen.findByLabelText(/^correo$/i), { target: { value: 'fan@example.com' } });
+    fireEvent.click(screen.getByRole('checkbox'));
+    fireEvent.click(screen.getByRole('button', { name: /guardar mi lugar/i }));
+    expect(await screen.findByText('N.º 143')).toBeInTheDocument();
+    expect(joinWaitlist).toHaveBeenCalledWith(expect.objectContaining({ locale: 'es' }));
+
+    fireEvent.click(screen.getByRole('button', { name: /invitar a alguien/i }));
+    const dialog = await screen.findByRole('dialog');
+    fireEvent.click(within(dialog).getByRole('button', { name: /^copiar$/i }));
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith(`${window.location.origin}/es?from=share-link`));
   });
 });

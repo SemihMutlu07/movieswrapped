@@ -14,7 +14,7 @@
   --soft: #cfc8da;
   background: var(--ink);
   color: #fff;
-  font-family: "Figtree MW", "Helvetica Neue", Arial, sans-serif;
+  font-family: "Figtree MW", "Helvetica Neue", Arial, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
 }
 
 .mwj-display {
@@ -24,8 +24,11 @@
   letter-spacing: -0.035em;
   line-height: 0.92;
 }
-/* Room for the dots and cedillas on Turkish capitals. */
-.mwj-display:lang(tr) { line-height: 1.06; }
+/* Room for the dots and cedillas on capitals. */
+.mwj-display:lang(tr),
+.mwj-display:lang(es),
+.mwj-display:lang(pt),
+.mwj-display:lang(zh) { line-height: 1.06; }
 .mwj-tilt { transform: rotate(-5deg); transform-origin: 0 50%; }
 .mwj-lime { color: var(--lime); }
 

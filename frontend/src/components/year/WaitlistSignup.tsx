@@ -2,8 +2,8 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 
-import { useI18n } from '@/i18n/I18nProvider';
-import type { MessageKey } from '@/i18n/catalogs';
+import type { JoinKey } from '@/i18n/joinCatalogs';
+import { useJoinI18n } from '@/i18n/JoinI18n';
 import { trackEvent } from '@/lib/analytics';
 import { fetchYearTeaser, joinWaitlist, type WaitlistJoin, type YearTeaser } from '@/lib/api';
 import {
@@ -17,7 +17,7 @@ import FitUsername from './FitUsername';
 import InviteModal from './InviteModal';
 
 const USERNAME_RE = /^[a-z0-9_]{1,30}$/;
-const HEARD_OPTIONS: { value: string; label: MessageKey }[] = [
+const HEARD_OPTIONS: { value: string; label: JoinKey }[] = [
   { value: 'google', label: 'join.heard.google' },
   { value: 'chatgpt', label: 'join.heard.chatgpt' },
   { value: 'x', label: 'join.heard.x' },
@@ -68,7 +68,7 @@ function currentAttribution(): SignupAttribution {
 }
 
 export default function WaitlistSignup() {
-  const { t, locale, ready } = useI18n();
+  const { t, locale, ready } = useJoinI18n();
   const viewTracked = useRef(false);
   const [step, setStep] = useState<Step>('username');
   const [draft, setDraft] = useState('');

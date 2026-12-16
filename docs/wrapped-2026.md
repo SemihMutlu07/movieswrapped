@@ -16,7 +16,7 @@ Green has the 2026 look, blue is the demo, orange still has the old look.
 ```mermaid
 flowchart LR
   home["/ home"] --> join["/join and /tr"]
-  langs["/es /zh-tw /id /pt-br"] --> join
+  langs["/es /zh-tw /id /pt-br"] --> name
   join --> name["Username step<br/>countdown + ticket"]
   name --> mail["Email step<br/>film count"]
   mail --> done["Ticket<br/>place in line"]
@@ -69,6 +69,21 @@ flowchart LR
 </table>
 
 To retake every picture, build the site and run `python tools/wrapped-2026/screenshots.py`.
+
+## Closed until the drop
+
+`netlify.toml` sends `/year`, `/u/...`, `/story`, `/lab` and `/dev` to `/join` until December 31, so nobody finds the wraps early. That also closes the overview page on the live site; open it with `npm run dev:frontend`. The wrap emails link to `/year`, so **delete the block between `BEGIN pre-drop redirects` and `END pre-drop redirects` and deploy before any wrap email goes out**, the December 30 test included.
+
+## Languages
+
+| | English, Turkish | Spanish, Portuguese, Indonesian, Chinese |
+| --- | --- | --- |
+| Join form, ticket, countdown, invite | `frontend/src/i18n/catalogs.ts` | `frontend/src/i18n/joinCatalogs.ts` |
+| Text under the form | `frontend/src/lib/landings.ts` | same file |
+| Emails and unsubscribe pages | `backend/app/services/mailer.py` | `backend/app/services/mailer_copy.py` |
+| Privacy page, year wrap, results | yes | not yet, opens in English |
+
+Tests fail if a language is missing a line. The four newer translations still need a read by a native speaker.
 
 ## Wrapped demo
 

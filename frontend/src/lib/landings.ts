@@ -61,10 +61,6 @@ export function landingFromSlug(slug: string): LandingLocale | null {
   return null;
 }
 
-export function showsWaitlistForm(locale: LandingLocale): boolean {
-  return locale === 'en' || locale === 'tr';
-}
-
 /** hreflang map relative to metadataBase. x-default is English. */
 export function landingLanguages(): Record<string, string> {
   const languages: Record<string, string> = {};
@@ -91,10 +87,6 @@ export type LandingCopy = {
   sections: LandingSection[];
   faqLabel: string;
   faqs: LandingFaq[];
-  cta: string;
-  ctaHref: string;
-  /** Shown when the signup form itself is only in English. */
-  formNote: string | null;
   guidesLabel: string;
   guideLinks: LandingLink[];
   languagesLabel: string;
@@ -103,11 +95,11 @@ export type LandingCopy = {
   alternateName: string[];
 };
 
-const JOIN = `${SITE_URL}/join`;
 const UPLOAD = `${SITE_URL}/upload`;
 const YIR = 'https://letterboxd.com/yir/';
 
 function english(): LandingCopy {
+  const JOIN = `${SITE_URL}${LANDING_PATHS.en}`;
   return {
     metaTitle: 'Letterboxd Wrapped 2026 — where it is and when',
     description:
@@ -169,9 +161,6 @@ function english(): LandingCopy {
         answer: `Open ${JOIN}, enter your Letterboxd username and your email, and join the list. The 2026 wrap arrives by email on 31 December. It is free.`,
       },
     ],
-    cta: 'Join the list',
-    ctaHref: '/join',
-    formNote: null,
     guidesLabel: 'Guides',
     guideLinks: [
       { href: '/letterboxd-wrapped', label: 'Letterboxd Wrapped, explained' },
@@ -192,6 +181,7 @@ function english(): LandingCopy {
 }
 
 function turkish(): LandingCopy {
+  const JOIN = `${SITE_URL}${LANDING_PATHS.tr}`;
   return {
     metaTitle: 'Letterboxd Wrapped 2026 — nerede ve ne zaman',
     description:
@@ -253,9 +243,6 @@ function turkish(): LandingCopy {
         answer: `${JOIN} adresini aç, Letterboxd kullanıcı adını ve e-postanı yaz, listeye katıl. 2026 özeti 31 Aralık’ta e-postayla gelir. Ücretsizdir.`,
       },
     ],
-    cta: 'Listeye katıl',
-    ctaHref: '/join',
-    formNote: null,
     guidesLabel: 'Rehberler',
     guideLinks: [
       { href: '/letterboxd-wrapped-nedir', label: 'Letterboxd Wrapped açıklaması' },
@@ -271,6 +258,7 @@ function turkish(): LandingCopy {
 }
 
 function traditionalChinese(): LandingCopy {
+  const JOIN = `${SITE_URL}${LANDING_PATHS['zh-TW']}`;
   return {
     metaTitle: 'Letterboxd Wrapped 2026 — 在哪裡、什麼時候',
     description:
@@ -332,9 +320,6 @@ function traditionalChinese(): LandingCopy {
         answer: `打開 ${JOIN}，輸入 Letterboxd 使用者名稱和電子郵件，加入名單。2026 回顧在 12 月 31 日寄到信箱。免費。`,
       },
     ],
-    cta: '加入名單',
-    ctaHref: '/join',
-    formNote: '報名表是英文的。用你的 Letterboxd 使用者名稱就能加入。',
     guidesLabel: '說明（英文）',
     guideLinks: [
       { href: '/letterboxd-wrapped', label: 'Letterboxd Wrapped 說明（英文）' },
@@ -349,6 +334,7 @@ function traditionalChinese(): LandingCopy {
 }
 
 function spanish(): LandingCopy {
+  const JOIN = `${SITE_URL}${LANDING_PATHS.es}`;
   return {
     metaTitle: 'Letterboxd Wrapped 2026 — dónde está y cuándo sale',
     description:
@@ -410,9 +396,6 @@ function spanish(): LandingCopy {
         answer: `Abre ${JOIN}, escribe tu usuario de Letterboxd y tu correo, y entra en la lista. El resumen de 2026 llega por correo el 31 de diciembre. Es gratis.`,
       },
     ],
-    cta: 'Apúntate',
-    ctaHref: '/join',
-    formNote: 'El formulario está en inglés. Entras con tu usuario de Letterboxd.',
     guidesLabel: 'Guías (en inglés)',
     guideLinks: [
       { href: '/letterboxd-wrapped', label: 'Letterboxd Wrapped, explicado (inglés)' },
@@ -428,6 +411,7 @@ function spanish(): LandingCopy {
 }
 
 function indonesian(): LandingCopy {
+  const JOIN = `${SITE_URL}${LANDING_PATHS.id}`;
   return {
     metaTitle: 'Letterboxd Wrapped 2026 — di mana dan kapan',
     description:
@@ -489,9 +473,6 @@ function indonesian(): LandingCopy {
         answer: `Buka ${JOIN}, isi username Letterboxd dan emailmu, lalu masuk daftar. Ringkasan 2026 datang lewat email pada 31 Desember. Gratis.`,
       },
     ],
-    cta: 'Daftar',
-    ctaHref: '/join',
-    formNote: 'Formulirnya dalam bahasa Inggris. Kamu daftar dengan username Letterboxd.',
     guidesLabel: 'Panduan (bahasa Inggris)',
     guideLinks: [
       { href: '/letterboxd-wrapped', label: 'Penjelasan Letterboxd Wrapped (Inggris)' },
@@ -507,6 +488,7 @@ function indonesian(): LandingCopy {
 }
 
 function portugueseBrazil(): LandingCopy {
+  const JOIN = `${SITE_URL}${LANDING_PATHS['pt-BR']}`;
   return {
     metaTitle: 'Letterboxd Wrapped 2026 — onde está e quando sai',
     description:
@@ -568,9 +550,6 @@ function portugueseBrazil(): LandingCopy {
         answer: `Abra ${JOIN}, digite seu usuário do Letterboxd e seu e-mail, e entre na lista. A retrospectiva de 2026 chega por e-mail em 31 de dezembro. É grátis.`,
       },
     ],
-    cta: 'Entrar na lista',
-    ctaHref: '/join',
-    formNote: 'O formulário está em inglês. A entrada é o seu usuário do Letterboxd.',
     guidesLabel: 'Guias (em inglês)',
     guideLinks: [
       { href: '/letterboxd-wrapped', label: 'Letterboxd Wrapped explicado (inglês)' },

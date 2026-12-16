@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from 'react';
 
-import { useI18n } from '@/i18n/I18nProvider';
-import type { MessageKey } from '@/i18n/catalogs';
+import type { JoinKey } from '@/i18n/joinCatalogs';
+import { useJoinI18n } from '@/i18n/JoinI18n';
 
 /** The 2026 drop: one shared moment, midnight in Istanbul (same as the public tracker). */
 export const DROP_AT = Date.parse('2026-12-31T00:00:00+03:00');
@@ -25,7 +25,7 @@ export function timeToDrop(now: number): TimeLeft | 'out' | null {
   };
 }
 
-const UNITS: { key: keyof TimeLeft; one: MessageKey; many: MessageKey }[] = [
+const UNITS: { key: keyof TimeLeft; one: JoinKey; many: JoinKey }[] = [
   { key: 'days', one: 'join.countdown.day', many: 'join.countdown.days' },
   { key: 'hours', one: 'join.countdown.hour', many: 'join.countdown.hours' },
   { key: 'minutes', one: 'join.countdown.minute', many: 'join.countdown.minutes' },
@@ -33,7 +33,7 @@ const UNITS: { key: keyof TimeLeft; one: MessageKey; many: MessageKey }[] = [
 ];
 
 export default function DropCountdown({ className = '' }: { className?: string }) {
-  const { t } = useI18n();
+  const { t } = useJoinI18n();
   // Starts empty: the page is a static export, so a build-time clock would be wrong.
   const [now, setNow] = useState<number | null>(null);
 

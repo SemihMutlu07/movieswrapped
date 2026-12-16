@@ -5,7 +5,7 @@ export default function JoinPage() {
   return (
     <>
       <WaitlistSignup />
-      <LandingExplainer locale="en" showPoster={false} />
+      <LandingExplainer locale="en" />
     </>
   );
 }
