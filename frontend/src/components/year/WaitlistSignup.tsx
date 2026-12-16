@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 
 import { useI18n } from '@/i18n/I18nProvider';
 import type { MessageKey } from '@/i18n/catalogs';
@@ -12,6 +12,7 @@ import {
   waitlistJoinFields,
   type SignupAttribution,
 } from '@/lib/signupAttribution';
+import DropCountdown from './DropCountdown';
 import FitUsername from './FitUsername';
 import InviteModal from './InviteModal';
 
@@ -29,45 +30,27 @@ const HEARD_OPTIONS: { value: string; label: MessageKey }[] = [
 
 type Step = 'username' | 'email' | 'done';
 
-// Same look as the waitlist emails: Anton poster type, orange film strip,
-// green ticket with confetti.
-const DISPLAY = { fontFamily: 'var(--font-anton), Impact, "Arial Narrow Bold", sans-serif' };
-const CONFETTI = ['#ff8000', '#40bcf4', '#ffffff', '#00c030', '#ff5a8a'];
-
-function FilmStrip() {
+/** Lilac paper ticket that leans toward the pointer. */
+function Ticket({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  function lean(event: React.PointerEvent<HTMLDivElement>) {
+    const box = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - box.left) / box.width - 0.5;
+    const y = (event.clientY - box.top) / box.height - 0.5;
+    ref.current?.style.setProperty('--ry', `${x * 18}deg`);
+    ref.current?.style.setProperty('--rx', `${-y * 14}deg`);
+    ref.current?.style.setProperty('--gx', `${x * 70}`);
+  }
+  function rest() {
+    for (const name of ['--ry', '--rx', '--gx']) ref.current?.style.removeProperty(name);
+  }
   return (
-    <div aria-hidden="true" className="flex justify-between bg-[#050607] px-2 py-[7px]">
-      {Array.from({ length: 15 }, (_, i) => (
-        <span key={i} className="h-[11px] w-[18px] rounded-[2px] bg-[#e9e2d0]" />
-      ))}
+    <div className="mwj-ticket-wrap mwj-in" style={{ '--i': 2 } as React.CSSProperties} onPointerMove={lean} onPointerLeave={rest} onPointerCancel={rest}>
+      <div ref={ref} className="mwj-ticket">{children}</div>
     </div>
   );
 }
 
-function Confetti({ seed }: { seed: number }) {
-  return (
-    <div aria-hidden="true" className="flex justify-between px-1 py-2.5">
-      {Array.from({ length: 16 }, (_, i) => {
-        const n = (i * 7 + seed) % 5;
-        const size = 6 + ((i * 5 + seed) % 3) * 3;
-        return (
-          <span
-            key={i}
-            className="block motion-safe:animate-[confetti-pop_.5s_ease-out_both]"
-            style={{
-              width: size,
-              height: size,
-              marginTop: (i + seed) % 2 ? 0 : 8,
-              borderRadius: n % 2 ? '50%' : 2,
-              background: CONFETTI[n],
-              animationDelay: `${(i % 8) * 40}ms`,
-            }}
-          />
-        );
-      })}
-    </div>
-  );
-}
 type Failure = { code: string; message: string } | null;
 
 function cleanUsername(value: string): string {
@@ -99,6 +82,9 @@ export default function WaitlistSignup() {
   const [inviteOpen, setInviteOpen] = useState(false);
   const [heardFrom, setHeardFrom] = useState('');
   const [heardDetail, setHeardDetail] = useState('');
+  const stageRef = useRef<HTMLElement>(null);
+  const countRef = useRef<HTMLDivElement>(null);
+  const [orbSpot, setOrbSpot] = useState<string | null>(null);
 
   useEffect(() => {
     // Once, after the visitor's language is known (it is part of the event).
@@ -106,6 +92,37 @@ export default function WaitlistSignup() {
     viewTracked.current = true;
     trackEvent('waitlist_viewed', { locale, ...attributionEventProps(currentAttribution()) });
   }, [locale, ready]);
+
+  // The violet sphere flies to wherever the film count landed in the layout.
+  useLayoutEffect(() => {
+    const target = countRef.current;
+    const stage = stageRef.current;
+    if (step !== 'email' || !target || !stage) {
+      setOrbSpot(null);
+      return;
+    }
+    const place = () => {
+      const to = target.getBoundingClientRect();
+      const from = stage.getBoundingClientRect();
+      setOrbSpot(`translate(${to.left - from.left}px, ${to.top - from.top}px) scale(${to.width / 560})`);
+    };
+    place();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(place);
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, [step, teaser]);
+
+  // A new step starts at its top, not where the last button was.
+  useEffect(() => {
+    if (step !== 'username' && window.scrollY > 0) window.scrollTo?.({ top: 0 });
+  }, [step]);
+
+  function drift(event: React.PointerEvent<HTMLElement>) {
+    if (event.pointerType !== 'mouse') return;
+    event.currentTarget.style.setProperty('--mx', (event.clientX / window.innerWidth - 0.5).toFixed(3));
+    event.currentTarget.style.setProperty('--my', (event.clientY / window.innerHeight - 0.5).toFixed(3));
+  }
 
   async function checkUsername(event: React.FormEvent) {
     event.preventDefault();
@@ -190,110 +207,131 @@ export default function WaitlistSignup() {
     ? t('join.teaser.none')
     : t('join.teaser.unknown');
 
-  const inputClass =
-    'min-h-14 w-full rounded-md border border-[#2c3440] bg-[#202830] px-4 text-lg text-white placeholder:text-white/30 focus:border-[#40bcf4] focus:outline-none';
-  const bigButton = (color: 'green' | 'orange') =>
-    `min-h-14 w-full rounded-md px-6 text-2xl uppercase tracking-wide transition active:translate-y-px disabled:opacity-60 ${
-      color === 'green' ? 'bg-[#00c030] text-white hover:bg-[#00d636]' : 'bg-[#ff8000] text-[#14181c] hover:bg-[#ff9020]'
-    }`;
+  const typedName = cleanUsername(draft);
+  const ticketName = USERNAME_RE.test(typedName) ? typedName : t('join.ticket.you');
+  // Keeps the lime year on its own line without splitting the heading's text for screen readers.
+  const [titleName, titleRest] = t('join.title').split(' 2026');
+
+  const alert = failure && (
+    <p id="join-error" role="alert" className="mwj-alert">
+      {failure.message}
+    </p>
+  );
 
   return (
-    <main className="min-h-screen bg-[#14181c] px-4 pb-10 pt-20 text-white sm:px-6 sm:py-16">
-      <style>{'@keyframes confetti-pop{from{opacity:0;transform:translateY(-10px) scale(.4)}to{opacity:1;transform:none}}'}</style>
-      <div className="mx-auto flex w-full max-w-xl flex-col gap-7">
-        {step !== 'done' && (
-          <header className="overflow-hidden rounded-lg">
-            <FilmStrip />
-            <div className="bg-[linear-gradient(135deg,#ff8000_0%,#ff5a1f_100%)] px-6 pb-8 pt-7 sm:px-8">
-              <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#14181c]">{t('join.kicker')}</p>
-              {step === 'email' && (
-                <span className="mt-3 block"><FitUsername username={username} className="text-white" /></span>
-              )}
-              <h1
-                style={DISPLAY}
-                className={`uppercase leading-[0.98] text-[#14181c] ${step === 'email' ? 'mt-2 text-3xl sm:text-4xl' : 'mt-3 text-4xl sm:text-5xl'}`}
+    <main ref={stageRef} lang={locale} data-step={step} onPointerMove={drift} className="mwj mwj-stage">
+      <div aria-hidden="true" className="mwj-orb mwj-orb-a"><i className="mwj-sunset" /></div>
+      <div aria-hidden="true" className="mwj-orb mwj-orb-b" style={orbSpot ? { transform: orbSpot, translate: 'none' } : undefined}>
+        <i className="mwj-neon" style={orbSpot ? { animation: 'none' } : undefined} />
+      </div>
+      <div aria-hidden="true" className="mwj-orb mwj-orb-c"><i className="mwj-ember" /></div>
+
+      {step === 'username' && (
+        <div className="mwj-grid" data-cols="2">
+          <div className="flex flex-col gap-7">
+            <h1 lang="en" className="mwj-display mwj-tilt mwj-h1 mwj-in">
+              {titleName.split(' ').map((word) => <span key={word}>{word} </span>)}
+              <span className="mwj-year mwj-lime">2026{titleRest}</span>
+            </h1>
+            <DropCountdown className="mt-2" />
+            <p className="mwj-lede mwj-in" style={{ '--i': 1 } as React.CSSProperties}>{t('join.subtitle')}</p>
+            <form onSubmit={checkUsername} className="mwj-in flex max-w-[30rem] flex-col gap-3" style={{ '--i': 2 } as React.CSSProperties} noValidate>
+              <label htmlFor="join-username" className="mwj-label">{t('join.username.label')}</label>
+              <div className="relative">
+                <span aria-hidden="true" className="pointer-events-none absolute left-6 top-1/2 -translate-y-1/2 text-lg font-extrabold">@</span>
+                <input
+                  id="join-username"
+                  name="username"
+                  autoComplete="off"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  value={draft}
+                  onChange={(event) => { setDraft(event.target.value); setFailure(null); }}
+                  placeholder="semihmutsuz"
+                  aria-invalid={failure ? true : undefined}
+                  aria-describedby={failure ? 'join-error join-hint' : 'join-hint'}
+                  className="mwj-field"
+                  style={{ paddingLeft: 48 }}
+                />
+              </div>
+              {alert}
+              <button type="submit" disabled={busy} className="mwj-button">
+                {busy ? t('join.username.checking') : t('join.username.submit')}
+              </button>
+              <p id="join-hint" className="text-[15px] font-medium leading-6">{t('join.username.hint')}</p>
+            </form>
+          </div>
+          <Ticket>
+            <div aria-hidden="true">
+              <div className="mwj-ticket-top">
+                <p className="font-bold">{t('join.done.ticket')}</p>
+                <FitUsername username={ticketName} max={64} />
+              </div>
+              <div className="mwj-ticket-foot">
+                <span>{t('join.tagline')}</span>
+                <span className="mwj-display mwj-ticket-n" style={{ fontSize: 24 }}>31.12.2026</span>
+              </div>
+            </div>
+          </Ticket>
+        </div>
+      )}
+
+      {step === 'email' && (
+        <div className="mwj-grid" data-cols="2">
+          <section role="status" className="grid min-[900px]:order-2">
+            {teaserCount !== null ? (
+              <div ref={countRef} className="mwj-count">
+                <p className="mwj-display mwj-lime mwj-count-n mwj-slam">
+                  {teaserCount}
+                  {teaser?.capped ? '+' : ''}
+                </p>
+                <p className="mwj-display mwj-count-l">
+                  {t(teaserCount === 1 && !teaser?.capped ? 'join.teaser.labelOne' : 'join.teaser.label')}
+                </p>
+              </div>
+            ) : (
+              <p className="max-w-md justify-self-center text-2xl font-extrabold leading-snug">{teaserLine}</p>
+            )}
+          </section>
+
+          <form onSubmit={join} className="mwj-in flex w-full max-w-[30rem] flex-col gap-5 justify-self-center" noValidate>
+            <h1 className="sr-only">{t('join.title')}</h1>
+            <div>
+              <FitUsername username={username} max={54} className="mwj-lime" />
+              <button
+                type="button"
+                onClick={() => { setStep('username'); setFailure(null); }}
+                className="mwj-link mt-1 min-h-11 text-[15px]"
               >
-                {t('join.title')}
-              </h1>
-              {step === 'username' ? (
-                <p className="mt-2 text-lg font-semibold text-[#14181c]/80">{t('join.tagline')}</p>
-              ) : null}
+                {t('join.email.back')}
+              </button>
             </div>
-            <FilmStrip />
-          </header>
-        )}
-
-        {step === 'username' && (
-          <form onSubmit={checkUsername} className="flex flex-col gap-3" noValidate>
-            <p className="text-base leading-7 text-[#99aabb]">{t('join.subtitle')}</p>
-            <label htmlFor="join-username" className="mt-2 text-sm font-semibold">{t('join.username.label')}</label>
-            <div className="relative">
-              <span aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-lg text-white/40">@</span>
-              <input
-                id="join-username"
-                name="username"
-                autoComplete="off"
-                autoCapitalize="none"
-                spellCheck={false}
-                value={draft}
-                onChange={(event) => setDraft(event.target.value)}
-                placeholder="semihmutsuz"
-                aria-invalid={failure ? true : undefined}
-                aria-describedby={failure ? 'join-error' : undefined}
-                className={`${inputClass} pl-9`}
-              />
-            </div>
-            <p className="text-sm text-white/50">{t('join.username.hint')}</p>
-            <button type="submit" disabled={busy} style={DISPLAY} className={`mt-2 ${bigButton('green')}`}>
-              {busy ? t('join.username.checking') : t('join.username.submit')}
-            </button>
-          </form>
-        )}
-
-        {step === 'email' && (
-          <form onSubmit={join} className="flex flex-col gap-5" noValidate>
-            <section role="status" className="text-center">
-              {teaserCount !== null ? (
-                <>
-                  <p style={DISPLAY} className="text-[clamp(96px,30vw,150px)] leading-[0.9] text-[#00c030]">
-                    {teaserCount}
-                    {teaser?.capped ? '+' : ''}
-                  </p>
-                  <p style={DISPLAY} className="mt-1 text-xl uppercase tracking-[0.2em] text-white">
-                    {t(teaserCount === 1 && !teaser?.capped ? 'join.teaser.labelOne' : 'join.teaser.label')}
-                  </p>
-                </>
-              ) : (
-                <p className="rounded-md bg-[#202830] p-5 text-lg leading-snug text-white">{teaserLine}</p>
-              )}
-            </section>
-
             <div className="flex flex-col gap-2">
-              <label htmlFor="join-email" className="text-sm font-semibold">{t('join.email.label')}</label>
+              <label htmlFor="join-email" className="mwj-label">{t('join.email.label')}</label>
               <input
                 id="join-email"
                 name="email"
                 type="email"
                 autoComplete="email"
                 value={email}
-                onChange={(event) => setEmail(event.target.value)}
+                onChange={(event) => { setEmail(event.target.value); setFailure(null); }}
                 aria-invalid={failure?.code === 'invalid_email' ? true : undefined}
                 aria-describedby={failure ? 'join-error' : undefined}
-                className={inputClass}
+                className="mwj-field"
               />
             </div>
 
             <div className="flex flex-col gap-2">
-              <label htmlFor="join-heard" className="text-sm font-semibold">
+              <label htmlFor="join-heard" className="mwj-label">
                 {t('join.heard.label')}{' '}
-                <span className="font-normal text-white/50">({t('join.heard.optional')})</span>
+                <span className="font-medium">({t('join.heard.optional')})</span>
               </label>
               <select
                 id="join-heard"
                 name="heard_from"
                 value={heardFrom}
                 onChange={(event) => setHeardFrom(event.target.value)}
-                className={inputClass}
+                className="mwj-field"
               >
                 <option value="">{t('join.heard.optional')}</option>
                 {HEARD_OPTIONS.map((option) => (
@@ -302,7 +340,7 @@ export default function WaitlistSignup() {
               </select>
               {heardFrom === 'other' && (
                 <>
-                  <label htmlFor="join-heard-detail" className="text-sm font-semibold">{t('join.heard.detail')}</label>
+                  <label htmlFor="join-heard-detail" className="mwj-label mt-2">{t('join.heard.detail')}</label>
                   <input
                     id="join-heard-detail"
                     name="heard_from_detail"
@@ -311,88 +349,71 @@ export default function WaitlistSignup() {
                     autoComplete="off"
                     onChange={(event) => setHeardDetail(event.target.value)}
                     placeholder={t('join.heard.detailPlaceholder')}
-                    className={inputClass}
+                    className="mwj-field"
                   />
                 </>
               )}
             </div>
 
-            <label className="flex items-start gap-3 text-sm leading-6 text-[#99aabb]">
+            <label className="flex items-start gap-4 text-[15px] font-medium leading-6">
               <input
                 type="checkbox"
                 name="consent"
                 checked={consent}
                 onChange={(event) => setConsent(event.target.checked)}
-                className="mt-1 h-5 w-5 shrink-0 accent-[#00c030]"
+                className="mwj-check mt-0.5"
               />
               <span>
                 {t('join.consent')}{' '}
-                <a
-                  href="/privacy"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-[#40bcf4] underline underline-offset-4"
-                >
+                <a href="/privacy" target="_blank" rel="noopener noreferrer" className="mwj-link">
                   {t('join.privacyLink')}
                 </a>
               </span>
             </label>
 
-            <button type="submit" disabled={busy} style={DISPLAY} className={bigButton('green')}>
+            {alert}
+            <button type="submit" disabled={busy} className="mwj-button">
               {busy ? t('join.email.saving') : t('join.email.submit')}
             </button>
-            <button
-              type="button"
-              onClick={() => { setStep('username'); setFailure(null); }}
-              className="min-h-11 self-center text-sm font-semibold text-[#99aabb] underline underline-offset-4"
-            >
-              {t('join.email.back')}
-            </button>
           </form>
-        )}
+        </div>
+      )}
 
-        {step === 'done' && joined && (
-          <section role="status" className="flex flex-col">
-            <Confetti seed={1} />
-            <div className="rounded-xl bg-[linear-gradient(135deg,#00d636_0%,#00a82a_100%)] px-6 pb-6 pt-7 sm:px-8">
-              <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#0b2a14]">{t('join.done.ticket')}</p>
-              <h2 style={DISPLAY} className="mt-3 leading-none">
-                <span className="block text-4xl uppercase text-[#0b2a14] sm:text-5xl">
+      {step === 'done' && joined && (
+        <section role="status" className="mx-auto flex w-full max-w-[30rem] flex-col items-center gap-9">
+          <Ticket>
+            <div className="mwj-ticket-top">
+              <p className="font-bold">{t('join.done.ticket')}</p>
+              <h2>
+                <span className="mwj-display block text-[clamp(30px,9vw,44px)]">
                   {joined.already_joined ? t('join.done.alreadyIn') : t('join.done.in')}
                 </span>{' '}
-                <span className="mt-1 block"><FitUsername username={joined.username} className="text-white" /></span>
+                <span className="mt-2 block"><FitUsername username={joined.username} max={64} /></span>
               </h2>
-              <div className="mt-6 flex items-end justify-between gap-3 border-t-2 border-dashed border-[#0b2a14]/45 pt-4">
-                <span className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#0b2a14]">{t('join.done.seat')}</span>
-                {joined.position ? (
-                  <span style={DISPLAY} className="whitespace-nowrap text-4xl leading-none text-[#0b2a14] sm:text-5xl">
-                    {t('join.done.position', { position: joined.position })}
-                  </span>
-                ) : null}
-              </div>
             </div>
-            <Confetti seed={3} />
-            <p style={DISPLAY} className="mt-5 text-center text-2xl uppercase leading-snug tracking-wide text-white">
-              {t('join.done.body')}
-            </p>
-            <button
-              type="button"
-              onClick={() => { setInviteOpen(true); trackEvent('invite_opened', { surface: 'waitlist' }); }}
-              style={DISPLAY}
-              className={`mt-6 ${bigButton('orange')}`}
-            >
-              {t('join.share.button')}
-            </button>
-            <InviteModal open={inviteOpen} onClose={() => setInviteOpen(false)} />
-          </section>
-        )}
-
-        {failure && (
-          <p id="join-error" role="alert" className="rounded-md border border-[#ff8000]/60 bg-[#202830] p-4 text-sm leading-6 text-white/90">
-            {failure.message}
-          </p>
-        )}
-      </div>
+            <div className="mwj-ticket-foot">
+              <span>{t('join.done.seat')}</span>
+              {joined.position ? (
+                <span className="mwj-display mwj-ticket-n mwj-slam">
+                  {t('join.done.position', { position: joined.position })}
+                </span>
+              ) : null}
+            </div>
+          </Ticket>
+          <div className="mwj-in w-full text-center" style={{ '--i': 5 } as React.CSSProperties}>
+            <p className="text-balance text-2xl font-extrabold leading-snug">{t('join.done.body')}</p>
+            <DropCountdown className="mwj-clock-center mx-auto mt-6" />
+          </div>
+          <button
+            type="button"
+            onClick={() => { setInviteOpen(true); trackEvent('invite_opened', { surface: 'waitlist' }); }}
+            className="mwj-button"
+          >
+            {t('join.share.button')}
+          </button>
+          <InviteModal open={inviteOpen} onClose={() => setInviteOpen(false)} />
+        </section>
+      )}
     </main>
   );
 }

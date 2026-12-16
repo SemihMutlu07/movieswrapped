@@ -8,8 +8,6 @@ import { getPlatformInfo } from '@/components/share/modal/platform';
 import { useI18n } from '@/i18n/I18nProvider';
 import { trackEvent } from '@/lib/analytics';
 
-const DISPLAY = { fontFamily: 'var(--font-anton), Impact, "Arial Narrow Bold", sans-serif' };
-
 // Every way out of the dialog gets its own `from` tag, so the waitlist's
 // `source` column shows which channel actually brings friends in.
 type Channel = 'link' | 'whatsapp' | 'instagram' | 'tiktok';
@@ -123,25 +121,25 @@ export default function InviteModal({ open, onClose }: Props) {
   ];
 
   const iconButton =
-    'flex h-12 w-12 items-center justify-center rounded-full border border-[#2c3440] text-white/80 transition hover:border-white/40 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#40bcf4]';
+    'flex h-14 w-14 items-center justify-center rounded-full border-2 border-white/70 text-white transition hover:bg-white hover:text-[#0a080d]';
 
   return (
     <IsolatedModal
       open={open}
       onClose={onClose}
       labelledBy="invite-title"
-      panelClassName="max-w-sm rounded-lg border border-white/10 bg-[#14181c] text-white shadow-2xl"
+      panelClassName="mwj max-w-md rounded-3xl shadow-2xl"
     >
       <div className="flex flex-col gap-6 p-6">
         <div className="flex items-start justify-between gap-4">
-          <h2 id="invite-title" style={DISPLAY} className="text-3xl uppercase leading-none tracking-wide">
+          <h2 id="invite-title" className="mwj-display text-4xl">
             {t('join.invite.title')}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label={t('join.invite.close')}
-            className="-mr-2 -mt-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white/50 transition hover:text-white"
+            className="-mr-2 -mt-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition hover:bg-white/15"
           >
             <X aria-hidden="true" className="h-5 w-5" />
           </button>
@@ -156,22 +154,20 @@ export default function InviteModal({ open, onClose }: Props) {
               readOnly
               value={shown}
               onFocus={(event) => event.currentTarget.select()}
-              className="min-h-12 min-w-0 flex-1 rounded-md border border-[#2c3440] bg-[#202830] px-3 text-sm text-white/80 focus:border-[#40bcf4] focus:outline-none"
+              className="mwj-field min-w-0 flex-1" style={{ fontSize: 15, padding: '0 18px', minHeight: 52 }}
             />
             <button
               type="button"
               onClick={() => void copyLink()}
               aria-live="polite"
-              style={DISPLAY}
-              className={`flex min-h-12 shrink-0 items-center gap-2 rounded-md px-4 text-lg uppercase tracking-wide transition active:translate-y-px ${
-                copied ? 'bg-[#00c030] text-white' : 'bg-[#ff8000] text-[#14181c] hover:bg-[#ff9020]'
-              }`}
+              className="mwj-button flex shrink-0 items-center gap-2"
+              style={{ width: 'auto', minHeight: 52, padding: '0 20px', fontSize: 16, ...(copied ? { background: '#fff' } : null) }}
             >
               {copied ? <Check aria-hidden="true" className="h-4 w-4" /> : <Copy aria-hidden="true" className="h-4 w-4" />}
               {copied ? t('join.invite.copied') : t('join.invite.copy')}
             </button>
           </div>
-          {copyFailed && <p role="status" className="text-xs text-[#ff8000]">{t('join.invite.copyManual')}</p>}
+          {copyFailed && <p role="status" className="text-sm font-semibold text-[#ffb04a]">{t('join.invite.copyManual')}</p>}
         </div>
 
         {isMobile && (
@@ -192,7 +188,7 @@ export default function InviteModal({ open, onClose }: Props) {
                 </a>
               ))}
             </div>
-            {pasteHint && <p role="status" className="text-center text-xs text-white/60">{t('join.invite.pasteHint')}</p>}
+            {pasteHint && <p role="status" className="text-center text-sm font-medium">{t('join.invite.pasteHint')}</p>}
           </div>
         )}
       </div>

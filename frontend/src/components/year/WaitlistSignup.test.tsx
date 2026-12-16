@@ -1,7 +1,8 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { I18nProvider } from '@/i18n/I18nProvider';
+import { DROP_AT, timeToDrop } from './DropCountdown';
 import WaitlistSignup from './WaitlistSignup';
 
 const fetchYearTeaser = vi.hoisted(() => vi.fn());
@@ -89,6 +90,38 @@ describe('WaitlistSignup', () => {
       ...(navigator.language ? { browser_language: navigator.language } : {}),
     });
     expect(JSON.stringify(analyticsMocks.trackEvent.mock.calls)).not.toMatch(/semihmutsuz|fan@example.com/);
+  });
+
+  it('counts down to midnight on December 31 in Istanbul', () => {
+    expect(timeToDrop(Date.parse('2026-12-16T21:46:30+03:00'))).toEqual({ days: 14, hours: 2, minutes: 13, seconds: 30 });
+    expect(timeToDrop(DROP_AT - 1000)).toEqual({ days: 0, hours: 0, minutes: 0, seconds: 1 });
+    expect(timeToDrop(DROP_AT)).toBe('out');
+    expect(timeToDrop(Date.parse('2027-01-01T00:00:00+03:00'))).toBeNull();
+  });
+
+  it('ticks every second on the page', () => {
+    vi.useFakeTimers();
+    try {
+      vi.setSystemTime(DROP_AT - 2 * 86_400_000 - 5000);
+      renderPage();
+      const clock = screen.getByRole('timer', { name: /time until the drop/i });
+      expect(clock).toHaveTextContent(/02 days\s*00 hours\s*00 min\s*05 sec/);
+      act(() => { vi.advanceTimersByTime(1000); });
+      expect(clock).toHaveTextContent(/02 days\s*00 hours\s*00 min\s*04 sec/);
+      act(() => { vi.setSystemTime(DROP_AT); vi.advanceTimersByTime(1000); });
+      expect(screen.getByText('Out today')).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('writes a valid username on the ticket while it is typed', () => {
+    renderPage();
+    expect(screen.getByText('@you')).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText(/letterboxd username/i), { target: { value: '@SemihMutsuz' } });
+    expect(screen.getByText('@semihmutsuz')).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText(/letterboxd username/i), { target: { value: 'not a name!' } });
+    expect(screen.getByText('@you')).toBeInTheDocument();
   });
 
   it('says 50+ when the feed is capped', async () => {
