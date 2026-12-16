@@ -96,6 +96,66 @@
   status = 302
   force = true
 
+# TEMPORARY, until the Dec 31 drop: pages nobody should find early go to /join.
+# The .txt files are what the site's own links load, so those are closed too.
+# DELETE THIS WHOLE BLOCK BEFORE THE WRAP EMAILS GO OUT: they link to /year.
+# BEGIN pre-drop redirects
+[[redirects]]
+  from = "/year"
+  to = "/join"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/year.txt"
+  to = "/join"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/u/*"
+  to = "/join"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/story"
+  to = "/join"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/story.txt"
+  to = "/join"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/lab"
+  to = "/join"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/lab.txt"
+  to = "/join"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/lab/*"
+  to = "/join"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/dev/*"
+  to = "/join"
+  status = 302
+  force = true
+
+# END pre-drop redirects
+
 # Prepared usernames are real files under /u/. Everyone else gets the year page.
 [[redirects]]
   from = "/u/:username"
@@ -109,3 +169,22 @@
   function = "join-country"
   path = "/join"
 
+[[edge_functions]]
+  function = "join-country"
+  path = "/tr"
+
+[[edge_functions]]
+  function = "join-country"
+  path = "/es"
+
+[[edge_functions]]
+  function = "join-country"
+  path = "/zh-tw"
+
+[[edge_functions]]
+  function = "join-country"
+  path = "/id"
+
+[[edge_functions]]
+  function = "join-country"
+  path = "/pt-br"

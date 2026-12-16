@@ -28,7 +28,7 @@ TABLE = "year_requests"
 SHOW_POSITION_FROM = 100
 _USERNAME = re.compile(r"^[a-z0-9_]{1,30}$")
 _EMAIL = re.compile(r"^[^@\s]{1,64}@[^@\s]+\.[^@\s]{2,}$")
-_LOCALES = {"en", "tr"}
+_LOCALES = {"en", "tr", "es", "id", "pt-br", "zh-tw"}
 # Columns from migration 013. Attribution columns (015) are omitted on retry
 # so a signup still saves if that migration has not been applied yet.
 _LEGACY_ROW_KEYS = (

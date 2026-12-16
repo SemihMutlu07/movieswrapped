@@ -244,3 +244,53 @@ def test_share_image_shows_only_when_hosted():
     assert "@berdan4real ve @semihmutsuz hesaplarını etiketle" in tr["html"]
     empty = mailer.build_wrap("someone", "en", {"stats": {"entry_count": 0}, "share_image_url": img})
     assert "<img" not in empty["html"]  # no card for an empty year
+
+
+def test_wrap_email_shows_months_and_days_from_the_diary():
+    days = ["2026-01-03", "2026-03-14", "2026-03-14", "2026-03-14", "2026-05-01", "2025-12-31", "", None]
+    wrap = {**WRAP, "year": 2026, "entries": [{"watch_date": d} for d in days]}
+    en = mailer.build_wrap("someone", "en", wrap)
+    assert "MONTH BY MONTH" in en["html"]
+    assert "You watched something on 3 days. Your biggest was Mar 14, with 3 films logged." in en["text"]
+    assert "14 Mart: 3 film" in mailer.build_wrap("someone", "tr", wrap)["html"]
+    # No diary rows saved: no chart and no day line.
+    assert "MONTH BY MONTH" not in mailer.build_wrap("someone", "en", WRAP)["html"]
+
+
+def test_turkish_headings_keep_their_dotted_i():
+    assert mailer._upper("2026 özetin hazır", "tr") == "2026 ÖZETİN HAZIR"
+    assert mailer._upper("This is it", "en") == "THIS IS IT"
+
+
+LANGS = ["en", "tr", "es", "id", "pt-br", "zh-tw"]
+
+
+def test_every_language_has_all_the_copy():
+    from string import Formatter
+
+    fields = lambda text: {name for _, name, _, _ in Formatter().parse(text) if name}  # noqa: E731
+    for table in (mailer._COPY, mailer._LEAVE_COPY):
+        assert set(table) == set(LANGS)
+        for lang in LANGS:
+            assert set(table[lang]) == set(table["en"]), lang
+            for key, text in table["en"].items():
+                assert fields(table[lang][key]) == fields(text), (lang, key)
+    assert all(len(mailer._MONTHS[lang]) == 12 for lang in LANGS)
+
+
+def test_new_languages_build_every_email():
+    days = [{"watch_date": d} for d in ["2026-01-03", "2026-03-14", "2026-03-14", "2026-03-14", "2026-05-01"]]
+    wrap = {**WRAP, "year": 2026, "entries": days}
+    day = {"es": "14 de marzo", "id": "14 Maret", "pt-br": "14 de março", "zh-tw": "3月14日"}
+    for lang, text in day.items():
+        msg = mailer.build_wrap("someone", lang.upper(), wrap)
+        assert text in msg["text"] and "{" not in msg["text"]
+        assert "/year?u=someone&lang=en" in msg["text"]  # the wrap page is only en/tr
+        join = mailer.build_confirmation("someone", lang, 47)
+        assert f"https://movieswrapped.com/{lang}?from=email" in join["text"]
+        assert "47" in join["text"] and "/privacy?lang=en" in join["html"]
+        for state in ("ask", "done", "bad"):
+            assert mailer._LEAVE_COPY[lang]["back"] in mailer.build_leave_page(lang, state, "someone", "/x")
+    assert "3,5 ★" in mailer.build_wrap("someone", "es", wrap)["html"]
+    assert 'lang="zh-Hant-TW"' in mailer.build_wrap("someone", "zh-TW", wrap)["html"]
+    assert "https://movieswrapped.com/tr?from=email" in mailer.build_confirmation("someone", "tr", 1)["text"]

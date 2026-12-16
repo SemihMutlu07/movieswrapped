@@ -3,11 +3,12 @@
 Best effort only. A failed or skipped email never blocks a signup; the row is
 already saved and the Dec 31 send reads from Supabase, not from this module.
 
-Both emails use the same look as the /join page: Anton poster type, a film
-strip, an orange header, a green ticket and confetti. The HTML is built from
-tables and inline styles because email clients (Gmail above all) drop <style>
-blocks, flexbox and web fonts. Anton loads where it can (Apple Mail, iOS) and
-falls back to Impact everywhere else.
+Both emails use the 2026 wrapped look: near-black, lime slanted type, glowing
+sunset and violet spheres, a film strip and a lilac paper ticket. The HTML is
+built from tables and inline styles because email clients (Gmail above all) drop
+<style> blocks, flexbox and web fonts. There are no images in the layout: the
+spheres are CSS gradients that fall back to a flat colour. Figtree loads where
+it can (Apple Mail, iOS) and falls back to Arial Black or the system font.
 """
 
 from __future__ import annotations
@@ -21,25 +22,31 @@ from typing import Any, Optional
 import httpx
 
 from app.config import settings
+from app.services import mailer_copy
 
 log = logging.getLogger(__name__)
 
 RESEND_URL = "https://api.resend.com/emails"
 SITE = "https://movieswrapped.com"
 
-# Palette shared with frontend/src/components/year/WaitlistSignup.tsx.
-INK = "#14181c"
-PANEL = "#202830"
-LINE = "#2c3440"
-MUTED = "#99aabb"
-BODY = "#d8dee4"
-ORANGE = "#ff8000"
-GREEN = "#00c030"
-GREEN_INK = "#0b2a14"
-BLUE = "#40bcf4"
-STRIP = "#050607"
-HOLE = "#e9e2d0"
-CONFETTI = ["#ff8000", "#40bcf4", "#ffffff", "#00c030", "#ff5a8a"]
+INK = "#0a080d"
+PANEL = "#1a1622"
+LINE = "#2e2839"
+MUTED = "#a79fb5"
+BODY = "#e4dfec"
+LIME = "#dcfb4d"
+LILAC = "#d8bcff"
+PAPER = "#dcb8ff"
+PAPER_INK = "#1c0f3f"
+VIOLET = "#6d28ff"
+MAGENTA = "#c026d3"
+ORANGE = "#ff6a1c"
+STRIP = "#17101a"
+HOLE = "#ffb877"
+
+# Lit from the top left, like the spheres on the wrapped screens.
+SUNSET = "#ffb04a 0%,#ff6a1c 26%,#e0338f 50%,#6a2cf0 72%,#1a0b45 100%"
+NEON = "#ff5fd0 0%,#c026d3 30%,#6d28ff 60%,#160a3a 100%"
 
 # Follow links in both emails (tracker #74). Label, URL.
 FOLLOW = [
@@ -50,8 +57,11 @@ FOLLOW = [
 TAG_HANDLES = ("@berdan4real", "@semihmutsuz")
 _AND = {"en": " & ", "tr": " ve "}
 
-DISPLAY = "font-family:Anton,Impact,'Arial Narrow Bold','Helvetica Neue',Arial,sans-serif;font-weight:normal"
-SANS = "font-family:'Helvetica Neue',Helvetica,Arial,sans-serif"
+DISPLAY = (
+    "font-family:Figtree,'Arial Black','Helvetica Neue',Roboto,Arial,sans-serif;font-weight:900;font-style:italic;"
+    "letter-spacing:-0.04em"
+)
+SANS = "font-family:Figtree,'Helvetica Neue',Helvetica,Roboto,Arial,sans-serif"
 
 _MONTHS = {
     "en": ["January", "February", "March", "April", "May", "June", "July",
@@ -98,6 +108,9 @@ _COPY = {
         "per_week": "Films a week",
         "first": "First log",
         "rewatches": "Rewatches",
+        "months": "Month by month",
+        "days": "You watched something on {days} days.",
+        "big_day": "Your biggest was {day}, with {count} films logged.",
         "top": "Your top rated",
         "cta": "See your full wrap",
         "share_line": "Every stat, ready to share. Your wrap stays at this link:",
@@ -141,6 +154,9 @@ _COPY = {
         "per_week": "Haftada film",
         "first": "İlk log",
         "rewatches": "Tekrar izleme",
+        "months": "Ay ay",
+        "days": "{days} gün film izledin.",
+        "big_day": "En yoğun günün {day}: {count} film logladın.",
         "top": "En yüksek puanların",
         "cta": "Özetinin tamamını gör",
         "share_line": "Bütün istatistikler paylaşmaya hazır. Özetin bu linkte duruyor:",
@@ -150,8 +166,29 @@ _COPY = {
 }
 
 
+_COPY |= mailer_copy.COPY
+_MONTHS |= mailer_copy.MONTHS
+_AND |= mailer_copy.AND
+
+# Signup page per language, for the invite link.
+_JOIN_PATHS = {"en": "/join"}
+
+
 def _lang(locale: str) -> str:
-    return locale if locale in _COPY else "en"
+    code = (locale or "").strip().lower()
+    return code if code in _COPY else "en"
+
+
+def _site_lang(lang: str) -> str:
+    """The site itself (privacy, year wrap) only speaks English and Turkish."""
+    return lang if lang in ("en", "tr") else "en"
+
+
+def _upper(text: str, lang: str) -> str:
+    """Uppercase here, not in CSS: Gmail drops the lang attribute, so Turkish i would lose its dot."""
+    if lang == "tr":
+        text = text.replace("i", "İ").replace("ı", "I")
+    return text.upper()
 
 
 def _e(value: Any) -> str:
@@ -178,43 +215,66 @@ def leave_url(username: str, email: str, locale: str) -> Optional[str]:
 # ---------------------------------------------------------------- building blocks
 
 
+def _orb_corner(colors: str, size: int, x: str, y: str) -> str:
+    """A sphere peeking out of a cell corner. The top layer is an ink mask with a round hole in it."""
+    return (
+        f"background-color:{INK};background-image:"
+        f"radial-gradient(circle {size}px at {x} {y},rgba(10,8,13,0) 0,rgba(10,8,13,0) 99%,{INK} 100%),"
+        f"radial-gradient(circle {round(size * 1.7)}px at calc({x} - {round(size * 0.5)}px) calc({y} - {round(size * 0.3)}px),{colors})"
+    )
+
+
+def _number_orb(number: str, label: str, lang: str) -> str:
+    """The film count inside a full sphere."""
+    size = {1: 136, 2: 136, 3: 112, 4: 84}.get(len(number), 64)
+    return (
+        '<table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto"><tr>'
+        f'<td align="center" valign="middle" width="296" height="296" bgcolor="{VIOLET}" style="width:296px;height:296px;'
+        f'border-radius:148px;background-color:{VIOLET};background-image:radial-gradient(circle at 32% 20%,{NEON})">'
+        f'<p style="margin:0;{DISPLAY};font-size:{size}px;line-height:1;color:{LIME};transform:rotate(-6deg)">{_e(number)}</p>'
+        f'<p style="margin:8px 24px 0;{DISPLAY};font-size:20px;line-height:1.15;letter-spacing:-0.02em;color:#ffffff;'
+        f'transform:rotate(-6deg)">{_e(_upper(label, lang))}</p>'
+        "</td></tr></table>"
+    )
+
+
 def _film_strip() -> str:
     holes = "".join(
-        f'<td align="center" style="padding:7px 0">'
-        f'<div style="width:18px;height:11px;background:{HOLE};border-radius:2px;font-size:0;line-height:0">&nbsp;</div></td>'
-        for _ in range(15)
+        '<td align="center" style="padding:6px 0">'
+        f'<div style="width:12px;height:8px;background:{HOLE};border-radius:2px;font-size:0;line-height:0">&nbsp;</div></td>'
+        for _ in range(16)
+    )
+    row = f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>{holes}</tr></table>'
+    frames = "".join(
+        f'<td width="25%" style="padding:0 3px"><div style="height:62px;border-radius:4px;background-color:{flat};'
+        f'background-image:radial-gradient(circle at {at},{colors});font-size:0;line-height:0">&nbsp;</div></td>'
+        for flat, at, colors in (
+            (ORANGE, "30% 20%", "#ffe9b8 0%,#ffb04a 22%,#ff6a1c 55%,#8c1230 100%"),
+            (MAGENTA, "70% 30%", SUNSET),
+            (VIOLET, "35% 15%", NEON),
+            (ORANGE, "60% 80%", "#ffb04a 0%,#ff3d2e 40%,#8c1230 100%"),
+        )
     )
     return (
         f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{STRIP}" '
-        f'style="background:{STRIP}"><tr>{holes}</tr></table>'
+        f'style="background:{STRIP};border-radius:8px"><tr><td>{row}</td></tr>'
+        '<tr><td style="padding:0 3px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">'
+        f"<tr>{frames}</tr></table></td></tr><tr><td>{row}</td></tr></table>"
     )
 
 
-def _confetti(seed: int) -> str:
-    cells = []
-    for i in range(16):
-        n = (i * 7 + seed) % 5
-        size = 6 + ((i * 5 + seed) % 3) * 3
-        top = 0 if (i + seed) % 2 else 8
-        radius = "50%" if n % 2 else "2px"
-        cells.append(
-            f'<td align="center" valign="top" style="padding:{top}px 0 0">'
-            f'<div style="width:{size}px;height:{size}px;background:{CONFETTI[n]};border-radius:{radius};'
-            f'font-size:0;line-height:0">&nbsp;</div></td>'
-        )
-    return (
-        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" '
-        f'style="height:30px"><tr>{"".join(cells)}</tr></table>'
-    )
-
-
-def _button(label: str, url: str, bg: str = ORANGE, fg: str = INK) -> str:
+def _button(label: str, url: str) -> str:
     return (
         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
-        f'<td align="center" bgcolor="{bg}" style="background:{bg};border-radius:6px">'
-        f'<a href="{_e(url)}" target="_blank" style="display:block;padding:17px 24px;{DISPLAY};font-size:22px;'
-        f'line-height:26px;letter-spacing:1px;text-transform:uppercase;color:{fg};text-decoration:none">'
-        f"{_e(label)}</a></td></tr></table>"
+        f'<td align="center" bgcolor="{LIME}" style="background:{LIME};border-radius:99px">'
+        f'<a href="{_e(url)}" target="_blank" style="display:block;padding:17px 24px;{SANS};font-size:17px;'
+        f'line-height:22px;font-weight:800;color:{INK};text-decoration:none">{_e(label)}</a></td></tr></table>'
+    )
+
+
+def _heading(text: str, lang: str, size: int = 26) -> str:
+    return (
+        f'<p style="margin:0;{DISPLAY};font-size:{size}px;line-height:1.1;color:#ffffff">{_e(_upper(text, lang))}</p>'
     )
 
 
@@ -232,7 +292,7 @@ def _follow_html(label: str) -> str:
     )
     return (
         f'<p style="margin:0 0 14px;{SANS};font-size:13px;line-height:1.6;color:{MUTED}">'
-        f'<span style="{SANS};font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:{ORANGE}">'
+        f'<span style="{SANS};font-size:13px;font-weight:800;color:{LIME}">'
         f"{_e(label)}</span><br>{links}</p>"
     )
 
@@ -242,15 +302,15 @@ def _footer_text(c: dict[str, str], footer: str, leave: Optional[str], lang: str
     parts = [c["follow"] + ":\n" + "\n".join(f"{name}: {url}" for name, url in FOLLOW), f"{footer} {c['fan']}"]
     if leave:
         parts.append(f"{c['leave']}: {leave}")
-    parts.append(f"{c['privacy']}: {SITE}/privacy?lang={lang}")
+    parts.append(f"{c['privacy']}: {SITE}/privacy?lang={_site_lang(lang)}")
     return "\n\n".join(parts)
 
 
 def _shell(lang: str, preheader: str, inner: str, footer_text: str, leave: Optional[str] = None) -> str:
     c = _COPY[lang]
-    privacy_url = f"{SITE}/privacy?lang={lang}"
+    privacy_url = f"{SITE}/privacy?lang={_site_lang(lang)}"
     leave_html = (
-        f'<a href="{_e(leave)}" style="color:{BLUE};text-decoration:underline">{_e(c["leave"])}</a> &nbsp;·&nbsp; '
+        f'<a href="{_e(leave)}" style="color:{LILAC};text-decoration:underline">{_e(c["leave"])}</a> &nbsp;·&nbsp; '
         if leave
         else ""
     )
@@ -258,23 +318,23 @@ def _shell(lang: str, preheader: str, inner: str, footer_text: str, leave: Optio
     pad = "&#847;&zwnj;&nbsp;" * 60
     return (
         "<!DOCTYPE html>"
-        f'<html lang="{lang}"><head><meta charset="utf-8">'
+        f'<html lang="{mailer_copy.HTML_LANG.get(lang, lang)}"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
         '<meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark">'
-        '<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">'
+        '<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,600;0,700;0,800;1,900&amp;display=swap" rel="stylesheet">'
         "<title>MoviesWrapped</title></head>"
         f'<body style="margin:0;padding:0;background:{INK}" bgcolor="{INK}">'
         f'<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:{INK}">{_e(preheader)}{pad}</div>'
         f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{INK}" style="background:{INK}">'
-        '<tr><td align="center" style="padding:28px 12px 36px">'
-        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px">'
+        '<tr><td align="center" style="padding:16px 16px 36px">'
+        f'<table role="presentation" lang="{mailer_copy.HTML_LANG.get(lang, lang)}" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px">'
         f"{inner}"
         f'<tr><td style="padding:28px 4px 0;border-top:1px solid {LINE}">'
-        f'<p style="margin:0 0 10px;{DISPLAY};font-size:18px;letter-spacing:1px;color:#ffffff">MOVIES<span style="color:{ORANGE}">WRAPPED</span></p>'
+        f'<p style="margin:0 0 10px;{SANS};font-size:18px;font-weight:800;letter-spacing:-0.02em;color:#ffffff">movieswrapped</p>'
         f"{_follow_html(c['follow'])}"
-        f'<p style="margin:0 0 10px;{SANS};font-size:12px;line-height:1.6;color:#8899aa">{_e(footer_text)} {_e(c["fan"])}</p>'
-        f'<p style="margin:0;{SANS};font-size:12px;line-height:1.6;color:#8899aa">{leave_html}'
-        f'<a href="{privacy_url}" style="color:{BLUE};text-decoration:underline">{_e(c["privacy"])}</a></p>'
+        f'<p style="margin:0 0 10px;{SANS};font-size:12px;line-height:1.6;color:{MUTED}">{_e(footer_text)} {_e(c["fan"])}</p>'
+        f'<p style="margin:0;{SANS};font-size:12px;line-height:1.6;color:{MUTED}">{leave_html}'
+        f'<a href="{privacy_url}" style="color:{LILAC};text-decoration:underline">{_e(c["privacy"])}</a></p>'
         "</td></tr></table></td></tr></table></body></html>"
     )
 
@@ -283,24 +343,22 @@ def _row(content: str, padding: str = "0") -> str:
     return f'<tr><td style="padding:{padding}">{content}</td></tr>'
 
 
-def _orange_header(kicker: str, heading: str, username: str) -> str:
+def _hero(kicker: str, heading: str, username: str, lang: str, colors: str = SUNSET) -> str:
     return (
-        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" '
-        'style="border-radius:8px;overflow:hidden;border-collapse:separate">'
-        f"<tr><td>{_film_strip()}</td></tr>"
-        f'<tr><td bgcolor="{ORANGE}" style="background:{ORANGE};background-image:linear-gradient(135deg,#ff8000 0%,#ff5a1f 100%);'
-        'padding:26px 26px 30px">'
-        f'<p lang="en" style="margin:0;{SANS};font-size:11px;font-weight:800;letter-spacing:1.5px;color:{INK}">{_e(kicker)}</p>'
-        f'<p style="margin:12px 0 0;{DISPLAY};font-size:44px;line-height:1;text-transform:uppercase;color:{INK}">{_e(heading)}</p>'
-        f'<p style="margin:8px 0 0;{DISPLAY};font-size:40px;line-height:1.05;color:#ffffff;word-break:break-all">@{_e(username)}</p>'
-        "</td></tr>"
-        f"<tr><td>{_film_strip()}</td></tr></table>"
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
+        f'<td bgcolor="{INK}" style="{_orb_corner(colors, 100, "70%", "104px")};border-radius:20px;padding:22px 8px 30px">'
+        f'<p lang="en" style="margin:0;{SANS};font-size:13px;font-weight:800;color:#ffffff">{_e(kicker)}</p>'
+        f'<div style="height:104px;font-size:0;line-height:0">&nbsp;</div>'
+        f'<p style="margin:0;{DISPLAY};font-size:48px;line-height:1;color:#ffffff;transform:rotate(-4deg);transform-origin:0 100%">'
+        f"{_e(_upper(heading, lang))}</p>"
+        f'<p style="margin:14px 0 0;{SANS};font-size:22px;line-height:1.2;font-weight:800;color:{LIME};word-break:break-all">'
+        f"@{_e(username)}</p></td></tr></table>"
     )
 
 
 def _fmt_number(value: float, lang: str) -> str:
     text = f"{value:.1f}"
-    return text.replace(".", ",") if lang == "tr" else text
+    return text if lang in ("en", "zh-tw") else text.replace(".", ",")
 
 
 def _fmt_day(iso: Optional[str], lang: str) -> Optional[str]:
@@ -311,6 +369,8 @@ def _fmt_day(iso: Optional[str], lang: str) -> Optional[str]:
         name = _MONTHS[lang][month - 1]
     except (ValueError, IndexError):
         return None
+    if lang in mailer_copy.DAY_FORMAT:
+        return mailer_copy.DAY_FORMAT[lang].format(day=day, month=name)
     return f"{day} {name}" if lang == "tr" else f"{name[:3]} {day}"
 
 
@@ -337,6 +397,45 @@ def _weeks_logged(first: Optional[str], last: Optional[str]) -> Optional[float]:
     return max(1.0, ((end - start).days + 1) / 7)
 
 
+def _month_counts(entries: Any, year: int) -> tuple[list[int], dict[str, int]]:
+    """Films per month and per day from the saved diary rows. Rows with odd dates are skipped."""
+    months, days = [0] * 12, {}
+    for entry in entries if isinstance(entries, list) else []:
+        day = entry.get("watch_date") if isinstance(entry, dict) else None
+        if not isinstance(day, str) or not day.startswith(f"{year}-") or not _fmt_day(day, "en"):
+            continue
+        months[int(day[5:7]) - 1] += 1
+        days[day[:10]] = days.get(day[:10], 0) + 1
+    return months, days
+
+
+def _month_chart(months: list[int], lang: str) -> str:
+    top = max(months)
+    cells = []
+    for i, n in enumerate(months):
+        best = n == top
+        fill = (
+            f"background:{LIME}"
+            if best
+            else f"background-color:{MAGENTA};background-image:linear-gradient(0deg,#6d28ff 0%,#e0338f 55%,#ff8a2b 100%)"
+        )
+        bar = (
+            f'<div style="height:{max(6, round(120 * n / top))}px;border-radius:7px;{fill};font-size:0;line-height:0">&nbsp;</div>'
+            if n
+            else f'<div style="height:3px;border-radius:2px;background:{LINE};font-size:0;line-height:0">&nbsp;</div>'
+        )
+        tone = LIME if best else "#ffffff"
+        cells.append(
+            f'<td width="8.33%" valign="bottom" align="center" style="padding:0 3px">'
+            f'<p style="margin:0 0 5px;{SANS};font-size:12px;line-height:1;font-weight:700;color:{tone}">{n or "&nbsp;"}</p>{bar}'
+            f'<p style="margin:7px 0 0;{SANS};font-size:12px;line-height:1;color:{MUTED}">{i + 1 if lang == "zh-tw" else _MONTHS[lang][i][0].upper()}</p></td>'
+        )
+    return (
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed">'
+        f'<tr>{"".join(cells)}</tr></table>'
+    )
+
+
 def _stars(rating: Optional[float]) -> str:
     if not isinstance(rating, (int, float)) or rating <= 0:
         return ""
@@ -357,7 +456,7 @@ def build_confirmation(
     lang = _lang(locale)
     c = _COPY[lang]
     user = _e(username)
-    invite_url = f"{SITE}/join?from=email&lang={lang}"
+    invite_url = f"{SITE}{_JOIN_PATHS.get(lang, '/' + lang)}?from=email"
     count_text = f"{film_count}+" if film_count and capped else str(film_count or "")
 
     lines = [c["body"].format(username=username)]
@@ -368,30 +467,24 @@ def build_confirmation(
         [c["heading"], *lines, f"{c['invite_line']} {invite_url}", _footer_text(c, c["footer"], leave, lang)]
     )
 
+    ticket_bg = f"background-color:{PAPER};background-image:linear-gradient(155deg,#f0dcff 0%,#d9b3ff 45%,#c596ff 100%)"
+    perforation = "border-top:2px dashed rgba(28,15,63,0.4)"
     ticket = (
         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate">'
-        f'<tr><td bgcolor="{GREEN}" style="background:{GREEN};background-image:linear-gradient(135deg,#00d636 0%,#00a82a 100%);'
-        'border-radius:12px;padding:26px 26px 22px">'
-        f'<p style="margin:0;{SANS};font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:{GREEN_INK}">{_e(c["ticket"])}</p>'
-        f'<p style="margin:12px 0 0;{DISPLAY};font-size:44px;line-height:1;text-transform:uppercase;color:{GREEN_INK}">{_e(c["in"])}</p>'
-        f'<p style="margin:6px 0 0;{DISPLAY};font-size:40px;line-height:1.05;color:#ffffff;word-break:break-all">@{user}</p>'
+        f'<tr><td bgcolor="{PAPER}" style="{ticket_bg};border-radius:14px;padding:22px 22px 18px">'
+        f'<p style="margin:0;{SANS};font-size:14px;font-weight:700;color:{PAPER_INK}">{_e(c["ticket"])}</p>'
+        f'<p style="margin:18px 0 0;{DISPLAY};font-size:38px;line-height:1.05;color:{PAPER_INK};word-break:break-all">@{user}</p>'
         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:22px">'
-        f'<tr><td style="border-top:2px dashed rgba(11,42,20,0.45);padding-top:14px;{SANS};font-size:11px;font-weight:800;'
-        f'letter-spacing:1.5px;text-transform:uppercase;color:{GREEN_INK}">{_e(c["seat"])}</td>'
-        f'<td align="right" style="border-top:2px dashed rgba(11,42,20,0.45);padding-top:10px;{DISPLAY};font-size:22px;'
-        f'line-height:1;color:{GREEN_INK};white-space:nowrap">31.12.2026</td></tr></table>'
+        f'<tr><td style="{perforation};padding-top:14px;{SANS};font-size:14px;font-weight:700;color:{PAPER_INK}">{_e(c["seat"])}</td>'
+        f'<td align="right" style="{perforation};padding-top:12px;{DISPLAY};font-size:22px;'
+        f'line-height:1;color:{PAPER_INK};white-space:nowrap">31.12.2026</td></tr></table>'
         "</td></tr></table>"
     )
 
+    teaser_block = ""
     if film_count:
         label = c["teaser_label_one"] if film_count == 1 and not capped else c["teaser_label"]
-        teaser_block = (
-            f'<p style="margin:0;{DISPLAY};font-size:96px;line-height:0.95;color:{GREEN};text-align:center">{_e(count_text)}</p>'
-            f'<p style="margin:6px 0 0;{DISPLAY};font-size:18px;letter-spacing:3px;text-transform:uppercase;color:#ffffff;'
-            f'text-align:center">{_e(label)}</p>'
-        )
-    else:
-        teaser_block = ""
+        teaser_block = _number_orb(count_text, label, lang)
 
     html_lines = [line for line in lines if not (film_count and line == c["teaser"].format(count=count_text))]
     body_html = "".join(
@@ -400,19 +493,12 @@ def build_confirmation(
     )
 
     inner = (
-        _row(_confetti(1))
-        + _row(ticket, "4px 0")
-        + _row(_confetti(3))
-        + (_row(teaser_block, "22px 0 6px") if teaser_block else "")
-        + _row(body_html, "22px 4px 6px")
-        + _row(
-            f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{PANEL}" '
-            f'style="background:{PANEL};border-radius:10px"><tr><td style="padding:20px">'
-            + _paragraph(_e(c["invite_line"]), MUTED, 14)
-            + _button(c["invite"], invite_url)
-            + "</td></tr></table>",
-            "6px 0 30px",
-        )
+        _row(_hero(c["wrap_kicker"], c["heading"], username, lang))
+        + _row(ticket, "6px 0 26px")
+        + _row(body_html, "0 8px 12px")
+        + (_row(teaser_block, "10px 0 34px") if teaser_block else "")
+        + _row(_film_strip(), "0 0 26px")
+        + _row(_paragraph(_e(c["invite_line"]), BODY, 16) + _button(c["invite"], invite_url), "0 8px 34px")
     )
     preheader = c["preheader"].format(username=username)
     return {
@@ -426,7 +512,7 @@ def build_confirmation(
 
 
 def wrap_url(username: str, locale: str) -> str:
-    return f"{SITE}/year?u={username}&lang={_lang(locale)}"
+    return f"{SITE}/year?u={username}&lang={_site_lang(_lang(locale))}"
 
 
 def share_image_url(wrap: dict[str, Any]) -> Optional[str]:
@@ -468,11 +554,21 @@ def build_wrap(username: str, locale: str, wrap: dict[str, Any], leave: Optional
 
     top = [t for t in (stats.get("top_rated") or []) if isinstance(t, dict) and t.get("title")][:5]
 
+    months, days = _month_counts(wrap.get("entries") if count else None, int(wrap.get("year") or 2026))
+    day_line = ""
+    if len(days) >= 3:
+        day_line = c["days"].format(days=len(days))
+        big_day, big_count = max(days.items(), key=lambda item: item[1])
+        if big_count >= 3:
+            day_line += " " + c["big_day"].format(day=_fmt_day(big_day, lang), count=big_count)
+
     # Plain text
     text_parts = [c["wrap_heading"], f"@{username}: {count} {c['film_label'] if count == 1 else c['films_label']}"]
     if count == 0:
         text_parts.append(c["empty"])
     text_parts += [f"{label}: {value}" for label, value in tiles]
+    if day_line:
+        text_parts.append(day_line)
     if top:
         text_parts.append(
             c["top"] + "\n" + "\n".join(f"{i}. {t['title']} {_stars(t.get('rating'))}" for i, t in enumerate(top, 1))
@@ -485,32 +581,35 @@ def build_wrap(username: str, locale: str, wrap: dict[str, Any], leave: Optional
     text = "\n\n".join(text_parts)
 
     # HTML
-    hero = (
-        f'<p style="margin:0;{DISPLAY};font-size:120px;line-height:0.95;color:{GREEN};text-align:center">{count}</p>'
-        f'<p style="margin:8px 0 0;{DISPLAY};font-size:18px;letter-spacing:3px;text-transform:uppercase;color:#ffffff;'
-        f'text-align:center">{_e(c["film_label"] if count == 1 else c["films_label"])}</p>'
-    )
+    hero = _number_orb(str(count), c["film_label"] if count == 1 else c["films_label"], lang)
     if count == 0:
-        hero += f'<div style="height:16px"></div>{_paragraph(_e(c["empty"]), BODY, 16, "center")}'
+        hero += f'<div style="height:22px"></div>{_paragraph(_e(c["empty"]), BODY, 16, "center")}'
+
+    chart_html = ""
+    if sum(1 for n in months if n) >= 2:
+        chart_html = _heading(c["months"], lang) + '<div style="height:20px"></div>' + _month_chart(months, lang)
+    if day_line:
+        chart_html += ('<div style="height:20px"></div>' if chart_html else "") + _paragraph(_e(day_line))
 
     tile_html = ""
     if tiles:
-        accents = [GREEN, ORANGE, BLUE, "#ffffff"]
         cells = []
         for i, (label, value) in enumerate(tiles):
+            glow = (SUNSET, NEON, NEON, SUNSET)[i]
             cells.append(
                 f'<td width="50%" valign="top" style="padding:5px">'
-                f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{PANEL}" '
-                f'style="background:{PANEL};border-radius:10px"><tr><td style="padding:16px 16px 18px">'
-                f'<p style="margin:0;{SANS};font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:{MUTED}">{_e(label)}</p>'
-                f'<p style="margin:8px 0 0;{DISPLAY};font-size:30px;line-height:1.05;color:{accents[i % 4]}">{_e(value)}</p>'
+                f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
+                f'<td bgcolor="{PANEL}" style="{_orb_corner(glow, 46, "94%", "8px").replace(INK, PANEL).replace("10,8,13", "26,22,34")};'
+                'border-radius:16px;padding:44px 16px 16px">'
+                f'<p style="margin:0;{DISPLAY};font-size:30px;line-height:1.05;color:{LIME}">{_e(value)}</p>'
+                f'<p style="margin:6px 0 0;{SANS};font-size:14px;line-height:1.3;font-weight:600;color:#ffffff">{_e(label)}</p>'
                 "</td></tr></table></td>"
             )
         if len(cells) % 2:
             cells.append('<td width="50%" style="padding:5px"></td>')
         rows = "".join(f"<tr>{cells[i]}{cells[i + 1]}</tr>" for i in range(0, len(cells), 2))
         tile_html = (
-            '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">'
+            '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed">'
             f"{rows}</table>"
         )
 
@@ -524,13 +623,13 @@ def build_wrap(username: str, locale: str, wrap: dict[str, Any], leave: Optional
                 title = f'<a href="{_e(link)}" target="_blank" style="color:#ffffff;text-decoration:none">{title}</a>'
             border = f"border-top:1px solid {LINE};" if i > 1 else ""
             items.append(
-                f'<tr><td width="34" valign="top" style="{border}padding:13px 0;{DISPLAY};font-size:22px;line-height:24px;color:{ORANGE}">{i}</td>'
+                f'<tr><td width="34" valign="top" style="{border}padding:13px 0;{DISPLAY};font-size:24px;line-height:24px;color:{LIME}">{i}</td>'
                 f'<td valign="top" style="{border}padding:14px 8px 14px 0;{SANS};font-size:16px;line-height:22px;font-weight:700;color:#ffffff">{title}</td>'
                 f'<td align="right" valign="top" style="{border}padding:14px 0;{SANS};font-size:15px;line-height:22px;'
-                f'color:{GREEN};white-space:nowrap">{_stars(t.get("rating"))}</td></tr>'
+                f'color:{LIME};white-space:nowrap">{_stars(t.get("rating"))}</td></tr>'
             )
         top_html = (
-            f'<p style="margin:0 0 4px;{DISPLAY};font-size:24px;letter-spacing:1px;text-transform:uppercase;color:#ffffff">{_e(c["top"])}</p>'
+            f'{_heading(c["top"], lang)}<div style="height:8px"></div>'
             f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">{"".join(items)}</table>'
         )
 
@@ -540,21 +639,21 @@ def build_wrap(username: str, locale: str, wrap: dict[str, Any], leave: Optional
             f'<a href="{_e(image)}" target="_blank" style="text-decoration:none">'
             f'<img src="{_e(image)}" width="100%" alt="{_e(c["share_alt"].format(username=username))}" '
             f'style="display:block;width:100%;max-width:520px;height:auto;border:0;border-radius:12px"></a>'
-            f'<p style="margin:14px 0 4px;{DISPLAY};font-size:22px;line-height:1.15;color:#ffffff;text-align:center">'
+            f'<p style="margin:14px 0 4px;{SANS};font-size:18px;font-weight:800;line-height:1.3;color:#ffffff;text-align:center">'
             f'{_e(c["share_tag"].format(handle=_AND[lang].join(TAG_HANDLES)))}</p>'
             + _paragraph(_e(c["share_save"]), MUTED, 13, "center")
         )
 
     inner = (
-        _row(_orange_header(c["wrap_kicker"], c["wrap_heading"], username))
-        + _row(_confetti(2), "10px 0 0")
-        + _row(hero, "18px 0 26px")
-        + (_row(tile_html, "0 0 26px") if tile_html else "")
-        + (_row(top_html, "4px 4px 26px") if top_html else "")
-        + _row(_button(c["cta"], url, GREEN, "#ffffff"), "0 0 14px")
+        _row(_hero(c["wrap_kicker"], c["wrap_heading"], username, lang))
+        + _row(hero, "4px 0 34px")
+        + (_row(chart_html, "0 8px 20px") if chart_html else "")
+        + (_row(tile_html, "0 3px 34px") if tile_html else "")
+        + (_row(top_html, "0 8px 30px") if top_html else "")
+        + _row(_button(c["cta"], url), "0 8px 16px")
         + (_row(
             _paragraph(
-                f'{_e(c["share_line"])}<br><a href="{_e(url)}" style="color:{BLUE};text-decoration:underline">'
+                f'{_e(c["share_line"])}<br><a href="{_e(url)}" style="color:{LILAC};text-decoration:underline">'
                 f"movieswrapped.com/year?u={_e(username)}</a>",
                 MUTED,
                 13,
@@ -601,6 +700,9 @@ _LEAVE_COPY = {
 }
 
 
+_LEAVE_COPY |= mailer_copy.LEAVE_COPY
+
+
 def build_leave_page(locale: str, state: str, username: str = "", action: str = "") -> str:
     """Small web page for /api/waitlist/leave. state: 'ask' (with a POST form), 'done' or 'bad'."""
     lang = _lang(locale)
@@ -608,30 +710,33 @@ def build_leave_page(locale: str, state: str, username: str = "", action: str = 
     if state == "ask":
         heading = c["title"]
         body = (
-            _paragraph(_e(c["ask"].format(username=username)), BODY, 16, "center")
+            _paragraph(_e(c["ask"].format(username=username)), BODY, 17)
             + f'<form method="post" action="{_e(action)}" style="margin:22px 0 0">'
-            f'<button type="submit" style="width:100%;padding:16px 20px;border:0;border-radius:6px;background:{ORANGE};'
-            f'color:{INK};{DISPLAY};font-size:20px;letter-spacing:1px;text-transform:uppercase;cursor:pointer">'
+            f'<button type="submit" style="width:100%;padding:16px 20px;border:0;border-radius:99px;background:{LIME};'
+            f'color:{INK};{SANS};font-size:17px;font-weight:800;cursor:pointer">'
             f'{_e(c["button"])}</button></form>'
         )
     elif state == "done":
         heading = c["done_title"]
-        body = _paragraph(_e(c["done"]), BODY, 16, "center")
+        body = _paragraph(_e(c["done"]), BODY, 17)
     else:
         heading = c["title"]
-        body = _paragraph(_e(c["bad"]), BODY, 16, "center")
+        body = _paragraph(_e(c["bad"]), BODY, 17)
     return (
         "<!DOCTYPE html>"
-        f'<html lang="{lang}"><head><meta charset="utf-8">'
+        f'<html lang="{mailer_copy.HTML_LANG.get(lang, lang)}"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
         '<meta name="robots" content="noindex">'
-        f"<title>{_e(heading)} · MoviesWrapped</title></head>"
-        f'<body style="margin:0;padding:48px 16px;background:{INK}">'
-        '<div style="max-width:460px;margin:0 auto;text-align:center">'
-        f'<p style="margin:0 0 24px;{DISPLAY};font-size:22px;letter-spacing:1px;color:#ffffff">MOVIES<span style="color:{ORANGE}">WRAPPED</span></p>'
-        f'<h1 style="margin:0 0 16px;{DISPLAY};font-size:36px;line-height:1.05;text-transform:uppercase;color:#ffffff">{_e(heading)}</h1>'
+        f"<title>{_e(heading)} · MoviesWrapped</title>"
+        '<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,700;0,800;1,900&amp;display=swap" rel="stylesheet">'
+        "</head>"
+        f'<body style="margin:0;padding:0 20px 56px;min-height:100vh;box-sizing:border-box;{_orb_corner(SUNSET, 190, "82%", "70px")};background-repeat:no-repeat">'
+        '<div style="max-width:460px;margin:0 auto">'
+        f'<p style="margin:0;padding:24px 0 190px;{SANS};font-size:18px;font-weight:800;letter-spacing:-0.02em;color:#ffffff">movieswrapped</p>'
+        f'<h1 style="margin:0 0 24px;{DISPLAY};font-size:42px;line-height:1.02;color:#ffffff;transform:rotate(-4deg);transform-origin:0 100%">'
+        f"{_e(_upper(heading, lang))}</h1>"
         f"{body}"
-        f'<p style="margin:28px 0 0;{SANS};font-size:14px"><a href="{SITE}/?lang={lang}" style="color:{BLUE}">{_e(c["back"])}</a></p>'
+        f'<p style="margin:28px 0 0;{SANS};font-size:15px"><a href="{SITE}/?lang={lang}" style="color:{LILAC}">{_e(c["back"])}</a></p>'
         "</div></body></html>"
     )
 

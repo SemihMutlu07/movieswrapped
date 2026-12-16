@@ -7,7 +7,7 @@ import LanguageSwitcher from '@/components/LanguageSwitcher';
 import PageViewTracker from '@/components/PageViewTracker';
 import { I18nProvider } from '@/i18n/I18nProvider';
 import { DEFAULT_LOCALE, LOCALE_BOOT_SCRIPT, type Locale } from '@/i18n/locales';
-import { OG_SHARE_IMAGE, SITE_URL, seoByLocale } from '@/lib/seo';
+import { SITE_URL, seoByLocale } from '@/lib/seo';
 
 import './globals.css';
 
@@ -79,7 +79,7 @@ export default function RootDocument({
         '@id': `${SITE_URL}/#organization`,
         name: 'Movies Wrapped',
         url: SITE_URL,
-        logo: `${SITE_URL}${OG_SHARE_IMAGE}`,
+        logo: `${SITE_URL}/assets/favicon-512x512.png`,
         description,
       },
       {
@@ -111,6 +111,7 @@ export default function RootDocument({
       <head>
         {locale ? null : <script dangerouslySetInnerHTML={{ __html: LOCALE_BOOT_SCRIPT }} />}
         <meta name="google-site-verification" content="uwLVZKp-vZ9CHJu1eVp99-ffatpP80y1uFvucHLQs0U" />
+        <link rel="icon" type="image/svg+xml" href="/icon.svg" />
         <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
         <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
         <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png" />

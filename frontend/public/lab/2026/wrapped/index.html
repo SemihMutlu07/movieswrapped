@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>MoviesWrapped 2026</title>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="story.css" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+  </head>
+  <body>
+    <section class="view grain" id="land">
+      <div class="pic" role="img" aria-label="Profile portrait of a woman in red light"></div>
+      <svg class="land-film" viewBox="0 0 900 900" aria-hidden="true"><use href="#film" /></svg>
+      <nav>
+        <span class="logo"
+          ><svg viewBox="0 0 30 30" aria-hidden="true">
+            <rect width="30" height="30" rx="8" fill="#dcfb4d" />
+            <path
+              d="M6 22V8l5.5 8L15 10l3.500 6L24 8v14"
+              fill="none"
+              stroke="#0a080d"
+              stroke-width="3.600"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            /></svg
+          >movieswrapped</span
+        ><span class="sp"></span><button type="button" data-go="dash" data-t="nav1"></button
+        ><button type="button" class="lang" data-lang></button>
+      </nav>
+      <div class="hero">
+        <h1 class="big">
+          <span data-t="h1a"></span><br /><span data-t="h1b"></span><br /><span
+            class="lime"
+            data-t="h1c"
+          ></span>
+        </h1>
+        <p data-t="sub"></p>
+        <form class="go" id="form">
+          <label
+            >@<input
+              id="user"
+              name="username"
+              value="semihmutsuz"
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+              maxlength="30"
+              aria-label="Letterboxd username" /></label
+          ><button class="cta" data-t="get"></button>
+        </form>
+        <p class="note" data-t="note"></p>
+      </div>
+      <div class="feat">
+        <div>
+          <svg
+            viewBox="0 0 34 34"
+            fill="none"
+            stroke="#fff"
+            stroke-width="2.600"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M5 29V19M13 29V9M21 29V14M29 29V4" /></svg
+          ><span><b data-t="f1"></b><span data-t="f1s"></span></span>
+        </div>
+        <div>
+          <svg
+            viewBox="0 0 34 34"
+            fill="none"
+            stroke="#fff"
+            stroke-width="2.600"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M17 3l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" /></svg
+          ><span><b data-t="f2"></b><span data-t="f2s"></span></span>
+        </div>
+        <div>
+          <svg
+            viewBox="0 0 34 34"
+            fill="none"
+            stroke="#fff"
+            stroke-width="2.600"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M17 4l13 7-13 7L4 11zM4 17l13 7 13-7M4 23l13 7 13-7" /></svg
+          ><span><b data-t="f3"></b><span data-t="f3s"></span></span>
+        </div>
+      </div>
+    </section>
+
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <pattern id="pa" width="900" height="900" patternUnits="userSpaceOnUse">
+          <image href="sun.jpg" width="900" height="1350" y="-260" preserveAspectRatio="xMidYMid slice" />
+        </pattern>
+        <pattern id="pb" width="900" height="900" patternUnits="userSpaceOnUse">
+          <image href="hill.jpg" width="900" height="1350" y="-260" preserveAspectRatio="xMidYMid slice" />
+        </pattern>
+        <g id="film" fill="none">
+          <circle cx="450" cy="450" r="350" stroke="#0d070c" stroke-width="172" />
+          <circle
+            cx="450"
+            cy="450"
+            r="350"
+            stroke="url(#pa)"
+            stroke-width="112"
+            stroke-dasharray="171.200 12.060"
+          />
+          <circle
+            cx="450"
+            cy="450"
+            r="421"
+            stroke="#ffb27a"
+            stroke-width="13"
+            stroke-dasharray="13 14.160"
+            opacity=".85"
+          />
+          <circle
+            cx="450"
+            cy="450"
+            r="279"
+            stroke="#ffb27a"
+            stroke-width="13"
+            stroke-dasharray="11 11.470"
+            opacity=".85"
+          />
+        </g>
+      </defs>
+    </svg>
+
+    <section class="view grain" id="load" hidden>
+      <div class="reel" aria-hidden="true"><div id="reel"></div></div>
+      <div class="tx">
+        <h1 class="big" data-t="ld"></h1>
+        <ul id="steps" aria-live="polite"></ul>
+      </div>
+    </section>
+
+    <section class="view" id="story" hidden>
+      <div class="back" aria-hidden="true">
+        <div class="orb o1" style="width: 60vw; height: 60vw; left: -8vw; top: 20%"></div>
+        <div class="orb o2" style="width: 52vw; height: 52vw; right: -6vw; top: -14%"></div>
+      </div>
+      <button type="button" class="side" style="left: calc(50% - 345px)" data-n="-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M15 4l-8 8 8 8" /></svg>
+      </button>
+      <div class="ph grain" id="ph">
+        <div class="bars" id="bars" aria-hidden="true"></div>
+        <button type="button" class="x" id="close">
+          <svg viewBox="0 0 24 24" stroke="#fff" stroke-width="2.600" stroke-linecap="round">
+            <path d="M4 4l16 16M20 4L4 20" />
+          </svg>
+        </button>
+        <div id="orbs" aria-hidden="true">
+          <div class="sp"><i class="o1"></i></div>
+          <div class="sp"><i class="o2"></i></div>
+          <div class="sp"><i class="o3"></i></div>
+          <div class="sp"><i class="o2"></i></div>
+        </div>
+        <div id="scr" aria-live="polite"></div>
+        <button type="button" class="nv" data-n="-1"></button
+        ><button type="button" class="nv" data-n="1"></button>
+      </div>
+      <button type="button" class="side" style="right: calc(50% - 345px)" data-n="1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M9 4l8 8-8 8" /></svg>
+      </button>
+    </section>
+
+    <section class="view grain" id="share" hidden>
+      <div class="orb o1" style="width: 70vw; height: 70vw; left: -34vw; bottom: -30vw"></div>
+      <div class="orb o2" style="width: 40vw; height: 40vw; right: -18vw; top: -20vw"></div>
+      <canvas id="cv" width="1080" height="1920" role="img"></canvas>
+      <div class="sh">
+        <h1 class="big" data-t="shh"></h1>
+        <p data-t="shp"></p>
+        <div class="sw" id="sw" role="group"></div>
+        <button type="button" class="b p" id="d916" data-t="d916"></button
+        ><button type="button" class="b" id="d11" data-t="d11"></button
+        ><a class="b" id="tw" target="_blank" rel="noopener" data-t="tw"></a
+        ><button type="button" class="b" id="cp" data-t="cp"></button>
+        <div class="two">
+          <button type="button" class="b" data-go="story" data-t="again"></button
+          ><button type="button" class="b" data-go="dash" data-t="nav1"></button>
+        </div>
+        <p id="msg" role="status"></p>
+      </div>
+    </section>
+    <section class="view" id="dash" hidden>
+      <aside>
+        <span class="logo"
+          ><svg viewBox="0 0 30 30" aria-hidden="true">
+            <rect width="30" height="30" rx="8" fill="#dcfb4d" />
+            <path
+              d="M6 22V8l5.500 8L15 10l3.500 6L24 8v14"
+              fill="none"
+              stroke="#0a080d"
+              stroke-width="3.600"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            /></svg
+          >movieswrapped</span
+        ><button type="button" data-go="land">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.200" stroke-linejoin="round">
+            <path d="M4 11l8-7 8 7v9h-6v-6h-4v6H4z" /></svg
+          ><span data-t="home"></span></button
+        ><button type="button" data-tab="w">
+          <svg viewBox="0 0 24 24" fill="#fff"><path d="M13 2L4 14h7l-1 8 10-13h-7z" /></svg>Wrapped</button
+        ><button type="button" data-tab="s">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round">
+            <path d="M5 20v-8M12 20V4M19 20v-12" /></svg
+          ><span data-t="stats"></span>
+        </button>
+      </aside>
+      <div class="mn" id="mn"></div>
+    </section>
+
+    <script src="story.js"></script>
+  </body>
+</html>

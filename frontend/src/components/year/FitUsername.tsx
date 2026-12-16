@@ -1,21 +1,19 @@
-const DISPLAY = { fontFamily: 'var(--font-anton), Impact, "Arial Narrow Bold", sans-serif' };
-
-// Advance widths of Anton's glyphs, in em (from the font's hmtx table).
+// Advance widths of Figtree Black Italic's glyphs, in em (from the font's hmtx table at wght 900).
 // Letterboxd usernames are only [a-z0-9_], so this covers every real name.
-const ANTON_EM: Record<string, number> = {
-  a: 0.483, b: 0.501, c: 0.491, d: 0.498, e: 0.488, f: 0.28, g: 0.504, h: 0.505, i: 0.243,
-  j: 0.263, k: 0.491, l: 0.248, m: 0.758, n: 0.499, o: 0.497, p: 0.501, q: 0.498, r: 0.347,
-  s: 0.475, t: 0.305, u: 0.499, v: 0.461, w: 0.696, x: 0.459, y: 0.461, z: 0.386,
-  '0': 0.494, '1': 0.331, '2': 0.494, '3': 0.494, '4': 0.494, '5': 0.494, '6': 0.494,
-  '7': 0.494, '8': 0.494, '9': 0.494, _: 0.365, '@': 0.864,
+const FIGTREE_EM: Record<string, number> = {
+  a: 0.606, b: 0.606, c: 0.558, d: 0.606, e: 0.568, f: 0.415, g: 0.606, h: 0.579, i: 0.29,
+  j: 0.296, k: 0.587, l: 0.27, m: 0.892, n: 0.578, o: 0.589, p: 0.612, q: 0.612, r: 0.417,
+  s: 0.491, t: 0.425, u: 0.579, v: 0.59, w: 0.893, x: 0.592, y: 0.622, z: 0.464,
+  '0': 0.657, '1': 0.436, '2': 0.598, '3': 0.566, '4': 0.646, '5': 0.586, '6': 0.593,
+  '7': 0.573, '8': 0.61, '9': 0.593, _: 0.43, '@': 1.006,
 };
 
-// A little slack for rounding and for the fallback font before Anton loads.
+// A little slack for rounding and for the fallback font before Figtree loads.
 const SAFETY = 1.06;
 
-export function antonWidthEm(text: string): number {
+export function nameWidthEm(text: string): number {
   let total = 0;
-  for (const char of text.toLowerCase()) total += ANTON_EM[char] ?? 0.55;
+  for (const char of text.toLowerCase()) total += FIGTREE_EM[char] ?? 0.6;
   return total * SAFETY;
 }
 
@@ -29,18 +27,18 @@ type Props = {
 };
 
 /**
- * "@username" in Anton, sized so the whole name fills exactly one line of
+ * "@username" in Figtree Black Italic, sized so the whole name fills exactly one line of
  * its container: short names stay big, long names shrink instead of
  * breaking mid-word. Pure CSS (container query width), so it follows
  * resizes and needs no measuring on the client.
  */
 export default function FitUsername({ username, max = 72, min = 24, className = '' }: Props) {
-  const em = antonWidthEm(`@${username}`);
+  const em = nameWidthEm(`@${username}`);
   return (
     <span className="block w-full" style={{ containerType: 'inline-size' }}>
       <span
-        style={{ ...DISPLAY, fontSize: `clamp(${min}px, calc(100cqw / ${em.toFixed(3)}), ${max}px)` }}
-        className={`block leading-none [overflow-wrap:anywhere] ${className}`.trim()}
+        style={{ fontSize: `clamp(${min}px, calc(100cqw / ${em.toFixed(3)}), ${max}px)` }}
+        className={`block font-black italic leading-none [overflow-wrap:anywhere] ${className}`.trim()}
       >
         @{username}
       </span>
