@@ -1129,6 +1129,20 @@ def default_load_waitlist() -> list[str]:
     return asyncio.run(_load_waitlist_async())
 
 
+def group_rows_by_keys(rows: list[dict[str, Any]]) -> list[list[dict[str, Any]]]:
+    """Split rows into batches that each share one key set.
+
+    PostgREST rejects a bulk upsert whose objects have different keys
+    (PGRST102 "All object keys must match"). Padding the missing keys with
+    null would make merge-duplicates overwrite stored non-null values, so
+    rows that lack a key are sent as their own batch instead.
+    """
+    groups: dict[frozenset[str], list[dict[str, Any]]] = {}
+    for row in rows:
+        groups.setdefault(frozenset(row.keys()), []).append(row)
+    return list(groups.values())
+
+
 def default_upsert(table: str, rows: list[dict[str, Any]], on_conflict: str) -> bool:
     if not rows:
         return True
@@ -1138,13 +1152,14 @@ def default_upsert(table: str, rows: list[dict[str, Any]], on_conflict: str) -> 
         from app.config import settings
 
         async with await supabase_ops._client() as client:
-            response = await client.post(
-                f"{settings.supabase_url}/rest/v1/{table}",
-                headers={"Prefer": "resolution=merge-duplicates,return=minimal"},
-                params={"on_conflict": on_conflict},
-                json=rows,
-            )
-            response.raise_for_status()
+            for batch in group_rows_by_keys(rows):
+                response = await client.post(
+                    f"{settings.supabase_url}/rest/v1/{table}",
+                    headers={"Prefer": "resolution=merge-duplicates,return=minimal"},
+                    params={"on_conflict": on_conflict},
+                    json=batch,
+                )
+                response.raise_for_status()
 
     try:
         asyncio.run(_go())
