@@ -23,7 +23,7 @@ data=json.dumps(E,ensure_ascii=False).replace('</','<\\/')
 U='unicode-range:U+100-2BA,U+1E00-1EFF,U+20A0-20C0'
 F=''.join("@font-face{font-family:Figtree;font-weight:300 900;font-style:%s;src:url(../wrapped/figtree-%s-wght-%s.woff2);%s}"%(s,x,s,u) for s in('normal','italic') for x,u in(('latin',''),('latin-ext',U)))
 (ROOT / 'frontend/public/lab/2026/emails/index.html').open('w', encoding='utf-8').write('''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MoviesWrapped emails</title>
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex"><link rel="icon" href="/icon.svg" type="image/svg+xml">
 <style>'''+F+'''*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#211c2b;color:#fff;font-family:Figtree,sans-serif;min-height:100vh}
 header{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:center;padding:12px 16px;background:#211c2b}
 [role=group]{display:flex;flex-wrap:wrap;gap:4px}button{font:700 15px Figtree,sans-serif;color:#fff;background:none;border:0;border-radius:99px;min-height:44px;padding:0 15px;cursor:pointer}button:hover{background:rgba(255,255,255,.1)}button[aria-pressed=true]{background:#dcfb4d;color:#0a080d}button:focus-visible{outline:3px solid #fff;outline-offset:2px}

@@ -20,26 +20,31 @@ export default function LandingExplainer({ locale }: { locale: LandingLocale }) 
       style={cjk}
       className="mwj px-5 pb-24 pt-16"
     >
-      <nav
-        aria-label={copy.languagesLabel}
-        className="mwj-nav"
-      >
-        {LANDING_LOCALES.map((item) => {
-          const itemCopy = getLanding(item);
-          const current = item === locale;
-          return (
-            <Link
-              key={item}
-              href={LANDING_PATHS[item]}
-              hrefLang={HREFLANG[item]}
-              lang={HREFLANG[item]}
-              aria-current={current ? 'page' : undefined}
-            >
-              {itemCopy.shortLabel}
-            </Link>
-          );
-        })}
-      </nav>
+      <div className="mwj-nav">
+        <Link href={LANDING_PATHS[locale]} aria-label="MoviesWrapped" className="mwj-home">
+          <svg aria-hidden="true" viewBox="0 0 30 30" width="38" height="38">
+            <rect width="30" height="30" rx="8" fill="#dcfb4d" />
+            <path d="M6 22V8l5.5 8L15 10l3.5 6L24 8v14" fill="none" stroke="#0a080d" strokeWidth="3.6" strokeLinejoin="round" strokeLinecap="round" />
+          </svg>
+        </Link>
+        <nav aria-label={copy.languagesLabel}>
+          {LANDING_LOCALES.map((item) => {
+            const itemCopy = getLanding(item);
+            const current = item === locale;
+            return (
+              <Link
+                key={item}
+                href={LANDING_PATHS[item]}
+                hrefLang={HREFLANG[item]}
+                lang={HREFLANG[item]}
+                aria-current={current ? 'page' : undefined}
+              >
+                {itemCopy.shortLabel}
+              </Link>
+            );
+          })}
+        </nav>
+      </div>
 
       <article className="mx-auto flex w-full max-w-2xl flex-col gap-12">
         <p className="text-lg leading-relaxed font-medium">{copy.lede}</p>

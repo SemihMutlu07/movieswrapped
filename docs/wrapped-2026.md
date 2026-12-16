@@ -74,6 +74,10 @@ To retake every picture, build the site and run `python tools/wrapped-2026/scree
 
 `netlify.toml` sends `/year`, `/u/...`, `/story`, `/lab` and `/dev` to `/join` until December 31, so nobody finds the wraps early. That also closes the overview page on the live site; open it with `npm run dev:frontend`. The wrap emails link to `/year`, so **delete the block between `BEGIN pre-drop redirects` and `END pre-drop redirects` and deploy before any wrap email goes out**, the December 30 test included.
 
+## Logo
+
+The lime tile with the black M. `frontend/public/brand/` has the mark, the wordmark for dark and light backgrounds, one-colour versions and a square profile picture. Browser and phone icons and the link-preview images come from the same shape. To change any of them, edit `tools/wrapped-2026/logo.py` and run it; do not edit the files by hand. Colours: lime `#dcfb4d`, black `#0a080d`.
+
 ## Languages
 
 | | English, Turkish | Spanish, Portuguese, Indonesian, Chinese |

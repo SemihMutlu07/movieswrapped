@@ -201,9 +201,11 @@ select.mwj-field option { background: #1a1622; color: #fff; }
 .mwj-ticket-n { font-size: 34px; white-space: nowrap; }
 
 /* ---- reading section below the form */
-.mwj-nav { position: fixed; inset: 0 0 auto; z-index: 90; display: flex; gap: 4px; overflow-x: auto; padding: 10px 14px; background: linear-gradient(#0a080df2 55%, #0a080d00); }
+.mwj-nav { position: fixed; inset: 0 0 auto; z-index: 90; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; background: linear-gradient(#0a080df2 55%, #0a080d00); }
+.mwj-nav nav { display: flex; gap: 4px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .mwj-nav a { flex: none; display: grid; place-items: center; min-height: 40px; padding: 0 14px; border-radius: 99px; font-size: 14px; font-weight: 700; color: #fff; }
-.mwj-nav a:first-child { margin-left: auto; }
+.mwj-nav .mwj-home { min-height: 0; padding: 0; border-radius: 11px; }
+@media (max-width: 400px) { .mwj-nav nav a { padding: 0 10px; } .mwj-nav nav { gap: 2px; } }
 .mwj-nav a:hover { background: rgba(255, 255, 255, 0.14); }
 .mwj-nav a[aria-current="page"] { background: var(--lime); color: var(--ink); }
 .mwj-h2 { font-size: clamp(28px, 6vw, 40px); line-height: 1; }

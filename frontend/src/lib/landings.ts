@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-import { OG_LANDING_IMAGE, OG_SHARE_IMAGE, SITE_URL } from '@/lib/seo';
+import { OG_LANDING_IMAGE, SITE_URL } from '@/lib/seo';
 
 /**
  * Indexable landing pages for "Letterboxd Wrapped" queries.
@@ -624,7 +624,7 @@ export function landingJsonLd(locale: LandingLocale) {
         '@id': `${SITE_URL}/#organization`,
         name: 'Movies Wrapped',
         url: SITE_URL,
-        logo: `${SITE_URL}${OG_SHARE_IMAGE}`,
+        logo: `${SITE_URL}/assets/favicon-512x512.png`,
         description: copy.disclaimer,
       },
       {
