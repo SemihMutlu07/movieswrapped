@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>MoviesWrapped 2026, all parts</title>
+    <style>
+      @font-face { font-family: Fig; src: url(wrapped/figtree-latin-wght-normal.woff2); font-weight: 300 900; }
+      @font-face { font-family: Fig; src: url(wrapped/figtree-latin-wght-italic.woff2); font-weight: 300 900; font-style: italic; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #0a080d; color: #fff; font: 500 17px/1.5 Fig, sans-serif; }
+      main { overflow-x: clip; max-width: 1320px; margin: 0 auto; padding: 56px 24px 80px; }
+      h1 { margin: 0 0 40px; font-size: clamp(44px, 8vw, 84px); font-weight: 900; font-style: italic; line-height: 0.92; letter-spacing: -0.035em; text-transform: uppercase; transform: rotate(-3deg); transform-origin: 0 50%; }
+      h1 span { color: #dcfb4d; }
+      h2 { margin: 0; font-size: 26px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.15; }
+      a { color: #d8bcff; font-weight: 700; text-underline-offset: 4px; }
+      a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+      .phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+      .phones p { margin: 6px 0 16px; min-height: 4.5em; color: #d5cfde; }
+      .phone { position: relative; width: 312px; height: 675px; margin-top: 16px; overflow: hidden; border-radius: 32px; isolation: isolate; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25), 0 30px 80px rgba(109, 40, 255, 0.35); }
+      iframe { width: 390px; height: 844px; border: 0; transform: scale(0.8); transform-origin: 0 0; border-radius: 40px; background: #0a080d; }
+      .list { margin-top: 72px; }
+      table { width: 100%; margin-top: 18px; border-collapse: collapse; text-align: left; }
+      th, td { padding: 14px 16px 14px 0; border-top: 1px solid rgba(255, 255, 255, 0.2); vertical-align: top; }
+      thead th { border: 0; padding-bottom: 8px; color: #d5cfde; font-weight: 600; }
+      .ok { color: #dcfb4d; font-weight: 800; }
+      .old { color: #ffb04a; font-weight: 800; }
+      .scroll { overflow-x: auto; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>MoviesWrapped <span>2026</span></h1>
+      <div class="phones">
+        <section>
+          <h2>Wrapped</h2>
+          <p>The 14-screen story, share card and dashboard. A demo on one saved diary, not connected to users yet.</p>
+          <a href="wrapped/index.html">Open full size</a>
+          <div class="phone"><iframe src="wrapped/index.html" title="Wrapped demo"></iframe></div>
+        </section>
+        <section>
+          <h2>Join page</h2>
+          <p>The real waitlist page. Finishing the form here signs up a real person.</p>
+          <a href="/join">Open full size</a>
+          <div class="phone"><iframe src="/join" title="Join page" loading="lazy"></iframe></div>
+        </section>
+        <section>
+          <h2>Emails</h2>
+          <p>Waitlist, Dec 31 wrap, no films, and the unsubscribe pages, in both languages. A preview that sends nothing.</p>
+          <a href="emails/index.html">Open full size</a>
+          <div class="phone"><iframe src="emails/index.html" title="Email previews" loading="lazy"></iframe></div>
+        </section>
+      </div>
+      <section class="list">
+        <h2>Everything people can see</h2>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Part</th><th>Look</th><th>Where to change it</th></tr></thead>
+            <tbody>
+              <tr><td><a href="wrapped/index.html">Wrapped story</a></td><td class="ok">2026, demo</td><td>frontend/public/lab/2026/wrapped</td></tr>
+              <tr><td><a href="/join">Join, English</a> and <a href="/tr">Turkish</a></td><td class="ok">2026</td><td>frontend/src/components/year/WaitlistSignup.tsx, join.css</td></tr>
+              <tr><td>Landings: <a href="/es">Spanish</a>, <a href="/zh-tw">Chinese</a>, <a href="/id">Indonesian</a>, <a href="/pt-br">Portuguese</a></td><td class="ok">2026</td><td>frontend/src/components/seo/LandingExplainer.tsx</td></tr>
+              <tr><td><a href="emails/index.html">Emails and unsubscribe pages</a></td><td class="ok">2026</td><td>backend/app/services/mailer.py</td></tr>
+              <tr><td><a href="/year?u=semihmutsuz">Live year wrap</a></td><td class="old">Old</td><td>frontend/src/components/year/YearWrapped.tsx</td></tr>
+              <tr><td><a href="/privacy">Privacy</a></td><td class="old">Old</td><td>frontend/src/components/year/PrivacyContent.tsx</td></tr>
+              <tr><td><a href="/upload">Full-history upload</a> and results</td><td class="old">Old</td><td>frontend/src/app/(site)/upload, frontend/src/containers/results</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
