@@ -1,4 +1,4 @@
-"""Waitlist teaser: count this year's diary logs from the profile RSS."""
+"""Waitlist teaser: an exact count of this year's diary logs, or no number."""
 
 from __future__ import annotations
 
@@ -10,6 +10,7 @@ from httpx import ASGITransport, AsyncClient
 
 from app.services.diary_year import (
     RSS_FEED_CAP,
+    RSS_FEED_CAP_OLD,
     DiaryYearError,
     FetchedPage,
     clear_diary_year_state,
@@ -52,18 +53,64 @@ def test_counts_only_this_year_and_is_exact_when_feed_reaches_last_year():
     assert result["source"] == "rss"
 
 
-def test_full_feed_of_this_year_is_capped():
-    items = [(f"F{i}", "2026-06-01") for i in range(RSS_FEED_CAP)]
-    result = get_year_teaser("heavy", 2026, fetch=lambda url, _t: _page(_rss(items), url=url))
-    assert result["film_count"] == RSS_FEED_CAP
+PROFILE = (
+    '<h4 class="profile-statistic"><a><span class="value">1,842</span><span class="definition">Films</span></a></h4>'
+    '<h4 class="profile-statistic"><a><span class="value">1,063</span><span class="definition">This year</span></a></h4>'
+)
+LIST_ITEM = "<item><title>A list</title><link>https://letterboxd.com/u/list/a/</link></item>"
+CHALLENGE = "<html><head><title>Just a moment...</title></head><body>cdn-cgi/challenge</body></html>"
+
+
+def _site(rss, profile=None, calls=None):
+    """Serve the feed, and the profile page as (text, status) or an exception."""
+    def fetch(url, _t):
+        if calls is not None:
+            calls.append(url)
+        if url.endswith("/rss/"):
+            return _page(rss, url=url)
+        if isinstance(profile, Exception):
+            raise profile
+        assert profile is not None, "profile page must not be requested"
+        return _page(profile[0], profile[1], url)
+    return fetch
+
+
+def _films(count):
+    return [(f"F{i}", "2026-06-01") for i in range(count)]
+
+
+@pytest.fixture
+def in_2026(monkeypatch):
+    monkeypatch.setattr("app.services.diary_year._current_year", lambda: 2026)
+
+
+@pytest.mark.parametrize("count", [RSS_FEED_CAP, RSS_FEED_CAP_OLD])
+def test_full_feed_uses_the_exact_profile_count(in_2026, count):
+    result = get_year_teaser("heavy", 2026, fetch=_site(_rss(_films(count)), (PROFILE, 200)))
+    assert (result["film_count"], result["capped"], result["source"]) == (1063, False, "profile")
+
+
+@pytest.mark.parametrize("profile", [(CHALLENGE, 403), ("<html></html>", 200), TimeoutError("slow")])
+def test_full_feed_without_a_profile_count_gives_no_number(in_2026, profile):
+    result = get_year_teaser("heavy", 2026, fetch=_site(_rss(_films(RSS_FEED_CAP)), profile))
+    assert result["ok"] is True
+    assert result["film_count"] is None
     assert result["capped"] is True
 
 
-def test_full_feed_that_reaches_last_year_is_not_capped():
-    items = [(f"F{i}", "2026-06-01") for i in range(RSS_FEED_CAP - 1)] + [("Old", "2025-12-31")]
-    result = get_year_teaser("steady", 2026, fetch=lambda url, _t: _page(_rss(items), url=url))
-    assert result["film_count"] == RSS_FEED_CAP - 1
-    assert result["capped"] is False
+def test_profile_count_is_not_used_once_the_year_is_over(monkeypatch):
+    monkeypatch.setattr("app.services.diary_year._current_year", lambda: 2027)
+    calls = []
+    result = get_year_teaser("heavy", 2026, fetch=_site(_rss(_films(RSS_FEED_CAP)), calls=calls))
+    assert result["film_count"] is None
+    assert calls == ["https://letterboxd.com/heavy/rss/"]
+
+
+@pytest.mark.parametrize("count", [0, 1, RSS_FEED_CAP - 1, 31])
+def test_feed_that_is_not_full_is_exact_and_lists_do_not_count(count):
+    rss = _rss(_films(count)).replace("</channel>", LIST_ITEM * 10 + "</channel>")
+    result = get_year_teaser("light", 2026, fetch=_site(rss))
+    assert (result["film_count"], result["capped"], result["source"]) == (count, False, "rss")
 
 
 def test_unknown_profile_is_user_not_found():

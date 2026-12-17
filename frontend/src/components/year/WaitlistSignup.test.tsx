@@ -125,11 +125,13 @@ describe('WaitlistSignup', () => {
     expect(screen.getByText('@you')).toBeInTheDocument();
   });
 
-  it('says 50+ when the feed is capped', async () => {
-    fetchYearTeaser.mockResolvedValue({ ok: true, username: 'heavy', year: 2026, film_count: 50, capped: true, source: 'rss' });
+  it('shows no number when the exact count could not be read', async () => {
+    fetchYearTeaser.mockResolvedValue({ ok: true, username: 'heavy', year: 2026, film_count: null, capped: true, source: 'rss' });
     renderPage();
     await findDiary('heavy');
-    expect(await screen.findByText('50+')).toBeInTheDocument();
+    expect(await screen.findByText(/your full 2026 count comes with your wrap/i)).toBeInTheDocument();
+    expect(screen.queryByText(/films in 2026 so far/i)).not.toBeInTheDocument();
+    expect(screen.getByLabelText(/^email$/i)).toBeInTheDocument();
   });
 
   it('stops on an unknown profile', async () => {

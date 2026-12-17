@@ -402,10 +402,11 @@ export type YearTeaser = {
   ok: true;
   username: string;
   year: number;
-  film_count: number;
+  /** null when Letterboxd's feed is cut off and the exact number could not be read. */
+  film_count: number | null;
   capped: boolean;
   newest_watch?: string | null;
-  source: 'rss' | 'stored';
+  source: 'rss' | 'profile' | 'stored';
 };
 
 export type WaitlistJoin = {
