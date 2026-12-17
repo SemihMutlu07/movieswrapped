@@ -92,6 +92,20 @@ async def select(table: str, params: dict[str, str]) -> list[dict[str, Any]]:
         return []
 
 
+async def select_strict(table: str, params: dict[str, str]) -> list[dict[str, Any]] | None:
+    """Like select, but None on an error, for callers that must not mistake a failure for no rows."""
+    if not settings.supabase_enabled:
+        return None
+    try:
+        async with await _client() as client:
+            resp = await client.get(f"{settings.supabase_url}/rest/v1/{table}", params=params)
+            resp.raise_for_status()
+            return resp.json()
+    except Exception as exc:
+        logger.warning("Failed to load rows from %s: %s", table, exc)
+        return None
+
+
 async def upsert(table: str, row: dict[str, Any], *, on_conflict: str) -> bool:
     """Best-effort UPSERT one row to `table`. Returns False on any error."""
     try:
@@ -183,6 +197,9 @@ EXPECTED_OPS_TABLES = (
     "ops_tasks",
     "scrape_result_cache",
     "year_requests",
+    # Present after migration 014 is run by hand. The batch does not apply it.
+    "films",
+    "year_wrapped",
 )
 
 

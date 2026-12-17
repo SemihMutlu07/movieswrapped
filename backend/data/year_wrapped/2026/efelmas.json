@@ -20,8 +20,8 @@
     "unique_films": 34,
     "rewatch_known": true,
     "rewatch_count": 0,
-    "rated_count": 34,
-    "average_rating": 3.32,
+    "rated_count": 30,
+    "average_rating": 3.77,
     "busiest_month": "2026-01",
     "first_watch": "2026-01-01",
     "last_watch": "2026-07-01",
@@ -123,7 +123,7 @@
       "title": "Iron Maiden: Burning Ambition",
       "release_year": 2026,
       "watch_date": "2026-05-24",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/iron-maiden-burning-ambition/",
       "slug": "iron-maiden-burning-ambition"
@@ -213,7 +213,7 @@
       "title": "Hannah Montana 20th Anniversary Special",
       "release_year": 2026,
       "watch_date": "2026-03-29",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/hannah-montana-20th-anniversary-special/",
       "slug": "hannah-montana-20th-anniversary-special"
@@ -357,7 +357,7 @@
       "title": "Hello My Dear",
       "release_year": 2021,
       "watch_date": "2026-01-04",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/hello-my-dear/",
       "slug": "hello-my-dear"
@@ -375,7 +375,7 @@
       "title": "Stranger Things 5: The Finale",
       "release_year": 2025,
       "watch_date": "2026-01-01",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/stranger-things-5-the-finale/",
       "slug": "stranger-things-5-the-finale"
@@ -400,5 +400,6 @@
     "diary_entries": 34
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:57:32Z"
+  "generated_at": "2026-12-04T11:57:32Z",
+  "needs_rescrape": true
 }

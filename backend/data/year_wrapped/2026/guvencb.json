@@ -32,8 +32,8 @@
     "unique_films": 136,
     "rewatch_known": true,
     "rewatch_count": 17,
-    "rated_count": 143,
-    "average_rating": 0.57,
+    "rated_count": 22,
+    "average_rating": 3.7,
     "busiest_month": "2026-03",
     "first_watch": "2026-01-01",
     "last_watch": "2026-11-23",
@@ -90,7 +90,7 @@
       "title": "Wicker",
       "release_year": 2026,
       "watch_date": "2026-11-23",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/wicker/",
       "slug": "wicker"
@@ -99,7 +99,7 @@
       "title": "2 or 3 Things I Know About Her",
       "release_year": 1967,
       "watch_date": "2026-11-13",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/2-or-3-things-i-know-about-her/",
       "slug": "2-or-3-things-i-know-about-her"
@@ -108,7 +108,7 @@
       "title": "Masculin Féminin",
       "release_year": 1966,
       "watch_date": "2026-11-11",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/masculin-feminin/",
       "slug": "masculin-feminin"
@@ -117,7 +117,7 @@
       "title": "Vivre Sa Vie",
       "release_year": 1962,
       "watch_date": "2026-11-10",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/vivre-sa-vie/",
       "slug": "vivre-sa-vie"
@@ -126,7 +126,7 @@
       "title": "Breathless",
       "release_year": 1960,
       "watch_date": "2026-11-10",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/breathless/",
       "slug": "breathless"
@@ -135,7 +135,7 @@
       "title": "Cléo from 5 to 7",
       "release_year": 1962,
       "watch_date": "2026-11-10",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/cleo-from-5-to-7/",
       "slug": "cleo-from-5-to-7"
@@ -144,7 +144,7 @@
       "title": "The 400 Blows",
       "release_year": 1959,
       "watch_date": "2026-11-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-400-blows/",
       "slug": "the-400-blows"
@@ -180,7 +180,7 @@
       "title": "Nightcrawler",
       "release_year": 2014,
       "watch_date": "2026-10-29",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/nightcrawler/",
       "slug": "nightcrawler"
@@ -189,7 +189,7 @@
       "title": "Acı Hayat",
       "release_year": 1962,
       "watch_date": "2026-10-29",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/ac-hayat-1962/",
       "slug": "ac-hayat-1962"
@@ -207,7 +207,7 @@
       "title": "Danton",
       "release_year": 1983,
       "watch_date": "2026-10-13",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/danton-1983/",
       "slug": "danton-1983"
@@ -216,7 +216,7 @@
       "title": "El Camino: A Breaking Bad Movie",
       "release_year": 2019,
       "watch_date": "2026-10-11",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/el-camino-a-breaking-bad-movie/",
       "slug": "el-camino-a-breaking-bad-movie"
@@ -225,7 +225,7 @@
       "title": "There Will Be Blood",
       "release_year": 2007,
       "watch_date": "2026-10-04",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/there-will-be-blood/",
       "slug": "there-will-be-blood"
@@ -234,7 +234,7 @@
       "title": "I Want Your Sex",
       "release_year": 2026,
       "watch_date": "2026-10-04",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/i-want-your-sex/",
       "slug": "i-want-your-sex"
@@ -252,7 +252,7 @@
       "title": "Teenage Sex and Death at Camp Miasma",
       "release_year": 2026,
       "watch_date": "2026-09-26",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/teenage-sex-and-death-at-camp-miasma/",
       "slug": "teenage-sex-and-death-at-camp-miasma"
@@ -261,7 +261,7 @@
       "title": "The Rip",
       "release_year": 2026,
       "watch_date": "2026-09-23",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-rip-2026/",
       "slug": "the-rip-2026"
@@ -270,7 +270,7 @@
       "title": "My First Day of Summer",
       "release_year": 2026,
       "watch_date": "2026-09-16",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/my-first-day-of-summer/",
       "slug": "my-first-day-of-summer"
@@ -279,7 +279,7 @@
       "title": "A Few Moments of Happiness",
       "release_year": 2026,
       "watch_date": "2026-09-16",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/a-few-moments-of-happiness/",
       "slug": "a-few-moments-of-happiness"
@@ -288,7 +288,7 @@
       "title": "Test Track",
       "release_year": 2026,
       "watch_date": "2026-09-16",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/test-track/",
       "slug": "test-track"
@@ -297,7 +297,7 @@
       "title": "Black Mirror: Common People",
       "release_year": 2025,
       "watch_date": "2026-09-16",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/black-mirror-common-people/",
       "slug": "black-mirror-common-people"
@@ -306,7 +306,7 @@
       "title": "Black Mirror: Hotel Reverie",
       "release_year": 2025,
       "watch_date": "2026-09-15",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/black-mirror-hotel-reverie/",
       "slug": "black-mirror-hotel-reverie"
@@ -315,7 +315,7 @@
       "title": "4 Months, 3 Weeks and 2 Days",
       "release_year": 2007,
       "watch_date": "2026-09-15",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/4-months-3-weeks-and-2-days/",
       "slug": "4-months-3-weeks-and-2-days"
@@ -333,7 +333,7 @@
       "title": "Black Mirror: Beyond the Sea",
       "release_year": 2023,
       "watch_date": "2026-09-10",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/black-mirror-beyond-the-sea/",
       "slug": "black-mirror-beyond-the-sea"
@@ -342,7 +342,7 @@
       "title": "Black Mirror: Striking Vipers",
       "release_year": 2019,
       "watch_date": "2026-09-08",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/black-mirror-striking-vipers/",
       "slug": "black-mirror-striking-vipers"
@@ -351,7 +351,7 @@
       "title": "Black Mirror: Black Museum",
       "release_year": 2017,
       "watch_date": "2026-09-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/black-mirror-black-museum/",
       "slug": "black-mirror-black-museum"
@@ -360,7 +360,7 @@
       "title": "Black Mirror: Metalhead",
       "release_year": 2017,
       "watch_date": "2026-09-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/black-mirror-metalhead/",
       "slug": "black-mirror-metalhead"
@@ -369,7 +369,7 @@
       "title": "Black Mirror: Hang the DJ",
       "release_year": 2017,
       "watch_date": "2026-09-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/black-mirror-hang-the-dj/",
       "slug": "black-mirror-hang-the-dj"
@@ -378,7 +378,7 @@
       "title": "Black Mirror: Crocodile",
       "release_year": 2017,
       "watch_date": "2026-09-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/black-mirror-crocodile/",
       "slug": "black-mirror-crocodile"
@@ -387,7 +387,7 @@
       "title": "Black Mirror: Arkangel",
       "release_year": 2017,
       "watch_date": "2026-09-06",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/black-mirror-arkangel/",
       "slug": "black-mirror-arkangel"
@@ -396,7 +396,7 @@
       "title": "Black Mirror: Hated in the Nation",
       "release_year": 2016,
       "watch_date": "2026-09-05",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/black-mirror-hated-in-the-nation/",
       "slug": "black-mirror-hated-in-the-nation"
@@ -405,7 +405,7 @@
       "title": "Black Mirror: USS Callister",
       "release_year": 2017,
       "watch_date": "2026-09-04",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/black-mirror-uss-callister/",
       "slug": "black-mirror-uss-callister"
@@ -414,7 +414,7 @@
       "title": "Black Mirror: Men Against Fire",
       "release_year": 2016,
       "watch_date": "2026-09-04",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/black-mirror-men-against-fire/",
       "slug": "black-mirror-men-against-fire"
@@ -423,7 +423,7 @@
       "title": "Black Mirror: San Junipero",
       "release_year": 2016,
       "watch_date": "2026-09-04",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/black-mirror-san-junipero/",
       "slug": "black-mirror-san-junipero"
@@ -432,7 +432,7 @@
       "title": "Black Mirror: Playtest",
       "release_year": 2016,
       "watch_date": "2026-09-03",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/black-mirror-playtest/",
       "slug": "black-mirror-playtest"
@@ -441,7 +441,7 @@
       "title": "Black Mirror: White Christmas",
       "release_year": 2014,
       "watch_date": "2026-09-03",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/black-mirror-white-christmas/",
       "slug": "black-mirror-white-christmas"
@@ -450,7 +450,7 @@
       "title": "Black Mirror: The Waldo Moment",
       "release_year": 2013,
       "watch_date": "2026-09-03",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/black-mirror-the-waldo-moment/",
       "slug": "black-mirror-the-waldo-moment"
@@ -459,7 +459,7 @@
       "title": "Black Mirror: White Bear",
       "release_year": 2013,
       "watch_date": "2026-09-03",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/black-mirror-white-bear/",
       "slug": "black-mirror-white-bear"
@@ -468,7 +468,7 @@
       "title": "Black Mirror: Be Right Back",
       "release_year": 2013,
       "watch_date": "2026-09-03",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/black-mirror-be-right-back/",
       "slug": "black-mirror-be-right-back"
@@ -477,7 +477,7 @@
       "title": "Black Mirror: Nosedive",
       "release_year": 2016,
       "watch_date": "2026-09-03",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/black-mirror-nosedive/",
       "slug": "black-mirror-nosedive"
@@ -486,7 +486,7 @@
       "title": "Black Mirror: Joan Is Awful",
       "release_year": 2023,
       "watch_date": "2026-09-03",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/black-mirror-joan-is-awful/",
       "slug": "black-mirror-joan-is-awful"
@@ -495,7 +495,7 @@
       "title": "Obsession",
       "release_year": 2025,
       "watch_date": "2026-08-19",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/obsession-2025/",
       "slug": "obsession-2025"
@@ -504,7 +504,7 @@
       "title": "The Invite",
       "release_year": 2026,
       "watch_date": "2026-08-13",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-invite-2026/",
       "slug": "the-invite-2026"
@@ -513,7 +513,7 @@
       "title": "Batman: The Dark Knight Returns, Part 2",
       "release_year": 2013,
       "watch_date": "2026-08-09",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/batman-the-dark-knight-returns-part-2/",
       "slug": "batman-the-dark-knight-returns-part-2"
@@ -522,7 +522,7 @@
       "title": "Batman: The Dark Knight Returns, Part 1",
       "release_year": 2012,
       "watch_date": "2026-08-08",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/batman-the-dark-knight-returns-part-1/",
       "slug": "batman-the-dark-knight-returns-part-1"
@@ -531,7 +531,7 @@
       "title": "The Odyssey",
       "release_year": 2026,
       "watch_date": "2026-08-07",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
       "slug": "the-odyssey-2026"
@@ -540,7 +540,7 @@
       "title": "X-Men: Days of Future Past",
       "release_year": 2014,
       "watch_date": "2026-08-05",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/x-men-days-of-future-past/",
       "slug": "x-men-days-of-future-past"
@@ -549,7 +549,7 @@
       "title": "Spider-Man: Brand New Day",
       "release_year": 2026,
       "watch_date": "2026-08-05",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/spider-man-brand-new-day/",
       "slug": "spider-man-brand-new-day"
@@ -558,7 +558,7 @@
       "title": "Spider-Man: Brand New Day",
       "release_year": 2026,
       "watch_date": "2026-08-02",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/spider-man-brand-new-day/",
       "slug": "spider-man-brand-new-day"
@@ -576,7 +576,7 @@
       "title": "Scary Movie",
       "release_year": 2026,
       "watch_date": "2026-07-30",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/scary-movie-2026/",
       "slug": "scary-movie-2026"
@@ -585,7 +585,7 @@
       "title": "Spider-Man: Homecoming",
       "release_year": 2017,
       "watch_date": "2026-07-30",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/spider-man-homecoming/",
       "slug": "spider-man-homecoming"
@@ -594,7 +594,7 @@
       "title": "American Doctor",
       "release_year": 2026,
       "watch_date": "2026-04-19",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/american-doctor/",
       "slug": "american-doctor"
@@ -603,7 +603,7 @@
       "title": "Connemara",
       "release_year": 2025,
       "watch_date": "2026-04-18",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/connemara/",
       "slug": "connemara"
@@ -612,7 +612,7 @@
       "title": "Mahi",
       "release_year": 2026,
       "watch_date": "2026-04-18",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/mahi/",
       "slug": "mahi"
@@ -621,7 +621,7 @@
       "title": "Hen",
       "release_year": 2025,
       "watch_date": "2026-04-17",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/hen-2025/",
       "slug": "hen-2025"
@@ -630,7 +630,7 @@
       "title": "Lali",
       "release_year": 2026,
       "watch_date": "2026-04-17",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/lali/",
       "slug": "lali"
@@ -639,7 +639,7 @@
       "title": "Hearts on Fire",
       "release_year": 2025,
       "watch_date": "2026-04-16",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/hearts-on-fire/",
       "slug": "hearts-on-fire"
@@ -648,7 +648,7 @@
       "title": "Ish",
       "release_year": 2025,
       "watch_date": "2026-04-16",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/ish-2025/",
       "slug": "ish-2025"
@@ -657,7 +657,7 @@
       "title": "The Wolf, the Fox, and the Leopard",
       "release_year": 2025,
       "watch_date": "2026-04-15",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-wolf-the-fox-and-the-leopard/",
       "slug": "the-wolf-the-fox-and-the-leopard"
@@ -666,7 +666,7 @@
       "title": "Sons of Detroit",
       "release_year": 2025,
       "watch_date": "2026-04-15",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/sons-of-detroit/",
       "slug": "sons-of-detroit"
@@ -675,7 +675,7 @@
       "title": "The Last Viking",
       "release_year": 2025,
       "watch_date": "2026-04-14",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-last-viking-2025/",
       "slug": "the-last-viking-2025"
@@ -684,7 +684,7 @@
       "title": "Short Summer",
       "release_year": 2025,
       "watch_date": "2026-04-14",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/short-summer-2025/",
       "slug": "short-summer-2025"
@@ -693,7 +693,7 @@
       "title": "Pompei: Below the Clouds",
       "release_year": 2025,
       "watch_date": "2026-04-12",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/pompei-below-the-clouds/",
       "slug": "pompei-below-the-clouds"
@@ -702,7 +702,7 @@
       "title": "Beachcomber",
       "release_year": 2025,
       "watch_date": "2026-04-12",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/beachcomber-2025/",
       "slug": "beachcomber-2025"
@@ -711,7 +711,7 @@
       "title": "Hold onto Me",
       "release_year": 2026,
       "watch_date": "2026-04-12",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/hold-onto-me/",
       "slug": "hold-onto-me"
@@ -729,7 +729,7 @@
       "title": "Together",
       "release_year": 2025,
       "watch_date": "2026-04-10",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/together-2025/",
       "slug": "together-2025"
@@ -747,7 +747,7 @@
       "title": "Project Hail Mary",
       "release_year": 2026,
       "watch_date": "2026-04-02",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/project-hail-mary/",
       "slug": "project-hail-mary"
@@ -756,7 +756,7 @@
       "title": "Yellow Letters",
       "release_year": 2026,
       "watch_date": "2026-03-31",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/yellow-letters/",
       "slug": "yellow-letters"
@@ -765,7 +765,7 @@
       "title": "Alien: Romulus",
       "release_year": 2024,
       "watch_date": "2026-03-31",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/alien-romulus/",
       "slug": "alien-romulus"
@@ -774,7 +774,7 @@
       "title": "Alien: Covenant",
       "release_year": 2017,
       "watch_date": "2026-03-30",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/alien-covenant/",
       "slug": "alien-covenant"
@@ -783,7 +783,7 @@
       "title": "Prometheus",
       "release_year": 2012,
       "watch_date": "2026-03-30",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/prometheus/",
       "slug": "prometheus"
@@ -792,7 +792,7 @@
       "title": "Alien Resurrection",
       "release_year": 1997,
       "watch_date": "2026-03-29",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/alien-resurrection/",
       "slug": "alien-resurrection"
@@ -819,7 +819,7 @@
       "title": "Alien³",
       "release_year": 1992,
       "watch_date": "2026-03-26",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/alien-3/",
       "slug": "alien-3"
@@ -828,7 +828,7 @@
       "title": "Swiped",
       "release_year": 2025,
       "watch_date": "2026-03-23",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/swiped-2025/",
       "slug": "swiped-2025"
@@ -837,7 +837,7 @@
       "title": "Aliens",
       "release_year": 1986,
       "watch_date": "2026-03-23",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/aliens/",
       "slug": "aliens"
@@ -855,7 +855,7 @@
       "title": "White House Down",
       "release_year": 2013,
       "watch_date": "2026-03-22",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/white-house-down/",
       "slug": "white-house-down"
@@ -864,7 +864,7 @@
       "title": "Alien",
       "release_year": 1979,
       "watch_date": "2026-03-22",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/alien/",
       "slug": "alien"
@@ -873,7 +873,7 @@
       "title": "Moneyball",
       "release_year": 2011,
       "watch_date": "2026-03-18",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/moneyball/",
       "slug": "moneyball"
@@ -882,7 +882,7 @@
       "title": "Oppenheimer",
       "release_year": 2023,
       "watch_date": "2026-03-17",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/oppenheimer-2023/",
       "slug": "oppenheimer-2023"
@@ -891,7 +891,7 @@
       "title": "A Freedom",
       "release_year": null,
       "watch_date": "2026-03-16",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/a-freedom/",
       "slug": "a-freedom"
@@ -900,7 +900,7 @@
       "title": "BELT",
       "release_year": 2025,
       "watch_date": "2026-03-16",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/belt/",
       "slug": "belt"
@@ -909,7 +909,7 @@
       "title": "Chicken Heads",
       "release_year": 2024,
       "watch_date": "2026-03-16",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/chicken-heads-2024/",
       "slug": "chicken-heads-2024"
@@ -918,7 +918,7 @@
       "title": "Appetite for Destruction",
       "release_year": 2025,
       "watch_date": "2026-03-15",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/appetite-for-destruction/",
       "slug": "appetite-for-destruction"
@@ -927,7 +927,7 @@
       "title": "Marty Supreme",
       "release_year": 2025,
       "watch_date": "2026-03-15",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/marty-supreme/",
       "slug": "marty-supreme"
@@ -936,7 +936,7 @@
       "title": "Hamnet",
       "release_year": 2025,
       "watch_date": "2026-03-15",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/hamnet/",
       "slug": "hamnet"
@@ -945,7 +945,7 @@
       "title": "F1",
       "release_year": 2025,
       "watch_date": "2026-03-15",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/f1/",
       "slug": "f1"
@@ -954,7 +954,7 @@
       "title": "Train Dreams",
       "release_year": 2025,
       "watch_date": "2026-03-14",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/train-dreams/",
       "slug": "train-dreams"
@@ -963,7 +963,7 @@
       "title": "One Battle After Another",
       "release_year": 2025,
       "watch_date": "2026-03-14",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/one-battle-after-another/",
       "slug": "one-battle-after-another"
@@ -972,7 +972,7 @@
       "title": "Sinners",
       "release_year": 2025,
       "watch_date": "2026-03-14",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/sinners-2025/",
       "slug": "sinners-2025"
@@ -990,7 +990,7 @@
       "title": "A Family",
       "release_year": 2024,
       "watch_date": "2026-03-12",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/a-family-2024-1/",
       "slug": "a-family-2024-1"
@@ -999,7 +999,7 @@
       "title": "I’ll Leave You Two Alone",
       "release_year": 2021,
       "watch_date": "2026-03-12",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/ill-leave-you-two-alone/",
       "slug": "ill-leave-you-two-alone"
@@ -1017,7 +1017,7 @@
       "title": "A Family",
       "release_year": 2024,
       "watch_date": "2026-03-11",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/a-family-2024-1/",
       "slug": "a-family-2024-1"
@@ -1026,7 +1026,7 @@
       "title": "I’ll Leave You Two Alone",
       "release_year": 2021,
       "watch_date": "2026-03-11",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/ill-leave-you-two-alone/",
       "slug": "ill-leave-you-two-alone"
@@ -1035,7 +1035,7 @@
       "title": "Until Death Do Us Part",
       "release_year": 2025,
       "watch_date": "2026-03-11",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/until-death-do-us-part-2025-1/",
       "slug": "until-death-do-us-part-2025-1"
@@ -1044,7 +1044,7 @@
       "title": "Home Made",
       "release_year": 2025,
       "watch_date": "2026-03-11",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/home-made-2025/",
       "slug": "home-made-2025"
@@ -1053,7 +1053,7 @@
       "title": "Feridun",
       "release_year": 2025,
       "watch_date": "2026-03-11",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/feridun/",
       "slug": "feridun"
@@ -1062,7 +1062,7 @@
       "title": "Feridun",
       "release_year": 2025,
       "watch_date": "2026-03-11",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/feridun/",
       "slug": "feridun"
@@ -1071,7 +1071,7 @@
       "title": "Salvation",
       "release_year": 2026,
       "watch_date": "2026-03-09",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/salvation-2026/",
       "slug": "salvation-2026"
@@ -1080,7 +1080,7 @@
       "title": "Time to Love",
       "release_year": 1965,
       "watch_date": "2026-03-01",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/time-to-love/",
       "slug": "time-to-love"
@@ -1089,7 +1089,7 @@
       "title": "Toll Booth",
       "release_year": 2011,
       "watch_date": "2026-02-27",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/toll-booth/",
       "slug": "toll-booth"
@@ -1098,7 +1098,7 @@
       "title": "The Cemil Show",
       "release_year": 2021,
       "watch_date": "2026-02-25",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-cemil-show/",
       "slug": "the-cemil-show"
@@ -1107,7 +1107,7 @@
       "title": "The Playroom",
       "release_year": 2024,
       "watch_date": "2026-02-24",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-playroom-2024/",
       "slug": "the-playroom-2024"
@@ -1116,7 +1116,7 @@
       "title": "The Secret Agent",
       "release_year": 2025,
       "watch_date": "2026-02-24",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-secret-agent-2025/",
       "slug": "the-secret-agent-2025"
@@ -1125,7 +1125,7 @@
       "title": "Nothing in Its Place",
       "release_year": 2024,
       "watch_date": "2026-02-19",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/nothing-in-its-place/",
       "slug": "nothing-in-its-place"
@@ -1134,7 +1134,7 @@
       "title": "Autumn",
       "release_year": 2008,
       "watch_date": "2026-02-19",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/autumn/",
       "slug": "autumn"
@@ -1143,7 +1143,7 @@
       "title": "Snow and the Bear",
       "release_year": 2022,
       "watch_date": "2026-02-19",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/snow-and-the-bear/",
       "slug": "snow-and-the-bear"
@@ -1152,7 +1152,7 @@
       "title": "Ivy",
       "release_year": 2015,
       "watch_date": "2026-02-18",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/ivy-2015/",
       "slug": "ivy-2015"
@@ -1161,7 +1161,7 @@
       "title": "Black Night",
       "release_year": 2022,
       "watch_date": "2026-02-17",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/black-night-2022/",
       "slug": "black-night-2022"
@@ -1170,7 +1170,7 @@
       "title": "A Tale of Three Sisters",
       "release_year": 2019,
       "watch_date": "2026-02-17",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/a-tale-of-three-sisters/",
       "slug": "a-tale-of-three-sisters"
@@ -1179,7 +1179,7 @@
       "title": "Frenzy",
       "release_year": 2015,
       "watch_date": "2026-02-17",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/frenzy-2015/",
       "slug": "frenzy-2015"
@@ -1188,7 +1188,7 @@
       "title": "The Supplement",
       "release_year": 2026,
       "watch_date": "2026-02-17",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-supplement-2026/",
       "slug": "the-supplement-2026"
@@ -1206,7 +1206,7 @@
       "title": "Museum of Innocence",
       "release_year": 2026,
       "watch_date": "2026-02-15",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/museum-of-innocence/",
       "slug": "museum-of-innocence"
@@ -1215,7 +1215,7 @@
       "title": "Chicken Broth Soup",
       "release_year": 2024,
       "watch_date": "2026-02-12",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/chicken-broth-soup/",
       "slug": "chicken-broth-soup"
@@ -1242,7 +1242,7 @@
       "title": "Celeste & Jesse Forever",
       "release_year": 2012,
       "watch_date": "2026-02-12",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/celeste-jesse-forever/",
       "slug": "celeste-jesse-forever"
@@ -1251,7 +1251,7 @@
       "title": "Not Okay",
       "release_year": 2022,
       "watch_date": "2026-02-12",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/not-okay/",
       "slug": "not-okay"
@@ -1269,7 +1269,7 @@
       "title": "Mortal World 2",
       "release_year": 2023,
       "watch_date": "2026-02-10",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/mortal-world-2/",
       "slug": "mortal-world-2"
@@ -1278,7 +1278,7 @@
       "title": "The Threesome",
       "release_year": 2025,
       "watch_date": "2026-02-09",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-threesome/",
       "slug": "the-threesome"
@@ -1287,7 +1287,7 @@
       "title": "Now You See Me: Now You Don't",
       "release_year": 2025,
       "watch_date": "2026-02-09",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/now-you-see-me-now-you-dont-2025/",
       "slug": "now-you-see-me-now-you-dont-2025"
@@ -1305,7 +1305,7 @@
       "title": "Zootopia 2",
       "release_year": 2025,
       "watch_date": "2026-02-02",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/zootopia-2/",
       "slug": "zootopia-2"
@@ -1332,7 +1332,7 @@
       "title": "Oh, Beautiful Istanbul",
       "release_year": 1966,
       "watch_date": "2026-01-22",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": true,
       "film_url": "https://letterboxd.com/film/oh-beautiful-istanbul-1966/",
       "slug": "oh-beautiful-istanbul-1966"
@@ -1341,7 +1341,7 @@
       "title": "Ölüm Film Çekiyor",
       "release_year": 1961,
       "watch_date": "2026-01-16",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/olum-film-cekiyor/",
       "slug": "olum-film-cekiyor"
@@ -1350,7 +1350,7 @@
       "title": "Oh, Beautiful Istanbul",
       "release_year": 1966,
       "watch_date": "2026-01-16",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/oh-beautiful-istanbul-1966/",
       "slug": "oh-beautiful-istanbul-1966"
@@ -1368,7 +1368,7 @@
       "title": "CMXXIV",
       "release_year": 2025,
       "watch_date": "2026-01-01",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/cmxxiv/",
       "slug": "cmxxiv"
@@ -1415,5 +1415,6 @@
     "diary_entries": 143
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:51:38Z"
+  "generated_at": "2026-12-04T11:51:38Z",
+  "needs_rescrape": true
 }

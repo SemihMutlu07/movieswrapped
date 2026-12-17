@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import threading
 import time
-from unittest.mock import patch
+from unittest.mock import AsyncMock, patch
 
 import pytest
 from httpx import ASGITransport, AsyncClient
@@ -18,6 +18,8 @@ from app.services.diary_year import (
     compute_year_stats,
     get_year_wrapped,
     parse_diary_html,
+    parse_rss,
+    repair_stored_diary,
     scrape_diary_year,
 )
 
@@ -69,6 +71,163 @@ def _clean(monkeypatch, tmp_path):
     clear_diary_year_state()
 
 
+def _row_value(title: str, slug: str, date: str, value: str | None, *, year: int = 1995) -> str:
+    if value is None:
+        rating = '<td class="col-rating"></td>'
+    else:
+        rating = f'<td class="col-rating"><input class="rateit-field" value="{value}" /></td>'
+    return f"""
+    <tr class="diary-entry-row">
+      <td class="col-production">
+        <div data-item-slug="{slug}" data-item-name="{title} ({year})" data-item-link="/film/{slug}/">
+          <h2><a href="/film/{slug}/">{title}</a></h2>
+        </div>
+      </td>
+      <td class="col-daydate"><a class="daydate" href="/someone/diary/films/for/{date.replace('-', '/')}/">d</a></td>
+      {rating}
+      <td class="col-rewatch icon-status-off"></td>
+    </tr>
+    """
+
+
+def test_rating_property_half_stars_and_unrated():
+    """parse(scraped 0–10 units) equals the star rating for every half step, and unrated is null."""
+    for step in range(1, 11):
+        stars = step / 2
+        by_class, _ = parse_diary_html(_diary(_row("Heat", "heat", "2026-01-02", step, rewatch=False)))
+        by_value, _ = parse_diary_html(_diary(_row_value("Heat", "heat", "2026-01-02", str(step))))
+        assert by_class[0]["rating"] == stars
+        assert by_value[0]["rating"] == stars
+    unrated = [
+        _row("Heat", "heat", "2026-01-02", None, rewatch=False),
+        _row("Heat", "heat", "2026-01-02", 0, rewatch=False),
+        _row_value("Heat", "heat", "2026-01-02", None),
+        _row_value("Heat", "heat", "2026-01-02", ""),
+        _row_value("Heat", "heat", "2026-01-02", "0"),
+        _row_value("Heat", "heat", "2026-01-02", "0.0"),
+    ]
+    for row in unrated:
+        entries, _ = parse_diary_html(_diary(row))
+        assert entries[0]["rating"] is None
+
+
+def test_rss_zero_rating_is_unrated_and_stars_stay_stars():
+    xml = _rss(
+        RSS_ITEM.format(title="Heat", release=1995, slug="heat", watch="2026-01-02", rewatch="No", rating="4.0")
+        + RSS_ITEM.format(title="Blank", release=1999, slug="blank", watch="2026-01-03", rewatch="No", rating="0")
+        + RSS_ITEM.format(title="Low", release=1998, slug="low", watch="2026-01-04", rewatch="No", rating="2.5")
+    )
+    entries, _ = parse_rss(xml, 2026)
+    assert [row["rating"] for row in entries] == [4.0, None, 2.5]
+    stats = compute_year_stats(entries)
+    assert stats["rated_count"] == 2
+    assert stats["average_rating"] == 3.25
+    assert [row["title"] for row in stats["top_rated"]] == ["Heat", "Low"]
+
+
+def test_unrated_zero_is_excluded_from_rating_stats():
+    entries = [
+        {"title": "A Bug's Life", "slug": "a-bugs-life", "rating": 5.0, "rewatch": False, "watch_date": "2026-09-26"},
+        {"title": "Blank", "slug": "blank", "rating": 0.0, "rewatch": False, "watch_date": "2026-01-01"},
+        {"title": "Gone", "slug": "gone", "rating": None, "rewatch": False, "watch_date": "2026-01-02"},
+        {"title": "Heat", "slug": "heat", "rating": 4.0, "rewatch": False, "watch_date": "2026-02-02"},
+    ]
+    stats = compute_year_stats(entries)
+    assert stats["entry_count"] == 4
+    assert stats["rated_count"] == 2
+    assert stats["average_rating"] == 4.5
+    assert [row["title"] for row in stats["top_rated"]] == ["A Bug's Life", "Heat"]
+
+
+def test_repair_nulls_unrated_and_does_not_guess_ambiguous_stars():
+    payload = {
+        "source": "diary_html",
+        "stats": {
+            "entry_count": 3,
+            "rated_count": 3,
+            "average_rating": 1.67,
+            "top_rated": [
+                {"title": "Blank", "rating": 0.0, "watch_date": "2026-01-01", "film_url": "https://letterboxd.com/film/blank/", "poster_url": "https://posters/blank.jpg"},
+                {"title": "Heat", "rating": 4.0, "watch_date": "2026-02-02", "film_url": "https://letterboxd.com/film/heat/", "poster_url": "https://posters/heat.jpg", "poster_source": "letterboxd"},
+                {"title": "A Bug's Life", "rating": 5.0, "watch_date": "2026-09-26", "film_url": "https://letterboxd.com/film/a-bugs-life/", "poster_url": "https://posters/bug.jpg", "poster_source": "letterboxd"},
+            ],
+        },
+        "entries": [
+            {"title": "Blank", "slug": "blank", "rating": 0.0, "watch_date": "2026-01-01", "film_url": "https://letterboxd.com/film/blank/"},
+            {"title": "Heat", "slug": "heat", "rating": 4.0, "watch_date": "2026-02-02", "film_url": "https://letterboxd.com/film/heat/"},
+            {"title": "A Bug's Life", "slug": "a-bugs-life", "rating": 5.0, "watch_date": "2026-09-26", "film_url": "https://letterboxd.com/film/a-bugs-life/"},
+        ],
+    }
+    repaired = repair_stored_diary(payload)
+    assert repaired["entries"][0]["rating"] is None
+    assert repaired["entries"][2]["rating"] == 5.0
+    assert repaired["stats"]["rated_count"] == 2
+    assert repaired["stats"]["average_rating"] == 4.5
+    assert repaired["needs_rescrape"] is True
+    titles = [row["title"] for row in repaired["stats"]["top_rated"]]
+    assert titles == ["A Bug's Life", "Heat"]
+    bug = repaired["stats"]["top_rated"][0]
+    assert bug["poster_url"] == "https://posters/bug.jpg"
+    assert bug["poster_source"] == "letterboxd"
+    again = repair_stored_diary(json.loads(json.dumps(repaired)))
+    assert again["stats"]["average_rating"] == 4.5
+    assert again["needs_rescrape"] is True
+
+
+def test_repair_script_rewrites_stored_diaries_without_guessing():
+    from app.services.diary_year import store_root
+    from scripts.rescrape_year_wrapped import repair_stored_files
+
+    folder = store_root() / "2026"
+    folder.mkdir(parents=True)
+    payload = {
+        "ok": True,
+        "username": "ada",
+        "year": 2026,
+        "source": "diary_html",
+        "stats": {"entry_count": 2, "rated_count": 2, "average_rating": 2.5, "top_rated": []},
+        "entries": [
+            {"title": "Heat", "rating": 5.0, "watch_date": "2026-01-02"},
+            {"title": "Blank", "rating": 0.0, "watch_date": "2026-01-03"},
+        ],
+        "coverage": {"source": "diary_html", "partial": False},
+    }
+    path = folder / "ada.json"
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    (folder / "index.json").write_text('{"source": "home_export"}', encoding="utf-8")
+    tally = repair_stored_files(2026)
+    assert tally["repaired"] == 1
+    assert tally["needs_rescrape"] == 1
+    saved = json.loads(path.read_text(encoding="utf-8"))
+    assert saved["entries"][1]["rating"] is None
+    assert saved["entries"][0]["rating"] == 5.0
+    assert saved["stats"]["rated_count"] == 1
+    assert saved["stats"]["average_rating"] == 5.0
+    assert saved["needs_rescrape"] is True
+    assert json.loads((folder / "index.json").read_text(encoding="utf-8")) == {"source": "home_export"}
+    assert repair_stored_files(2026)["unchanged"] == 1
+
+
+def test_repair_does_not_flag_a_diary_already_on_the_star_scale():
+    half = repair_stored_diary({
+        "source": "diary_html",
+        "stats": {"top_rated": []},
+        "entries": [
+            {"title": "Camp Rock", "rating": 1.5, "watch_date": "2026-03-09"},
+            {"title": "Heat", "rating": 5.0, "watch_date": "2026-01-02"},
+        ],
+    })
+    assert half["needs_rescrape"] is False
+    assert half["entries"][1]["rating"] == 5.0
+    unambiguous = repair_stored_diary({
+        "source": "diary_html",
+        "stats": {"top_rated": []},
+        "entries": [{"title": "Fargo", "rating": 3.5, "watch_date": "2026-11-29"}],
+    })
+    assert unambiguous["needs_rescrape"] is False
+    assert unambiguous["stats"]["rated_count"] == 1
+
+
 def test_parse_normalizes_title_date_rating_rewatch_and_url():
     html = _diary(
         _row("Heat", "heat-1995", "2026-01-02", 8, rewatch=False)
@@ -84,9 +243,38 @@ def test_parse_normalizes_title_date_rating_rewatch_and_url():
         "rewatch": False,
         "film_url": "https://letterboxd.com/film/heat-1995/",
         "slug": "heat-1995",
+        "reviewed": False,
     }
     assert entries[1]["rewatch"] is True
     assert entries[1]["rating"] == 5.0
+    assert entries[1]["reviewed"] is False
+
+
+def test_review_link_is_a_review_and_an_off_icon_is_not():
+    reviewed = _diary(
+        """
+        <tr class="diary-entry-row">
+          <td class="col-production">
+            <div data-item-slug="heat-1995" data-item-name="Heat (1995)" data-item-link="/film/heat-1995/">
+              <h2><a href="/film/heat-1995/">Heat</a></h2>
+            </div>
+          </td>
+          <td class="col-daydate"><a class="daydate" href="/someone/diary/films/for/2026/01/02/">d</a></td>
+          <td class="col-review"><a class="icon-review" href="/someone/film/heat-1995/1/">review</a></td>
+        </tr>
+        <tr class="diary-entry-row">
+          <td class="col-production">
+            <div data-item-slug="alien" data-item-name="Alien (1979)" data-item-link="/film/alien/">
+              <h2><a href="/film/alien/">Alien</a></h2>
+            </div>
+          </td>
+          <td class="col-daydate"><a class="daydate" href="/someone/diary/films/for/2026/01/03/">d</a></td>
+          <td class="col-review icon-status-off"><span class="icon-review icon-status-off"></span></td>
+        </tr>
+        """
+    )
+    entries, _last = parse_diary_html(reviewed)
+    assert [row["reviewed"] for row in entries] == [True, False]
 
 
 def test_pagination_follows_every_page_and_drops_other_years():
@@ -371,6 +559,7 @@ async def client():
 async def test_year_wrapped_route_returns_entries(client):
     payload = {
         "ok": True,
+        "state": "ready",
         "cached": False,
         "username": "semihmutsuz",
         "year": 2026,
@@ -378,31 +567,26 @@ async def test_year_wrapped_route_returns_entries(client):
         "pages": [{"page": 1, "count": 1}],
         "page_count": 1,
         "stats": {"entry_count": 1, "average_rating": 4.0, "top_rated": []},
-        "entries": [{"title": "Heat", "watch_date": "2026-01-02", "rating": 4, "rewatch": False, "film_url": "https://letterboxd.com/film/heat/"}],
+        "entries": [{"title": "Heat", "watch_date": "2026-01-02", "rating": 4, "rewatch": False, "film_url": "https://letterboxd.com/film/heat/", "poster_url": "https://a.ltrbxd.com/heat.jpg"}],
         "attempts": [],
     }
-    with patch("app.routes.diary_year.get_year_wrapped", return_value=payload):
+    with patch("app.routes.diary_year.read_published_year", new_callable=AsyncMock, return_value=payload):
         response = await client.get("/api/year-wrapped", params={"username": "SemihMutsuz"})
     assert response.status_code == 200
     assert response.json()["username"] == "semihmutsuz"
     assert response.json()["stats"]["entry_count"] == 1
+    assert response.json()["entries"][0]["poster_url"].endswith("/heat.jpg")
 
 
 @pytest.mark.asyncio
-async def test_year_wrapped_route_surfaces_block(client):
-    def explode(*_args, **_kwargs):
-        raise DiaryYearError(
-            "scrape_blocked",
-            "Letterboxd blocked the diary request before any films could be read.",
-            {"blocked": [{"http_status": 403, "cf_ray": "ray", "page_title": "Just a moment..."}]},
-        )
-
-    with patch("app.routes.diary_year.get_year_wrapped", side_effect=explode):
-        response = await client.get("/api/year-wrapped", params={"username": "semihmutsuz"})
-    assert response.status_code == 403
+async def test_year_wrapped_route_unknown_user_is_being_prepared(client, monkeypatch, tmp_path):
+    monkeypatch.setenv("YEAR_WRAPPED_DIR", str(tmp_path))
+    response = await client.get("/api/year-wrapped", params={"username": "zzznone"})
+    assert response.status_code == 200
     body = response.json()
-    assert body["error_code"] == "scrape_blocked"
-    assert body["evidence"]["blocked"][0]["cf_ray"] == "ray"
+    assert body["state"] == "being_prepared"
+    assert body["entries"] == []
+    assert body["username"] == "zzznone"
 
 
 @pytest.mark.asyncio

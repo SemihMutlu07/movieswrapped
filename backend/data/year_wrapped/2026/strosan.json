@@ -26,8 +26,8 @@
     "unique_films": 79,
     "rewatch_known": true,
     "rewatch_count": 0,
-    "rated_count": 79,
-    "average_rating": 3.53,
+    "rated_count": 70,
+    "average_rating": 3.98,
     "busiest_month": "2026-09",
     "first_watch": "2026-02-06",
     "last_watch": "2026-12-02",
@@ -264,7 +264,7 @@
       "title": "How to Make Millions Before Grandma Dies",
       "release_year": 2024,
       "watch_date": "2026-10-11",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/how-to-make-millions-before-grandma-dies/",
       "slug": "how-to-make-millions-before-grandma-dies"
@@ -318,7 +318,7 @@
       "title": "Rain",
       "release_year": 2019,
       "watch_date": "2026-09-28",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/rain-2019-1/",
       "slug": "rain-2019-1"
@@ -363,7 +363,7 @@
       "title": "A Trip to the Moon",
       "release_year": 1902,
       "watch_date": "2026-09-22",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/a-trip-to-the-moon/",
       "slug": "a-trip-to-the-moon"
@@ -381,7 +381,7 @@
       "title": "One Sings, the Other Doesn't",
       "release_year": 1977,
       "watch_date": "2026-09-19",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/one-sings-the-other-doesnt/",
       "slug": "one-sings-the-other-doesnt"
@@ -498,7 +498,7 @@
       "title": "The Holy Mountain",
       "release_year": 1973,
       "watch_date": "2026-09-09",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-holy-mountain/",
       "slug": "the-holy-mountain"
@@ -552,7 +552,7 @@
       "title": "Mommy",
       "release_year": 2014,
       "watch_date": "2026-08-03",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/mommy-2014/",
       "slug": "mommy-2014"
@@ -561,7 +561,7 @@
       "title": "Love Likes Coincidences",
       "release_year": 2011,
       "watch_date": "2026-07-28",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/love-likes-coincidences/",
       "slug": "love-likes-coincidences"
@@ -660,7 +660,7 @@
       "title": "Klute",
       "release_year": 1971,
       "watch_date": "2026-05-13",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/klute/",
       "slug": "klute"
@@ -741,7 +741,7 @@
       "title": "Sirāt",
       "release_year": 2025,
       "watch_date": "2026-03-18",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/sirat-2025/",
       "slug": "sirat-2025"
@@ -822,5 +822,6 @@
     "diary_entries": 79
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:48:00Z"
+  "generated_at": "2026-12-04T11:48:00Z",
+  "needs_rescrape": true
 }

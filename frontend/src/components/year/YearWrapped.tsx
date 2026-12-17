@@ -3,10 +3,13 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 
+import { YearStoryDeck } from '@/components/year/YearStoryDeck';
+import { deriveWrapStatus } from '@/lib/story-year/wrapStatus';
 import { useI18n } from '@/i18n/I18nProvider';
 import { trackEvent } from '@/lib/analytics';
 import { fetchYearWrapped, type YearWrappedPayload } from '@/lib/api';
 import { shareUsernamePath } from '@/lib/routes';
+import { yearWrapState } from '@/lib/yearWrapState';
 
 type Failure = {
   code: string;
@@ -19,7 +22,6 @@ const DISPLAY = {
 } as const;
 
 const CARD = 'rounded-2xl border border-white/10 bg-white/[0.04]';
-const LABEL = 'text-[10px] font-bold uppercase leading-tight tracking-normal text-neutral-400';
 
 function readUsername(initial?: string): string {
   if (initial) return initial.trim().replace(/^@/, '').toLowerCase();
@@ -37,6 +39,8 @@ export default function YearWrapped({
   initialUsername?: string;
 }) {
   const { t, locale, ready } = useI18n();
+  const copyRef = useRef(t);
+  copyRef.current = t;
   const viewTracked = useRef(false);
   // First render must match the static HTML, which has no URL to read: only
   // the prop counts until mount. ?u= and /u/<name> are read in the effect.
@@ -47,7 +51,6 @@ export default function YearWrapped({
   const [failure, setFailure] = useState<Failure | null>(null);
   const [loading, setLoading] = useState(Boolean(initialUsername));
   const [elapsed, setElapsed] = useState(0);
-  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     const next = readUsername(initialUsername);
@@ -98,13 +101,13 @@ export default function YearWrapped({
         if (err.name === 'AbortError') return;
         setFailure({
           code: err.code || 'scrape_failed',
-          message: err.message || t('year.failedTitle'),
+          message: err.message || copyRef.current('year.failedTitle'),
           evidence: err.evidence,
         });
         setLoading(false);
       });
     return () => controller.abort();
-  }, [username, t]);
+  }, [username]);
 
   async function share() {
     const name = payload?.username || username;
@@ -120,19 +123,21 @@ export default function YearWrapped({
     }
     try {
       await navigator.clipboard.writeText(url);
-      setCopied(true);
       trackEvent('share_link_succeeded', { surface: 'year', method: 'clipboard' });
     } catch {
-      setCopied(false);
       trackEvent('share_link_failed', { surface: 'year', method: 'clipboard', reason: 'clipboard_unavailable' });
     }
   }
 
   const stats = payload?.stats;
   const blocked = failure?.evidence?.blocked || failure?.evidence?.attempts || [];
+  const wrapState = payload ? yearWrapState(payload) : null;
 
   return (
-    <main className="min-h-screen overflow-x-clip bg-[#14181c] px-4 py-8 text-white sm:px-6 sm:py-12">
+    <main
+      data-year-state={wrapState || (loading ? 'loading' : 'idle')}
+      className="min-h-screen overflow-x-clip bg-[#14181c] px-4 py-8 text-white sm:px-6 sm:py-12"
+    >
       <div className="mx-auto flex w-full max-w-xl flex-col gap-6">
         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#678]">Movies Wrapped · 2026</p>
 
@@ -216,8 +221,8 @@ export default function YearWrapped({
           </section>
         )}
 
-        {payload?.source === 'rss' && (
-          <p role="note" className="rounded-2xl border border-[#ff8000]/40 bg-[#ff8000]/10 p-4 text-sm leading-6 text-white">
+        {payload?.source === 'rss' && deriveWrapStatus(payload) !== 'preparing' && (
+          <div role="note" className="rounded-2xl border border-[#ff8000]/40 bg-[#ff8000]/10 p-4 text-sm leading-6 text-white">
             {stats && stats.entry_count > 0 && payload.coverage?.partial && t('year.rssPartial', {
               count: stats.entry_count,
               oldest: payload.coverage.oldest_watch || '—',
@@ -229,106 +234,21 @@ export default function YearWrapped({
               newest: payload.coverage?.newest_watch || '—',
             })}
             {stats && stats.entry_count === 0 && t('year.rssEmpty', { feed: payload.coverage?.feed_items || 0 })}
-          </p>
-        )}
-
-        {payload?.source === 'unavailable' && (
-          <section role="note" className="rounded-2xl border border-[#ff8000]/40 bg-[#ff8000]/10 p-6">
-            <h1 className="text-2xl font-semibold">@{payload.username}</h1>
-            <p className="mt-3 text-lg">{t('year.unavailableTitle')}</p>
-            <p className="mt-2 text-sm leading-6 text-white/80">{payload.message || t('year.unavailableBody', { user: payload.username })}</p>
-            <Link href="/upload" className="mt-4 inline-block min-h-12 bg-[#00e054] px-4 py-3 text-sm font-bold text-[#14181c]">
+            <Link href="/upload" className="mt-3 inline-block min-h-12 bg-[#00e054] px-4 py-3 text-sm font-bold text-[#14181c]">
               {t('year.zip')}
             </Link>
-          </section>
+          </div>
         )}
 
-        {payload && stats && stats.entry_count === 0 && payload.source !== 'unavailable' && (
-          <section className={`${CARD} p-6`}>
-            <h1 className="text-2xl font-semibold">@{payload.username}</h1>
-            <p className="mt-3 text-lg">{t('year.emptyTitle')}</p>
-            <p className="mt-2 text-sm text-white/70">{payload.source === 'rss' ? t('year.sourceRss') : t('year.emptyBody')}</p>
-            {payload.stored && <p className="mt-2 text-sm text-white/60">{t('year.stored')}</p>}
-            <Link href="/upload" className="mt-4 inline-block min-h-12 bg-[#00e054] px-4 py-3 text-sm font-bold text-[#14181c]">
-              {t('year.zip')}
-            </Link>
-          </section>
-        )}
-
-        {payload && stats && stats.entry_count > 0 && (
-          <section className="flex flex-col gap-6">
-            <header>
-              <h1>
-                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#ff8000]">{t('year.films')}</span>
-                <span className="mt-1 block text-[4.25rem] font-black italic leading-[0.8] tracking-[-0.04em] text-white sm:text-[6.5rem]" style={DISPLAY}>
-                  {stats.entry_count}
-                </span>
-                <span className="mt-2 block text-base font-bold not-italic tracking-normal text-neutral-300">@{payload.username}</span>
-              </h1>
-              <p className="mt-3 text-sm text-[#9ab]">
-                {payload.source === 'rss'
-                  ? t('year.sourceRss')
-                  : payload.stored
-                    ? t('year.stored')
-                    : (payload.cached ? t('year.cached') : t('year.live'))}
-                {typeof payload.fetch_ms === 'number' ? ` · ${payload.fetch_ms} ms` : ''}
-                {payload.source !== 'rss' && payload.page_count ? ` · ${payload.page_count} ${t('year.pages')}` : ''}
-              </p>
-            </header>
-
-            <div className={`grid grid-cols-1 gap-2 ${typeof stats.rewatch_count === 'number' ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
-              <article className="rounded-2xl bg-black/30 px-3 py-3">
-                <p className={LABEL}>{t('year.average')}</p>
-                <p className="mt-1.5 text-3xl font-black leading-none tabular-nums text-[#00e054]">{stats.average_rating ?? '—'}</p>
-              </article>
-              {typeof stats.rewatch_count === 'number' && (
-                <article className="rounded-2xl bg-black/30 px-3 py-3">
-                  <p className={LABEL}>{t('year.rewatches')}</p>
-                  <p className="mt-1.5 text-3xl font-black leading-none tabular-nums text-emerald-300">{stats.rewatch_count}</p>
-                </article>
-              )}
-              <article className="rounded-2xl bg-black/30 px-3 py-3">
-                <p className={LABEL}>{t('year.busiest')}</p>
-                <p className="mt-1.5 text-3xl font-black leading-none tabular-nums text-orange-300">{stats.busiest_month ?? '—'}</p>
-              </article>
-            </div>
-
-            {!!stats.top_rated?.length && (
-              <section>
-                <h2 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#678]">{t('year.topRated')}</h2>
-                <ol className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  {stats.top_rated.map((film) => (
-                    <li key={`${film.film_url || film.title}-${film.watch_date || ''}`} className="flex gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-3">
-                      {film.poster_url ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={film.poster_url} alt="" className="h-24 w-16 rounded-xl border border-white/10 object-cover" />
-                      ) : (
-                        <div className="h-24 w-16 rounded-xl border border-white/10 bg-black/40" />
-                      )}
-                      <div>
-                        <p className="font-semibold">{film.title}</p>
-                        <p className="text-sm text-[#00e054]">{film.rating ?? '—'}</p>
-                        {film.watch_date && <p className="text-xs text-white/50">{film.watch_date}</p>}
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              </section>
-            )}
-
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <button type="button" onClick={() => void share()} className="min-h-12 bg-[#00e054] px-5 text-sm font-bold text-[#14181c] sm:w-fit">
-                {copied ? t('year.copied') : t('year.share')}
-              </button>
-              {payload.source === 'rss' && (
-                <Link href="/upload" className="min-h-12 border border-[#456] px-4 py-3 text-center text-sm font-semibold text-[#9ab] sm:w-fit">
-                  {t('year.zip')}
-                </Link>
-              )}
-            </div>
-          </section>
-        )}
+        {payload?.stored && yearWrapState(payload) === 'ready' ? (
+          <p className="text-sm text-[#9ab]">{t('year.stored')}</p>
+        ) : null}
       </div>
+      {payload ? (
+        <div className="mx-auto mt-6 w-full max-w-6xl">
+          <YearStoryDeck payload={payload} onShare={() => { void share(); }} ctaLabel={t('year.zip')} />
+        </div>
+      ) : null}
     </main>
   );
 }

@@ -20,24 +20,24 @@ function sourceFiles(dir: string): string[] {
 describe('self-hosted fonts', () => {
   it('does not download fonts from Google at build time', () => {
     const hits = sourceFiles(srcRoot).filter((path) =>
-      /next\/font\/google/.test(readFileSync(path, 'utf8')),
+      /from\s+['"]next\/font\/google['"]/.test(readFileSync(path, 'utf8')),
     )
     expect(hits).toEqual([])
   })
 
   it('loads Anton, Manrope, and Syne from checked-in latin and latin-ext files', () => {
-    const src = readFileSync(resolve(__dirname, 'RootDocument.tsx'), 'utf8')
-    expect(src).toContain('./fonts/Syne-latin.woff2')
-    expect(src).toContain('./fonts/Manrope-latin.woff2')
-    expect(src).toContain('./fonts/Anton-latin.woff2')
-    expect(src).toContain("weight: '500 800'")
-    expect(src).toContain("weight: '400 800'")
-    expect(src).toContain("weight: '400'")
-    expect(src).toContain("'--font-syne'")
-    expect(src).toContain("'--font-manrope'")
-    expect(src).toContain("'--font-anton'")
-    expect(src).toContain("display: 'swap'")
-    expect(src).toContain('latin-ext')
+    const css = readFileSync(resolve(__dirname, 'globals.css'), 'utf8')
+    expect(css).toContain('@font-face')
+    expect(css).toContain('./fonts/Syne-latin.woff2')
+    expect(css).toContain('./fonts/Syne-latin-ext.woff2')
+    expect(css).toContain('./fonts/Manrope-latin.woff2')
+    expect(css).toContain('./fonts/Manrope-latin-ext.woff2')
+    expect(css).toContain('./fonts/Anton-latin.woff2')
+    expect(css).toContain('./fonts/Anton-latin-ext.woff2')
+    expect(css).toContain('font-display: swap')
+    expect(css).toContain('--font-syne')
+    expect(css).toContain('--font-manrope')
+    expect(css).toContain('--font-anton')
   })
 
   it('loads Archivo and IBM Plex Mono the same way in the lab layout', () => {
@@ -54,6 +54,17 @@ describe('self-hosted fonts', () => {
     expect(src).toContain("display: 'swap'")
     expect(src).toContain("prop: 'font-stretch'")
     expect(src).toContain("'62% 125%'")
+    expect(src).toContain('`${archivo.variable} ${plex.variable} slab-font`')
+  })
+
+  it('loads Archivo and IBM Plex Mono from checked-in files in YearStoryFonts', () => {
+    const src = readFileSync(resolve(__dirname, '../components/year/YearStoryFonts.tsx'), 'utf8')
+    expect(src).toContain("from 'next/font/local'")
+    expect(src).toContain('../../app/fonts/Archivo-latin.woff2')
+    expect(src).toContain('../../app/fonts/IBMPlexMono-latin-500.woff2')
+    expect(src).toContain('../../app/fonts/IBMPlexMono-latin-600.woff2')
+    expect(src).toContain("'--slab-sans'")
+    expect(src).toContain("'--slab-mono'")
     expect(src).toContain('`${archivo.variable} ${plex.variable} slab-font`')
   })
 

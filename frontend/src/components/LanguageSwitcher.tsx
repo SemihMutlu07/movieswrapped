@@ -72,7 +72,9 @@ export default function LanguageSwitcher({
   variant?: 'fixed' | 'inline';
 }) {
   const pathname = usePathname() || '/';
-  if (variant === 'fixed' && (isStoryPath(pathname) || isResultsPath(pathname))) {
+  const path = pathname.split(/[?#]/, 1)[0].replace(/\/+$/, '');
+  const isYear = path === '/year' || path.startsWith('/u/');
+  if (variant === 'fixed' && (isStoryPath(pathname) || isResultsPath(pathname) || isYear)) {
     return null;
   }
 

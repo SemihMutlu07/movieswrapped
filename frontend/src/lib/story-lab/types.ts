@@ -12,6 +12,9 @@ export type DiaryFilm = {
   tmdb_poster?: string | null
   /** Absolute poster URL (including a.ltrbxd.com). Used as-is when present. */
   poster_url?: string | null
+  genres?: string[] | null
+  /** Letterboxd like (the heart). Null when the export did not say. */
+  liked?: boolean | null
 }
 
 export type DiaryReview = {
@@ -36,6 +39,8 @@ export type StoryFilm = {
   runtime: number | null
   cast: string[]
   directors: string[]
+  genres: string[]
+  liked: boolean | null
   posterPath: string | null
   posterUrl: string | null
 }
@@ -59,6 +64,8 @@ export type PersonRun = {
     fromTitle: string
     toTitle: string
     rangeLabel: string
+    start: string
+    end: string
   } | null
 }
 
@@ -83,6 +90,24 @@ export type YearStory = {
   /** First and last rated watches. An unrated log on the same morning stays in `films`. */
   opening: StoryFilm | null
   closing: StoryFilm | null
+  /** Chronological first log, including an unrated one. */
+  firstWatch: StoryFilm | null
+  /** Chronological last log, including a review-only watch such as the 7 Dec Dune rewatch. */
+  lastWatch: StoryFilm | null
+  streak: {
+    days: number
+    start: string
+    end: string
+    label: string
+    films: StoryFilm[]
+  } | null
+  longest: StoryFilm | null
+  /** Null when no row says whether it was liked. */
+  hearts: number | null
+  hearted: StoryFilm[]
+  topGenre: { name: string, count: number } | null
+  /** Diary rewatches plus review-only rewatches that are not in the diary file. */
+  rewatchFilms: StoryFilm[]
   stats: {
     logs: number
     uniqueFilms: number
@@ -95,12 +120,16 @@ export type YearStory = {
     ratedCount: number
     average: number
     fiveStarCount: number
+    /** False when the diary did not say which logs were rewatches. */
+    rewatchesKnown?: boolean
   }
   months: { month: number, name: string, letter: string, count: number }[]
   peakMonth: { name: string, count: number }
   quietMonth: { name: string, count: number }
   binge: {
     rangeLabel: string
+    start: string
+    end: string
     fromTitle: string
     toTitle: string
     days: number

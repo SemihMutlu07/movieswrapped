@@ -1,3 +1,5 @@
+import { yearWrapState } from '@/lib/yearWrapState';
+
 export interface LetterboxdStats {
   total_films?: number;
   total_countries?: number;
@@ -290,7 +292,40 @@ export interface YearWrappedEntry {
   rewatch?: boolean;
   film_url?: string;
   slug?: string;
+  /** Letterboxd poster when the stored diary has one. */
+  poster_url?: string | null;
+  poster_source?: string | null;
+  runtime?: number | null;
+  cast?: string[] | null;
+  directors?: string[] | null;
+  genres?: string[] | null;
+  /** Letterboxd heart. Absent when the stored diary did not record likes. */
+  liked?: boolean | null;
+  /** TMDB poster path (`/abc.jpg`) or absolute image URL, used only when Letterboxd has none. */
+  tmdb_poster?: string | null;
+  poster_path?: string | null;
 }
+
+export interface YearWrappedReview {
+  title: string;
+  date?: string | null;
+  lang?: string | null;
+  text?: string | null;
+  rewatch?: boolean;
+  url?: string | null;
+}
+
+/** Account shape from the year payload. The backend may set this; the screen derives it when absent. */
+export type YearWrapStatus =
+  | 'ok'
+  | 'empty_year'
+  | 'tiny'
+  | 'private_or_missing'
+  | 'no_ratings'
+  | 'no_reviews'
+  | 'diary_not_used'
+  | 'partial'
+  | 'preparing';
 
 export interface YearWrappedPayload {
   ok: boolean;
@@ -319,16 +354,24 @@ export interface YearWrappedPayload {
       watch_date?: string | null;
       film_url?: string;
       poster_url?: string | null;
+      poster_source?: string | null;
     }[];
   };
   entries?: YearWrappedEntry[];
+  reviews?: YearWrappedReview[];
+  /** Set by the year API when it classifies the account. The screen derives the same labels if this is missing. */
+  status?: YearWrapStatus;
   error_code?: string;
   message?: string;
   evidence?: {
     attempts?: { url?: string; http_status?: number; cf_ray?: string | null; cf_mitigated?: string | null; page_title?: string; fetcher?: string; elapsed_ms?: number }[];
     blocked?: { url?: string; http_status?: number; cf_ray?: string | null; cf_mitigated?: string | null; page_title?: string; fetcher?: string; body_excerpt?: string }[];
   };
-  source?: 'diary_html' | 'rss' | 'unavailable' | string;
+  source?: 'diary_html' | 'rss' | 'unavailable' | 'pending' | string;
+  state?: 'ready' | 'being_prepared';
+  /** Latest year_wrapped.status when the diary itself is not ready yet. */
+  fetch_status?: string | null;
+  store?: 'supabase' | 'static' | string;
   stored?: boolean;
   coverage?: {
     source?: string;
@@ -342,15 +385,16 @@ export interface YearWrappedPayload {
   };
 }
 
-function unavailableYear(username: string, year: number): YearWrappedPayload {
+function beingPrepared(username: string, year: number): YearWrappedPayload {
   return {
     ok: true,
+    state: 'being_prepared',
     username,
     year,
-    source: 'unavailable',
-    message: `No prepared 2026 diary for @${username}, and the public RSS could not be read. Upload a Letterboxd ZIP for the full year.`,
+    source: 'pending',
     stats: { entry_count: 0, rewatch_count: null, rewatch_known: false, top_rated: [] },
     entries: [],
+    message: `@${username}'s ${year} wrap is being prepared.`,
   };
 }
 
@@ -367,39 +411,39 @@ async function readYearPayload(response: Response): Promise<YearWrappedPayload |
 }
 
 export async function fetchYearWrapped(username: string, signal?: AbortSignal, year = 2026): Promise<YearWrappedPayload> {
-  // Static file from backend/data/year_wrapped/<year>/<user>.json (prebuild copy).
-  // Posters are already on that file. This read does not call TMDB.
+  // Backend reads Supabase, then the static JSON on the server. The file under
+  // /year-wrapped/ is the fallback when that API has no diary yet or is down.
+  // This read does not call TMDB.
   const handle = username.trim().replace(/^@/, '').toLowerCase();
+  const apiUrl = `${API_BASE}${yearWrappedEndpoint(handle, year)}`;
+  let apiPayload: YearWrappedPayload | null = null;
   try {
-    const stored = await fetch(`/year-wrapped/${year}/${handle}.json`, { signal, headers: { Accept: 'application/json' } });
-    const prepared = await readYearPayload(stored);
-    if (prepared) return prepared;
+    const response = await fetch(apiUrl, { signal, headers: { Accept: 'application/json' } });
+    apiPayload = await readYearPayload(response);
   } catch (error) {
     if (signal?.aborted) throw error;
   }
-  const urls = [yearWrappedEndpoint(handle, year)];
-  const remote = `${API_BASE}${urls[0]}`;
-  if (!remote.endsWith(urls[0]) && !urls.includes(remote)) urls.push(remote);
-  for (const url of urls) {
-    try {
-      const response = await fetch(url, { signal, headers: { Accept: 'application/json' } });
-      const data = await readYearPayload(response);
-      if (data) return data;
-    } catch (error) {
-      if (signal?.aborted) throw error;
-    }
+  if (apiPayload && yearWrapState(apiPayload) === 'ready') return apiPayload;
+  try {
+    const stored = await fetch(`/year-wrapped/${year}/${handle}.json`, { signal, headers: { Accept: 'application/json' } });
+    const prepared = await readYearPayload(stored);
+    if (prepared && yearWrapState(prepared) === 'ready') return prepared;
+  } catch (error) {
+    if (signal?.aborted) throw error;
   }
-  return unavailableYear(handle, year);
+  if (apiPayload && yearWrapState(apiPayload) === 'being_prepared') return apiPayload;
+  return beingPrepared(handle, year);
 }
 
 export type YearTeaser = {
   ok: true;
   username: string;
   year: number;
-  film_count: number;
+  /** null when Letterboxd's feed is cut off and the exact number could not be read. */
+  film_count: number | null;
   capped: boolean;
   newest_watch?: string | null;
-  source: 'rss' | 'stored';
+  source: 'rss' | 'profile' | 'stored';
 };
 
 export type WaitlistJoin = {

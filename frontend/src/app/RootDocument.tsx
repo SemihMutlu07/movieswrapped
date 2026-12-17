@@ -6,41 +6,12 @@ import LanguageSwitcher from '@/components/LanguageSwitcher';
 import PageViewTracker from '@/components/PageViewTracker';
 import { I18nProvider } from '@/i18n/I18nProvider';
 import { DEFAULT_LOCALE, LOCALE_BOOT_SCRIPT, type Locale } from '@/i18n/locales';
-import { OG_SHARE_IMAGE, SITE_URL, seoByLocale } from '@/lib/seo';
+import { SITE_URL, seoByLocale } from '@/lib/seo';
 
 import './globals.css';
 
-// Checked-in woff2 files. A font download at build time fails the frontend CI
-// job when the response is not CSS. Each file is the latin subset plus
-// latin-ext so Turkish characters (ğ, ş, ı, İ) render in the same face.
-const syne = localFont({
-  src: './fonts/Syne-latin.woff2',
-  weight: '500 800',
-  style: 'normal',
-  display: 'swap',
-  adjustFontFallback: 'Arial',
-  variable: '--font-syne',
-});
-
-const manrope = localFont({
-  src: './fonts/Manrope-latin.woff2',
-  weight: '400 800',
-  style: 'normal',
-  display: 'swap',
-  adjustFontFallback: 'Arial',
-  variable: '--font-manrope',
-});
-
-// Poster face for the 2026 waitlist, matching the waitlist emails.
-const anton = localFont({
-  src: './fonts/Anton-latin.woff2',
-  weight: '400',
-  style: 'normal',
-  display: 'swap',
-  adjustFontFallback: 'Arial',
-  variable: '--font-anton',
-});
-
+// Checked-in latin files. Downloading Fraunces during `next build`
+// fails the frontend build when Google does not return CSS.
 const fraunces = localFont({
   src: [
     { path: './fonts/Fraunces-latin.woff2', weight: '700 900', style: 'normal' },
@@ -88,7 +59,7 @@ export default function RootDocument({
         '@id': `${SITE_URL}/#organization`,
         name: 'Movies Wrapped',
         url: SITE_URL,
-        logo: `${SITE_URL}${OG_SHARE_IMAGE}`,
+        logo: `${SITE_URL}/assets/favicon-512x512.png`,
         description,
       },
       {
@@ -120,6 +91,7 @@ export default function RootDocument({
       <head>
         {locale ? null : <script dangerouslySetInnerHTML={{ __html: LOCALE_BOOT_SCRIPT }} />}
         <meta name="google-site-verification" content="uwLVZKp-vZ9CHJu1eVp99-ffatpP80y1uFvucHLQs0U" />
+        <link rel="icon" type="image/svg+xml" href="/icon.svg" />
         <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
         <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
         <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png" />
@@ -131,7 +103,7 @@ export default function RootDocument({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
-      <body className={`${manrope.variable} ${syne.variable} ${fraunces.variable} ${anton.variable} bg-[#14181c] text-white antialiased`}>
+      <body className={`${fraunces.variable} bg-[#14181c] text-white antialiased`}>
         <I18nProvider locale={locale}>
           <ErrorBoundary>
             {/* No Suspense boundary: a late-hydrating boundary would meet the

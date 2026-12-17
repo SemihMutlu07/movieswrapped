@@ -26,8 +26,8 @@
     "unique_films": 75,
     "rewatch_known": true,
     "rewatch_count": 2,
-    "rated_count": 75,
-    "average_rating": 3.11,
+    "rated_count": 60,
+    "average_rating": 3.89,
     "busiest_month": "2026-01",
     "first_watch": "2026-01-03",
     "last_watch": "2026-11-23",
@@ -84,7 +84,7 @@
       "title": "Ali Baba and the 7 Dwarfs",
       "release_year": 2015,
       "watch_date": "2026-11-23",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/ali-baba-and-the-7-dwarfs/",
       "slug": "ali-baba-and-the-7-dwarfs"
@@ -120,7 +120,7 @@
       "title": "The Hourglass Sanatorium",
       "release_year": 1973,
       "watch_date": "2026-09-13",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-hourglass-sanatorium/",
       "slug": "the-hourglass-sanatorium"
@@ -183,7 +183,7 @@
       "title": "Vay Arkadaş",
       "release_year": 2010,
       "watch_date": "2026-08-26",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/vay-arkadas/",
       "slug": "vay-arkadas"
@@ -255,7 +255,7 @@
       "title": "Deniz Göktaş: Ölü Deniz",
       "release_year": 2026,
       "watch_date": "2026-06-25",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/deniz-goktas-olu-deniz/",
       "slug": "deniz-goktas-olu-deniz"
@@ -264,7 +264,7 @@
       "title": "Toy Story 5",
       "release_year": 2026,
       "watch_date": "2026-06-22",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/toy-story-5/",
       "slug": "toy-story-5"
@@ -345,7 +345,7 @@
       "title": "Locksmith’s Debt",
       "release_year": 2016,
       "watch_date": "2026-05-19",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/locksmiths-debt/",
       "slug": "locksmiths-debt"
@@ -372,7 +372,7 @@
       "title": "Love My Chance",
       "release_year": 2017,
       "watch_date": "2026-05-12",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/love-my-chance/",
       "slug": "love-my-chance"
@@ -390,7 +390,7 @@
       "title": "The Ottoman Republic",
       "release_year": 2008,
       "watch_date": "2026-05-09",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-ottoman-republic/",
       "slug": "the-ottoman-republic"
@@ -399,7 +399,7 @@
       "title": "The Devil Wears Prada 2",
       "release_year": 2026,
       "watch_date": "2026-05-07",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-devil-wears-prada-2/",
       "slug": "the-devil-wears-prada-2"
@@ -435,7 +435,7 @@
       "title": "Esirgenenler",
       "release_year": 2026,
       "watch_date": "2026-03-29",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/esirgenenler/",
       "slug": "esirgenenler"
@@ -561,7 +561,7 @@
       "title": "Ticket",
       "release_year": 2026,
       "watch_date": "2026-02-09",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/ticket-2026/",
       "slug": "ticket-2026"
@@ -588,7 +588,7 @@
       "title": "To Make It Back Home",
       "release_year": 2026,
       "watch_date": "2026-02-01",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/to-make-it-back-home/",
       "slug": "to-make-it-back-home"
@@ -597,7 +597,7 @@
       "title": "Feyyaz",
       "release_year": 2012,
       "watch_date": "2026-01-29",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/feyyaz/",
       "slug": "feyyaz"
@@ -723,7 +723,7 @@
       "title": "CMXXIV",
       "release_year": 2025,
       "watch_date": "2026-01-07",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/cmxxiv/",
       "slug": "cmxxiv"
@@ -750,7 +750,7 @@
       "title": "Heist School",
       "release_year": 2006,
       "watch_date": "2026-01-03",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/heist-school-2006/",
       "slug": "heist-school-2006"
@@ -786,5 +786,6 @@
     "diary_entries": 75
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:57:58Z"
+  "generated_at": "2026-12-04T11:57:58Z",
+  "needs_rescrape": true
 }

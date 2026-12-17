@@ -20,8 +20,8 @@
     "unique_films": 33,
     "rewatch_known": true,
     "rewatch_count": 0,
-    "rated_count": 33,
-    "average_rating": 3.71,
+    "rated_count": 32,
+    "average_rating": 3.83,
     "busiest_month": "2026-06",
     "first_watch": "2026-04-11",
     "last_watch": "2026-11-21",
@@ -96,7 +96,7 @@
       "title": "Invasion",
       "release_year": 1969,
       "watch_date": "2026-10-31",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/invasion-1969/",
       "slug": "invasion-1969"
@@ -391,5 +391,6 @@
     "diary_entries": 33
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:56:23Z"
+  "generated_at": "2026-12-04T11:56:23Z",
+  "needs_rescrape": true
 }

@@ -1,7 +1,9 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { I18nProvider } from '@/i18n/I18nProvider';
+import { JoinLocaleProvider } from '@/i18n/JoinI18n';
+import { DROP_AT, timeToDrop } from './DropCountdown';
 import WaitlistSignup from './WaitlistSignup';
 
 const fetchYearTeaser = vi.hoisted(() => vi.fn());
@@ -91,11 +93,45 @@ describe('WaitlistSignup', () => {
     expect(JSON.stringify(analyticsMocks.trackEvent.mock.calls)).not.toMatch(/semihmutsuz|fan@example.com/);
   });
 
-  it('says 50+ when the feed is capped', async () => {
-    fetchYearTeaser.mockResolvedValue({ ok: true, username: 'heavy', year: 2026, film_count: 50, capped: true, source: 'rss' });
+  it('counts down to midnight on December 31 in Istanbul', () => {
+    expect(timeToDrop(Date.parse('2026-12-16T21:46:30+03:00'))).toEqual({ days: 14, hours: 2, minutes: 13, seconds: 30 });
+    expect(timeToDrop(DROP_AT - 1000)).toEqual({ days: 0, hours: 0, minutes: 0, seconds: 1 });
+    expect(timeToDrop(DROP_AT)).toBe('out');
+    expect(timeToDrop(Date.parse('2027-01-01T00:00:00+03:00'))).toBeNull();
+  });
+
+  it('ticks every second on the page', () => {
+    vi.useFakeTimers();
+    try {
+      vi.setSystemTime(DROP_AT - 2 * 86_400_000 - 5000);
+      renderPage();
+      const clock = screen.getByRole('timer', { name: /time until the drop/i });
+      expect(clock).toHaveTextContent(/02 days\s*00 hours\s*00 min\s*05 sec/);
+      act(() => { vi.advanceTimersByTime(1000); });
+      expect(clock).toHaveTextContent(/02 days\s*00 hours\s*00 min\s*04 sec/);
+      act(() => { vi.setSystemTime(DROP_AT); vi.advanceTimersByTime(1000); });
+      expect(screen.getByText('Out today')).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('writes a valid username on the ticket while it is typed', () => {
+    renderPage();
+    expect(screen.getByText('@you')).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText(/letterboxd username/i), { target: { value: '@SemihMutsuz' } });
+    expect(screen.getByText('@semihmutsuz')).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText(/letterboxd username/i), { target: { value: 'not a name!' } });
+    expect(screen.getByText('@you')).toBeInTheDocument();
+  });
+
+  it('shows no number when the exact count could not be read', async () => {
+    fetchYearTeaser.mockResolvedValue({ ok: true, username: 'heavy', year: 2026, film_count: null, capped: true, source: 'rss' });
     renderPage();
     await findDiary('heavy');
-    expect(await screen.findByText('50+')).toBeInTheDocument();
+    expect(await screen.findByText(/your full 2026 count comes with your wrap/i)).toBeInTheDocument();
+    expect(screen.queryByText(/films in 2026 so far/i)).not.toBeInTheDocument();
+    expect(screen.getByLabelText(/^email$/i)).toBeInTheDocument();
   });
 
   it('stops on an unknown profile', async () => {
@@ -283,5 +319,31 @@ describe('WaitlistSignup', () => {
       country: 'TW',
       heard_from: 'other',
     }));
+  });
+
+  it('signs up in Spanish and invites friends to the Spanish page', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText } });
+    fetchYearTeaser.mockResolvedValue({ ok: true, username: 'someone', year: 2026, film_count: 3, capped: false, source: 'rss' });
+    joinWaitlist.mockResolvedValue({ ok: true, on_list: true, already_joined: false, position: 143, username: 'someone', film_count: 3, capped: false });
+    render(
+      <I18nProvider locale="en">
+        <JoinLocaleProvider locale="es">
+          <WaitlistSignup />
+        </JoinLocaleProvider>
+      </I18nProvider>,
+    );
+    fireEvent.change(screen.getByLabelText(/usuario de letterboxd/i), { target: { value: 'someone' } });
+    fireEvent.click(screen.getByRole('button', { name: /buscar mi diario/i }));
+    fireEvent.change(await screen.findByLabelText(/^correo$/i), { target: { value: 'fan@example.com' } });
+    fireEvent.click(screen.getByRole('checkbox'));
+    fireEvent.click(screen.getByRole('button', { name: /guardar mi lugar/i }));
+    expect(await screen.findByText('N.º 143')).toBeInTheDocument();
+    expect(joinWaitlist).toHaveBeenCalledWith(expect.objectContaining({ locale: 'es' }));
+
+    fireEvent.click(screen.getByRole('button', { name: /invitar a alguien/i }));
+    const dialog = await screen.findByRole('dialog');
+    fireEvent.click(within(dialog).getByRole('button', { name: /^copiar$/i }));
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith(`${window.location.origin}/es?from=share-link`));
   });
 });

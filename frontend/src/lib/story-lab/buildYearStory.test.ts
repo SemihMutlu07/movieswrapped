@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { bingeSentence, buildYearStory } from './buildYearStory'
 import { semihStory } from './fixture'
-import { namePossessive, numberPossessive } from './turkish'
+import { namePossessive, numberPossessive, stars } from './turkish'
 import { parseVariant, variantQuery } from './variant'
 
 describe('semih 2026 story', () => {
@@ -23,6 +23,13 @@ describe('semih 2026 story', () => {
     })
     expect(story.opening?.title).toBe('The Worst Person in the World')
     expect(story.closing?.slug).toBe('wild-horse-nine')
+    expect(story.firstWatch?.title).toBe('CMXXIV')
+    expect(story.lastWatch).toMatchObject({ slug: 'dune-2021', rewatch: true, date: '2026-12-07' })
+    expect(story.streak).toMatchObject({ days: 8, start: '2026-02-11', end: '2026-02-18', label: '11–18 Şubat' })
+    expect(story.longest).toMatchObject({ slug: 'la-commune-paris-1871', runtime: 345 })
+    expect(story.hearts).toBeNull()
+    expect(story.topGenre).toBeNull()
+    expect(story.rewatchFilms).toHaveLength(16)
     expect(story.months.map((month) => month.count)).toEqual([17, 23, 16, 13, 7, 16, 15, 25, 8, 15, 10, 1])
     expect(story.peakMonth).toEqual({ name: 'Ağustos', count: 25 })
     expect(story.quietMonth).toEqual({ name: 'Mayıs', count: 7 })
@@ -125,5 +132,25 @@ describe('buildYearStory with a tiny diary', () => {
     expect(story.quotes.hero).toBeNull()
     expect(story.spotlight).toBeNull()
     expect(story.club.label).toBe('50+')
+  })
+
+  it('drops zero and null ratings from the average and from star labels', () => {
+    const story = buildYearStory({
+      username: 'ada',
+      year: 2026,
+      asOf: '2026-12-01',
+      films: [
+        { title: 'Heat', watch_date: '2026-01-03', rating: 4, slug: 'heat' },
+        { title: 'Blank', watch_date: '2026-01-01', rating: 0, slug: 'blank' },
+        { title: 'Missing', watch_date: '2026-01-02', rating: null, slug: 'missing' },
+      ],
+      reviews: [],
+    })
+    expect(story.stats.ratedCount).toBe(1)
+    expect(story.stats.average).toBe(4)
+    expect(story.films.map((film) => film.rating)).toEqual([null, null, 4])
+    expect(stars(0)).toBe('')
+    expect(stars(null)).toBe('')
+    expect(stars(4)).toBe('★★★★')
   })
 })

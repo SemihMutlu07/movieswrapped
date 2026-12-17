@@ -26,8 +26,8 @@
     "unique_films": 62,
     "rewatch_known": true,
     "rewatch_count": 16,
-    "rated_count": 69,
-    "average_rating": 3.92,
+    "rated_count": 67,
+    "average_rating": 4.04,
     "busiest_month": "2026-06",
     "first_watch": "2026-01-01",
     "last_watch": "2026-11-29",
@@ -255,7 +255,7 @@
       "title": "Suspiria",
       "release_year": 1977,
       "watch_date": "2026-08-09",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/suspiria/",
       "slug": "suspiria"
@@ -327,7 +327,7 @@
       "title": "The Odyssey",
       "release_year": 2026,
       "watch_date": "2026-07-17",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-odyssey-2026/",
       "slug": "the-odyssey-2026"
@@ -732,5 +732,6 @@
     "diary_entries": 69
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:57:20Z"
+  "generated_at": "2026-12-04T11:57:20Z",
+  "needs_rescrape": true
 }

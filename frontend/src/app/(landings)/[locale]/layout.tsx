@@ -6,7 +6,7 @@ import LandingDocument from '@/components/seo/LandingDocument';
 import { landingFromSlug, landingMetadata } from '@/lib/landings';
 
 export const viewport: Viewport = {
-  themeColor: '#14181c',
+  themeColor: '#0a080d',
   viewportFit: 'cover',
 };
 

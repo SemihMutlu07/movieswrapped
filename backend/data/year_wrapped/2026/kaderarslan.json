@@ -20,8 +20,8 @@
     "unique_films": 46,
     "rewatch_known": true,
     "rewatch_count": 13,
-    "rated_count": 47,
-    "average_rating": 3.59,
+    "rated_count": 46,
+    "average_rating": 3.66,
     "busiest_month": "2026-03",
     "first_watch": "2026-01-06",
     "last_watch": "2026-11-20",
@@ -195,7 +195,7 @@
       "title": "Deniz Göktaş: Ölü Deniz",
       "release_year": 2026,
       "watch_date": "2026-06-29",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/deniz-goktas-olu-deniz/",
       "slug": "deniz-goktas-olu-deniz"
@@ -517,5 +517,6 @@
     "diary_entries": 47
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:54:58Z"
+  "generated_at": "2026-12-04T11:54:58Z",
+  "needs_rescrape": true
 }

@@ -7,7 +7,7 @@ import { landingMetadata } from '@/lib/landings';
 export const metadata: Metadata = landingMetadata('en');
 
 export const viewport: Viewport = {
-  themeColor: '#14181c',
+  themeColor: '#0a080d',
   viewportFit: 'cover',
 };
 

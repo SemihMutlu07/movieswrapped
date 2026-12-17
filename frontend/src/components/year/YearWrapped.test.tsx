@@ -17,6 +17,7 @@ vi.mock('@/lib/analytics', () => analyticsMocks);
 
 describe('YearWrapped', () => {
   beforeEach(() => {
+    localStorage.setItem('mw_locale', 'tr');
     fetchYearWrapped.mockReset();
     analyticsMocks.trackEvent.mockReset();
   });
@@ -27,16 +28,23 @@ describe('YearWrapped', () => {
       cached: false,
       username: 'semihmutsuz',
       year: 2026,
+      source: 'diary_html',
+      stored: true,
       fetch_ms: 840,
       page_count: 2,
       stats: {
         entry_count: 3,
         rewatch_count: 1,
+        rewatch_known: true,
         average_rating: 4.5,
         busiest_month: '2026-03',
-        top_rated: [{ title: 'Heat', rating: 5, watch_date: '2026-01-02', film_url: 'https://letterboxd.com/film/heat/' }],
+        top_rated: [{ title: 'Heat', rating: 5, watch_date: '2026-03-02', film_url: 'https://letterboxd.com/film/heat/', poster_url: 'https://a.ltrbxd.com/resized/film-poster/heat.jpg' }],
       },
-      entries: [],
+      entries: [
+        { title: 'Heat', release_year: 1995, watch_date: '2026-03-02', rating: 5, rewatch: false, slug: 'heat', film_url: 'https://letterboxd.com/film/heat/', poster_url: 'https://a.ltrbxd.com/resized/film-poster/heat.jpg' },
+        { title: 'Ali: Fear Eats the Soul', release_year: 1974, watch_date: '2026-03-04', rating: 4, rewatch: true, slug: 'ali-fear-eats-the-soul', film_url: 'https://letterboxd.com/film/ali-fear-eats-the-soul/', poster_url: 'https://a.ltrbxd.com/resized/film-poster/ali.jpg' },
+        { title: 'Columbus', release_year: 2017, watch_date: '2026-01-02', rating: 4.5, rewatch: false, slug: 'columbus-2017', film_url: 'https://letterboxd.com/film/columbus-2017/', tmdb_poster: '/columbus.jpg' },
+      ],
     });
 
     render(
@@ -46,12 +54,11 @@ describe('YearWrapped', () => {
     );
 
     expect(screen.getByRole('status')).toHaveTextContent(/reading your 2026 diary/i);
-    const heading = await screen.findByRole('heading', { name: /diary entries/i });
-    expect(heading).toHaveTextContent('3');
-    expect(heading).toHaveTextContent('@semihmutsuz');
-    expect(screen.getByText('Heat')).toBeInTheDocument();
-    expect(screen.getByText('4.5')).toBeInTheDocument();
-    expect(screen.getByText('2026-03')).toBeInTheDocument();
+    const story = await screen.findByTestId('year-story');
+    expect(story).toHaveAttribute('data-status', 'tiny');
+    expect(story).toHaveAttribute('data-player', 'true');
+    expect(story).toHaveTextContent('@semihmutsuz');
+    expect(story).toHaveTextContent('3');
     expect(fetchYearWrapped.mock.calls[0][0]).toBe('semihmutsuz');
     expect(fetchYearWrapped.mock.calls[0][1].aborted).toBe(false);
     expect(analyticsMocks.trackEvent).toHaveBeenCalledWith('year_viewed', {
@@ -61,11 +68,69 @@ describe('YearWrapped', () => {
     expect(JSON.stringify(analyticsMocks.trackEvent.mock.calls)).not.toMatch(/semihmutsuz|Heat/);
   });
 
+  it('exposes a being-prepared state without an empty-diary upload prompt', async () => {
+    fetchYearWrapped.mockResolvedValue({
+      ok: true,
+      state: 'being_prepared',
+      source: 'pending',
+      username: 'quiet',
+      year: 2026,
+      stats: { entry_count: 0, top_rated: [] },
+      entries: [],
+    });
+    render(
+      <I18nProvider locale="en">
+        <YearWrapped initialUsername="quiet" />
+      </I18nProvider>,
+    );
+    expect(await screen.findByText(/your 2026 wrap is being prepared/i)).toBeInTheDocument();
+    expect(screen.getByRole('main')).toHaveAttribute('data-year-state', 'being_prepared');
+    expect(screen.queryByText(/no 2026 diary entries/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /upload a zip instead/i })).not.toBeInTheDocument();
+  });
+
+  it('does not show a zero or missing rating as stars', async () => {
+    fetchYearWrapped.mockResolvedValue({
+      ok: true,
+      username: 'semihmutsuz',
+      year: 2026,
+      source: 'diary_html',
+      stored: true,
+      stats: {
+        entry_count: 3,
+        average_rating: 0,
+        busiest_month: '2026-01',
+        top_rated: [
+          { title: 'Unrated', rating: 0, watch_date: '2026-01-01', film_url: 'https://letterboxd.com/film/unrated/' },
+          { title: 'Blank', rating: null, watch_date: '2026-01-02', film_url: 'https://letterboxd.com/film/blank/' },
+          { title: 'Heat', rating: 4.5, watch_date: '2026-01-03', film_url: 'https://letterboxd.com/film/heat/' },
+        ],
+      },
+      entries: [
+        { title: 'Unrated', rating: 0, watch_date: '2026-01-01', slug: 'unrated', film_url: 'https://letterboxd.com/film/unrated/' },
+        { title: 'Blank', rating: null, watch_date: '2026-01-02', slug: 'blank', film_url: 'https://letterboxd.com/film/blank/' },
+        { title: 'Heat', rating: 4.5, watch_date: '2026-01-03', slug: 'heat', film_url: 'https://letterboxd.com/film/heat/' },
+      ],
+    });
+    render(
+      <I18nProvider locale="en">
+        <YearWrapped initialUsername="semihmutsuz" />
+      </I18nProvider>,
+    );
+    const story = await screen.findByTestId('year-story');
+    expect(story).toHaveTextContent('4.50');
+    expect(story.textContent).not.toMatch(/0\.0/);
+    expect(story.textContent).not.toMatch(/★/);
+    expect(story.querySelector('.slab-stars')).toBeNull();
+  });
+
   it('shows an empty diary without inventing films', async () => {
     fetchYearWrapped.mockResolvedValue({
       ok: true,
       username: 'quiet',
       year: 2026,
+      source: 'diary_html',
+      stored: true,
       stats: { entry_count: 0, top_rated: [] },
     });
     render(
@@ -73,7 +138,8 @@ describe('YearWrapped', () => {
         <YearWrapped initialUsername="quiet" />
       </I18nProvider>,
     );
-    expect(await screen.findByText(/no 2026 diary entries/i)).toBeInTheDocument();
+    expect(await screen.findByRole('note')).toHaveTextContent(/a quiet year/i);
+    expect(screen.getByRole('link', { name: /upload a zip instead/i })).toHaveAttribute('href', '/upload');
     expect(screen.queryByText('Heat')).not.toBeInTheDocument();
   });
 
@@ -128,6 +194,7 @@ describe('YearWrapped', () => {
     );
     expect(await screen.findByRole('note')).toHaveTextContent(/latest 50 diary entries/i);
     expect(screen.getByRole('note')).toHaveTextContent('2026-08-09');
+    expect(screen.getByTestId('year-story')).toHaveAttribute('data-status', 'partial');
     expect(screen.getByRole('link', { name: /upload a zip instead/i })).toHaveAttribute('href', '/upload');
   });
 
@@ -143,10 +210,15 @@ describe('YearWrapped', () => {
       stats: {
         entry_count: 2,
         rewatch_count: 0,
+        rewatch_known: true,
         average_rating: 4,
         busiest_month: '2026-01',
         top_rated: [],
       },
+      entries: [
+        { title: 'Heat', watch_date: '2026-01-02', rating: 4, rewatch: false, slug: 'heat' },
+        { title: 'Columbus', watch_date: '2026-01-08', rating: 4, rewatch: false, slug: 'columbus-2017' },
+      ],
     });
     render(
       <I18nProvider locale="en">
@@ -165,20 +237,28 @@ describe('YearWrapped', () => {
       source: 'diary_html',
       stored: true,
       stats: {
-        entry_count: 165,
+        entry_count: 4,
         rewatch_count: null,
         rewatch_known: false,
         average_rating: 3.12,
         busiest_month: '2026-08',
         top_rated: [],
       },
+      entries: [
+        { title: 'Heat', watch_date: '2026-01-02', rating: 4, rewatch: false, slug: 'heat' },
+        { title: 'Columbus', watch_date: '2026-02-02', rating: 3, rewatch: false, slug: 'columbus-2017' },
+        { title: 'Aftersun', watch_date: '2026-03-02', rating: 5, rewatch: false, slug: 'aftersun' },
+        { title: 'Showing Up', watch_date: '2026-04-02', rating: 4, rewatch: false, slug: 'showing-up' },
+      ],
     });
     render(
       <I18nProvider locale="en">
         <YearWrapped initialUsername="semihmutsuz" />
       </I18nProvider>,
     );
-    expect(await screen.findByText('165')).toBeInTheDocument();
+    const story = await screen.findByTestId('year-story');
+    expect(story).toHaveAttribute('data-status', 'ok');
+    expect(story).toHaveTextContent(/logs/i);
     expect(screen.queryByText(/rewatches/i)).not.toBeInTheDocument();
   });
 
@@ -196,8 +276,8 @@ describe('YearWrapped', () => {
         <YearWrapped initialUsername="nobody" />
       </I18nProvider>,
     );
-    expect(await screen.findByRole('note')).toHaveTextContent(/no prepared diary/i);
-    expect(screen.getByRole('note')).toHaveTextContent(/upload a letterboxd zip/i);
+    expect(await screen.findByRole('note')).toHaveTextContent(/your 2026 wrap is being prepared/i);
+    expect(screen.queryByRole('link', { name: /upload a zip instead/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 
@@ -222,10 +302,15 @@ describe('YearWrapped', () => {
       stored: true,
       stats: {
         entry_count: 2,
+        rewatch_known: true,
         average_rating: 4,
         busiest_month: '2026-01',
         top_rated: [{ title: 'Heat', rating: 5 }],
       },
+      entries: [
+        { title: 'Heat', watch_date: '2026-01-02', rating: 5, rewatch: false, slug: 'heat' },
+        { title: 'Columbus', watch_date: '2026-02-02', rating: 3, rewatch: false, slug: 'columbus-2017' },
+      ],
     });
     const share = vi.fn().mockResolvedValue(undefined);
     vi.stubGlobal('navigator', { ...navigator, share });
@@ -234,7 +319,11 @@ describe('YearWrapped', () => {
         <YearWrapped initialUsername="semihmutsuz" />
       </I18nProvider>,
     );
-    fireEvent.click(await screen.findByRole('button', { name: 'Share' }));
+    const next = await screen.findByRole('button', { name: 'Next story' });
+    for (let step = 0; step < 16 && !screen.queryByRole('button', { name: /share the story/i }); step += 1) {
+      fireEvent.click(next);
+    }
+    fireEvent.click(await screen.findByRole('button', { name: /share the story/i }));
     await waitFor(() => {
       expect(analyticsMocks.trackEvent).toHaveBeenCalledWith('share_link_succeeded', {
         surface: 'year',
@@ -242,6 +331,32 @@ describe('YearWrapped', () => {
       });
     });
     expect(JSON.stringify(analyticsMocks.trackEvent.mock.calls)).not.toMatch(/semihmutsuz|Heat/);
+  });
+
+  it('keeps the share step when the language changes', async () => {
+    fetchYearWrapped.mockResolvedValue({
+      ok: true,
+      username: 'ada',
+      year: 2026,
+      source: 'diary_html',
+      stored: true,
+      stats: { entry_count: 1, rewatch_known: false, average_rating: 4, top_rated: [] },
+      entries: [{ title: 'Heat', watch_date: '2026-01-02', rating: 4, rewatch: false, slug: 'heat' }],
+    });
+    render(
+      <I18nProvider locale="en">
+        <YearWrapped initialUsername="ada" />
+      </I18nProvider>,
+    );
+    const next = await screen.findByRole('button', { name: 'Next story' });
+    for (let step = 0; step < 12 && screen.getByTestId('year-story').getAttribute('data-beat') !== 'share'; step += 1) {
+      fireEvent.click(next);
+    }
+    expect(screen.getByTestId('year-story')).toHaveAttribute('data-beat', 'share');
+    fireEvent.click(screen.getByRole('button', { name: 'Turkish' }));
+    expect(screen.getByTestId('year-story')).toHaveAttribute('data-beat', 'share');
+    expect(fetchYearWrapped).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('button', { name: 'Hikâyeyi paylaş' })).toBeInTheDocument();
   });
 
   it('records an in-page year lookup without the username', () => {

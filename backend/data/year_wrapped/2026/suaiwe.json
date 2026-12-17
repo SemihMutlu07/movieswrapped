@@ -20,8 +20,8 @@
     "unique_films": 35,
     "rewatch_known": true,
     "rewatch_count": 5,
-    "rated_count": 37,
-    "average_rating": 3.32,
+    "rated_count": 32,
+    "average_rating": 3.84,
     "busiest_month": "2026-07",
     "first_watch": "2026-01-18",
     "last_watch": "2026-11-23",
@@ -168,7 +168,7 @@
       "title": "The Non-Actor",
       "release_year": 2025,
       "watch_date": "2026-07-30",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-non-actor/",
       "slug": "the-non-actor"
@@ -213,7 +213,7 @@
       "title": "Deniz Göktaş: Ölü Deniz",
       "release_year": 2026,
       "watch_date": "2026-07-04",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/deniz-goktas-olu-deniz/",
       "slug": "deniz-goktas-olu-deniz"
@@ -285,7 +285,7 @@
       "title": "40.000 Steps in the Grand Bazaar",
       "release_year": 1980,
       "watch_date": "2026-03-28",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/40000-steps-in-the-grand-bazaar/",
       "slug": "40000-steps-in-the-grand-bazaar"
@@ -330,7 +330,7 @@
       "title": "The Matrix Revolutions",
       "release_year": 2003,
       "watch_date": "2026-02-27",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/the-matrix-revolutions/",
       "slug": "the-matrix-revolutions"
@@ -357,7 +357,7 @@
       "title": "Shrek",
       "release_year": 2001,
       "watch_date": "2026-02-03",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/shrek/",
       "slug": "shrek"
@@ -427,5 +427,6 @@
     "diary_entries": 37
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:57:30Z"
+  "generated_at": "2026-12-04T11:57:30Z",
+  "needs_rescrape": true
 }

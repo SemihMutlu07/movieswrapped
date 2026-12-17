@@ -1,0 +1,84 @@
+{
+ "id": "tiny-three",
+ "sourceNote": "Three dated 2026 diary entries. Username removed.",
+ "payload": {
+  "ok": true,
+  "username": "ece",
+  "year": 2026,
+  "source": "diary_html",
+  "stored": true,
+  "stats": {
+   "entry_count": 3,
+   "unique_films": 3,
+   "rewatch_known": true,
+   "rewatch_count": 0,
+   "rated_count": 3,
+   "average_rating": 4.67,
+   "top_rated": [
+    {
+     "title": "Dancer in the Dark",
+     "release_year": 2000,
+     "rating": 5.0,
+     "watch_date": "2026-08-18",
+     "film_url": "https://letterboxd.com/film/dancer-in-the-dark/",
+     "poster_url": "https://a.ltrbxd.com/resized/sm/upload/pq/pq/ri/6q/snWzVgZGcau8LjZMqsYWevGgw6c-0-230-0-345-crop.jpg?v=0befd3d267",
+     "poster_source": "letterboxd"
+    },
+    {
+     "title": "Ticket",
+     "release_year": 2026,
+     "rating": 5.0,
+     "watch_date": "2026-08-19",
+     "film_url": "https://letterboxd.com/film/ticket-2026/",
+     "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/4/9/5/8/1/1/1495811-bilet-0-230-0-345-crop.jpg?v=326d662b3a",
+     "poster_source": "letterboxd"
+    },
+    {
+     "title": "Sentimental Value",
+     "release_year": 2025,
+     "rating": 4.0,
+     "watch_date": "2026-02-01",
+     "film_url": "https://letterboxd.com/film/sentimental-value-2025/",
+     "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/0/1/3/3/5/7/1013357-sentimental-value-2025-0-230-0-345-crop.jpg?v=e89e64a309",
+     "poster_source": "letterboxd"
+    }
+   ]
+  },
+  "entries": [
+   {
+    "title": "Ticket",
+    "release_year": 2026,
+    "watch_date": "2026-08-19",
+    "rating": 5.0,
+    "rewatch": false,
+    "slug": "ticket-2026",
+    "film_url": "https://letterboxd.com/film/ticket-2026/",
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/4/9/5/8/1/1/1495811-bilet-0-230-0-345-crop.jpg?v=326d662b3a",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Dancer in the Dark",
+    "release_year": 2000,
+    "watch_date": "2026-08-18",
+    "rating": 5.0,
+    "rewatch": false,
+    "slug": "dancer-in-the-dark",
+    "film_url": "https://letterboxd.com/film/dancer-in-the-dark/",
+    "poster_url": "https://a.ltrbxd.com/resized/sm/upload/pq/pq/ri/6q/snWzVgZGcau8LjZMqsYWevGgw6c-0-230-0-345-crop.jpg?v=0befd3d267",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Sentimental Value",
+    "release_year": 2025,
+    "watch_date": "2026-02-01",
+    "rating": 4.0,
+    "rewatch": false,
+    "slug": "sentimental-value-2025",
+    "film_url": "https://letterboxd.com/film/sentimental-value-2025/",
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/0/1/3/3/5/7/1013357-sentimental-value-2025-0-230-0-345-crop.jpg?v=e89e64a309",
+    "poster_source": "letterboxd"
+   }
+  ],
+  "reviews": []
+ }
+}

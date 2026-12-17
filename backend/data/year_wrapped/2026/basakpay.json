@@ -26,8 +26,8 @@
     "unique_films": 54,
     "rewatch_known": true,
     "rewatch_count": 3,
-    "rated_count": 54,
-    "average_rating": 3.87,
+    "rated_count": 52,
+    "average_rating": 4.02,
     "busiest_month": "2026-09",
     "first_watch": "2026-01-17",
     "last_watch": "2026-11-26",
@@ -120,7 +120,7 @@
       "title": "Ice Age",
       "release_year": 2002,
       "watch_date": "2026-10-19",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/ice-age/",
       "slug": "ice-age"
@@ -444,7 +444,7 @@
       "title": "Bride Squad 2",
       "release_year": 2025,
       "watch_date": "2026-04-10",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/bride-squad-2/",
       "slug": "bride-squad-2"
@@ -597,5 +597,6 @@
     "diary_entries": 54
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:52:25Z"
+  "generated_at": "2026-12-04T11:52:25Z",
+  "needs_rescrape": true
 }

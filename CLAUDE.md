@@ -210,5 +210,6 @@ calls (no Supabase JS SDK), always wrapped in try/except that logs warnings inst
 ### Migrations
 
 - Migration SQL lives in `backend/migrations/` with sequential naming: `001_*.sql`, `002_*.sql`, etc.
-- Run migrations in Supabase Dashboard → SQL Editor.
+- Apply them with the **DB migrations** workflow (manual trigger, `main` only, `plan` then `apply`), not the SQL Editor. See `backend/migrations/README.md`.
+- No top-level `BEGIN`/`COMMIT` in migration files; never edit a file that has been applied.
 - Backwards-compatible only — new columns must have defaults or be nullable.

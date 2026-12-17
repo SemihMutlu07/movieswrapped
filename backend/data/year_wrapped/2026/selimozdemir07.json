@@ -20,8 +20,8 @@
     "unique_films": 24,
     "rewatch_known": true,
     "rewatch_count": 1,
-    "rated_count": 25,
-    "average_rating": 3.84,
+    "rated_count": 24,
+    "average_rating": 4.0,
     "busiest_month": "2026-02",
     "first_watch": "2026-01-23",
     "last_watch": "2026-10-26",
@@ -96,7 +96,7 @@
       "title": "Grand Theft Auto VI: An Extended Look",
       "release_year": 2026,
       "watch_date": "2026-09-02",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/grand-theft-auto-vi-an-extended-look/",
       "slug": "grand-theft-auto-vi-an-extended-look"
@@ -319,5 +319,6 @@
     "diary_entries": 25
   },
   "stored": true,
-  "generated_at": "2026-12-04T12:00:00Z"
+  "generated_at": "2026-12-04T12:00:00Z",
+  "needs_rescrape": true
 }

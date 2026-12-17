@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import asyncio
+import hmac
 import logging
 import re
 from datetime import datetime, timezone
 from typing import Any, Optional
 
 from fastapi import APIRouter, HTTPException, Request
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 
 from app import supabase_ops
@@ -26,7 +28,7 @@ TABLE = "year_requests"
 SHOW_POSITION_FROM = 100
 _USERNAME = re.compile(r"^[a-z0-9_]{1,30}$")
 _EMAIL = re.compile(r"^[^@\s]{1,64}@[^@\s]+\.[^@\s]{2,}$")
-_LOCALES = {"en", "tr"}
+_LOCALES = {"en", "tr", "es", "id", "pt-br", "zh-tw"}
 # Columns from migration 013. Attribution columns (015) are omitted on retry
 # so a signup still saves if that migration has not been applied yet.
 _LEGACY_ROW_KEYS = (
@@ -140,3 +142,67 @@ async def join_waitlist(request: Request, body: JoinRequest):
         "capped": bool(teaser and teaser.get("capped")),
         "source": row["source"],
     }
+
+
+# ---------------------------------------------------------------- leave (unsubscribe + delete)
+
+_TOKEN = re.compile(r"^[0-9a-f]{32}$")
+# Rows still holding a real address. 'sent' rows already had theirs scrubbed.
+_LEAVABLE = "in.(waiting,fetched,failed)"
+
+
+def _leave_params(u: str, t: str) -> tuple[str, str] | None:
+    username = (u or "").strip().lstrip("@").lower()
+    token = (t or "").strip().lower()
+    if not _USERNAME.match(username) or not _TOKEN.match(token):
+        return None
+    return username, token
+
+
+def _html(page: str, status: int = 200) -> HTMLResponse:
+    # Never cached: the page reflects a change to someone's data.
+    return HTMLResponse(page, status_code=status, headers={"Cache-Control": "no-store"})
+
+
+@router.get("/api/waitlist/leave")
+async def leave_confirm(request: Request, u: str = "", t: str = "", lang: str = "en"):
+    """Confirm page. A GET never removes anyone, so link scanners in mail filters can't."""
+    parsed = _leave_params(u, t)
+    if not parsed:
+        return _html(mailer.build_leave_page(lang, "bad"), 400)
+    username, token = parsed
+    action = f"/api/waitlist/leave?u={username}&t={token}&lang={mailer._lang(lang)}"
+    return _html(mailer.build_leave_page(lang, "ask", username, action))
+
+
+@router.post("/api/waitlist/leave")
+async def leave_waitlist(request: Request, u: str = "", t: str = "", lang: str = "en"):
+    """Remove the signup and scrub its email. Also the RFC 8058 one-click target.
+
+    The answer is the same whether or not a row matched, so the link can't be
+    used to probe who is on the list.
+    """
+    enforce_rate_limit(request, "waitlist_leave", limit=10, window=60)
+    parsed = _leave_params(u, t)
+    if not parsed:
+        return _html(mailer.build_leave_page(lang, "bad"), 400)
+    username, token = parsed
+    if not settings.supabase_enabled:
+        raise _reject(503, "waitlist_unavailable", "Try again in a minute.")
+
+    rows = await supabase_ops.select_strict(
+        TABLE, {"select": "id,email", "username": f"eq.{username}", "status": _LEAVABLE}
+    )
+    if rows is None:
+        raise _reject(503, "waitlist_unavailable", "We could not remove you. Try again in a minute.")
+    for row in rows:
+        expected = mailer.leave_token(username, row.get("email") or "")
+        if expected and hmac.compare_digest(expected, token):
+            saved = await supabase_ops.update(
+                TABLE, {"id": f"eq.{row['id']}"}, {"status": "removed", "email": f"removed-{row['id']}"}
+            )
+            if not saved:
+                raise _reject(503, "waitlist_unavailable", "We could not remove you. Try again in a minute.")
+            logger.info("Waitlist row #%s left the list", row["id"])
+            break
+    return _html(mailer.build_leave_page(lang, "done"))

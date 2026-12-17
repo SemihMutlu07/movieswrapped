@@ -38,8 +38,8 @@
     "unique_films": 152,
     "rewatch_known": true,
     "rewatch_count": 5,
-    "rated_count": 155,
-    "average_rating": 3.97,
+    "rated_count": 152,
+    "average_rating": 4.05,
     "busiest_month": "2026-06",
     "first_watch": "2026-01-14",
     "last_watch": "2026-11-28",
@@ -456,7 +456,7 @@
       "title": "People We Meet on Vacation",
       "release_year": 2026,
       "watch_date": "2026-08-14",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/people-we-meet-on-vacation/",
       "slug": "people-we-meet-on-vacation"
@@ -717,7 +717,7 @@
       "title": "What Men Want",
       "release_year": 2019,
       "watch_date": "2026-06-26",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/what-men-want/",
       "slug": "what-men-want"
@@ -1347,7 +1347,7 @@
       "title": "Unknown Number: The High School Catfish",
       "release_year": 2025,
       "watch_date": "2026-03-21",
-      "rating": 0.0,
+      "rating": null,
       "rewatch": false,
       "film_url": "https://letterboxd.com/film/unknown-number-the-high-school-catfish/",
       "slug": "unknown-number-the-high-school-catfish"
@@ -1540,5 +1540,6 @@
     "diary_entries": 155
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:48:57Z"
+  "generated_at": "2026-12-04T11:48:57Z",
+  "needs_rescrape": true
 }

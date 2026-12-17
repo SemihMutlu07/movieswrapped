@@ -74,6 +74,14 @@ describe('language landings', () => {
     expect(spanish?.alternates?.languages?.['x-default']).toBe('https://movieswrapped.com/join');
   });
 
+  it('sends readers to the signup in their own language', () => {
+    for (const locale of LANDING_LOCALES) {
+      const text = JSON.stringify(getLanding(locale));
+      expect(text).toContain(`https://movieswrapped.com${LANDING_PATHS[locale]}`);
+      if (locale !== 'en') expect(text).not.toContain('movieswrapped.com/join');
+    }
+  });
+
   it('round-trips the non-English slugs', () => {
     expect(landingFromSlug('en')).toBeNull();
     expect(landingFromSlug('zh-tw')).toBe('zh-TW');

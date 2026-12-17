@@ -678,5 +678,6 @@
     "diary_entries": 63
   },
   "stored": true,
-  "generated_at": "2026-12-04T11:59:48Z"
+  "generated_at": "2026-12-04T11:59:48Z",
+  "needs_rescrape": true
 }
