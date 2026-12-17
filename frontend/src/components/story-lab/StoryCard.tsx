@@ -1,7 +1,7 @@
 'use client'
 
 import { useReducedMotion } from 'framer-motion'
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 
 import { bingeSentence } from '@/lib/story-lab/buildYearStory'
 import { cardSummary } from '@/lib/story-lab/summaries'
@@ -162,6 +162,7 @@ export function StoryCard({
 }) {
   const reduce = useReducedMotion()
   const motionOn = play && side.motion !== 'off' && !reduce
+  const rootRef = useRef<HTMLDivElement>(null)
   const [settled, setSettled] = useState(!motionOn)
   useEffect(() => {
     if (!motionOn) {
@@ -169,14 +170,32 @@ export function StoryCard({
       return
     }
     setSettled(false)
-    const ms = side.motion === 'snap' ? 520 : 1100
+    const ms = side.motion === 'depth' ? 1400 : side.motion === 'shuffle' || side.motion === 'kinetic' ? 900 : 800
     const timer = window.setTimeout(() => setSettled(true), ms)
     return () => window.clearTimeout(timer)
   }, [motionOn, side.motion, card, frame])
 
+  useEffect(() => {
+    if (side.motion !== 'shuffle' || !motionOn) return
+    const root = rootRef.current
+    if (!root) return
+    const shots = [...root.querySelectorAll<HTMLElement>('.slab-grid .slab-shot, .slab-fan .slab-shot')]
+    if (shots.length < 2) return
+    const boxes = shots.map((element) => element.getBoundingClientRect())
+    const animations = shots.map((element, index) => {
+      const from = boxes[(index + 2) % shots.length]
+      const to = boxes[index]
+      return element.animate([
+        { transform: `translate3d(${from.left - to.left}px, ${from.top - to.top}px, 0)` },
+        { transform: 'none' },
+      ], { duration: 720, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'both' })
+    })
+    return () => animations.forEach((animation) => animation.cancel())
+  }, [side.motion, motionOn, card])
+
   if (frame === 'wide') {
     return (
-      <div data-settled={settled ? 'true' : 'false'} style={{ width: '100%', height: '100%' }}>
+      <div ref={rootRef} data-settled={settled ? 'true' : 'false'} style={{ width: '100%', height: '100%' }}>
         <WideCard story={story} card={card} side={side} mode={mode} exportUnit={exportUnit} />
       </div>
     )
@@ -188,7 +207,7 @@ export function StoryCard({
   if (card === '01-intro') {
     body = (
       <>
-        <div className="slab-fan">
+        <div className="slab-fan slab-hero">
           {story.fan.map((film, index) => <Shot key={film.slug} film={film} index={index + 1} mode={mode} />)}
         </div>
         <p className="slab-kicker hi">Movieswrapped · {story.year}</p>
@@ -201,7 +220,7 @@ export function StoryCard({
     body = (
       <>
         <p className="slab-kicker">Bu yıl izlediğin</p>
-        <p className="slab-huge"><CountUp value={stats.uniqueFilms} play={motionOn} /></p>
+        <p className="slab-huge slab-hero"><CountUp value={stats.uniqueFilms} play={motionOn} /></p>
         <h2 className="slab-h1">farklı film</h2>
         <p className="slab-copy">En az <b>{stats.hours} saat</b> ekran.<br />Yani <b>{stats.days} gün {stats.leftoverHours} saat</b> hiç kalkmadın.</p>
         <div className="slab-row3">
@@ -220,7 +239,7 @@ export function StoryCard({
         <h2 className="slab-h1">
           {first?.rating === 5 ? <>Yıla 5 yıldızla<br /><span className="hi">girdin.</span></> : <>İlk ve son<br /><span className="hi">filmin.</span></>}
         </h2>
-        <div className="slab-pair">
+        <div className="slab-pair slab-hero">
           {first ? <div><Shot film={first} mode={mode} /><FilmMeta film={first} dateStyle="upper" /></div> : null}
           {last ? <div><Shot film={last} mode={mode} /><FilmMeta film={last} dateStyle="upper" /></div> : null}
         </div>
@@ -232,7 +251,7 @@ export function StoryCard({
         <p className="slab-kicker hi">Tam puan</p>
         <p className="slab-huge"><CountUp value={stats.fiveStarCount} play={motionOn} /></p>
         <h2 className="slab-h1">kez 5 yıldız</h2>
-        <div className="slab-grid">
+        <div className="slab-grid slab-hero">
           {story.fiveStars.map((film) => <Shot key={film.slug} film={film} mode={mode} />)}
         </div>
         <p className="slab-copy">{stats.ratedCount} puanlı filmde ortalaman <b className="hi">{stats.average.toFixed(2)}</b>.</p>
@@ -244,7 +263,7 @@ export function StoryCard({
       <>
         <p className="slab-kicker">Yılın ritmi</p>
         <h2 className="slab-h1">{story.peakMonth.name}<br /><span className="hi">{story.peakMonth.count} film</span></h2>
-        <div className="slab-chart" aria-hidden="true">
+        <div className="slab-chart slab-hero" aria-hidden="true">
           {story.months.map((month) => (
             <div key={month.month} className={`slab-col${month.count === peak && month.name === story.peakMonth.name ? ' peak' : ''}`}>
               <em>{month.count}</em>
@@ -267,7 +286,7 @@ export function StoryCard({
         <p className="slab-huge"><CountUp value={reviews.count} play={motionOn} /></p>
         <p className="slab-copy">{reviews.words.toLocaleString('tr-TR')} kelime · ortalama {reviews.avgChars} karakter · %{reviews.turkishPct} Türkçe</p>
         <p className="slab-kicker">En çok yazdığın kelime</p>
-        <p className="slab-huge hi">{top?.word ?? '—'}</p>
+        <p className="slab-huge hi slab-hero">{top?.word ?? '—'}</p>
         <p className="slab-copy"><b>{top ? `${top.count} kez.` : 'Henüz yok.'}</b></p>
         <div className="slab-chips">
           {reviews.chips.map((chip) => <span key={chip.word}>{chip.word} {chip.count}</span>)}
@@ -279,7 +298,7 @@ export function StoryCard({
     body = (
       <>
         <p className="slab-kicker">Senin cümlen</p>
-        <blockquote className="slab-quote">“{hero?.text ?? 'Bu yıl kısa bir cümle yok.'}”</blockquote>
+        <blockquote className="slab-quote slab-hero">“{hero?.text ?? 'Bu yıl kısa bir cümle yok.'}”</blockquote>
         {hero ? (
           <div className="slab-qrow">
             <Shot film={hero.film} mode={mode} />
@@ -307,7 +326,7 @@ export function StoryCard({
             </p>
           </div>
         ) : <p className="slab-copy">Bu dışa aktarımda oyuncu listesi yok.</p>}
-        <div className="slab-strip">
+        <div className="slab-strip slab-hero">
           {(actor?.strip ?? []).map((film) => <Shot key={`${film.slug}-${film.date}`} film={film} mode={mode} />)}
         </div>
         <p className="slab-kicker hi2">Yönetmenler</p>
@@ -324,7 +343,7 @@ export function StoryCard({
       <>
         <p className="slab-kicker hi">{spot?.kicker ?? 'Bir isim'}</p>
         <p className="slab-huge"><CountUp value={spot?.films.length ?? 0} play={motionOn} /></p>
-        <div className="slab-strip">
+        <div className="slab-strip slab-hero">
           {(spot?.films ?? []).map((film) => <Shot key={`${film.slug}-${film.date}`} film={film} mode={mode} />)}
         </div>
         <div className="slab-caps">
@@ -343,7 +362,7 @@ export function StoryCard({
     body = (
       <>
         <p className="slab-kicker hi">{echo?.kicker}</p>
-        <div className="slab-row slab-echo">
+        <div className="slab-row slab-echo slab-hero">
           {echo?.film ? <Shot film={echo.film} mode={mode} /> : null}
           <h2 className="slab-h1">
             {echo?.lines.map((line, index) => (
@@ -366,7 +385,7 @@ export function StoryCard({
     body = (
       <>
         <p className="slab-kicker">Kulübün</p>
-        <p className="slab-huge">{club.label}</p>
+        <p className="slab-huge slab-hero">{club.label}</p>
         <h2 className="slab-h1">kulübü</h2>
         <div className="slab-meter" aria-hidden="true">
           <b style={{ width: `${place(club.count)}%` }} />
@@ -386,7 +405,7 @@ export function StoryCard({
     body = (
       <>
         <p className="slab-kicker hi">{story.year} · @{story.username}</p>
-        <div className="slab-sh">
+        <div className="slab-sh slab-hero">
           <div><b><CountUp value={stats.uniqueFilms} play={motionOn} /></b><span>film</span></div>
           <div><b><CountUp value={stats.hours} play={motionOn} /></b><span>saat</span></div>
           <div><b><CountUp value={reviews.count} play={motionOn} /></b><span>inceleme</span></div>
@@ -402,7 +421,7 @@ export function StoryCard({
   }
 
   return (
-    <div data-settled={settled ? 'true' : 'false'} style={{ width: '100%', height: '100%', opacity: motionOn && !settled ? undefined : 1 }}>
+    <div ref={rootRef} data-settled={settled ? 'true' : 'false'} style={{ width: '100%', height: '100%' }}>
       <Shell story={story} card={card} side={side} frame="story" mode={mode} exportUnit={exportUnit}>
         <div className="slab-body">{body}</div>
       </Shell>

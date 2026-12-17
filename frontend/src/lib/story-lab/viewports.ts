@@ -31,8 +31,20 @@ export const STORY_VIEWPORTS: readonly StoryViewport[] = [
   { id: 'ipad', label: 'iPad', width: 820, height: 1180, kind: 'tablet' },
   { id: 'macbook-air', label: 'MacBook Air', width: 1470, height: 956, kind: 'laptop' },
   { id: 'macbook-air-scaled', label: 'MacBook Air ölçekli', width: 1280, height: 832, kind: 'laptop' },
+  { id: 'desktop-1440', label: 'Masaüstü 1440', width: 1440, height: 900, kind: 'desktop' },
   { id: 'desktop', label: 'Masaüstü', width: 1920, height: 1080, kind: 'desktop' },
 ] as const
+
+export function orientedSize(
+  width: number,
+  height: number,
+  orient: 'native' | 'land' | 'port',
+): { width: number, height: number } {
+  if (orient === 'native') return { width, height }
+  const long = Math.max(width, height)
+  const short = Math.min(width, height)
+  return orient === 'land' ? { width: long, height: short } : { width: short, height: long }
+}
 
 export function viewportById(id: string | null | undefined): StoryViewport | null {
   if (!id || id === 'live') return null

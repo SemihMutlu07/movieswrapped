@@ -65,7 +65,13 @@ export const CARD_THEMES: Record<CardId, ThemeId> = {
 export const SCALES = ['sm', 'md', 'lg'] as const
 export const LAYOUTS = ['standard', 'flip', 'stack'] as const
 export const POSTERS = ['tilt', 'flat', 'frame', 'mono'] as const
-export const MOTIONS = ['off', 'soft', 'snap', 'punch'] as const
+export const MOTIONS = ['off', 'css', 'stagger', 'kinetic', 'shuffle', 'depth', 'transit'] as const
+
+const MOTION_ALIASES: Record<string, MotionId> = {
+  soft: 'css',
+  snap: 'stagger',
+  punch: 'kinetic',
+}
 
 export type ScaleId = (typeof SCALES)[number]
 export type LayoutId = (typeof LAYOUTS)[number]
@@ -80,9 +86,13 @@ export type VariantSide = {
   motion: MotionId
 }
 
+export type OrientId = 'native' | 'land' | 'port'
+
 export type Variant = VariantSide & {
   card: CardId
   device: string
+  orient: OrientId
+  solo: boolean
   compare: boolean
   b: VariantSide
 }
@@ -90,7 +100,15 @@ export type Variant = VariantSide & {
 const SCALE_LABELS: Record<ScaleId, string> = { sm: 'Küçük', md: 'Orta', lg: 'Büyük' }
 const LAYOUT_LABELS: Record<LayoutId, string> = { standard: 'Düz', flip: 'Ters', stack: 'Yığın' }
 const POSTER_LABELS: Record<PosterId, string> = { tilt: 'Eğik', flat: 'Düz poster', frame: 'Çerçeve', mono: 'Tek renk' }
-const MOTION_LABELS: Record<MotionId, string> = { off: 'Kapalı', soft: 'Yumuşak', snap: 'Keskin', punch: 'Sert' }
+const MOTION_LABELS: Record<MotionId, string> = {
+  off: 'Kapalı',
+  css: 'CSS',
+  stagger: 'Sıralı',
+  kinetic: 'Kinetik',
+  shuffle: 'Karıştır',
+  depth: 'Derinlik',
+  transit: 'Geçiş',
+}
 
 export const SCALE_CHOICES = SCALES.map((id) => ({ id, label: SCALE_LABELS[id] }))
 export const LAYOUT_CHOICES = LAYOUTS.map((id) => ({ id, label: LAYOUT_LABELS[id] }))
@@ -101,18 +119,24 @@ function oneOf<T extends string>(value: string | null, allowed: readonly T[], fa
   return allowed.includes(value as T) ? value as T : fallback
 }
 
+export function parseMotion(value: string | null): MotionId {
+  if (!value) return 'css'
+  if (value in MOTION_ALIASES) return MOTION_ALIASES[value]
+  return oneOf(value, MOTIONS, 'css')
+}
+
 function sideFrom(params: URLSearchParams, prefix: string, fallback: VariantSide): VariantSide {
   return {
     theme: oneOf(params.get(`${prefix}theme`), THEME_IDS, fallback.theme),
     scale: oneOf(params.get(`${prefix}scale`), SCALES, fallback.scale),
     layout: oneOf(params.get(`${prefix}layout`), LAYOUTS, fallback.layout),
     poster: oneOf(params.get(`${prefix}poster`), POSTERS, fallback.poster),
-    motion: oneOf(params.get(`${prefix}motion`), MOTIONS, fallback.motion),
+    motion: params.get(`${prefix}motion`) ? parseMotion(params.get(`${prefix}motion`)) : fallback.motion,
   }
 }
 
 export function approvedSide(card: CardId): VariantSide {
-  return { theme: CARD_THEMES[card], scale: 'md', layout: 'standard', poster: 'tilt', motion: 'soft' }
+  return { theme: CARD_THEMES[card], scale: 'md', layout: 'standard', poster: 'tilt', motion: 'css' }
 }
 
 export function parseVariant(params: URLSearchParams): Variant {
@@ -122,12 +146,15 @@ export function parseVariant(params: URLSearchParams): Variant {
   const device = deviceId === 'live' || STORY_VIEWPORTS.some((viewport) => viewport.id === deviceId)
     ? (deviceId || 'live')
     : 'live'
+  const orient = oneOf(params.get('orient'), ['native', 'land', 'port'] as const, 'native')
   return {
     card,
     ...sideFrom(params, '', approved),
     device,
+    orient,
+    solo: params.get('solo') === '1',
     compare: params.get('compare') === '1',
-    b: sideFrom(params, 'b', { ...approved, theme: card === '01-intro' ? 'flame' : 'ink', motion: 'punch' }),
+    b: sideFrom(params, 'b', { ...approved, theme: card === '01-intro' ? 'flame' : 'ink', motion: 'kinetic' }),
   }
 }
 
@@ -150,6 +177,8 @@ export function variantQuery(variant: Variant): string {
   const approved = approvedSide(variant.card)
   writeSide(params, '', variant, approved)
   if (variant.device !== 'live') params.set('device', variant.device)
+  if (variant.orient !== 'native') params.set('orient', variant.orient)
+  if (variant.solo) params.set('solo', '1')
   if (variant.compare) {
     params.set('compare', '1')
     params.set('btheme', variant.b.theme)
