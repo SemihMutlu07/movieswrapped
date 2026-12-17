@@ -8,6 +8,7 @@ worker. A Cloudflare challenge is returned as evidence, not as an empty diary.
 from __future__ import annotations
 
 import json
+import logging
 import os
 import re
 import threading
@@ -22,12 +23,17 @@ from urllib.request import Request, urlopen
 
 from bs4 import BeautifulSoup
 
+logger = logging.getLogger(__name__)
+
 BASE_URL = "https://letterboxd.com"
 LB_NS = "{https://letterboxd.com}"
-# Letterboxd's profile RSS is the latest activity, about 50 diary logs, and ?page=2 repeats it.
-RSS_FEED_CAP = 50
+# Letterboxd's profile RSS is the latest activity only, and ?page=2 repeats it. It held 50
+# films until 16 Dec 2026 and 10 since. Lists are extra items and do not count toward this.
+RSS_FEED_CAP = 10
+RSS_FEED_CAP_OLD = 50
 WRAPPED_YEAR = 2026
 PAGE_TIMEOUT_SECONDS = 12
+PROFILE_TIMEOUT_SECONDS = 6
 DEADLINE_SECONDS = 50
 PAGE_DELAY_SECONDS = 0.25
 MAX_PAGES = 40
@@ -477,11 +483,17 @@ def parse_rss(xml_text: str, year: int) -> tuple[list[dict[str, Any]], dict[str,
             "poster_url": poster_match.group(1) if poster_match else None,
         })
     dates = [str(row["watch_date"]) for row in entries if row.get("watch_date")]
-    partial = len(items) >= RSS_FEED_CAP or len(entries) >= RSS_FEED_CAP
+    film_items = sum(
+        1 for item in items
+        if item.findtext(f"{LB_NS}filmTitle") or item.findtext(f"{LB_NS}watchedDate")
+    )
+    # 11-49 films can only come from the older, longer feed, so nothing was cut off.
+    partial = film_items == RSS_FEED_CAP or film_items >= RSS_FEED_CAP_OLD
     coverage = {
         "source": "rss",
         "partial": partial,
         "feed_items": len(items),
+        "film_items": film_items,
         "diary_entries": len(entries),
         "oldest_watch": min(dates) if dates else None,
         "newest_watch": max(dates) if dates else None,
@@ -945,12 +957,45 @@ def get_year_wrapped(
             _inflight.pop(key, None)
 
 
-def get_year_teaser(username: str, year: int = WRAPPED_YEAR, *, fetch: Optional[Fetch] = None) -> dict[str, Any]:
-    """Count this year's diary logs for the waitlist teaser, from the profile RSS only.
+def parse_this_year_count(html: str) -> Optional[int]:
+    """The profile's "This year" statistic: diary logs in the current calendar year."""
+    soup = BeautifulSoup(html or "", "html.parser")
+    for label in soup.select(".definition"):
+        if label.get_text(strip=True).lower() != "this year":
+            continue
+        value = label.parent.select_one(".value") if label.parent is not None else None
+        digits = value.get_text(strip=True).replace(",", "") if value is not None else ""
+        if digits.isdigit():
+            return int(digits)
+    return None
 
-    RSS is a short preview: it holds the latest ~50 logs, so a heavy logger gets
-    capped=True ("50+"). The full year comes later from the residential worker.
-    A stored full diary, when one exists, gives the exact count instead.
+
+def _current_year() -> int:
+    return datetime.now(timezone.utc).year
+
+
+def _profile_year_count(username: str, year: int, fetch: Fetch) -> Optional[int]:
+    """Exact count from the profile page, or None. Never raises: datacenter hosts are often challenged."""
+    if _current_year() != year:
+        return None  # "This year" on the page would be another year's number.
+    try:
+        page = fetch(f"{BASE_URL}/{username}/", PROFILE_TIMEOUT_SECONDS)
+        kind = _classify(page)
+        count = parse_this_year_count(page.text) if kind == "ok" else None
+    except Exception as exc:
+        logger.info("year teaser: profile page failed (%s)", type(exc).__name__)
+        return None
+    logger.info("year teaser: profile page %s, count %s", kind, "read" if count is not None else "missing")
+    return count
+
+
+def get_year_teaser(username: str, year: int = WRAPPED_YEAR, *, fetch: Optional[Fetch] = None) -> dict[str, Any]:
+    """Count this year's diary logs for the waitlist teaser. Exact, or no number at all.
+
+    A stored full diary gives the exact count. Otherwise the profile RSS is read:
+    a feed that is not full holds every log. A full feed is cut off, so the profile
+    page is tried, and when that is blocked film_count is None with capped=True.
+    The full year comes later from the residential worker.
     """
     stored = load_stored_year(username, year)
     if stored is not None:
@@ -974,22 +1019,20 @@ def get_year_teaser(username: str, year: int = WRAPPED_YEAR, *, fetch: Optional[
             {"attempts": [evidence_for(page)]},
         )
     entries, coverage = parse_rss(page.text, year)
-    # The count is exact when the full feed already reaches back past January 1.
-    # If every dated log in a full feed is from this year, older ones may be cut off.
-    watched = [
-        (item.findtext(f"{LB_NS}watchedDate") or "").strip()
-        for item in ET.fromstring(page.text).findall("./channel/item")
-    ]
-    reaches_back = any(w[:4].isdigit() and int(w[:4]) < year for w in watched)
-    capped = coverage["feed_items"] >= RSS_FEED_CAP and not reaches_back
+    count: Optional[int] = len(entries)
+    source = "rss"
+    if coverage["partial"]:
+        count = _profile_year_count(username, year, fetch)
+        if count is not None:
+            source = "profile"
     result = {
         "ok": True,
         "username": username,
         "year": year,
-        "film_count": len(entries),
-        "capped": capped,
+        "film_count": count,
+        "capped": count is None,
         "newest_watch": coverage["newest_watch"],
-        "source": "rss",
+        "source": source,
     }
     with _lock:
         _teaser_cache[key] = (time.time(), result)

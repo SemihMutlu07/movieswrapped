@@ -202,9 +202,9 @@ export default function WaitlistSignup() {
     }
   }
 
-  const teaserCount = teaser && teaser.film_count > 0 ? teaser.film_count : null;
+  const teaserCount = teaser?.film_count ? teaser.film_count : null;
   const teaserLine = teaser
-    ? t('join.teaser.none')
+    ? t(teaser.film_count === null ? 'join.teaser.later' : 'join.teaser.none')
     : t('join.teaser.unknown');
 
   const typedName = cleanUsername(draft);
@@ -283,10 +283,9 @@ export default function WaitlistSignup() {
               <div ref={countRef} className="mwj-count">
                 <p className="mwj-display mwj-lime mwj-count-n mwj-slam">
                   {teaserCount}
-                  {teaser?.capped ? '+' : ''}
                 </p>
                 <p className="mwj-display mwj-count-l">
-                  {t(teaserCount === 1 && !teaser?.capped ? 'join.teaser.labelOne' : 'join.teaser.label')}
+                  {t(teaserCount === 1 ? 'join.teaser.labelOne' : 'join.teaser.label')}
                 </p>
               </div>
             ) : (
