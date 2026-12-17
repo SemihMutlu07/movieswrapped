@@ -28,6 +28,13 @@ function letterboxdPoster(entry: YearWrappedEntry, payload: YearWrappedPayload):
   return isLetterboxdPoster(match?.poster_url) ? match?.poster_url ?? null : null
 }
 
+function tmdbPoster(entry: YearWrappedEntry): string | null {
+  const path = entry.tmdb_poster || entry.poster_path || null
+  if (path && !/^https?:\/\//i.test(path)) return path
+  if (entry.poster_url && !isLetterboxdPoster(entry.poster_url)) return entry.poster_url
+  return null
+}
+
 function toDiaryFilm(entry: YearWrappedEntry, payload: YearWrappedPayload): DiaryFilm | null {
   if (!entry.watch_date) return null
   return {
@@ -40,7 +47,10 @@ function toDiaryFilm(entry: YearWrappedEntry, payload: YearWrappedPayload): Diar
     runtime: entry.runtime ?? null,
     cast: entry.cast ?? null,
     directors: entry.directors ?? null,
+    genres: entry.genres ?? null,
+    liked: typeof entry.liked === 'boolean' ? entry.liked : null,
     poster_url: letterboxdPoster(entry, payload),
+    tmdb_poster: tmdbPoster(entry),
   }
 }
 
@@ -58,7 +68,8 @@ function topCast(films: DiaryFilm[]): string | null {
 
 /**
  * Year JSON → the lab's YearStory.
- * Does not scrape, and does not fill a missing Letterboxd poster with TMDB.
+ * Does not scrape. A missing Letterboxd poster falls back to a TMDB poster
+ * already on the row. A film with neither is left posterless and is not drawn.
  */
 export function yearStoryFromPayload(payload: YearWrappedPayload, asOf?: string): WrappedStory {
   const year = payload.year || 2026
