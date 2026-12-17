@@ -1,22 +1,30 @@
 import type { Metadata, Viewport } from 'next'
-import { Archivo, IBM_Plex_Mono } from 'next/font/google'
+import localFont from 'next/font/local'
 import type { ReactNode } from 'react'
 
 import RootDocument from '@/app/RootDocument'
 
 import '@/components/story-lab/story-lab.css'
 
-const archivo = Archivo({
-  subsets: ['latin', 'latin-ext'],
+// Checked-in latin + latin-ext files. Archivo keeps the width axis so
+// font-stretch on the cards still resolves.
+const archivo = localFont({
+  src: '../fonts/Archivo-latin.woff2',
+  weight: '100 900',
+  style: 'normal',
   display: 'swap',
-  axes: ['wdth'],
+  adjustFontFallback: 'Arial',
   variable: '--slab-sans',
+  declarations: [{ prop: 'font-stretch', value: '62% 125%' }],
 })
 
-const plex = IBM_Plex_Mono({
-  subsets: ['latin', 'latin-ext'],
-  weight: ['500', '600'],
+const plex = localFont({
+  src: [
+    { path: '../fonts/IBMPlexMono-latin-500.woff2', weight: '500', style: 'normal' },
+    { path: '../fonts/IBMPlexMono-latin-600.woff2', weight: '600', style: 'normal' },
+  ],
   display: 'swap',
+  adjustFontFallback: 'Arial',
   variable: '--slab-mono',
 })
 
