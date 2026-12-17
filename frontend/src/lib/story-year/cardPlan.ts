@@ -29,13 +29,13 @@ export function cardPresence(story: WrappedStory): Record<StoryCardId, CardPrese
       : story.stats.minutes > 0 && story.stats.rewatchesKnown !== false
         ? 'shown'
         : 'fallback',
-    '03-ilk-son': !opening ? 'hidden' : !hasBookend ? 'hidden' : sameFilm ? 'fallback' : 'shown',
+    '03-ilk-son': !opening || sameFilm || !hasBookend ? 'hidden' : 'shown',
     '04-tam-puan': story.stats.ratedCount === 0 ? 'hidden' : story.stats.fiveStarCount === 0 ? 'fallback' : 'shown',
-    '16-tekrar': story.stats.rewatchesKnown === false || story.rewatchFilms.length === 0 ? 'hidden' : 'shown',
+    '16-tekrar': logs < 2 || story.stats.rewatchesKnown === false || story.rewatchFilms.length === 0 ? 'hidden' : 'shown',
     '13-seri': story.streak && story.streak.days >= 2 ? 'shown' : 'hidden',
     '14-en-uzun': story.longest && filmHasPoster(story.longest) ? 'shown' : 'hidden',
     '15-kalpler': story.hearts ? 'shown' : 'hidden',
-    '05-ritim': story.peakMonth.count > 0 ? 'shown' : 'hidden',
+    '05-ritim': story.months.filter((month) => month.count > 0).length >= 3 && story.peakMonth.count > 0 ? 'shown' : 'hidden',
     '06-incelemeler': story.reviews.count === 0 ? 'hidden' : story.reviews.topWord ? 'shown' : 'fallback',
     '07-cumlen': story.quotes.hero ? 'shown' : 'hidden',
     '08-oyuncu': story.actor || story.directors.length > 0 ? 'shown' : 'hidden',

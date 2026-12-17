@@ -17,6 +17,7 @@ vi.mock('@/lib/analytics', () => analyticsMocks);
 
 describe('YearWrapped', () => {
   beforeEach(() => {
+    localStorage.setItem('mw_locale', 'tr');
     fetchYearWrapped.mockReset();
     analyticsMocks.trackEvent.mockReset();
   });
@@ -27,6 +28,8 @@ describe('YearWrapped', () => {
       cached: false,
       username: 'semihmutsuz',
       year: 2026,
+      source: 'diary_html',
+      stored: true,
       fetch_ms: 840,
       page_count: 2,
       stats: {
@@ -53,11 +56,8 @@ describe('YearWrapped', () => {
     expect(screen.getByRole('status')).toHaveTextContent(/reading your 2026 diary/i);
     const story = await screen.findByTestId('year-story');
     expect(story).toHaveAttribute('data-status', 'tiny');
+    expect(story).toHaveAttribute('data-player', 'true');
     expect(story).toHaveTextContent('@semihmutsuz');
-    expect(story.querySelector('img[alt="Heat"]')).not.toBeNull();
-    expect(story.querySelector('img[alt="Columbus"]')?.getAttribute('src')).toContain('image.tmdb.org');
-    expect(story.querySelector('.slab-titlecard')).toBeNull();
-    expect(story).toHaveTextContent('4.50');
     expect(story).toHaveTextContent('3');
     expect(fetchYearWrapped.mock.calls[0][0]).toBe('semihmutsuz');
     expect(fetchYearWrapped.mock.calls[0][1].aborted).toBe(false);
@@ -129,6 +129,8 @@ describe('YearWrapped', () => {
       ok: true,
       username: 'quiet',
       year: 2026,
+      source: 'diary_html',
+      stored: true,
       stats: { entry_count: 0, top_rated: [] },
     });
     render(
@@ -136,7 +138,7 @@ describe('YearWrapped', () => {
         <YearWrapped initialUsername="quiet" />
       </I18nProvider>,
     );
-    expect(await screen.findByRole('note')).toHaveTextContent(/bu yıl sessiz/i);
+    expect(await screen.findByRole('note')).toHaveTextContent(/a quiet year/i);
     expect(screen.getByRole('link', { name: /upload a zip instead/i })).toHaveAttribute('href', '/upload');
     expect(screen.queryByText('Heat')).not.toBeInTheDocument();
   });
@@ -256,8 +258,8 @@ describe('YearWrapped', () => {
     );
     const story = await screen.findByTestId('year-story');
     expect(story).toHaveAttribute('data-status', 'ok');
-    expect(story).toHaveTextContent('kayıt');
-    expect(screen.queryByText('tekrar')).not.toBeInTheDocument();
+    expect(story).toHaveTextContent(/logs/i);
+    expect(screen.queryByText(/rewatches/i)).not.toBeInTheDocument();
   });
 
   it('explains a missing diary instead of showing a scrape error', async () => {
@@ -317,7 +319,11 @@ describe('YearWrapped', () => {
         <YearWrapped initialUsername="semihmutsuz" />
       </I18nProvider>,
     );
-    fireEvent.click(await screen.findByRole('button', { name: /hikâyeyi paylaş/i }));
+    const next = await screen.findByRole('button', { name: 'Next story' });
+    for (let step = 0; step < 16 && !screen.queryByRole('button', { name: /share the story/i }); step += 1) {
+      fireEvent.click(next);
+    }
+    fireEvent.click(await screen.findByRole('button', { name: /share the story/i }));
     await waitFor(() => {
       expect(analyticsMocks.trackEvent).toHaveBeenCalledWith('share_link_succeeded', {
         surface: 'year',
@@ -325,6 +331,32 @@ describe('YearWrapped', () => {
       });
     });
     expect(JSON.stringify(analyticsMocks.trackEvent.mock.calls)).not.toMatch(/semihmutsuz|Heat/);
+  });
+
+  it('keeps the share step when the language changes', async () => {
+    fetchYearWrapped.mockResolvedValue({
+      ok: true,
+      username: 'ada',
+      year: 2026,
+      source: 'diary_html',
+      stored: true,
+      stats: { entry_count: 1, rewatch_known: false, average_rating: 4, top_rated: [] },
+      entries: [{ title: 'Heat', watch_date: '2026-01-02', rating: 4, rewatch: false, slug: 'heat' }],
+    });
+    render(
+      <I18nProvider locale="en">
+        <YearWrapped initialUsername="ada" />
+      </I18nProvider>,
+    );
+    const next = await screen.findByRole('button', { name: 'Next story' });
+    for (let step = 0; step < 12 && screen.getByTestId('year-story').getAttribute('data-beat') !== 'share'; step += 1) {
+      fireEvent.click(next);
+    }
+    expect(screen.getByTestId('year-story')).toHaveAttribute('data-beat', 'share');
+    fireEvent.click(screen.getByRole('button', { name: 'Turkish' }));
+    expect(screen.getByTestId('year-story')).toHaveAttribute('data-beat', 'share');
+    expect(fetchYearWrapped).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('button', { name: 'Hikâyeyi paylaş' })).toBeInTheDocument();
   });
 
   it('records an in-page year lookup without the username', () => {

@@ -2,8 +2,11 @@
 
 import Link from 'next/link'
 
+import { StoryLanguageSwitch } from '@/components/LanguageSwitcher'
 import { StoryCard } from '@/components/story-lab/StoryCard'
+import { YearStoryPlayer } from '@/components/year/YearStoryPlayer'
 import { useOptionalI18n } from '@/i18n/I18nProvider'
+import { statusCopy } from '@/lib/story-year/storyCopy'
 import type { YearWrappedPayload } from '@/lib/api'
 import { yearStoryFromPayload, type WrappedStory } from '@/lib/story-year/fromYearPayload'
 import { visibleCards, type StoryCardId } from '@/lib/story-year/cardPlan'
@@ -24,15 +27,17 @@ function StatusCard({
 }) {
   const theme = THEMES.ink
   const i18n = useOptionalI18n()
+  const locale = i18n?.locale ?? 'tr'
+  const text = statusCopy(locale, story.status, story.stats.logs) ?? notice
   const preparing = story.status === 'preparing'
-  const title = preparing && i18n ? i18n.t('year.preparingTitle') : notice.title
-  const body = preparing && i18n ? i18n.t('year.preparingBody') : notice.body
+  const title = preparing && i18n ? i18n.t('year.preparingTitle') : text.title
+  const body = preparing && i18n ? i18n.t('year.preparingBody') : text.body
   return (
     <div className="year-story-frame">
       <div>
         <article
           className="slab-card"
-          lang={i18n?.locale ?? 'tr'}
+          lang={locale}
           data-card="00-durum"
           data-frame="story"
           data-scale="md"
@@ -49,8 +54,8 @@ function StatusCard({
           }}
         >
           <div className="slab-body">
-            <p className="slab-kicker hi">{notice.kicker}</p>
-            <h2 className="slab-h1">{title}</h2>
+            <p className="slab-kicker hi">{preparing ? '2026' : text.kicker}</p>
+            <h2 className={`slab-h1${preparing ? ' slab-prepare' : ''}`}>{title}</h2>
             <p className="slab-copy">@{story.username}</p>
             <p className="slab-copy">{body}</p>
             {preparing ? null : <Link href="/upload" className="slab-btn">{ctaLabel}</Link>}
@@ -87,24 +92,39 @@ export function YearStoryDeck({
 
   if (only === '00-durum' || (only == null && isStatusOnly(story.status))) {
     if (!story.notice) return <HiddenCard id="00-durum" />
+    const card = <StatusCard story={story} notice={story.notice} ctaLabel={ctaLabel} />
+    if (only === '00-durum') {
+      return (
+        <div className="year-story" data-testid="year-story" data-status={story.status} data-presence="shown">
+          {card}
+        </div>
+      )
+    }
     return (
-      <div className="year-story" data-testid="year-story" data-status={story.status} data-presence="shown">
-        <StatusCard story={story} notice={story.notice} ctaLabel={ctaLabel} />
+      <div className="year-player" data-testid="year-story" data-status={story.status} data-player="true" data-presence="shown">
+        <div className="year-player-stage">
+          <div className="year-chrome"><StoryLanguageSwitch /></div>
+          {card}
+        </div>
       </div>
     )
   }
 
   if (only && !plan.some((item) => item.id === only)) return <HiddenCard id={only} />
 
-  const cards = only ? deck.filter((item) => item.id === only) : deck
+  if (only == null) {
+    return (
+      <YearStoryPlayer
+        story={story}
+        cards={deck.map((item) => item.id as CardId)}
+        onShareLink={onShare}
+      />
+    )
+  }
+
+  const cards = deck.filter((item) => item.id === only)
   return (
     <div className="year-story" data-testid="year-story" data-status={story.status}>
-      {only == null && story.notice ? (
-        <p className="year-story-note">
-          <strong>{story.notice.title}</strong> {story.notice.body}{' '}
-          <Link href="/upload">{ctaLabel}</Link>
-        </p>
-      ) : null}
       {cards.map((item) => {
         const card = item.id as CardId
         const step = deck.findIndex((entry) => entry.id === card)

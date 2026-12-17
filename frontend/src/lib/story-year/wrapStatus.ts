@@ -57,6 +57,12 @@ export function noticeFor(status: WrapStatus, logs: number): StoryNotice | null 
         title: 'Bu yıl sessiz.',
         body: 'Günlükte 2026 filmi yok. Bir kayıt düştüğünde hikâye burada başlar.',
       }
+    case 'preparing':
+      return {
+        kicker: '2026',
+        title: 'Wrapped hazırlanıyor.',
+        body: 'Bu yılın günlüğü henüz hazır değil. Hazır olunca hikâye burada açılır.',
+      }
     case 'private_or_missing':
       return {
         kicker: 'Günlük',

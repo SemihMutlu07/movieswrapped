@@ -1,3 +1,4 @@
+import { scoreOf } from './rating'
 import {
   ablative,
   dayDiff,
@@ -14,7 +15,6 @@ import {
   stars,
   utcDay,
 } from './turkish'
-import { scoreOf } from './rating'
 import type {
   DiaryFilm,
   DiaryReview,
@@ -50,14 +50,13 @@ function toFilm(raw: DiaryFilm, index: number, localTitles: Record<string, strin
   const slug = (raw.slug || raw.title || `film-${index}`).trim()
   const localTitle = localTitles[slug] ?? null
   const title = raw.title?.trim() || slug
-  const rating = scoreOf(raw.rating_fixed ?? raw.rating ?? null)
   return {
     title,
     localTitle,
     displayTitle: localTitle || title,
     year: raw.release_year ?? null,
     date: raw.watch_date,
-    rating,
+    rating: scoreOf(raw.rating_fixed ?? raw.rating ?? null),
     rewatch: Boolean(raw.rewatch),
     slug,
     runtime: raw.runtime ?? null,
@@ -144,6 +143,8 @@ function personRun(name: string, films: StoryFilm[]): PersonRun {
     fromTitle: window[0].title,
     toTitle: window[window.length - 1].title,
     rangeLabel: formatRange(window[0].date, window[window.length - 1].date),
+    start: window[0].date,
+    end: window[window.length - 1].date,
   } : null
   const strip = [
     window[0],
@@ -411,6 +412,8 @@ export function buildYearStory(input: StoryBuildInput): YearStory {
   const actor = topActorName ? personRun(topActorName, ordered) : null
   const binge = actor?.binge ? {
     rangeLabel: actor.binge.rangeLabel,
+    start: actor.binge.start,
+    end: actor.binge.end,
     fromTitle: actor.binge.fromTitle,
     toTitle: actor.binge.toTitle,
     days: actor.binge.days,
@@ -553,10 +556,12 @@ export function spokenTitle(title: string): string {
   return title
 }
 
-export function bingeSentence(story: YearStory): string | null {
+export function bingeSentence(story: YearStory, locale: 'en' | 'tr' = 'tr'): string | null {
   if (!story.binge) return null
-  const { rangeLabel, fromTitle, toTitle, days, count, noun } = story.binge
-  return `${rangeLabel}: ${ablative(spokenTitle(fromTitle))} ${dative(spokenTitle(toTitle))} ${days} günde ${count} ${noun}.`
+  const { fromTitle, toTitle, days, count, noun, start, end, rangeLabel } = story.binge
+  const range = start && end ? formatRange(start, end, locale) : rangeLabel
+  if (locale === 'en') return `${range}: ${count} ${count === 1 ? 'film' : 'films'} in ${days} ${days === 1 ? 'day' : 'days'}.`
+  return `${range}: ${ablative(spokenTitle(fromTitle))} ${dative(spokenTitle(toTitle))} ${days} günde ${count} ${noun}.`
 }
 
 export { stars, filmCaption, utcDay }

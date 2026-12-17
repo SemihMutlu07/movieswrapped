@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 
 import { YearStoryDeck } from '@/components/year/YearStoryDeck';
+import { deriveWrapStatus } from '@/lib/story-year/wrapStatus';
 import { useI18n } from '@/i18n/I18nProvider';
 import { trackEvent } from '@/lib/analytics';
 import { fetchYearWrapped, type YearWrappedPayload } from '@/lib/api';
@@ -38,6 +39,8 @@ export default function YearWrapped({
   initialUsername?: string;
 }) {
   const { t, locale, ready } = useI18n();
+  const copyRef = useRef(t);
+  copyRef.current = t;
   const viewTracked = useRef(false);
   // First render must match the static HTML, which has no URL to read: only
   // the prop counts until mount. ?u= and /u/<name> are read in the effect.
@@ -98,13 +101,13 @@ export default function YearWrapped({
         if (err.name === 'AbortError') return;
         setFailure({
           code: err.code || 'scrape_failed',
-          message: err.message || t('year.failedTitle'),
+          message: err.message || copyRef.current('year.failedTitle'),
           evidence: err.evidence,
         });
         setLoading(false);
       });
     return () => controller.abort();
-  }, [username, t]);
+  }, [username]);
 
   async function share() {
     const name = payload?.username || username;
@@ -218,8 +221,8 @@ export default function YearWrapped({
           </section>
         )}
 
-        {payload?.source === 'rss' && (
-          <p role="note" className="rounded-2xl border border-[#ff8000]/40 bg-[#ff8000]/10 p-4 text-sm leading-6 text-white">
+        {payload?.source === 'rss' && deriveWrapStatus(payload) !== 'preparing' && (
+          <div role="note" className="rounded-2xl border border-[#ff8000]/40 bg-[#ff8000]/10 p-4 text-sm leading-6 text-white">
             {stats && stats.entry_count > 0 && payload.coverage?.partial && t('year.rssPartial', {
               count: stats.entry_count,
               oldest: payload.coverage.oldest_watch || '—',
@@ -231,7 +234,10 @@ export default function YearWrapped({
               newest: payload.coverage?.newest_watch || '—',
             })}
             {stats && stats.entry_count === 0 && t('year.rssEmpty', { feed: payload.coverage?.feed_items || 0 })}
-          </p>
+            <Link href="/upload" className="mt-3 inline-block min-h-12 bg-[#00e054] px-4 py-3 text-sm font-bold text-[#14181c]">
+              {t('year.zip')}
+            </Link>
+          </div>
         )}
 
         {payload?.stored && yearWrapState(payload) === 'ready' ? (

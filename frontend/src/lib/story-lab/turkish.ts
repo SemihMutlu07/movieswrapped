@@ -1,8 +1,12 @@
 import { scoreOf } from './rating'
 
 const MONTHS = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'] as const
+const EN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] as const
 const MONTH_LETTERS = ['O', 'Ş', 'M', 'N', 'M', 'H', 'T', 'A', 'E', 'E', 'K', 'A'] as const
 const MONTH_SHORT = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'] as const
+const EN_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as const
+
+export type DateLocale = 'en' | 'tr'
 
 const FROM: Record<string, string> = {
   Ocak: 'Ocak’tan',
@@ -64,18 +68,24 @@ export function dayDiff(start: string, end: string): number {
   return Math.round((utcDay(end) - utcDay(start)) / 86_400_000)
 }
 
-export function formatDayMonth(iso: string, style: 'upper' | 'full' | 'short'): string {
-  const { month, day } = partsOf(iso)
-  const name = style === 'short' ? MONTH_SHORT[month - 1] : monthName(month)
-  const label = `${day} ${name}`
-  return style === 'upper' ? label.toLocaleUpperCase('tr-TR') : label
+function monthLabel(month: number, style: 'full' | 'short', locale: DateLocale): string {
+  const full = locale === 'en' ? EN_MONTHS : MONTHS
+  const short = locale === 'en' ? EN_SHORT : MONTH_SHORT
+  return (style === 'short' ? short[month - 1] : full[month - 1]) ?? ''
 }
 
-export function formatRange(start: string, end: string): string {
+export function formatDayMonth(iso: string, style: 'upper' | 'full' | 'short', locale: DateLocale = 'tr'): string {
+  const { month, day } = partsOf(iso)
+  const name = monthLabel(month, style === 'short' ? 'short' : 'full', locale)
+  const label = `${day} ${name}`
+  return style === 'upper' ? label.toLocaleUpperCase(locale === 'en' ? 'en-US' : 'tr-TR') : label
+}
+
+export function formatRange(start: string, end: string, locale: DateLocale = 'tr'): string {
   const a = partsOf(start)
   const b = partsOf(end)
-  if (a.month === b.month) return `${a.day}–${b.day} ${monthName(a.month)}`
-  return `${a.day} ${monthName(a.month)}–${b.day} ${monthName(b.month)}`
+  if (a.month === b.month) return `${a.day}–${b.day} ${monthLabel(a.month, 'full', locale)}`
+  return `${a.day} ${monthLabel(a.month, 'full', locale)}–${b.day} ${monthLabel(b.month, 'full', locale)}`
 }
 
 const FRONT = new Set(['e', 'i', 'ö', 'ü'])

@@ -1,6 +1,5 @@
 import { Suspense, type ReactNode } from 'react';
 import localFont from 'next/font/local';
-import { Anton, Manrope, Syne } from 'next/font/google';
 
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
@@ -11,27 +10,8 @@ import { SITE_URL, seoByLocale } from '@/lib/seo';
 
 import './globals.css';
 
-const syne = Syne({
-  subsets: ['latin'],
-  weight: ['500', '700', '800'],
-  variable: '--font-syne',
-});
-
-const manrope = Manrope({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-manrope',
-});
-
-// Poster face for the 2026 waitlist, matching the waitlist emails.
-const anton = Anton({
-  subsets: ['latin', 'latin-ext'],
-  weight: '400',
-  variable: '--font-anton',
-});
-
-// Checked-in latin files. next/font/google downloads Fraunces during `next build`,
-// and a non-CSS response from Google fails the whole frontend CI job.
+// Checked-in latin files. Downloading Fraunces during `next build`
+// fails the frontend build when Google does not return CSS.
 const fraunces = localFont({
   src: [
     { path: './fonts/Fraunces-latin.woff2', weight: '700 900', style: 'normal' },
@@ -123,7 +103,7 @@ export default function RootDocument({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
-      <body className={`${manrope.variable} ${syne.variable} ${fraunces.variable} ${anton.variable} bg-[#14181c] text-white antialiased`}>
+      <body className={`${fraunces.variable} bg-[#14181c] text-white antialiased`}>
         <I18nProvider locale={locale}>
           <ErrorBoundary>
             {/* No Suspense boundary: a late-hydrating boundary would meet the
