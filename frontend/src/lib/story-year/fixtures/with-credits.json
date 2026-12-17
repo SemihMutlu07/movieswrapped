@@ -1,0 +1,277 @@
+{
+ "id": "with-credits",
+ "sourceNote": "Synthetic diary: one actor in four films, a review line that names them, Letterboxd posters, and one TMDB-only poster that must not be used.",
+ "payload": {
+  "ok": true,
+  "username": "yeliz",
+  "year": 2026,
+  "source": "diary_html",
+  "stored": true,
+  "stats": {
+   "entry_count": 12,
+   "unique_films": 12,
+   "rewatch_known": true,
+   "rewatch_count": 1,
+   "rated_count": 12,
+   "average_rating": 3.92,
+   "top_rated": [
+    {
+     "title": "Aftersun",
+     "release_year": 2022,
+     "rating": 5,
+     "watch_date": "2026-03-08",
+     "film_url": "https://letterboxd.com/film/aftersun/",
+     "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+     "poster_source": "letterboxd"
+    },
+    {
+     "title": "Heat",
+     "release_year": 1995,
+     "rating": 5,
+     "watch_date": "2026-01-04",
+     "film_url": "https://letterboxd.com/film/heat/",
+     "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+     "poster_source": "letterboxd"
+    },
+    {
+     "title": "Certain Women",
+     "release_year": 2016,
+     "rating": 4.5,
+     "watch_date": "2026-11-11",
+     "film_url": "https://letterboxd.com/film/certain-women/",
+     "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+     "poster_source": "letterboxd"
+    },
+    {
+     "title": "Past Lives",
+     "release_year": 2023,
+     "rating": 4.5,
+     "watch_date": "2026-02-11",
+     "film_url": "https://letterboxd.com/film/past-lives/",
+     "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+     "poster_source": "letterboxd"
+    },
+    {
+     "title": "Meek's Cutoff",
+     "release_year": 2010,
+     "rating": 4,
+     "watch_date": "2026-10-10",
+     "film_url": "https://letterboxd.com/film/meeks-cutoff/",
+     "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+     "poster_source": "letterboxd"
+    }
+   ]
+  },
+  "entries": [
+   {
+    "title": "Heat",
+    "release_year": 1995,
+    "watch_date": "2026-01-04",
+    "rating": 5,
+    "rewatch": false,
+    "slug": "heat",
+    "film_url": "https://letterboxd.com/film/heat/",
+    "runtime": 170,
+    "cast": [
+     "Greta Lee",
+     "Al Pacino"
+    ],
+    "directors": [
+     "Celine Sciamma"
+    ],
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Past Lives",
+    "release_year": 2023,
+    "watch_date": "2026-02-11",
+    "rating": 4.5,
+    "rewatch": false,
+    "slug": "past-lives",
+    "film_url": "https://letterboxd.com/film/past-lives/",
+    "runtime": 106,
+    "cast": [
+     "Greta Lee",
+     "Teo Yoo"
+    ],
+    "directors": [
+     "Celine Song"
+    ],
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Aftersun",
+    "release_year": 2022,
+    "watch_date": "2026-03-08",
+    "rating": 5,
+    "rewatch": false,
+    "slug": "aftersun",
+    "film_url": "https://letterboxd.com/film/aftersun/",
+    "runtime": 102,
+    "cast": [
+     "Greta Lee",
+     "Paul Mescal"
+    ],
+    "directors": [
+     "Celine Sciamma"
+    ],
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Petite Maman",
+    "release_year": 2021,
+    "watch_date": "2026-04-04",
+    "rating": 4,
+    "rewatch": false,
+    "slug": "petite-maman",
+    "film_url": "https://letterboxd.com/film/petite-maman/",
+    "runtime": 72,
+    "cast": [
+     "Greta Lee"
+    ],
+    "directors": [
+     "Celine Sciamma"
+    ],
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Columbus",
+    "release_year": 2017,
+    "watch_date": "2026-05-05",
+    "rating": 3.5,
+    "rewatch": false,
+    "slug": "columbus-2017",
+    "film_url": "https://letterboxd.com/film/columbus-2017/",
+    "runtime": 104,
+    "cast": [
+     "John Cho"
+    ],
+    "directors": [],
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Showing Up",
+    "release_year": 2022,
+    "watch_date": "2026-06-06",
+    "rating": 4,
+    "rewatch": true,
+    "slug": "showing-up",
+    "film_url": "https://letterboxd.com/film/showing-up/",
+    "runtime": 108,
+    "cast": [],
+    "directors": [],
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "First Cow",
+    "release_year": 2019,
+    "watch_date": "2026-07-07",
+    "rating": 3,
+    "rewatch": false,
+    "slug": "first-cow",
+    "film_url": "https://letterboxd.com/film/first-cow/",
+    "runtime": 122,
+    "cast": [],
+    "directors": [],
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Wendy and Lucy",
+    "release_year": 2008,
+    "watch_date": "2026-08-08",
+    "rating": 4,
+    "rewatch": false,
+    "slug": "wendy-and-lucy",
+    "film_url": "https://letterboxd.com/film/wendy-and-lucy/",
+    "runtime": 80,
+    "cast": [],
+    "directors": [],
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Old Joy",
+    "release_year": 2006,
+    "watch_date": "2026-09-09",
+    "rating": 3.5,
+    "rewatch": false,
+    "slug": "old-joy",
+    "film_url": "https://letterboxd.com/film/old-joy/",
+    "runtime": 76,
+    "cast": [],
+    "directors": [],
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Meek's Cutoff",
+    "release_year": 2010,
+    "watch_date": "2026-10-10",
+    "rating": 4,
+    "rewatch": false,
+    "slug": "meeks-cutoff",
+    "film_url": "https://letterboxd.com/film/meeks-cutoff/",
+    "runtime": 104,
+    "cast": [],
+    "directors": [],
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Certain Women",
+    "release_year": 2016,
+    "watch_date": "2026-11-11",
+    "rating": 4.5,
+    "rewatch": false,
+    "slug": "certain-women",
+    "film_url": "https://letterboxd.com/film/certain-women/",
+    "runtime": 107,
+    "cast": [],
+    "directors": [],
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Night Moves",
+    "release_year": 2013,
+    "watch_date": "2026-11-20",
+    "rating": 2,
+    "rewatch": false,
+    "slug": "night-moves",
+    "film_url": "https://letterboxd.com/film/night-moves/",
+    "runtime": 112,
+    "cast": [],
+    "directors": [],
+    "poster_url": "https://image.tmdb.org/t/p/w342/night-moves.jpg",
+    "poster_source": "tmdb"
+   }
+  ],
+  "reviews": [
+   {
+    "title": "Heat",
+    "date": "2026-01-04",
+    "lang": "en",
+    "text": "The ending still wrecks me."
+   },
+   {
+    "title": "Past Lives",
+    "date": "2026-02-11",
+    "lang": "en",
+    "text": "Greta Lee is the reason I stayed."
+   },
+   {
+    "title": "Certain Women",
+    "date": "2026-11-11",
+    "lang": "en",
+    "text": "A quiet film, and I mean that kindly."
+   }
+  ]
+ }
+}

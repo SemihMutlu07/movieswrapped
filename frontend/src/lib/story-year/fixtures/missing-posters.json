@@ -1,0 +1,266 @@
+{
+ "id": "missing-posters",
+ "sourceNote": "Same shape as a stored diary with every poster removed, so cards use the title fallback.",
+ "payload": {
+  "ok": true,
+  "username": "defne",
+  "year": 2026,
+  "source": "diary_html",
+  "stored": true,
+  "stats": {
+   "entry_count": 23,
+   "unique_films": 23,
+   "rewatch_known": true,
+   "rewatch_count": 1,
+   "rated_count": 23,
+   "average_rating": 3.76,
+   "top_rated": [
+    {
+     "title": "Crime and Punishment",
+     "release_year": 1935,
+     "rating": 5.0,
+     "watch_date": "2026-12-03",
+     "film_url": "https://letterboxd.com/film/crime-and-punishment/"
+    },
+    {
+     "title": "Crime and Punishment",
+     "release_year": 1923,
+     "rating": 5.0,
+     "watch_date": "2026-11-29",
+     "film_url": "https://letterboxd.com/film/crime-and-punishment-1923/"
+    },
+    {
+     "title": "M",
+     "release_year": 1931,
+     "rating": 5.0,
+     "watch_date": "2026-11-24",
+     "film_url": "https://letterboxd.com/film/m/"
+    },
+    {
+     "title": "Primetime",
+     "release_year": 2026,
+     "rating": 5.0,
+     "watch_date": "2026-11-02",
+     "film_url": "https://letterboxd.com/film/primetime-2026/"
+    },
+    {
+     "title": "Wild Horse Nine",
+     "release_year": 2026,
+     "rating": 5.0,
+     "watch_date": "2026-11-08",
+     "film_url": "https://letterboxd.com/film/wild-horse-nine/"
+    }
+   ]
+  },
+  "entries": [
+   {
+    "title": "Crime and Punishment",
+    "release_year": 2000,
+    "watch_date": "2026-12-04",
+    "rating": 4.0,
+    "rewatch": false,
+    "slug": "crime-and-punishment-2000",
+    "film_url": "https://letterboxd.com/film/crime-and-punishment-2000/"
+   },
+   {
+    "title": "Crime and Punishment",
+    "release_year": 1935,
+    "watch_date": "2026-12-03",
+    "rating": 5.0,
+    "rewatch": false,
+    "slug": "crime-and-punishment",
+    "film_url": "https://letterboxd.com/film/crime-and-punishment/"
+   },
+   {
+    "title": "Triumph of the Will",
+    "release_year": 1935,
+    "watch_date": "2026-12-02",
+    "rating": 3.0,
+    "rewatch": false,
+    "slug": "triumph-of-the-will",
+    "film_url": "https://letterboxd.com/film/triumph-of-the-will/"
+   },
+   {
+    "title": "The Victory of Faith",
+    "release_year": 1933,
+    "watch_date": "2026-12-02",
+    "rating": 3.0,
+    "rewatch": false,
+    "slug": "the-victory-of-faith",
+    "film_url": "https://letterboxd.com/film/the-victory-of-faith/"
+   },
+   {
+    "title": "Buddy",
+    "release_year": 2026,
+    "watch_date": "2026-12-01",
+    "rating": 4.0,
+    "rewatch": false,
+    "slug": "buddy-2026",
+    "film_url": "https://letterboxd.com/film/buddy-2026/"
+   },
+   {
+    "title": "Crime and Punishment",
+    "release_year": 1923,
+    "watch_date": "2026-11-29",
+    "rating": 5.0,
+    "rewatch": false,
+    "slug": "crime-and-punishment-1923",
+    "film_url": "https://letterboxd.com/film/crime-and-punishment-1923/"
+   },
+   {
+    "title": "The Cabinet of Dr. Caligari",
+    "release_year": 1920,
+    "watch_date": "2026-11-27",
+    "rating": 3.0,
+    "rewatch": false,
+    "slug": "the-cabinet-of-dr-caligari-1920",
+    "film_url": "https://letterboxd.com/film/the-cabinet-of-dr-caligari-1920/"
+   },
+   {
+    "title": "Sunrise: A Song of Two Humans",
+    "release_year": 1927,
+    "watch_date": "2026-11-25",
+    "rating": 4.0,
+    "rewatch": false,
+    "slug": "sunrise-a-song-of-two-humans",
+    "film_url": "https://letterboxd.com/film/sunrise-a-song-of-two-humans/"
+   },
+   {
+    "title": "Nosferatu",
+    "release_year": 1922,
+    "watch_date": "2026-11-25",
+    "rating": 4.0,
+    "rewatch": false,
+    "slug": "nosferatu",
+    "film_url": "https://letterboxd.com/film/nosferatu/"
+   },
+   {
+    "title": "Metropolis",
+    "release_year": 1927,
+    "watch_date": "2026-11-24",
+    "rating": 2.0,
+    "rewatch": false,
+    "slug": "metropolis",
+    "film_url": "https://letterboxd.com/film/metropolis/"
+   },
+   {
+    "title": "M",
+    "release_year": 1931,
+    "watch_date": "2026-11-24",
+    "rating": 5.0,
+    "rewatch": false,
+    "slug": "m",
+    "film_url": "https://letterboxd.com/film/m/"
+   },
+   {
+    "title": "What Remains",
+    "release_year": 2026,
+    "watch_date": "2026-11-23",
+    "rating": 4.0,
+    "rewatch": false,
+    "slug": "what-remains-2026-3",
+    "film_url": "https://letterboxd.com/film/what-remains-2026-3/"
+   },
+   {
+    "title": "Ben Sana İnanıyorum",
+    "release_year": 2026,
+    "watch_date": "2026-11-21",
+    "rating": 2.0,
+    "rewatch": false,
+    "slug": "ben-sana-inanyorum",
+    "film_url": "https://letterboxd.com/film/ben-sana-inanyorum/"
+   },
+   {
+    "title": "Dead Bee Sting",
+    "release_year": 2026,
+    "watch_date": "2026-11-19",
+    "rating": 3.0,
+    "rewatch": false,
+    "slug": "dead-bee-sting",
+    "film_url": "https://letterboxd.com/film/dead-bee-sting/"
+   },
+   {
+    "title": "You Can See Everything",
+    "release_year": 2026,
+    "watch_date": "2026-11-11",
+    "rating": 4.0,
+    "rewatch": false,
+    "slug": "you-can-see-everything",
+    "film_url": "https://letterboxd.com/film/you-can-see-everything/"
+   },
+   {
+    "title": "Django",
+    "release_year": 1966,
+    "watch_date": "2026-11-09",
+    "rating": 3.0,
+    "rewatch": false,
+    "slug": "django",
+    "film_url": "https://letterboxd.com/film/django/"
+   },
+   {
+    "title": "The Great Silence",
+    "release_year": 1968,
+    "watch_date": "2026-11-09",
+    "rating": 3.5,
+    "rewatch": false,
+    "slug": "the-great-silence",
+    "film_url": "https://letterboxd.com/film/the-great-silence/"
+   },
+   {
+    "title": "Wild Horse Nine",
+    "release_year": 2026,
+    "watch_date": "2026-11-08",
+    "rating": 5.0,
+    "rewatch": false,
+    "slug": "wild-horse-nine",
+    "film_url": "https://letterboxd.com/film/wild-horse-nine/"
+   },
+   {
+    "title": "The Piano Teacher",
+    "release_year": 2001,
+    "watch_date": "2026-11-06",
+    "rating": 3.0,
+    "rewatch": false,
+    "slug": "the-piano-teacher",
+    "film_url": "https://letterboxd.com/film/the-piano-teacher/"
+   },
+   {
+    "title": "Offside",
+    "release_year": 2000,
+    "watch_date": "2026-11-03",
+    "rating": 4.0,
+    "rewatch": false,
+    "slug": "offside-2000",
+    "film_url": "https://letterboxd.com/film/offside-2000/"
+   },
+   {
+    "title": "Yarım Kalan Saadet",
+    "release_year": 1970,
+    "watch_date": "2026-11-03",
+    "rating": 4.0,
+    "rewatch": false,
+    "slug": "yarm-kalan-saadet",
+    "film_url": "https://letterboxd.com/film/yarm-kalan-saadet/"
+   },
+   {
+    "title": "Primetime",
+    "release_year": 2026,
+    "watch_date": "2026-11-02",
+    "rating": 5.0,
+    "rewatch": false,
+    "slug": "primetime-2026",
+    "film_url": "https://letterboxd.com/film/primetime-2026/"
+   },
+   {
+    "title": "La La Land",
+    "release_year": 2016,
+    "watch_date": "2026-11-01",
+    "rating": 4.0,
+    "rewatch": true,
+    "slug": "la-la-land",
+    "film_url": "https://letterboxd.com/film/la-la-land/"
+   }
+  ],
+  "reviews": []
+ }
+}

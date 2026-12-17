@@ -1,0 +1,44 @@
+{
+ "id": "tiny-one",
+ "sourceNote": "One dated 2026 diary entry. Username removed. Poster is the Letterboxd image already on that film.",
+ "payload": {
+  "ok": true,
+  "username": "deniz",
+  "year": 2026,
+  "source": "diary_html",
+  "stored": true,
+  "stats": {
+   "entry_count": 1,
+   "unique_films": 1,
+   "rewatch_known": true,
+   "rewatch_count": 1,
+   "rated_count": 1,
+   "average_rating": 4.0,
+   "top_rated": [
+    {
+     "title": "100 METERS",
+     "release_year": 2025,
+     "rating": 4.0,
+     "watch_date": "2026-07-05",
+     "film_url": "https://letterboxd.com/film/100-meters-2025/",
+     "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+     "poster_source": "letterboxd"
+    }
+   ]
+  },
+  "entries": [
+   {
+    "title": "100 METERS",
+    "release_year": 2025,
+    "watch_date": "2026-07-05",
+    "rating": 4.0,
+    "rewatch": true,
+    "slug": "100-meters-2025",
+    "film_url": "https://letterboxd.com/film/100-meters-2025/",
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
+    "poster_source": "letterboxd"
+   }
+  ],
+  "reviews": []
+ }
+}

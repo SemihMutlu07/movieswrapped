@@ -43,6 +43,8 @@ function Shell({
   frame,
   mode,
   exportUnit,
+  step,
+  steps,
   children,
 }: {
   story: YearStory
@@ -51,10 +53,14 @@ function Shell({
   frame: CardFrame
   mode: ImageMode
   exportUnit?: number
+  /** Position in the visible deck. The lab omits these and keeps the 12-card index. */
+  step?: number
+  steps?: number
   children: ReactNode
 }) {
   const theme = THEMES[side.theme]
-  const index = CARD_IDS.indexOf(card)
+  const index = step ?? CARD_IDS.indexOf(card)
+  const total = steps ?? CARD_IDS.length
   return (
     <article
       className="slab-card"
@@ -76,12 +82,14 @@ function Shell({
       }}
     >
       <div className="slab-bars" aria-hidden="true">
-        {CARD_IDS.map((id, bar) => <i key={id} className={bar <= index ? 'on' : ''} />)}
+        {steps == null
+          ? CARD_IDS.map((id, bar) => <i key={id} className={bar <= index ? 'on' : ''} />)
+          : Array.from({ length: steps }, (_, bar) => <i key={bar} className={bar <= index ? 'on' : ''} />)}
       </div>
       {children}
       <footer className="slab-foot">
         <span>{story.profileLabel}</span>
-        <span>{String(index + 1).padStart(2, '0')} / {String(CARD_IDS.length).padStart(2, '0')}</span>
+        <span>{String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</span>
       </footer>
     </article>
   )
@@ -93,17 +101,21 @@ function WideCard({
   side,
   mode,
   exportUnit,
+  step,
+  steps,
 }: {
   story: YearStory
   card: CardId
   side: VariantSide
   mode: ImageMode
   exportUnit?: number
+  step?: number
+  steps?: number
 }) {
   const summary = cardSummary(story, card)
   const huge = summary.headline.length <= 8
   return (
-    <Shell story={story} card={card} side={side} frame="wide" mode={mode} exportUnit={exportUnit}>
+    <Shell story={story} card={card} side={side} frame="wide" mode={mode} exportUnit={exportUnit} step={step} steps={steps}>
       <div className="slab-wide-posters">
         {summary.posters.slice(0, 3).map((film, index) => (
           <Shot key={`${film.slug}-${film.date}`} film={film} index={index + 1} mode={mode} />
@@ -146,6 +158,8 @@ export function StoryCard({
   mode = 'display',
   play = true,
   exportUnit,
+  step,
+  steps,
   onShare,
   onSave,
 }: {
@@ -157,6 +171,8 @@ export function StoryCard({
   play?: boolean
   /** Pixel size of 1% of the export artboard. Container units collapse off-screen. */
   exportUnit?: number
+  step?: number
+  steps?: number
   onShare?: () => void
   onSave?: () => void
 }) {
@@ -177,7 +193,7 @@ export function StoryCard({
   if (frame === 'wide') {
     return (
       <div data-settled={settled ? 'true' : 'false'} style={{ width: '100%', height: '100%' }}>
-        <WideCard story={story} card={card} side={side} mode={mode} exportUnit={exportUnit} />
+        <WideCard story={story} card={card} side={side} mode={mode} exportUnit={exportUnit} step={step} steps={steps} />
       </div>
     )
   }
@@ -193,7 +209,11 @@ export function StoryCard({
         </div>
         <p className="slab-kicker hi">Movieswrapped · {story.year}</p>
         <h2 className="slab-h1">{story.possessiveName}<br />{story.yearPossessive}</h2>
-        <p className="slab-copy">Yılın, <b className="hi"><CountUp value={stats.logs} play={motionOn} /> kayıtta</b> sayıldı ve sıralandı.</p>
+        {stats.logs > 0 ? (
+          <p className="slab-copy">Yılın, <b className="hi"><CountUp value={stats.logs} play={motionOn} /> kayıtta</b> sayıldı ve sıralandı.</p>
+        ) : (
+          <p className="slab-copy">Bu yıl günlüğe film düşmemiş.</p>
+        )}
         <p className="slab-kicker">@{story.username} · dokun →</p>
       </>
     )
@@ -203,10 +223,16 @@ export function StoryCard({
         <p className="slab-kicker">Bu yıl izlediğin</p>
         <p className="slab-huge"><CountUp value={stats.uniqueFilms} play={motionOn} /></p>
         <h2 className="slab-h1">farklı film</h2>
-        <p className="slab-copy">En az <b>{stats.hours} saat</b> ekran.<br />Yani <b>{stats.days} gün {stats.leftoverHours} saat</b> hiç kalkmadın.</p>
+        {stats.minutes > 0 ? (
+          <p className="slab-copy">En az <b>{stats.hours} saat</b> ekran.<br />Yani <b>{stats.days} gün {stats.leftoverHours} saat</b> hiç kalkmadın.</p>
+        ) : (
+          <p className="slab-copy">Süre bu veride yok. Kayıtlar duruyor.</p>
+        )}
         <div className="slab-row3">
           <div><b><CountUp value={stats.logs} play={motionOn} /></b><span>kayıt</span></div>
-          <div><b><CountUp value={stats.rewatches} play={motionOn} /></b><span>tekrar</span></div>
+          {stats.rewatchesKnown === false ? null : (
+            <div><b><CountUp value={stats.rewatches} play={motionOn} /></b><span>tekrar</span></div>
+          )}
           <div><b><CountUp value={stats.releasesThisYear} play={motionOn} /></b><span>{story.year} yapımı</span></div>
         </div>
       </>
@@ -222,20 +248,40 @@ export function StoryCard({
         </h2>
         <div className="slab-pair">
           {first ? <div><Shot film={first} mode={mode} /><FilmMeta film={first} dateStyle="upper" /></div> : null}
-          {last ? <div><Shot film={last} mode={mode} /><FilmMeta film={last} dateStyle="upper" /></div> : null}
+          {last && !(first && last.slug === first.slug && last.date === first.date) ? (
+            <div><Shot film={last} mode={mode} /><FilmMeta film={last} dateStyle="upper" /></div>
+          ) : null}
         </div>
       </>
     )
+  } else if (card === '04-tam-puan' && stats.fiveStarCount === 0) {
+    const highlights = [...story.films]
+      .filter((film) => (film.rating ?? 0) > 0)
+      .sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0) || a.title.localeCompare(b.title))
+      .slice(0, 6)
+    const averageLabel = stats.ratedCount > 0 && Number.isFinite(stats.average) ? stats.average.toFixed(2) : '—'
+    body = (
+      <>
+        <p className="slab-kicker hi">Puan</p>
+        <p className="slab-h1">{averageLabel}</p>
+        <h2 className="slab-h1">{stats.ratedCount ? 'ortalama' : 'puan yok'}</h2>
+        <div className="slab-grid">
+          {highlights.map((film) => <Shot key={`${film.slug}-${film.date}`} film={film} mode={mode} />)}
+        </div>
+        <p className="slab-copy">{stats.ratedCount ? <>{stats.ratedCount} puanlı film. <b className="hi">5 yıldız yok.</b></> : 'Bu yıl puanlanmamış.'}</p>
+      </>
+    )
   } else if (card === '04-tam-puan') {
+    const averageLabel = Number.isFinite(stats.average) ? stats.average.toFixed(2) : '—'
     body = (
       <>
         <p className="slab-kicker hi">Tam puan</p>
         <p className="slab-huge"><CountUp value={stats.fiveStarCount} play={motionOn} /></p>
         <h2 className="slab-h1">kez 5 yıldız</h2>
         <div className="slab-grid">
-          {story.fiveStars.map((film) => <Shot key={film.slug} film={film} mode={mode} />)}
+          {story.fiveStars.map((film) => <Shot key={`${film.slug}-${film.date}`} film={film} mode={mode} />)}
         </div>
-        <p className="slab-copy">{stats.ratedCount} puanlı filmde ortalaman <b className="hi">{stats.average.toFixed(2)}</b>.</p>
+        <p className="slab-copy">{stats.ratedCount} puanlı filmde ortalaman <b className="hi">{averageLabel}</b>.</p>
       </>
     )
   } else if (card === '05-ritim') {
@@ -362,7 +408,8 @@ export function StoryCard({
     )
   } else if (card === '11-kulup') {
     const { club } = story
-    const place = (value: number) => 8 + (value / club.scaleMax) * 84
+    const span = Math.max(club.scaleMax, club.count, 1)
+    const place = (value: number) => Math.min(92, Math.max(4, 8 + (value / span) * 84))
     body = (
       <>
         <p className="slab-kicker">Kulübün</p>
@@ -395,15 +442,15 @@ export function StoryCard({
         <div className="slab-strip">
           {story.sharePosters.map((film) => <Shot key={film.slug} film={film} mode={mode} />)}
         </div>
-        <button type="button" className="slab-btn" onClick={onShare}>Hikâyeyi paylaş</button>
-        <button type="button" className="slab-btn ghost" onClick={onSave}>Tüm kartları kaydet</button>
+        {onShare ? <button type="button" className="slab-btn" onClick={onShare}>Hikâyeyi paylaş</button> : null}
+        {onSave ? <button type="button" className="slab-btn ghost" onClick={onSave}>Tüm kartları kaydet</button> : null}
       </>
     )
   }
 
   return (
     <div data-settled={settled ? 'true' : 'false'} style={{ width: '100%', height: '100%', opacity: motionOn && !settled ? undefined : 1 }}>
-      <Shell story={story} card={card} side={side} frame="story" mode={mode} exportUnit={exportUnit}>
+      <Shell story={story} card={card} side={side} frame="story" mode={mode} exportUnit={exportUnit} step={step} steps={steps}>
         <div className="slab-body">{body}</div>
       </Shell>
     </div>

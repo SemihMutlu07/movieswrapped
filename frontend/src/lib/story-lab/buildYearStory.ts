@@ -14,6 +14,7 @@ import {
   stars,
   utcDay,
 } from './turkish'
+import { scoreOf } from './rating'
 import type {
   DiaryFilm,
   DiaryReview,
@@ -45,16 +46,11 @@ function absolutePoster(value: string | null | undefined): string | null {
   return path && /^https?:\/\//i.test(path) ? path : null
 }
 
-function positiveRating(value: number | null | undefined): number | null {
-  if (typeof value !== 'number' || !Number.isFinite(value) || value <= 0) return null
-  return value
-}
-
 function toFilm(raw: DiaryFilm, index: number, localTitles: Record<string, string>): StoryFilm {
   const slug = (raw.slug || raw.title || `film-${index}`).trim()
   const localTitle = localTitles[slug] ?? null
   const title = raw.title?.trim() || slug
-  const rating = positiveRating(raw.rating_fixed ?? raw.rating ?? null)
+  const rating = scoreOf(raw.rating_fixed ?? raw.rating ?? null)
   return {
     title,
     localTitle,
@@ -276,10 +272,31 @@ function spotlightQuote(person: string, reviews: DiaryReview[]): { text: string,
   return lines[0] ?? null
 }
 
+export function isLetterboxdPoster(url: string | null | undefined): boolean {
+  if (!url) return false
+  try {
+    const host = new URL(url).hostname.toLowerCase()
+    return host === 'a.ltrbxd.com' || host.endsWith('.ltrbxd.com') || host === 'ltrbxd.com'
+  } catch {
+    return false
+  }
+}
+
+function isTmdbPoster(url: string): boolean {
+  try {
+    const host = new URL(url).hostname.toLowerCase()
+    return host === 'image.tmdb.org' || host.endsWith('.tmdb.org')
+  } catch {
+    return false
+  }
+}
+
+/** Letterboxd poster when the film has one. A TMDB url is not a substitute. */
 export function filmImageSrc(
   film: Pick<StoryFilm, 'posterPath' | 'posterUrl'>,
   mode: 'display' | 'export' = 'display',
 ): string | null {
+  if (film.posterUrl && isLetterboxdPoster(film.posterUrl)) return film.posterUrl
   if (film.posterPath) {
     const clean = film.posterPath.replace(/^\/+/, '')
     if (mode === 'export') {
@@ -288,7 +305,8 @@ export function filmImageSrc(
     }
     return `https://image.tmdb.org/t/p/w780/${clean}`
   }
-  return film.posterUrl
+  if (film.posterUrl && !isTmdbPoster(film.posterUrl)) return film.posterUrl
+  return null
 }
 
 export function buildYearStory(input: StoryBuildInput): YearStory {

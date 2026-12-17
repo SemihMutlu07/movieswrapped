@@ -1,0 +1,17 @@
+{
+ "id": "private",
+ "sourceNote": "No prepared diary. The screen treats this as private or missing.",
+ "payload": {
+  "ok": true,
+  "username": "ada",
+  "year": 2026,
+  "source": "unavailable",
+  "stored": false,
+  "message": "No prepared 2026 diary.",
+  "stats": {
+   "entry_count": 0,
+   "top_rated": []
+  },
+  "entries": []
+ }
+}
