@@ -72,3 +72,31 @@ def test_main_refuses_without_config(monkeypatch):
 
     monkeypatch.setattr(settings, "supabase_url", "")
     assert job.main([]) == 2
+
+
+@pytest.mark.asyncio
+async def test_default_loader_reads_supabase_then_falls_back_to_file(monkeypatch):
+    stored = {
+        "Ada": {"status": "ok", "payload": {"ok": True, "entries": [{"x": 1}], "stats": {"entry_count": 1}}},
+        "bob": {"status": "failed", "payload": None},
+    }
+    monkeypatch.setattr(job.year_store, "load_wrap_map", AsyncMock(return_value=stored))
+    monkeypatch.setattr(job, "load_stored_year", lambda name, year: WRAPS.get(name))
+    send, update = AsyncMock(return_value=True), AsyncMock(return_value=True)
+    with patch.object(supabase_ops, "select", AsyncMock(return_value=ROWS)), \
+            patch.object(supabase_ops, "update", update), \
+            patch.object(mailer, "send_wrap_email", send):
+        tally = await job.run(send=False, sleep=_no_sleep)
+    # ada from Supabase (case-insensitive), bob's failed row falls back to his file, nowrap has neither
+    assert tally == {"would_send": 2, "no_wrap": 1}
+
+
+@pytest.mark.asyncio
+async def test_supabase_read_failure_sends_nothing(monkeypatch):
+    monkeypatch.setattr(job.year_store, "load_wrap_map", AsyncMock(return_value=None))
+    select, send = AsyncMock(return_value=ROWS), AsyncMock(return_value=True)
+    with patch.object(supabase_ops, "select", select), patch.object(mailer, "send_wrap_email", send):
+        tally = await job.run(send=True, sleep=_no_sleep)
+    assert tally == {"wrap_read_failed": 1}
+    select.assert_not_called()
+    send.assert_not_called()

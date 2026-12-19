@@ -81,6 +81,53 @@ async def test_sends_to_resend_with_idempotency_key(mail_on):
     assert "reply_to" not in call["json"]
 
 
+def _sequence_client(responses):
+    calls = []
+
+    class FakeClient:
+        def __init__(self, *a, **kw):
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *a):
+            return False
+
+        async def post(self, url, json=None, headers=None):
+            calls.append(headers["Idempotency-Key"])
+            return responses[len(calls) - 1]
+
+    return FakeClient, calls
+
+
+@pytest.mark.asyncio
+async def test_rate_limit_is_retried_with_same_idempotency_key(mail_on, monkeypatch):
+    waits = []
+
+    async def fake_sleep(seconds):
+        waits.append(seconds)
+
+    monkeypatch.setattr(mailer, "_sleep", fake_sleep)
+    FakeClient, calls = _sequence_client([
+        httpx.Response(429, headers={"retry-after": "2"}, text="slow down"),
+        httpx.Response(200, text='{"id":"x"}'),
+    ])
+    with patch.object(mailer.httpx, "AsyncClient", FakeClient):
+        assert await mailer.send_wrap_email("fan@example.com", "someone", "en", {"stats": {"entry_count": 3}}) is True
+    assert waits == [2.0]
+    assert calls == ["wrap-2026-someone-fan@example.com"] * 2
+
+
+@pytest.mark.asyncio
+async def test_rate_limit_gives_up_after_three_tries(mail_on, monkeypatch):
+    monkeypatch.setattr(mailer, "_sleep", AsyncMock())
+    FakeClient, calls = _sequence_client([httpx.Response(429, text="slow down")] * 3)
+    with patch.object(mailer.httpx, "AsyncClient", FakeClient):
+        assert await mailer.send_waitlist_confirmation("fan@example.com", "someone", "en", 1) is False
+    assert len(calls) == mailer.SEND_ATTEMPTS
+
+
 @pytest.mark.asyncio
 async def test_rejection_and_network_errors_return_false(mail_on):
     FakeClient, _ = _fake_client(status=403, text='{"message":"domain is not verified"}')
