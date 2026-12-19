@@ -103,7 +103,7 @@ function english(): LandingCopy {
   return {
     metaTitle: 'Letterboxd Wrapped 2026 — where it is and when',
     description:
-      'Letterboxd Wrapped is in the Letterboxd app (Profile → Stats → Summaries) and emails on 2 January. Movies Wrapped is the free fan-made alternative, emailed 31 December.',
+      'Letterboxd Wrapped is in the Letterboxd app (Profile → Stats → Summaries) and emails on 4 January. Movies Wrapped is the free fan-made alternative, emailed 31 December.',
     languageName: 'English',
     shortLabel: 'EN',
     kicker: 'Free · fan-made · 31 Dec 2026',
@@ -121,7 +121,7 @@ function english(): LandingCopy {
       {
         heading: 'When does Letterboxd Wrapped come out?',
         paragraphs: [
-          'Letterboxd’s help center says the official emails go out on 2 January. A personalized email needs at least 10 films logged in the diary for that year, and Call Sheet notifications left on. A watch without a diary date does not count.',
+          'Letterboxd’s 2026 Year in Review FAQ says the personal summary emails go out on 4 January 2027 (US time). A personalized email needs at least 10 films logged in the diary for that year, and Call Sheet notifications left on. A watch without a diary date does not count.',
           'Movies Wrapped sends a different email: its own 2026 wrap, on 31 December 2026, to people who join the list. That message is not from Letterboxd.',
         ],
       },
@@ -142,7 +142,7 @@ function english(): LandingCopy {
       {
         question: 'When does Letterboxd Wrapped come out?',
         answer:
-          'Letterboxd’s help center says the official Wrapped emails go out on 2 January. You need at least 10 diary films that year, and Call Sheet notifications on, to get that email. Movies Wrapped emails its own 2026 wrap on 31 December 2026.',
+          'Letterboxd’s 2026 Year in Review FAQ says the official Wrapped emails go out on 4 January 2027 (US time). You need at least 10 diary films that year, and Call Sheet notifications on, to get that email. Movies Wrapped emails its own 2026 wrap on 31 December 2026.',
       },
       {
         question: 'Can I see Letterboxd Wrapped early?',
@@ -185,7 +185,7 @@ function turkish(): LandingCopy {
   return {
     metaTitle: 'Letterboxd Wrapped 2026 — nerede ve ne zaman',
     description:
-      'Letterboxd Wrapped, Letterboxd uygulamasında (Profile → Stats → Summaries) ve 2 Ocak e-postasında. Movies Wrapped ücretsiz, hayran yapımı alternatif; 31 Aralık’ta gelir.',
+      'Letterboxd Wrapped, Letterboxd uygulamasında (Profile → Stats → Summaries) ve 4 Ocak e-postasında. Movies Wrapped ücretsiz, hayran yapımı alternatif; 31 Aralık’ta gelir.',
     languageName: 'Türkçe',
     shortLabel: 'TR',
     kicker: 'Ücretsiz · hayran yapımı · 31 Ara 2026',
@@ -203,7 +203,7 @@ function turkish(): LandingCopy {
       {
         heading: 'Letterboxd Wrapped ne zaman çıkar?',
         paragraphs: [
-          'Letterboxd yardım merkezi, resmi e-postaların 2 Ocak’ta çıktığını yazar. Kişisel e-posta için o yıl günlüğe en az 10 film işlenmiş olmalı ve Call Sheet bildirimleri açık kalmalıdır. Tarihi olmayan bir izleme sayılmaz.',
+          'Letterboxd’un 2026 Year in Review SSS’i, kişisel özet e-postalarının 4 Ocak 2027’de (ABD saati) çıkacağını yazar. Kişisel e-posta için o yıl günlüğe en az 10 film işlenmiş olmalı ve Call Sheet bildirimleri açık kalmalıdır. Tarihi olmayan bir izleme sayılmaz.',
           'Movies Wrapped başka bir e-posta gönderir: kendi 2026 özetini, 31 Aralık 2026’da, listeye katılanlara. O mesaj Letterboxd’den gelmez.',
         ],
       },
@@ -224,7 +224,7 @@ function turkish(): LandingCopy {
       {
         question: 'Letterboxd Wrapped ne zaman çıkar?',
         answer:
-          'Letterboxd yardım merkezi, resmi Wrapped e-postalarının 2 Ocak’ta çıktığını yazar. O e-posta için o yıl en az 10 günlük filmi ve açık Call Sheet bildirimi gerekir. Movies Wrapped kendi 2026 özetini 31 Aralık 2026’da e-postalar.',
+          'Letterboxd’un 2026 Year in Review SSS’i, resmi Wrapped e-postalarının 4 Ocak 2027’de (ABD saati) çıkacağını yazar. O e-posta için o yıl en az 10 günlük filmi ve açık Call Sheet bildirimi gerekir. Movies Wrapped kendi 2026 özetini 31 Aralık 2026’da e-postalar.',
       },
       {
         question: 'Letterboxd Wrapped’i erken görebilir miyim?',
@@ -262,7 +262,7 @@ function traditionalChinese(): LandingCopy {
   return {
     metaTitle: 'Letterboxd Wrapped 2026 — 在哪裡、什麼時候',
     description:
-      'Letterboxd Wrapped 在 Letterboxd App（Profile → Stats → Summaries），官方信 1 月 2 日寄出。Movies Wrapped 是免費的影迷自製版，12 月 31 日寄出。',
+      'Letterboxd Wrapped 在 Letterboxd App（Profile → Stats → Summaries），官方信 1 月 4 日寄出。Movies Wrapped 是免費的影迷自製版，12 月 31 日寄出。',
     languageName: '繁體中文',
     shortLabel: '繁中',
     kicker: '免費 · 影迷自製 · 2026年12月31日',
@@ -280,7 +280,7 @@ function traditionalChinese(): LandingCopy {
       {
         heading: 'Letterboxd Wrapped 什麼時候出？',
         paragraphs: [
-          'Letterboxd 說明中心寫，官方信件在 1 月 2 日寄出。個人化信件需要該年日記至少記錄 10 部電影，而且 Call Sheet 通知要開著。沒有日記日期的觀看不算。',
+          'Letterboxd 的 2026 Year in Review 常見問題寫，個人回顧信會在 2027 年 1 月 4 日（美國時間）寄出。個人化信件需要該年日記至少記錄 10 部電影，而且 Call Sheet 通知要開著。沒有日記日期的觀看不算。',
           'Movies Wrapped 寄的是另一封信：自己做的 2026 年度回顧，在 2026 年 12 月 31 日寄給有加入名單的人。那封信不是 Letterboxd 寄的。',
         ],
       },
@@ -301,7 +301,7 @@ function traditionalChinese(): LandingCopy {
       {
         question: 'Letterboxd Wrapped 什麼時候出？',
         answer:
-          'Letterboxd 說明中心寫，官方 Wrapped 信件在 1 月 2 日寄出。要收到那封信，該年日記至少要有 10 部電影，而且 Call Sheet 通知要開著。Movies Wrapped 會在 2026 年 12 月 31 日寄出自己做的 2026 回顧。',
+          'Letterboxd 的 2026 Year in Review 常見問題寫，官方 Wrapped 信件會在 2027 年 1 月 4 日（美國時間）寄出。要收到那封信，該年日記至少要有 10 部電影，而且 Call Sheet 通知要開著。Movies Wrapped 會在 2026 年 12 月 31 日寄出自己做的 2026 回顧。',
       },
       {
         question: '可以提早看 Letterboxd Wrapped 嗎？',
@@ -338,7 +338,7 @@ function spanish(): LandingCopy {
   return {
     metaTitle: 'Letterboxd Wrapped 2026 — dónde está y cuándo sale',
     description:
-      'Letterboxd Wrapped está en la app de Letterboxd (Perfil → Estadísticas → Resúmenes) y el correo sale el 2 de enero. Movies Wrapped es la alternativa gratis hecha por fans; llega el 31 de diciembre.',
+      'Letterboxd Wrapped está en la app de Letterboxd (Perfil → Estadísticas → Resúmenes) y el correo sale el 4 de enero. Movies Wrapped es la alternativa gratis hecha por fans; llega el 31 de diciembre.',
     languageName: 'Español',
     shortLabel: 'ES',
     kicker: 'Gratis · hecho por fans · 31 dic 2026',
@@ -356,7 +356,7 @@ function spanish(): LandingCopy {
       {
         heading: '¿Cuándo sale Letterboxd Wrapped?',
         paragraphs: [
-          'El centro de ayuda de Letterboxd dice que los correos oficiales salen el 2 de enero. El correo personal pide al menos 10 películas registradas en el diario ese año, y las notificaciones de Call Sheet activadas. Ver una película sin fecha en el diario no cuenta.',
+          'Las preguntas frecuentes del Year in Review 2026 de Letterboxd dicen que los correos con el resumen personal salen el 4 de enero de 2027 (hora de EE. UU.). El correo personal pide al menos 10 películas registradas en el diario ese año, y las notificaciones de Call Sheet activadas. Ver una película sin fecha en el diario no cuenta.',
           'Movies Wrapped manda otro correo: su propio resumen de 2026, el 31 de diciembre de 2026, a quien se apunte. Ese mensaje no lo envía Letterboxd.',
         ],
       },
@@ -377,7 +377,7 @@ function spanish(): LandingCopy {
       {
         question: '¿Cuándo sale Letterboxd Wrapped?',
         answer:
-          'El centro de ayuda de Letterboxd dice que los correos oficiales de Wrapped salen el 2 de enero. Para recibir ese correo hacen falta al menos 10 películas en el diario ese año y las notificaciones de Call Sheet activadas. Movies Wrapped envía su propio resumen de 2026 el 31 de diciembre de 2026.',
+          'Las preguntas frecuentes del Year in Review 2026 de Letterboxd dicen que los correos oficiales de Wrapped salen el 4 de enero de 2027 (hora de EE. UU.). Para recibir ese correo hacen falta al menos 10 películas en el diario ese año y las notificaciones de Call Sheet activadas. Movies Wrapped envía su propio resumen de 2026 el 31 de diciembre de 2026.',
       },
       {
         question: '¿Puedo ver Letterboxd Wrapped antes?',
@@ -415,7 +415,7 @@ function indonesian(): LandingCopy {
   return {
     metaTitle: 'Letterboxd Wrapped 2026 — di mana dan kapan',
     description:
-      'Letterboxd Wrapped ada di aplikasi Letterboxd (Profil → Statistik → Ringkasan) dan email resminya keluar 2 Januari. Movies Wrapped alternatif gratis buatan penggemar, dikirim 31 Desember.',
+      'Letterboxd Wrapped ada di aplikasi Letterboxd (Profil → Statistik → Ringkasan) dan email resminya keluar 4 Januari. Movies Wrapped alternatif gratis buatan penggemar, dikirim 31 Desember.',
     languageName: 'Bahasa Indonesia',
     shortLabel: 'ID',
     kicker: 'Gratis · buatan penggemar · 31 Des 2026',
@@ -433,7 +433,7 @@ function indonesian(): LandingCopy {
       {
         heading: 'Letterboxd Wrapped kapan rilis?',
         paragraphs: [
-          'Pusat bantuan Letterboxd menyebut email resmi terkirim pada 2 Januari. Email personal butuh minimal 10 film yang dicatat di diary pada tahun itu, dan notifikasi Call Sheet yang tetap nyala. Menonton tanpa tanggal diary tidak dihitung.',
+          'FAQ Year in Review 2026 dari Letterboxd menyebut email ringkasan personal terkirim pada 4 Januari 2027 (waktu AS). Email personal butuh minimal 10 film yang dicatat di diary pada tahun itu, dan notifikasi Call Sheet yang tetap nyala. Menonton tanpa tanggal diary tidak dihitung.',
           'Movies Wrapped mengirim email yang berbeda: ringkasan 2026 versinya sendiri, pada 31 Desember 2026, untuk yang masuk daftar. Pesan itu bukan dari Letterboxd.',
         ],
       },
@@ -454,7 +454,7 @@ function indonesian(): LandingCopy {
       {
         question: 'Letterboxd Wrapped kapan keluar?',
         answer:
-          'Pusat bantuan Letterboxd menyebut email resmi Wrapped terkirim pada 2 Januari. Email itu butuh minimal 10 film di diary pada tahun itu dan notifikasi Call Sheet yang aktif. Movies Wrapped mengirim ringkasan 2026 versinya sendiri pada 31 Desember 2026.',
+          'FAQ Year in Review 2026 dari Letterboxd menyebut email resmi Wrapped terkirim pada 4 Januari 2027 (waktu AS). Email itu butuh minimal 10 film di diary pada tahun itu dan notifikasi Call Sheet yang aktif. Movies Wrapped mengirim ringkasan 2026 versinya sendiri pada 31 Desember 2026.',
       },
       {
         question: 'Bisakah saya melihat Letterboxd Wrapped lebih awal?',
@@ -492,7 +492,7 @@ function portugueseBrazil(): LandingCopy {
   return {
     metaTitle: 'Letterboxd Wrapped 2026 — onde está e quando sai',
     description:
-      'O Letterboxd Wrapped fica no app do Letterboxd (Perfil → Estatísticas → Resumos) e o e-mail oficial sai em 2 de janeiro. O Movies Wrapped é a alternativa grátis feita por fãs, enviada em 31 de dezembro.',
+      'O Letterboxd Wrapped fica no app do Letterboxd (Perfil → Estatísticas → Resumos) e o e-mail oficial sai em 4 de janeiro. O Movies Wrapped é a alternativa grátis feita por fãs, enviada em 31 de dezembro.',
     languageName: 'Português',
     shortLabel: 'PT',
     kicker: 'Grátis · feito por fãs · 31 dez 2026',
@@ -510,7 +510,7 @@ function portugueseBrazil(): LandingCopy {
       {
         heading: 'Quando sai o Letterboxd Wrapped?',
         paragraphs: [
-          'A central de ajuda do Letterboxd diz que os e-mails oficiais saem em 2 de janeiro. O e-mail personalizado pede pelo menos 10 filmes registrados no diário naquele ano, e as notificações do Call Sheet ligadas. Assistir sem data no diário não conta.',
+          'O FAQ do Year in Review 2026 do Letterboxd diz que os e-mails com o resumo pessoal saem em 4 de janeiro de 2027 (horário dos EUA). O e-mail personalizado pede pelo menos 10 filmes registrados no diário naquele ano, e as notificações do Call Sheet ligadas. Assistir sem data no diário não conta.',
           'O Movies Wrapped manda outro e-mail: a própria retrospectiva de 2026, em 31 de dezembro de 2026, para quem entrar na lista. Essa mensagem não vem do Letterboxd.',
         ],
       },
@@ -531,7 +531,7 @@ function portugueseBrazil(): LandingCopy {
       {
         question: 'Quando sai o Letterboxd Wrapped?',
         answer:
-          'A central de ajuda do Letterboxd diz que os e-mails oficiais do Wrapped saem em 2 de janeiro. Esse e-mail pede pelo menos 10 filmes no diário naquele ano e as notificações do Call Sheet ligadas. O Movies Wrapped envia a própria retrospectiva de 2026 em 31 de dezembro de 2026.',
+          'O FAQ do Year in Review 2026 do Letterboxd diz que os e-mails oficiais do Wrapped saem em 4 de janeiro de 2027 (horário dos EUA). Esse e-mail pede pelo menos 10 filmes no diário naquele ano e as notificações do Call Sheet ligadas. O Movies Wrapped envia a própria retrospectiva de 2026 em 31 de dezembro de 2026.',
       },
       {
         question: 'Dá para ver o Letterboxd Wrapped antes?',

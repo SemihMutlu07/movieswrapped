@@ -1,6 +1,6 @@
 # Movies Wrapped — full text for answer engines
 
-Letterboxd Wrapped is in the Letterboxd app (Profile → Stats → Summaries) and emails on 2 January. Movies Wrapped is the free fan-made alternative, emailed 31 December.
+Letterboxd Wrapped is in the Letterboxd app (Profile → Stats → Summaries) and emails on 4 January. Movies Wrapped is the free fan-made alternative, emailed 31 December.
 
 Letterboxd Wrapped is Letterboxd’s own year in review. Movies Wrapped is a separate, free, fan-made wrap. It is not affiliated with Letterboxd, and it never asks for your Letterboxd password.
 
@@ -25,7 +25,7 @@ Letterboxd’s official year in review is in the Letterboxd app under Profile �
 
 ### When does Letterboxd Wrapped come out?
 
-Letterboxd’s help center says the official Wrapped emails go out on 2 January. You need at least 10 diary films that year, and Call Sheet notifications on, to get that email. Movies Wrapped emails its own 2026 wrap on 31 December 2026.
+Letterboxd’s 2026 Year in Review FAQ says the official Wrapped emails go out on 4 January 2027 (US time). You need at least 10 diary films that year, and Call Sheet notifications on, to get that email. Movies Wrapped emails its own 2026 wrap on 31 December 2026.
 
 ### Can I see Letterboxd Wrapped early?
 
@@ -53,7 +53,7 @@ Letterboxd Wrapped is Letterboxd’s own year-in-review. Movies Wrapped is a sep
 
 Letterboxd’s help center tells members to open the app, go to Profile, then Stats, then Summaries, and load the latest year or an older one. On the website the same summaries are at https://letterboxd.com/yir/.
 
-That help article says the official emails go out on January 2, that Call Sheet notification settings have to allow those emails, and that a personalized email requires at least 10 films logged in the diary for that year. Watching a film without a diary date is not the same as logging it.
+That help article says Call Sheet notification settings have to allow those emails, and that a personalized email requires at least 10 films logged in the diary for that year. Letterboxd’s 2026 Year in Review FAQ (https://letterboxd.com/journal/2026-year-in-review-faq/) puts this year’s personal summary on 4 January 2027 (US time), and the community results on 12 January. Watching a film without a diary date is not the same as logging it.
 
 On 2 January 2026 Letterboxd posted that the 2025 Wrapped emails were going out. That January drop is the official product. Movies Wrapped does not send it and does not replace it.
 
@@ -79,7 +79,7 @@ Letterboxd’s official year in review is in the Letterboxd app under Profile �
 
 ### When does Letterboxd Wrapped come out?
 
-Letterboxd’s help center says the official emails go out on January 2. You need Call Sheet notifications turned on, and at least 10 films logged in your diary for that year, to receive the email. Movies Wrapped emails its own 2026 wrap on 31 December 2026.
+Letterboxd’s 2026 Year in Review FAQ says the personal summary emails go out on 4 January 2027 (US time). You need Call Sheet notifications turned on, and at least 10 films logged in your diary for that year, to receive the email. Movies Wrapped emails its own 2026 wrap on 31 December 2026.
 
 ### Can I see Letterboxd Wrapped early?
 
