@@ -5,9 +5,11 @@ import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPoi
 
 import { StoryLanguageSwitch } from '@/components/LanguageSwitcher'
 import { StoryCard } from '@/components/story-lab/StoryCard'
+import { FilmTwinCard } from '@/components/year/FilmTwinCard'
 import { useOptionalI18n } from '@/i18n/I18nProvider'
 import { storyCopy } from '@/lib/story-year/storyCopy'
 import { approvedSide, type CardId } from '@/lib/story-lab/variant'
+import { FILM_TWIN_CARD_ID } from '@/lib/story-year/filmTwin'
 import type { WrappedStory } from '@/lib/story-year/fromYearPayload'
 import { SHARE_THEME_IDS, shareTheme, type ShareThemeId } from '@/lib/story-year/shareThemes'
 import { downloadBlob, exportSharePng, shareImageFile } from '@/lib/story-year/exportShareCard'
@@ -16,7 +18,7 @@ import { YearShareCard } from './YearShareCard'
 
 const BEAT_MS = 5600
 
-type Beat = CardId | 'share'
+type Beat = CardId | typeof FILM_TWIN_CARD_ID | 'share'
 
 export function YearStoryPlayer({
   story,
@@ -26,7 +28,7 @@ export function YearStoryPlayer({
   initialTheme = null,
 }: {
   story: WrappedStory
-  cards: CardId[]
+  cards: Array<CardId | typeof FILM_TWIN_CARD_ID>
   onShareLink?: () => void
   initialBeat?: Beat | null
   initialTheme?: ShareThemeId | null
@@ -108,7 +110,7 @@ export function YearStoryPlayer({
   function pointerUp(event: ReactPointerEvent) {
     const hold = holdRef.current
     holdRef.current = null
-    if (!hold || onShare || (event.target as HTMLElement).closest('button')) return
+    if (!hold || onShare || (event.target as HTMLElement).closest('button, a')) return
     if (hold.held) {
       setPaused(false)
       return
@@ -196,7 +198,9 @@ export function YearStoryPlayer({
             exit={reduce ? { opacity: 0 } : { opacity: 0, x: -28 }}
             transition={{ duration: reduce ? 0.01 : 0.38, ease: [0.22, 1, 0.36, 1] }}
           >
-            {beat === 'share' ? <YearShareCard story={story} theme={theme} /> : (
+            {beat === 'share' ? <YearShareCard story={story} theme={theme} /> : beat === FILM_TWIN_CARD_ID && story.filmTwin ? (
+              <FilmTwinCard story={story} twin={story.filmTwin} step={index} steps={beats.length} />
+            ) : beat !== FILM_TWIN_CARD_ID ? (
               <StoryCard
                 story={story}
                 card={beat}
@@ -206,7 +210,7 @@ export function YearStoryPlayer({
                 step={index}
                 steps={beats.length}
               />
-            )}
+            ) : null}
           </motion.div>
         </AnimatePresence>
         {beat !== 'share' ? (

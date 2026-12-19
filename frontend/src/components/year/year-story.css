@@ -687,6 +687,133 @@
   height: 1920px;
 }
 
+.film-twin-body {
+  justify-content: flex-start;
+  gap: calc(2.1 * var(--u));
+  padding-bottom: calc(5.6 * var(--u));
+}
+
+.film-twin-head {
+  display: flex;
+  flex-direction: column;
+  gap: calc(1.1 * var(--u));
+}
+
+.film-twin-who {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: calc(1.6 * var(--u));
+}
+
+.film-twin-name {
+  font-size: calc(8.4 * var(--u));
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.film-twin-badge {
+  margin: 0;
+  flex: 0 0 auto;
+  padding: calc(0.7 * var(--u)) calc(1.5 * var(--u));
+  border-radius: 999px;
+  background: var(--hi);
+  color: #14110f;
+  font-weight: 900;
+  font-stretch: 72%;
+  font-size: calc(5.4 * var(--u));
+  line-height: 1;
+}
+
+.film-twin-follow {
+  text-decoration: none;
+  margin-top: calc(0.4 * var(--u));
+}
+
+.film-twin-pair {
+  align-items: stretch;
+  gap: calc(2.4 * var(--u));
+  flex: 0 0 auto;
+}
+
+.film-twin-shared {
+  display: flex;
+  flex-direction: column;
+  gap: calc(0.7 * var(--u));
+  min-width: 0;
+}
+
+.film-twin-shared .slab-poster,
+.film-twin-gift .slab-poster {
+  width: 100%;
+}
+
+.film-twin-shared .slab-poster {
+  max-height: calc(46 * var(--u));
+  object-fit: cover;
+}
+
+.film-twin-gift .slab-poster {
+  max-height: calc(32 * var(--u));
+  object-fit: cover;
+}
+
+.film-twin-ratings {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(0.25 * var(--u));
+  font-family: var(--slab-mono), monospace;
+  font-weight: 600;
+  font-size: calc(2.9 * var(--u));
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.film-twin-gift {
+  display: grid;
+  grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+  gap: calc(2.2 * var(--u));
+  align-items: center;
+  margin-top: calc(0.4 * var(--u));
+}
+
+.film-twin-gift .slab-copy {
+  margin-top: calc(0.6 * var(--u));
+}
+
+.film-twin-optout {
+  align-self: flex-start;
+  margin-top: auto;
+  color: var(--fg);
+  opacity: 0.78;
+  font-family: var(--slab-mono), monospace;
+  font-size: max(12px, calc(3.05 * var(--u)));
+  letter-spacing: 0.04em;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  padding: calc(0.7 * var(--u)) 0;
+}
+
+.year-player .slab-card[data-card='17-ikiz'] {
+  padding-top: max(calc(11.2 * var(--u)), 54px);
+  padding-bottom: max(92px, calc(env(safe-area-inset-bottom) + 64px));
+}
+
+.year-player .slab-card[data-card='17-ikiz'] .film-twin-optout {
+  margin-bottom: calc(1.4 * var(--u));
+}
+
+.year-player .slab-card[data-card='17-ikiz'] .film-twin-pair,
+.year-story-frame .slab-card[data-card='17-ikiz'] .film-twin-pair {
+  flex: 0 0 auto;
+}
+
+.year-player .slab-card[data-card='17-ikiz'] .slab-body,
+.year-story-frame .slab-card[data-card='17-ikiz'] .slab-body {
+  justify-content: flex-start;
+}
+
 .year-story-boot {
   min-height: 100dvh;
   display: grid;

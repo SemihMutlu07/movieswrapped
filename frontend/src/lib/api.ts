@@ -356,6 +356,15 @@ export interface YearWrappedPayload {
       poster_url?: string | null;
       poster_source?: string | null;
     }[];
+    film_twin?: {
+      twin_username?: string;
+      profile_url?: string;
+      match_pct?: number;
+      shared_count?: number;
+      core_film?: { slug?: string; title?: string; poster?: string; user_rating?: number; twin_rating?: number };
+      wildcard_film?: { slug?: string; title?: string; poster?: string; user_rating?: number; twin_rating?: number };
+      gift_film?: { slug?: string; title?: string; poster?: string; twin_rating?: number };
+    } | null;
   };
   entries?: YearWrappedEntry[];
   reviews?: YearWrappedReview[];

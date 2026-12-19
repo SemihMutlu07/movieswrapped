@@ -7,8 +7,9 @@ import { cardPresence, type StoryCardId } from '../../src/lib/story-year/cardPla
 import { STORY_FIXTURES } from '../../src/lib/story-year/fixtures'
 import { yearStoryFromPayload } from '../../src/lib/story-year/fromYearPayload'
 import { CARD_IDS } from '../../src/lib/story-lab/variant'
+import { FILM_TWIN_CARD_ID } from '../../src/lib/story-year/filmTwin'
 
-const CARDS: StoryCardId[] = ['00-durum', ...CARD_IDS]
+const CARDS: StoryCardId[] = ['00-durum', ...CARD_IDS.filter((id) => id !== '12-paylas'), FILM_TWIN_CARD_ID, '12-paylas']
 const VIEWPORTS = [
   { name: 'phone', width: 390, height: 844 },
   { name: 'desktop', width: 1440, height: 900 },
