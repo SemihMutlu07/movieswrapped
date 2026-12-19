@@ -379,3 +379,23 @@ def test_new_languages_build_every_email():
     assert "3,5 ★" in mailer.build_wrap("someone", "es", wrap)["html"]
     assert 'lang="zh-Hant-TW"' in mailer.build_wrap("someone", "zh-TW", wrap)["html"]
     assert "https://movieswrapped.com/tr?from=email" in mailer.build_confirmation("someone", "tr", 1)["text"]
+
+
+@pytest.mark.parametrize("locale", ["en", "tr", "es", "pt-br", "id", "zh-tw"])
+def test_nowrap_email_is_localized_with_the_right_next_step(locale):
+    private = mailer.build_nowrap("<b>", locale, "private")
+    empty = mailer.build_nowrap("someone", locale, "empty")
+    assert "@&lt;b&gt;" in private["html"] and "@<b>" not in private["html"]
+    assert "?from=nowrap" in private["text"] and "/upload" not in private["text"]
+    assert "/upload?from=nowrap" in empty["text"]
+    assert empty["subject"].startswith("@someone")
+    assert mailer.build_nowrap("x", locale, "weird")["text"] == mailer.build_nowrap("x", locale, "empty")["text"]
+
+
+@pytest.mark.asyncio
+async def test_nowrap_send_uses_its_own_idempotency_key(mail_on):
+    FakeClient, calls = _fake_client()
+    with patch.object(mailer.httpx, "AsyncClient", FakeClient):
+        assert await mailer.send_nowrap_email("fan@example.com", "someone", "en", "empty") is True
+    assert calls[0]["headers"]["Idempotency-Key"] == "nowrap-2026-someone-fan@example.com"
+    assert calls[0]["json"]["tags"] == [{"name": "kind", "value": "year_nowrap"}]

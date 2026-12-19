@@ -67,6 +67,16 @@ COPY = {
         "share_line": "Todos tus datos, listos para compartir. Tu resumen se queda en este enlace:",
         "wrap_footer": "Recibes este correo porque te apuntaste a la lista de 2026 en movieswrapped.com. "
         "Es el único correo de resumen que mandamos. Ahora que salió, borramos tu dirección.",
+        # No wrap (#94)
+        "nowrap_subject": "@{username}, no pudimos hacer tu resumen de 2026",
+        "nowrap_preheader": "Te contamos por qué y qué puedes hacer.",
+        "nowrap_heading": "No pudimos hacer tu resumen.",
+        "nowrap_private": "No pudimos abrir el diario de Letterboxd de @{username}. Puede que el perfil sea privado, haya cambiado de nombre o se haya borrado.",
+        "nowrap_private_next": "Si cambiaste de usuario, apúntate otra vez con el nuevo y haremos tu resumen.",
+        "nowrap_empty": "El diario público de @{username} no tiene películas de 2026 con fecha. El resumen cuenta los registros del diario, no las películas solo marcadas como vistas.",
+        "nowrap_empty_next": "Aun así puedes ver todo tu historial de Letterboxd: exporta tus datos desde Letterboxd y sube el ZIP a MoviesWrapped.",
+        "nowrap_cta_private": "Apuntarme con otro usuario",
+        "nowrap_cta_empty": "Subir mi exportación de Letterboxd",
     },
     "pt-br": {
         "subject": "Você está na lista da sua retrospectiva de 2026",
@@ -112,6 +122,16 @@ COPY = {
         "share_line": "Todos os números, prontos para compartilhar. Sua retrospectiva fica neste link:",
         "wrap_footer": "Você recebeu este e-mail porque entrou na lista de 2026 em movieswrapped.com. "
         "É o único e-mail de retrospectiva que mandamos. Agora que ela saiu, apagamos seu endereço.",
+        # No wrap (#94)
+        "nowrap_subject": "@{username}, não conseguimos fazer sua retrospectiva de 2026",
+        "nowrap_preheader": "Contamos o porquê e o que você ainda pode fazer.",
+        "nowrap_heading": "Não conseguimos fazer sua retrospectiva.",
+        "nowrap_private": "Não conseguimos abrir o diário do Letterboxd de @{username}. O perfil pode estar privado, ter mudado de nome ou ter sido apagado.",
+        "nowrap_private_next": "Se você mudou de usuário, entre na lista de novo com o novo nome e faremos sua retrospectiva.",
+        "nowrap_empty": "O diário público de @{username} não tem filmes de 2026 com data. A retrospectiva conta os registros do diário, não os filmes só marcados como vistos.",
+        "nowrap_empty_next": "Você ainda pode ver todo o seu histórico do Letterboxd: exporte seus dados no Letterboxd e envie o ZIP no MoviesWrapped.",
+        "nowrap_cta_private": "Entrar com outro usuário",
+        "nowrap_cta_empty": "Enviar minha exportação do Letterboxd",
     },
     "id": {
         "subject": "Kamu masuk daftar ringkasan 2026",
@@ -157,6 +177,16 @@ COPY = {
         "share_line": "Semua angkanya siap dibagikan. Ringkasanmu tetap ada di tautan ini:",
         "wrap_footer": "Kamu menerima email ini karena masuk daftar 2026 di movieswrapped.com. "
         "Ini satu-satunya email ringkasan yang kami kirim. Setelah ini alamat emailmu kami hapus.",
+        # No wrap (#94)
+        "nowrap_subject": "@{username}, kami tidak bisa membuat ringkasan 2026-mu",
+        "nowrap_preheader": "Ini alasannya, dan yang masih bisa kamu lakukan.",
+        "nowrap_heading": "Kami tidak bisa membuat ringkasanmu.",
+        "nowrap_private": "Kami tidak bisa membuka diary Letterboxd @{username}. Profilnya mungkin privat, ganti nama, atau sudah dihapus.",
+        "nowrap_private_next": "Kalau kamu ganti username, daftar lagi dengan yang baru dan kami buatkan ringkasanmu.",
+        "nowrap_empty": "Diary publik @{username} tidak punya film 2026 dengan tanggal tonton. Ringkasan menghitung catatan diary, bukan film yang hanya ditandai sudah ditonton.",
+        "nowrap_empty_next": "Kamu tetap bisa melihat seluruh riwayat Letterboxd-mu: ekspor datamu dari Letterboxd lalu unggah ZIP-nya di MoviesWrapped.",
+        "nowrap_cta_private": "Daftar dengan username lain",
+        "nowrap_cta_empty": "Unggah ekspor Letterboxd-ku",
     },
     "zh-tw": {
         "subject": "你已加入 2026 回顧名單",
@@ -202,6 +232,16 @@ COPY = {
         "share_line": "所有數字都可以分享。你的回顧會留在這個連結：",
         "wrap_footer": "你會收到這封信，是因為你在 movieswrapped.com 加入了 2026 名單。"
         "這是我們唯一會寄的回顧信。回顧已經寄出，我們會刪除你的電子郵件地址。",
+        # No wrap (#94)
+        "nowrap_subject": "@{username}，我們沒辦法做出你的 2026 回顧",
+        "nowrap_preheader": "原因和你還能做的事都在這裡。",
+        "nowrap_heading": "我們沒辦法做出你的回顧。",
+        "nowrap_private": "我們打不開 @{username} 的 Letterboxd 日記。這個帳號可能是私人的、改了名稱，或已經刪除。",
+        "nowrap_private_next": "如果你改了使用者名稱，用新名稱再加入一次，我們就幫你做回顧。",
+        "nowrap_empty": "@{username} 的公開日記裡沒有 2026 年有觀看日期的電影。回顧只計算日記紀錄，不計算只標記「看過」的電影。",
+        "nowrap_empty_next": "你還是可以看完整的 Letterboxd 歷史：從 Letterboxd 匯出資料，把 ZIP 上傳到 MoviesWrapped。",
+        "nowrap_cta_private": "用另一個使用者名稱加入",
+        "nowrap_cta_empty": "上傳我的 Letterboxd 匯出檔",
     },
 }
 

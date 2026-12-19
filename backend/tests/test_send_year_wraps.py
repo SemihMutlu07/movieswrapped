@@ -113,3 +113,37 @@ async def test_suppressed_addresses_are_skipped_and_left_alone():
     assert tally == {"suppressed": 1, "sent": 1, "no_wrap": 1}
     assert [c.args[1] for c in send.await_args_list] == ["bob"]
     assert all(call.args[1]["id"] != "eq.1" for call in update.await_args_list)
+
+
+@pytest.mark.asyncio
+async def test_no_wrap_signups_get_the_why_email_only_on_a_final_status():
+    rows = ROWS + [
+        {"id": 4, "username": "privy", "email": "p@example.com", "locale": "tr", "status": "waiting"},
+        {"id": 5, "username": "pending", "email": "q@example.com", "locale": "en", "status": "waiting"},
+    ]
+    statuses = {"nowrap": "empty", "privy": "private", "pending": "needs_rescrape"}
+    nowrap = AsyncMock(return_value=True)
+    update = AsyncMock(return_value=True)
+    with patch.object(supabase_ops, "select", AsyncMock(return_value=rows)), \
+            patch.object(supabase_ops, "update", update), \
+            patch.object(mailer, "send_wrap_email", AsyncMock(return_value=True)), \
+            patch.object(mailer, "send_nowrap_email", nowrap), \
+            patch.object(mailer, "suppressed_addresses", AsyncMock(return_value=set())):
+        tally = await job.run(send=True, load_wrap=_load, wrap_status=statuses.get, sleep=_no_sleep)
+    assert tally == {"sent": 2, "sent_nowrap": 2, "no_wrap": 1}
+    assert [c.args for c in nowrap.await_args_list] == [
+        ("n@example.com", "nowrap", "en", "empty"),
+        ("p@example.com", "privy", "tr", "private"),
+    ]
+    update.assert_any_await("year_requests", {"id": "eq.2"}, {"status": "sent", "email": "deleted-2"})
+    assert all(call.args[1]["id"] != "eq.5" for call in update.await_args_list)  # not fetched yet: untouched
+
+
+@pytest.mark.asyncio
+async def test_no_wrap_emails_can_be_turned_off_and_dry_run_counts_them():
+    statuses = {"nowrap": "empty"}
+    with patch.object(supabase_ops, "select", AsyncMock(return_value=ROWS)):
+        dry = await job.run(send=False, load_wrap=_load, wrap_status=statuses.get, sleep=_no_sleep)
+        off = await job.run(send=False, load_wrap=_load, wrap_status=statuses.get, nowrap_emails=False, sleep=_no_sleep)
+    assert dry == {"would_send": 2, "would_send_nowrap": 1}
+    assert off == {"would_send": 2, "no_wrap": 1}
