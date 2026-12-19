@@ -39,8 +39,9 @@ export const GUIDE_SITEMAP_PRIORITY: Record<GuideSlug, number> = {
   'cinema-scale': 0.7,
 };
 
-export const GUIDE_PUBLISHED = '2026-10-12';
-export const GUIDE_UPDATED = '2026-12-11';
+// Full datetimes with a timezone: Google's Rich Results Test flags a bare date as invalid.
+export const GUIDE_PUBLISHED = '2026-10-12T00:00:00+03:00';
+export const GUIDE_UPDATED = '2026-12-11T00:00:00+03:00';
 
 type GuideSection = { heading: string; paragraphs: string[] };
 type GuideFaq = { question: string; answer: string };
@@ -520,6 +521,7 @@ export function guideJsonLd(locale: Locale, slug: GuideSlug) {
       description: guide.description,
       inLanguage: locale,
       mainEntityOfPage: url,
+      image: `${SITE_URL}${OG_LANDING_IMAGE}`,
       datePublished: GUIDE_PUBLISHED,
       dateModified: GUIDE_UPDATED,
       author: { '@id': `${SITE_URL}/#organization` },
