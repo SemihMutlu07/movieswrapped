@@ -96,40 +96,9 @@
   status = 302
   force = true
 
-# TEMPORARY, until the Dec 31 drop: pages nobody should find early go to /join.
-# The .txt files are what the site's own links load, so those are closed too.
-# DELETE THIS WHOLE BLOCK BEFORE THE WRAP EMAILS GO OUT: they link to /year.
-# BEGIN pre-drop redirects
-[[redirects]]
-  from = "/year"
-  to = "/join"
-  status = 302
-  force = true
-
-[[redirects]]
-  from = "/year.txt"
-  to = "/join"
-  status = 302
-  force = true
-
-[[redirects]]
-  from = "/u/*"
-  to = "/join"
-  status = 302
-  force = true
-
-[[redirects]]
-  from = "/story"
-  to = "/join"
-  status = 302
-  force = true
-
-[[redirects]]
-  from = "/story.txt"
-  to = "/join"
-  status = 302
-  force = true
-
+# Internal pages stay closed. The pre-drop redirects for /year, /u/* and /story
+# were removed on the Dec 31 drop, so the wrap emails open the wraps.
+# BEGIN internal-page redirects
 [[redirects]]
   from = "/lab"
   to = "/join"
@@ -154,7 +123,7 @@
   status = 302
   force = true
 
-# END pre-drop redirects
+# END internal-page redirects
 
 # Prepared usernames are real files under /u/. Everyone else gets the year page.
 [[redirects]]
