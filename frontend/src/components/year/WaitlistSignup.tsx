@@ -1,10 +1,11 @@
 'use client';
 
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
 import type { JoinKey } from '@/i18n/joinCatalogs';
 import { useJoinI18n } from '@/i18n/JoinI18n';
 import { trackEvent } from '@/lib/analytics';
+import { suggestEmail } from '@/lib/emailTypo';
 import { fetchYearTeaser, joinWaitlist, type WaitlistJoin, type YearTeaser } from '@/lib/api';
 import {
   attributionEventProps,
@@ -75,6 +76,7 @@ export default function WaitlistSignup() {
   const [username, setUsername] = useState('');
   const [teaser, setTeaser] = useState<YearTeaser | null>(null);
   const [email, setEmail] = useState('');
+  const emailFix = useMemo(() => suggestEmail(email), [email]);
   const [consent, setConsent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<Failure>(null);
@@ -318,6 +320,18 @@ export default function WaitlistSignup() {
                 aria-describedby={failure ? 'join-error' : undefined}
                 className="mwj-field"
               />
+              {emailFix && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEmail(emailFix);
+                    trackEvent('waitlist_email_fixed', { locale });
+                  }}
+                  className="mwj-link self-start text-left text-[15px]"
+                >
+                  {t('join.email.typo', { email: emailFix })}
+                </button>
+              )}
             </div>
 
             <div className="flex flex-col gap-2">
