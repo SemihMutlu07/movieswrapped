@@ -58,7 +58,13 @@ function StatusCard({
             <h2 className={`slab-h1${preparing ? ' slab-prepare' : ''}`}>{title}</h2>
             <p className="slab-copy">@{story.username}</p>
             <p className="slab-copy">{body}</p>
-            {preparing ? null : <Link href="/upload" className="slab-btn">{ctaLabel}</Link>}
+            {preparing ? (
+              <Link href={`/join?u=${encodeURIComponent(story.username)}&from=year`} className="slab-btn">
+                {i18n ? i18n.t('year.preparingCta') : ctaLabel}
+              </Link>
+            ) : (
+              <Link href="/upload" className="slab-btn">{ctaLabel}</Link>
+            )}
           </div>
         </article>
       </div>

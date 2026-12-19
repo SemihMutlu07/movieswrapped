@@ -359,3 +359,29 @@ describe('WaitlistSignup', () => {
     await waitFor(() => expect(writeText).toHaveBeenCalledWith(`${window.location.origin}/es?from=share-link`));
   });
 });
+
+describe('after the drop', () => {
+  it('drops the "on December 31" promise once the date has passed', async () => {
+    const realNow = Date.now;
+    Date.now = () => Date.parse('2027-01-02T12:00:00+03:00');
+    try {
+      fetchYearTeaser.mockResolvedValue({ ok: true, username: 'someone', year: 2026, film_count: 3, capped: false, source: 'rss' });
+      joinWaitlist.mockResolvedValue({ ok: true, username: 'someone', already_joined: false });
+      renderPage();
+      expect(await screen.findByText(/we send it within a few days/i)).toBeInTheDocument();
+      await findDiary('someone');
+      expect(await screen.findByText(/deleted after it is sent/i)).toBeInTheDocument();
+      expect(screen.queryByText(/December 31/i)).not.toBeInTheDocument();
+    } finally {
+      Date.now = realNow;
+    }
+  });
+});
+
+describe('coming from a wrap page', () => {
+  it('fills in the username from ?u=', async () => {
+    window.history.replaceState(null, '', '/join?u=%40SomeOne&from=year');
+    renderPage();
+    expect(await screen.findByDisplayValue('SomeOne')).toBeInTheDocument();
+  });
+});

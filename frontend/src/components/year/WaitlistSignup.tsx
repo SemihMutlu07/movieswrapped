@@ -13,7 +13,7 @@ import {
   waitlistJoinFields,
   type SignupAttribution,
 } from '@/lib/signupAttribution';
-import DropCountdown from './DropCountdown';
+import DropCountdown, { dropKey, useAfterDrop } from './DropCountdown';
 import FitUsername from './FitUsername';
 import InviteModal from './InviteModal';
 
@@ -69,7 +69,9 @@ function currentAttribution(): SignupAttribution {
 }
 
 export default function WaitlistSignup() {
-  const { t, locale, ready } = useJoinI18n();
+  const { t: tBase, locale, ready } = useJoinI18n();
+  const afterDrop = useAfterDrop();
+  const t: typeof tBase = (key, values) => tBase(dropKey(key, afterDrop), values);
   const viewTracked = useRef(false);
   const [step, setStep] = useState<Step>('username');
   const [draft, setDraft] = useState('');
@@ -87,6 +89,12 @@ export default function WaitlistSignup() {
   const stageRef = useRef<HTMLElement>(null);
   const countRef = useRef<HTMLDivElement>(null);
   const [orbSpot, setOrbSpot] = useState<string | null>(null);
+
+  useEffect(() => {
+    // /join?u=<name> (from a wrap page with no wrap yet): start with that username filled in.
+    const u = new URLSearchParams(window.location.search).get('u');
+    if (u) setDraft(u.trim().replace(/^@/, '').slice(0, 40));
+  }, []);
 
   useEffect(() => {
     // Once, after the visitor's language is known (it is part of the event).

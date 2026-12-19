@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
+from datetime import datetime, timedelta, timezone
 import hmac
 import html
 import logging
@@ -134,6 +135,12 @@ _COPY = {
         "nowrap_empty_next": "You can still see your whole Letterboxd history: export your data from Letterboxd and drop the ZIP on MoviesWrapped.",
         "nowrap_cta_private": "Join with another username",
         "nowrap_cta_empty": "Upload your Letterboxd export",
+        # After the drop: signups get their wrap within a few days
+        "after_preheader": "Your Letterboxd 2026 wrap for @{username} is on its way.",
+        "after_ticket": "Admit one · 2026",
+        "after_body": "We'll email your Letterboxd 2026 wrap for @{username} within a few days.",
+        "after_keep": "Late December logs count too, as long as they're dated 2026.",
+        "after_footer": "You got this because you joined the list at movieswrapped.com. We only use your email for this and delete it once your wrap is sent.",
     },
     "tr": {
         "subject": "2026 wrap listesine girdin",
@@ -190,6 +197,12 @@ _COPY = {
         "nowrap_empty_next": "Tüm Letterboxd geçmişini yine de görebilirsin: Letterboxd'dan verini dışa aktar, ZIP dosyasını MoviesWrapped'e bırak.",
         "nowrap_cta_private": "Başka bir kullanıcı adıyla katıl",
         "nowrap_cta_empty": "Letterboxd dışa aktarımını yükle",
+        # After the drop: signups get their wrap within a few days
+        "after_preheader": "@{username} için Letterboxd 2026 özetin yolda.",
+        "after_ticket": "Tek kişilik giriş · 2026",
+        "after_body": "@{username} için Letterboxd 2026 özetini birkaç gün içinde e-postayla göndereceğiz.",
+        "after_keep": "2026 tarihli olduğu sürece Aralık sonu logları da sayılır.",
+        "after_footer": "Bu e-postayı movieswrapped.com'daki listeye katıldığın için aldın. E-postanı yalnızca bunun için kullanıyor ve özetin gönderilince siliyoruz.",
     },
 }
 
@@ -474,15 +487,33 @@ def _stars(rating: Optional[float]) -> str:
 # ---------------------------------------------------------------- waitlist confirmation
 
 
+# The 2026 drop: midnight in Istanbul (same moment as the site's countdown).
+DROP_AT = datetime(2026, 12, 31, tzinfo=timezone(timedelta(hours=3)))
+
+
+def _confirmation_copy(lang: str, now: Optional[datetime] = None) -> dict[str, str]:
+    """The confirmation strings; from the drop on, the after_* versions (no "on December 31")."""
+    c = _COPY[lang]
+    if (now or datetime.now(timezone.utc)) < DROP_AT:
+        return c
+    return {**c, **{key[len("after_"):]: value for key, value in c.items() if key.startswith("after_")}}
+
+
 def build_confirmation(
-    username: str, locale: str, film_count: int | None, capped: bool = False, leave: Optional[str] = None
+    username: str,
+    locale: str,
+    film_count: int | None,
+    capped: bool = False,
+    leave: Optional[str] = None,
+    now: Optional[datetime] = None,
 ) -> dict[str, str]:
     """Subject, HTML and plain-text bodies for the waitlist confirmation.
 
     `leave` is the signed unsubscribe link (leave_url); without it the link is left out.
+    `now` is for tests; after the Dec 31 drop the copy promises the wrap "within a few days".
     """
     lang = _lang(locale)
-    c = _COPY[lang]
+    c = _confirmation_copy(lang, now)
     user = _e(username)
     invite_url = f"{SITE}{_JOIN_PATHS.get(lang, '/' + lang)}?from=email"
     count_text = f"{film_count}+" if film_count and capped else str(film_count or "")
