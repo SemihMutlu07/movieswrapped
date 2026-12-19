@@ -20,6 +20,7 @@ import {
 } from '@/components/share/variants/shared/LayoutPrimitives';
 import { FAQ_ITEMS } from '@/i18n/faq';
 import { useI18n } from '@/i18n/I18nProvider';
+import { getLanding } from '@/lib/landings';
 import { needsZipFallback } from '@/lib/errors';
 
 const DISPLAY = {
@@ -279,8 +280,30 @@ export default function WrappedLanding({ view }: { view: LandingViewProps }) {
           </div>
         </section>
 
+        <GuideLinks />
+
         <LandingContributors className="mt-12 max-w-2xl space-y-1.5 text-[#678] sm:mt-16" />
       </div>
     </div>
+  );
+}
+
+/** Links from the homepage to the guides, so search engines (and people) reach them from /. */
+export function GuideLinks() {
+  const { locale } = useI18n();
+  const copy = getLanding(locale === 'tr' ? 'tr' : 'en');
+  return (
+    <nav aria-label={copy.guidesLabel} className="mt-10">
+      <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-[#678]">{copy.guidesLabel}</h2>
+      <ul className="mt-3 space-y-2 text-sm">
+        {copy.guideLinks.map((link) => (
+          <li key={link.href}>
+            <a href={link.href} className="text-[#9ab] underline underline-offset-4 hover:text-white">
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }
