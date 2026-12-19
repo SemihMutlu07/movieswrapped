@@ -175,6 +175,18 @@ describe('WaitlistSignup', () => {
     });
   });
 
+  it('suggests a fix for a mistyped email domain and applies it on tap', async () => {
+    fetchYearTeaser.mockResolvedValue({ ok: true, username: 'someone', year: 2026, film_count: 3, capped: false, source: 'rss' });
+    renderPage();
+    await findDiary('someone');
+    const field = await screen.findByLabelText(/^email$/i);
+    fireEvent.change(field, { target: { value: 'fan@gmial.com' } });
+    fireEvent.click(screen.getByRole('button', { name: /did you mean fan@gmail\.com/i }));
+    expect(field).toHaveValue('fan@gmail.com');
+    expect(screen.queryByRole('button', { name: /did you mean/i })).not.toBeInTheDocument();
+    expect(analyticsMocks.trackEvent).toHaveBeenCalledWith('waitlist_email_fixed', { locale: 'en' });
+  });
+
   it('shows the queue number and the already-joined message', async () => {
     fetchYearTeaser.mockResolvedValue({ ok: true, username: 'someone', year: 2026, film_count: 3, capped: false, source: 'rss' });
     joinWaitlist.mockResolvedValue({ ok: true, on_list: true, already_joined: false, position: 143, username: 'someone', film_count: 3, capped: false });
