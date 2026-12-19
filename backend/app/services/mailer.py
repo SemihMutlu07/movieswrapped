@@ -13,6 +13,7 @@ it can (Apple Mail, iOS) and falls back to Arial Black or the system font.
 
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import hmac
 import html
@@ -27,6 +28,12 @@ from app.services import mailer_copy
 log = logging.getLogger(__name__)
 
 RESEND_URL = "https://api.resend.com/emails"
+# Resend answers 429 when we go over the rate limit and 5xx when it has a bad moment.
+# Both are safe to retry: the Idempotency-Key stops a second copy going out.
+RETRY_STATUSES = frozenset({429, 500, 502, 503, 504})
+SEND_ATTEMPTS = 3
+MAX_RETRY_WAIT = 10.0
+_sleep = asyncio.sleep  # patched in tests
 SITE = "https://movieswrapped.com"
 
 INK = "#0a080d"
@@ -751,6 +758,15 @@ def _list_headers(leave: Optional[str]) -> dict[str, str]:
     return {"List-Unsubscribe": f"<{leave}>", "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"}
 
 
+def _retry_wait(resp: httpx.Response, attempt: int) -> float:
+    """Seconds to wait before the next try: Resend's Retry-After if it sent one, else 1s, 2s, ..."""
+    try:
+        wait = float(resp.headers.get("retry-after", ""))
+    except ValueError:
+        wait = float(attempt)
+    return max(0.0, min(wait, MAX_RETRY_WAIT))
+
+
 async def _send(
     email: str,
     username: str,
@@ -778,12 +794,18 @@ async def _send(
         "Authorization": f"Bearer {settings.resend_api_key}",
         "Idempotency-Key": idempotency_key[:256],
     }
-    try:
-        async with httpx.AsyncClient(timeout=10.0) as client:
-            resp = await client.post(RESEND_URL, json=payload, headers=headers)
-    except httpx.HTTPError as exc:
-        log.warning("%s email failed for @%s: %s", kind, username, exc)
-        return False
+    for attempt in range(1, SEND_ATTEMPTS + 1):
+        try:
+            async with httpx.AsyncClient(timeout=10.0) as client:
+                resp = await client.post(RESEND_URL, json=payload, headers=headers)
+        except httpx.HTTPError as exc:
+            log.warning("%s email failed for @%s: %s", kind, username, exc)
+            return False
+        if resp.status_code not in RETRY_STATUSES or attempt == SEND_ATTEMPTS:
+            break
+        wait = _retry_wait(resp, attempt)
+        log.info("%s email for @%s got %s; retrying in %.1fs", kind, username, resp.status_code, wait)
+        await _sleep(wait)
     if resp.status_code >= 300:
         # Body has Resend's reason (e.g. domain not verified); never log the address.
         log.warning("%s email rejected for @%s: %s %s", kind, username, resp.status_code, resp.text[:300])
