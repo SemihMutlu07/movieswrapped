@@ -16,6 +16,10 @@ payload. So it works from any machine, not only the one that ran the batch.
 --files-only skips Supabase and reads the folder alone. If the year_wrapped read
 fails, nothing is sent. Needs RESEND_API_KEY and MAIL_FROM for --send.
 
+Addresses on Resend's suppression list (earlier hard bounce or spam complaint)
+are skipped and left as they are: Resend would drop them anyway but report the
+send as accepted, which would mark the row sent.
+
 Safe to rerun:
 - rows already 'sent' or 'removed' are never picked up again
 - users with no prepared wrap are skipped and stay 'waiting', so a later run
@@ -100,6 +104,11 @@ async def run(
             print("Could not read year_wrapped from Supabase; nothing sent. Rerun, or pass --files-only.")
             return Counter({"wrap_read_failed": 1})
     rows = await load_rows(only)
+    blocked = await mailer.suppressed_addresses()
+    if blocked is None:
+        print("Resend suppression list not read; suppressed addresses are not pre-skipped (Resend still drops them).")
+    else:
+        print(f"{len(blocked)} address(es) on Resend's suppression list will be skipped")
     if limit is not None:
         rows = rows[:limit]
     tally: Counter = Counter()
@@ -111,6 +120,11 @@ async def run(
         if wrap is None:
             tally["no_wrap"] += 1
             print(f"  skip  #{row_id} @{username}: no prepared wrap yet")
+            continue
+        if blocked and str(row.get("email") or "").strip().lower() in blocked:
+            # Hard bounce or complaint before: Resend would drop it but report success.
+            tally["suppressed"] += 1
+            print(f"  skip  #{row_id} @{username}: address is on Resend's suppression list")
             continue
         films = int((wrap.get("stats") or {}).get("entry_count") or 0)
         if not send:

@@ -28,6 +28,7 @@ from app.services import mailer_copy
 log = logging.getLogger(__name__)
 
 RESEND_URL = "https://api.resend.com/emails"
+RESEND_SUPPRESSIONS_URL = "https://api.resend.com/suppressions"
 # Resend answers 429 when we go over the rate limit and 5xx when it has a bad moment.
 # Both are safe to retry: the Idempotency-Key stops a second copy going out.
 RETRY_STATUSES = frozenset({429, 500, 502, 503, 504})
@@ -811,6 +812,40 @@ async def _send(
         log.warning("%s email rejected for @%s: %s %s", kind, username, resp.status_code, resp.text[:300])
         return False
     return True
+
+
+async def suppressed_addresses() -> Optional[set[str]]:
+    """Every address on Resend's suppression list (hard bounces, complaints, manual), lowercased.
+
+    Resend skips these itself, but then the send looks successful. None when the
+    list could not be read; the caller then sends as before.
+    """
+    if not settings.resend_api_key:
+        return None
+    headers = {"Authorization": f"Bearer {settings.resend_api_key}"}
+    found: set[str] = set()
+    after: Optional[str] = None
+    try:
+        async with httpx.AsyncClient(timeout=10.0) as client:
+            for _ in range(200):  # 20,000 entries is far more than we will ever have
+                params = {"limit": "100", **({"after": after} if after else {})}
+                resp = await client.get(RESEND_SUPPRESSIONS_URL, params=params, headers=headers)
+                if resp.status_code >= 300:
+                    log.warning("suppression list unavailable: %s %s", resp.status_code, resp.text[:200])
+                    return None
+                body = resp.json()
+                page = body.get("data") or []
+                for item in page:
+                    email = str(item.get("email") or "").strip().lower()
+                    if email:
+                        found.add(email)
+                if not body.get("has_more") or not page:
+                    return found
+                after = page[-1].get("id")
+    except (httpx.HTTPError, ValueError) as exc:
+        log.warning("suppression list unavailable: %s", exc)
+        return None
+    return found
 
 
 async def send_waitlist_confirmation(

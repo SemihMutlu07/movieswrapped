@@ -100,3 +100,16 @@ async def test_supabase_read_failure_sends_nothing(monkeypatch):
     assert tally == {"wrap_read_failed": 1}
     select.assert_not_called()
     send.assert_not_called()
+
+
+@pytest.mark.asyncio
+async def test_suppressed_addresses_are_skipped_and_left_alone():
+    send, update = AsyncMock(return_value=True), AsyncMock(return_value=True)
+    with patch.object(supabase_ops, "select", AsyncMock(return_value=ROWS)), \
+            patch.object(supabase_ops, "update", update), \
+            patch.object(mailer, "send_wrap_email", send), \
+            patch.object(mailer, "suppressed_addresses", AsyncMock(return_value={"ada@example.com"})):
+        tally = await job.run(send=True, load_wrap=_load, sleep=_no_sleep)
+    assert tally == {"suppressed": 1, "sent": 1, "no_wrap": 1}
+    assert [c.args[1] for c in send.await_args_list] == ["bob"]
+    assert all(call.args[1]["id"] != "eq.1" for call in update.await_args_list)
