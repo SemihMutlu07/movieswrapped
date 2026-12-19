@@ -2,6 +2,7 @@ import type { YearWrappedEntry, YearWrappedPayload } from '@/lib/api'
 import { buildYearStory, isLetterboxdPoster } from '@/lib/story-lab/buildYearStory'
 import type { DiaryFilm, DiaryReview, YearStory } from '@/lib/story-lab/types'
 
+import { parseFilmTwin, type FilmTwin } from './filmTwin'
 import { withReviewSlots } from './reviewSlots'
 import { deriveWrapStatus, noticeFor, type StoryNotice, type WrapStatus } from './wrapStatus'
 
@@ -10,6 +11,7 @@ export type { StoryNotice, WrapStatus }
 export type WrappedStory = YearStory & {
   status: WrapStatus
   notice: StoryNotice | null
+  filmTwin: FilmTwin | null
 }
 
 function slugOf(entry: YearWrappedEntry): string {
@@ -105,5 +107,6 @@ export function yearStoryFromPayload(payload: YearWrappedPayload, asOf?: string)
     ...story,
     status,
     notice: noticeFor(status, logs),
+    filmTwin: parseFilmTwin(payload),
   }
 }

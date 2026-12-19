@@ -3,6 +3,7 @@ import type { YearWrappedPayload } from '@/lib/api'
 import diaryNotUsed from './diary-not-used.json'
 import empty from './empty.json'
 import englishReviews from './english-reviews.json'
+import filmTwin from './film-twin.json'
 import heavy from './heavy.json'
 import missingPosters from './missing-posters.json'
 import noCredits from './no-credits.json'
@@ -24,6 +25,7 @@ export type StoryFixture = {
 export const STORY_FIXTURES: StoryFixture[] = [
   tinyOne,
   tinyThree,
+  filmTwin,
   empty,
   heavy,
   noCredits,

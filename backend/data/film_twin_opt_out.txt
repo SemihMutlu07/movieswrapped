@@ -1,0 +1,3 @@
+# Usernames opted out of Film Twin matching.
+# One Letterboxd username per line. Lines starting with # are ignored.
+# Pass a different file with --opt-out-file.

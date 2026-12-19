@@ -1,15 +1,17 @@
 import { filmHasPoster } from '@/lib/story-lab/buildYearStory'
 import { CARD_IDS, type CardId } from '@/lib/story-lab/variant'
 
+import { FILM_TWIN_CARD_ID } from './filmTwin'
 import type { WrappedStory } from './fromYearPayload'
 import { isStatusOnly } from './wrapStatus'
 
 export type CardPresence = 'shown' | 'hidden' | 'fallback'
-export type StoryCardId = CardId | '00-durum'
+export type StoryCardId = CardId | '00-durum' | typeof FILM_TWIN_CARD_ID
 
-const HIDDEN_DECK: Record<CardId, CardPresence> = Object.fromEntries(
-  CARD_IDS.map((id) => [id, 'hidden']),
-) as Record<CardId, CardPresence>
+const HIDDEN_DECK: Record<Exclude<StoryCardId, '00-durum'>, CardPresence> = {
+  ...Object.fromEntries(CARD_IDS.map((id) => [id, 'hidden'])) as Record<CardId, CardPresence>,
+  [FILM_TWIN_CARD_ID]: 'hidden',
+}
 
 export function cardPresence(story: WrappedStory): Record<StoryCardId, CardPresence> {
   if (isStatusOnly(story.status)) {
@@ -42,13 +44,15 @@ export function cardPresence(story: WrappedStory): Record<StoryCardId, CardPrese
     '09-zendaya': story.spotlight && story.spotlight.films.length >= 3 ? 'shown' : 'hidden',
     '10-you-can-see-everything': echoQuote && echoQuote !== story.quotes.hero?.text ? 'shown' : 'hidden',
     '11-kulup': story.stats.uniqueFilms >= 8 ? 'shown' : 'hidden',
+    '17-ikiz': story.filmTwin ? 'shown' : 'hidden',
     '12-paylas': logs > 0 ? (story.reviews.topWord ? 'shown' : 'fallback') : 'hidden',
   }
 }
 
 export function visibleCards(story: WrappedStory): { id: StoryCardId, presence: Exclude<CardPresence, 'hidden'> }[] {
   const presence = cardPresence(story)
-  const order: StoryCardId[] = ['00-durum', ...CARD_IDS]
+  const storyCards = CARD_IDS.filter((id) => id !== '12-paylas')
+  const order: StoryCardId[] = ['00-durum', ...storyCards, FILM_TWIN_CARD_ID, '12-paylas']
   return order.flatMap((id) => {
     const state = presence[id]
     return state === 'hidden' ? [] : [{ id, presence: state }]
