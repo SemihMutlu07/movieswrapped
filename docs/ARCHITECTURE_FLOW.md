@@ -66,7 +66,7 @@ Created or altered under `backend/migrations/` (plus `ops_runs` in `backend/supa
 | Table | Role |
 | --- | --- |
 | `year_requests` | Waitlist. Migration `013_year_requests.sql`. Attribution columns in `015_year_requests_attribution.sql`. Statuses: `waiting`, `fetched`, `sent`, `failed`, `removed`. |
-| `year_wrapped` | One stored wrap per `(username, year)`. Migration `014_films_and_year_wrapped.sql`. Attempt columns in `016_year_wrapped_attempt.sql`. Public read. |
+| `year_wrapped` | One stored wrap per `(username, year)`. Migration `014_films_and_year_wrapped.sql`. Attempt columns in `016_year_wrapped_attempt.sql`. Ops login read only since `019_year_wrapped_ops_read_only.sql` (#240); readers go through the backend. |
 | `films` | Shared poster and TMDB catalog keyed by Letterboxd slug. Migration `014`. Public read. |
 | `ops_runs`, `ops_worker_events`, `ops_dashboard_settings`, `ops_tasks`, `ops_workers` | Ops / legacy worker tables. `ops_tasks` and `ops_workers` are unused by the current year-wrap path (`backend/app/supabase_ops.py`). |
 | `scrape_result_cache` | Created in `012_scrape_queue_cache_handshake.sql`. Startup check calls it a legacy username cache unused in production. |
@@ -101,7 +101,7 @@ Batch enrichment (`batch_year.enrich_films`):
 2. If Letterboxd gives nothing, TMDB poster from the cached movie lookup.
 3. TMDB also fills runtime, directors, top cast, and genres.
 
-`year_store.merge_film` keeps a stored Letterboxd poster when a later row only has TMDB. `read_published_year` fills missing posters from the `films` catalog, then a TMDB search only for blank `stats.top_rated` rows.
+`year_store.merge_film` keeps a stored Letterboxd poster when a later row only has TMDB. `read_published_year` fills missing posters from the `films` catalog only. Since #245 it does no TMDB title search: that search took the first result, which was often another film or an alternate poster (#241). A film with no stored poster stays blank.
 
 `import_year_wrapped.collect_films` only builds a `films` row when a slug already has a Letterboxd or TMDB poster. A re-scrape that stores diary entries without posters can leave slugs out of `films` until a later enrich/import. Separate repair commands on stored JSON:
 
@@ -111,7 +111,7 @@ python -m app.services.follower_refresh --letterboxd-posters --year 2026
 python -m app.services.follower_refresh --enrich-posters --year 2026
 ```
 
-`--letterboxd-posters` needs a home IP. `--enrich-posters` is TMDB-only and fills `stats.top_rated`. After JSON repair, import again so `films` and `year_wrapped` pick up the posters.
+`--letterboxd-posters` needs a home IP. `--enrich-posters` is TMDB-only and fills `stats.top_rated` with a TMDB title search (first result), the source of the wrong posters in #241. Don't use it for the 2026 wraps; re-run `--letterboxd-posters` from a home IP instead. After JSON repair, import again so `films` and `year_wrapped` pick up the posters.
 
 ### Supabase PostgREST `PGRST102`
 
@@ -143,13 +143,13 @@ Merged PR [#229](https://github.com/SemihMutlu07/movieswrapped/pull/229):
 - `--files-only` keeps folder-only reads.
 - `mailer._send` retries HTTP 429/500/502/503/504 up to 3 times, reusing `Idempotency-Key`.
 
-PR #229's description also claimed suppression-list skipping. That code is **not** on `main` (`suppress` does not appear in `backend/`). Open PR [#236](https://github.com/SemihMutlu07/movieswrapped/pull/236) adds suppression skipping and emails for signups with a final no-wrap status.
+PR #229's description also claimed suppression-list skipping. PR [#236](https://github.com/SemihMutlu07/movieswrapped/pull/236) (merged 20 Dec) added suppression skipping and emails for signups with a final no-wrap status.
 
 Flags on `main`: `--send`, `--only`, `--limit`, `--files-only`. Default is dry-run. Sends are sequential with `SECONDS_BETWEEN_SENDS = 0.6`.
 
 ### Supabase Free-plan limits
 
-Open issue [#226](https://github.com/SemihMutlu07/movieswrapped/issues/226) (19 Dec 2026): Free plan, 5 GB/month egress and 500 MB database size. The issue's live read that day: 84 MB / 500 MB, 552 `year_requests` rows, 640 `year_wrapped` rows. Mitigation already in the product: static Netlify export, precomputed JSONB payloads, and public reads of stored wraps rather than live Letterboxd HTML. This snapshot did not re-query the database.
+Open issue [#226](https://github.com/SemihMutlu07/movieswrapped/issues/226) (19 Dec 2026): Free plan, 5 GB/month egress and 500 MB database size. The issue's live read that day: 84 MB / 500 MB, 552 `year_requests` rows, 640 `year_wrapped` rows. Mitigation already in the product: static Netlify export, precomputed JSONB payloads served by the backend rather than live Letterboxd HTML. Since #245 the `/api/year-wrapped` route reads only the columns it uses and keeps ready wraps in memory for 10 minutes (#242). This snapshot did not re-query the database.
 
 ### Google Fonts CI flakiness
 
@@ -213,11 +213,12 @@ After scrape, fill missing posters, then import if JSON changed:
 ```bash
 cd backend
 python -m app.services.follower_refresh --letterboxd-posters --year 2026
-python -m app.services.follower_refresh --enrich-posters --year 2026
 python -m app.services.import_year_wrapped --year 2026 --commit
 ```
 
-`batch_year` already enriches slugs during a full run. Use the follower_refresh commands when stored rows still lack posters.
+Skip `--enrich-posters` here: its TMDB title search is what put wrong posters on wraps (#241).
+
+`batch_year` already enriches slugs during a full run, and its summary prints `posters: letterboxd=… tmdb=… none=…` with a warning when Letterboxd blocked the run. Use the follower_refresh commands when stored rows still lack posters.
 
 ### 4. Film Twin offline precompute
 
