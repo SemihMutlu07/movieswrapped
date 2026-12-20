@@ -705,3 +705,18 @@ def test_a_network_error_mid_run_is_retried_not_a_crash(tmp_path, monkeypatch):
     result = _run(tmp_path, monkeypatch, seeds=[], users=["alice", "bob"])
     assert calls == ["alice", "alice", "bob"]
     assert {row["username"]: row["status"] for row in result["rows"]} == {"alice": "ok", "bob": "ok"}
+
+
+def test_poster_line_counts_sources_and_warns_when_blocked():
+    from app.services.batch_year import _format_posters
+
+    films = {"heat": {}, "fargo": {}, "alien": {}}
+    meta = {
+        "heat": {"poster_url": "https://a.ltrbxd.com/heat.jpg", "poster_source": "letterboxd"},
+        "fargo": {"poster_url": "https://image.tmdb.org/t/p/w342/fargo.jpg", "poster_source": "tmdb"},
+        "alien": {"poster_url": None, "poster_source": None},
+    }
+    clean = _format_posters(films, meta, {"poster_blocked": False})
+    assert clean == "posters: letterboxd=1, tmdb=1, none=1"
+    blocked = _format_posters(films, meta, {"poster_blocked": True})
+    assert "WARNING: Letterboxd blocked" in blocked

@@ -342,7 +342,13 @@ def load_wraps_sync(year: int) -> Optional[dict[str, dict[str, Any]]]:
     return asyncio.run(load_wrap_map(year))
 
 
-async def load_film_map(slugs: list[str]) -> Optional[dict[str, dict[str, Any]]]:
+# What the /u read path needs from films: only the poster (#242). The batch keeps "*".
+FILM_POSTER_COLUMNS = "slug,poster_url,poster_source"
+# year_wrapped columns the /u read path uses. Skips the ``stats`` copy (payload holds it) and bookkeeping.
+WRAP_READ_COLUMNS = "username,year,status,last_error,payload"
+
+
+async def load_film_map(slugs: list[str], *, columns: str = "*") -> Optional[dict[str, dict[str, Any]]]:
     """films rows for these slugs, or None when the read failed."""
     from app.config import settings
 
@@ -358,7 +364,7 @@ async def load_film_map(slugs: list[str]) -> Optional[dict[str, dict[str, Any]]]
         chunk = wanted[start:start + 80]
         quoted = ",".join('"' + slug.replace('"', "") + '"' for slug in chunk)
         page = await supabase_ops.select_strict("films", {
-            "select": "*",
+            "select": columns,
             "slug": f"in.({quoted})",
         })
         if page is None:
@@ -384,7 +390,7 @@ async def load_wrap_row(username: str, year: int) -> Optional[dict[str, Any]]:
     from app import supabase_ops
 
     rows = await supabase_ops.select("year_wrapped", {
-        "select": "*",
+        "select": WRAP_READ_COLUMNS,
         "username": f"eq.{username}",
         "year": f"eq.{int(year)}",
         "limit": "1",
@@ -396,10 +402,11 @@ async def read_published_year(username: str, year: int) -> dict[str, Any]:
     """Supabase diary, then the static JSON file, then a being-prepared shell.
 
     Letterboxd is not fetched. Posters come from the stored row, then ``films``
-    (Letterboxd, otherwise the stored TMDB poster), then a TMDB search for a
-    top-rated row that still has none.
+    (Letterboxd, otherwise the stored TMDB poster). There is no TMDB title
+    search here: its first result is often a different film or an alternate
+    poster (#241), so a row with no stored poster stays blank.
     """
-    from app.services.diary_year import _tmdb_poster, load_stored_year
+    from app.services.diary_year import load_stored_year
 
     row = await load_wrap_row(username, year)
     chosen: Optional[dict[str, Any]] = None
@@ -439,7 +446,7 @@ async def read_published_year(username: str, year: int) -> dict[str, Any]:
             slug = film_slug(entry)
             if slug:
                 slugs.append(slug)
-    films = await load_film_map(slugs)
+    films = await load_film_map(slugs, columns=FILM_POSTER_COLUMNS)
     published = _as_ready(chosen, username, year, store)
-    fill_posters(published, films or {}, tmdb_lookup=_tmdb_poster)
+    fill_posters(published, films or {})
     return published
