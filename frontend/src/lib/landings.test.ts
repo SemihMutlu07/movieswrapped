@@ -43,6 +43,9 @@ describe('language landings', () => {
       expect(copy.faqs).toHaveLength(6);
       expect(copy.description.length).toBeGreaterThan(80);
       expect(copy.description.length).toBeLessThan(220);
+      expect(copy.faqs.some((faq) => /alternati[vf]|替代/i.test(faq.question))).toBe(true);
+      expect(JSON.stringify(copy.faqs)).toMatch(/CSV/);
+      expect(JSON.stringify(copy)).toMatch(/4 January|4 Ocak|4 de enero|4 Januari|4 de janeiro|1 月 4/);
       if (locale !== 'en') expect(copy.lede).not.toBe(getLanding('en').lede);
     }
     expect(new Set(Object.values(LANDING_PATHS)).size).toBe(LANDING_LOCALES.length);

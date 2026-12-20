@@ -218,7 +218,7 @@ describe('content facts and redirects', () => {
     expect(checkGuideLinks('<a href="/letterboxd-wrapped"></a>', '/').length).toBeGreaterThan(0);
     expect(
       checkGuideLinks(
-        '<a href="/letterboxd-wrapped"></a><a href="/export-letterboxd-data"></a><a href="/cinema-scale"></a>',
+        '<a href="/letterboxd-wrapped"></a><a href="/letterboxd-wrapped-alternatives"></a><a href="/export-letterboxd-data"></a><a href="/cinema-scale"></a>',
         '/',
       ),
     ).toEqual([]);
