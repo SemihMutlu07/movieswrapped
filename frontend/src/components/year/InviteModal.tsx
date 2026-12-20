@@ -8,6 +8,7 @@ import { getPlatformInfo } from '@/components/share/modal/platform';
 import { JOIN_PATHS } from '@/i18n/joinCatalogs';
 import { useJoinI18n } from '@/i18n/JoinI18n';
 import { trackEvent } from '@/lib/analytics';
+import { dropKey, useAfterDrop } from './DropCountdown';
 
 // Every way out of the dialog gets its own `from` tag, so the waitlist's
 // `source` column shows which channel actually brings friends in.
@@ -81,7 +82,8 @@ export default function InviteModal({ open, onClose }: Props) {
     return () => window.clearTimeout(timer);
   }, [copied]);
 
-  const text = t('join.share.text');
+  const afterDrop = useAfterDrop();
+  const text = t(dropKey('join.share.text', afterDrop));
   const linkUrl = inviteUrl(origin, 'link', path);
   // The field shows the clean address; Copy still copies the tagged link.
   const shown = `${origin.replace(/^https?:\/\//, '')}${path}`;

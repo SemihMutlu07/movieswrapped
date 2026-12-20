@@ -77,6 +77,12 @@ COPY = {
         "nowrap_empty_next": "Aun así puedes ver todo tu historial de Letterboxd: exporta tus datos desde Letterboxd y sube el ZIP a MoviesWrapped.",
         "nowrap_cta_private": "Apuntarme con otro usuario",
         "nowrap_cta_empty": "Subir mi exportación de Letterboxd",
+        # After the drop: signups get their wrap within a few days
+        "after_preheader": "El resumen de 2026 de @{username} está en camino.",
+        "after_ticket": "Entrada individual · 2026",
+        "after_body": "Te mandamos por correo el resumen de Letterboxd 2026 de @{username} en unos días.",
+        "after_keep": "Los registros de fin de diciembre también cuentan si tienen fecha de 2026.",
+        "after_footer": "Recibes este correo porque te apuntaste a la lista en movieswrapped.com. Usamos tu correo solo para esto y lo borramos cuando te enviemos el resumen.",
     },
     "pt-br": {
         "subject": "Você está na lista da sua retrospectiva de 2026",
@@ -132,6 +138,12 @@ COPY = {
         "nowrap_empty_next": "Você ainda pode ver todo o seu histórico do Letterboxd: exporte seus dados no Letterboxd e envie o ZIP no MoviesWrapped.",
         "nowrap_cta_private": "Entrar com outro usuário",
         "nowrap_cta_empty": "Enviar minha exportação do Letterboxd",
+        # After the drop: signups get their wrap within a few days
+        "after_preheader": "A retrospectiva de 2026 de @{username} está a caminho.",
+        "after_ticket": "Entrada individual · 2026",
+        "after_body": "Mandamos por e-mail a retrospectiva do Letterboxd 2026 de @{username} em poucos dias.",
+        "after_keep": "Os registros do fim de dezembro também contam, desde que tenham data de 2026.",
+        "after_footer": "Você recebeu este e-mail porque entrou na lista em movieswrapped.com. Usamos seu e-mail só para isso e o apagamos quando a retrospectiva for enviada.",
     },
     "id": {
         "subject": "Kamu masuk daftar ringkasan 2026",
@@ -187,6 +199,12 @@ COPY = {
         "nowrap_empty_next": "Kamu tetap bisa melihat seluruh riwayat Letterboxd-mu: ekspor datamu dari Letterboxd lalu unggah ZIP-nya di MoviesWrapped.",
         "nowrap_cta_private": "Daftar dengan username lain",
         "nowrap_cta_empty": "Unggah ekspor Letterboxd-ku",
+        # After the drop: signups get their wrap within a few days
+        "after_preheader": "Ringkasan Letterboxd 2026 untuk @{username} sedang dalam perjalanan.",
+        "after_ticket": "Tiket satu orang · 2026",
+        "after_body": "Kami kirim ringkasan Letterboxd 2026 untuk @{username} lewat email dalam beberapa hari.",
+        "after_keep": "Catatan akhir Desember juga dihitung, asal bertanggal 2026.",
+        "after_footer": "Kamu menerima email ini karena mendaftar di movieswrapped.com. Kami hanya memakai emailmu untuk ini dan menghapusnya setelah ringkasanmu terkirim.",
     },
     "zh-tw": {
         "subject": "你已加入 2026 回顧名單",
@@ -242,6 +260,12 @@ COPY = {
         "nowrap_empty_next": "你還是可以看完整的 Letterboxd 歷史：從 Letterboxd 匯出資料，把 ZIP 上傳到 MoviesWrapped。",
         "nowrap_cta_private": "用另一個使用者名稱加入",
         "nowrap_cta_empty": "上傳我的 Letterboxd 匯出檔",
+        # After the drop: signups get their wrap within a few days
+        "after_preheader": "@{username} 的 2026 Letterboxd 回顧正在路上。",
+        "after_ticket": "單人票 · 2026",
+        "after_body": "我們會在幾天內把 @{username} 的 2026 Letterboxd 回顧寄到你的信箱。",
+        "after_keep": "12 月底的紀錄也算，只要日期是 2026 年。",
+        "after_footer": "你會收到這封信，是因為你在 movieswrapped.com 加入了名單。我們只用你的電子郵件做這件事，回顧寄出後就會刪除。",
     },
 }
 

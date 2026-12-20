@@ -25,6 +25,35 @@ export function timeToDrop(now: number): TimeLeft | 'out' | null {
   };
 }
 
+/** Signup copy that changes once the drop has happened: no more "on December 31". */
+export const AFTER_DROP: Partial<Record<JoinKey, JoinKey>> = {
+  'join.subtitle': 'join.after.subtitle',
+  'join.teaser.none': 'join.after.teaserNone',
+  'join.teaser.later': 'join.after.teaserLater',
+  'join.consent': 'join.after.consent',
+  'join.done.ticket': 'join.after.doneTicket',
+  'join.done.body': 'join.after.doneBody',
+  'join.share.text': 'join.after.shareText',
+};
+
+/** True from the drop on. False on the server and the first client render, so the
+ *  static HTML and hydration match; it flips right after mount. */
+export function useAfterDrop(now: () => number = Date.now): boolean {
+  const [after, setAfter] = useState(false);
+  useEffect(() => {
+    const tick = () => setAfter(now() >= DROP_AT);
+    tick();
+    const id = window.setInterval(tick, 60_000);
+    return () => window.clearInterval(id);
+  }, [now]);
+  return after;
+}
+
+/** The key to show for this moment: the after-drop version when there is one. */
+export function dropKey(key: JoinKey, after: boolean): JoinKey {
+  return (after && AFTER_DROP[key]) || key;
+}
+
 const UNITS: { key: keyof TimeLeft; one: JoinKey; many: JoinKey }[] = [
   { key: 'days', one: 'join.countdown.day', many: 'join.countdown.days' },
   { key: 'hours', one: 'join.countdown.hour', many: 'join.countdown.hours' },

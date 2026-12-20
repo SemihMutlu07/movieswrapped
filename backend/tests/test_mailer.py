@@ -399,3 +399,15 @@ async def test_nowrap_send_uses_its_own_idempotency_key(mail_on):
         assert await mailer.send_nowrap_email("fan@example.com", "someone", "en", "empty") is True
     assert calls[0]["headers"]["Idempotency-Key"] == "nowrap-2026-someone-fan@example.com"
     assert calls[0]["json"]["tags"] == [{"name": "kind", "value": "year_nowrap"}]
+
+
+@pytest.mark.parametrize("locale", ["en", "tr", "es", "pt-br", "id", "zh-tw"])
+def test_confirmation_drops_the_dec_31_promise_after_the_drop(locale):
+    before = mailer.build_confirmation("someone", locale, 3, now=mailer.DROP_AT - mailer.timedelta(minutes=1))
+    after = mailer.build_confirmation("someone", locale, 3, now=mailer.DROP_AT)
+    assert before["text"] != after["text"]
+    for date in ("December 31", "Dec 31", "31 Aralık", "31 de diciembre", "31 dic", "31 de dezembro", "31 dez", "31 Desember", "31 Des", "12 月 31", "12月31"):
+        assert date not in after["text"] and date not in after["html"]
+    c = mailer._COPY[mailer._lang(locale)]
+    assert c["after_body"].format(username="someone") in after["text"]
+    assert c["body"].format(username="someone") in before["text"]
