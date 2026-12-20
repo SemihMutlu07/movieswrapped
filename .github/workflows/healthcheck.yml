@@ -3,10 +3,12 @@ name: Health Check
 on:
   schedule:
     - cron: "*/15 * * * *"
+    - cron: "17 6 * * *"
   workflow_dispatch: {}
 
 jobs:
   ping:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '*/15 * * * *'
     runs-on: ubuntu-latest
     steps:
       - name: Check backend /health
@@ -26,3 +28,17 @@ jobs:
             echo "::error::Frontend health check failed (HTTP $status)"
             exit 1
           fi
+
+  seo-drift:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 6 * * *'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20
+      - name: Read-only live SEO/AEO drift check
+        run: npm run test:seo-live

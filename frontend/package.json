@@ -12,6 +12,8 @@
     "start": "next start",
     "lint": "next lint",
     "test": "vitest run",
+    "test:seo": "node scripts/seo-gate.mjs --built --drop-day",
+    "test:seo-live": "node scripts/seo-gate.mjs --live",
     "test:watch": "vitest",
     "test:share-cards": "playwright test",
     "test:year-story": "playwright test -c playwright.year-story.config.ts"
