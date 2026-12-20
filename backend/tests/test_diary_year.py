@@ -594,3 +594,21 @@ async def test_year_wrapped_rejects_bad_username(client):
     response = await client.get("/api/year-wrapped", params={"username": "not a user"})
     assert response.status_code == 400
     assert response.json()["detail"]["error_code"] == "invalid_username"
+
+
+@pytest.mark.asyncio
+async def test_year_wrapped_route_caches_ready_wraps_only(client):
+    ready = {"ok": True, "state": "ready", "username": "ada", "year": 2026, "stats": {}, "entries": []}
+    reader = AsyncMock(return_value=ready)
+    with patch("app.routes.diary_year.read_published_year", reader):
+        first = await client.get("/api/year-wrapped", params={"username": "ada"})
+        second = await client.get("/api/year-wrapped", params={"username": "ada"})
+    assert first.json() == second.json()
+    assert reader.await_count == 1
+
+    pending = {"ok": True, "state": "being_prepared", "username": "bob", "year": 2026, "stats": {}, "entries": []}
+    reader = AsyncMock(return_value=pending)
+    with patch("app.routes.diary_year.read_published_year", reader):
+        await client.get("/api/year-wrapped", params={"username": "bob"})
+        await client.get("/api/year-wrapped", params={"username": "bob"})
+    assert reader.await_count == 2

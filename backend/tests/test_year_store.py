@@ -264,7 +264,7 @@ async def test_read_uses_supabase_payload_and_catalog_poster(monkeypatch):
     async def row(username, year):
         return {"username": username, "year": year, "status": "ok", "payload": body}
 
-    async def films(slugs):
+    async def films(slugs, **_kwargs):
         assert "heat" in slugs
         return {"heat": {"slug": "heat", "poster_url": "https://a.ltrbxd.com/heat.jpg", "poster_source": "letterboxd"}}
 
@@ -281,13 +281,40 @@ async def test_read_uses_supabase_payload_and_catalog_poster(monkeypatch):
 
 
 @pytest.mark.asyncio
+async def test_read_never_searches_tmdb_for_a_blank_poster(monkeypatch):
+    body = _diary("ada", [{
+        "title": "Heat",
+        "slug": "heat",
+        "rating": 4.5,
+        "film_url": "https://letterboxd.com/film/heat/",
+    }])
+    body["stats"]["top_rated"][0].pop("poster_url")
+    body["stats"]["top_rated"][0].pop("poster_source")
+
+    async def row(username, year):
+        return {"username": username, "year": year, "status": "ok", "payload": body}
+
+    async def no_films(_slugs, **_kwargs):
+        return {}
+
+    monkeypatch.setattr("app.services.year_store.load_wrap_row", row)
+    monkeypatch.setattr("app.services.year_store.load_film_map", no_films)
+    monkeypatch.setattr("app.services.diary_year._tmdb_poster", lambda *_a, **_k: (_ for _ in ()).throw(AssertionError("tmdb")))
+
+    published = await read_published_year("ada", 2026)
+    assert published["state"] == "ready"
+    assert "poster_url" not in published["stats"]["top_rated"][0]
+    assert "poster_url" not in published["entries"][0]
+
+
+@pytest.mark.asyncio
 async def test_read_falls_back_to_static_json_then_being_prepared(monkeypatch, tmp_path):
     monkeypatch.setenv("YEAR_WRAPPED_DIR", str(tmp_path))
 
     async def no_row(_username, _year):
         return None
 
-    async def no_films(_slugs):
+    async def no_films(_slugs, **_kwargs):
         return {}
 
     monkeypatch.setattr("app.services.year_store.load_wrap_row", no_row)

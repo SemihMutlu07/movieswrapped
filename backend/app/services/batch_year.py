@@ -1058,6 +1058,22 @@ def _format_summary(rows: list[dict[str, Any]]) -> str:
     return "\n".join(lines)
 
 
+def _format_posters(film_map: dict[str, Any], meta: dict[str, Any], enrich_stats: dict[str, Any]) -> str:
+    """One line on where this run's posters came from, loud when Letterboxd blocked us (#241)."""
+    counts = {"letterboxd": 0, "tmdb": 0, "none": 0}
+    for slug in film_map:
+        film = meta.get(slug) if isinstance(meta.get(slug), dict) else {}
+        source = film.get("poster_source") if film.get("poster_url") else None
+        counts[source if source in ("letterboxd", "tmdb") else "none"] += 1
+    line = f"posters: letterboxd={counts['letterboxd']}, tmdb={counts['tmdb']}, none={counts['none']}"
+    if enrich_stats.get("poster_blocked"):
+        line += (
+            "\nWARNING: Letterboxd blocked the poster fetch, so the rest fell back to TMDB."
+            " Re-run from a home connection to get Letterboxd posters."
+        )
+    return line
+
+
 def _format_dry_run(info: dict[str, Any]) -> str:
     est = info["estimate"]
     lines = [
@@ -1552,7 +1568,7 @@ def run_batch(
     if _writes_json(store) and cleaned_seeds:
         rebuild_index(year, cleaned_seeds[0])
 
-    summary = _format_summary(rows)
+    summary = _format_summary(rows) + "\n" + _format_posters(film_map, meta, enrich_stats)
     print("\n" + summary, flush=True)
     report_file = report or report_path(year)
     report_body = {
