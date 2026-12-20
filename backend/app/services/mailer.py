@@ -28,6 +28,7 @@ from app.services import mailer_copy
 log = logging.getLogger(__name__)
 
 RESEND_URL = "https://api.resend.com/emails"
+RESEND_SUPPRESSIONS_URL = "https://api.resend.com/suppressions"
 # Resend answers 429 when we go over the rate limit and 5xx when it has a bad moment.
 # Both are safe to retry: the Idempotency-Key stops a second copy going out.
 RETRY_STATUSES = frozenset({429, 500, 502, 503, 504})
@@ -123,6 +124,16 @@ _COPY = {
         "share_line": "Every stat, ready to share. Your wrap stays at this link:",
         "wrap_footer": "You got this because you joined the 2026 waitlist at movieswrapped.com. "
         "This is the only wrap email we send. Your email address is deleted now that it's out.",
+        # No wrap (#94)
+        "nowrap_subject": "@{username}, we couldn't make your 2026 wrap",
+        "nowrap_preheader": "Here's why, and what you can still do.",
+        "nowrap_heading": "We couldn't make your wrap.",
+        "nowrap_private": "We couldn't open the Letterboxd diary for @{username}. The profile may be private, renamed or deleted.",
+        "nowrap_private_next": "If you changed your username, join again with the new one and we'll make your wrap.",
+        "nowrap_empty": "@{username}'s public diary has no 2026 films with a watch date. A wrap counts diary logs, not films only marked as watched.",
+        "nowrap_empty_next": "You can still see your whole Letterboxd history: export your data from Letterboxd and drop the ZIP on MoviesWrapped.",
+        "nowrap_cta_private": "Join with another username",
+        "nowrap_cta_empty": "Upload your Letterboxd export",
     },
     "tr": {
         "subject": "2026 wrap listesine girdin",
@@ -169,6 +180,16 @@ _COPY = {
         "share_line": "Bütün istatistikler paylaşmaya hazır. Özetin bu linkte duruyor:",
         "wrap_footer": "Bu e-postayı movieswrapped.com'daki 2026 bekleme listesine katıldığın için aldın. "
         "Gönderdiğimiz tek özet e-postası bu. Özet çıktığı için e-posta adresini artık siliyoruz.",
+        # No wrap (#94)
+        "nowrap_subject": "@{username}, 2026 özetini hazırlayamadık",
+        "nowrap_preheader": "Nedenini ve hâlâ neler yapabileceğini yazdık.",
+        "nowrap_heading": "Özetini hazırlayamadık.",
+        "nowrap_private": "@{username} için Letterboxd günlüğünü açamadık. Profil gizli olabilir, adı değişmiş ya da silinmiş olabilir.",
+        "nowrap_private_next": "Kullanıcı adını değiştirdiysen yenisiyle tekrar katıl, özetini hazırlayalım.",
+        "nowrap_empty": "@{username} kullanıcısının herkese açık günlüğünde izleme tarihi olan 2026 filmi yok. Özet, sadece izlendi olarak işaretlenen filmleri değil, günlük loglarını sayar.",
+        "nowrap_empty_next": "Tüm Letterboxd geçmişini yine de görebilirsin: Letterboxd'dan verini dışa aktar, ZIP dosyasını MoviesWrapped'e bırak.",
+        "nowrap_cta_private": "Başka bir kullanıcı adıyla katıl",
+        "nowrap_cta_empty": "Letterboxd dışa aktarımını yükle",
     },
 }
 
@@ -813,6 +834,40 @@ async def _send(
     return True
 
 
+async def suppressed_addresses() -> Optional[set[str]]:
+    """Every address on Resend's suppression list (hard bounces, complaints, manual), lowercased.
+
+    Resend skips these itself, but then the send looks successful. None when the
+    list could not be read; the caller then sends as before.
+    """
+    if not settings.resend_api_key:
+        return None
+    headers = {"Authorization": f"Bearer {settings.resend_api_key}"}
+    found: set[str] = set()
+    after: Optional[str] = None
+    try:
+        async with httpx.AsyncClient(timeout=10.0) as client:
+            for _ in range(200):  # 20,000 entries is far more than we will ever have
+                params = {"limit": "100", **({"after": after} if after else {})}
+                resp = await client.get(RESEND_SUPPRESSIONS_URL, params=params, headers=headers)
+                if resp.status_code >= 300:
+                    log.warning("suppression list unavailable: %s %s", resp.status_code, resp.text[:200])
+                    return None
+                body = resp.json()
+                page = body.get("data") or []
+                for item in page:
+                    email = str(item.get("email") or "").strip().lower()
+                    if email:
+                        found.add(email)
+                if not body.get("has_more") or not page:
+                    return found
+                after = page[-1].get("id")
+    except (httpx.HTTPError, ValueError) as exc:
+        log.warning("suppression list unavailable: %s", exc)
+        return None
+    return found
+
+
 async def send_waitlist_confirmation(
     email: str, username: str, locale: str, film_count: int | None, capped: bool = False
 ) -> bool:
@@ -821,6 +876,52 @@ async def send_waitlist_confirmation(
     msg = build_confirmation(username, locale, film_count, capped, leave)
     # Same person + username never gets the confirmation twice, even on retries.
     return await _send(email, username, msg, "waitlist_confirmation", f"waitlist-{username}-{email}", leave)
+
+
+# Why a signup has no wrap (year_wrapped.status), and the next step we offer.
+NOWRAP_REASONS = ("private", "empty")
+
+
+def build_nowrap(username: str, locale: str, reason: str, leave: Optional[str] = None) -> dict[str, str]:
+    """Subject, HTML and plain text for a signup we could not build a wrap for (tracker #94).
+
+    `reason` is "private" (diary could not be opened: private, renamed or deleted)
+    or "empty" (no dated 2026 diary logs). Anything else is treated as "empty".
+    """
+    lang = _lang(locale)
+    c = _COPY[lang]
+    reason = reason if reason in NOWRAP_REASONS else "empty"
+    why = c[f"nowrap_{reason}"].format(username=username)
+    nxt = c[f"nowrap_{reason}_next"]
+    if reason == "private":
+        cta, url = c["nowrap_cta_private"], f"{SITE}{_JOIN_PATHS.get(lang, '/' + lang)}?from=nowrap"
+    else:
+        cta, url = c["nowrap_cta_empty"], f"{SITE}/upload?from=nowrap"
+    text = "\n\n".join([
+        c["nowrap_heading"],
+        why,
+        nxt,
+        f"{cta}: {url}",
+        _footer_text(c, c["wrap_footer"], leave, lang),
+    ])
+    inner = (
+        _row(_hero(c["wrap_kicker"], c["nowrap_heading"], username, lang))
+        + _row(_paragraph(_e(why)), "4px 8px 14px")
+        + _row(_paragraph(_e(nxt), MUTED), "0 8px 26px")
+        + _row(_button(cta, url), "0 8px 30px")
+    )
+    return {
+        "subject": c["nowrap_subject"].format(username=username),
+        "html": _shell(lang, c["nowrap_preheader"], inner, c["wrap_footer"], leave),
+        "text": text,
+    }
+
+
+async def send_nowrap_email(email: str, username: str, locale: str, reason: str) -> bool:
+    """Tell a signup why there is no wrap. Returns True when Resend accepted it."""
+    leave = leave_url(username, email, locale)
+    msg = build_nowrap(username, locale, reason, leave)
+    return await _send(email, username, msg, "year_nowrap", f"nowrap-2026-{username}-{email}", leave)
 
 
 async def send_wrap_email(email: str, username: str, locale: str, wrap: dict[str, Any]) -> bool:

@@ -16,6 +16,15 @@ payload. So it works from any machine, not only the one that ran the batch.
 --files-only skips Supabase and reads the folder alone. If the year_wrapped read
 fails, nothing is sent. Needs RESEND_API_KEY and MAIL_FROM for --send.
 
+Addresses on Resend's suppression list (earlier hard bounce or spam complaint)
+are skipped and left as they are: Resend would drop them anyway but report the
+send as accepted, which would mark the row sent.
+
+Signups with a final "no wrap" answer in year_wrapped (private, renamed or
+deleted profile; no dated 2026 diary logs) get a short email saying why and what
+they can do (--skip-no-wrap-emails turns this off). Rows with no year_wrapped row,
+or a failed / needs_rescrape one, are skipped: their diary is not fetched yet.
+
 Safe to rerun:
 - rows already 'sent' or 'removed' are never picked up again
 - users with no prepared wrap are skipped and stay 'waiting', so a later run
@@ -69,8 +78,25 @@ async def load_rows(only: Optional[str] = None) -> list[dict[str, Any]]:
 WrapLoader = Callable[[str, int], Optional[dict[str, Any]]]
 
 
-async def supabase_wrap_loader(year: int) -> Optional[WrapLoader]:
-    """Wraps from year_wrapped, with the static file as a fallback. None when the read failed."""
+StatusLookup = Callable[[str], Optional[str]]
+
+# year_wrapped statuses that are a final answer: the batch reached the diary and
+# there is nothing to wrap. These people get the no-wrap email (tracker #94).
+# failed / needs_rescrape / no row at all mean "not fetched yet": they are skipped.
+NOWRAP_STATUS = {
+    "private": "private",
+    "private_or_missing": "private",
+    "empty": "empty",
+    "empty_year": "empty",
+    "diary_not_used": "empty",
+}
+
+
+async def supabase_wrap_loader(year: int) -> Optional[tuple[WrapLoader, StatusLookup]]:
+    """Wraps from year_wrapped (static file as a fallback), plus each row's status.
+
+    None when the read failed.
+    """
     stored = await year_store.load_wrap_map(year)
     if stored is None:
         return None
@@ -83,7 +109,27 @@ async def supabase_wrap_loader(year: int) -> Optional[WrapLoader]:
             return row["payload"]
         return load_stored_year(username, wrap_year)
 
-    return load
+    def status_of(username: str) -> Optional[str]:
+        row = by_name.get(username.lower())
+        return str(row.get("status") or "") if row else None
+
+    return load, status_of
+
+
+async def _record(row_id: Any, username: str, ok: bool, tally: Counter, key: str, what: str) -> None:
+    """Mark the row sent (and scrub the address) or failed after one send."""
+    if ok:
+        saved = await supabase_ops.update(
+            TABLE, {"id": f"eq.{row_id}"}, {"status": "sent", "email": f"deleted-{row_id}"}
+        )
+        tally[key] += 1
+        if not saved:
+            tally["sent_status_not_saved"] += 1
+        print(f"  sent  #{row_id} @{username} ({what}){'' if saved else ' — status NOT saved'}")
+    else:
+        await supabase_ops.update(TABLE, {"id": f"eq.{row_id}"}, {"status": "failed"})
+        tally["failed"] += 1
+        print(f"  FAILED  #{row_id} @{username} (see log for Resend's reason; rerun retries it)")
 
 
 async def run(
@@ -92,14 +138,22 @@ async def run(
     only: Optional[str] = None,
     limit: Optional[int] = None,
     load_wrap: Optional[WrapLoader] = None,
+    wrap_status: Optional[StatusLookup] = None,
+    nowrap_emails: bool = True,
     sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
 ) -> Counter:
     if load_wrap is None:
-        load_wrap = await supabase_wrap_loader(WRAPPED_YEAR)
-        if load_wrap is None:
+        loaded = await supabase_wrap_loader(WRAPPED_YEAR)
+        if loaded is None:
             print("Could not read year_wrapped from Supabase; nothing sent. Rerun, or pass --files-only.")
             return Counter({"wrap_read_failed": 1})
+        load_wrap, wrap_status = loaded
     rows = await load_rows(only)
+    blocked = await mailer.suppressed_addresses()
+    if blocked is None:
+        print("Resend suppression list not read; suppressed addresses are not pre-skipped (Resend still drops them).")
+    else:
+        print(f"{len(blocked)} address(es) on Resend's suppression list will be skipped")
     if limit is not None:
         rows = rows[:limit]
     tally: Counter = Counter()
@@ -109,8 +163,27 @@ async def run(
         username, row_id = row["username"], row["id"]
         wrap = load_wrap(username, WRAPPED_YEAR)
         if wrap is None:
-            tally["no_wrap"] += 1
-            print(f"  skip  #{row_id} @{username}: no prepared wrap yet")
+            reason = NOWRAP_STATUS.get(wrap_status(username) or "") if wrap_status else None
+            if not reason or not nowrap_emails:
+                tally["no_wrap"] += 1
+                print(f"  skip  #{row_id} @{username}: no prepared wrap yet")
+                continue
+            if blocked and str(row.get("email") or "").strip().lower() in blocked:
+                tally["suppressed"] += 1
+                print(f"  skip  #{row_id} @{username}: address is on Resend's suppression list")
+                continue
+            if not send:
+                tally["would_send_nowrap"] += 1
+                print(f"  would send no-wrap ({reason})  #{row_id} @{username}")
+                continue
+            ok = await mailer.send_nowrap_email(row["email"], username, row.get("locale") or "en", reason)
+            await _record(row_id, username, ok, tally, "sent_nowrap", f"no-wrap ({reason})")
+            await sleep(SECONDS_BETWEEN_SENDS)
+            continue
+        if blocked and str(row.get("email") or "").strip().lower() in blocked:
+            # Hard bounce or complaint before: Resend would drop it but report success.
+            tally["suppressed"] += 1
+            print(f"  skip  #{row_id} @{username}: address is on Resend's suppression list")
             continue
         films = int((wrap.get("stats") or {}).get("entry_count") or 0)
         if not send:
@@ -119,18 +192,7 @@ async def run(
             continue
 
         ok = await mailer.send_wrap_email(row["email"], username, row.get("locale") or "en", wrap)
-        if ok:
-            saved = await supabase_ops.update(
-                TABLE, {"id": f"eq.{row_id}"}, {"status": "sent", "email": f"deleted-{row_id}"}
-            )
-            tally["sent"] += 1
-            if not saved:
-                tally["sent_status_not_saved"] += 1
-            print(f"  sent  #{row_id} @{username} ({films} films){'' if saved else ' — status NOT saved'}")
-        else:
-            await supabase_ops.update(TABLE, {"id": f"eq.{row_id}"}, {"status": "failed"})
-            tally["failed"] += 1
-            print(f"  FAILED  #{row_id} @{username} (see log for Resend's reason; rerun retries it)")
+        await _record(row_id, username, ok, tally, "sent", f"{films} films")
         await sleep(SECONDS_BETWEEN_SENDS)
 
     print("done: " + (", ".join(f"{k}={v}" for k, v in sorted(tally.items())) or "nothing to do"))
@@ -142,6 +204,10 @@ def main(argv: Optional[list[str]] = None) -> int:
     parser.add_argument("--send", action="store_true", help="actually send (default is a dry run)")
     parser.add_argument("--only", help="only this Letterboxd username (for a test send)")
     parser.add_argument("--limit", type=int, help="process at most this many rows")
+    parser.add_argument(
+        "--skip-no-wrap-emails", action="store_true",
+        help="do not email signups whose diary is private or has no 2026 logs (default: email them why)",
+    )
     parser.add_argument(
         "--files-only", action="store_true",
         help="read wraps only from data/year_wrapped/2026/, not from Supabase year_wrapped",
@@ -156,7 +222,10 @@ def main(argv: Optional[list[str]] = None) -> int:
         return 2
     only = args.only.strip().lstrip("@").lower() if args.only else None
     loader = load_stored_year if args.files_only else None
-    tally = asyncio.run(run(send=args.send, only=only, limit=args.limit, load_wrap=loader))
+    tally = asyncio.run(run(
+        send=args.send, only=only, limit=args.limit, load_wrap=loader,
+        nowrap_emails=not args.skip_no_wrap_emails,
+    ))
     return 1 if tally["failed"] or tally["wrap_read_failed"] else 0
 
 

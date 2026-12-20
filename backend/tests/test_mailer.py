@@ -128,6 +128,44 @@ async def test_rate_limit_gives_up_after_three_tries(mail_on, monkeypatch):
     assert len(calls) == mailer.SEND_ATTEMPTS
 
 
+def _get_client(pages):
+    seen = []
+
+    class FakeClient:
+        def __init__(self, *a, **kw):
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *a):
+            return False
+
+        async def get(self, url, params=None, headers=None):
+            seen.append(dict(params or {}))
+            return pages[len(seen) - 1]
+
+    return FakeClient, seen
+
+
+@pytest.mark.asyncio
+async def test_suppression_list_is_paged_and_lowercased(mail_on):
+    FakeClient, seen = _get_client([
+        httpx.Response(200, json={"object": "list", "has_more": True, "data": [{"id": "s1", "email": "A@X.com"}]}),
+        httpx.Response(200, json={"object": "list", "has_more": False, "data": [{"id": "s2", "email": "b@y.com"}]}),
+    ])
+    with patch.object(mailer.httpx, "AsyncClient", FakeClient):
+        assert await mailer.suppressed_addresses() == {"a@x.com", "b@y.com"}
+    assert seen[0] == {"limit": "100"} and seen[1] == {"limit": "100", "after": "s1"}
+
+
+@pytest.mark.asyncio
+async def test_suppression_list_unavailable_returns_none(mail_on):
+    FakeClient, _ = _get_client([httpx.Response(403, text="not in beta")])
+    with patch.object(mailer.httpx, "AsyncClient", FakeClient):
+        assert await mailer.suppressed_addresses() is None
+
+
 @pytest.mark.asyncio
 async def test_rejection_and_network_errors_return_false(mail_on):
     FakeClient, _ = _fake_client(status=403, text='{"message":"domain is not verified"}')
@@ -341,3 +379,23 @@ def test_new_languages_build_every_email():
     assert "3,5 ★" in mailer.build_wrap("someone", "es", wrap)["html"]
     assert 'lang="zh-Hant-TW"' in mailer.build_wrap("someone", "zh-TW", wrap)["html"]
     assert "https://movieswrapped.com/tr?from=email" in mailer.build_confirmation("someone", "tr", 1)["text"]
+
+
+@pytest.mark.parametrize("locale", ["en", "tr", "es", "pt-br", "id", "zh-tw"])
+def test_nowrap_email_is_localized_with_the_right_next_step(locale):
+    private = mailer.build_nowrap("<b>", locale, "private")
+    empty = mailer.build_nowrap("someone", locale, "empty")
+    assert "@&lt;b&gt;" in private["html"] and "@<b>" not in private["html"]
+    assert "?from=nowrap" in private["text"] and "/upload" not in private["text"]
+    assert "/upload?from=nowrap" in empty["text"]
+    assert empty["subject"].startswith("@someone")
+    assert mailer.build_nowrap("x", locale, "weird")["text"] == mailer.build_nowrap("x", locale, "empty")["text"]
+
+
+@pytest.mark.asyncio
+async def test_nowrap_send_uses_its_own_idempotency_key(mail_on):
+    FakeClient, calls = _fake_client()
+    with patch.object(mailer.httpx, "AsyncClient", FakeClient):
+        assert await mailer.send_nowrap_email("fan@example.com", "someone", "en", "empty") is True
+    assert calls[0]["headers"]["Idempotency-Key"] == "nowrap-2026-someone-fan@example.com"
+    assert calls[0]["json"]["tags"] == [{"name": "kind", "value": "year_nowrap"}]
