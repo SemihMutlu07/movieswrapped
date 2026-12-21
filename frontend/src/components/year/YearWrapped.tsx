@@ -11,6 +11,8 @@ import { fetchYearWrapped, type YearWrappedPayload } from '@/lib/api';
 import { shareUsernamePath } from '@/lib/routes';
 import { yearWrapState } from '@/lib/yearWrapState';
 
+import './year-look-program.css';
+
 type Failure = {
   code: string;
   message: string;
@@ -136,6 +138,7 @@ export default function YearWrapped({
   return (
     <main
       data-year-state={wrapState || (loading ? 'loading' : 'idle')}
+      data-year-look="program"
       className="min-h-screen overflow-x-clip bg-[#14181c] px-4 py-8 text-white sm:px-6 sm:py-12"
     >
       <div className="mx-auto flex w-full max-w-xl flex-col gap-6">
