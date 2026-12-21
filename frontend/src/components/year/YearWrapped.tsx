@@ -21,7 +21,7 @@ const DISPLAY = {
   fontFamily: 'var(--font-fraunces), "Iowan Old Style", Palatino, Georgia, serif',
 } as const;
 
-const CARD = 'rounded-2xl border border-white/10 bg-white/[0.04]';
+const CARD = 'rounded-2xl border border-[#1a1612]/12 bg-white/70';
 
 function readUsername(initial?: string): string {
   if (initial) return initial.trim().replace(/^@/, '').toLowerCase();
@@ -136,10 +136,11 @@ export default function YearWrapped({
   return (
     <main
       data-year-state={wrapState || (loading ? 'loading' : 'idle')}
-      className="min-h-screen overflow-x-clip bg-[#14181c] px-4 py-8 text-white sm:px-6 sm:py-12"
+      data-wrap-chrome="paper"
+      className="min-h-screen overflow-x-clip bg-[#f3ebdd] px-4 py-8 text-[#1a1612] sm:px-6 sm:py-12"
     >
       <div className="mx-auto flex w-full max-w-xl flex-col gap-6">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#678]">Movies Wrapped · 2026</p>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6b5e50]">Movies Wrapped · 2026</p>
 
         {urlRead && !username && (
           <form
@@ -161,9 +162,9 @@ export default function YearWrapped({
               value={draft}
               onChange={(event) => setDraft(event.target.value)}
               placeholder="semihmutsuz"
-              className="min-h-12 flex-1 rounded-none border border-[#456] bg-[#1b2228] px-3 text-base text-white placeholder:text-[#678] focus:outline-none focus:ring-2 focus:ring-[#00e054]/70"
+              className="min-h-12 flex-1 rounded-none border border-[#1a1612]/25 bg-[#fffaf1] px-3 text-base text-[#1a1612] placeholder:text-[#6b5e50] focus:outline-none focus:ring-2 focus:ring-[#8b1e3f]/70"
             />
-            <button type="submit" className="min-h-12 bg-[#00e054] px-4 text-sm font-bold text-[#14181c]">
+            <button type="submit" className="min-h-12 bg-[#8b1e3f] px-4 text-sm font-bold text-[#f7f1e6]">
               {t('landing.username.analyze')}
             </button>
           </form>
@@ -172,13 +173,13 @@ export default function YearWrapped({
         {loading && (
           <section role="status" aria-live="polite" className={`${CARD} p-6`}>
             <h1 className="text-2xl font-black italic leading-none" style={DISPLAY}>{t('year.loading')}</h1>
-            <p className="mt-3 text-sm text-[#9ab]">{username ? `@${username}` : ''} {t('year.loadingDetail')}</p>
-            <p className="mt-6 text-5xl font-black italic tabular-nums leading-none text-[#00e054]" style={DISPLAY}>{elapsed}s</p>
+            <p className="mt-3 text-sm text-[#5c5348]">{username ? `@${username}` : ''} {t('year.loadingDetail')}</p>
+            <p className="mt-6 text-5xl font-black italic tabular-nums leading-none text-[#8b1e3f]" style={DISPLAY}>{elapsed}s</p>
           </section>
         )}
 
         {failure && (
-          <section role="alert" className="rounded-2xl border border-[#ff8000]/50 bg-[#ff8000]/10 p-6">
+          <section role="alert" className="rounded-2xl border border-[#8b1e3f]/40 bg-[#8b1e3f]/10 p-6">
             <h1 className="text-2xl font-semibold">
               {failure.code === 'user_not_found' && t('year.notFoundTitle')}
               {failure.code === 'private_diary' && t('year.privateTitle')}
@@ -187,7 +188,7 @@ export default function YearWrapped({
               {failure.code === 'timeout' && t('year.timeoutTitle')}
               {!['user_not_found', 'private_diary', 'scrape_blocked', 'rate_limited', 'timeout'].includes(failure.code) && t('year.failedTitle')}
             </h1>
-            <p className="mt-3 text-sm leading-6 text-white/80">
+            <p className="mt-3 text-sm leading-6 text-[#1a1612]/80">
               {failure.code === 'user_not_found' && t('year.notFoundBody')}
               {failure.code === 'private_diary' && t('year.privateBody')}
               {failure.code === 'scrape_blocked' && t('year.blockedBody')}
@@ -197,10 +198,10 @@ export default function YearWrapped({
             </p>
             {blocked.length > 0 && (
               <div className="mt-5">
-                <h2 className="text-sm font-semibold text-white/70">{t('year.evidence')}</h2>
-                <ul className="mt-2 space-y-3 text-xs leading-5 text-white/75">
+                <h2 className="text-sm font-semibold text-[#1a1612]/70">{t('year.evidence')}</h2>
+                <ul className="mt-2 space-y-3 text-xs leading-5 text-[#1a1612]/75">
                   {blocked.map((item, index) => (
-                    <li key={`${item.url || 'attempt'}-${index}`} className="rounded-2xl border border-white/10 bg-black/30 p-3">
+                    <li key={`${item.url || 'attempt'}-${index}`} className="rounded-2xl border border-[#1a1612]/12 bg-white/70 p-3">
                       <p>HTTP {item.http_status ?? '—'} · {item.page_title || 'no title'}</p>
                       {item.cf_ray && <p>cf-ray {item.cf_ray}{item.cf_mitigated ? ` · ${item.cf_mitigated}` : ''}</p>}
                       {item.fetcher && <p>{item.fetcher}</p>}
@@ -211,10 +212,10 @@ export default function YearWrapped({
               </div>
             )}
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <Link href="/upload" className="min-h-12 border border-[#456] px-4 py-3 text-center text-sm font-semibold text-[#9ab]">
+              <Link href="/upload" className="min-h-12 border border-[#1a1612]/25 px-4 py-3 text-center text-sm font-semibold text-[#5c5348]">
                 {t('year.back')}
               </Link>
-              <Link href="/upload" className="min-h-12 bg-[#00e054] px-4 py-3 text-center text-sm font-bold text-[#14181c]">
+              <Link href="/upload" className="min-h-12 bg-[#8b1e3f] px-4 py-3 text-center text-sm font-bold text-[#f7f1e6]">
                 {t('year.zip')}
               </Link>
             </div>
@@ -222,7 +223,7 @@ export default function YearWrapped({
         )}
 
         {payload?.source === 'rss' && deriveWrapStatus(payload) !== 'preparing' && (
-          <div role="note" className="rounded-2xl border border-[#ff8000]/40 bg-[#ff8000]/10 p-4 text-sm leading-6 text-white">
+          <div role="note" className="rounded-2xl border border-[#8b1e3f]/35 bg-[#8b1e3f]/10 p-4 text-sm leading-6 text-[#1a1612]">
             {stats && stats.entry_count > 0 && payload.coverage?.partial && t('year.rssPartial', {
               count: stats.entry_count,
               oldest: payload.coverage.oldest_watch || '—',
@@ -234,14 +235,14 @@ export default function YearWrapped({
               newest: payload.coverage?.newest_watch || '—',
             })}
             {stats && stats.entry_count === 0 && t('year.rssEmpty', { feed: payload.coverage?.feed_items || 0 })}
-            <Link href="/upload" className="mt-3 inline-block min-h-12 bg-[#00e054] px-4 py-3 text-sm font-bold text-[#14181c]">
+            <Link href="/upload" className="mt-3 inline-block min-h-12 bg-[#8b1e3f] px-4 py-3 text-sm font-bold text-[#f7f1e6]">
               {t('year.zip')}
             </Link>
           </div>
         )}
 
         {payload?.stored && yearWrapState(payload) === 'ready' ? (
-          <p className="text-sm text-[#9ab]">{t('year.stored')}</p>
+          <p className="text-sm text-[#5c5348]">{t('year.stored')}</p>
         ) : null}
       </div>
       {payload ? (

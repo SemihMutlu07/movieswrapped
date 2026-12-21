@@ -50,7 +50,7 @@ export function YearStoryPlayer({
   }, [])
   const [paused, setPaused] = useState(false)
   const [progress, setProgress] = useState(0)
-  const [themeId, setThemeId] = useState<ShareThemeId>(initialTheme ?? 'ink')
+  const [themeId, setThemeId] = useState<ShareThemeId>(initialTheme ?? 'paper')
   const [exporting, setExporting] = useState(false)
   const [exportNote, setExportNote] = useState('')
   const exportRef = useRef<HTMLDivElement>(null)
@@ -154,6 +154,7 @@ export function YearStoryPlayer({
       data-testid="year-story"
       data-status={story.status}
       data-player="true"
+      data-wrap-chrome="paper"
       data-beat={beat}
       data-paused={paused ? 'true' : 'false'}
       lang={locale}
