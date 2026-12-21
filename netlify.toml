@@ -12,6 +12,11 @@
   # know this, so we explicitly omit them from secret detection.
   SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_SUPABASE_ANON_KEY,NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_POSTHOG_KEY,NEXT_PUBLIC_API_BASE"
 
+# Preview-only: keep year.html in hub hrefs. Pretty URLs would rewrite those
+# links to /year, which still 302s to /join. Production main keeps Pretty URLs.
+[context.deploy-preview.processing.html]
+  pretty_urls = false
+
 [functions]
   directory = "netlify/functions"
 
