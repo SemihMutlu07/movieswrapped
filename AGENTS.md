@@ -22,3 +22,4 @@ making any change:
 - Commit messages in English, conventional commits (`feat:`, `fix:`, ...).
 - Before claiming done: `cd frontend && npx tsc --noEmit` and
   `cd backend && python -m pytest` must pass.
+- Prove UI/API work with `.cursor/skills/verify-movieswrapped/SKILL.md`. After a production frontend build, run `cd frontend && npm run test:seo`. Show real command output or screenshots; never leave broken posters or cramped spacing.
