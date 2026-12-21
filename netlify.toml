@@ -130,20 +130,11 @@
   status = 302
   force = true
 
-[[redirects]]
-  from = "/lab"
-  to = "/join"
-  status = 302
-  force = true
-
+# Preview-only: /lab and /lab/* stay unredirected on this branch so
+# /lab/wrap-previews/index.html can open on the deploy preview. Production
+# main still sends those paths to /join. Do not merge this PR.
 [[redirects]]
   from = "/lab.txt"
-  to = "/join"
-  status = 302
-  force = true
-
-[[redirects]]
-  from = "/lab/*"
   to = "/join"
   status = 302
   force = true
