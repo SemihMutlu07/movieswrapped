@@ -5,17 +5,60 @@ import Link from 'next/link';
 
 import { YearStoryDeck } from '@/components/year/YearStoryDeck';
 import { deriveWrapStatus } from '@/lib/story-year/wrapStatus';
+import { storyCopy } from '@/lib/story-year/storyCopy';
+import { THEMES } from '@/lib/story-lab/variant';
 import { useI18n } from '@/i18n/I18nProvider';
 import { trackEvent } from '@/lib/analytics';
 import { fetchYearWrapped, type YearWrappedPayload } from '@/lib/api';
 import { shareUsernamePath } from '@/lib/routes';
 import { yearWrapState } from '@/lib/yearWrapState';
 
+import '@/components/story-lab/story-lab.css';
+import '@/components/year/year-story.css';
+
 type Failure = {
   code: string;
   message: string;
   evidence?: YearWrappedPayload['evidence'];
 };
+
+function YearWelcomeShell({ username }: { username: string }) {
+  const { locale } = useI18n();
+  const copy = storyCopy(locale);
+  const theme = THEMES.ink;
+  return (
+    <div className="year-player" data-testid="year-welcome" data-beat="01-intro">
+      <div className="year-player-stage">
+        <article
+          className="slab-card"
+          lang={locale}
+          data-card="01-intro"
+          data-frame="story"
+          style={{
+            ['--bg' as string]: theme.bg,
+            ['--fg' as string]: theme.fg,
+            ['--hi' as string]: theme.hi,
+            ['--hi2' as string]: theme.hi2,
+          }}
+        >
+          <div className="slab-body">
+            <p className="slab-kicker hi">{copy.welcome}</p>
+            <h2 className="slab-h1">
+              {username ? (
+                <span
+                  className="slab-username"
+                  style={{ fontSize: `clamp(16px, ${(82 / Math.max(username.length, 8)).toFixed(2)}cqw, 64px)` }}
+                >{username}</span>
+              ) : null}
+              <span className="slab-suffix">2026</span>
+            </h2>
+            {username ? <p className="slab-kicker">@{username} · {copy.tap}</p> : null}
+          </div>
+        </article>
+      </div>
+    </div>
+  );
+}
 
 function readUsername(initial?: string): string {
   if (initial) return initial.trim().replace(/^@/, '').toLowerCase();
@@ -112,12 +155,14 @@ export default function YearWrapped({
   const stats = payload?.stats;
   const blocked = failure?.evidence?.blocked || failure?.evidence?.attempts || [];
   const wrapState = payload ? yearWrapState(payload) : null;
+  const waitingForDiary = !payload && !failure && (!urlRead || Boolean(username));
 
   return (
     <main
       data-year-state={wrapState || 'idle'}
       className="min-h-screen overflow-x-clip bg-[#14181c] px-4 py-8 text-white sm:px-6 sm:py-12"
     >
+      {waitingForDiary ? <YearWelcomeShell username={username} /> : null}
       <div className="mx-auto flex w-full max-w-xl flex-col gap-6">
         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#678]">Movies Wrapped · 2026</p>
 

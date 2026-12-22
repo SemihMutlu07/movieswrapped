@@ -55,6 +55,7 @@ describe('YearWrapped', () => {
 
     expect(screen.queryByText(/reading your 2026 diary/i)).not.toBeInTheDocument();
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    expect(screen.getByTestId('year-welcome')).toHaveTextContent(/welcome to your wrapped/i);
     const story = await screen.findByTestId('year-story');
     expect(story).toHaveAttribute('data-status', 'tiny');
     expect(story).toHaveAttribute('data-player', 'true');
@@ -378,6 +379,9 @@ describe('YearWrapped', () => {
     expect(screen.queryByText(/public diary pages/i)).not.toBeInTheDocument();
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
     expect(screen.getByRole('main')).toHaveAttribute('data-year-state', 'idle');
+    expect(screen.getByTestId('year-welcome')).toHaveTextContent(/welcome to your wrapped/i);
+    expect(screen.getByTestId('year-welcome')).toHaveTextContent('semihmutsuz');
+    expect(screen.getByTestId('year-welcome')).toHaveTextContent('2026');
     expect(screen.queryByTestId('year-story')).not.toBeInTheDocument();
 
     resolveFetch?.({
@@ -402,6 +406,7 @@ describe('YearWrapped', () => {
     });
 
     const story = await screen.findByTestId('year-story');
+    expect(screen.queryByTestId('year-welcome')).not.toBeInTheDocument();
     expect(story).toHaveAttribute('data-beat', '01-intro');
     expect(story).toHaveTextContent(/welcome to your wrapped/i);
     expect(story).toHaveTextContent('semihmutsuz');
