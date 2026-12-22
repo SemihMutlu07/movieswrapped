@@ -16,6 +16,7 @@ from app.services.year_store import (
     UNTRUSTWORTHY,
     apply_wrap_result,
     assigned_poster,
+    fill_film_credits,
     fill_posters,
     fold_wrap_results,
     read_published_year,
@@ -264,8 +265,10 @@ async def test_read_uses_supabase_payload_and_catalog_poster(monkeypatch):
     async def row(username, year):
         return {"username": username, "year": year, "status": "ok", "payload": body}
 
-    async def films(slugs, **_kwargs):
+    async def films(slugs, **kwargs):
         assert "heat" in slugs
+        assert "runtime" in (kwargs.get("columns") or "")
+        assert "cast" in (kwargs.get("columns") or "")
         return {"heat": {"slug": "heat", "poster_url": "https://a.ltrbxd.com/heat.jpg", "poster_source": "letterboxd"}}
 
     monkeypatch.setattr("app.services.year_store.load_wrap_row", row)
@@ -278,6 +281,84 @@ async def test_read_uses_supabase_payload_and_catalog_poster(monkeypatch):
     assert published["entries"][0]["rating"] == 2.5
     assert published["entries"][0]["poster_source"] == "letterboxd"
     assert published["stats"]["top_rated"][0]["poster_url"].endswith("/heat.jpg")
+
+
+@pytest.mark.asyncio
+async def test_read_copies_catalog_credits_onto_the_diary(monkeypatch):
+    body = _diary("ada", [{
+        "title": "Heat",
+        "slug": "heat",
+        "rating": 4.5,
+        "film_url": "https://letterboxd.com/film/heat/",
+    }])
+
+    async def row(username, year):
+        return {"username": username, "year": year, "status": "ok", "payload": body}
+
+    async def films(slugs, **_kwargs):
+        return {"heat": {
+            "slug": "heat",
+            "poster_url": "https://a.ltrbxd.com/heat.jpg",
+            "poster_source": "letterboxd",
+            "runtime": 170,
+            "directors": ["Michael Mann"],
+            "cast": ["Al Pacino", "Robert De Niro"],
+            "genres": ["Crime"],
+        }}
+
+    monkeypatch.setattr("app.services.year_store.load_wrap_row", row)
+    monkeypatch.setattr("app.services.year_store.load_film_map", films)
+    monkeypatch.setattr("app.services.diary_year._tmdb_poster", lambda *_a, **_k: (_ for _ in ()).throw(AssertionError("tmdb")))
+
+    published = await read_published_year("ada", 2026)
+    entry = published["entries"][0]
+    assert entry["runtime"] == 170
+    assert entry["cast"] == ["Al Pacino", "Robert De Niro"]
+    assert entry["directors"] == ["Michael Mann"]
+    assert entry["genres"] == ["Crime"]
+    assert published["stats"]["top_rated"][0]["runtime"] == 170
+
+
+def test_fill_film_credits_copies_catalog_values_onto_blank_rows():
+    payload = {
+        "entries": [
+            {"title": "Heat", "slug": "heat"},
+            {"title": "Fargo", "slug": "fargo", "runtime": 98, "cast": ["Frances McDormand"]},
+        ],
+        "stats": {"top_rated": [{"title": "Heat", "slug": "heat"}]},
+    }
+    fill_film_credits(payload, {
+        "heat": {
+            "runtime": 170,
+            "directors": ["Michael Mann"],
+            "cast": ["Al Pacino", "Robert De Niro"],
+            "genres": ["Crime", "Drama"],
+        },
+        "fargo": {
+            "runtime": 170,
+            "cast": ["Should not overwrite"],
+            "directors": ["Joel Coen"],
+        },
+    })
+    heat = payload["entries"][0]
+    assert heat["runtime"] == 170
+    assert heat["cast"] == ["Al Pacino", "Robert De Niro"]
+    assert heat["directors"] == ["Michael Mann"]
+    assert heat["genres"] == ["Crime", "Drama"]
+    assert payload["stats"]["top_rated"][0]["runtime"] == 170
+    fargo = payload["entries"][1]
+    assert fargo["runtime"] == 98
+    assert fargo["cast"] == ["Frances McDormand"]
+    assert fargo["directors"] == ["Joel Coen"]
+
+
+def test_fill_film_credits_ignores_empty_catalog_values():
+    payload = {"entries": [{"title": "Heat", "slug": "heat"}], "stats": {}}
+    fill_film_credits(payload, {"heat": {"runtime": 0, "cast": [], "directors": None, "genres": [""]}})
+    assert "runtime" not in payload["entries"][0]
+    assert "cast" not in payload["entries"][0]
+    assert "directors" not in payload["entries"][0]
+    assert "genres" not in payload["entries"][0]
 
 
 @pytest.mark.asyncio
