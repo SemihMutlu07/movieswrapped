@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -418,6 +421,14 @@ describe('YearWrapped', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Next story' }));
     expect(screen.getByTestId('year-story')).not.toHaveAttribute('data-beat', '01-intro');
     expect(screen.getByTestId('year-story')).toHaveTextContent(/different films|logs/i);
+  });
+
+  it('keeps the welcome shell visible while English is applied over the static HTML', () => {
+    const css = readFileSync(resolve(__dirname, '../../app/globals.css'), 'utf8');
+    expect(css).toMatch(/html\[data-mw-locale-pending\] body \{\s*visibility: hidden;/);
+    expect(css).toMatch(/html\[data-mw-locale-pending\] \[data-testid="year-welcome"\]/);
+    expect(css).toMatch(/html\[data-mw-locale-pending\] \[data-testid="year-story"\]/);
+    expect(css).toMatch(/\[data-testid="year-story"\] \{\s*visibility: visible;/);
   });
 
   it('records an in-page year lookup without the username', () => {

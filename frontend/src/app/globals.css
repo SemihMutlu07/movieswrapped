@@ -314,3 +314,10 @@ h1, h2, h3 {
 html[data-mw-locale-pending] body {
   visibility: hidden;
 }
+
+/* Year wrap must paint the welcome shell on the first frame, including
+   while English is applied over the Turkish static HTML. */
+html[data-mw-locale-pending] [data-testid="year-welcome"],
+html[data-mw-locale-pending] [data-testid="year-story"] {
+  visibility: visible;
+}
