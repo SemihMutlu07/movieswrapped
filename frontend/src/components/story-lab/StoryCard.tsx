@@ -5,7 +5,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 
 import { useOptionalI18n } from '@/i18n/I18nProvider'
 import { bingeSentence, filmHasPoster } from '@/lib/story-lab/buildYearStory'
-import { storyCopy } from '@/lib/story-year/storyCopy'
+import { storyCopy, storyDecimal } from '@/lib/story-year/storyCopy'
 import { cardSummary } from '@/lib/story-lab/summaries'
 import { filmCaption, formatDayMonth, formatRange, stars } from '@/lib/story-lab/turkish'
 import type { StoryFilm, StoryQuote, YearStory } from '@/lib/story-lab/types'
@@ -234,7 +234,7 @@ export function StoryCard({
         <div className="slab-fan">
           {story.fan.map((film, index) => <Shot key={film.slug} film={film} index={index + 1} mode={mode} />)}
         </div>
-        <p className="slab-kicker hi">Movies Wrapped · {story.year}</p>
+        <p className="slab-kicker hi">{L.welcome}</p>
         <h2 className="slab-h1">
           <span
             className="slab-username"
@@ -243,7 +243,7 @@ export function StoryCard({
           <span className="slab-suffix">{story.year}</span>
         </h2>
         {stats.logs > 0 ? (
-          <p className="slab-copy"><b className="hi"><CountUp value={stats.logs} play={motionOn} /></b> {L.introCounted(stats.logs)}</p>
+          <p className="slab-copy">{L.introSummary(stats.logs, stats.uniqueFilms, stats.ratedCount > 0 ? storyDecimal(locale, stats.average) : null)}</p>
         ) : (
           <p className="slab-copy">{L.introEmpty}</p>
         )}

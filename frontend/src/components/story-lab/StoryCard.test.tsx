@@ -11,6 +11,22 @@ import { StoryCard } from './StoryCard'
 describe('StoryCard', () => {
   const story = getSemihStory()
 
+  it('opens the intro as a welcome 2026 summary', () => {
+    render(
+      <I18nProvider locale="en">
+        <div style={{ width: 390, height: 844 }}>
+          <StoryCard story={story} card="01-intro" side={approvedSide('01-intro')} frame="story" play={false} />
+        </div>
+      </I18nProvider>,
+    )
+    expect(screen.getByText('Welcome to your Wrapped')).toBeInTheDocument()
+    expect(screen.getByText('semihmutsuz')).toBeInTheDocument()
+    expect(screen.getByText('2026')).toBeInTheDocument()
+    expect(screen.getByText(/logs · .* films/i)).toBeInTheDocument()
+    expect(screen.queryByText(/counted and lined up/i)).not.toBeInTheDocument()
+    expect(screen.queryByText(/reading your 2026 diary/i)).not.toBeInTheDocument()
+  })
+
   it('renders the total card from the diary, not a hardcoded poster set', () => {
     render(
       <div style={{ width: 390, height: 844 }}>

@@ -17,7 +17,8 @@ export type StoryCopy = {
   month: (index: number) => string
   shortMonth: (index: number) => string
   introEmpty: string
-  introCounted: (count: number) => string
+  welcome: string
+  introSummary: (logs: number, films: number, average: string | null) => string
   tap: string
   films: (count: number) => string
   logs: (count: number) => string
@@ -108,7 +109,15 @@ export function storyCopy(locale: Locale): StoryCopy {
       month: (index) => EN_MONTHS[index - 1] || '',
       shortMonth: (index) => EN_SHORT[index - 1] || '',
       introEmpty: 'Nothing logged this year.',
-      introCounted: (count) => `${storyPlural('en', count, 'log', 'logs')}, counted and lined up.`,
+      welcome: 'Welcome to your Wrapped',
+      introSummary: (logs, films, average) => {
+        const bits = [
+          `${logs} ${storyPlural('en', logs, 'log', 'logs')}`,
+          `${films} ${storyPlural('en', films, 'film', 'films')}`,
+        ]
+        if (average) bits.push(`${average} average`)
+        return bits.join(' · ')
+      },
       tap: 'tap →',
       films: (count) => storyPlural('en', count, 'different film', 'different films'),
       logs: (count) => storyPlural('en', count, 'log', 'logs'),
@@ -197,7 +206,12 @@ export function storyCopy(locale: Locale): StoryCopy {
     month: (index) => TR_MONTHS[index - 1] || '',
     shortMonth: (index) => TR_SHORT[index - 1] || '',
     introEmpty: 'Bu yıl günlüğe film düşmemiş.',
-    introCounted: (count) => `${storyPlural('tr', count, 'kayıtta', 'kayıtta')} sayıldı ve sıralandı.`,
+    welcome: 'Wrapped’ine hoş geldin',
+    introSummary: (logs, films, average) => {
+      const bits = [`${logs} kayıt`, `${films} film`]
+      if (average) bits.push(`${average} ortalama`)
+      return bits.join(' · ')
+    },
     tap: 'dokun →',
     films: () => 'farklı film',
     logs: (count) => storyPlural('tr', count, 'kayıt', 'kayıt'),

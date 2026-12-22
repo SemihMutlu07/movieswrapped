@@ -17,12 +17,6 @@ type Failure = {
   evidence?: YearWrappedPayload['evidence'];
 };
 
-const DISPLAY = {
-  fontFamily: 'var(--font-fraunces), "Iowan Old Style", Palatino, Georgia, serif',
-} as const;
-
-const CARD = 'rounded-2xl border border-white/10 bg-white/[0.04]';
-
 function readUsername(initial?: string): string {
   if (initial) return initial.trim().replace(/^@/, '').toLowerCase();
   if (typeof window === 'undefined') return '';
@@ -49,8 +43,6 @@ export default function YearWrapped({
   const [draft, setDraft] = useState(username);
   const [payload, setPayload] = useState<YearWrappedPayload | null>(null);
   const [failure, setFailure] = useState<Failure | null>(null);
-  const [loading, setLoading] = useState(Boolean(initialUsername));
-  const [elapsed, setElapsed] = useState(0);
 
   useEffect(() => {
     const next = readUsername(initialUsername);
@@ -72,27 +64,16 @@ export default function YearWrapped({
   }, [initialUsername, locale, ready]);
 
   useEffect(() => {
-    if (!loading) return;
-    const started = performance.now();
-    const id = window.setInterval(() => setElapsed(Math.round((performance.now() - started) / 1000)), 250);
-    return () => window.clearInterval(id);
-  }, [loading]);
-
-  useEffect(() => {
     if (!username || !/^[a-z0-9_]{1,30}$/.test(username)) {
-      setLoading(false);
       return;
     }
     const controller = new AbortController();
-    setLoading(true);
     setPayload(null);
     setFailure(null);
-    setElapsed(0);
     fetchYearWrapped(username, controller.signal)
       .then((data) => {
         if (!controller.signal.aborted) {
           setPayload(data);
-          setLoading(false);
         }
       })
       .catch((error: unknown) => {
@@ -104,7 +85,6 @@ export default function YearWrapped({
           message: err.message || copyRef.current('year.failedTitle'),
           evidence: err.evidence,
         });
-        setLoading(false);
       });
     return () => controller.abort();
   }, [username]);
@@ -135,7 +115,7 @@ export default function YearWrapped({
 
   return (
     <main
-      data-year-state={wrapState || (loading ? 'loading' : 'idle')}
+      data-year-state={wrapState || 'idle'}
       className="min-h-screen overflow-x-clip bg-[#14181c] px-4 py-8 text-white sm:px-6 sm:py-12"
     >
       <div className="mx-auto flex w-full max-w-xl flex-col gap-6">
@@ -167,14 +147,6 @@ export default function YearWrapped({
               {t('landing.username.analyze')}
             </button>
           </form>
-        )}
-
-        {loading && (
-          <section role="status" aria-live="polite" className={`${CARD} p-6`}>
-            <h1 className="text-2xl font-black italic leading-none" style={DISPLAY}>{t('year.loading')}</h1>
-            <p className="mt-3 text-sm text-[#9ab]">{username ? `@${username}` : ''} {t('year.loadingDetail')}</p>
-            <p className="mt-6 text-5xl font-black italic tabular-nums leading-none text-[#00e054]" style={DISPLAY}>{elapsed}s</p>
-          </section>
         )}
 
         {failure && (

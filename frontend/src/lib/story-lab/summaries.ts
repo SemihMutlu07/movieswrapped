@@ -14,9 +14,9 @@ export function cardSummary(story: YearStory, card: CardId): CardSummary {
   switch (card) {
     case '01-intro':
       return {
-        kicker: `MOVIESWRAPPED · ${story.year}`,
-        headline: `${story.possessiveName} ${story.yearPossessive}`,
-        detail: `${stats.logs} kayıt`,
+        kicker: 'WRAPPED’İNE HOŞ GELDİN',
+        headline: `${story.username} ${story.year}`,
+        detail: `${stats.logs} kayıt · ${stats.uniqueFilms} film`,
         posters: story.fan,
       }
     case '02-toplam':
