@@ -20,20 +20,15 @@ export async function upsertUserSession(input: UserSessionInsert) {
     
     const supabase = getSupabase();
     const { error } = await safeSupabaseCall(() =>
-        supabase
-            .from("user_sessions")
-            .upsert({
-                session_id: input.session_id,
-                username: input.username,
-                consent: input.consent,
-                film_count: input.film_count ?? null,
-                favorite_genre: input.favorite_genre ?? null,
-            }, { 
-                onConflict: "session_id", 
-                ignoreDuplicates: false
-            })
+        supabase.rpc("upsert_user_session", {
+            p_session_id: input.session_id,
+            p_username: input.username,
+            p_consent: input.consent,
+            p_film_count: input.film_count ?? null,
+            p_favorite_genre: input.favorite_genre ?? null,
+        })
     );
-    
+
     if (error) {
         // Network errors (DNS / timeout) are handled and logged by safeSupabaseCall
         if ('code' in error && error.code === 'NETWORK_ERROR') {

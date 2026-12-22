@@ -372,6 +372,7 @@ export function useLandingAnalysis({
           try {
             await finishAnalysis({
               id: analysisRun.id,
+              session_id: sessionId,
               ok: true,
               task_id: result.task_id ?? null,
               summary: buildSummaryForPersistence(result.stats as Record<string, unknown>),
@@ -398,6 +399,7 @@ export function useLandingAnalysis({
         try {
           await finishAnalysis({
             id: analysisRun.id,
+            session_id: sessionId,
             ok: false,
             error_message: normalized.message,
             error_code: normalized.reason,

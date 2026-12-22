@@ -27,15 +27,11 @@ export async function insertFeedback(input: FeedbackInsert) {
     };
     
     
-    const {data, error} = await supabase
+    const { error } = await supabase
         .from("feedback")
-        .insert(payload)
-        .select()
-        .single();
+        .insert(payload);
 
     if (error) {
         throw error;
     }
-    
-    return data;
 }

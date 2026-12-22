@@ -115,6 +115,7 @@ describe('finishAnalysis', () => {
 
     await finishAnalysis({
       id: 'run-1',
+      session_id: 'sess-1',
       ok: true,
       task_id: 'task-123',
       summary,
@@ -133,6 +134,7 @@ describe('finishAnalysis', () => {
 
     await finishAnalysis({
       id: 'run-2',
+      session_id: 'sess-1',
       ok: false,
       error_message: 'boom',
       error_code: 'scrape_failed',
