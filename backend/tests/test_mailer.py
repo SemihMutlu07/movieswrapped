@@ -196,12 +196,12 @@ async def test_signup_sends_only_for_new_rows(client, inserted, expect_send):
     send = AsyncMock(return_value=True)
     with patch("app.routes.waitlist.get_year_teaser", return_value=TEASER), \
             patch.object(supabase_ops, "insert_new", AsyncMock(return_value=inserted)), \
-            patch.object(supabase_ops, "count", AsyncMock(return_value=5)), \
+            patch.object(supabase_ops, "count", AsyncMock(return_value=143)), \
             patch.object(mailer, "send_waitlist_confirmation", send):
         resp = await client.post("/api/waitlist", json=GOOD)
     assert resp.status_code == 200
     if expect_send:
-        send.assert_called_once_with("fan@example.com", "someone", "tr", 47, False)
+        send.assert_called_once_with("fan@example.com", "someone", "tr", 47, False, 143)
     else:
         send.assert_not_called()
 
@@ -411,3 +411,17 @@ def test_confirmation_drops_the_dec_31_promise_after_the_drop(locale):
     c = mailer._COPY[mailer._lang(locale)]
     assert c["after_body"].format(username="someone") in after["text"]
     assert c["body"].format(username="someone") in before["text"]
+
+
+@pytest.mark.parametrize("locale,number", [
+    ("en", "No. 143"), ("tr", "No. 143"), ("es", "N.º 143"), ("pt-br", "N.º 143"), ("id", "No. 143"), ("zh-tw", "第 143 位"),
+])
+def test_confirmation_ticket_shows_the_number(locale, number):
+    msg = mailer.build_confirmation("someone", locale, 3, position=143)
+    assert number in msg["html"] and number in msg["text"]
+    assert "31.12.2026" not in msg["html"]
+
+
+def test_confirmation_ticket_without_a_number_shows_the_date():
+    msg = mailer.build_confirmation("someone", "en", 3)
+    assert "31.12.2026" in msg["html"] and "No. " not in msg["html"]

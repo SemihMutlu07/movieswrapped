@@ -146,8 +146,8 @@ async def insert_new(table: str, row: dict[str, Any], *, on_conflict: str) -> bo
         return None
 
 
-async def count(table: str) -> int | None:
-    """Exact row count of `table`, or None when Supabase is off or the request failed."""
+async def count(table: str, match: dict[str, str] | None = None) -> int | None:
+    """Exact row count of `table` (only rows matching the PostgREST filters in `match`), or None when Supabase is off or the request failed."""
     if not settings.supabase_enabled:
         return None
     try:
@@ -155,7 +155,7 @@ async def count(table: str) -> int | None:
             resp = await client.get(
                 f"{settings.supabase_url}/rest/v1/{table}",
                 headers={"Prefer": "count=exact", "Range": "0-0"},
-                params={"select": "id"},
+                params={"select": "id", **(match or {})},
             )
             resp.raise_for_status()
             return int(resp.headers.get("content-range", "").rsplit("/", 1)[-1])
