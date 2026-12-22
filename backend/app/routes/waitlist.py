@@ -74,6 +74,21 @@ async def _insert_signup(row: dict[str, Any]) -> bool | None:
     return await supabase_ops.insert_new(TABLE, legacy, on_conflict="username,email")
 
 
+async def _ticket_number(username: str, email: str, inserted: bool) -> int | None:
+    """The number on the ticket. Someone who joins again gets the one from their first signup.
+
+    Rows are never deleted (leaving only scrubs the email), so counting up to a row's id is stable.
+    """
+    if inserted:
+        number = await supabase_ops.count(TABLE)
+    else:
+        rows = await supabase_ops.select(
+            TABLE, {"select": "id", "username": f"eq.{username}", "email": f"eq.{email}", "limit": "1"}
+        )
+        number = await supabase_ops.count(TABLE, {"id": f"lte.{rows[0]['id']}"}) if rows else None
+    return number if number is not None and number >= SHOW_POSITION_FROM else None
+
+
 @router.post("/api/waitlist")
 async def join_waitlist(request: Request, body: JoinRequest):
     enforce_rate_limit(request, "waitlist", limit=5, window=60)
@@ -122,16 +137,15 @@ async def join_waitlist(request: Request, body: JoinRequest):
     if inserted is None:
         raise _reject(503, "waitlist_unavailable", "We could not save your spot. Try again in a minute.")
 
+    position = await _ticket_number(username, email, inserted)
     if inserted:
         # Only new signups get the confirmation; joining twice does not resend it.
         supabase_ops.fire_and_forget(
             mailer.send_waitlist_confirmation(
-                email, username, row["locale"], row["teaser_count"], row["teaser_capped"]
+                email, username, row["locale"], row["teaser_count"], row["teaser_capped"], position
             )
         )
 
-    total = await supabase_ops.count(TABLE) if inserted else None
-    position = total if total is not None and total >= SHOW_POSITION_FROM else None
     return {
         "ok": True,
         "on_list": True,

@@ -91,6 +91,7 @@ _COPY = {
         "teaser_label": "films in 2026 so far",
         "teaser_label_one": "film in 2026 so far",
         "seat": "Seat reserved",
+        "position": "No. {position}",
         "keep": "Keep logging. Everything you watch until the drop counts.",
         "invite": "Bring a friend",
         "invite_line": "Wraps are better side by side. Send your friends the waitlist:",
@@ -153,6 +154,7 @@ _COPY = {
         "teaser_label": "2026'da şimdiye kadar film",
         "teaser_label_one": "2026'da şimdiye kadar film",
         "seat": "Yerin ayrıldı",
+        "position": "No. {position}",
         "keep": "Loglamaya devam et. Çıkışa kadar izlediğin her film sayılır.",
         "invite": "Arkadaşını getir",
         "invite_line": "Özetler yan yana daha güzel. Bekleme listesini arkadaşlarına gönder:",
@@ -506,11 +508,13 @@ def build_confirmation(
     capped: bool = False,
     leave: Optional[str] = None,
     now: Optional[datetime] = None,
+    position: Optional[int] = None,
 ) -> dict[str, str]:
     """Subject, HTML and plain-text bodies for the waitlist confirmation.
 
     `leave` is the signed unsubscribe link (leave_url); without it the link is left out.
     `now` is for tests; after the Dec 31 drop the copy promises the wrap "within a few days".
+    `position` is the ticket number, same as on /join; without it the ticket shows the drop date.
     """
     lang = _lang(locale)
     c = _confirmation_copy(lang, now)
@@ -522,8 +526,10 @@ def build_confirmation(
     if film_count:
         lines.append(c["teaser"].format(count=count_text))
     lines.append(c["keep"])
+    number = c["position"].format(position=position) if position else None
+    ticket_text = [f"{c['seat']} · {number}"] if number else []
     text = "\n\n".join(
-        [c["heading"], *lines, f"{c['invite_line']} {invite_url}", _footer_text(c, c["footer"], leave, lang)]
+        [c["heading"], *ticket_text, *lines, f"{c['invite_line']} {invite_url}", _footer_text(c, c["footer"], leave, lang)]
     )
 
     ticket_bg = f"background-color:{PAPER};background-image:linear-gradient(155deg,#f0dcff 0%,#d9b3ff 45%,#c596ff 100%)"
@@ -536,7 +542,7 @@ def build_confirmation(
         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:22px">'
         f'<tr><td style="{perforation};padding-top:14px;{SANS};font-size:14px;font-weight:700;color:{PAPER_INK}">{_e(c["seat"])}</td>'
         f'<td align="right" style="{perforation};padding-top:12px;{DISPLAY};font-size:22px;'
-        f'line-height:1;color:{PAPER_INK};white-space:nowrap">31.12.2026</td></tr></table>'
+        f'line-height:1;color:{PAPER_INK};white-space:nowrap">{_e(number or "31.12.2026")}</td></tr></table>'
         "</td></tr></table>"
     )
 
@@ -900,11 +906,16 @@ async def suppressed_addresses() -> Optional[set[str]]:
 
 
 async def send_waitlist_confirmation(
-    email: str, username: str, locale: str, film_count: int | None, capped: bool = False
+    email: str,
+    username: str,
+    locale: str,
+    film_count: int | None,
+    capped: bool = False,
+    position: Optional[int] = None,
 ) -> bool:
     """Send the confirmation. Returns True when Resend accepted it."""
     leave = leave_url(username, email, locale)
-    msg = build_confirmation(username, locale, film_count, capped, leave)
+    msg = build_confirmation(username, locale, film_count, capped, leave, position=position)
     # Same person + username never gets the confirmation twice, even on retries.
     return await _send(email, username, msg, "waitlist_confirmation", f"waitlist-{username}-{email}", leave)
 
