@@ -259,7 +259,7 @@ export default function WaitlistSignup() {
                   onChange={(event) => { setDraft(event.target.value); setFailure(null); }}
                   placeholder="semihmutsuz"
                   aria-invalid={failure ? true : undefined}
-                  aria-describedby={failure ? 'join-error join-hint' : 'join-hint'}
+                  aria-describedby={failure ? 'join-error' : undefined}
                   className="mwj-field"
                   style={{ paddingLeft: 48 }}
                 />
@@ -268,7 +268,6 @@ export default function WaitlistSignup() {
               <button type="submit" disabled={busy} className="mwj-button">
                 {busy ? t('join.username.checking') : t('join.username.submit')}
               </button>
-              <p id="join-hint" className="text-[15px] font-medium leading-6">{t('join.username.hint')}</p>
             </form>
           </div>
           <Ticket>
