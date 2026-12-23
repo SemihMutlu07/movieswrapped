@@ -29,6 +29,13 @@ const HEARD_OPTIONS: { value: string; label: JoinKey }[] = [
   { value: 'other', label: 'join.heard.other' },
 ];
 
+// Same accounts as FOLLOW in backend/app/services/mailer.py. `id` is what analytics sees.
+const FOLLOW_LINKS = [
+  { id: 'instagram_berdan', network: 'Instagram', handle: '@berdan4real', href: 'https://www.instagram.com/berdan4real/' },
+  { id: 'instagram_semih', network: 'Instagram', handle: '@semihmutsuz', href: 'https://www.instagram.com/semihmutsuz/' },
+  { id: 'letterboxd_semih', network: 'Letterboxd', handle: '@semihmutsuz', href: 'https://letterboxd.com/semihmutsuz/' },
+] as const;
+
 type Step = 'username' | 'email' | 'done';
 
 /** Lilac paper ticket that leans toward the pointer. */
@@ -432,6 +439,24 @@ export default function WaitlistSignup() {
           >
             {t('join.share.button')}
           </button>
+          <nav aria-labelledby="join-follow" className="w-full">
+            <h3 id="join-follow" className="mwj-label text-center">{t('join.follow.title')}</h3>
+            <ul className="mwj-follow">
+              {FOLLOW_LINKS.map((link) => (
+                <li key={link.id}>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackEvent('follow_clicked', { account: link.id, surface: 'waitlist' })}
+                  >
+                    <span>{link.network}</span>
+                    <strong>{link.handle}</strong>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
           <InviteModal open={inviteOpen} onClose={() => setInviteOpen(false)} />
         </section>
       )}
