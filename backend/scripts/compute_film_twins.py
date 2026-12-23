@@ -592,6 +592,11 @@ def main(argv: Optional[list[str]] = None) -> int:
         return 0
     for name in opt_out:
         result["twins"].setdefault(name, None)
+    # A twin stored before someone's consent was asked for comes off too.
+    for row in rows:
+        stats = row.get("stats") if isinstance(row.get("stats"), dict) else {}
+        if stats.get("film_twin"):
+            result["twins"].setdefault(str(row.get("username") or "").lower(), None)
 
     if args.from_dir:
         print("refusing to write: --from-dir is a local dry-run source", flush=True)
