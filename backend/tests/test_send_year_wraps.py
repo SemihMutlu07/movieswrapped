@@ -212,3 +212,21 @@ def test_send_refuses_while_the_wrap_page_is_closed(monkeypatch, is_open):
     run.assert_not_called()
     with pytest.raises(SystemExit):
         job.main(["--send", "--allow-closed-site"])  # only for a single test address
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("latest", ["failed", "scrape_blocked", "private", "empty"])
+async def test_a_failed_refetch_does_not_cost_someone_their_stored_wrap(monkeypatch, latest):
+    diary = {"ok": True, "entries": [{"title": "Heat"}], "stats": {"entry_count": 1}}
+    first = {"username": "ada", "year": 2026, "detail_status": "ok", "payload": diary, "entry_count": 1}
+    row = job.year_store.fold_wrap_results([first, {"username": "ada", "year": 2026, "detail_status": latest}])
+    assert row["status"] != "ok" and row["payload"] == diary
+    monkeypatch.setattr(job.year_store, "load_wrap_map", AsyncMock(return_value={"ada": row}))
+    send, nowrap = AsyncMock(return_value=True), AsyncMock(return_value=True)
+    with patch.object(supabase_ops, "select", AsyncMock(return_value=ROWS[:1])), \
+            patch.object(supabase_ops, "update", AsyncMock(return_value=True)), \
+            patch.object(mailer, "send_wrap_email", send), \
+            patch.object(mailer, "send_nowrap_email", nowrap):
+        tally = await job.run(send=True, sleep=_no_sleep)
+    assert tally == {"sent": 1}
+    nowrap.assert_not_called()

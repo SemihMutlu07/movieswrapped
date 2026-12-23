@@ -124,7 +124,9 @@ async def supabase_wrap_loader(year: int) -> Optional[tuple[WrapLoader, StatusLo
 
     def load(username: str, wrap_year: int) -> Optional[dict[str, Any]]:
         row = by_name.get(username.lower())
-        if row and year_store.payload_is_good(row.get("payload"), row.get("status")):
+        # Same rule as the /year page: a stored diary counts even when the latest
+        # re-fetch failed. ``status`` describes that attempt, not the kept diary.
+        if row and year_store.servable_payload(row.get("payload")):
             return row["payload"]
         return load_stored_year(username, wrap_year)
 
