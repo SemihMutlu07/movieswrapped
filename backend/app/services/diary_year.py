@@ -734,7 +734,20 @@ def _highlight_signature(rows: list[Any]) -> list[tuple[Any, ...]]:
 
 
 def merge_top_rated_posters(previous: list[Any], fresh: list[Any]) -> list[dict[str, Any]]:
-    """Keep a poster already stored for the same film when a rebuild has none."""
+    """Keep a poster already stored for the same film when a rebuild has none.
+
+    URL and source stay a pair decided by the URL host. A stored Letterboxd
+    poster (a ltrbxd.com URL) beats a fresh TMDB one, and a TMDB URL is never
+    kept or labelled as Letterboxd.
+    """
+    from app.services.letterboxd_posters import truthful_poster_source
+
+    def honest(row: dict[str, Any]) -> tuple[Optional[str], Optional[str]]:
+        url = row.get("poster_url") if isinstance(row.get("poster_url"), str) and row.get("poster_url").strip() else None
+        if not url:
+            return None, None
+        return url, truthful_poster_source(url, row.get("poster_source"))
+
     index: dict[tuple[Any, ...], dict[str, Any]] = {}
     for row in previous:
         if isinstance(row, dict):
@@ -744,11 +757,19 @@ def merge_top_rated_posters(previous: list[Any], fresh: list[Any]) -> list[dict[
         if not isinstance(row, dict):
             continue
         item = dict(row)
+        item_url, item_source = honest(item)
         earlier = index.get((item.get("title"), item.get("watch_date"), item.get("film_url")))
         if earlier:
-            for key in ("poster_url", "poster_source"):
-                if not item.get(key) and earlier.get(key):
-                    item[key] = earlier[key]
+            earlier_url, earlier_source = honest(earlier)
+            if earlier_url and (
+                not item_url or (earlier_source == "letterboxd" and item_source != "letterboxd")
+            ):
+                item_url, item_source = earlier_url, earlier_source
+        if item_url:
+            item["poster_url"] = item_url
+            item["poster_source"] = item_source
+        elif "poster_source" in item:
+            item["poster_source"] = item_source
         merged.append(item)
     return merged
 
@@ -837,6 +858,7 @@ def _attach_posters(stats: dict[str, Any]) -> None:
         poster = _tmdb_poster(str(row.get("title") or ""), row.get("release_year"))
         if poster:
             row["poster_url"] = poster
+            row["poster_source"] = "tmdb"
 
 
 def scrape_diary_year(

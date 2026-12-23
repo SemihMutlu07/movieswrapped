@@ -190,6 +190,33 @@ async def update(table: str, match: dict[str, str], values: dict[str, Any]) -> b
         return False
 
 
+async def update_one(table: str, match: dict[str, str], values: dict[str, Any]) -> bool:
+    """PATCH exactly one row. True only when Supabase returned exactly that one row.
+
+    A repair script must never touch two films with one call, so a filter that
+    matches zero or several rows is reported as a failure, not as success.
+    """
+    if not settings.supabase_enabled:
+        return False
+    try:
+        async with await _client() as client:
+            resp = await client.patch(
+                f"{settings.supabase_url}/rest/v1/{table}",
+                headers={"Prefer": "return=representation"},
+                params=match,
+                json=values,
+            )
+            resp.raise_for_status()
+            rows = resp.json()
+            if isinstance(rows, list) and len(rows) == 1:
+                return True
+            logger.warning("update_one on %s matched %s rows for %s", table, len(rows) if isinstance(rows, list) else rows, match)
+            return False
+    except Exception as exc:
+        logger.warning("Failed to update one row in %s: %s", table, exc)
+        return False
+
+
 # Tables the backend actually writes to via insert/upsert/select above.
 # Migrations (backend/migrations/*.sql) are applied by hand in the Supabase
 # dashboard, so nothing guarantees a given environment has all of them —
