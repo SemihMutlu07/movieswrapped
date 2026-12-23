@@ -67,6 +67,32 @@ describe('fetchYearWrapped', () => {
     expect(urls[1]).toBe('/year-wrapped/2026/ada.json');
   });
 
+  it('retries a busy server and then shows the wrap', async () => {
+    vi.useFakeTimers();
+    let calls = 0;
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async () => {
+      calls += 1;
+      if (calls < 3) return new Response('{}', { status: calls === 1 ? 503 : 429 });
+      return new Response(JSON.stringify({ ok: true, state: 'ready', username: 'ada', stats: { entry_count: 1 }, entries: [{ title: 'Heat' }] }), { status: 200 });
+    });
+    const result = fetchYearWrapped('ada');
+    await vi.runAllTimersAsync();
+    expect(yearWrapState(await result)).toBe('ready');
+    vi.useRealTimers();
+  });
+
+  it('never says "being prepared" when the server did not answer', async () => {
+    vi.useFakeTimers();
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+      if (String(input).includes('/api/')) throw new TypeError('network');
+      return new Response('missing', { status: 404 });
+    });
+    const result = expect(fetchYearWrapped('ada')).rejects.toMatchObject({ code: 'wrap_unavailable' });
+    await vi.runAllTimersAsync();
+    await result;
+    vi.useRealTimers();
+  });
+
   it('returns being_prepared when neither store has a diary', async () => {
     const urls: string[] = [];
     vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
