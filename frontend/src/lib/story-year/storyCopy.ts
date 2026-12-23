@@ -96,6 +96,7 @@ export type StoryCopy = {
   downloaded: string
   exportFailed: string
   themes: string
+  designs: string
   pause: string
   play: string
   dayFilms: string
@@ -188,6 +189,7 @@ export function storyCopy(locale: Locale): StoryCopy {
       downloaded: 'Downloaded',
       exportFailed: 'Couldn’t make the image',
       themes: 'Card theme',
+      designs: 'Card design',
       pause: 'Pause',
       play: 'Play',
       dayFilms: 'films in one day',
@@ -278,6 +280,7 @@ export function storyCopy(locale: Locale): StoryCopy {
     downloaded: 'İndirildi',
     exportFailed: 'Görsel hazırlanamadı',
     themes: 'Kart teması',
+    designs: 'Kart tasarımı',
     pause: 'Duraklat',
     play: 'Oynat',
     dayFilms: 'film tek günde',

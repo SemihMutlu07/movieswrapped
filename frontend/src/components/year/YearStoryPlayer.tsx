@@ -1,7 +1,7 @@
 'use client'
 
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 
 import { StoryLanguageSwitch } from '@/components/LanguageSwitcher'
 import { StoryCard } from '@/components/story-lab/StoryCard'
@@ -13,8 +13,10 @@ import { FILM_TWIN_CARD_ID } from '@/lib/story-year/filmTwin'
 import { isMoment, type MomentId } from '@/lib/story-year/yearMoments'
 import type { WrappedStory } from '@/lib/story-year/fromYearPayload'
 import { SHARE_THEME_IDS, shareTheme, type ShareThemeId } from '@/lib/story-year/shareThemes'
+import { availableDesigns, designDataFromStory, designLabel, SHARE_DESIGN_IDS, type ShareDesignId } from '@/lib/share-designs'
 import { downloadBlob, exportSharePng, shareImageFile } from '@/lib/story-year/exportShareCard'
 
+import { ShareDesignCanvas, type ShareDesignHandle } from './ShareDesignCanvas'
 import { YearMomentCard } from './YearMomentCard'
 import { YearShareCard } from './YearShareCard'
 
@@ -47,6 +49,8 @@ export function YearStoryPlayer({
     const params = new URLSearchParams(window.location.search)
     const theme = params.get('theme')
     const requested = params.get('beat')
+    const wanted = SHARE_DESIGN_IDS.find((id) => id === params.get('design'))
+    if (wanted && designs.includes(wanted)) setDesign(wanted)
     if (theme && (SHARE_THEME_IDS as readonly string[]).includes(theme)) setThemeId(theme as ShareThemeId)
     if (requested && beats.includes(requested as Beat)) setIndex(beats.indexOf(requested as Beat))
     // The address bar chooses the opening beat once.
@@ -58,6 +62,10 @@ export function YearStoryPlayer({
   const [exporting, setExporting] = useState(false)
   const [exportNote, setExportNote] = useState('')
   const exportRef = useRef<HTMLDivElement>(null)
+  const canvasRef = useRef<ShareDesignHandle>(null)
+  const [design, setDesign] = useState<ShareDesignId>('card')
+  const designData = useMemo(() => designDataFromStory(story), [story])
+  const designs = useMemo(() => availableDesigns(designData), [designData])
   const [pick, setPick] = useState<string | null>(null)
   /** How far into the beat we are, so letting go of a hold carries on instead of starting over. */
   const elapsedRef = useRef(0)
@@ -138,12 +146,13 @@ export function YearStoryPlayer({
 
   async function exportCard(kind: 'image' | 'download') {
     const node = exportRef.current?.querySelector('[data-share-card="true"]')
-    if (!(node instanceof HTMLElement) || exporting) return
+    if (exporting) return
     setExporting(true)
     setExportNote('')
     try {
-      const blob = await exportSharePng(node)
-      const filename = `${story.username}-${story.year}-${themeId}.png`
+      if (design === 'card' && !(node instanceof HTMLElement)) throw new Error('Share card is missing')
+      const blob = design !== 'card' && canvasRef.current ? await canvasRef.current.toBlob() : await exportSharePng(node as HTMLElement)
+      const filename = `${story.username}-${story.year}-${design === 'card' ? themeId : `${design}-${themeId}`}.png`
       if (kind === 'image') {
         const result = await shareImageFile(blob, `@${story.username} · ${story.year}`, filename)
         setExportNote(result === 'shared' ? copy.shared : copy.downloaded)
@@ -210,7 +219,9 @@ export function YearStoryPlayer({
             exit={reduce ? { opacity: 0 } : { opacity: 0, x: -28 }}
             transition={{ duration: reduce ? 0.01 : 0.38, ease: [0.22, 1, 0.36, 1] }}
           >
-            {beat === 'share' ? <YearShareCard story={story} theme={theme} /> : beat === FILM_TWIN_CARD_ID && story.filmTwin ? (
+            {beat === 'share' && design !== 'card' ? (
+              <ShareDesignCanvas ref={canvasRef} design={design} data={designData} theme={theme} locale={locale} label={`@${story.username} · ${story.year} · ${designLabel(design, locale)}`} />
+            ) : beat === 'share' ? <YearShareCard story={story} theme={theme} /> : beat === FILM_TWIN_CARD_ID && story.filmTwin ? (
               <FilmTwinCard story={story} twin={story.filmTwin} step={index} steps={beats.length} />
             ) : isMoment(beat) ? (
               <YearMomentCard
@@ -248,6 +259,13 @@ export function YearStoryPlayer({
           <div className="year-share-tools">
             <StoryLanguageSwitch />
           </div>
+          {designs.length > 1 ? (
+            <div className="year-share-designs" role="group" aria-label={copy.designs}>
+              {designs.map((id) => (
+                <button key={id} type="button" aria-pressed={id === design} onClick={() => setDesign(id)}>{designLabel(id, locale)}</button>
+              ))}
+            </div>
+          ) : null}
           <div className="year-share-themes" role="listbox" aria-label={copy.themes}>
             {SHARE_THEME_IDS.map((id) => (
               <button
