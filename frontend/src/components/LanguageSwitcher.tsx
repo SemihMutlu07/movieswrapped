@@ -72,7 +72,8 @@ export default function LanguageSwitcher({
   variant?: 'fixed' | 'inline';
 }) {
   const pathname = usePathname() || '/';
-  const path = pathname.split(/[?#]/, 1)[0].replace(/\/+$/, '');
+  // Static export serves /year.html; Next's client path is /year.
+  const path = pathname.split(/[?#]/, 1)[0].replace(/\/+$/, '').replace(/\.html$/, '');
   const isYear = path === '/year' || path.startsWith('/u/');
   if (variant === 'fixed' && (isStoryPath(pathname) || isResultsPath(pathname) || isYear)) {
     return null;

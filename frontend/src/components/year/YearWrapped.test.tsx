@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -53,12 +56,18 @@ describe('YearWrapped', () => {
       </I18nProvider>,
     );
 
-    expect(screen.getByRole('status')).toHaveTextContent(/reading your 2026 diary/i);
+    expect(screen.queryByText(/reading your 2026 diary/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    expect(screen.getByTestId('year-welcome')).toHaveTextContent(/welcome to your wrapped/i);
     const story = await screen.findByTestId('year-story');
     expect(story).toHaveAttribute('data-status', 'tiny');
     expect(story).toHaveAttribute('data-player', 'true');
-    expect(story).toHaveTextContent('@semihmutsuz');
-    expect(story).toHaveTextContent('3');
+    expect(story).toHaveAttribute('data-beat', '01-intro');
+    expect(story).toHaveTextContent(/welcome to your wrapped/i);
+    expect(story).toHaveTextContent('semihmutsuz');
+    expect(story).toHaveTextContent('2026');
+    expect(story).toHaveTextContent(/3 logs/i);
+    expect(story).toHaveTextContent(/3 films/i);
     expect(fetchYearWrapped.mock.calls[0][0]).toBe('semihmutsuz');
     expect(fetchYearWrapped.mock.calls[0][1].aborted).toBe(false);
     expect(analyticsMocks.trackEvent).toHaveBeenCalledWith('year_viewed', {
@@ -168,7 +177,7 @@ describe('YearWrapped', () => {
     expect(screen.getByText(/abc123-CMH/)).toBeInTheDocument();
     expect(screen.getByText(/Just a moment/)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /upload a zip instead/i })).toHaveAttribute('href', '/upload');
-    await waitFor(() => expect(screen.queryByRole('status')).not.toBeInTheDocument());
+    expect(screen.queryByText(/reading your 2026 diary/i)).not.toBeInTheDocument();
   });
 
   it('shows a partial RSS note and the ZIP fallback', async () => {
@@ -357,6 +366,69 @@ describe('YearWrapped', () => {
     expect(screen.getByTestId('year-story')).toHaveAttribute('data-beat', 'share');
     expect(fetchYearWrapped).toHaveBeenCalledTimes(1);
     expect(screen.getByRole('button', { name: 'Hikâyeyi paylaş' })).toBeInTheDocument();
+  });
+
+  it('opens on a welcome summary and continues the story without a loading card', async () => {
+    let resolveFetch: ((value: unknown) => void) | undefined;
+    fetchYearWrapped.mockReturnValue(new Promise((resolve) => {
+      resolveFetch = resolve;
+    }));
+    render(
+      <I18nProvider locale="en">
+        <YearWrapped initialUsername="semihmutsuz" />
+      </I18nProvider>,
+    );
+    expect(screen.queryByText(/reading your 2026 diary/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/public diary pages/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    expect(screen.getByRole('main')).toHaveAttribute('data-year-state', 'idle');
+    expect(screen.getByTestId('year-welcome')).toHaveTextContent(/welcome to your wrapped/i);
+    expect(screen.getByTestId('year-welcome')).toHaveTextContent('semihmutsuz');
+    expect(screen.getByTestId('year-welcome')).toHaveTextContent('2026');
+    expect(screen.queryByTestId('year-story')).not.toBeInTheDocument();
+
+    resolveFetch?.({
+      ok: true,
+      username: 'semihmutsuz',
+      year: 2026,
+      source: 'diary_html',
+      stored: true,
+      stats: {
+        entry_count: 3,
+        rewatch_count: 1,
+        rewatch_known: true,
+        average_rating: 4.5,
+        busiest_month: '2026-03',
+        top_rated: [{ title: 'Heat', rating: 5, watch_date: '2026-03-02', film_url: 'https://letterboxd.com/film/heat/', poster_url: 'https://a.ltrbxd.com/resized/film-poster/heat.jpg' }],
+      },
+      entries: [
+        { title: 'Heat', release_year: 1995, watch_date: '2026-03-02', rating: 5, rewatch: false, slug: 'heat', film_url: 'https://letterboxd.com/film/heat/', poster_url: 'https://a.ltrbxd.com/resized/film-poster/heat.jpg' },
+        { title: 'Ali: Fear Eats the Soul', release_year: 1974, watch_date: '2026-03-04', rating: 4, rewatch: true, slug: 'ali-fear-eats-the-soul', film_url: 'https://letterboxd.com/film/ali-fear-eats-the-soul/', poster_url: 'https://a.ltrbxd.com/resized/film-poster/ali.jpg' },
+        { title: 'Columbus', release_year: 2017, watch_date: '2026-01-02', rating: 4.5, rewatch: false, slug: 'columbus-2017', film_url: 'https://letterboxd.com/film/columbus-2017/', tmdb_poster: '/columbus.jpg' },
+      ],
+    });
+
+    const story = await screen.findByTestId('year-story');
+    expect(screen.queryByTestId('year-welcome')).not.toBeInTheDocument();
+    expect(story).toHaveAttribute('data-beat', '01-intro');
+    expect(story).toHaveTextContent(/welcome to your wrapped/i);
+    expect(story).toHaveTextContent('semihmutsuz');
+    expect(story).toHaveTextContent('2026');
+    expect(story).toHaveTextContent(/3 logs · 3 films · 4.5 average/i);
+    expect(screen.queryByText(/reading your 2026 diary/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/counted and lined up/i)).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Next story' }));
+    expect(screen.getByTestId('year-story')).not.toHaveAttribute('data-beat', '01-intro');
+    expect(screen.getByTestId('year-story')).toHaveTextContent(/different films|logs/i);
+  });
+
+  it('keeps the welcome shell visible while English is applied over the static HTML', () => {
+    const css = readFileSync(resolve(__dirname, '../../app/globals.css'), 'utf8');
+    expect(css).toMatch(/html\[data-mw-locale-pending\] body \{\s*visibility: hidden;/);
+    expect(css).toMatch(/html\[data-mw-locale-pending\] \[data-testid="year-welcome"\]/);
+    expect(css).toMatch(/html\[data-mw-locale-pending\] \[data-testid="year-story"\]/);
+    expect(css).toMatch(/\[data-testid="year-story"\] \{\s*visibility: visible;/);
   });
 
   it('records an in-page year lookup without the username', () => {
