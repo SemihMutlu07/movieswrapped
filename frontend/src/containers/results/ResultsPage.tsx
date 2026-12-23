@@ -59,7 +59,7 @@ const ResultsContentLazy = dynamic(
 // Note: StatsData is imported from @/containers/results/sections/types
 
 export default function ResultsPage() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const isPhone = usePhoneLayout();
   const {
     stats,
@@ -102,8 +102,8 @@ export default function ResultsPage() {
   );
 
   const { actualRangeDays, dateRangeText } = useMemo(
-    () => buildAnalysisRange(activeStats),
-    [activeStats],
+    () => buildAnalysisRange(activeStats, locale),
+    [activeStats, locale],
   );
 
   const runtimeHours = useMemo(() => getRuntimeHours(activeStats), [activeStats]);

@@ -11,6 +11,7 @@
  * Gating: if top_actors is empty, hide the entire section.
  */
 
+import { useResultsCopy } from '@/containers/results/resultsCopy';
 import React, { useEffect, useMemo, useState, useCallback } from 'react';
 import type { StatsData, PersonFilm } from './types';
 import type { GateResult, SectionToggle } from './section-utils';
@@ -56,6 +57,7 @@ export default function CastGrid({ stats }: { stats: StatsData; onActorClick?: (
 }
 
 function CastGridInner({ stats }: { stats: StatsData }) {
+  const c = useResultsCopy();
   const [mode, setMode] = useState<SectionToggle>('most_watched');
   const [selected, setSelected] = useState<ActorCard | null>(null);
   const compact = useCompactLayout();
@@ -97,12 +99,12 @@ function CastGridInner({ stats }: { stats: StatsData }) {
 
   return (
     <SectionShell
-      title="Cast"
+      title={c.cast}
       mode={mode}
       onToggle={handleToggle}
       ratedTabDisabled={!hasRatings}
-      ratedTabHint={!hasRatings ? 'Ratings data not available in this export' : undefined}
-  ratedTabTooltip="Your average rating across films you&apos;ve rated for each actor (minimum 3 rated films)"
+      ratedTabHint={!hasRatings ? c.noRatings : undefined}
+  ratedTabTooltip={c.actorHint}
     >
       <div className={SECTION_GRID_CLASS.people}>
         {shown.map((a) => (
@@ -113,13 +115,13 @@ function CastGridInner({ stats }: { stats: StatsData }) {
             liteMotion={compact}
             primaryStat={
               mode === 'highest_rated' && a.avg_rating != null
-                ? `★ ${a.avg_rating.toFixed(1)} avg`
-                : `${a.count} film${a.count !== 1 ? 's' : ''}`
+                ? c.avg(a.avg_rating.toFixed(1))
+                : c.films(a.count)
             }
             secondaryStat={
               mode === 'highest_rated' && a.avg_rating != null
-                ? `${a.count} film${a.count !== 1 ? 's' : ''}`
-                : a.avg_rating != null ? `★ ${a.avg_rating.toFixed(1)} avg` : undefined
+                ? c.films(a.count)
+                : a.avg_rating != null ? c.avg(a.avg_rating.toFixed(1)) : undefined
             }
             onShowFilms={
               a.films && a.films.length > 0

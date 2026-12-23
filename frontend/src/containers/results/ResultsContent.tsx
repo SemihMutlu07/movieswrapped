@@ -1,5 +1,6 @@
 "use client";
 
+import { genreName, useResultsCopy } from '@/containers/results/resultsCopy';
 import React, { useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
@@ -92,7 +93,8 @@ export function ResultsContent({
   setHasTriggeredFeedback,
   feedbackRef,
 }: ResultsContentProps) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const c = useResultsCopy();
   const { theme, config } = useTheme();
 
   const [modalOpen, setModalOpen] = useState(false);
@@ -103,7 +105,7 @@ export function ResultsContent({
   const handleFilmsClick = () => {
     if (!stats?.all_films) return;
     setModalGenre(undefined);
-    setModalTitle("All Watched Films");
+    setModalTitle(c.allWatched);
     setModalFilms(selectAllFilms(stats.all_films));
     setModalOpen(true);
   };
@@ -111,7 +113,7 @@ export function ResultsContent({
   const handlePersonClick = (name: string, isDirector: boolean) => {
     if (!stats?.all_films) return;
     setModalGenre(undefined);
-    setModalTitle(isDirector ? `Films by ${name}` : `Films starring ${name}`);
+    setModalTitle(isDirector ? c.filmsBy(name) : c.filmsStarring(name));
     const filteredFilms = selectPersonFilms(stats.all_films, name, isDirector);
     setModalFilms(filteredFilms);
     setModalOpen(true);
@@ -120,7 +122,7 @@ export function ResultsContent({
   const handleAvgRatingClick = () => {
     if (!stats?.all_films) return;
     setModalGenre(undefined);
-    setModalTitle("Your Rated Films");
+    setModalTitle(c.ratedFilms);
     setModalFilms(selectRatedFilms(stats.all_films));
     setModalOpen(true);
   };
@@ -129,7 +131,7 @@ export function ResultsContent({
     const genre = stats?.top_genres?.[0]?.name;
     if (!genre || !stats?.all_films) return;
     setModalGenre(genre);
-    setModalTitle(`${genre} Films`);
+    setModalTitle(c.genreFilms(genreName(locale, genre)));
     setModalFilms(selectGenreFilms(stats.all_films, genre));
     setModalOpen(true);
   };
@@ -139,7 +141,7 @@ export function ResultsContent({
       stats?.top_directors?.[0]?.name || stats?.most_watched_director?.name;
     if (!director || !stats?.all_films) return;
     setModalGenre(undefined);
-    setModalTitle(`Films by ${director}`);
+    setModalTitle(c.filmsBy(director));
     setModalFilms(selectDirectorFilms(stats.all_films, director));
     setModalOpen(true);
   };
@@ -151,7 +153,7 @@ export function ResultsContent({
     if (isNaN(startYear)) return;
     const endYear = startYear + 9;
     setModalGenre(undefined);
-    setModalTitle(`Films from the ${decade}`);
+    setModalTitle(c.decadeFilms(decade));
     setModalFilms(
       stats.all_films
         .filter((f) => {
@@ -194,7 +196,7 @@ export function ResultsContent({
                         : "#e8e0d8",
               }}
             >
-              Your{" "}
+              {c.yourWrapped[0]}
               <span
                 className="bg-clip-text text-transparent"
                 style={{
@@ -202,8 +204,8 @@ export function ResultsContent({
                 }}
               >
                 Letterboxd
-              </span>{" "}
-              Wrapped
+              </span>
+              {c.yourWrapped[1]}
             </h1>
             <p
               className="text-xl mb-2"
@@ -218,7 +220,7 @@ export function ResultsContent({
                         : "#8a8a8a",
               }}
             >
-              A comprehensive analysis of your cinematic journey.
+              {c.tagline}
             </p>
             <p
               className="text-center text-lg"
@@ -244,13 +246,13 @@ export function ResultsContent({
               totalFilms={stats.total_films}
               avgRating={stats.average_rating}
               hoursWatched={runtimeHours}
-              topGenre={stats.top_genres?.[0]?.name || "Unknown"}
+              topGenre={stats.top_genres?.[0]?.name || c.unknown}
               timePct={timePct}
               favoriteDirector={
-                stats.top_directors?.[0] || { name: "Unknown", count: 0 }
+                stats.top_directors?.[0] || { name: c.unknown, count: 0 }
               }
               favoriteDecade={
-                stats.favorite_decade || { name: "Unknown", count: 0 }
+                stats.favorite_decade || { name: c.unknown, count: 0 }
               }
               onClickFilms={handleFilmsClick}
               onClickAvgRating={handleAvgRatingClick}
@@ -428,13 +430,13 @@ export function ResultsContent({
 
           <div className="mt-12 pt-8 border-t border-white/[0.06] text-center">
             <p className="text-xs text-slate-400">
-              Questions or feedback?{" "}
+              {c.questions}{" "}
               <button
                 type="button"
                 onClick={() => feedbackRef.current?.open()}
                 className="underline underline-offset-2 hover:text-slate-200 transition-colors"
               >
-                Get in touch
+                {c.contact}
               </button>
             </p>
           </div>

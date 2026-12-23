@@ -1,5 +1,6 @@
 'use client';
 
+import { useResultsCopy } from '@/containers/results/resultsCopy';
 import React from 'react';
 import { motion } from 'framer-motion';
 import IsolatedModal from '@/components/IsolatedModal';
@@ -24,6 +25,7 @@ interface FilmModalProps {
 
 export default function FilmModal({ open, onClose, film }: FilmModalProps) {
   const { t } = useI18n();
+  const c = useResultsCopy();
   const diff = ((film.rating ?? 0) - (film.communityRating ?? 0)).toFixed(1);
   const diffSign = parseFloat(diff) > 0 ? '+' : '';
 
@@ -38,17 +40,17 @@ export default function FilmModal({ open, onClose, film }: FilmModalProps) {
         <div className="space-y-2">
           <h2 className="text-xl font-bold text-white leading-tight">{film.title}</h2>
           <p className="text-sm text-slate-400">
-            {film.year || '—'} · {film.director || 'Unknown director'}
+            {film.year || '—'} · {film.director || c.unknownDirector}
           </p>
         </div>
 
         <div className="grid grid-cols-3 gap-3">
           <div className="bg-slate-800/40 rounded-lg p-3">
-            <p className="text-xs text-slate-500 uppercase tracking-widest mb-1">Runtime</p>
-            <p className="text-sm font-semibold text-white">{film.runtime ? `${film.runtime} min` : '—'}</p>
+            <p className="text-xs text-slate-500 uppercase tracking-widest mb-1">{c.runtime}</p>
+            <p className="text-sm font-semibold text-white">{film.runtime ? c.minutes(film.runtime) : '—'}</p>
           </div>
           <div className="bg-slate-800/40 rounded-lg p-3">
-            <p className="text-xs text-slate-500 uppercase tracking-widest mb-1">Language</p>
+            <p className="text-xs text-slate-500 uppercase tracking-widest mb-1">{c.language}</p>
             <p className="text-sm font-semibold text-white">{film.language || '—'}</p>
           </div>
           <div className="bg-slate-800/40 rounded-lg p-3">
@@ -65,7 +67,7 @@ export default function FilmModal({ open, onClose, film }: FilmModalProps) {
             </div>
             <div className="h-12 w-px bg-white/10" />
             <div className="flex-1 text-right">
-              <p className="text-xs text-slate-500 uppercase tracking-widest mb-2">vs your avg</p>
+              <p className="text-xs text-slate-500 uppercase tracking-widest mb-2">{c.vsCommunity}</p>
               <p className={`text-2xl font-bold ${parseFloat(diff) > 0 ? 'text-green-400' : 'text-red-400'}`}>
                 {diffSign}{diff}
               </p>
@@ -94,14 +96,14 @@ export default function FilmModal({ open, onClose, film }: FilmModalProps) {
             whileTap={{ scale: 0.98 }}
             transition={{ type: 'spring', stiffness: 300, damping: 30 }}
           >
-            Open on Letterboxd
+            {c.openLetterboxd}
           </motion.a>
         ) : null}
         <button
           onClick={onClose}
           className="w-full mt-2 px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold transition-colors"
         >
-          Close
+          {c.close}
         </button>
       </div>
     </IsolatedModal>

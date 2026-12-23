@@ -1,5 +1,6 @@
 'use client';
 
+import { useResultsCopy } from '@/containers/results/resultsCopy';
 import React from 'react';
 import Section from '@/components/results/Section';
 import { getSinefilPercentile } from '@/lib/supabase/analysis_runs';
@@ -118,17 +119,12 @@ export default function CinemaScale({
   favoriteDecade?: string;
 }) {
   const { t } = useI18n();
+  const c = useResultsCopy();
 
   // Score interpretation
   const getScoreMessage = (score: number) => {
-    if (score >= 90) return "Top 5% of film enthusiasts";
-    if (score >= 80) return "Top 10% of cinema lovers";
-    if (score >= 70) return "Top 20% of movie watchers";
-    if (score >= 60) return "Above average film taste";
-    if (score >= 50) return "Balanced film preferences";
-    if (score >= 40) return "Popular taste with variety";
-    if (score >= 30) return "Mainstream preferences";
-    return "Blockbuster focused";
+    // Under 30, then one step per ten points. The percentile below is the measured one.
+    return c.scaleMessages[Math.min(7, Math.max(0, Math.floor(score / 10) - 2))];
   };
 
   const [percentile, setPercentile] = React.useState<number | null>(null);
@@ -162,34 +158,13 @@ export default function CinemaScale({
   }, [score]);
 
   const axes: { key: keyof Breakdown; label: string; max: number; color: string }[] = [
-    { key: 'geography',  label: 'Geographic',  max: 25, color: 'bg-emerald-500' },
-    { key: 'temporal',   label: 'Historical',   max: 20, color: 'bg-purple-500' },
-    { key: 'languages',  label: 'Languages',    max: 15, color: 'bg-cyan-500' },
-    { key: 'volume',     label: 'Volume',       max: 15, color: 'bg-orange-500' },
-    { key: 'genres',     label: 'Genres',       max: 15, color: 'bg-pink-500' },
-    { key: 'directors',  label: 'Directors',    max: 10, color: 'bg-yellow-500' },
+    { key: 'geography',  label: c.axes.geography, max: 25, color: 'bg-emerald-500' },
+    { key: 'temporal',   label: c.axes.temporal, max: 20, color: 'bg-purple-500' },
+    { key: 'languages',  label: c.axes.languages, max: 15, color: 'bg-cyan-500' },
+    { key: 'volume',     label: c.axes.volume, max: 15, color: 'bg-orange-500' },
+    { key: 'genres',     label: c.axes.genres, max: 15, color: 'bg-pink-500' },
+    { key: 'directors',  label: c.axes.directors, max: 10, color: 'bg-yellow-500' },
   ];
-
-  const axisInfo: Record<keyof Breakdown, { info: string }> = {
-    geography: {
-      info: 'Measures how evenly your watched films are spread across different countries of origin. A heavy concentration in one country (over 80% of your films) caps this score.',
-    },
-    temporal: {
-      info: 'Rewards a spread across different decades plus how far back your median release year sits from today. Watching mostly recent releases limits this score.',
-    },
-    languages: {
-      info: 'Measures diversity of the original languages of your watched films. If one language makes up more than 85% of your films, the score is penalized.',
-    },
-    volume: {
-      info: 'A log-scaled score based on your total number of logged films — each additional film matters less as your count grows, so it rewards consistent logging over time.',
-    },
-    genres: {
-      info: 'Measures how evenly distributed your films are across different genres, with no single-genre penalty beyond the natural entropy calculation.',
-    },
-    directors: {
-      info: 'Based on how concentrated your viewing is among your top 3 most-watched directors — the more your films are spread across many directors rather than a few favorites, the higher this scores.',
-    },
-  };
 
   const alreadyWatched = (needle: string, haystack?: string[]) =>
     (haystack ?? []).some((h) => typeof h === 'string' && h.toLowerCase().trim() === needle.toLowerCase().trim());
@@ -257,7 +232,7 @@ export default function CinemaScale({
   }, [selectedAxis]);
 
   return (
-    <Section title="Your Cinema Scale" subtitle="How adventurous is your film taste?">
+    <Section title={c.scaleTitle} subtitle={c.scaleSubtitle}>
       <div
         onClick={reveal}
         className={`bg-slate-800/60 border border-slate-700/60 rounded-2xl p-6 md:p-8 space-y-6 transition-all duration-200 ${
@@ -285,7 +260,7 @@ export default function CinemaScale({
               revealed && percentile !== null ? 'opacity-100' : 'opacity-0'
             }`}
           >
-            {percentile !== null && `More adventurous than ${percentile}% of viewers`}
+            {percentile !== null && c.percentile(percentile)}
           </div>
           {!revealed && (
             <div className="text-xs text-slate-500 mt-3 animate-pulse">{t('results.cinemaScale.reveal')}</div>
@@ -303,8 +278,8 @@ export default function CinemaScale({
           {/* Score markers */}
           <div className="flex justify-between text-xs text-slate-500 mt-2">
             <span>{t('results.cinemaScale.mainstream')}</span>
-            <span>Balanced</span>
-            <span>Arthouse</span>
+            <span>{c.balanced}</span>
+            <span>{c.arthouse}</span>
           </div>
         </div>
 
@@ -314,14 +289,14 @@ export default function CinemaScale({
             className={`text-center transition-opacity duration-500 delay-200 ${revealed ? 'opacity-100' : 'opacity-0'}`}
           >
             <p className="text-slate-300 text-base leading-relaxed">
-              {description}
+              {c.scaleDescription(description)}
             </p>
           </div>
         )}
 
         {/* Real Score Breakdown */}
         {breakdown ? (
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 text-sm">
+          <div className="grid grid-cols-1 min-[440px]:grid-cols-2 md:grid-cols-3 gap-3 text-sm">
             {axes.map(({ key, label, max, color }, index) => {
               const val = breakdown[key] ?? 0;
               const pct = max > 0 ? Math.round((val / max) * 100) : 0;
@@ -334,7 +309,7 @@ export default function CinemaScale({
                     revealed ? 'cursor-pointer hover:bg-slate-700/50' : ''
                   }`}
                 >
-                  <div className="flex justify-between items-baseline">
+                  <div className="flex justify-between items-baseline gap-3">
                     <span className="text-slate-400">{label}</span>
                     <span
                       className={`font-semibold tabular-nums transition-opacity duration-300 ${revealed ? 'opacity-100' : 'opacity-0'}`}
@@ -366,7 +341,7 @@ export default function CinemaScale({
 
         {/* Competitive Element */}
         <div className="text-center text-sm text-slate-400 border-t border-slate-700 pt-4">
-          Challenge your friends to beat your Cinema Scale score!
+          {c.challenge}
         </div>
       </div>
 
@@ -385,20 +360,20 @@ export default function CinemaScale({
                   {axes.find((a) => a.key === selectedAxis)?.label}
                 </h3>
                 <p className="text-sm text-slate-400">
-                  Your score: {breakdown[selectedAxis]}/{axes.find((a) => a.key === selectedAxis)?.max}
+                  {c.yourScore(breakdown[selectedAxis], axes.find((a) => a.key === selectedAxis)?.max)}
                 </p>
               </div>
               <button
                 onClick={() => setSelectedAxis(null)}
                 className="text-slate-400 hover:text-slate-200 text-xl leading-none"
-                aria-label="Close"
+                aria-label={c.close}
               >
                 &times;
               </button>
             </div>
             <div>
               <div className="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-1">{t('results.cinemaScale.howScored')}</div>
-              <p className="text-sm text-slate-300 leading-relaxed">{axisInfo[selectedAxis].info}</p>
+              <p className="text-sm text-slate-300 leading-relaxed">{c.axisInfo[selectedAxis]}</p>
             </div>
             <div>
               <div className="text-xs font-semibold text-blue-400 uppercase tracking-wide mb-2">{t('results.cinemaScale.improve')}</div>
@@ -415,7 +390,7 @@ export default function CinemaScale({
                           // eslint-disable-next-line @next/next/no-img-element
                           <img
                             src={poster}
-                            alt={`${movie.title} poster`}
+                            alt={c.poster(movie.title)}
                             className="w-full h-full object-cover"
                           />
                         ) : (

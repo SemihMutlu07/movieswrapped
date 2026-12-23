@@ -130,7 +130,7 @@ describe('ResultsPage stored-result contracts', () => {
     storeStats();
     render(<I18nProvider locale="en"><ResultsPage /></I18nProvider>);
 
-    expect(await screen.findByText('Analysed from Jan 1, 2024 to Jan 5, 2024')).toBeInTheDocument();
+    expect(await screen.findByText('Jan 1, 2024 to Jan 5, 2024')).toBeInTheDocument();
     expect(screen.getByTestId('hero-values')).toHaveTextContent('5|4%');
 
     await userEvent.click(screen.getAllByRole('button', { name: /share your wrapped/i })[0]);
@@ -150,7 +150,7 @@ describe('ResultsPage stored-result contracts', () => {
     storeStats();
     render(<I18nProvider locale="en"><ResultsPage /></I18nProvider>);
 
-    expect(await screen.findByText('Analysed from Jan 1, 2024 to Jan 5, 2024')).toBeInTheDocument();
+    expect(await screen.findByText('Jan 1, 2024 to Jan 5, 2024')).toBeInTheDocument();
     expect(screen.getByTestId('hero-values')).toHaveTextContent('5|4%');
   });
 
@@ -177,11 +177,11 @@ describe('ResultsPage stored-result contracts', () => {
     await screen.findByTestId('hero-values');
 
     await userEvent.click(screen.getByRole('button', { name: 'Open all films' }));
-    await waitFor(() => expect(screen.getByRole('heading', { name: 'All Watched Films' })).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'All watched films' })).toBeInTheDocument());
     expect(screen.getAllByRole('listitem').map((item) => item.textContent)).toEqual(['Alpha', 'Zulu', 'Unrated']);
 
     await userEvent.click(screen.getByRole('button', { name: 'Open genre films' }));
-    expect(screen.getByRole('heading', { name: 'Drama Films' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Drama films' })).toBeInTheDocument();
     expect(screen.getByTestId('modal-genre')).toHaveTextContent('Drama');
     expect(screen.getAllByRole('listitem').map((item) => item.textContent)).toEqual(['Alpha', 'Zulu']);
   });
