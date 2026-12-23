@@ -18,6 +18,7 @@ import re
 import time
 from pathlib import Path
 from typing import Any, Callable, Optional
+from urllib.parse import urlparse
 
 from app.services.diary_year import BASE_URL, FetchedPage, _default_fetch
 
@@ -44,6 +45,45 @@ Fetch = Callable[[str, int], FetchedPage]
 
 class LetterboxdBlocked(Exception):
     """Letterboxd kept answering with a challenge: stop instead of hammering it."""
+
+
+LETTERBOXD_POSTER_DOMAIN = "ltrbxd.com"
+TMDB_POSTER_HOST = "image.tmdb.org"
+
+
+def poster_source_for_url(url: Any) -> Optional[str]:
+    """The source a poster URL carries by its host alone.
+
+    Only a ltrbxd.com host is a Letterboxd poster. A TMDB image host is TMDB.
+    Any other host is neither, so no label from a row can make it Letterboxd.
+    """
+    text = url.strip() if isinstance(url, str) else ""
+    if not text:
+        return None
+    host = (urlparse(text).hostname or "").lower()
+    if host == LETTERBOXD_POSTER_DOMAIN or host.endswith("." + LETTERBOXD_POSTER_DOMAIN):
+        return "letterboxd"
+    if host == TMDB_POSTER_HOST:
+        return "tmdb"
+    return None
+
+
+def is_letterboxd_poster_url(url: Any) -> bool:
+    return poster_source_for_url(url) == "letterboxd"
+
+
+def truthful_poster_source(url: Any, declared: Any = None) -> Optional[str]:
+    """The source to store beside this poster URL.
+
+    A host decides the source. A declared ``letterboxd`` label on a non-ltrbxd
+    URL is wrong and is replaced by the host's own source (or None).
+    """
+    by_host = poster_source_for_url(url)
+    if by_host:
+        return by_host
+    if declared == "tmdb":
+        return "tmdb"
+    return None
 
 
 def film_slug(film_url: Any) -> Optional[str]:
@@ -106,7 +146,11 @@ class PosterResolver:
             try:
                 loaded = json.loads(cache_path.read_text(encoding="utf-8"))
                 if isinstance(loaded, dict):
-                    self.cache = {k: v for k, v in loaded.items() if isinstance(v, str) and v}
+                    # A cache entry is a Letterboxd poster or nothing: never replay a foreign URL.
+                    self.cache = {
+                        k: v for k, v in loaded.items()
+                        if isinstance(v, str) and is_letterboxd_poster_url(v)
+                    }
             except (OSError, ValueError):
                 self.cache = {}
 
@@ -152,6 +196,8 @@ class PosterResolver:
                 self.stats["not_found"] += 1
                 return None
             poster = poster_url_from_film_html(page.text, slug)
+            if poster and not is_letterboxd_poster_url(poster):
+                poster = None
             if poster:
                 self.cache[slug] = poster
                 if len(self.cache) % 25 == 0:

@@ -147,9 +147,9 @@ def test_repair_nulls_unrated_and_does_not_guess_ambiguous_stars():
             "rated_count": 3,
             "average_rating": 1.67,
             "top_rated": [
-                {"title": "Blank", "rating": 0.0, "watch_date": "2026-01-01", "film_url": "https://letterboxd.com/film/blank/", "poster_url": "https://posters/blank.jpg"},
-                {"title": "Heat", "rating": 4.0, "watch_date": "2026-02-02", "film_url": "https://letterboxd.com/film/heat/", "poster_url": "https://posters/heat.jpg", "poster_source": "letterboxd"},
-                {"title": "A Bug's Life", "rating": 5.0, "watch_date": "2026-09-26", "film_url": "https://letterboxd.com/film/a-bugs-life/", "poster_url": "https://posters/bug.jpg", "poster_source": "letterboxd"},
+                {"title": "Blank", "rating": 0.0, "watch_date": "2026-01-01", "film_url": "https://letterboxd.com/film/blank/", "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/blank-0-230-0-345-crop.jpg"},
+                {"title": "Heat", "rating": 4.0, "watch_date": "2026-02-02", "film_url": "https://letterboxd.com/film/heat/", "poster_url": "https://a.ltrbxd.com/resized/film-poster/2/heat-0-230-0-345-crop.jpg", "poster_source": "letterboxd"},
+                {"title": "A Bug's Life", "rating": 5.0, "watch_date": "2026-09-26", "film_url": "https://letterboxd.com/film/a-bugs-life/", "poster_url": "https://a.ltrbxd.com/resized/film-poster/3/bug-0-230-0-345-crop.jpg", "poster_source": "letterboxd"},
             ],
         },
         "entries": [
@@ -167,7 +167,7 @@ def test_repair_nulls_unrated_and_does_not_guess_ambiguous_stars():
     titles = [row["title"] for row in repaired["stats"]["top_rated"]]
     assert titles == ["A Bug's Life", "Heat"]
     bug = repaired["stats"]["top_rated"][0]
-    assert bug["poster_url"] == "https://posters/bug.jpg"
+    assert bug["poster_url"] == "https://a.ltrbxd.com/resized/film-poster/3/bug-0-230-0-345-crop.jpg"
     assert bug["poster_source"] == "letterboxd"
     again = repair_stored_diary(json.loads(json.dumps(repaired)))
     assert again["stats"]["average_rating"] == 4.5

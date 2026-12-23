@@ -42,24 +42,27 @@ def _now() -> str:
 
 
 def _guess_source(url: str) -> Optional[str]:
-    host = url.lower()
-    if "ltrbxd.com" in host or "letterboxd.com" in host:
-        return "letterboxd"
-    if "image.tmdb.org" in host or "themoviedb.org" in host:
-        return "tmdb"
-    return None
+    from app.services.letterboxd_posters import poster_source_for_url
+
+    return poster_source_for_url(url)
 
 
 def _poster_from(row: dict[str, Any]) -> Optional[tuple[str, str]]:
+    """The row's poster with the source its URL host allows, or None.
+
+    A stored ``poster_source`` is not trusted over the URL: a TMDB URL that was
+    labelled ``letterboxd`` by an older merge comes back as ``tmdb``.
+    """
+    from app.services.letterboxd_posters import truthful_poster_source
+
     url = row.get("poster_url")
     if not isinstance(url, str) or not url.strip():
         return None
-    source = row.get("poster_source")
-    if source not in ("letterboxd", "tmdb"):
-        source = _guess_source(url)
+    url = url.strip()
+    source = truthful_poster_source(url, row.get("poster_source"))
     if source not in ("letterboxd", "tmdb"):
         return None
-    return url.strip(), source
+    return url, source
 
 
 def collect_films(payload: dict[str, Any]) -> dict[str, dict[str, Any]]:

@@ -91,7 +91,14 @@ from app.services.follower_refresh import (
     chrome131_fetch,
     read_followers,
 )
-from app.services.letterboxd_posters import FILM_DELAY_SECONDS, LetterboxdBlocked, PosterResolver, film_slug
+from app.services.letterboxd_posters import (
+    FILM_DELAY_SECONDS,
+    LetterboxdBlocked,
+    PosterResolver,
+    film_slug,
+    is_letterboxd_poster_url,
+    truthful_poster_source,
+)
 
 logger = logging.getLogger("letterboxd_wrapped.batch_year")
 
@@ -858,7 +865,7 @@ def enrich_films(
                         counts["poster_cache_hits"] += 1
                     elif int(resolver.stats.get("fetched") or 0) > fetched_before:
                         counts["poster_fetches"] += 1
-                    poster = found if isinstance(found, str) and found else None
+                    poster = found if isinstance(found, str) and is_letterboxd_poster_url(found) else None
                     source = "letterboxd" if poster else None
             if not force and existing.get("tmdb_fetched"):
                 tmdb: dict[str, Any] = existing
@@ -874,7 +881,7 @@ def enrich_films(
             merged["updated_at"] = _now()
             if checked:
                 merged["poster_checked"] = True
-                if poster and source == "letterboxd":
+                if poster and source == "letterboxd" and is_letterboxd_poster_url(poster):
                     merged["poster_url"] = poster
                     merged["poster_source"] = "letterboxd"
                 elif poster and source == "tmdb":
@@ -901,6 +908,9 @@ def enrich_films(
                         merged["poster_checked"] = True
             elif not existing.get("tmdb_fetched"):
                 merged["tmdb_fetched"] = False
+            if merged.get("poster_url"):
+                # The host decides the source, so a stored TMDB URL is never carried as Letterboxd.
+                merged["poster_source"] = truthful_poster_source(merged["poster_url"], merged.get("poster_source"))
             meta[slug] = merged
             dirty += 1
             if dirty % 25 == 0:
@@ -912,7 +922,7 @@ def enrich_films(
 
 
 def _film_row(meta: dict[str, Any]) -> dict[str, Any]:
-    source = meta.get("poster_source")
+    source = truthful_poster_source(meta.get("poster_url"), meta.get("poster_source"))
     if source not in ("letterboxd", "tmdb"):
         source = None
     year = meta.get("year")

@@ -174,23 +174,35 @@ def _poster_url(value: Any) -> Optional[str]:
     return None
 
 
+def _honest_pair(url: Optional[str], declared: Any) -> tuple[Optional[str], Optional[str]]:
+    """A URL with the source its host allows. Never a Letterboxd label on a non-ltrbxd URL."""
+    from app.services.letterboxd_posters import poster_source_for_url, truthful_poster_source
+
+    if url is None:
+        return None, None
+    source = truthful_poster_source(url, declared)
+    if source == "letterboxd" and poster_source_for_url(url) != "letterboxd":
+        return url, None
+    return url, source
+
+
 def assigned_poster(row: dict[str, Any], film: Optional[dict[str, Any]]) -> tuple[Optional[str], Optional[str]]:
-    """Letterboxd poster first, then a poster already on the row, then TMDB."""
+    """Letterboxd poster first, then a poster already on the row, then TMDB.
+
+    Only a ltrbxd.com URL counts as a Letterboxd poster. A stored source label
+    never makes a TMDB URL win or get named Letterboxd.
+    """
     film = film or {}
-    film_url = _poster_url(film.get("poster_url"))
-    film_source = film.get("poster_source")
-    row_url = _poster_url(row.get("poster_url"))
-    row_source = row.get("poster_source")
+    film_url, film_source = _honest_pair(_poster_url(film.get("poster_url")), film.get("poster_source"))
+    row_url, row_source = _honest_pair(_poster_url(row.get("poster_url")), row.get("poster_source"))
     if film_url and film_source == "letterboxd":
         return film_url, "letterboxd"
     if row_url and row_source == "letterboxd":
         return row_url, "letterboxd"
     if row_url:
-        source = row_source if row_source in ("letterboxd", "tmdb") else "tmdb"
-        return row_url, source
+        return row_url, row_source or "tmdb"
     if film_url:
-        source = film_source if film_source in ("letterboxd", "tmdb") else "tmdb"
-        return film_url, source
+        return film_url, film_source or "tmdb"
     return None, None
 
 
@@ -242,23 +254,37 @@ def fill_posters(
 def merge_film(previous: Optional[dict[str, Any]], incoming: dict[str, Any]) -> dict[str, Any]:
     """Don't blank a stored poster or credit list with an empty incoming value.
 
-    A Letterboxd poster already stored wins over a later TMDB poster.
+    A real Letterboxd poster (a ltrbxd.com URL) already stored wins over a
+    later TMDB poster. A source label never outranks the URL's own host.
     """
     if not previous:
-        return dict(incoming)
+        merged = dict(incoming)
+        url, source = _honest_pair(_poster_url(merged.get("poster_url")), merged.get("poster_source"))
+        if url:
+            merged["poster_url"], merged["poster_source"] = url, source
+        elif merged.get("poster_source") == "letterboxd":
+            merged["poster_source"] = None
+        return merged
+    previous_url, previous_source = _honest_pair(_poster_url(previous.get("poster_url")), previous.get("poster_source"))
+    incoming_url, incoming_source = _honest_pair(_poster_url(incoming.get("poster_url")), incoming.get("poster_source"))
+    keep_letterboxd = previous_source == "letterboxd" and incoming_source != "letterboxd"
     merged = dict(previous)
-    incoming_source = incoming.get("poster_source")
     for key, value in incoming.items():
         if key == "slug":
             merged[key] = value
             continue
         if value is None or value == [] or value == "":
             continue
-        if key == "poster_url" and previous.get("poster_source") == "letterboxd" and incoming_source != "letterboxd":
+        if key == "poster_url" and keep_letterboxd:
+            merged[key] = previous_url
             continue
-        if key == "poster_source" and previous.get("poster_source") == "letterboxd" and value != "letterboxd":
+        if key == "poster_source" and keep_letterboxd:
+            merged[key] = previous_source
             continue
         merged[key] = value
+    if _poster_url(merged.get("poster_url")):
+        url, source = _honest_pair(_poster_url(merged.get("poster_url")), merged.get("poster_source"))
+        merged["poster_url"], merged["poster_source"] = url, source
     return merged
 
 

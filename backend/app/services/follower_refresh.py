@@ -69,7 +69,7 @@ from app.services.diary_year import (
     write_stored_year,
 )
 
-from app.services.letterboxd_posters import LetterboxdBlocked, PosterResolver, film_slug
+from app.services.letterboxd_posters import LetterboxdBlocked, PosterResolver, film_slug, is_letterboxd_poster_url
 
 PAGE_DELAY_SECONDS = 1.5
 PAGE_RETRY_DELAY_SECONDS = 90.0
@@ -606,6 +606,8 @@ def enrich_letterboxd_posters(
                     continue
                 slug = film_slug(row.get("film_url"))
                 poster = resolver.resolve(slug) if slug else None
+                if poster and not is_letterboxd_poster_url(poster):
+                    poster = None
                 source = "letterboxd"
                 if not poster:
                     if row.get("poster_url"):
