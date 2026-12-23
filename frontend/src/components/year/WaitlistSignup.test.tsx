@@ -385,3 +385,22 @@ describe('coming from a wrap page', () => {
     expect(await screen.findByDisplayValue('SomeOne')).toBeInTheDocument();
   });
 });
+
+describe('follow links', () => {
+  it('shows the same accounts as the emails once someone has joined, not before', async () => {
+    fetchYearTeaser.mockResolvedValue({ ok: true, username: 'someone', year: 2026, film_count: 3, capped: false, source: 'rss' });
+    joinWaitlist.mockResolvedValue({ ok: true, on_list: true, already_joined: false, position: 7, username: 'someone', film_count: 3, capped: false });
+    renderPage();
+    expect(screen.queryByRole('navigation', { name: 'Follow us' })).not.toBeInTheDocument();
+    await findDiary('someone');
+    fireEvent.change(await screen.findByLabelText(/^email$/i), { target: { value: 'fan@example.com' } });
+    fireEvent.click(screen.getByRole('checkbox'));
+    fireEvent.click(screen.getByRole('button', { name: /save my spot/i }));
+    const nav = await screen.findByRole('navigation', { name: 'Follow us' });
+    expect(within(nav).getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual([
+      'https://www.instagram.com/berdan4real/',
+      'https://www.instagram.com/semihmutsuz/',
+      'https://letterboxd.com/semihmutsuz/',
+    ]);
+  });
+});

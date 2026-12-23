@@ -425,3 +425,12 @@ def test_confirmation_ticket_shows_the_number(locale, number):
 def test_confirmation_ticket_without_a_number_shows_the_date():
     msg = mailer.build_confirmation("someone", "en", 3)
     assert "31.12.2026" in msg["html"] and "No. " not in msg["html"]
+
+
+def test_long_heading_words_shrink_to_fit_a_phone():
+    # "HAZIRLAYAMADIK." at 48px was wider than a 390px screen.
+    assert mailer._hero_size("Özetini hazırlayamadık.", "tr") <= 33
+    assert "font-size:32px;line-height:1;color:#ffffff" in mailer.build_nowrap("someone", "tr", "private")["html"]
+    for lang in ("en", "tr"):
+        assert mailer._hero_size(mailer._COPY[lang]["wrap_heading"], lang) == 48
+    assert mailer._hero_size(mailer._COPY["zh-tw"]["nowrap_heading"], "zh-tw") == 48
