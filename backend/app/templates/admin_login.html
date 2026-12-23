@@ -4,27 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MoviesWrapped Admin</title>
-<script src="https://cdn.tailwindcss.com"></script>
+{% include "admin_theme.html" %}
 </head>
-<body class="bg-slate-900 text-white min-h-screen flex items-center justify-center p-4">
+<body class="bg-slate-950 text-white min-h-screen flex items-center justify-center p-4">
   <div class="w-full max-w-sm">
     <div class="text-center mb-8">
-      <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-orange-500/15 border border-orange-400/30 mb-4">
-        <svg class="w-8 h-8 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
-      </div>
+      <svg class="inline-block w-16 h-16 mb-4" aria-hidden="true" viewBox="0 0 30 30"><rect width="30" height="30" rx="8" fill="#dcfb4d"/><path d="M6 22V8l5.5 8L15 10l3.5 6L24 8v14" fill="none" stroke="#0a080d" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/></svg>
       <h1 class="text-2xl font-black tracking-tight">MoviesWrapped <span class="text-orange-400">Admin</span></h1>
     </div>
 
     <form action="/admin/session" method="post" class="bg-slate-800/60 border border-slate-700/50 rounded-2xl p-6 space-y-4">
       <div>
-        <label class="block text-xs uppercase tracking-wider text-slate-500 font-medium mb-1.5">Admin Key</label>
-        <input type="password" name="key" required autofocus
+        <label class="block text-sm text-slate-300 font-semibold mb-1.5" for="key">Admin key</label>
+        <input type="password" id="key" name="key" required autofocus
                class="w-full bg-slate-900/70 border border-slate-600 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-orange-400/60 focus:outline-none focus:ring-2 focus:ring-orange-400/20"
-               placeholder="Enter key...">
+               placeholder="Paste the key">
       </div>
       <button type="submit"
-              class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 rounded-xl transition-colors text-sm">
-        Enter Dashboard
+              class="w-full bg-orange-500 hover:bg-orange-600 text-slate-950 font-bold py-3 rounded-xl transition-colors text-sm">
+        Open the dashboard
       </button>
     </form>
   </div>
