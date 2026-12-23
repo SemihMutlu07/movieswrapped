@@ -435,3 +435,11 @@ async def test_quota_error_is_not_retried_and_is_reported(mail_on, monkeypatch):
         assert await mailer.send_wrap_email("fan@example.com", "someone", "en", WRAP) is False
     assert len(calls) == 1
     assert mailer.quota_exceeded == "daily_quota_exceeded"
+
+def test_long_heading_words_shrink_to_fit_a_phone():
+    # "HAZIRLAYAMADIK." at 48px was wider than a 390px screen.
+    assert mailer._hero_size("Özetini hazırlayamadık.", "tr") <= 33
+    assert "font-size:32px;line-height:1;color:#ffffff" in mailer.build_nowrap("someone", "tr", "private")["html"]
+    for lang in ("en", "tr"):
+        assert mailer._hero_size(mailer._COPY[lang]["wrap_heading"], lang) == 48
+    assert mailer._hero_size(mailer._COPY["zh-tw"]["nowrap_heading"], "zh-tw") == 48
