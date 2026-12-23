@@ -628,6 +628,15 @@
   margin-right: 0.08em;
 }
 
+.share-persona {
+  margin: 0;
+  color: var(--hi);
+  font-size: calc(6.4 * var(--u));
+  font-weight: 800;
+  font-stretch: 72%;
+  line-height: 1;
+}
+
 .share-count {
   margin: 0;
   font-size: calc(22 * var(--u));

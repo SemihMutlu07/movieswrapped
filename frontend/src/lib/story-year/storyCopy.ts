@@ -67,6 +67,7 @@ export type StoryCopy = {
   clubTitle: string
   clubNext: (next: number, remaining: number) => string
   clubPace: (days: number, perDay: number) => string
+  clubDone: (count: number, year: number) => string
   shareWord: string
   shareReviews: (count: number) => string
   shareHours: (count: number) => string
@@ -158,6 +159,7 @@ export function storyCopy(locale: Locale): StoryCopy {
       clubTitle: 'club',
       clubNext: (next, remaining) => `${remaining} ${storyPlural('en', remaining, 'film', 'films')} to the ${next} club.`,
       clubPace: (days, perDay) => `${days} ${storyPlural('en', days, 'day', 'days')} until December 31. ${storyDecimal('en', perDay)} ${storyPlural('en', perDay, 'film', 'films')} a day.`,
+      clubDone: (count, year) => `${count} ${storyPlural('en', count, 'film', 'films')} in ${year}. That’s where you landed.`,
       shareWord: 'favorite word',
       shareReviews: (count) => storyPlural('en', count, 'review', 'reviews'),
       shareHours: (count) => storyPlural('en', count, 'hour', 'hours'),
@@ -247,6 +249,7 @@ export function storyCopy(locale: Locale): StoryCopy {
     clubTitle: 'kulübü',
     clubNext: (next, remaining) => `${next} kulübüne ${remaining} film kaldı.`,
     clubPace: (days, perDay) => `31 Aralık’a ${days} gün var. Günde ${storyDecimal('tr', perDay)} ${storyPlural('tr', perDay, 'film', 'film')}.`,
+    clubDone: (count, year) => `${year} yılını ${count} filmle kapattın.`,
     shareWord: 'en sevdiğin kelime',
     shareReviews: (count) => storyPlural('tr', count, 'inceleme', 'inceleme'),
     shareHours: (count) => storyPlural('tr', count, 'saat', 'saat'),
