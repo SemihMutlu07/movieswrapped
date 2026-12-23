@@ -6,7 +6,18 @@ Pass --send to actually send.
     cd backend
     python -m scripts.send_year_wraps                      # dry run, everyone
     python -m scripts.send_year_wraps --only watchthemengo --send   # test on one user
-    python -m scripts.send_year_wraps --send               # the real drop
+    python -m scripts.send_year_wraps --send --limit 50    # a first batch of 50 emails
+    python -m scripts.send_year_wraps --send               # the rest
+    python -m scripts.send_year_wraps --preview /tmp/mail  # dry run + sample emails as HTML
+
+--limit counts emails, not rows: signups that are skipped do not use it up, so
+the same command run again always moves on to the next people.
+
+--send stops before the first email when movieswrapped.com/year still redirects
+(the pre-drop redirects in netlify.toml), because every link in the emails would
+open /join. --allow-closed-site overrides that for the Dec 30 test, with --only.
+It also stops when Resend says the daily or monthly quota is used up, or after
+5 failed sends in a row. Rerun to continue; nobody gets it twice.
 
 Reads year_requests (ops login, so SUPABASE_URL / SUPABASE_ANON_KEY /
 SUPABASE_OPS_EMAIL / SUPABASE_OPS_PASSWORD must be set) and each user's prepared
@@ -42,7 +53,10 @@ import argparse
 import asyncio
 import sys
 from collections import Counter
+from pathlib import Path
 from typing import Any, Awaitable, Callable, Optional
+
+import httpx
 
 from app import supabase_ops
 from app.config import settings
@@ -51,8 +65,13 @@ from app.services.diary_year import WRAPPED_YEAR, load_stored_year
 
 TABLE = "year_requests"
 PAGE = 1000  # PostgREST's default max rows per request
+# Tally keys that stand for one email (sent, tried, or counted by the dry run).
+EMAIL_KEYS = ("sent", "sent_nowrap", "failed", "would_send", "would_send_nowrap")
 SENDABLE = "in.(waiting,fetched,failed)"
 SECONDS_BETWEEN_SENDS = 0.6  # stays under Resend's default 2 requests/second
+MAX_FAILURES_IN_A_ROW = 5  # something is wrong with the setup, not with one address
+WRAP_COLUMNS = "username,status,payload"  # what this script reads from year_wrapped
+WRAP_PAGE = 200  # payloads are whole diaries; smaller pages stay clear of the statement timeout
 
 
 async def load_rows(only: Optional[str] = None) -> list[dict[str, Any]]:
@@ -97,7 +116,7 @@ async def supabase_wrap_loader(year: int) -> Optional[tuple[WrapLoader, StatusLo
 
     None when the read failed.
     """
-    stored = await year_store.load_wrap_map(year)
+    stored = await year_store.load_wrap_map(year, columns=WRAP_COLUMNS, page_size=WRAP_PAGE)
     if stored is None:
         return None
     by_name = {name.lower(): row for name, row in stored.items()}
@@ -105,7 +124,9 @@ async def supabase_wrap_loader(year: int) -> Optional[tuple[WrapLoader, StatusLo
 
     def load(username: str, wrap_year: int) -> Optional[dict[str, Any]]:
         row = by_name.get(username.lower())
-        if row and year_store.payload_is_good(row.get("payload"), row.get("status")):
+        # Same rule as the /year page: a stored diary counts even when the latest
+        # re-fetch failed. ``status`` describes that attempt, not the kept diary.
+        if row and year_store.servable_payload(row.get("payload")):
             return row["payload"]
         return load_stored_year(username, wrap_year)
 
@@ -114,6 +135,22 @@ async def supabase_wrap_loader(year: int) -> Optional[tuple[WrapLoader, StatusLo
         return str(row.get("status") or "") if row else None
 
     return load, status_of
+
+
+async def wrap_page_open() -> Optional[bool]:
+    """False while /year still redirects to /join, None when the site can't be reached."""
+    try:
+        async with httpx.AsyncClient(timeout=20.0, follow_redirects=False) as client:
+            resp = await client.get(f"{mailer.SITE}/year")
+    except httpx.HTTPError as exc:
+        print(f"Could not open {mailer.SITE}/year: {type(exc).__name__}")
+        return None
+    return resp.status_code == 200
+
+
+def write_preview(folder: Path, name: str, msg: dict[str, str]) -> None:
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / f"{name}.html").write_text(msg["html"], encoding="utf-8")
 
 
 async def _record(row_id: Any, username: str, ok: bool, tally: Counter, key: str, what: str) -> None:
@@ -140,6 +177,7 @@ async def run(
     load_wrap: Optional[WrapLoader] = None,
     wrap_status: Optional[StatusLookup] = None,
     nowrap_emails: bool = True,
+    preview: Optional[Path] = None,
     sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
 ) -> Counter:
     if load_wrap is None:
@@ -154,12 +192,17 @@ async def run(
         print("Resend suppression list not read; suppressed addresses are not pre-skipped (Resend still drops them).")
     else:
         print(f"{len(blocked)} address(es) on Resend's suppression list will be skipped")
-    if limit is not None:
-        rows = rows[:limit]
     tally: Counter = Counter()
+    locales: Counter = Counter()
+    failures = 0  # in a row
+    mailer.quota_exceeded = None
     print(f"{len(rows)} row(s) to process ({'SENDING' if send else 'dry run, nothing is sent'})")
 
     for row in rows:
+        attempted = sum(tally[key] for key in EMAIL_KEYS)
+        if limit is not None and attempted >= limit:
+            print(f"--limit {limit} reached; run the same command again for the next batch")
+            break
         username, row_id = row["username"], row["id"]
         wrap = load_wrap(username, WRAPPED_YEAR)
         if wrap is None:
@@ -174,10 +217,19 @@ async def run(
                 continue
             if not send:
                 tally["would_send_nowrap"] += 1
+                locales[row.get("locale") or "en"] += 1
+                if preview:
+                    lang = row.get("locale") or "en"
+                    write_preview(preview, f"nowrap-{reason}-{lang}", mailer.build_nowrap(username, lang, reason))
                 print(f"  would send no-wrap ({reason})  #{row_id} @{username}")
                 continue
             ok = await mailer.send_nowrap_email(row["email"], username, row.get("locale") or "en", reason)
+            if not ok and mailer.quota_exceeded:
+                break
             await _record(row_id, username, ok, tally, "sent_nowrap", f"no-wrap ({reason})")
+            failures = 0 if ok else failures + 1
+            if failures >= MAX_FAILURES_IN_A_ROW:
+                break
             await sleep(SECONDS_BETWEEN_SENDS)
             continue
         if blocked and str(row.get("email") or "").strip().lower() in blocked:
@@ -188,13 +240,34 @@ async def run(
         films = int((wrap.get("stats") or {}).get("entry_count") or 0)
         if not send:
             tally["would_send"] += 1
+            locales[row.get("locale") or "en"] += 1
+            if preview:
+                lang = row.get("locale") or "en"
+                write_preview(preview, f"wrap-{lang}", mailer.build_wrap(username, lang, wrap))
             print(f"  would send  #{row_id} @{username} ({row.get('locale')}, {films} films)")
             continue
 
         ok = await mailer.send_wrap_email(row["email"], username, row.get("locale") or "en", wrap)
+        if not ok and mailer.quota_exceeded:
+            break
         await _record(row_id, username, ok, tally, "sent", f"{films} films")
+        failures = 0 if ok else failures + 1
+        if failures >= MAX_FAILURES_IN_A_ROW:
+            break
         await sleep(SECONDS_BETWEEN_SENDS)
 
+    if mailer.quota_exceeded:
+        tally["stopped_quota"] = 1
+        print(f"STOPPED: Resend refused the send ({mailer.quota_exceeded}). Upgrade the plan or wait, then rerun.")
+    elif failures >= MAX_FAILURES_IN_A_ROW:
+        tally["stopped_failures"] = 1
+        print(f"STOPPED: {failures} sends failed in a row. Check the log, fix the cause, then rerun.")
+    if not send and locales:
+        total = sum(locales.values())
+        print("languages: " + ", ".join(f"{lang}={n}" for lang, n in locales.most_common()))
+        print(f"{total} email(s) would go out, about {max(1, round(total * (SECONDS_BETWEEN_SENDS + 0.4) / 60))} minute(s) of sending")
+        if preview:
+            print(f"sample emails written to {preview}")
     print("done: " + (", ".join(f"{k}={v}" for k, v in sorted(tally.items())) or "nothing to do"))
     return tally
 
@@ -203,7 +276,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Send the 2026 wrap emails to the waitlist.")
     parser.add_argument("--send", action="store_true", help="actually send (default is a dry run)")
     parser.add_argument("--only", help="only this Letterboxd username (for a test send)")
-    parser.add_argument("--limit", type=int, help="process at most this many rows")
+    parser.add_argument("--limit", type=int, help="stop after this many emails (skipped signups do not count)")
     parser.add_argument(
         "--skip-no-wrap-emails", action="store_true",
         help="do not email signups whose diary is private or has no 2026 logs (default: email them why)",
@@ -212,7 +285,16 @@ def main(argv: Optional[list[str]] = None) -> int:
         "--files-only", action="store_true",
         help="read wraps only from data/year_wrapped/2026/, not from Supabase year_wrapped",
     )
+    parser.add_argument("--preview", type=Path, metavar="DIR", help="dry run only: write one sample email per language here")
+    parser.add_argument(
+        "--allow-closed-site", action="store_true",
+        help="with --only: send although /year still redirects to /join (Dec 30 test)",
+    )
     args = parser.parse_args(argv)
+    if args.allow_closed_site and not args.only:
+        parser.error("--allow-closed-site only works together with --only")
+    if args.limit is not None and args.limit < 1:
+        parser.error("--limit must be at least 1")
 
     if not settings.supabase_enabled:
         print("Supabase ops credentials are not set; cannot read the waitlist.", file=sys.stderr)
@@ -220,13 +302,22 @@ def main(argv: Optional[list[str]] = None) -> int:
     if args.send and not settings.mail_enabled:
         print("RESEND_API_KEY / MAIL_FROM are not set; cannot send.", file=sys.stderr)
         return 2
+    if args.send and not args.allow_closed_site and not asyncio.run(wrap_page_open()):
+        print(
+            f"{mailer.SITE}/year is not open yet, so every email link would miss the wrap. Nothing sent. "
+            "Remove the pre-drop redirects (PR #235), wait for the Netlify deploy, then rerun.",
+            file=sys.stderr,
+        )
+        return 3
     only = args.only.strip().lstrip("@").lower() if args.only else None
     loader = load_stored_year if args.files_only else None
     tally = asyncio.run(run(
         send=args.send, only=only, limit=args.limit, load_wrap=loader,
         nowrap_emails=not args.skip_no_wrap_emails,
+        preview=None if args.send else args.preview,
     ))
-    return 1 if tally["failed"] or tally["wrap_read_failed"] else 0
+    stopped = tally["wrap_read_failed"] or tally["stopped_quota"] or tally["stopped_failures"]
+    return 1 if tally["failed"] or stopped else 0
 
 
 if __name__ == "__main__":

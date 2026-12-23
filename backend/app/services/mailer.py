@@ -36,6 +36,9 @@ RETRY_STATUSES = frozenset({429, 500, 502, 503, 504})
 SEND_ATTEMPTS = 3
 MAX_RETRY_WAIT = 10.0
 _sleep = asyncio.sleep  # patched in tests
+# Resend error names that no retry fixes today. The batch sender stops on them.
+QUOTA_ERRORS = ("daily_quota_exceeded", "monthly_quota_exceeded")
+quota_exceeded: Optional[str] = None  # the last quota error seen, reset by the sender
 SITE = "https://movieswrapped.com"
 
 INK = "#0a080d"
@@ -864,6 +867,7 @@ async def _send(
         "Authorization": f"Bearer {settings.resend_api_key}",
         "Idempotency-Key": idempotency_key[:256],
     }
+    global quota_exceeded
     for attempt in range(1, SEND_ATTEMPTS + 1):
         try:
             async with httpx.AsyncClient(timeout=10.0) as client:
@@ -871,6 +875,10 @@ async def _send(
         except httpx.HTTPError as exc:
             log.warning("%s email failed for @%s: %s", kind, username, exc)
             return False
+        quota = next((name for name in QUOTA_ERRORS if resp.status_code == 429 and name in resp.text), None)
+        if quota:
+            quota_exceeded = quota
+            break
         if resp.status_code not in RETRY_STATUSES or attempt == SEND_ATTEMPTS:
             break
         wait = _retry_wait(resp, attempt)
