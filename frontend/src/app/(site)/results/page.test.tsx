@@ -1,5 +1,5 @@
 import React from 'react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import ResultsPage from './page';
@@ -16,10 +16,12 @@ vi.mock('next/navigation', () => ({
 }));
 vi.mock('@/components/LanguageSwitcher', () => ({
   default: () => <div data-testid="language-switcher" />,
+  StoryLanguageSwitch: () => <div data-testid="story-language-switch" />,
 }));
 
 vi.mock('@/lib/analytics', () => ({
   getTmdbImageUrl: (path?: string) => path || null,
+  getProfileUrl: (path?: string) => path || null,
   trackEvent: vi.fn(),
   trackConsentedEvent: vi.fn(),
 }));
@@ -120,13 +122,15 @@ function storeStats(stats = storedStats) {
 afterEach(() => {
   cleanup();
   sessionStorage.clear();
-  window.history.replaceState(null, '', '/results');
+  window.history.replaceState(null, '', '/results?view=list');
   feedbackSpies.open.mockClear();
 });
 
+beforeEach(() => window.history.replaceState(null, '', '/results?view=list'));
+
 describe('ResultsPage stored-result contracts', () => {
   it('loads matching route data and passes date/runtime/share values to rendered children', async () => {
-    window.history.replaceState(null, '', '/results?u=alice');
+    window.history.replaceState(null, '', '/results?u=alice&view=list');
     storeStats();
     render(<I18nProvider locale="en"><ResultsPage /></I18nProvider>);
 
@@ -146,7 +150,7 @@ describe('ResultsPage stored-result contracts', () => {
   });
 
   it('keeps timeline and total-runtime values ahead of monthly and legacy runtime fallbacks', async () => {
-    window.history.replaceState(null, '', '/results?u=alice');
+    window.history.replaceState(null, '', '/results?u=alice&view=list');
     storeStats();
     render(<I18nProvider locale="en"><ResultsPage /></I18nProvider>);
 
@@ -225,5 +229,28 @@ describe('ResultsPage stored-result contracts', () => {
     await userEvent.click(completeDownload);
 
     expect(feedbackSpies.open).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('ResultsPage stories', () => {
+  it('opens as stories, asks before it tells, and hands over to the list', async () => {
+    window.history.replaceState(null, '', '/results?u=alice');
+    storeStats({
+      ...storedStats,
+      total_films: 12,
+      top_directors: [{ name: 'Agnès Varda', count: 6 }, { name: 'Ozu', count: 3 }, { name: 'Kubrick', count: 2 }],
+    });
+    render(<I18nProvider locale="en"><ResultsPage /></I18nProvider>);
+
+    const stories = await screen.findByTestId('results-stories');
+    expect(stories).toHaveAttribute('data-beat', 'intro');
+    await userEvent.keyboard('{ArrowRight}{ArrowRight}');
+    await waitFor(() => expect(stories).toHaveAttribute('data-beat', 'guess'));
+    await userEvent.click(await screen.findByRole('button', { name: 'Ozu' }));
+    expect(screen.getByRole('status')).toHaveTextContent('It was Agnès Varda.');
+
+    await userEvent.click(screen.getByRole('button', { name: 'List view' }));
+    expect(await screen.findByTestId('hero-values')).toBeInTheDocument();
+    expect(window.location.search).toContain('view=list');
   });
 });

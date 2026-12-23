@@ -3,10 +3,9 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react'
 
 import type { Locale } from '@/i18n/locales'
-import { drawCalendar, drawLineup, drawMosaic, fonts, H, lineupPosters, mosaicFilms, W, type DesignData, type DesignTheme, type DrawContext } from '@/lib/share-designs/draw'
-import type { ShareDesignId } from '@/lib/share-designs'
+import { drawCalendar, drawLineup, drawMosaic, drawSummary, fonts, H, lineupPosters, mosaicFilms, summaryPosters, W, type DesignData, type DesignTheme, type DrawContext } from '@/lib/share-designs/draw'
+import type { CanvasDesign } from '@/lib/share-designs'
 
-export type CanvasDesign = Exclude<ShareDesignId, 'card'>
 export type ShareDesignHandle = { toBlob: () => Promise<Blob> }
 
 const cache = new Map<string, Promise<HTMLImageElement | null>>()
@@ -26,7 +25,7 @@ function loadPoster(src: string): Promise<HTMLImageElement | null> {
 }
 
 function sourcesFor(design: CanvasDesign, data: DesignData): string[] {
-  const films = design === 'mosaic' ? mosaicFilms(data) : design === 'lineup' ? lineupPosters(data.films) : data.logs
+  const films = design === 'mosaic' ? mosaicFilms(data) : design === 'lineup' ? lineupPosters(data.films) : design === 'summary' ? summaryPosters(data) : data.logs
   return [...new Set(films.flatMap((film) => (film.src ? [film.src] : [])))]
 }
 
@@ -48,6 +47,7 @@ export const ShareDesignCanvas = forwardRef<ShareDesignHandle, { design: CanvasD
       const paint = (ready: boolean) => {
         if (design === 'mosaic') drawMosaic(draw, ready)
         else if (design === 'lineup') drawLineup(draw)
+        else if (design === 'summary') drawSummary(draw)
         else drawCalendar(draw)
       }
       const sources = sourcesFor(design, data)

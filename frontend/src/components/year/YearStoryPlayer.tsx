@@ -1,7 +1,7 @@
 'use client'
 
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { StoryLanguageSwitch } from '@/components/LanguageSwitcher'
 import { StoryCard } from '@/components/story-lab/StoryCard'
@@ -17,6 +17,7 @@ import { availableDesigns, designDataFromStory, designLabel, SHARE_DESIGN_IDS, t
 import { downloadBlob, exportSharePng, shareImageFile } from '@/lib/story-year/exportShareCard'
 
 import { ShareDesignCanvas, type ShareDesignHandle } from './ShareDesignCanvas'
+import { useStoryPlayer } from '@/components/wrap-moments/useStoryPlayer'
 import { YearMomentCard } from './YearMomentCard'
 import { YearShareCard } from './YearShareCard'
 
@@ -44,7 +45,13 @@ export function YearStoryPlayer({
   const reduce = useReducedMotion()
   const locale = useOptionalI18n()?.locale ?? 'tr'
   const copy = storyCopy(locale)
-  const [index, setIndex] = useState(start)
+  const [pick, setPick] = useState<string | null>(null)
+  const timing = (at: number) => {
+    if (reduce || beats[at] === 'share') return null
+    if (beats[at] === '18-tahmin') return pick === null ? null : VERDICT_MS
+    return BEAT_MS
+  }
+  const { index, setIndex, go, paused, setPaused, progress, stage, hit } = useStoryPlayer({ count: beats.length, start, timing })
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
     const theme = params.get('theme')
@@ -56,8 +63,6 @@ export function YearStoryPlayer({
     // The address bar chooses the opening beat once.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-  const [paused, setPaused] = useState(false)
-  const [progress, setProgress] = useState(0)
   const [themeId, setThemeId] = useState<ShareThemeId>(initialTheme ?? 'ink')
   const [exporting, setExporting] = useState(false)
   const [exportNote, setExportNote] = useState('')
@@ -66,83 +71,10 @@ export function YearStoryPlayer({
   const [design, setDesign] = useState<ShareDesignId>('card')
   const designData = useMemo(() => designDataFromStory(story), [story])
   const designs = useMemo(() => availableDesigns(designData), [designData])
-  const [pick, setPick] = useState<string | null>(null)
-  /** How far into the beat we are, so letting go of a hold carries on instead of starting over. */
-  const elapsedRef = useRef(0)
-  const holdRef = useRef<{ x: number, y: number, at: number, held: boolean } | null>(null)
 
   const beat = beats[index] ?? 'share'
   const onShare = beat === 'share'
   const asking = beat === '18-tahmin' && pick === null
-  const beatMs = beat === '18-tahmin' ? VERDICT_MS : BEAT_MS
-
-  const go = useCallback((next: number) => {
-    setIndex(Math.max(0, Math.min(beats.length - 1, next)))
-    setProgress(0)
-  }, [beats.length])
-
-  useEffect(() => { elapsedRef.current = 0 }, [beat])
-
-  useEffect(() => {
-    if (paused || onShare || reduce || asking) return
-    let frame = 0
-    const started = performance.now() - elapsedRef.current
-    const tick = (now: number) => {
-      elapsedRef.current = now - started
-      const t = Math.min(1, elapsedRef.current / beatMs)
-      setProgress(t)
-      if (t >= 1) {
-        setIndex((current) => Math.min(beats.length - 1, current + 1))
-        setProgress(0)
-        return
-      }
-      frame = requestAnimationFrame(tick)
-    }
-    frame = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(frame)
-  }, [asking, beat, beatMs, beats.length, onShare, paused, reduce])
-
-  useEffect(() => {
-    function onKey(event: KeyboardEvent) {
-      if (event.key === 'ArrowRight') go(index + 1)
-      if (event.key === 'ArrowLeft') go(index - 1)
-      if (event.key === ' ') {
-        event.preventDefault()
-        setPaused((value) => !value)
-      }
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [go, index])
-
-  function pointerDown(event: ReactPointerEvent) {
-    if (onShare) return
-    holdRef.current = { x: event.clientX, y: event.clientY, at: performance.now(), held: false }
-    window.setTimeout(() => {
-      const hold = holdRef.current
-      if (hold && performance.now() - hold.at >= 220) {
-        hold.held = true
-        setPaused(true)
-      }
-    }, 220)
-  }
-
-  function pointerUp(event: ReactPointerEvent) {
-    const hold = holdRef.current
-    holdRef.current = null
-    if (!hold || onShare || (event.target as HTMLElement).closest('button, a')) return
-    if (hold.held) {
-      setPaused(false)
-      return
-    }
-    const dx = event.clientX - hold.x
-    if (Math.abs(dx) > 48) {
-      go(index + (dx < 0 ? 1 : -1))
-      return
-    }
-    const bounds = (event.currentTarget as HTMLElement).getBoundingClientRect()
-    go(index + (event.clientX - bounds.left < bounds.width * 0.32 ? -1 : 1))
-  }
 
   async function exportCard(kind: 'image' | 'download') {
     const node = exportRef.current?.querySelector('[data-share-card="true"]')
@@ -181,9 +113,7 @@ export function YearStoryPlayer({
     >
       <div
         className="year-player-stage"
-        onPointerDown={pointerDown}
-        onPointerUp={pointerUp}
-        onPointerCancel={() => { holdRef.current = null; setPaused(false) }}
+        {...(onShare ? {} : stage)}
       >
         {beat !== 'share' ? (
           <div
@@ -249,8 +179,8 @@ export function YearStoryPlayer({
         </AnimatePresence>
         {beat !== 'share' && !asking ? (
           <>
-            <button type="button" className="year-hit year-hit-back" aria-label="Previous story" onPointerDown={(event) => event.stopPropagation()} onClick={() => go(index - 1)} />
-            <button type="button" className="year-hit year-hit-next" aria-label="Next story" onPointerDown={(event) => event.stopPropagation()} onClick={() => go(index + 1)} />
+            <button type="button" className="year-hit year-hit-back" aria-label={copy.previous} {...hit(-1)} />
+            <button type="button" className="year-hit year-hit-next" aria-label={copy.next} {...hit(1)} />
           </>
         ) : null}
       </div>

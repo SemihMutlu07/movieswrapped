@@ -98,6 +98,8 @@ export type StoryCopy = {
   themes: string
   designs: string
   pause: string
+  previous: string
+  next: string
   play: string
   dayFilms: string
   hoursScreen: string
@@ -191,6 +193,8 @@ export function storyCopy(locale: Locale): StoryCopy {
       themes: 'Card theme',
       designs: 'Card design',
       pause: 'Pause',
+      previous: 'Previous card',
+      next: 'Next card',
       play: 'Play',
       dayFilms: 'films in one day',
       hoursScreen: 'hours on screen',
@@ -282,6 +286,8 @@ export function storyCopy(locale: Locale): StoryCopy {
     themes: 'Kart teması',
     designs: 'Kart tasarımı',
     pause: 'Duraklat',
+    previous: 'Önceki kart',
+    next: 'Sonraki kart',
     play: 'Oynat',
     dayFilms: 'film tek günde',
     hoursScreen: 'saat ekran',

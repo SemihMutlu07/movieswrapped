@@ -3,7 +3,6 @@
 import { genreName, useResultsCopy } from '@/containers/results/resultsCopy';
 import React, { useState } from "react";
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import FeedbackFab, { type FeedbackFabRef } from "@/components/FeedbackFab";
 import type { ShareCardData } from "@/components/share/types";
 import { FilmHistory, RatingsBar } from "@/containers/results/FilmAndRatings";
@@ -35,7 +34,6 @@ import type {
 import { ScrollspyIndicator } from "@/containers/results/ScrollspyIndicator";
 import { useLazyMount } from "@/hooks/useIntersectionObserver";
 import { trackEvent } from "@/lib/analytics";
-import { storyPath } from "@/lib/routes";
 import { useTheme } from "@/lib/theme";
 import { useI18n } from "@/i18n/I18nProvider";
 
@@ -69,6 +67,7 @@ interface ResultsContentProps {
   hasTriggeredFeedback: boolean;
   setHasTriggeredFeedback: React.Dispatch<React.SetStateAction<boolean>>;
   feedbackRef: React.RefObject<FeedbackFabRef | null>;
+  onShowStories?: () => void;
 }
 
 export function ResultsContent({
@@ -92,6 +91,7 @@ export function ResultsContent({
   hasTriggeredFeedback,
   setHasTriggeredFeedback,
   feedbackRef,
+  onShowStories,
 }: ResultsContentProps) {
   const { t, locale } = useI18n();
   const c = useResultsCopy();
@@ -412,8 +412,9 @@ export function ResultsContent({
               />
               {t('results.share.footerTitle')}
             </button>
-            <Link
-              href={storyPath(username)}
+            <button
+              type="button"
+              onClick={onShowStories}
               className="text-sm underline underline-offset-2 transition-colors hover:text-slate-200"
               style={{
                 color:
@@ -425,7 +426,7 @@ export function ResultsContent({
               }}
             >
               {t('results.share.viewStory')}
-            </Link>
+            </button>
           </div>
 
           <div className="mt-12 pt-8 border-t border-white/[0.06] text-center">
