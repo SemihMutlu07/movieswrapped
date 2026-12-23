@@ -6,11 +6,13 @@ import asyncio
 import hmac
 import logging
 import re
+import time
+from collections import deque
 from datetime import datetime, timezone
 from typing import Any, Optional
 
 from fastapi import APIRouter, HTTPException, Request
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel
 
 from app import supabase_ops
@@ -89,6 +91,44 @@ async def _ticket_number(username: str, email: str, inserted: bool) -> int | Non
     return number if number is not None and number >= SHOW_POSITION_FROM else None
 
 
+# When a signup could not be saved, by this process. The health check reads it,
+# because a dead database cannot record its own failure.
+_failed_saves: deque[float] = deque(maxlen=500)
+FAILED_SAVES_WINDOW = 30 * 60
+
+
+def _note_failed_save() -> None:
+    _failed_saves.append(time.monotonic())
+    logger.error("A signup could not be saved")
+    # Best effort: shows on the admin dashboard if the database is back. No username or email.
+    supabase_ops.fire_and_forget(supabase_ops.insert("ops_worker_events", {
+        "event_type": "signup_save_failed",
+        "meta": {"message": "A signup could not be saved", "source": "waitlist", "severity": "error"},
+    }))
+
+
+def recent_failed_saves() -> int:
+    since = time.monotonic() - FAILED_SAVES_WINDOW
+    return sum(1 for moment in _failed_saves if moment >= since)
+
+
+@router.get("/health/waitlist")
+async def waitlist_health(request: Request):
+    """503 when signups can't be saved right now, or some weren't in the last 30 minutes.
+
+    Read-only: it never creates a test signup. The GitHub health check calls it every 15 minutes.
+    """
+    enforce_rate_limit(request, "waitlist_health", limit=30, window=60)
+    readable = await supabase_ops.count(TABLE) is not None
+    failed = recent_failed_saves()
+    healthy = readable and failed == 0
+    return JSONResponse(
+        status_code=200 if healthy else 503,
+        content={"ok": healthy, "database": readable, "failed_signups_30m": failed},
+        headers={"Cache-Control": "no-store"},
+    )
+
+
 @router.post("/api/waitlist")
 async def join_waitlist(request: Request, body: JoinRequest):
     enforce_rate_limit(request, "waitlist", limit=5, window=60)
@@ -135,6 +175,7 @@ async def join_waitlist(request: Request, body: JoinRequest):
     }
     inserted = await _insert_signup(row)
     if inserted is None:
+        _note_failed_save()
         raise _reject(503, "waitlist_unavailable", "We could not save your spot. Try again in a minute.")
 
     position = await _ticket_number(username, email, inserted)
