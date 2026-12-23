@@ -125,7 +125,9 @@ export function decodeEntities(value) {
 }
 
 export function stripTags(html) {
-  return decodeEntities(String(html).replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' '))
+  return decodeEntities(String(html).replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    // A link right before punctuation has no space after it on the page.
+    .replace(/<\/a>(?=[.,;:!?)])/gi, '').replace(/<[^>]+>/g, ' '))
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -178,7 +180,8 @@ export function parseRedirects(toml) {
     const from = (chunk.match(/from\s*=\s*"([^"]+)"/) || [])[1];
     const to = (chunk.match(/to\s*=\s*"([^"]+)"/) || [])[1];
     const status = Number((chunk.match(/status\s*=\s*(\d+)/) || [])[1] || 301);
-    if (from && to) redirects.push({ from, to, status });
+    // Language rules only apply to some visitors; the gate checks what a crawler gets.
+    if (from && to && !/^\s*conditions\s*=/m.test(chunk)) redirects.push({ from, to, status });
   }
   return redirects;
 }

@@ -87,7 +87,7 @@ function englishGuides(): Record<GuideSlug, GuideCopy> {
       h1: 'Letterboxd Wrapped 2026',
       breadcrumb: 'Letterboxd Wrapped',
       lede:
-        'Letterboxd Wrapped is Letterboxd’s own year-in-review. Movies Wrapped is a separate, free tool that reads an export you download yourself. They answer different questions, and only one of them is official.',
+        'Letterboxd Wrapped is Letterboxd’s own year-in-review. Movies Wrapped is a separate, free, fan-made wrap: you type your username and get it by email. Only one of them is official.',
       sections: [
         {
           heading: 'The official recap',
@@ -278,7 +278,7 @@ function turkishGuides(): Record<GuideSlug, GuideCopy> {
       h1: 'Letterboxd Wrapped 2026',
       breadcrumb: 'Letterboxd Wrapped',
       lede:
-        'Letterboxd Wrapped, Letterboxd’in kendi yıl özetidir. Movies Wrapped ise sizin indirdiğiniz dışa aktarımı okuyan ayrı ve ücretsiz bir araçtır. İkisi farklı sorulara cevap verir ve yalnızca biri resmidir.',
+        'Letterboxd Wrapped, Letterboxd’in kendi yıl özetidir. Movies Wrapped ise ayrı, ücretsiz ve hayran yapımı bir özettir: kullanıcı adınızı yazarsınız, özet e-postayla gelir. Yalnızca biri resmidir.',
       sections: [
         {
           heading: 'Resmi özet',

@@ -36,7 +36,7 @@ LANGUAGES = {"en": "English", "tr": "Turkish", "es": "Spanish", "id": "Indonesia
 # Plain names for the signup sources and "how did you hear" answers.
 PLACES = {"google": "Google", "chatgpt": "ChatGPT", "x": "X", "instagram": "Instagram", "tiktok": "TikTok",
           "letterboxd": "Letterboxd", "friend": "A friend", "other": "Other", "direct": "Direct",
-          "reddit": "Reddit", "bing": "Bing", "email": "Confirmation email", "share-link": "Invite link"}
+          "reddit": "Reddit", "bing": "Bing", "email": "Confirmation email", "share-link": "Invite link", "guide": "Guide pages", "404": "404 page"}
 
 
 async def _all_rows(table: str, params: dict[str, str]) -> Optional[list[dict[str, Any]]]:

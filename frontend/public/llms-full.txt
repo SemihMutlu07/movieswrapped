@@ -47,7 +47,7 @@ Source: https://movieswrapped.com/join
 
 ## Letterboxd Wrapped 2026
 
-Letterboxd Wrapped is Letterboxd’s own year-in-review. Movies Wrapped is a separate, free tool that reads an export you download yourself. They answer different questions, and only one of them is official.
+Letterboxd Wrapped is Letterboxd’s own year-in-review. Movies Wrapped is a separate, free, fan-made wrap: you type your username and get it by email. Only one of them is official.
 
 ### The official recap
 
