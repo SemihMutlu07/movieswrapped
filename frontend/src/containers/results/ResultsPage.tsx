@@ -18,7 +18,7 @@ import { DesktopRequiredNotice } from "@/components/DesktopRequiredNotice";
 import { ThemeProvider } from "@/lib/theme";
 import ThemeWrapper from "@/components/ThemeWrapper";
 import type { FeedbackFabRef } from "@/components/FeedbackFab";
-import { trackEvent } from "@/lib/analytics";
+import { trackConsentedEvent, trackEvent } from "@/lib/analytics";
 import { usePhoneLayout } from "@/hooks/usePhoneLayout";
 import {
   buildAnalysisRange,
@@ -31,6 +31,7 @@ import ResultsShell from "@/containers/results/ResultsShell";
 import ResultsTopBar from "@/containers/results/ResultsTopBar";
 import { useResultsSession } from "@/containers/results/useResultsSession";
 import { useI18n } from "@/i18n/I18nProvider";
+import { ResultsStories } from "@/containers/results/stories/ResultsStories";
 import { markResultsNav } from "@/lib/results-nav";
 import { trackToggleChanged } from "@/containers/results/sections/section-utils";
 
@@ -76,6 +77,20 @@ export default function ResultsPage() {
   const handleStatsWindowChange = (next: "lifetime" | "year") => {
     setStatsWindow(next);
     trackToggleChanged("stats_window", next);
+  };
+
+  // Stories first; ?view=list opens the long page.
+  const [view, setView] = useState<"stories" | "list">(() =>
+    typeof window !== "undefined" && new URLSearchParams(window.location.search).get("view") === "list" ? "list" : "stories",
+  );
+  const showView = (next: "stories" | "list") => {
+    setView(next);
+    window.scrollTo(0, 0);
+    trackConsentedEvent("results_view_changed", { view: next });
+    const url = new URL(window.location.href);
+    if (next === "list") url.searchParams.set("view", "list");
+    else url.searchParams.delete("view");
+    window.history.replaceState(null, "", url);
   };
 
   // share
@@ -171,6 +186,7 @@ export default function ResultsPage() {
       hasYearWindow={Boolean(stats?.last_12_months)}
       statsWindow={statsWindow}
       onStatsWindowChange={handleStatsWindowChange}
+      onShowStories={stats && !loading ? () => showView("stories") : undefined}
     />
   );
 
@@ -219,11 +235,27 @@ export default function ResultsPage() {
     );
   }
 
+  if (view === "stories") {
+    return (
+      <ResultsStories
+        key={statsWindow}
+        stats={activeStats ?? stats}
+        username={username || stats.scraped_username || ""}
+        hours={runtimeHours}
+        range={dateRangeText}
+        window={statsWindow}
+        onWindowChange={stats.last_12_months ? handleStatsWindowChange : undefined}
+        onShowList={() => showView("list")}
+      />
+    );
+  }
+
   return (
     <ThemeProvider>
       <ThemeWrapper>
         {chrome}
         <ResultsContentLazy
+        onShowStories={() => showView("stories")}
         stats={activeStats ?? stats}
         sessionId={sessionId}
         username={username}

@@ -40,7 +40,7 @@ export function personaFor(stats: MomentStats): PersonaId {
     ['firstWeek', stats.newReleases == null ? 0 : stats.newReleases / films / 0.5],
     ['comfort', stats.rewatches >= 5 ? stats.rewatches / logs / 0.2 : 0],
     ['marathoner', stats.busiestDay / 5],
-    ['completionist', (stats.topDirector?.count ?? 0) / Math.max(6, films * 0.05)],
+    ['completionist', (stats.topDirector?.count ?? 0) / Math.min(20, Math.max(6, films * 0.05))],
     ['toughCrowd', rated ? 1 + (2.9 - (stats.average ?? 0)) : 0],
     ['easyCrush', rated ? 1 + ((stats.average ?? 0) - 4) : 0],
     ['writer', stats.reviews >= 10 ? stats.reviews / logs / 0.6 : 0],
@@ -57,7 +57,12 @@ export function decadesOf(years: number[]): { decade: number, count: number }[] 
   for (const year of years) counts.set(Math.floor(year / 10) * 10, (counts.get(Math.floor(year / 10) * 10) ?? 0) + 1)
   const first = Math.min(...counts.keys())
   const last = Math.max(...counts.keys())
-  return Array.from({ length: (last - first) / 10 + 1 }, (_, index) => ({ decade: first + index * 10, count: counts.get(first + index * 10) ?? 0 })).slice(-9)
+  return Array.from({ length: (last - first) / 10 + 1 }, (_, index) => ({ decade: first + index * 10, count: counts.get(first + index * 10) ?? 0 })).slice(-11)
+}
+
+/** Uppercase follows the name's own language: MARTIN SCORSESE, but CEM YILMAZ keeps its ı and i apart. */
+export function nameLang(name: string): 'en' | 'tr' {
+  return /[ğışĞİŞ]/.test(name) ? 'tr' : 'en'
 }
 
 function hash(text: string): number {

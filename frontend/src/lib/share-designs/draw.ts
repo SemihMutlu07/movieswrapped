@@ -17,6 +17,10 @@ export type DesignData = {
   hours: number
   average: number | null
   streak: { days: number, start: string, end: string } | null
+  /** Shown instead of the year when the wrap covers everything someone ever logged. */
+  period?: string
+  /** For the summary card. */
+  summary?: { persona: string, facts: { label: string, value: string }[] }
 }
 export type DesignTheme = { id: string, bg: string, fg: string, hi: string }
 export type DrawContext = { ctx: CanvasRenderingContext2D, data: DesignData, theme: DesignTheme, locale: Locale, family: string, images: Map<string, HTMLImageElement> }
@@ -211,7 +215,7 @@ export function drawMosaic(d: DrawContext, ready: boolean) {
   ctx.fillText(data.username, PAD + at, 122)
   ctx.textAlign = 'right'
   ctx.font = fonts.label(30, family)
-  ctx.fillText(`${data.year} ${L.wrapped}`, W - PAD, 88)
+  ctx.fillText(data.period ? L.wrapped : `${data.year} ${L.wrapped}`, W - PAD, 88)
   ctx.font = fonts.label(25, family)
   ctx.fillStyle = tint(theme.fg, 0.72)
   ctx.fillText(L.sorted, W - PAD, 122)
@@ -337,12 +341,13 @@ export function drawLineup(d: DrawContext) {
     dots(W / 2 + width / 2 + 62, 90)
   }
   const edition = L.edition.toLocaleUpperCase(upper)
+  const lead = `${data.period?.toLocaleUpperCase(upper) ?? data.year} `
   ctx.font = fonts.display(118, family)
-  const yearWidth = ctx.measureText(`${data.year} `).width
+  const yearWidth = ctx.measureText(lead).width
   const editionWidth = ctx.measureText(edition).width
   ctx.textAlign = 'left'
   ctx.fillStyle = theme.fg
-  ctx.fillText(`${data.year} `, (W - yearWidth - editionWidth) / 2, 214)
+  ctx.fillText(lead, (W - yearWidth - editionWidth) / 2, 214)
   ctx.fillStyle = accents[0]
   ctx.fillText(edition, (W - yearWidth - editionWidth) / 2 + yearWidth, 214)
   ctx.font = fonts.label(27, family)
@@ -428,6 +433,53 @@ export function drawLineup(d: DrawContext) {
   ctx.textAlign = 'right'
   ctx.fillText('movieswrapped.com', W - 70, 1864)
   dots(W / 2, 1856)
+}
+
+export function summaryPosters(data: DesignData): DesignFilm[] {
+  return [...data.films].filter((film) => film.src).sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0)).slice(0, 4)
+}
+
+/** Name, who you are, the four numbers and the names behind them. */
+export function drawSummary(d: DrawContext) {
+  const { ctx, data, theme, locale, family } = d
+  const L = designCopy(locale)
+  const nf = (value: number) => value.toLocaleString(locale === 'tr' ? 'tr-TR' : 'en-US')
+  begin(d)
+  ctx.textAlign = 'left'
+  ctx.font = fonts.label(28, family)
+  ctx.fillStyle = tint(theme.fg, 0.8)
+  ctx.fillText(`${L.wrapped} · ${data.period ?? data.year}`, PAD, 100)
+  ctx.fillStyle = theme.fg
+  fit(ctx, `@${data.username}`, (s) => fonts.display(s, family), 116, W - PAD * 2)
+  ctx.fillText(`@${data.username}`, PAD, 212)
+  if (data.summary) {
+    ctx.fillStyle = theme.hi
+    fit(ctx, data.summary.persona, (s) => fonts.display(s, family), 116, W - PAD * 2)
+    ctx.fillText(data.summary.persona, PAD, 322)
+  }
+  statRow(d, [
+    { value: nf(data.films.length), label: L.films },
+    ...(data.hours > 0 ? [{ value: nf(data.hours), label: L.hours }] : []),
+    ...(data.average != null ? [{ value: `${data.average.toFixed(2)}★`, label: L.average }] : []),
+  ], 510, 150)
+  const posters = summaryPosters(data)
+  const gap = 20
+  const w = (W - PAD * 2 - gap * 3) / 4
+  posters.forEach((film, index) => poster(d, film, PAD + index * (w + gap), 620, w, w * 1.5))
+  let y = 620 + w * 1.5 + 100
+  for (const fact of data.summary?.facts ?? []) {
+    rule(d, y - 58)
+    ctx.textAlign = 'left'
+    ctx.font = fonts.label(36, family)
+    ctx.fillStyle = tint(theme.fg, 0.8)
+    ctx.fillText(fact.label, PAD, y + 34)
+    ctx.textAlign = 'right'
+    ctx.fillStyle = theme.fg
+    fit(ctx, fact.value, (s) => fonts.display(s, family), 92, 620)
+    ctx.fillText(fact.value, W - PAD, y + 50)
+    y += 162
+  }
+  foot(d, 1850, `@${data.username}`)
 }
 
 const DAY = 86_400_000

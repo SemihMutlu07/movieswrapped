@@ -35,7 +35,7 @@ export function YearMomentCard({ story, card, step, steps, motion, pick = null, 
       <GuessCard
         frame={frame}
         question={guess.kind === 'month' ? L.askMonth : L.askDirector}
-        options={guess.options.map((id) => ({ id, label: guessLabel(guess, id, locale) }))}
+        options={guess.options.map((id) => ({ id, label: guessLabel(guess, id, locale), name: guess.kind === 'director' }))}
         answer={guess.answer}
         pick={pick}
         onPick={(id) => onPick?.(id)}

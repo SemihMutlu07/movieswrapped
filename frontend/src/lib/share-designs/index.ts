@@ -14,6 +14,9 @@ const LABELS: Record<Locale, Record<ShareDesignId, string>> = {
   tr: { card: 'Kart', mosaic: 'Mozaik', lineup: 'Festival', calendar: 'Takvim' },
 }
 
+/** What the canvas can draw: the three designs, plus a summary for wraps without a diary year. */
+export type CanvasDesign = Exclude<ShareDesignId, 'card'> | 'summary'
+
 export function designLabel(id: ShareDesignId, locale: Locale): string {
   return LABELS[locale][id]
 }

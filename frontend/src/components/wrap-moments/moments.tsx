@@ -3,7 +3,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 
 import { useOptionalI18n } from '@/i18n/I18nProvider'
-import { momentCopy, personaFacts, personaFor, type MomentStats } from '@/lib/wrap-moments/moments'
+import { momentCopy, nameLang, personaFacts, personaFor, type MomentStats } from '@/lib/wrap-moments/moments'
 import { THEMES, type ThemeId } from '@/lib/story-lab/variant'
 
 import './moments.css'
@@ -39,7 +39,7 @@ export function MomentShell({ frame, theme, title, children }: { frame: MomentFr
 
 export function MomentPosters({ posters, columns = 3 }: { posters: MomentPoster[], columns?: number }) {
   if (posters.length === 0) return null
-  const cols = posters.length < 3 ? posters.length : Math.min(columns, Math.ceil(posters.length / 2))
+  const cols = posters.length <= 3 ? posters.length : Math.min(columns, Math.ceil(posters.length / 2))
   return (
     <div className="slab-grid slab-mosaic" style={{ ['--cols']: String(cols), ['--rows']: String(Math.ceil(posters.length / cols)) } as CSSProperties}>
       {posters.map((poster) => (
@@ -52,7 +52,7 @@ export function MomentPosters({ posters, columns = 3 }: { posters: MomentPoster[
   )
 }
 
-export type GuessOption = { id: string, label: string, image?: string | null }
+export type GuessOption = { id: string, label: string, name?: boolean, image?: string | null }
 
 /** Ask before telling. The player waits here until a pick or a skip. */
 export function GuessCard({
@@ -91,7 +91,7 @@ export function GuessCard({
               // eslint-disable-next-line @next/next/no-img-element
               <img src={option.image} alt="" />
             ) : null}
-            <span>{option.label}</span>
+            <span lang={option.name ? nameLang(option.label) : undefined}>{option.label}</span>
           </button>
         ))}
       </div>
