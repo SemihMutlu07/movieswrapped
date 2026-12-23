@@ -10,6 +10,7 @@ import {
   parseRedirects,
   parseSitemap,
   runSourceGuards,
+  stripTags,
 } from './seo-gate.mjs';
 
 const PRE_DROP_TOML = `
@@ -216,5 +217,24 @@ describe('extractPage', () => {
     expect(page.lang).toBe('en');
     expect(page.hreflang['x-default']).toBe('https://movieswrapped.com/join');
     expect(page.canonicals).toEqual(['https://movieswrapped.com/join']);
+  });
+});
+
+describe('language redirects and links in copy', () => {
+  it('ignores rules that only apply to one browser language', () => {
+    const toml = `
+[[redirects]]
+  from = "/"
+  to = "/tr"
+  status = 302
+  force = true
+  conditions = {Language = ["tr"]}
+${PRE_DROP_TOML}`;
+    expect(checkRedirectMap(toml)).toEqual([]);
+    expect(parseRedirects(toml).some((rule) => rule.to === '/tr')).toBe(false);
+  });
+
+  it('reads a link before a full stop like a browser does', () => {
+    expect(stripTags('<p>Join at <a href="/join">movieswrapped.com/join</a>. It is free.</p>')).toBe('Join at movieswrapped.com/join. It is free.');
   });
 });

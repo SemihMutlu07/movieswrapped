@@ -90,6 +90,38 @@
 # redirect exists, /join is the indexable English URL (ENGLISH_LANDING_PATH
 # in frontend/src/lib/landings.ts). On Dec 31: delete this block, set that
 # constant to `/`, and 301 /join to `/`. The analyzer stays at /upload.
+#
+# First, by browser language: a Turkish phone opening movieswrapped.com gets the
+# Turkish signup page. Only `/` does this, so the language links always work.
+# Crawlers send no language and get /join. Delete these four on Dec 31 too.
+[[redirects]]
+  from = "/"
+  to = "/tr"
+  status = 302
+  force = true
+  conditions = {Language = ["tr"]}
+
+[[redirects]]
+  from = "/"
+  to = "/es"
+  status = 302
+  force = true
+  conditions = {Language = ["es"]}
+
+[[redirects]]
+  from = "/"
+  to = "/id"
+  status = 302
+  force = true
+  conditions = {Language = ["id"]}
+
+[[redirects]]
+  from = "/"
+  to = "/pt-br"
+  status = 302
+  force = true
+  conditions = {Language = ["pt"]}
+
 [[redirects]]
   from = "/"
   to = "/join"
