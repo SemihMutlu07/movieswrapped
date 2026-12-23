@@ -343,3 +343,17 @@ def test_cli_defaults_to_dry_run(tmp_path: Path, capsys):
     assert code == 0
     assert "dry-run: nothing written" in captured.out
     assert "pool 2" in captured.out
+
+
+def test_only_people_who_opted_in_are_matched():
+    rows = [_row(name, SHARED) for name in ("ada", "bea", "cam")]
+    assert set(build_pool(rows, opt_in={"ada", "bea"})) == {"ada", "bea"}
+    assert build_pool(rows, opt_in=set()) == {}
+
+
+def test_commit_refuses_without_consent(tmp_path: Path, capsys):
+    empty = tmp_path / "in.txt"
+    empty.write_text("# nobody yet\n", encoding="utf-8")
+    assert main(["--commit"]) == 2
+    assert main(["--commit", "--opt-in-file", str(empty)]) == 2
+    assert "without agreeing" in capsys.readouterr().out
