@@ -316,3 +316,24 @@ async def test_count_reads_the_content_range_total(supabase_on):
 async def test_helpers_return_none_when_supabase_is_off():
     assert await supabase_ops.insert_new("year_requests", {}, on_conflict="username,email") is None
     assert await supabase_ops.count("year_requests") is None
+
+
+@pytest.mark.asyncio
+async def test_health_reports_a_signup_that_could_not_be_saved(monkeypatch):
+    from httpx import ASGITransport, AsyncClient
+
+    from app.main import create_app
+    from app.routes import waitlist
+
+    waitlist._failed_saves.clear()
+    monkeypatch.setattr(supabase_ops, "count", AsyncMock(return_value=900))
+    insert = AsyncMock()
+    monkeypatch.setattr(supabase_ops, "insert", insert)
+    async with AsyncClient(transport=ASGITransport(app=create_app()), base_url="https://test") as client:
+        assert (await client.get("/health/waitlist")).status_code == 200
+        waitlist._note_failed_save()
+        bad = await client.get("/health/waitlist")
+        assert bad.status_code == 503 and bad.json() == {"ok": False, "database": True, "failed_signups_30m": 1}
+        waitlist._failed_saves.clear()
+        monkeypatch.setattr(supabase_ops, "count", AsyncMock(return_value=None))
+        assert (await client.get("/health/waitlist")).json()["database"] is False
