@@ -2,6 +2,8 @@
 
 import { filmHasPoster, filmImageSrc } from '@/lib/story-lab/buildYearStory'
 import { scoreOf } from '@/lib/story-lab/rating'
+import { yearMomentStats } from '@/lib/story-year/yearMoments'
+import { momentCopy, personaFor } from '@/lib/wrap-moments/moments'
 import type { WrappedStory } from '@/lib/story-year/fromYearPayload'
 import { useOptionalI18n } from '@/i18n/I18nProvider'
 import { posterExportSrc } from '@/lib/story-year/posterExport'
@@ -28,8 +30,10 @@ export function YearShareCard({
   mode?: 'display' | 'export'
 }) {
   const films = shareFilms(story)
-  const copy = storyCopy(useOptionalI18n()?.locale ?? 'tr')
+  const locale = useOptionalI18n()?.locale ?? 'tr'
+  const copy = storyCopy(locale)
   const average = scoreOf(story.stats.average)
+  const persona = story.stats.uniqueFilms >= 8 ? momentCopy(locale).personas[personaFor(yearMomentStats(story))].name : null
   const count = story.stats.uniqueFilms || story.stats.logs
   return (
     <article
@@ -44,8 +48,9 @@ export function YearShareCard({
         ['--hi' as string]: theme.hi,
       }}
     >
-      <p className="share-kicker">Movies Wrapped · {story.year}</p>
+      <p className="share-kicker" lang="en">Movies Wrapped · {story.year}</p>
       <h2 className="share-name"><span className="share-at">@</span>{story.username}</h2>
+      {persona ? <p className="share-persona">{persona}</p> : null}
       <p className="share-count">{count.toLocaleString('tr-TR')}</p>
       <p className="share-label">{copy.filmsWord(count)}</p>
       {average != null ? <p className="share-avg">{copy.average} {average.toFixed(2)}</p> : null}
@@ -59,7 +64,7 @@ export function YearShareCard({
           )
         })}
       </div>
-      <p className="share-foot">movieswrapped.com/u/{story.username}</p>
+      <p className="share-foot" lang="en">movieswrapped.com/u/{story.username}</p>
     </article>
   )
 }

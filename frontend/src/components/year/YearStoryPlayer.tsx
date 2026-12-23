@@ -10,15 +10,19 @@ import { useOptionalI18n } from '@/i18n/I18nProvider'
 import { storyCopy } from '@/lib/story-year/storyCopy'
 import { approvedSide, type CardId } from '@/lib/story-lab/variant'
 import { FILM_TWIN_CARD_ID } from '@/lib/story-year/filmTwin'
+import { isMoment, type MomentId } from '@/lib/story-year/yearMoments'
 import type { WrappedStory } from '@/lib/story-year/fromYearPayload'
 import { SHARE_THEME_IDS, shareTheme, type ShareThemeId } from '@/lib/story-year/shareThemes'
 import { downloadBlob, exportSharePng, shareImageFile } from '@/lib/story-year/exportShareCard'
 
+import { YearMomentCard } from './YearMomentCard'
 import { YearShareCard } from './YearShareCard'
 
 const BEAT_MS = 5600
+/** Long enough to read the verdict, short enough to run into the reveal. */
+const VERDICT_MS = 2400
 
-type Beat = CardId | typeof FILM_TWIN_CARD_ID | 'share'
+type Beat = CardId | MomentId | typeof FILM_TWIN_CARD_ID | 'share'
 
 export function YearStoryPlayer({
   story,
@@ -28,7 +32,7 @@ export function YearStoryPlayer({
   initialTheme = null,
 }: {
   story: WrappedStory
-  cards: Array<CardId | typeof FILM_TWIN_CARD_ID>
+  cards: Array<CardId | MomentId | typeof FILM_TWIN_CARD_ID>
   onShareLink?: () => void
   initialBeat?: Beat | null
   initialTheme?: ShareThemeId | null
@@ -54,22 +58,30 @@ export function YearStoryPlayer({
   const [exporting, setExporting] = useState(false)
   const [exportNote, setExportNote] = useState('')
   const exportRef = useRef<HTMLDivElement>(null)
+  const [pick, setPick] = useState<string | null>(null)
+  /** How far into the beat we are, so letting go of a hold carries on instead of starting over. */
+  const elapsedRef = useRef(0)
   const holdRef = useRef<{ x: number, y: number, at: number, held: boolean } | null>(null)
 
   const beat = beats[index] ?? 'share'
   const onShare = beat === 'share'
+  const asking = beat === '18-tahmin' && pick === null
+  const beatMs = beat === '18-tahmin' ? VERDICT_MS : BEAT_MS
 
   const go = useCallback((next: number) => {
     setIndex(Math.max(0, Math.min(beats.length - 1, next)))
     setProgress(0)
   }, [beats.length])
 
+  useEffect(() => { elapsedRef.current = 0 }, [beat])
+
   useEffect(() => {
-    if (paused || onShare || reduce) return
+    if (paused || onShare || reduce || asking) return
     let frame = 0
-    const started = performance.now()
+    const started = performance.now() - elapsedRef.current
     const tick = (now: number) => {
-      const t = Math.min(1, (now - started) / BEAT_MS)
+      elapsedRef.current = now - started
+      const t = Math.min(1, elapsedRef.current / beatMs)
       setProgress(t)
       if (t >= 1) {
         setIndex((current) => Math.min(beats.length - 1, current + 1))
@@ -80,7 +92,7 @@ export function YearStoryPlayer({
     }
     frame = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(frame)
-  }, [beat, beats.length, onShare, paused, reduce])
+  }, [asking, beat, beatMs, beats.length, onShare, paused, reduce])
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
@@ -200,6 +212,17 @@ export function YearStoryPlayer({
           >
             {beat === 'share' ? <YearShareCard story={story} theme={theme} /> : beat === FILM_TWIN_CARD_ID && story.filmTwin ? (
               <FilmTwinCard story={story} twin={story.filmTwin} step={index} steps={beats.length} />
+            ) : isMoment(beat) ? (
+              <YearMomentCard
+                story={story}
+                card={beat}
+                step={index}
+                steps={beats.length}
+                motion={!paused && !reduce}
+                pick={pick}
+                onPick={setPick}
+                onSkip={() => go(index + 1)}
+              />
             ) : beat !== FILM_TWIN_CARD_ID ? (
               <StoryCard
                 story={story}
@@ -213,7 +236,7 @@ export function YearStoryPlayer({
             ) : null}
           </motion.div>
         </AnimatePresence>
-        {beat !== 'share' ? (
+        {beat !== 'share' && !asking ? (
           <>
             <button type="button" className="year-hit year-hit-back" aria-label="Previous story" onPointerDown={(event) => event.stopPropagation()} onClick={() => go(index - 1)} />
             <button type="button" className="year-hit year-hit-next" aria-label="Next story" onPointerDown={(event) => event.stopPropagation()} onClick={() => go(index + 1)} />
