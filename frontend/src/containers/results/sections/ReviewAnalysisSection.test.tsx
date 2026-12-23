@@ -88,7 +88,7 @@ describe('ReviewAnalysisSection', () => {
     const loveButton = screen.getByRole('button', { name: /love/i });
     await userEvent.click(loveButton);
     expect(screen.getByText((_, node) => {
-      return node?.tagName.toLowerCase() === 'p' && Boolean(node.textContent?.includes('Filtering: "love"'));
+      return node?.tagName.toLowerCase() === 'p' && Boolean(node.textContent?.includes('Filter: “love”'));
     })).toBeInTheDocument();
   });
 
@@ -116,7 +116,7 @@ describe('ReviewAnalysisSection', () => {
 
     expect(screen.getByText('Many Words (2024)')).toBeInTheDocument();
     expect(screen.getByText('8')).toBeInTheDocument();
-    expect(screen.getByText('words on your longest review')).toBeInTheDocument();
+    expect(screen.getByText('words in your longest review')).toBeInTheDocument();
   });
 
   it('hides like-based sort when the export has no like counts', () => {
@@ -142,7 +142,7 @@ describe('ReviewAnalysisSection', () => {
 
     expect(screen.queryByRole('button', { name: /Most liked/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Hidden gems/i })).not.toBeInTheDocument();
-    expect(screen.getByText(/Like counts are not in the Letterboxd export/i)).toBeInTheDocument();
+    expect(screen.getByText(/Letterboxd exports don’t include likes/i)).toBeInTheDocument();
   });
 
   it('shows the backend longest-review summary when detailed reviews are unavailable', () => {
@@ -158,6 +158,6 @@ describe('ReviewAnalysisSection', () => {
 
     expect(screen.getByText('Legacy Summary (2022)')).toBeInTheDocument();
     expect(screen.getByText('640')).toBeInTheDocument();
-    expect(screen.getByText('characters on your longest review')).toBeInTheDocument();
+    expect(screen.getByText('characters in your longest review')).toBeInTheDocument();
   });
 });

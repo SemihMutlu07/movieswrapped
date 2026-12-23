@@ -1,5 +1,7 @@
 'use client';
 
+import { languageName, useResultsCopy } from '@/containers/results/resultsCopy';
+import { useOptionalI18n } from '@/i18n/I18nProvider';
 import React, { useState, useMemo } from 'react';
 import Section from '@/components/results/Section';
 import { motion } from 'framer-motion';
@@ -9,12 +11,6 @@ import LangModal from '@/containers/results/sections/LangModal';
 const LanguagesPieChart = dynamic(() => import('@/containers/results/LanguagesPieChart'), { ssr: false });
 
 const COLORS = ['#f97316', '#a855f7', '#3b82f6', '#10b981', '#eab308', '#059669', '#ec4899'];
-
-const LANGUAGE_LABEL: Record<string, string> = {
-  en: 'English', fr: 'French', ja: 'Japanese', es: 'Spanish', ko: 'Korean',
-  de: 'German', it: 'Italian', ru: 'Russian', pt: 'Portuguese', zh: 'Chinese',
-  hi: 'Hindi', sv: 'Swedish', no: 'Norwegian', da: 'Danish', fi: 'Finnish', tr: 'Türkçe'
-};
 
 type Row = { language: string; count: number };
 
@@ -33,6 +29,8 @@ export function normalizeLanguageKey(value: unknown): string | null {
 }
 
 export default function LanguagesLeaderboard({ data, allFilms }: { data: Row[]; allFilms: any[] }) {
+  const c = useResultsCopy();
+  const locale = useOptionalI18n()?.locale ?? 'en';
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedLanguage, setSelectedLanguage] = useState<string | null>(null);
   const [hoveredLanguage, setHoveredLanguage] = useState<string | null>(null);
@@ -75,7 +73,7 @@ export default function LanguagesLeaderboard({ data, allFilms }: { data: Row[]; 
   };
 
   return (
-    <Section title="Languages" subtitle="Your cinematic linguistic profile">
+    <Section title={c.languagesTitle} subtitle={c.languagesSubtitle}>
       <div className="grid w-full gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(260px,360px)] lg:items-center">
         <motion.div
           className="relative h-[260px] overflow-hidden rounded-2xl border border-white/[0.06] bg-slate-950/40"
@@ -91,19 +89,19 @@ export default function LanguagesLeaderboard({ data, allFilms }: { data: Row[]; 
             onHover={setHoveredLanguage}
             onLeave={() => setHoveredLanguage(null)}
             onSliceClick={handleLanguageClick}
-            languageLabel={LANGUAGE_LABEL}
+            languageLabel={Object.fromEntries(sortedData.map((d) => [d.language, languageName(locale, d.language)]))}
           />
           <div className="pointer-events-none absolute inset-0 grid place-items-center">
             <div className="text-center">
               <p className="text-4xl font-black text-white">{sortedData.length}</p>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500">languages</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500">{c.languagesCount(sortedData.length)}</p>
             </div>
           </div>
         </motion.div>
 
         <div className="grid gap-2">
           {sortedData.map((d, i) => {
-            const name = LANGUAGE_LABEL[d.language] || d.language.toUpperCase();
+            const name = languageName(locale, d.language);
             const color = COLORS[i % COLORS.length];
             const pct = total ? Math.round((d.count / total) * 100) : 0;
 
@@ -123,7 +121,7 @@ export default function LanguagesLeaderboard({ data, allFilms }: { data: Row[]; 
                   <span className="h-3 w-3 shrink-0 rounded-full" style={{ backgroundColor: color }} />
                   <span className="min-w-0">
                     <span className="block truncate text-sm font-semibold text-white">{name}</span>
-                    <span className="block text-[11px] text-slate-500">{pct}% of tracked language data</span>
+                    <span className="block text-[11px] text-slate-500">{c.languageShare(pct)}</span>
                   </span>
                 </span>
                 <span className="font-mono text-sm font-semibold text-slate-200">{d.count.toLocaleString()}</span>
@@ -142,7 +140,7 @@ export default function LanguagesLeaderboard({ data, allFilms }: { data: Row[]; 
             setSelectedLanguage(null);
           }}
           language={selectedLanguage}
-          languageLabel={LANGUAGE_LABEL[selectedLanguage] || selectedLanguage.toUpperCase()}
+          languageLabel={languageName(locale, selectedLanguage)}
           count={sortedData.find(d => d.language === selectedLanguage)?.count ?? 0}
           films={selectedFilms}
         />

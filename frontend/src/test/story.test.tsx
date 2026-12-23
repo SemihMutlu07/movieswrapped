@@ -446,7 +446,7 @@ describe('buildSlides', () => {
       </I18nProvider>,
     );
     expect(screen.getByText('Kısa versiyon buydu')).toBeInTheDocument();
-    expect(screen.getByText('Tüm resim seni bekliyor.')).toBeInTheDocument();
+    expect(screen.getByText('Tamamı seni bekliyor.')).toBeInTheDocument();
   });
 
   it('builds the review-personality slide with cinematic sequence and i18n body', () => {

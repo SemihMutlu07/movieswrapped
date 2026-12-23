@@ -14,6 +14,7 @@
  * Gating: if rated_films is absent or has < 5 entries, hide section.
  */
 
+import { useResultsCopy } from '@/containers/results/resultsCopy';
 import React, { useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { getPosterUrl } from '@/lib/analytics';
@@ -95,6 +96,7 @@ export default function RatingDeviation({ stats }: { stats: StatsData }) {
 
 function RatingDeviationInner({ stats }: { stats: StatsWithAverageRating }) {
   const { t } = useI18n();
+  const c = useResultsCopy();
   const compact = useCompactLayout();
   const [tab, setTab] = useState<SubTab>('higher');
   const [selectedFilm, setSelectedFilm] = useState<EnrichedFilm | null>(null);
@@ -170,15 +172,15 @@ function RatingDeviationInner({ stats }: { stats: StatsWithAverageRating }) {
           <div>
             <h3 className="text-base font-bold text-white">{t('results.ratingOutliers.title')}</h3>
             <p className="text-xs text-slate-300 mt-0.5">
-              Where your rating diverges most from the crowd · your avg ★ {userAvg.toFixed(2)}
+              {c.outliersSubtitle(userAvg.toFixed(2))}
             </p>
           </div>
           <div className="relative flex items-center gap-1 p-0.5 bg-slate-800/60 border border-slate-700/30 rounded-full">
             <SubtabButton active={tab === 'higher'} color="green" arrow="up" onClick={() => handleTabChange('higher')}>
-              Rated Higher
+              {c.ratedHigher}
             </SubtabButton>
             <SubtabButton active={tab === 'lower'} color="red" arrow="down" onClick={() => handleTabChange('lower')}>
-              Rated Lower
+              {c.ratedLower}
             </SubtabButton>
           </div>
         </div>
@@ -187,8 +189,8 @@ function RatingDeviationInner({ stats }: { stats: StatsWithAverageRating }) {
         {shown.length === 0 && (
           <p className="text-sm text-slate-500 italic text-center py-8">
             {tab === 'higher'
-              ? 'No films rated above your average.'
-              : 'No films rated below your average.'}
+              ? c.noneHigher
+              : c.noneLower}
           </p>
         )}
 
@@ -229,6 +231,7 @@ function FilmPosterCard({
   onOpenModal?: (film: EnrichedFilm) => void;
   className?: string;
 }) {
+  const c = useResultsCopy();
   const [imgFailed, setImgFailed] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const imageUrl = film.poster_path ? getPosterUrl(film.poster_path, 'grid') : null;
@@ -263,7 +266,7 @@ function FilmPosterCard({
             onError={() => setImgFailed(true)}
           />
         ) : (
-          <PosterImage src={showFallback ? null : imageUrl} alt={`${film.title} poster`} />
+          <PosterImage src={showFallback ? null : imageUrl} alt={c.poster(film.title)} />
         )}
         {/* Delta badge */}
         <span
@@ -296,7 +299,7 @@ function FilmPosterCard({
             }}
             className="mt-1 text-[11px] font-semibold px-4 py-2 rounded-full bg-orange-500/20 text-orange-400 border border-orange-500/30 hover:bg-orange-500/30 transition-colors text-center"
           >
-            View Details
+            {c.viewDetails}
           </button>
         </div>
       </div>
@@ -305,7 +308,7 @@ function FilmPosterCard({
       <div className="min-w-0 px-0.5 space-y-0.5">
         <p className="text-xs font-medium text-white leading-tight line-clamp-1">{film.title}</p>
         <p className="text-[10px] sm:text-[11px] text-slate-400 leading-tight whitespace-nowrap overflow-hidden text-ellipsis">
-          ★ {film.rating.toFixed(1)} vs community {film.communityRating.toFixed(1)}
+          {c.versus(film.rating.toFixed(1), film.communityRating.toFixed(1))}
         </p>
       </div>
     </div>

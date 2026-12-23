@@ -1,5 +1,6 @@
 'use client';
 
+import { useResultsCopy } from '@/containers/results/resultsCopy';
 import React, { useEffect, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { X } from 'lucide-react';
@@ -33,6 +34,7 @@ export function FilmHistory({
   userAvg?: number | null;
 }) {
   const { t } = useI18n();
+  const c = useResultsCopy();
   const primary = '#f97316';
   const [selectedDecade, setSelectedDecade] = useState<DecadeBucket | null>(null);
   const [selectedFilm, setSelectedFilm] = useState<RatingBucketFilm | null>(null);
@@ -87,7 +89,7 @@ export function FilmHistory({
 
   return (
     <>
-      <Section title="Film History" subtitle="Your journey through cinema decades">
+      <Section title={c.historyTitle} subtitle={c.historySubtitle}>
         <div className="w-full h-56 md:h-72 lg:h-80 px-2 md:px-0">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart
@@ -128,7 +130,7 @@ export function FilmHistory({
                   active && payload?.length ? (
                     <div className="bg-slate-900/95 backdrop-blur-sm p-2 md:p-3 rounded-lg border border-orange-500/40 text-white shadow-2xl">
                       <p className="font-bold text-sm md:text-lg mb-1">{String(label)}</p>
-                      <p className="text-orange-400 font-semibold text-xs md:text-sm">{`${payload[0].value} films`}</p>
+                      <p className="text-orange-400 font-semibold text-xs md:text-sm">{c.films(Number(payload[0].value))}</p>
                       {filmsByDecade.size > 0 && (
                         <p className="text-slate-400 text-[10px] mt-1">{t('results.films.clickPoint')}</p>
                       )}
@@ -180,6 +182,7 @@ export function RatingsBar({
   userAvg?: number | null;
 }) {
   const { t } = useI18n();
+  const c = useResultsCopy();
   const rating = '#eab308';
   const [selectedBucket, setSelectedBucket] = useState<RatingBucket | null>(null);
 
@@ -226,7 +229,7 @@ export function RatingsBar({
   };
   return (
     <>
-      <Section title="Rating Patterns" subtitle="How you rate films">
+      <Section title={c.ratingTitle} subtitle={c.ratingSubtitle}>
         {mostCommonRating != null && (
           <div className="mb-3 flex items-center gap-2">
             <span className="text-xs uppercase tracking-wider text-slate-500 font-medium">{t('results.films.mostGivenRating')}</span>
@@ -336,6 +339,7 @@ export function RatingBucketModal({
   onClose: () => void;
 }) {
   const { t } = useI18n();
+  const c = useResultsCopy();
   const [posterPage, setPosterPage] = useState(1);
 
   useEffect(() => {
@@ -350,7 +354,7 @@ export function RatingBucketModal({
     <IsolatedModal
       open={bucket != null}
       onClose={onClose}
-      label={bucket ? `${bucket.label} rating bucket` : undefined}
+      label={bucket ? c.bucketLabel(bucket.label) : undefined}
       panelClassName="max-w-4xl rounded-2xl border border-yellow-400/20 bg-[#161616] shadow-2xl"
     >
       {bucket && (
@@ -360,13 +364,13 @@ export function RatingBucketModal({
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-yellow-300/70">{t('results.films.ratingBucket')}</p>
               <h3 className="mt-1 text-2xl font-black text-white">{bucket.label}</h3>
               <p className="mt-1 text-sm text-slate-400">
-                {bucket.films.length} film{bucket.films.length === 1 ? '' : 's'} sorted by community rating
+                {c.byCommunity(bucket.films.length)}
               </p>
             </div>
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close rating bucket"
+              aria-label={c.closeBucket}
               className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-slate-400 transition-colors hover:bg-white/[0.06] hover:text-white"
             >
               <X className="h-4 w-4" />
@@ -381,14 +385,14 @@ export function RatingBucketModal({
                   className="min-w-0 text-left"
                 >
                   <div className="relative aspect-[2/3] overflow-hidden rounded-xl bg-slate-900 ring-1 ring-white/10">
-                    <PosterImage src={poster} alt={`${film.title} poster`} />
+                    <PosterImage src={poster} alt={c.poster(film.title)} />
                     <span className="absolute bottom-2 right-2 rounded-full bg-black/80 px-2 py-0.5 text-xs font-bold text-yellow-300">
                       ★ {film.rating.toFixed(1)}
                     </span>
                   </div>
                   <p className="mt-2 line-clamp-2 text-xs font-semibold leading-tight text-white">{film.title}</p>
                   <p className="mt-0.5 text-[11px] text-slate-500">
-                    {film.year ?? '—'} · avg ★ {film.communityRating ? film.communityRating.toFixed(1) : '—'}
+                    {film.year ?? '—'} · {c.communityShort(film.communityRating ? film.communityRating.toFixed(1) : '—')}
                   </p>
                 </div>
               );
@@ -401,7 +405,7 @@ export function RatingBucketModal({
                 onClick={() => setPosterPage((p) => p + 1)}
                 className="w-full rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold transition-colors py-2.5"
               >
-                Show more films
+                {c.showMoreFilms}
               </button>
             </div>
           )}
@@ -425,6 +429,7 @@ function DecadeModal({
   onClose: () => void;
   onSelectFilm: (film: RatingBucketFilm) => void;
 }) {
+  const c = useResultsCopy();
   const [posterPage, setPosterPage] = useState(1);
   useEffect(() => {
     if (!bucket) setPosterPage(1);
@@ -437,23 +442,23 @@ function DecadeModal({
     <IsolatedModal
       open={bucket != null}
       onClose={onClose}
-      label={bucket ? `${bucket.decade} films` : undefined}
+      label={bucket ? c.decadeFilms(bucket.decade) : undefined}
       panelClassName="max-w-4xl rounded-2xl border border-purple-400/20 bg-[#161616] shadow-2xl"
     >
       {bucket && (
         <>
           <header className="flex shrink-0 items-start justify-between gap-4 border-b border-white/[0.06] px-5 py-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-purple-300/70">Decade</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-purple-300/70">{c.decade}</p>
               <h3 className="mt-1 text-2xl font-black text-white">{bucket.decade}</h3>
               <p className="mt-1 text-sm text-slate-400">
-                {bucket.films.length} film{bucket.films.length === 1 ? '' : 's'} sorted by year
+                {c.byYear(bucket.films.length)}
               </p>
             </div>
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close decade films"
+              aria-label={c.closeDecade}
               className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-slate-400 transition-colors hover:bg-white/[0.06] hover:text-white"
             >
               <X className="h-4 w-4" />
@@ -470,14 +475,14 @@ function DecadeModal({
                   className="group min-w-0 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-300"
                 >
                   <div className="relative aspect-[2/3] overflow-hidden rounded-xl bg-slate-900 ring-1 ring-white/10 transition-transform duration-150 group-hover:scale-[1.02] group-hover:ring-purple-300/40">
-                    <PosterImage src={poster} alt={`${film.title} poster`} />
+                    <PosterImage src={poster} alt={c.poster(film.title)} />
                     <span className="absolute bottom-2 right-2 rounded-full bg-black/80 px-2 py-0.5 text-xs font-bold text-purple-300">
                       {film.year ?? '—'}
                     </span>
                   </div>
                   <p className="mt-2 line-clamp-2 text-xs font-semibold leading-tight text-white">{film.title}</p>
                   <p className="mt-0.5 text-[11px] text-slate-500">
-                    {film.rating ? `★ ${film.rating.toFixed(1)}` : 'unrated'}
+                    {film.rating ? `★ ${film.rating.toFixed(1)}` : c.unrated}
                   </p>
                 </button>
               );
@@ -490,7 +495,7 @@ function DecadeModal({
                 onClick={() => setPosterPage((p) => p + 1)}
                 className="w-full rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold transition-colors py-2.5"
               >
-                Show more films
+                {c.showMoreFilms}
               </button>
             </div>
           )}
