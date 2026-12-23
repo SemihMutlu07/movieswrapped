@@ -12,7 +12,7 @@ from fastapi.responses import JSONResponse
 
 from app.security import enforce_rate_limit
 from app.services.diary_year import DiaryYearError, WRAPPED_YEAR, get_year_teaser
-from app.services.year_store import read_published_year
+from app.services.year_store import StoreUnavailable, read_published_year
 
 router = APIRouter()
 
@@ -55,7 +55,9 @@ async def year_wrapped(
     username: str = Query(""),
     year: int = Query(WRAPPED_YEAR),
 ):
-    enforce_rate_limit(request, "year_wrapped", limit=8, window=60)
+    # Phones on one mobile carrier often share an address, and on Dec 31 they all
+    # open their wrap at once. Ready wraps come from memory, so this can be generous.
+    enforce_rate_limit(request, "year_wrapped", limit=120, window=60)
     handle = username.strip().lstrip("@").lower()
     if not _USERNAME.match(handle):
         raise HTTPException(status_code=400, detail={
@@ -70,7 +72,13 @@ async def year_wrapped(
     key = (handle, year)
     payload = _cached_ready(key)
     if payload is None:
-        payload = await read_published_year(handle, year)
+        try:
+            payload = await read_published_year(handle, year)
+        except StoreUnavailable:
+            raise HTTPException(status_code=503, headers={"Retry-After": "3"}, detail={
+                "error_code": "wrap_unavailable",
+                "message": "We could not load this wrap right now. Try again in a moment.",
+            })
         if payload.get("state") == "ready":
             _remember_ready(key, payload)
     response = JSONResponse(content=payload)

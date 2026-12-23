@@ -185,7 +185,8 @@ export default function YearWrapped({
               {failure.code === 'scrape_blocked' && t('year.blockedTitle')}
               {failure.code === 'rate_limited' && t('year.rateTitle')}
               {failure.code === 'timeout' && t('year.timeoutTitle')}
-              {!['user_not_found', 'private_diary', 'scrape_blocked', 'rate_limited', 'timeout'].includes(failure.code) && t('year.failedTitle')}
+              {failure.code === 'wrap_unavailable' && t('year.loadFailedTitle')}
+              {!['user_not_found', 'private_diary', 'scrape_blocked', 'rate_limited', 'timeout', 'wrap_unavailable'].includes(failure.code) && t('year.failedTitle')}
             </h1>
             <p className="mt-3 text-sm leading-6 text-white/80">
               {failure.code === 'user_not_found' && t('year.notFoundBody')}
@@ -193,7 +194,8 @@ export default function YearWrapped({
               {failure.code === 'scrape_blocked' && t('year.blockedBody')}
               {failure.code === 'rate_limited' && t('year.rateBody')}
               {failure.code === 'timeout' && t('year.timeoutBody')}
-              {!['user_not_found', 'private_diary', 'scrape_blocked', 'rate_limited', 'timeout'].includes(failure.code) && failure.message}
+              {failure.code === 'wrap_unavailable' && t('year.loadFailedBody')}
+              {!['user_not_found', 'private_diary', 'scrape_blocked', 'rate_limited', 'timeout', 'wrap_unavailable'].includes(failure.code) && failure.message}
             </p>
             {blocked.length > 0 && (
               <div className="mt-5">
@@ -210,6 +212,15 @@ export default function YearWrapped({
                 </ul>
               </div>
             )}
+            {failure.code === 'wrap_unavailable' ? (
+              <button
+                type="button"
+                onClick={() => window.location.reload()}
+                className="mt-6 min-h-12 w-full bg-[#00e054] px-4 py-3 text-sm font-bold text-[#14181c] sm:w-auto"
+              >
+                {t('year.tryAgain')}
+              </button>
+            ) : (
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <Link href="/upload" className="min-h-12 border border-[#456] px-4 py-3 text-center text-sm font-semibold text-[#9ab]">
                 {t('year.back')}
@@ -218,6 +229,7 @@ export default function YearWrapped({
                 {t('year.zip')}
               </Link>
             </div>
+            )}
           </section>
         )}
 

@@ -22,6 +22,9 @@ _background_tasks: set[asyncio.Task] = set()
 _access_token: str | None = None
 _access_token_expires_at = 0.0
 _auth_lock = asyncio.Lock()
+# Loading the CA bundle takes ~15 ms of CPU, and httpx does it for every new
+# client. One wrap page makes several calls, so all clients share this one.
+_ssl_context = httpx.create_ssl_context()
 
 
 async def _auth_headers() -> dict[str, str]:
@@ -30,7 +33,7 @@ async def _auth_headers() -> dict[str, str]:
         raise RuntimeError("Supabase ops credentials are not configured")
     async with _auth_lock:
         if not _access_token or time.monotonic() >= _access_token_expires_at:
-            async with httpx.AsyncClient(timeout=5.0) as client:
+            async with httpx.AsyncClient(timeout=5.0, verify=_ssl_context) as client:
                 response = await client.post(
                     f"{settings.supabase_url}/auth/v1/token",
                     params={"grant_type": "password"},
@@ -48,7 +51,7 @@ async def _auth_headers() -> dict[str, str]:
 
 
 async def _client() -> httpx.AsyncClient:
-    return httpx.AsyncClient(headers=await _auth_headers(), timeout=5.0)
+    return httpx.AsyncClient(headers=await _auth_headers(), timeout=5.0, verify=_ssl_context)
 
 
 def fire_and_forget(coro: Coroutine[Any, Any, Any]) -> None:
