@@ -824,3 +824,95 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+
+/* Paper ticket chrome for this wrap preview. Same cards and diary data. */
+html:has([data-wrap-chrome='paper']),
+body:has([data-wrap-chrome='paper']) {
+  background: #e7dcc8;
+}
+
+[data-wrap-chrome='paper'].year-player,
+[data-wrap-chrome='paper'] .year-player,
+.year-story-harness,
+.year-story-hidden,
+.year-story-boot {
+  background: #e7dcc8;
+  color: #1a1612;
+}
+
+[data-wrap-chrome='paper'] .year-player-stage,
+.year-story-harness .year-story-frame {
+  background: #f3ebdd;
+}
+
+[data-wrap-chrome='paper'] .slab-card,
+.year-story-harness .slab-card,
+.year-story-frame .slab-card {
+  --bg: #f3ebdd !important;
+  --fg: #1a1612 !important;
+  --hi: #8b1e3f !important;
+  --hi2: #0f4c5c !important;
+  box-shadow: inset 0 0 0 1px rgba(26, 22, 18, 0.08);
+}
+
+[data-wrap-chrome='paper'] .slab-btn,
+.year-story-harness .slab-btn,
+.year-story-frame .slab-btn {
+  color: #f7f1e6;
+}
+
+[data-wrap-chrome='paper'] .film-twin-badge,
+.year-story-harness .film-twin-badge,
+.year-story-frame .film-twin-badge {
+  color: #f7f1e6;
+}
+
+[data-wrap-chrome='paper'] .year-pause {
+  background: rgba(26, 22, 18, 0.12);
+  color: #1a1612;
+}
+
+[data-wrap-chrome='paper'] .year-bars i {
+  background: rgba(26, 22, 18, 0.18);
+}
+
+[data-wrap-chrome='paper'] .year-bars b {
+  background: #1a1612;
+}
+
+[data-wrap-chrome='paper'] .year-share-go {
+  background: #8b1e3f;
+  color: #f7f1e6;
+}
+
+[data-wrap-chrome='paper'] .year-share-go.ghost {
+  background: transparent;
+  color: #1a1612;
+  border: 1px solid rgba(26, 22, 18, 0.35);
+}
+
+[data-wrap-chrome='paper'] .year-share-note {
+  color: #1a1612;
+}
+
+[data-wrap-chrome='paper'] .year-share-themes button[aria-selected='true'] {
+  outline-color: #1a1612;
+}
+
+[data-wrap-chrome='paper'] [data-testid='story-language-switch'] {
+  border-color: rgba(26, 22, 18, 0.16) !important;
+  background: rgba(243, 235, 221, 0.92) !important;
+}
+
+[data-wrap-chrome='paper'] [data-testid='story-language-switch'] button[aria-pressed='true'] {
+  background: #8b1e3f !important;
+  color: #f7f1e6 !important;
+}
+
+[data-wrap-chrome='paper'] [data-testid='story-language-switch'] button[aria-pressed='false'] {
+  color: #5c5348 !important;
+}
+
+[data-wrap-chrome='paper'] [data-testid='story-language-switch'] button[aria-pressed='false']:hover {
+  color: #1a1612 !important;
+}

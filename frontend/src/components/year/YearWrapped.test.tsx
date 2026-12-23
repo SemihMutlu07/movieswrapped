@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -57,6 +60,8 @@ describe('YearWrapped', () => {
     const story = await screen.findByTestId('year-story');
     expect(story).toHaveAttribute('data-status', 'tiny');
     expect(story).toHaveAttribute('data-player', 'true');
+    expect(story).toHaveAttribute('data-wrap-chrome', 'paper');
+    expect(screen.getByRole('main')).toHaveAttribute('data-wrap-chrome', 'paper');
     expect(story).toHaveTextContent('@semihmutsuz');
     expect(story).toHaveTextContent('3');
     expect(fetchYearWrapped.mock.calls[0][0]).toBe('semihmutsuz');
@@ -373,5 +378,15 @@ describe('YearWrapped', () => {
       locale: 'en',
     });
     expect(JSON.stringify(analyticsMocks.trackEvent.mock.calls)).not.toContain('ada');
+  });
+
+  it('paints the year wrap with paper chrome instead of charcoal', () => {
+    const css = readFileSync(resolve(__dirname, 'year-story.css'), 'utf8');
+    expect(css).toContain("[data-wrap-chrome='paper']");
+    expect(css).toContain("body:has([data-wrap-chrome='paper'])");
+    expect(css).toContain('--bg: #f3ebdd !important');
+    expect(css).toContain('--fg: #1a1612 !important');
+    expect(css).toContain('--hi: #8b1e3f !important');
+    expect(css).not.toMatch(/\[data-wrap-chrome='paper'\][\s\S]{0,400}#14181c/);
   });
 });

@@ -26,7 +26,7 @@ function StatusCard({
   notice: StoryNotice
   ctaLabel: string
 }) {
-  const theme = THEMES.ink
+  const theme = THEMES.paper
   const i18n = useOptionalI18n()
   const locale = i18n?.locale ?? 'tr'
   const text = statusCopy(locale, story.status, story.stats.logs) ?? notice
@@ -102,13 +102,13 @@ export function YearStoryDeck({
     const card = <StatusCard story={story} notice={story.notice} ctaLabel={ctaLabel} />
     if (only === '00-durum') {
       return (
-        <div className="year-story" data-testid="year-story" data-status={story.status} data-presence="shown">
+        <div className="year-story" data-testid="year-story" data-status={story.status} data-presence="shown" data-wrap-chrome="paper">
           {card}
         </div>
       )
     }
     return (
-      <div className="year-player" data-testid="year-story" data-status={story.status} data-player="true" data-presence="shown">
+      <div className="year-player" data-testid="year-story" data-status={story.status} data-player="true" data-presence="shown" data-wrap-chrome="paper">
         <div className="year-player-stage">
           <div className="year-chrome"><StoryLanguageSwitch /></div>
           {card}
@@ -131,7 +131,7 @@ export function YearStoryDeck({
 
   const cards = deck.filter((item) => item.id === only)
   return (
-    <div className="year-story" data-testid="year-story" data-status={story.status}>
+    <div className="year-story" data-testid="year-story" data-status={story.status} data-wrap-chrome="paper">
       {cards.map((item) => {
         const card = item.id
         const step = deck.findIndex((entry) => entry.id === card)
