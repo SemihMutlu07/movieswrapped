@@ -221,15 +221,15 @@ python -m app.services.import_year_wrapped --year 2026 --commit
 
 ### 4. Film Twin offline precompute
 
-**Not on `main`.** Open PR [#238](https://github.com/SemihMutlu07/movieswrapped/pull/238) adds `backend/scripts/compute_film_twins.py`. After that PR is merged, and only outside an active batch/rescrape window:
+`backend/scripts/compute_film_twins.py`. Only outside an active batch/rescrape window:
 
 ```bash
 cd backend
 python -m scripts.compute_film_twins --year 2026
-python -m scripts.compute_film_twins --year 2026 --commit
+python -m scripts.compute_film_twins --year 2026 --opt-in-file data/film_twin_opt_in.txt --commit
 ```
 
-Default is dry-run. `--commit` writes `film_twin` onto `year_wrapped`. `--from-dir` is a local dry-run source and refuses writes.
+Default is dry-run. `--commit` refuses to run without `--opt-in-file`: nobody is shown to a stranger without agreeing (#243). It writes `film_twin` onto `year_wrapped`. `--from-dir` is a local dry-run source and refuses writes.
 
 ### 5. Pre-drop redirect removal
 
