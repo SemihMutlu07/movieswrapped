@@ -302,7 +302,7 @@ def _as_ready(payload: dict[str, Any], username: str, year: int, store: str) -> 
     return body
 
 
-async def load_wrap_map(year: int) -> Optional[dict[str, dict[str, Any]]]:
+async def load_wrap_map(year: int, *, columns: str = "*", page_size: int = 1000) -> Optional[dict[str, dict[str, Any]]]:
     """Every year_wrapped row for ``year``, or None when the read failed.
 
     None means "do not write a failed attempt": an empty dict means the table
@@ -316,10 +316,9 @@ async def load_wrap_map(year: int) -> Optional[dict[str, dict[str, Any]]]:
 
     found: dict[str, dict[str, Any]] = {}
     offset = 0
-    page_size = 1000
     while True:
         page = await supabase_ops.select_strict("year_wrapped", {
-            "select": "*",
+            "select": columns,
             "year": f"eq.{int(year)}",
             "order": "username.asc",
             "limit": str(page_size),
