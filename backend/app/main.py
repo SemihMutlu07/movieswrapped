@@ -23,6 +23,7 @@ from app.task_manager import cleanup_loop
 from app.routes import analyze, diary_year, feedback, tmdb, waitlist
 from app import admin, supabase_ops
 from app.services.run_log import cleanup_expired_runs
+from app.services import year_compare
 
 logger = logging.getLogger("letterboxd_wrapped")
 logging.basicConfig(
@@ -51,9 +52,11 @@ async def lifespan(app: FastAPI):
     )
     asyncio.create_task(supabase_ops.check_expected_schema())
     _cleanup = asyncio.create_task(cleanup_loop())
+    _compare = asyncio.create_task(year_compare.compare_refresh_loop())
     logger.info("🚀 FastAPI app startup: aiohttp session created.")
     yield
     _cleanup.cancel()
+    _compare.cancel()
     await app.state.aiohttp_session.close()
     logger.info("🌙 FastAPI app shutdown: aiohttp session closed.")
 

@@ -12,6 +12,7 @@ from fastapi.responses import JSONResponse
 
 from app.security import enforce_rate_limit
 from app.services.diary_year import DiaryYearError, WRAPPED_YEAR, get_year_teaser
+from app.services.year_compare import compare_for
 from app.services.year_store import StoreUnavailable, read_published_year
 
 router = APIRouter()
@@ -81,7 +82,11 @@ async def year_wrapped(
             })
         if payload.get("state") == "ready":
             _remember_ready(key, payload)
-    response = JSONResponse(content=payload)
+    if payload.get("state") == "ready":
+        compare = compare_for(handle, payload.get("entries") or [], year)
+    else:
+        compare = None
+    response = JSONResponse(content={**payload, "compare": compare})
     if payload.get("state") == "ready":
         response.headers["Cache-Control"] = "public, s-maxage=300, stale-while-revalidate=3600"
     return response

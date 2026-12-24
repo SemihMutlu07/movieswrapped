@@ -22,12 +22,15 @@ from app import supabase_ops
 @pytest.fixture(autouse=True)
 def _reset_security_state():
     from app.routes.diary_year import reset_ready_cache
+    from app.services.year_compare import reset_compare_cache
 
     reset_rate_limits()
     reset_ready_cache()
+    reset_compare_cache()
     yield
     reset_rate_limits()
     reset_ready_cache()
+    reset_compare_cache()
 
 
 @pytest.fixture(autouse=True, scope="session")
