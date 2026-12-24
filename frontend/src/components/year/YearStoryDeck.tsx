@@ -1,79 +1,20 @@
 'use client'
 
-import Link from 'next/link'
+import { useState } from 'react'
 
-import { StoryLanguageSwitch } from '@/components/LanguageSwitcher'
-import { StoryCard } from '@/components/story-lab/StoryCard'
-import { FilmTwinCard } from '@/components/year/FilmTwinCard'
-import { YearMomentCard } from '@/components/year/YearMomentCard'
-import { YearStoryPlayer } from '@/components/year/YearStoryPlayer'
-import { useOptionalI18n } from '@/i18n/I18nProvider'
-import { statusCopy } from '@/lib/story-year/storyCopy'
 import type { YearWrappedPayload } from '@/lib/api'
 import { yearStoryFromPayload, type WrappedStory } from '@/lib/story-year/fromYearPayload'
-import { visibleCards, type StoryCardId } from '@/lib/story-year/cardPlan'
-import { isMoment } from '@/lib/story-year/yearMoments'
-import { isStatusOnly, type StoryNotice } from '@/lib/story-year/wrapStatus'
-import { approvedSide, THEMES } from '@/lib/story-lab/variant'
+import { isStatusOnly } from '@/lib/story-year/wrapStatus'
+import { wrapCopy, type WrapCopy } from '@/lib/wrap/copy'
+import { deviceWrapLocale, type WrapLocale } from '@/lib/wrap/locale'
+import { wrapPlan, type WrapCardId } from '@/lib/wrap/plan'
+
+import { YearStoryPlayer } from './YearStoryPlayer'
+import { WrapCardView } from './wrap/WrapCards'
 
 import '@/components/story-lab/story-lab.css'
 import './year-story.css'
-
-function StatusCard({
-  story,
-  notice,
-  ctaLabel,
-}: {
-  story: WrappedStory
-  notice: StoryNotice
-  ctaLabel: string
-}) {
-  const theme = THEMES.ink
-  const i18n = useOptionalI18n()
-  const locale = i18n?.locale ?? 'tr'
-  const text = statusCopy(locale, story.status, story.stats.logs) ?? notice
-  const preparing = story.status === 'preparing'
-  const title = preparing && i18n ? i18n.t('year.preparingTitle') : text.title
-  const body = preparing && i18n ? i18n.t('year.preparingBody') : text.body
-  return (
-    <div className="year-story-frame">
-      <div>
-        <article
-          className="slab-card"
-          lang={locale}
-          data-card="00-durum"
-          data-frame="story"
-          data-scale="md"
-          data-layout="standard"
-          data-poster="flat"
-          data-motion="off"
-          role="note"
-          aria-label={title}
-          style={{
-            ['--bg' as string]: theme.bg,
-            ['--fg' as string]: theme.fg,
-            ['--hi' as string]: theme.hi,
-            ['--hi2' as string]: theme.hi2,
-          }}
-        >
-          <div className="slab-body">
-            <p className="slab-kicker hi">{preparing ? '2026' : text.kicker}</p>
-            <h2 className={`slab-h1${preparing ? ' slab-prepare' : ''}`}>{title}</h2>
-            <p className="slab-copy">@{story.username}</p>
-            <p className="slab-copy">{body}</p>
-            {preparing ? (
-              <Link href={`/join?u=${encodeURIComponent(story.username)}&from=year`} className="slab-btn">
-                {i18n ? i18n.t('year.preparingCta') : ctaLabel}
-              </Link>
-            ) : (
-              <Link href="/upload" className="slab-btn">{ctaLabel}</Link>
-            )}
-          </div>
-        </article>
-      </div>
-    </div>
-  )
-}
+import './wrap/wrap-story.css'
 
 function HiddenCard({ id }: { id: string }) {
   return (
@@ -83,38 +24,53 @@ function HiddenCard({ id }: { id: string }) {
   )
 }
 
+function ctaFor(story: WrappedStory, copy: WrapCopy): { label: string, href: string } {
+  if (story.status === 'preparing') {
+    return { label: copy.ui.prepareCta, href: `/join?u=${encodeURIComponent(story.username)}&from=year` }
+  }
+  return { label: copy.ui.zipCta, href: '/upload' }
+}
+
 export function YearStoryDeck({
   payload,
   onShare,
-  ctaLabel,
   only = null,
 }: {
   payload: YearWrappedPayload
   onShare?: () => void
-  ctaLabel: string
+  /** Kept for callers that pass the page's own label; the wrap uses its own copy. */
+  ctaLabel?: string
   /** One beat, for the fixture harness. Null plays the whole story. */
-  only?: StoryCardId | null
+  only?: WrapCardId | null
 }) {
   const story = yearStoryFromPayload(payload)
-  const plan = visibleCards(story)
-  const deck = plan.filter((item) => item.id !== '00-durum')
+  const plan = wrapPlan(story)
+  const [locale] = useState<WrapLocale>(() => deviceWrapLocale())
+  const copy = wrapCopy(locale)
+  const statusOnly = isStatusOnly(story.status)
+  const cta = ctaFor(story, copy)
 
-  if (only === '00-durum' || (only == null && isStatusOnly(story.status))) {
-    if (!story.notice) return <HiddenCard id="00-durum" />
-    const card = <StatusCard story={story} notice={story.notice} ctaLabel={ctaLabel} />
+  if (only === '00-durum' || (only == null && statusOnly)) {
+    if (!plan.some((item) => item.id === '00-durum')) return <HiddenCard id="00-durum" />
+    const card = (
+      <div className="wr-frame">
+        <WrapCardView story={story} card="00-durum" copy={copy} locale={locale} motion={false} ctaLabel={cta.label} ctaHref={cta.href} />
+      </div>
+    )
     if (only === '00-durum') {
       return (
         <div className="year-story" data-testid="year-story" data-status={story.status} data-presence="shown">
-          {card}
+          <div className="year-story-frame">
+            <div className="wr-frame">
+              <WrapCardView story={story} card="00-durum" copy={copy} locale={locale} motion={false} ctaLabel={cta.label} ctaHref={cta.href} />
+            </div>
+          </div>
         </div>
       )
     }
     return (
       <div className="year-player" data-testid="year-story" data-status={story.status} data-player="true" data-presence="shown">
-        <div className="year-player-stage">
-          <div className="year-chrome"><StoryLanguageSwitch /></div>
-          {card}
-        </div>
+        <div className="year-player-stage">{card}</div>
       </div>
     )
   }
@@ -122,42 +78,17 @@ export function YearStoryDeck({
   if (only && !plan.some((item) => item.id === only)) return <HiddenCard id={only} />
 
   if (only == null) {
-    return (
-      <YearStoryPlayer
-        story={story}
-        cards={deck.map((item) => item.id).filter((id): id is Exclude<StoryCardId, '00-durum'> => id !== '00-durum')}
-        onShareLink={onShare}
-      />
-    )
+    return <YearStoryPlayer story={story} onShareLink={onShare} />
   }
 
-  const cards = deck.filter((item) => item.id === only)
+  const item = plan.find((entry) => entry.id === only)
   return (
     <div className="year-story" data-testid="year-story" data-status={story.status}>
-      {cards.map((item) => {
-        const card = item.id
-        const step = deck.findIndex((entry) => entry.id === card)
-        return (
-          <div key={card} className="year-story-frame" data-presence={item.presence} data-card={card}>
-            {card === '17-ikiz' && story.filmTwin ? (
-              <FilmTwinCard story={story} twin={story.filmTwin} step={step} steps={deck.length} />
-            ) : isMoment(card) ? (
-              <YearMomentCard story={story} card={card} step={step} steps={deck.length} motion={false} />
-            ) : card !== '17-ikiz' && card !== '00-durum' ? (
-              <StoryCard
-                story={story}
-                card={card}
-                side={{ ...approvedSide(card), motion: 'off' }}
-                frame="story"
-                play={false}
-                step={step}
-                steps={deck.length}
-                onShare={card === '12-paylas' ? onShare : undefined}
-              />
-            ) : null}
-          </div>
-        )
-      })}
+      <div className="year-story-frame" data-presence={item?.state ?? 'shown'} data-card={only}>
+        <div className="wr-frame">
+          <WrapCardView story={story} card={only} copy={copy} locale={locale} motion={false} ctaLabel={cta.label} ctaHref={cta.href} />
+        </div>
+      </div>
     </div>
   )
 }
