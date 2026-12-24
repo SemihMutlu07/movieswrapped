@@ -1,10 +1,9 @@
-"""compare block for GET /api/year-wrapped: rules, cache, background build, no leaks."""
+"""compare block: contract rules, stored-block route, precompute script, no leaks."""
 
 from __future__ import annotations
 
 import asyncio
 import json
-import time
 from unittest.mock import AsyncMock, PropertyMock, patch
 
 import pytest
@@ -15,8 +14,18 @@ from app.config import settings
 from app.main import create_app
 from app.routes.diary_year import reset_ready_cache
 from app.security import reset_rate_limits
-from app.services import year_compare
-from app.services.year_compare import build_compare_aggregate, compare_for, reset_compare_cache
+from app.services.year_compare import (
+    build_compare_aggregate,
+    compute_compare,
+    plan_compares,
+    stored_compare,
+)
+from app.services.year_store import apply_wrap_result
+from scripts.compute_year_compare import (
+    apply_compare_to_row,
+    commit_compares,
+    main as script_main,
+)
 
 
 def _entry(slug: str, rating: float | None = None) -> dict:
@@ -40,6 +49,7 @@ def _row(username: str, entries: list[dict], status: str = "ok", year: int = 202
             "entries": entries,
             "stats": {"entry_count": len(entries)},
         },
+        "stats": {"entry_count": len(entries)},
     }
 
 
@@ -52,15 +62,8 @@ def _unique_fillers(count: int, prefix: str = "u", films_per_person: int = 1, st
     return rows
 
 
-def _install(rows: list[dict]) -> None:
-    reset_compare_cache()
-    year_compare._aggregate = build_compare_aggregate(rows)
-    year_compare._built_at = time.monotonic()
-
-
 def _compare(rows: list[dict], requester_entries: list[dict], requester: str = "alice") -> dict | None:
-    _install(rows)
-    return compare_for(requester, requester_entries, 2026)
+    return compute_compare(build_compare_aggregate(rows), requester, requester_entries)
 
 
 def test_compare_is_null_below_100_other_people():
@@ -86,9 +89,6 @@ def test_rows_with_wrong_status_or_year_are_not_compared():
 
 
 def test_percentile_is_share_with_fewer_entries_and_caps_at_99():
-    base = _unique_fillers(100, "fill", films_per_person=1)
-
-    # 50 others have 2 entries, 50 others have 5 entries; alice has 4.
     rows = []
     for index in range(100):
         count = 2 if index < 50 else 5
@@ -104,7 +104,6 @@ def test_percentile_is_share_with_fewer_entries_and_caps_at_99():
     assert _compare(rows, top)["percentile"] == 99
     low = [_entry("low-0")]
     assert _compare(rows, low)["percentile"] == 0
-    assert base  # silence unused
 
 
 def test_percentile_ignores_self_when_requester_is_in_pool():
@@ -217,195 +216,93 @@ def test_compare_never_leaks_usernames_or_extra_fields():
         assert name not in text
 
 
-# --- cache and background build -------------------------------------------------
-
-
-def test_failed_read_means_compare_null_never_an_error():
-    _install([])  # clean state
-    reset_compare_cache()
-    assert asyncio.run(_refresh_with(None)) is False
-    assert compare_for("alice", [_entry("x")], 2026) is None
-
-
-async def _refresh_with(value):
-    from unittest.mock import patch as _patch
-
-    with _patch.object(year_compare, "_read_compare_aggregate", AsyncMock(return_value=value)):
-        return await year_compare.refresh_compare_aggregate()
-
-
-@pytest.mark.asyncio
-async def test_aggregate_is_cached_and_expires_after_ttl():
+def test_plan_compares_builds_one_snapshot_for_every_payload_row():
     rows = _unique_fillers(100)
-    calls = 0
-
-    async def fake_read(year=2026):
-        nonlocal calls
-        calls += 1
-        return build_compare_aggregate(rows, year)
-
-    with patch.object(year_compare, "_read_compare_aggregate", side_effect=fake_read):
-        assert await year_compare.refresh_compare_aggregate() is True
-        assert compare_for("alice", [_entry("x")], 2026)["people"] == 100
-        assert compare_for("alice", [_entry("x")], 2026)["people"] == 100
-        assert calls == 1
-
-        # Expire the snapshot; the next request gets None and starts one refresh.
-        year_compare._built_at -= year_compare.TTL_SECONDS + 1
-        assert compare_for("alice", [_entry("x")], 2026) is None
-        assert year_compare._refresh_task is not None
-        await year_compare._refresh_task
-        assert calls == 2
-        assert compare_for("alice", [_entry("x")], 2026)["people"] == 100
+    rows.append(_row("alice", [_entry("solo"), _entry("loved-film", 5.0)]))
+    rows.append({"username": "no-payload", "year": 2026, "status": "failed", "payload": None})
+    pool_size, comparisons = plan_compares(rows, 2026)
+    assert pool_size == 101
+    assert "no-payload" not in comparisons
+    assert comparisons["alice"]["people"] == 100
+    assert comparisons["u0000"]["people"] == 100
+    assert set(comparisons["alice"]) == {"people", "percentile", "only", "shared", "loved", "missed"}
 
 
-@pytest.mark.asyncio
-async def test_expired_snapshot_is_dropped_when_refresh_read_fails():
-    rows = _unique_fillers(100)
-    with patch.object(year_compare, "_read_compare_aggregate", AsyncMock(return_value=build_compare_aggregate(rows))):
-        assert await year_compare.refresh_compare_aggregate() is True
-    year_compare._built_at -= year_compare.TTL_SECONDS + 1
-    with patch.object(year_compare, "_read_compare_aggregate", AsyncMock(return_value=None)):
-        assert await year_compare.refresh_compare_aggregate() is False
-    assert compare_for("alice", [_entry("x")], 2026) is None
+# --- stored block and route -----------------------------------------------------
 
 
-@pytest.mark.asyncio
-async def test_request_does_not_wait_for_a_slow_full_table_read():
-    rows = _unique_fillers(100)
-    gate = asyncio.Event()
-    started = asyncio.Event()
-
-    async def slow_read(year=2026):
-        started.set()
-        await gate.wait()
-        return build_compare_aggregate(rows, year)
-
-    reset_compare_cache()
-    with patch.object(year_compare, "_read_compare_aggregate", side_effect=slow_read):
-        assert compare_for("alice", [_entry("x")], 2026) is None
-        await asyncio.wait_for(started.wait(), timeout=1)
-        assert year_compare._refresh_task is not None and not year_compare._refresh_task.done()
-        gate.set()
-        await asyncio.wait_for(year_compare._refresh_task, timeout=1)
-        result = compare_for("alice", [_entry("x")], 2026)
-        assert result is not None and result["people"] == 100
+SAMPLE_COMPARE = {
+    "people": 120,
+    "percentile": 80,
+    "only": ["solo-film"],
+    "shared": {"count": 1, "slugs": ["pair"]},
+    "loved": {"slug": "loved-film", "you": 5.0, "them": 3.5, "raters": 12},
+    "missed": None,
+}
 
 
-@pytest.mark.asyncio
-async def test_failed_refresh_waits_before_trying_again():
-    reset_compare_cache()
-    calls = 0
-
-    async def failing_read(year=2026):
-        nonlocal calls
-        calls += 1
-        return None
-
-    with patch.object(year_compare, "_read_compare_aggregate", side_effect=failing_read):
-        assert await year_compare.refresh_compare_aggregate() is False
-        assert compare_for("alice", [_entry("x")], 2026) is None
-        assert year_compare._refresh_task is None
-        assert calls == 1
-
-
-def test_other_year_has_no_compare():
-    rows = _unique_fillers(100)
-    _install(rows)
-    assert compare_for("alice", [_entry("x")], 2025) is None
-
-
-# --- route integration ----------------------------------------------------------
+def test_stored_compare_reads_payload_stats_only():
+    assert stored_compare({"stats": {"compare": SAMPLE_COMPARE}}) == SAMPLE_COMPARE
+    assert stored_compare({"stats": {"compare": None}}) is None
+    assert stored_compare({"stats": {}}) is None
+    assert stored_compare({"stats": {"compare": "bad"}}) is None
+    assert stored_compare({}) is None
 
 
 @pytest.fixture
 async def client(monkeypatch):
     reset_ready_cache()
     reset_rate_limits()
-    reset_compare_cache()
     monkeypatch.setattr("app.services.diary_year.load_stored_year", lambda *_a: None)
     with patch.object(type(settings), "supabase_enabled", new_callable=PropertyMock, return_value=True):
         async with AsyncClient(transport=ASGITransport(app=create_app()), base_url="https://test") as value:
             yield value
-    reset_compare_cache()
     reset_ready_cache()
     reset_rate_limits()
 
 
-def _route_rows() -> list[dict]:
-    rows = _unique_fillers(90)
-    alice = [_entry("solo"), _entry("loved-film", 5.0)]
-    rows.append(_row("alice", alice))
-    for index in range(10):
-        rows.append(_row(f"rater{index:04d}", [_entry("loved-film", 3.0)]))
-    return rows
+def _alice_row(with_compare: bool) -> dict:
+    row = _row("alice", [_entry("solo"), _entry("loved-film", 5.0)])
+    if with_compare:
+        row["payload"]["stats"]["compare"] = SAMPLE_COMPARE
+        row["stats"]["compare"] = SAMPLE_COMPARE
+    return row
 
 
-def _dispatcher(pool_rows: list[dict], pool_calls: list[int] | None = None, fail_pool: bool = False, slow: asyncio.Event | None = None):
+def _route_dispatcher(row: dict, calls: list[tuple[str, dict[str, str]]]):
     async def fake_select_strict(table: str, params: dict[str, str]):
+        calls.append((table, dict(params)))
         if table == "year_wrapped" and params.get("username") == "eq.alice":
-            return [_row("alice", [_entry("solo"), _entry("loved-film", 5.0)])]
+            return [row]
         if table == "films":
             return []
-        if table == "year_wrapped" and params.get("status") == "eq.ok":
-            if pool_calls is not None:
-                pool_calls.append(1)
-            if slow is not None:
-                await slow.wait()
-            if fail_pool:
-                return None
-            offset = int(params.get("offset") or 0)
-            page = int(params.get("limit") or 1000)
-            return pool_rows[offset:offset + page]
         return []
 
     return fake_select_strict
 
 
 @pytest.mark.asyncio
-async def test_route_returns_compare_once_background_build_finishes(client, monkeypatch):
-    pool_calls: list[int] = []
-    monkeypatch.setattr(supabase_ops, "select_strict", AsyncMock(side_effect=_dispatcher(_route_rows(), pool_calls)))
-    first = await client.get("/api/year-wrapped", params={"username": "alice"})
-    assert first.status_code == 200
-    body = first.json()
-    assert body["state"] == "ready" and "compare" in body
-    await asyncio.wait_for(year_compare._refresh_task, timeout=1)
-
-    second = await client.get("/api/year-wrapped", params={"username": "alice"})
-    assert second.status_code == 200
-    compare = second.json()["compare"]
-    assert compare["people"] == 100
-    assert compare["only"] == ["solo"]
-    assert compare["loved"] == {"slug": "loved-film", "you": 5.0, "them": 3.0, "raters": 10}
-    assert "rater0000" not in json.dumps(compare) and "u0000" not in json.dumps(compare)
-
-    calls_after_build = len(pool_calls)
-    third = await client.get("/api/year-wrapped", params={"username": "alice"})
-    assert third.json()["compare"] == compare
-    assert len(pool_calls) == calls_after_build
-
-
-@pytest.mark.asyncio
-async def test_route_failed_pool_read_keeps_request_ok_and_compare_null(client, monkeypatch):
-    monkeypatch.setattr(supabase_ops, "select_strict", AsyncMock(side_effect=_dispatcher([], fail_pool=True)))
+async def test_route_returns_stored_compare_without_extra_reads(client, monkeypatch):
+    calls: list[tuple[str, dict[str, str]]] = []
+    monkeypatch.setattr(supabase_ops, "select_strict", AsyncMock(side_effect=_route_dispatcher(_alice_row(True), calls)))
     response = await client.get("/api/year-wrapped", params={"username": "alice"})
     assert response.status_code == 200 and response.json()["state"] == "ready"
-    await asyncio.wait_for(year_compare._refresh_task, timeout=1)
+    assert response.json()["compare"] == SAMPLE_COMPARE
+    # Only the user's own row and the films catalog are read; no pool scan.
+    assert all("status" not in params for _table, params in calls)
+    assert not any(table == "year_wrapped" and "status" in params for table, params in calls)
+    first_count = len(calls)
     again = await client.get("/api/year-wrapped", params={"username": "alice"})
-    assert again.status_code == 200 and again.json()["compare"] is None
+    assert again.json()["compare"] == SAMPLE_COMPARE
+    assert len(calls) == first_count
 
 
 @pytest.mark.asyncio
-async def test_route_does_not_wait_for_slow_pool_read(client, monkeypatch):
-    gate = asyncio.Event()
-    monkeypatch.setattr(supabase_ops, "select_strict", AsyncMock(side_effect=_dispatcher(_route_rows(), slow=gate)))
-    response = await asyncio.wait_for(client.get("/api/year-wrapped", params={"username": "alice"}), timeout=1)
+async def test_route_without_stored_compare_returns_null(client, monkeypatch):
+    calls: list[tuple[str, dict[str, str]]] = []
+    monkeypatch.setattr(supabase_ops, "select_strict", AsyncMock(side_effect=_route_dispatcher(_alice_row(False), calls)))
+    response = await client.get("/api/year-wrapped", params={"username": "alice"})
     assert response.status_code == 200 and response.json()["compare"] is None
-    gate.set()
-    await asyncio.wait_for(year_compare._refresh_task, timeout=1)
-    again = await client.get("/api/year-wrapped", params={"username": "alice"})
-    assert again.json()["compare"]["people"] == 100
 
 
 @pytest.mark.asyncio
@@ -416,18 +313,116 @@ async def test_route_being_prepared_has_null_compare(client, monkeypatch):
     assert response.json()["compare"] is None
 
 
+# --- precompute script ----------------------------------------------------------
+
+
+def test_apply_compare_to_row_writes_both_stats_and_payload_stats():
+    row = _row("alice", [_entry("solo")])
+    updated = apply_compare_to_row(row, SAMPLE_COMPARE)
+    assert updated["stats"]["compare"] == SAMPLE_COMPARE
+    assert updated["payload"]["stats"]["compare"] == SAMPLE_COMPARE
+    assert updated["stats"]["entry_count"] == 1
+    assert updated["payload"]["stats"]["entry_count"] == 1
+    assert "compare" not in row["stats"]
+    # Deep copies: editing the source block later must not change the row.
+    SAMPLE_COMPARE["only"].append("mutated")
+    assert updated["stats"]["compare"]["only"] == ["solo-film"]
+    SAMPLE_COMPARE["only"].remove("mutated")
+
+
 @pytest.mark.asyncio
-async def test_pool_read_pages_until_short_page(monkeypatch):
-    rows = _unique_fillers(3)
-    pages = [rows[:2], rows[2:]]
-    calls: list[int] = []
+async def test_commit_writes_exactly_one_patch_per_row(monkeypatch):
+    rows = _unique_fillers(100)
+    alice_entries = [_entry("solo"), _entry("loved-film", 5.0)]
+    rows.append(_row("alice", alice_entries))
+    _pool, comparisons = plan_compares(rows, 2026)
+    calls: list[tuple[str, dict[str, str], dict]] = []
 
-    async def fake_select_strict(table, params):
-        calls.append(int(params.get("offset") or 0))
-        return pages.pop(0)
+    async def fake_update(table: str, match: dict[str, str], values: dict):
+        calls.append((table, dict(match), values))
+        return True
 
-    monkeypatch.setattr(supabase_ops, "select_strict", fake_select_strict)
-    with patch.object(type(settings), "supabase_enabled", new_callable=PropertyMock, return_value=True):
-        aggregate = await year_compare._read_compare_aggregate(2026, page_size=2)
-    assert aggregate is not None and len(aggregate.usernames) == 3
-    assert calls == [0, 2]
+    monkeypatch.setattr(supabase_ops, "update", fake_update)
+    written = await commit_compares(2026, rows, comparisons)
+    assert written == 101 == len(comparisons) == len(calls)
+    seen_users = set()
+    for table, match, values in calls:
+        assert table == "year_wrapped"
+        assert match["year"] == "eq.2026"
+        assert match["username"].startswith("eq.")
+        assert match["username"][3:] not in seen_users
+        seen_users.add(match["username"][3:])
+        assert values["stats"]["compare"] == values["payload"]["stats"]["compare"]
+        assert values["stats"]["entry_count"] >= 1
+    alice_call = next(item for item in calls if item[1]["username"] == "eq.alice")
+    assert alice_call[2]["payload"]["stats"]["compare"]["only"] == ["solo", "loved-film"]
+
+
+@pytest.mark.asyncio
+async def test_commit_stops_and_reports_on_failed_update(monkeypatch):
+    rows = [_row("alice", [_entry("solo")])]
+    rows[0]["stats"] = {"entry_count": 1}
+    comparisons = {"alice": SAMPLE_COMPARE}
+
+    async def failing_update(table, match, values):
+        return False
+
+    monkeypatch.setattr(supabase_ops, "update", failing_update)
+    assert await commit_compares(2026, rows, comparisons) == -1
+
+
+def test_script_dry_run_writes_nothing_and_commit_refuses_local_dir(tmp_path, monkeypatch, capsys):
+    rows = _unique_fillers(100)
+    rows.append(_row("alice", [_entry("solo")]))
+    for row in rows:
+        (tmp_path / f"{row['username']}.json").write_text(json.dumps(row["payload"]), encoding="utf-8")
+    update = AsyncMock(return_value=True)
+    monkeypatch.setattr(supabase_ops, "update", update)
+
+    assert script_main(["--year", "2026", "--from-dir", str(tmp_path)]) == 0
+    out = capsys.readouterr().out
+    assert "dry-run: nothing written" in out and "bytes_read " in out and "pool 101" in out
+    update.assert_not_called()
+
+    assert script_main(["--year", "2026", "--from-dir", str(tmp_path), "--commit"]) == 2
+    update.assert_not_called()
+
+
+def test_script_commit_refuses_when_read_fails(monkeypatch, capsys):
+    async def failed_read(year, page_size=200):
+        return None, 0
+
+    monkeypatch.setattr("scripts.compute_year_compare.load_year_rows", failed_read)
+    update = AsyncMock(return_value=True)
+    monkeypatch.setattr(supabase_ops, "update", update)
+    assert script_main(["--year", "2026", "--commit"]) == 2
+    assert "could not read year_wrapped" in capsys.readouterr().out
+    update.assert_not_called()
+
+
+def test_a_new_good_diary_drops_any_compare_block():
+    old_block = {"people": 100, "percentile": 50, "only": [], "shared": None, "loved": None, "missed": None}
+    previous = _row("alice", [_entry("old-film", 4.0)])
+    previous["stats"]["compare"] = old_block
+    previous["payload"]["stats"]["compare"] = old_block
+    new_payload = {
+        "ok": True,
+        "username": "alice",
+        "year": 2026,
+        "entries": [_entry("new-film", 3.5)],
+        "stats": {"entry_count": 1, "compare": old_block},  # stale block in an imported file
+    }
+    attempt = {
+        "username": "alice",
+        "year": 2026,
+        "detail_status": "ok",
+        "payload": new_payload,
+        "stats": new_payload["stats"],
+        "entry_count": 1,
+        "source": "diary_html",
+        "last_error": None,
+    }
+    stored = apply_wrap_result(previous, attempt)
+    assert "compare" not in stored["payload"]["stats"]
+    assert "compare" not in stored["stats"]
+    assert stored["payload"]["entries"][0]["slug"] == "new-film"

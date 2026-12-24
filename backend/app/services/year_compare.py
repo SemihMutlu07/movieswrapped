@@ -1,37 +1,28 @@
-"""How one 2026 wrap compares with every other saved 2026 wrap.
+"""Compute and read the ``compare`` block for a year wrap.
 
-The pool is every ``year_wrapped`` row for 2026 with ``status = 'ok'``. One
-in-memory aggregate holds only slugs, ratings, and counts; payloads are dropped
-page by page while the aggregate is built in the background. A request never
-waits on that read: until a fresh aggregate exists, ``compare`` is ``None``.
+The comparison pool is every ``year_wrapped`` row for the year with
+``status = 'ok'``. The precompute script (``scripts/compute_year_compare.py``)
+builds one compact in-memory aggregate and stores each person's block under
+``stats.compare`` and ``payload.stats.compare``. The API only reads that stored
+block or returns ``None``; it never scans the pool at request time.
 
-No username from the pool ever leaves this module. A failed read also means
-``compare`` is ``None``; it never turns into a failed request.
+No username from the pool ever leaves this module.
 """
 
 from __future__ import annotations
 
-import asyncio
 import copy
-import logging
-import time
 from array import array
-from bisect import bisect_left, bisect_right
+from bisect import bisect_left
 from typing import Any, Iterable, Optional
 
 from app.services.diary_year import WRAPPED_YEAR
 from app.services.year_store import film_slug, servable_payload
 
-logger = logging.getLogger("letterboxd_wrapped.year_compare")
-
 COMPARE_YEAR = WRAPPED_YEAR
 MIN_PEOPLE = 100
 MIN_RATERS = 10
 MIN_RATING_GAP = 1.0
-TTL_SECONDS = 1800
-RETRY_SECONDS = 60
-PAGE_SIZE = 100
-_RESULT_MAX = 2000
 
 _EPSILON = 1e-9
 
@@ -189,120 +180,6 @@ def build_compare_aggregate(rows: Iterable[dict[str, Any]], year: int = COMPARE_
     return builder.finish()
 
 
-async def _read_compare_aggregate(year: int = COMPARE_YEAR, page_size: int = PAGE_SIZE) -> Optional[CompareAggregate]:
-    """Read every ok wrap for ``year`` page by page. None when any page fails."""
-    from app.config import settings
-
-    if not settings.supabase_enabled:
-        return None
-    from app import supabase_ops
-
-    builder = _Builder(int(year))
-    offset = 0
-    while True:
-        page = await supabase_ops.select_strict("year_wrapped", {
-            "select": "username,status,payload",
-            "year": f"eq.{int(year)}",
-            "status": "eq.ok",
-            "order": "username.asc",
-            "limit": str(page_size),
-            "offset": str(offset),
-        })
-        if page is None:
-            return None
-        for row in page:
-            builder.add(row)
-        if len(page) < page_size:
-            return builder.finish()
-        offset += page_size
-
-
-_aggregate: Optional[CompareAggregate] = None
-_built_at = 0.0
-_retry_at = 0.0
-_generation = 0
-_refresh_task: Optional[asyncio.Task] = None
-_result_cache: dict[tuple[int, str], dict[str, Any]] = {}
-
-
-def reset_compare_cache() -> None:
-    global _aggregate, _built_at, _retry_at, _generation, _refresh_task
-    if _refresh_task is not None and not _refresh_task.done():
-        _refresh_task.cancel()
-    _refresh_task = None
-    _aggregate = None
-    _built_at = 0.0
-    _retry_at = 0.0
-    _generation += 1
-    _result_cache.clear()
-
-
-def _fresh_aggregate(now: Optional[float] = None) -> Optional[CompareAggregate]:
-    if _aggregate is None:
-        return None
-    moment = time.monotonic() if now is None else now
-    if moment - _built_at > TTL_SECONDS:
-        return None
-    return _aggregate
-
-
-async def refresh_compare_aggregate(year: int = COMPARE_YEAR) -> bool:
-    """Build a new aggregate in the background. False when the read failed."""
-    global _aggregate, _built_at, _retry_at, _generation
-    try:
-        aggregate = await _read_compare_aggregate(year)
-    except asyncio.CancelledError:
-        raise
-    except Exception:
-        logger.exception("compare aggregate read failed")
-        aggregate = None
-    if aggregate is None:
-        _retry_at = time.monotonic() + RETRY_SECONDS
-        if _aggregate is not None and time.monotonic() - _built_at > TTL_SECONDS:
-            _aggregate = None
-        return False
-    _aggregate = aggregate
-    _built_at = time.monotonic()
-    _retry_at = 0.0
-    _generation += 1
-    _result_cache.clear()
-    return True
-
-
-async def ensure_compare_aggregate() -> bool:
-    if _fresh_aggregate() is not None:
-        return True
-    return await refresh_compare_aggregate()
-
-
-async def compare_refresh_loop(interval: float = 60.0) -> None:
-    """Keep the aggregate fresh while the app runs."""
-    from app.config import settings
-
-    while True:
-        try:
-            if settings.supabase_enabled:
-                await ensure_compare_aggregate()
-        except asyncio.CancelledError:
-            raise
-        except Exception:
-            logger.exception("compare refresh loop failed")
-        await asyncio.sleep(interval)
-
-
-def _schedule_refresh() -> None:
-    global _refresh_task
-    if _refresh_task is not None and not _refresh_task.done():
-        return
-    if time.monotonic() < _retry_at:
-        return
-    try:
-        loop = asyncio.get_running_loop()
-    except RuntimeError:
-        return
-    _refresh_task = loop.create_task(refresh_compare_aggregate())
-
-
 def _parse_entries(entries: Any) -> tuple[int, list[str], dict[str, float]]:
     entry_count = 0
     order: list[str] = []
@@ -333,13 +210,17 @@ def _in_pool(agg: CompareAggregate, uid: int, fid: int) -> bool:
     return position < len(watchers) and watchers[position] == uid
 
 
-def _compute(agg: CompareAggregate, handle: str, entries: Any) -> Optional[dict[str, Any]]:
+def compute_compare(agg: CompareAggregate, username: str, entries: Any) -> Optional[dict[str, Any]]:
+    """The compare block for one person against ``agg``, or None when not enough people."""
+    handle = str(username or "").strip().lstrip("@").lower()
     uid = agg.user_index.get(handle)
     people = len(agg.usernames) - (1 if uid is not None else 0)
     if people < MIN_PEOPLE:
         return None
 
     own_count, own_order, own_ratings = _parse_entries(entries)
+    if own_count == 0:
+        return None
 
     fewer = bisect_left(agg.sorted_counts, own_count)
     percentile = min(99, (100 * fewer) // people)
@@ -416,30 +297,49 @@ def _compute(agg: CompareAggregate, handle: str, entries: Any) -> Optional[dict[
     }
 
 
-def compare_for(username: str, entries: Any, year: int = COMPARE_YEAR) -> Optional[dict[str, Any]]:
-    """The compare block for one person, or None when unavailable or too few people.
+def _row_username(row: dict[str, Any]) -> str:
+    if not isinstance(row, dict):
+        return ""
+    payload = row.get("payload") if isinstance(row.get("payload"), dict) else {}
+    return str(row.get("username") or payload.get("username") or "").strip().lower()
 
-    Never waits on a database read. Starts a background refresh when the
-    aggregate is missing or stale.
-    """
-    try:
-        if int(year) != COMPARE_YEAR:
-            return None
-    except (TypeError, ValueError):
+
+def plan_compares(
+    rows: Iterable[dict[str, Any]], year: int = COMPARE_YEAR
+) -> tuple[int, dict[str, Optional[dict[str, Any]]]]:
+    """Pool size and one compare block (or None) per username, from one pool snapshot."""
+    rows_list = [row for row in rows if isinstance(row, dict)]
+    agg = build_compare_aggregate(rows_list, year)
+    comparisons: dict[str, Optional[dict[str, Any]]] = {}
+    for row in rows_list:
+        username = _row_username(row)
+        if not username or username in comparisons:
+            continue
+        payload = row.get("payload")
+        if not isinstance(payload, dict):
+            continue
+        entries = payload.get("entries")
+        if not isinstance(entries, list) or not entries:
+            comparisons[username] = None
+            continue
+        comparisons[username] = compute_compare(agg, username, entries)
+    return len(agg.usernames), comparisons
+
+
+def compute_compare_map(
+    rows: Iterable[dict[str, Any]], year: int = COMPARE_YEAR
+) -> dict[str, Optional[dict[str, Any]]]:
+    return plan_compares(rows, year)[1]
+
+
+def stored_compare(payload: Any) -> Optional[dict[str, Any]]:
+    """The precomputed block stored on a ready payload, or None."""
+    if not isinstance(payload, dict):
         return None
-    handle = str(username or "").strip().lstrip("@").lower()
-    agg = _fresh_aggregate()
-    if agg is None:
-        _schedule_refresh()
+    stats = payload.get("stats")
+    if not isinstance(stats, dict):
         return None
-    key = (_generation, handle)
-    cached = _result_cache.get(key)
-    if cached is not None:
-        return copy.deepcopy(cached)
-    result = _compute(agg, handle, entries)
-    if result is None:
+    compare = stats.get("compare")
+    if not isinstance(compare, dict):
         return None
-    if len(_result_cache) >= _RESULT_MAX:
-        _result_cache.pop(next(iter(_result_cache)))
-    _result_cache[key] = result
-    return copy.deepcopy(result)
+    return copy.deepcopy(compare)

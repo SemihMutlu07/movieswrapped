@@ -99,7 +99,9 @@ def apply_wrap_result(previous: Optional[dict[str, Any]], attempt: dict[str, Any
     ``previous`` is the row already in year_wrapped, or None. The returned
     payload is the latest good diary. A later null, empty, or failed attempt
     does not replace it. ``status`` and ``last_error`` always describe the
-    attempt just applied.
+    attempt just applied. A newly stored diary never keeps a ``compare`` block:
+    a stale block from an old diary or an imported file is dropped, and the
+    precompute script must run again after the diary changes.
     """
     previous = previous or {}
     detail = str(attempt.get("detail_status") or attempt.get("status") or "failed")
@@ -109,7 +111,12 @@ def apply_wrap_result(previous: Optional[dict[str, Any]], attempt: dict[str, Any
     keep = (not good) and servable_payload(prev_payload)
     if good and isinstance(incoming, dict):
         payload = copy.deepcopy(incoming)
+        payload_stats = payload.get("stats")
+        if isinstance(payload_stats, dict):
+            payload_stats.pop("compare", None)
         stats = copy.deepcopy(attempt.get("stats") if attempt.get("stats") is not None else incoming.get("stats"))
+        if isinstance(stats, dict):
+            stats.pop("compare", None)
         entries = incoming.get("entries") or []
         entry_count = attempt.get("entry_count")
         entry_count = int(entry_count) if isinstance(entry_count, int) else len(entries)
