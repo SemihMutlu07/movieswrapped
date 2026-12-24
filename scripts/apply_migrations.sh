@@ -84,7 +84,7 @@ for f in "${files[@]}"; do
     fi
     continue
   fi
-  if [[ -n "$BASELINE" && "${f:0:3}" -le "$((10#$BASELINE))" ]]; then
+  if [[ -n "$BASELINE" ]] && (( 10#${f:0:3} <= 10#$BASELINE )); then
     baseline_files+=("$f")
   else
     pending+=("$f")
