@@ -18,6 +18,11 @@ Default mode is a dry run. It reads films with the public anon key (line 1 of
 or ``app.config`` are used when no file is given). ``--commit`` and
 ``--rollback`` use the backend ops login through ``app.supabase_ops`` and
 update exactly one films row per call. ``--commit`` never runs by itself.
+
+The plan file is the rollback record. A dry run refuses to overwrite an
+existing plan (pass ``--overwrite-plan`` to replace it) and a blocked run
+writes no plan. ``--commit`` records each updated slug in the plan, so
+``--rollback`` restores only rows that commit really changed.
 """
 
 from __future__ import annotations
@@ -25,6 +30,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import os
 import sys
 import time
 from datetime import datetime, timezone
@@ -37,6 +43,7 @@ from app.services.letterboxd_posters import (
     LetterboxdBlocked,
     PosterResolver,
     is_letterboxd_poster_url,
+    poster_cache_path,
 )
 
 FILMS_COLUMNS = "slug,poster_url,poster_source"
@@ -202,11 +209,20 @@ def build_plan(
     }
 
 
-def write_plan(plan: dict[str, Any], path: Path) -> None:
+def _atomic_write_json(path: Path, body: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_suffix(path.suffix + ".tmp")
-    temporary.write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
+    temporary = path.with_name(f"{path.name}.{os.getpid()}.{time.time_ns()}.tmp")
+    temporary.write_text(json.dumps(body, ensure_ascii=False, indent=2), encoding="utf-8")
     temporary.replace(path)
+
+
+def write_plan(plan: dict[str, Any], path: Path, *, overwrite: bool = False) -> None:
+    """Write a new plan. An existing plan is the old rollback record, so keep it."""
+    if path.exists() and not overwrite:
+        raise PosterPlanError(
+            f"{path} already exists and may be a rollback record: pass --overwrite-plan or a new --plan path"
+        )
+    _atomic_write_json(path, plan)
 
 
 def load_plan(path: Path) -> dict[str, Any]:
@@ -227,9 +243,14 @@ async def _apply(
     *,
     forward: bool,
     update_one: Callable[[str, dict[str, str], dict[str, Any]], Any],
+    on_done: Optional[Callable[[str], None]] = None,
 ) -> dict[str, Any]:
+    """Update rows one by one. A hard Supabase error stops the run at once."""
+    from app.supabase_ops import SupabaseOpsError
+
     applied: list[str] = []
     skipped: list[dict[str, str]] = []
+    aborted: Optional[str] = None
     for row in (rows if forward else list(reversed(rows))):
         if forward:
             match = _match_for(row, current_url=row.get("old_url"))
@@ -237,12 +258,21 @@ async def _apply(
         else:
             match = _match_for(row, current_url=row.get("new_url"))
             values = {"poster_url": row.get("old_url"), "poster_source": row.get("old_source")}
-        ok = await update_one("films", match, values)
+        try:
+            ok = await update_one("films", match, values)
+        except SupabaseOpsError as exc:
+            aborted = str(exc)
+            break
         if ok:
             applied.append(row["slug"])
+            if on_done is not None:
+                on_done(row["slug"])
         else:
             skipped.append({"slug": row["slug"], "reason": "no single matching films row"})
-    return {"applied": applied, "skipped": skipped}
+    result: dict[str, Any] = {"applied": applied, "skipped": skipped}
+    if aborted is not None:
+        result["aborted"] = aborted
+    return result
 
 
 def _require_ops() -> str:
@@ -252,24 +282,57 @@ def _require_ops() -> str:
         raise PosterPlanError("refusing to write: Supabase ops credentials are not set")
     from urllib.parse import urlparse
 
-    return urlparse(settings.supabase_url).netloc
+    return (urlparse(settings.supabase_url).hostname or "").lower()
 
 
-def commit_plan(plan: dict[str, Any]) -> dict[str, Any]:
-    host = _require_ops()
+def _require_same_target(plan: dict[str, Any], ops_host: str) -> str:
+    """The plan must name the same Supabase project the ops login writes to."""
+    plan_host = str(plan.get("target_host") or "").strip().lower()
+    if not plan_host:
+        raise PosterPlanError("refusing to write: the plan has no target_host, so its project is unknown")
+    if plan_host != ops_host:
+        raise PosterPlanError(
+            f"refusing to write: plan targets {plan_host} but the ops login is {ops_host}"
+        )
+    return ops_host
+
+
+def commit_plan(plan: dict[str, Any], plan_path: Optional[Path] = None) -> dict[str, Any]:
+    host = _require_same_target(plan, _require_ops())
     from app import supabase_ops
 
+    applied: list[str] = plan.setdefault("applied", [])
     rows = [row for row in plan["rows"] if is_letterboxd_poster_url(row.get("new_url"))]
-    result = asyncio.run(_apply(rows, forward=True, update_one=supabase_ops.update_one))
+
+    def record(slug: str) -> None:
+        applied.append(slug)
+        if plan_path is not None:
+            _atomic_write_json(plan_path, plan)
+
+    result = asyncio.run(_apply(rows, forward=True, update_one=supabase_ops.update_one, on_done=record))
     result["target"] = host
     return result
 
 
-def rollback_plan(plan: dict[str, Any]) -> dict[str, Any]:
-    host = _require_ops()
+def rollback_plan(plan: dict[str, Any], plan_path: Optional[Path] = None) -> dict[str, Any]:
+    host = _require_same_target(plan, _require_ops())
     from app import supabase_ops
 
-    result = asyncio.run(_apply(plan["rows"], forward=False, update_one=supabase_ops.update_one))
+    recorded = plan.get("applied")
+    if not isinstance(recorded, list) or not recorded:
+        raise PosterPlanError("refusing to roll back: the plan records no rows that --commit changed")
+    applied_now = list(recorded)
+    wanted = set(applied_now)
+    rows = [row for row in plan["rows"] if row.get("slug") in wanted]
+
+    def forget(slug: str) -> None:
+        if slug in applied_now:
+            applied_now.remove(slug)
+        plan["applied"] = list(applied_now)
+        if plan_path is not None:
+            _atomic_write_json(plan_path, plan)
+
+    result = asyncio.run(_apply(rows, forward=False, update_one=supabase_ops.update_one, on_done=forget))
     result["target"] = host
     return result
 
@@ -283,7 +346,7 @@ def run_dry_run(args: argparse.Namespace) -> dict[str, Any]:
         targets = [target for target in targets if target["slug"].lower() in wanted]
     from app.services.follower_refresh import chrome131_fetch
 
-    cache_path = Path(args.cache) if args.cache else Path(__file__).resolve().parents[1] / "tmdb_cache" / "letterboxd_posters.json"
+    cache_path = Path(args.cache) if args.cache else poster_cache_path()
     resolver = PosterResolver(fetch=chrome131_fetch, delay=args.delay, cache_path=cache_path)
     try:
         plan = build_plan(
@@ -299,7 +362,7 @@ def run_dry_run(args: argparse.Namespace) -> dict[str, Any]:
     return plan
 
 
-def _print_summary(plan: dict[str, Any], path: Path) -> None:
+def _print_summary(plan: dict[str, Any], path: Path, *, written: bool = True) -> None:
     counts = plan["counts"]
     print(f"films read {counts.get('films_read', '?')}")
     print(f"targets {counts['selected']} (not on ltrbxd.com)")
@@ -309,7 +372,10 @@ def _print_summary(plan: dict[str, Any], path: Path) -> None:
     print(f"failed {counts['failed']} (missing {counts['missing']}, unverified {counts['unverified']})")
     if counts.get("blocked"):
         print(f"BLOCKED: {plan.get('blocked_reason')}")
-    print(f"plan written to {path} (dry-run: nothing written to Supabase)")
+    if written:
+        print(f"plan written to {path} (dry-run: nothing written to Supabase)")
+    else:
+        print(f"plan not written to {path}")
 
 
 def main(argv: Optional[list[str]] = None) -> int:
@@ -322,32 +388,44 @@ def main(argv: Optional[list[str]] = None) -> int:
     parser.add_argument("--delay", type=float, default=DEFAULT_DELAY, help="Seconds between Letterboxd film page requests.")
     parser.add_argument("--cache", default=None, help="Poster cache JSON. Default: backend/tmdb_cache/letterboxd_posters.json.")
     parser.add_argument("--no-verify", action="store_true", help="Skip the HTTP 200 check on each new poster URL.")
+    parser.add_argument("--overwrite-plan", action="store_true", help="Replace an existing plan file (its rollback record is lost).")
     parser.add_argument("--limit", type=int, default=None, help="Read only the first N films rows.")
     parser.add_argument("--slug", action="append", default=None, help="Only this slug. Repeat for more.")
     args = parser.parse_args(argv)
     path = Path(args.plan)
     try:
         if args.commit:
-            result = commit_plan(load_plan(path))
-            print(f"target {result['target']}")
-            print(f"updated {len(result['applied'])} skipped {len(result['skipped'])}")
-            for item in result["skipped"]:
-                print(f"  skipped {item['slug']}: {item['reason']}")
-            return 0 if not result["skipped"] else 1
+            result = commit_plan(load_plan(path), path)
+            return _print_write_result(result, "updated")
         if args.rollback:
-            result = rollback_plan(load_plan(path))
-            print(f"target {result['target']}")
-            print(f"restored {len(result['applied'])} skipped {len(result['skipped'])}")
-            for item in result["skipped"]:
-                print(f"  skipped {item['slug']}: {item['reason']}")
-            return 0 if not result["skipped"] else 1
+            result = rollback_plan(load_plan(path), path)
+            return _print_write_result(result, "restored")
+        if path.exists() and not args.overwrite_plan:
+            raise PosterPlanError(
+                f"{path} already exists and may be a rollback record: pass --overwrite-plan or a new --plan path"
+            )
         plan = run_dry_run(args)
-        write_plan(plan, path)
-        _print_summary(plan, path)
-        return 2 if plan["counts"].get("blocked") else 0
+        if plan["counts"].get("blocked"):
+            _print_summary(plan, path, written=False)
+            print("BLOCKED: partial plan not written; the existing plan file is untouched")
+            return 2
+        write_plan(plan, path, overwrite=args.overwrite_plan)
+        _print_summary(plan, path, written=True)
+        return 0
     except PosterPlanError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
+
+
+def _print_write_result(result: dict[str, Any], verb: str) -> int:
+    print(f"target {result['target']}")
+    print(f"{verb} {len(result['applied'])} skipped {len(result['skipped'])}")
+    for item in result["skipped"]:
+        print(f"  skipped {item['slug']}: {item['reason']}")
+    if result.get("aborted"):
+        print(f"ABORTED: {result['aborted']}", file=sys.stderr)
+        return 2
+    return 0 if not result["skipped"] else 1
 
 
 if __name__ == "__main__":

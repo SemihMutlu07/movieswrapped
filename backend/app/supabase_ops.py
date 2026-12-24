@@ -18,6 +18,11 @@ from app.config import settings
 
 logger = logging.getLogger("letterboxd_wrapped.supabase_ops")
 
+
+class SupabaseOpsError(RuntimeError):
+    """A hard Supabase failure (auth, transport, HTTP status). Callers must abort."""
+
+
 _background_tasks: set[asyncio.Task] = set()
 _access_token: str | None = None
 _access_token_expires_at = 0.0
@@ -190,27 +195,47 @@ async def update_one(table: str, match: dict[str, str], values: dict[str, Any]) 
     """PATCH exactly one row. True only when Supabase returned exactly that one row.
 
     A repair script must never touch two films with one call, so a filter that
-    matches zero or several rows is reported as a failure, not as success.
+    matches zero or several rows returns False. A missing login, a transport or
+    auth failure, or an HTTP error raises ``SupabaseOpsError``: the caller must
+    abort the run instead of reporting each row as a conflict.
     """
     if not settings.supabase_enabled:
-        return False
+        raise SupabaseOpsError("Supabase ops credentials are not set")
     try:
-        async with await _client() as client:
-            resp = await client.patch(
+        client = await _client()
+    except httpx.HTTPStatusError as exc:
+        raise SupabaseOpsError(f"Supabase auth failed with HTTP {exc.response.status_code}") from exc
+    except SupabaseOpsError:
+        raise
+    except Exception as exc:
+        raise SupabaseOpsError(f"Supabase auth failed: {type(exc).__name__}") from exc
+    try:
+        async with client as active:
+            resp = await active.patch(
                 f"{settings.supabase_url}/rest/v1/{table}",
                 headers={"Prefer": "return=representation"},
                 params=match,
                 json=values,
             )
-            resp.raise_for_status()
-            rows = resp.json()
-            if isinstance(rows, list) and len(rows) == 1:
-                return True
-            logger.warning("update_one on %s matched %s rows for %s", table, len(rows) if isinstance(rows, list) else rows, match)
-            return False
+    except httpx.HTTPStatusError as exc:
+        raise SupabaseOpsError(f"Supabase answered HTTP {exc.response.status_code} for {table}") from exc
     except Exception as exc:
-        logger.warning("Failed to update one row in %s: %s", table, exc)
-        return False
+        raise SupabaseOpsError(f"Supabase request failed for {table}: {type(exc).__name__}") from exc
+    if resp.status_code >= 400:
+        raise SupabaseOpsError(f"Supabase answered HTTP {resp.status_code} for {table}")
+    try:
+        rows = resp.json()
+    except ValueError as exc:
+        raise SupabaseOpsError(f"Supabase sent a non-JSON reply for {table}") from exc
+    if isinstance(rows, list) and len(rows) == 1:
+        return True
+    logger.warning(
+        "update_one on %s matched %s rows for %s",
+        table,
+        len(rows) if isinstance(rows, list) else type(rows).__name__,
+        match,
+    )
+    return False
 
 
 # Tables the backend actually writes to via insert/upsert/select above.

@@ -14,13 +14,18 @@ posters.
 from __future__ import annotations
 
 import json
+import logging
+import os
 import re
+import tempfile
 import time
 from pathlib import Path
 from typing import Any, Callable, Optional
 from urllib.parse import urlparse
 
 from app.services.diary_year import BASE_URL, FetchedPage, _default_fetch
+
+logger = logging.getLogger("letterboxd_wrapped.letterboxd_posters")
 
 FILM_PATH_RE = re.compile(r"/film/([^/?#]+)/?")
 # Older posters: a.ltrbxd.com/resized/film-poster/1/2/3/<id>-<slug>-0-600-0-900-crop.jpg
@@ -70,6 +75,16 @@ def poster_source_for_url(url: Any) -> Optional[str]:
 
 def is_letterboxd_poster_url(url: Any) -> bool:
     return poster_source_for_url(url) == "letterboxd"
+
+
+def poster_cache_path(default: Optional[str] = None) -> Path:
+    """The poster cache file: LETTERBOXD_POSTER_CACHE, then ``default``, then backend/tmdb_cache."""
+    configured = os.getenv("LETTERBOXD_POSTER_CACHE", "").strip()
+    if configured:
+        return Path(configured)
+    if default:
+        return Path(default)
+    return Path(__file__).resolve().parents[2] / "tmdb_cache" / "letterboxd_posters.json"
 
 
 def truthful_poster_source(url: Any, declared: Any = None) -> Optional[str]:
@@ -123,6 +138,55 @@ def _looks_blocked(page: FetchedPage) -> bool:
     return page.status_code in (403, 503) or "just a moment" in text
 
 
+def save_cache_file(path: Path, entries: dict[str, Optional[str]]) -> bool:
+    """Merge ``entries`` into the cache file under a lock, with a unique temp file.
+
+    Two processes can share one cache file (the batch and a repair script).
+    The lock plus a read-merge-write keeps both sets of posters, and a unique
+    temp name means two writers never replace each other's temp file. Errors
+    are logged and returned as False: a cache save must never abort a run.
+    """
+    clean = {k: v for k, v in entries.items() if isinstance(v, str) and is_letterboxd_poster_url(v)}
+    if not clean:
+        return False
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        lock_path = path.with_name(path.name + ".lock")
+        with open(lock_path, "a+", encoding="utf-8") as lock:
+            try:
+                import fcntl
+
+                fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
+            except Exception:
+                pass
+            merged: dict[str, str] = {}
+            try:
+                loaded = json.loads(path.read_text(encoding="utf-8"))
+                if isinstance(loaded, dict):
+                    merged = {
+                        k: v for k, v in loaded.items()
+                        if isinstance(v, str) and is_letterboxd_poster_url(v)
+                    }
+            except (OSError, ValueError):
+                merged = {}
+            merged.update(clean)
+            handle_fd, temp_name = tempfile.mkstemp(prefix=path.name + ".", suffix=".tmp", dir=str(path.parent))
+            try:
+                with os.fdopen(handle_fd, "w", encoding="utf-8") as handle:
+                    json.dump(merged, handle, ensure_ascii=False, indent=1, sort_keys=True)
+                os.replace(temp_name, path)
+            except Exception:
+                try:
+                    os.unlink(temp_name)
+                except OSError:
+                    pass
+                raise
+        return True
+    except Exception as exc:
+        logger.warning("poster cache save failed for %s: %s", path, exc)
+        return False
+
+
 class PosterResolver:
     """slug -> poster URL (or None). One request per slug, cached in memory and on disk."""
 
@@ -154,13 +218,10 @@ class PosterResolver:
             except (OSError, ValueError):
                 self.cache = {}
 
-    def _save(self) -> None:
+    def _save(self) -> bool:
         if not self.cache_path:
-            return
-        self.cache_path.parent.mkdir(parents=True, exist_ok=True)
-        tmp = self.cache_path.with_suffix(".tmp")
-        tmp.write_text(json.dumps(self.cache, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
-        tmp.replace(self.cache_path)
+            return False
+        return save_cache_file(self.cache_path, dict(self.cache))
 
     def _wait_turn(self) -> None:
         gap = self.delay - (time.monotonic() - self._last_request)
