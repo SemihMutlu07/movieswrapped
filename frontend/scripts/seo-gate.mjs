@@ -134,6 +134,19 @@ export function stripTags(html) {
     .trim();
 }
 
+// Page text with one line per block element, so a heading and the next block
+// are never read as one sentence.
+export function blockText(html) {
+  return String(html)
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<\/(?:p|div|h[1-6]|li|section|article|header|footer|summary|dt|dd|td|title)>|<br\s*\/?>/gi, '$&\u0000')
+    .split('\u0000')
+    .map(stripTags)
+    .filter(Boolean)
+    .join('\n');
+}
+
 export function attr(tag, name) {
   const match = String(tag).match(new RegExp(`\\b${name}\\s*=\\s*("([^"]*)"|'([^']*)')`, 'i'));
   return match ? decodeEntities(match[2] ?? match[3] ?? '') : '';
@@ -538,7 +551,7 @@ export function runBuiltGate({ dropDay = false, outDir = resolve(FRONTEND_DIR, '
       errors,
     });
     if (['/join', '/tr', '/zh-tw', '/es', '/id', '/pt-br', '/letterboxd-wrapped', '/letterboxd-wrapped-nedir'].includes(path)) {
-      const facts = checkContentFacts({ [path]: stripTags(html) });
+      const facts = checkContentFacts({ [path]: blockText(html) });
       errors.push(...facts.map((message) => `built ${message}`));
     }
   }

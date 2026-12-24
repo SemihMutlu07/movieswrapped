@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   checkContentFacts,
+  blockText,
   checkGuideLinks,
   checkHtmlPage,
   checkRedirectMap,
@@ -171,6 +172,13 @@ describe('content facts and redirects', () => {
         'Official Wrapped emails go out on 4 January 2027. On 2 January 2026 Letterboxd posted that the 2025 Wrapped emails were going out. Not affiliated with Letterboxd.',
     });
     expect(errors).toEqual([]);
+  });
+
+  it('keeps a countdown block apart from the heading above it', () => {
+    const page = '<h2>Letterboxd Wrapped 2026</h2><p>It drops on January 1.</p><p>Not affiliated with Letterboxd.</p>';
+    expect(checkContentFacts({ '/join': blockText(page) })).toEqual([]);
+    const wrong = '<p>Letterboxd Wrapped official emails go out on January 1.</p><p>Not affiliated with Letterboxd.</p>';
+    expect(checkContentFacts({ '/join': blockText(wrong) }).some((error) => error.includes('Jan 4'))).toBe(true);
   });
 
   it('allows the Movies Wrapped delivery on Jan 1 but still rejects a Jan 1 official date', () => {
