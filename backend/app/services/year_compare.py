@@ -214,7 +214,9 @@ def compute_compare(agg: CompareAggregate, username: str, entries: Any) -> Optio
     """The compare block for one person against ``agg``, or None when not enough people."""
     handle = str(username or "").strip().lstrip("@").lower()
     uid = agg.user_index.get(handle)
-    people = len(agg.usernames) - (1 if uid is not None else 0)
+    if uid is None:
+        return None
+    people = len(agg.usernames) - 1
     if people < MIN_PEOPLE:
         return None
 
@@ -315,6 +317,8 @@ def plan_compares(
         username = _row_username(row)
         if not username or username in comparisons:
             continue
+        if username not in agg.user_index:
+            continue
         payload = row.get("payload")
         if not isinstance(payload, dict):
             continue
@@ -333,7 +337,7 @@ def compute_compare_map(
 
 
 def stored_compare(payload: Any) -> Optional[dict[str, Any]]:
-    """The precomputed block stored on a ready payload, or None."""
+    """A compare block read from a payload's stats, or None."""
     if not isinstance(payload, dict):
         return None
     stats = payload.get("stats")
@@ -343,3 +347,36 @@ def stored_compare(payload: Any) -> Optional[dict[str, Any]]:
     if not isinstance(compare, dict):
         return None
     return copy.deepcopy(compare)
+
+
+async def load_wrap_compare(username: str, year: int) -> Optional[dict[str, Any]]:
+    """Fresh stored compare for an ok wrap, read as one small row per request.
+
+    Returns None when Supabase is off, the row is missing or not ok, or the
+    read fails. A failed compare read never fails the wrap request.
+    """
+    from app.config import settings
+
+    if not settings.supabase_enabled:
+        return None
+    from app import supabase_ops
+
+    try:
+        rows = await supabase_ops.select_strict("year_wrapped", {
+            "select": "compare:stats->compare",
+            "username": f"eq.{username}",
+            "year": f"eq.{int(year)}",
+            "status": "eq.ok",
+            "limit": "1",
+        })
+    except Exception:
+        return None
+    if not rows or not isinstance(rows[0], dict):
+        return None
+    row = rows[0]
+    if "compare" in row:
+        value = row.get("compare")
+    else:
+        stats = row.get("stats")
+        value = stats.get("compare") if isinstance(stats, dict) else None
+    return copy.deepcopy(value) if isinstance(value, dict) else None

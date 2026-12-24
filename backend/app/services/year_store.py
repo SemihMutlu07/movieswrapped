@@ -41,6 +41,45 @@ UNTRUSTWORTHY = frozenset({
 _FILM_SLUG = re.compile(r"/film/([^/?#]+)")
 
 
+def _entry_rating(value: Any) -> Optional[float]:
+    if isinstance(value, bool) or value is None:
+        return None
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    return number if number > 0 else None
+
+
+def diary_compare_key(payload: Any) -> Optional[tuple[Any, ...]]:
+    """What compare depends on: ordered entry slugs and ratings. Metadata is ignored."""
+    if not isinstance(payload, dict):
+        return None
+    entries = payload.get("entries")
+    if not isinstance(entries, list):
+        return None
+    key = []
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        key.append((film_slug(entry), _entry_rating(entry.get("rating"))))
+    return tuple(key)
+
+
+def stored_compare_block(previous: dict[str, Any]) -> Optional[dict[str, Any]]:
+    """The compare block on a stored row, from stats or legacy payload.stats."""
+    if not isinstance(previous, dict):
+        return None
+    stats = previous.get("stats")
+    if isinstance(stats, dict) and isinstance(stats.get("compare"), dict):
+        return copy.deepcopy(stats["compare"])
+    payload = previous.get("payload")
+    payload_stats = payload.get("stats") if isinstance(payload, dict) else None
+    if isinstance(payload_stats, dict) and isinstance(payload_stats.get("compare"), dict):
+        return copy.deepcopy(payload_stats["compare"])
+    return None
+
+
 def servable_payload(payload: Any) -> bool:
     """A diary we can show: a successful body with at least one entry."""
     if not isinstance(payload, dict) or payload.get("ok") is False:
@@ -99,15 +138,22 @@ def apply_wrap_result(previous: Optional[dict[str, Any]], attempt: dict[str, Any
     ``previous`` is the row already in year_wrapped, or None. The returned
     payload is the latest good diary. A later null, empty, or failed attempt
     does not replace it. ``status`` and ``last_error`` always describe the
-    attempt just applied. A newly stored diary never keeps a ``compare`` block:
-    a stale block from an old diary or an imported file is dropped, and the
-    precompute script must run again after the diary changes.
+    attempt just applied. An identical re-store (same ordered entry slugs and
+    ratings) of an ok diary keeps its ``compare`` block so a forced rescrape
+    does not blank it. A changed diary or a non-ok status drops compare, and
+    the precompute script must run again after the diary changes.
     """
     previous = previous or {}
     detail = str(attempt.get("detail_status") or attempt.get("status") or "failed")
     incoming = attempt.get("payload")
     good = payload_is_good(incoming, detail)
     prev_payload = previous.get("payload")
+    prev_compare = stored_compare_block(previous)
+    same_diary = (
+        good
+        and servable_payload(prev_payload)
+        and diary_compare_key(prev_payload) == diary_compare_key(incoming)
+    )
     keep = (not good) and servable_payload(prev_payload)
     if good and isinstance(incoming, dict):
         payload = copy.deepcopy(incoming)
@@ -145,6 +191,24 @@ def apply_wrap_result(previous: Optional[dict[str, Any]], attempt: dict[str, Any
     if isinstance(payload, dict) and payload.get("needs_rescrape") is True and servable_payload(payload):
         status = "needs_rescrape"
         last_error = None
+    # An identical re-store keeps its compare; a changed diary or non-ok row
+    # drops it so a stale block is never served.
+    keep_compare = status == "ok" and prev_compare is not None and (same_diary or keep)
+    compare_block = prev_compare if keep_compare else None
+    if isinstance(stats, dict):
+        if compare_block is None:
+            stats.pop("compare", None)
+        else:
+            stats["compare"] = copy.deepcopy(compare_block)
+    if isinstance(payload, dict):
+        payload_stats = payload.get("stats")
+        if isinstance(payload_stats, dict):
+            if compare_block is None:
+                payload_stats.pop("compare", None)
+            else:
+                payload_stats["compare"] = copy.deepcopy(compare_block)
+        elif compare_block is not None:
+            payload["stats"] = {"compare": copy.deepcopy(compare_block)}
     username = str(attempt.get("username") or previous.get("username") or "")
     year = attempt.get("year") if attempt.get("year") is not None else previous.get("year")
     return {
@@ -306,6 +370,10 @@ def _as_ready(payload: dict[str, Any], username: str, year: int, store: str) -> 
     body.setdefault("entries", [])
     if not isinstance(body.get("stats"), dict):
         body["stats"] = _empty_stats()
+    else:
+        # compare is served at the top level from the stored stats column; keep
+        # it out of the cached payload so a stale copy cannot ride along.
+        body["stats"].pop("compare", None)
     return body
 
 
