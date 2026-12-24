@@ -51,7 +51,7 @@ async def _auth_headers() -> dict[str, str]:
 
 
 async def _client() -> httpx.AsyncClient:
-    return httpx.AsyncClient(headers=await _auth_headers(), timeout=5.0, verify=_ssl_context)
+    return httpx.AsyncClient(headers=await _auth_headers(), timeout=20.0, verify=_ssl_context)
 
 
 def fire_and_forget(coro: Coroutine[Any, Any, Any]) -> None:
@@ -167,21 +167,42 @@ async def count(table: str, match: dict[str, str] | None = None) -> int | None:
         return None
 
 
+_last_update_error: str | None = None
+
+
+def last_update_error() -> str | None:
+    """Why the last update() returned False, or None after a success."""
+    return _last_update_error
+
+
 async def update(table: str, match: dict[str, str], values: dict[str, Any]) -> bool:
-    """PATCH the rows matching `match` (PostgREST filters, e.g. {"id": "eq.5"}). False on any error."""
+    """PATCH rows matching `match` and confirm exactly one row changed.
+
+    Uses Prefer: return=representation so a filter that matches zero rows is
+    False, not a silent success. False on any error too, with the reason kept
+    in ``last_update_error()``.
+    """
+    global _last_update_error
+    _last_update_error = None
     if not settings.supabase_enabled:
+        _last_update_error = "supabase is not configured"
         return False
     try:
         async with await _client() as client:
             resp = await client.patch(
                 f"{settings.supabase_url}/rest/v1/{table}",
-                headers={"Prefer": "return=minimal"},
+                headers={"Prefer": "return=representation"},
                 params=match,
                 json=values,
             )
             resp.raise_for_status()
-            return True
+            rows = resp.json()
+            if isinstance(rows, list) and len(rows) == 1:
+                return True
+            _last_update_error = f"matched {len(rows) if isinstance(rows, list) else 0} row(s)"
+            return False
     except Exception as exc:
+        _last_update_error = f"{type(exc).__name__}: {exc}"
         logger.warning("Failed to update rows in %s: %s", table, exc)
         return False
 
