@@ -9,8 +9,8 @@ describe('after-drop signup copy', () => {
     expect(dropKey('join.subtitle', true)).toBe('join.after.subtitle');
     expect(dropKey('join.title', true)).toBe('join.title');
     for (const key of Object.values(AFTER_DROP)) {
-      expect(en[key!]).not.toMatch(/December 31|Dec 31/);
+      expect(en[key!]).not.toMatch(/January 1|Jan 1|December 31|Dec 31/);
     }
-    expect(DROP_AT).toBe(Date.parse('2026-12-31T00:00:00+03:00'));
+    expect(DROP_AT).toBe(Date.parse('2027-01-01T00:00:00+03:00'));
   });
 });

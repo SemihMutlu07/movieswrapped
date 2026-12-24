@@ -286,7 +286,7 @@ export default function WaitlistSignup() {
               </div>
               <div className="mwj-ticket-foot">
                 <span>{t('join.tagline')}</span>
-                <span className="mwj-display mwj-ticket-n" style={{ fontSize: 24 }}>31.12.2026</span>
+                <span className="mwj-display mwj-ticket-n" style={{ fontSize: 24 }}>01.01.2027</span>
               </div>
             </div>
           </Ticket>

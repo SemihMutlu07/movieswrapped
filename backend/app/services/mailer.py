@@ -1,7 +1,7 @@
-"""Transactional email through Resend: the waitlist confirmation and the Dec 31 wrap.
+"""Transactional email through Resend: the waitlist confirmation and the 2026 wrap.
 
 Best effort only. A failed or skipped email never blocks a signup; the row is
-already saved and the Dec 31 send reads from Supabase, not from this module.
+already saved and the wrap send reads from Supabase, not from this module.
 
 Both emails use the 2026 wrapped look: near-black, lime slanted type, glowing
 sunset and violet spheres, a film strip and a lilac paper ticket. The HTML is
@@ -85,11 +85,11 @@ _MONTHS = {
 _COPY = {
     "en": {
         "subject": "You're on the list for your 2026 wrap",
-        "preheader": "Your Letterboxd 2026 wrap for @{username} lands on December 31.",
-        "ticket": "Admit one · Dec 31, 2026",
+        "preheader": "Your Letterboxd 2026 wrap for @{username} lands on January 1.",
+        "ticket": "Admit one · Jan 1, 2027",
         "heading": "You're on the list.",
         "in": "You're in,",
-        "body": "We'll email your Letterboxd 2026 wrap for @{username} on December 31.",
+        "body": "We'll email your Letterboxd 2026 wrap for @{username} on January 1.",
         "teaser": "Your public diary already shows {count} films this year.",
         "teaser_label": "films in 2026 so far",
         "teaser_label_one": "film in 2026 so far",
@@ -107,7 +107,7 @@ _COPY = {
         "share_tag": "Post your card and tag us on Instagram {handle}.",
         "share_alt": "Your MoviesWrapped 2026 card for @{username}",
         "share_save": "Tap the card to open it, then save and post it.",
-        # Dec 31 wrap
+        # 2026 wrap
         "wrap_subject": "@{username}, your 2026 in film is here",
         "wrap_preheader": "{count} films, your busiest month and your top rated. Your 2026 wrap is ready.",
         "wrap_preheader_empty": "Your 2026 wrap is ready.",
@@ -148,11 +148,11 @@ _COPY = {
     },
     "tr": {
         "subject": "2026 wrap listesine girdin",
-        "preheader": "@{username} için Letterboxd 2026 özetin 31 Aralık'ta e-postanda.",
-        "ticket": "Tek kişilik giriş · 31 Aralık 2026",
+        "preheader": "@{username} için Letterboxd 2026 özetin 1 Ocak'ta e-postanda.",
+        "ticket": "Tek kişilik giriş · 1 Ocak 2027",
         "heading": "Listedesin.",
         "in": "Listedesin,",
-        "body": "@{username} için Letterboxd 2026 wrap'ini 31 Aralık'ta e-postayla göndereceğiz.",
+        "body": "@{username} için Letterboxd 2026 wrap'ini 1 Ocak'ta e-postayla göndereceğiz.",
         "teaser": "Herkese açık günlüğünde bu yıl şimdiden {count} film var.",
         "teaser_label": "2026'da şimdiye kadar film",
         "teaser_label_one": "2026'da şimdiye kadar film",
@@ -170,7 +170,7 @@ _COPY = {
         "share_tag": "Kartını paylaş, Instagram'da {handle} hesaplarını etiketle.",
         "share_alt": "@{username} için MoviesWrapped 2026 kartın",
         "share_save": "Kartı açmak için dokun, sonra kaydedip paylaş.",
-        # Dec 31 wrap
+        # 2026 wrap
         "wrap_subject": "@{username}, 2026 film yılın hazır",
         "wrap_preheader": "{count} film, en yoğun ayın ve en yüksek puanların. 2026 özetin hazır.",
         "wrap_preheader_empty": "2026 özetin hazır.",
@@ -505,11 +505,11 @@ def _stars(rating: Optional[float]) -> str:
 
 
 # The 2026 drop: midnight in Istanbul (same moment as the site's countdown).
-DROP_AT = datetime(2026, 12, 31, tzinfo=timezone(timedelta(hours=3)))
+DROP_AT = datetime(2027, 1, 1, tzinfo=timezone(timedelta(hours=3)))
 
 
 def _confirmation_copy(lang: str, now: Optional[datetime] = None) -> dict[str, str]:
-    """The confirmation strings; from the drop on, the after_* versions (no "on December 31")."""
+    """The confirmation strings; from the drop on, the after_* versions (no "on January 1")."""
     c = _COPY[lang]
     if (now or datetime.now(timezone.utc)) < DROP_AT:
         return c
@@ -528,7 +528,7 @@ def build_confirmation(
     """Subject, HTML and plain-text bodies for the waitlist confirmation.
 
     `leave` is the signed unsubscribe link (leave_url); without it the link is left out.
-    `now` is for tests; after the Dec 31 drop the copy promises the wrap "within a few days".
+    `now` is for tests; after the Jan 1 drop the copy promises the wrap "within a few days".
     `position` is the ticket number, same as on /join; without it the ticket shows the drop date.
     """
     lang = _lang(locale)
@@ -557,7 +557,7 @@ def build_confirmation(
         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:22px">'
         f'<tr><td style="{perforation};padding-top:14px;{SANS};font-size:14px;font-weight:700;color:{PAPER_INK}">{_e(c["seat"])}</td>'
         f'<td align="right" style="{perforation};padding-top:12px;{DISPLAY};font-size:22px;'
-        f'line-height:1;color:{PAPER_INK};white-space:nowrap">{_e(number or "31.12.2026")}</td></tr></table>'
+        f'line-height:1;color:{PAPER_INK};white-space:nowrap">{_e(number or "01.01.2027")}</td></tr></table>'
         "</td></tr></table>"
     )
 
@@ -588,7 +588,7 @@ def build_confirmation(
     }
 
 
-# ---------------------------------------------------------------- Dec 31 wrap
+# ---------------------------------------------------------------- 2026 wrap
 
 
 def wrap_url(username: str, locale: str) -> str:
@@ -602,7 +602,7 @@ def share_image_url(wrap: dict[str, Any]) -> Optional[str]:
 
 
 def build_wrap(username: str, locale: str, wrap: dict[str, Any], leave: Optional[str] = None) -> dict[str, str]:
-    """Subject, HTML and plain text for the Dec 31 wrap email.
+    """Subject, HTML and plain text for the 2026 wrap email.
 
     `wrap` is the payload from diary_year.get_year_wrapped (`stats`, plus an
     optional `share_image_url` once #93 renders the cards). `leave` is the
@@ -758,7 +758,7 @@ _LEAVE_COPY = {
     "en": {
         "title": "Leave the 2026 waitlist?",
         "ask": "This removes @{username} from the MoviesWrapped waitlist and deletes your email address. "
-        "You won't get the Dec 31 wrap email.",
+        "You won't get the January 1 wrap email.",
         "button": "Unsubscribe and delete my email",
         "done_title": "You're off the list.",
         "done": "Your email address is deleted and we won't email you again. "
@@ -769,7 +769,7 @@ _LEAVE_COPY = {
     "tr": {
         "title": "2026 bekleme listesinden çıkılsın mı?",
         "ask": "Bu işlem @{username} hesabını MoviesWrapped bekleme listesinden çıkarır ve e-posta adresini siler. "
-        "31 Aralık özet e-postası gelmez.",
+        "1 Ocak özet e-postası gelmez.",
         "button": "Abonelikten çık ve e-postamı sil",
         "done_title": "Listeden çıktın.",
         "done": "E-posta adresin silindi, sana bir daha e-posta göndermeyeceğiz. "
@@ -987,7 +987,7 @@ async def send_nowrap_email(email: str, username: str, locale: str, reason: str)
 
 
 async def send_wrap_email(email: str, username: str, locale: str, wrap: dict[str, Any]) -> bool:
-    """Send the Dec 31 wrap. Returns True when Resend accepted it."""
+    """Send the 2026 wrap. Returns True when Resend accepted it."""
     leave = leave_url(username, email, locale)
     msg = build_wrap(username, locale, wrap, leave)
     return await _send(email, username, msg, "year_wrap", f"wrap-2026-{username}-{email}", leave)

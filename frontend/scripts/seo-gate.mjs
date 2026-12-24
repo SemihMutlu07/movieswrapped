@@ -95,7 +95,7 @@ const HISTORICAL_JAN2 = [
 ];
 
 const OFFICIAL_DATE_CONTEXT =
-  /official|Letterboxd Wrapped|Year in Review|personal summary|Wrapped email|resmi|官方|oficial|resmi Wrapped|resumen personal|ringkasan personal|e-mails oficiais/i;
+  /official|Letterboxd Wrapped|Year in Review|personal summary|resmi|官方|oficial|resmi Wrapped|resumen personal|ringkasan personal|e-mails oficiais/i;
 
 const JANUARY_DAY = [
   /\bJanuary\s+(\d{1,2})\b/gi,
@@ -108,7 +108,9 @@ const JANUARY_DAY = [
   /\b(\d{1,2})\s+de janeiro\b/gi,
 ];
 
-const ALLOWED_JANUARY_DAYS = new Set([4, 12]);
+const OFFICIAL_JANUARY_DAYS = new Set([4, 12]);
+// Movies Wrapped's own wrap email arrives on 1 January; official Letterboxd dates stay 4 and 12.
+const DELIVERY_JANUARY_DAYS = new Set([1, 4, 12]);
 
 export function decodeEntities(value) {
   return String(value)
@@ -410,14 +412,18 @@ export function checkContentFacts(files) {
       fail(errors, `${name}: missing not-affiliated disclaimer`);
     }
     const cleaned = stripHistoricalJan2(text);
-    for (const sentence of cleaned.split(/(?<=[.!?。])\s+/)) {
-      if (!OFFICIAL_DATE_CONTEXT.test(sentence) && !/2026|2027/.test(sentence)) continue;
-      for (const pattern of JANUARY_DAY) {
-        pattern.lastIndex = 0;
-        for (const match of sentence.matchAll(pattern)) {
-          const day = Number(match[1]);
-          if (!ALLOWED_JANUARY_DAYS.has(day)) {
-            fail(errors, `${name}: official 2026 Wrapped date must be Jan 4, found "${match[0]}"`);
+    for (const line of cleaned.split('\n')) {
+      for (const sentence of line.split(/(?<=。)|(?<=[.!?])(?:['\"`’])?(?:\s+|,\s*)/)) {
+        const official = OFFICIAL_DATE_CONTEXT.test(sentence);
+        if (!official && !/2026|2027/.test(sentence)) continue;
+        const allowed = official ? OFFICIAL_JANUARY_DAYS : DELIVERY_JANUARY_DAYS;
+        for (const pattern of JANUARY_DAY) {
+          pattern.lastIndex = 0;
+          for (const match of sentence.matchAll(pattern)) {
+            const day = Number(match[1]);
+            if (!allowed.has(day)) {
+              fail(errors, `${name}: official 2026 Wrapped date must be Jan 4, found "${match[0]}"`);
+            }
           }
         }
       }

@@ -19,7 +19,7 @@ nobody agreed to that at signup. So ``--commit`` only runs with
 all have a non-empty poster.
 
 This command does not scrape Letterboxd, does not call TMDB, and does not
-touch the Dec 31 mail drop. ``--commit`` reads year_wrapped first and refuses
+touch the wrap mail drop. ``--commit`` reads year_wrapped first and refuses
 to write if that read fails.
 """
 from __future__ import annotations

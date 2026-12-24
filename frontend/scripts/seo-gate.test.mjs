@@ -173,6 +173,18 @@ describe('content facts and redirects', () => {
     expect(errors).toEqual([]);
   });
 
+  it('allows the Movies Wrapped delivery on Jan 1 but still rejects a Jan 1 official date', () => {
+    expect(checkContentFacts({
+      'frontend/src/lib/landings.ts':
+        'Letterboxd Wrapped official emails go out on 4 January 2027. Movies Wrapped is the free fan-made alternative, emailed on 1 January 2027. Not affiliated with Letterboxd.',
+    })).toEqual([]);
+    const officialJan1 = checkContentFacts({
+      'frontend/src/lib/landings.ts':
+        'Letterboxd Wrapped official emails go out on 1 January 2027. Movies Wrapped is not affiliated with Letterboxd.',
+    });
+    expect(officialJan1.some((error) => error.includes('Jan 4'))).toBe(true);
+  });
+
   it('fails a 2026 official date other than Jan 4 and a dropped disclaimer', () => {
     const dateErrors = checkContentFacts({
       'frontend/src/lib/guides.ts':

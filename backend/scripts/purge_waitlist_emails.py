@@ -1,4 +1,4 @@
-"""Delete the email addresses still in the waitlist after the Dec 31 drop.
+"""Delete the email addresses still in the waitlist after the Jan 1 drop.
 
 The signup page promises: "deleted after the drop" (within 30 days, per /privacy).
 send_year_wraps already replaces the address of everyone it mails. This removes
@@ -8,10 +8,10 @@ DEFAULT IS DRY-RUN: it prints counts and changes nothing.
 
     cd backend
     python -m scripts.purge_waitlist_emails                       # what would go
-    python -m scripts.purge_waitlist_emails --commit              # signups up to Dec 31
+    python -m scripts.purge_waitlist_emails --commit              # signups up to Jan 1
     python -m scripts.purge_waitlist_emails --until 2027-01-20 --commit
 
-Only signups made before --until (Istanbul midnight, default Jan 1) are touched:
+Only signups made before --until (Istanbul midnight, default Jan 2) are touched:
 the list stays open, and newer people still have to get their wrap. The row stays,
 so ticket numbers don't move; only the address is replaced. This can't be undone.
 Refuses to run before the drop. No addresses are printed.
@@ -31,8 +31,8 @@ from app.config import settings
 TABLE = "year_requests"
 PAGE = 1000
 ISTANBUL = timezone(timedelta(hours=3))
-DROP = date(2026, 12, 31)
-PRIVACY_DEADLINE = date(2027, 1, 30)  # 30 days after the drop
+DROP = date(2027, 1, 1)
+PRIVACY_DEADLINE = date(2027, 1, 31)  # 30 days after the drop
 
 
 def is_placeholder(email: str) -> bool:
@@ -81,7 +81,7 @@ async def run(*, until: datetime, commit: bool) -> Counter:
 
 def main(argv: Optional[list[str]] = None, today: Optional[date] = None) -> int:
     parser = argparse.ArgumentParser(description="Delete waitlist addresses after the drop.")
-    parser.add_argument("--until", type=date.fromisoformat, default=date(2027, 1, 1), help="signups before this day (default 2027-01-01)")
+    parser.add_argument("--until", type=date.fromisoformat, default=date(2027, 1, 2), help="signups before this day (default 2027-01-02)")
     parser.add_argument("--commit", action="store_true", help="actually delete (default is a dry run)")
     args = parser.parse_args(argv)
     if not settings.supabase_enabled:
