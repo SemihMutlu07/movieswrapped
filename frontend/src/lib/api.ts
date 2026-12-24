@@ -394,19 +394,6 @@ export interface YearWrappedPayload {
   };
 }
 
-function beingPrepared(username: string, year: number): YearWrappedPayload {
-  return {
-    ok: true,
-    state: 'being_prepared',
-    username,
-    year,
-    source: 'pending',
-    stats: { entry_count: 0, rewatch_count: null, rewatch_known: false, top_rated: [] },
-    entries: [],
-    message: `@${username}'s ${year} wrap is being prepared.`,
-  };
-}
-
 export function yearWrappedEndpoint(username: string, year = 2026): string {
   const params = new URLSearchParams({ username, year: String(year) });
   return `/api/year-wrapped?${params.toString()}`;
@@ -419,6 +406,8 @@ async function readYearPayload(response: Response): Promise<YearWrappedPayload |
   return data;
 }
 
+const YEAR_RETRY_MS = [1000, 3000];
+
 export async function fetchYearWrapped(username: string, signal?: AbortSignal, year = 2026): Promise<YearWrappedPayload> {
   // Backend reads Supabase, then the static JSON on the server. The file under
   // /year-wrapped/ is the fallback when that API has no diary yet or is down.
@@ -426,11 +415,18 @@ export async function fetchYearWrapped(username: string, signal?: AbortSignal, y
   const handle = username.trim().replace(/^@/, '').toLowerCase();
   const apiUrl = `${API_BASE}${yearWrappedEndpoint(handle, year)}`;
   let apiPayload: YearWrappedPayload | null = null;
-  try {
-    const response = await fetch(apiUrl, { signal, headers: { Accept: 'application/json' } });
-    apiPayload = await readYearPayload(response);
-  } catch (error) {
-    if (signal?.aborted) throw error;
+  // A busy or waking server is not an answer: try again before giving up.
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      const response = await fetch(apiUrl, { signal, headers: { Accept: 'application/json' } });
+      apiPayload = await readYearPayload(response);
+      if (response.status !== 429 && response.status < 500) break;
+    } catch (error) {
+      if (signal?.aborted) throw error;
+    }
+    if (attempt >= YEAR_RETRY_MS.length) break;
+    await new Promise((resolve) => setTimeout(resolve, YEAR_RETRY_MS[attempt]));
+    if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
   }
   if (apiPayload && yearWrapState(apiPayload) === 'ready') return apiPayload;
   try {
@@ -441,7 +437,8 @@ export async function fetchYearWrapped(username: string, signal?: AbortSignal, y
     if (signal?.aborted) throw error;
   }
   if (apiPayload && yearWrapState(apiPayload) === 'being_prepared') return apiPayload;
-  return beingPrepared(handle, year);
+  // Only the server can say "not ready yet". Without its answer, say it didn't load.
+  throw Object.assign(new Error('wrap unavailable'), { code: 'wrap_unavailable' });
 }
 
 export type YearTeaser = {

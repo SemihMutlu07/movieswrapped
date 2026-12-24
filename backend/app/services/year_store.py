@@ -302,7 +302,7 @@ def _as_ready(payload: dict[str, Any], username: str, year: int, store: str) -> 
     return body
 
 
-async def load_wrap_map(year: int) -> Optional[dict[str, dict[str, Any]]]:
+async def load_wrap_map(year: int, *, columns: str = "*", page_size: int = 1000) -> Optional[dict[str, dict[str, Any]]]:
     """Every year_wrapped row for ``year``, or None when the read failed.
 
     None means "do not write a failed attempt": an empty dict means the table
@@ -316,10 +316,9 @@ async def load_wrap_map(year: int) -> Optional[dict[str, dict[str, Any]]]:
 
     found: dict[str, dict[str, Any]] = {}
     offset = 0
-    page_size = 1000
     while True:
         page = await supabase_ops.select_strict("year_wrapped", {
-            "select": "*",
+            "select": columns,
             "year": f"eq.{int(year)}",
             "order": "username.asc",
             "limit": str(page_size),
@@ -382,19 +381,26 @@ def load_films_sync(slugs: list[str]) -> Optional[dict[str, dict[str, Any]]]:
     return asyncio.run(load_film_map(slugs))
 
 
+class StoreUnavailable(Exception):
+    """The database did not answer, so we don't know whether this wrap exists."""
+
+
 async def load_wrap_row(username: str, year: int) -> Optional[dict[str, Any]]:
+    """The stored row, or None when there is none. Raises StoreUnavailable when the read failed."""
     from app.config import settings
 
     if not settings.supabase_enabled:
         return None
     from app import supabase_ops
 
-    rows = await supabase_ops.select("year_wrapped", {
+    rows = await supabase_ops.select_strict("year_wrapped", {
         "select": WRAP_READ_COLUMNS,
         "username": f"eq.{username}",
         "year": f"eq.{int(year)}",
         "limit": "1",
     })
+    if rows is None:
+        raise StoreUnavailable(username)
     return rows[0] if rows else None
 
 
@@ -408,7 +414,11 @@ async def read_published_year(username: str, year: int) -> dict[str, Any]:
     """
     from app.services.diary_year import load_stored_year
 
-    row = await load_wrap_row(username, year)
+    unavailable: Optional[StoreUnavailable] = None
+    try:
+        row = await load_wrap_row(username, year)
+    except StoreUnavailable as exc:
+        row, unavailable = None, exc
     chosen: Optional[dict[str, Any]] = None
     store = "supabase"
     if row and servable_payload(row.get("payload")):
@@ -431,6 +441,8 @@ async def read_published_year(username: str, year: int) -> dict[str, Any]:
                 "entries": [],
             }
             store = "supabase"
+        elif unavailable:
+            raise unavailable  # never tell someone with a finished wrap that it isn't ready
         else:
             return being_prepared(username, year, row)
 

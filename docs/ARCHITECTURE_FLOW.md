@@ -145,7 +145,7 @@ Merged PR [#229](https://github.com/SemihMutlu07/movieswrapped/pull/229):
 
 PR #229's description also claimed suppression-list skipping. That code is **not** on `main` (`suppress` does not appear in `backend/`). Open PR [#236](https://github.com/SemihMutlu07/movieswrapped/pull/236) adds suppression skipping and emails for signups with a final no-wrap status.
 
-Flags on `main`: `--send`, `--only`, `--limit`, `--files-only`. Default is dry-run. Sends are sequential with `SECONDS_BETWEEN_SENDS = 0.6`.
+Flags: `--send`, `--only`, `--limit`, `--files-only`, `--skip-no-wrap-emails`, `--preview`, `--allow-closed-site`. Default is dry-run. Sends are sequential with `SECONDS_BETWEEN_SENDS = 0.6`.
 
 ### Supabase Free-plan limits
 
@@ -221,15 +221,15 @@ python -m app.services.import_year_wrapped --year 2026 --commit
 
 ### 4. Film Twin offline precompute
 
-**Not on `main`.** Open PR [#238](https://github.com/SemihMutlu07/movieswrapped/pull/238) adds `backend/scripts/compute_film_twins.py`. After that PR is merged, and only outside an active batch/rescrape window:
+`backend/scripts/compute_film_twins.py`. Only outside an active batch/rescrape window:
 
 ```bash
 cd backend
 python -m scripts.compute_film_twins --year 2026
-python -m scripts.compute_film_twins --year 2026 --commit
+python -m scripts.compute_film_twins --year 2026 --opt-in-file data/film_twin_opt_in.txt --commit
 ```
 
-Default is dry-run. `--commit` writes `film_twin` onto `year_wrapped`. `--from-dir` is a local dry-run source and refuses writes.
+Default is dry-run. `--commit` refuses to run without `--opt-in-file`: nobody is shown to a stranger without agreeing (#243). It writes `film_twin` onto `year_wrapped`. `--from-dir` is a local dry-run source and refuses writes.
 
 ### 5. Pre-drop redirect removal
 
@@ -243,13 +243,15 @@ Issue [#228](https://github.com/SemihMutlu07/movieswrapped/issues/228) comment o
 
 ```bash
 cd backend
-python -m scripts.send_year_wraps
-python -m scripts.send_year_wraps --only <username> --send
-python -m scripts.send_year_wraps --send --limit 50
-python -m scripts.send_year_wraps --send
+python -m scripts.send_year_wraps --preview /tmp/mail         # dry run + sample emails
+python -m scripts.send_year_wraps --only <username> --send    # one test address
+python -m scripts.send_year_wraps --send --limit 50           # first 50 emails
+python -m scripts.send_year_wraps --send                      # the rest
 ```
 
-Open PR #236 adds `--skip-no-wrap-emails`. That flag is not on `main`.
+Batch plan for Dec 31: dry run, one test address, 50, check bounces in Resend, 200, check again, then the rest. `--limit` counts emails, so the same command moves on to the next people each time.
+
+`--send` stops before the first email while `/year` still redirects, and stops mid-run on a Resend quota error or after 5 failures in a row. Rerun to continue. For the Dec 30 test before the redirects are gone: `--only <username> --send --allow-closed-site`. `--skip-no-wrap-emails` leaves out the "we couldn't make your wrap" emails.
 
 Needs `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_OPS_EMAIL`, `SUPABASE_OPS_PASSWORD`, and for `--send` also `RESEND_API_KEY` and `MAIL_FROM`.
 

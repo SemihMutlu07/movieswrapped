@@ -1,5 +1,6 @@
 'use client';
 
+import { useResultsCopy, type ResultsCopy } from '@/containers/results/resultsCopy';
 import React, { useMemo, useState } from 'react';
 import Section from '@/components/results/Section';
 import { getPosterUrl } from '@/lib/analytics';
@@ -18,10 +19,10 @@ import {
 
 /** "1 word" / "5 words", or a plain tag for near-empty reviews so a "1 words" count
  * doesn't read like a broken label. */
-function wordCountLabel(count: number): string | null {
+function wordCountLabel(count: number, c: ResultsCopy): string | null {
   if (count <= 0) return null;
-  if (count < 3) return 'short review';
-  return `${count} word${count === 1 ? '' : 's'}`;
+  if (count < 3) return c.shortReview;
+  return c.words(count);
 }
 
 type Props = { stats: StatsData };
@@ -52,7 +53,8 @@ function scaledWordSize(count: number, max: number): string {
 }
 
 export default function ReviewAnalysisSection({ stats }: Props) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const c = useResultsCopy();
   const ra = stats.review_analysis;
   const hasLikesData = ra?.reviews_with_likes_data != null;
   const [selectedWord, setSelectedWord] = useState<string | null>(null);
@@ -128,37 +130,37 @@ export default function ReviewAnalysisSection({ stats }: Props) {
   const visibleReviewCount = reviewPage * INITIAL_REVIEW_PAGE;
   const paginatedSortedReviews = sortedReviews.slice(0, visibleReviewCount);
   const hasMoreReviews = sortedReviews.length > paginatedSortedReviews.length;
-  const subtitleParts = ra ? [`${ra.reviews_with_text} reviews with text`] : [];
+  const subtitleParts = ra ? [c.reviewsWithText(ra.reviews_with_text)] : [];
   if (totalLikes !== null && totalLikes > 0) {
-    subtitleParts.push(`${totalLikes} total likes`);
+    subtitleParts.push(c.totalLikes(totalLikes));
   }
 
   if (!ra || ra.reviews_with_text === 0) return null;
 
   return (
-    <Section title="Your Reviews" subtitle={subtitleParts.join(' · ')}>
+    <Section title={c.reviewsTitle} subtitle={subtitleParts.join(' · ')}>
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 items-stretch w-full">
         <div className="rounded-xl border border-white/10 bg-slate-900/60 p-3 sm:p-4 min-w-0">
           <p className="text-2xl sm:text-3xl font-bold text-orange-400 tabular-nums">{ra.reviews_with_text}</p>
-          <p className="text-xs sm:text-sm text-slate-400 mt-1">written review</p>
+          <p className="text-xs sm:text-sm text-slate-400 mt-1">{c.writtenReviews(ra.reviews_with_text)}</p>
         </div>
 
         <div className="rounded-xl border border-white/10 bg-slate-900/60 p-3 sm:p-4 min-w-0">
           <p className="text-2xl sm:text-3xl font-bold text-orange-400 tabular-nums">{avgWords}</p>
-          <p className="text-xs sm:text-sm text-slate-400 mt-1">avg word per review</p>
+          <p className="text-xs sm:text-sm text-slate-400 mt-1">{c.wordsPerReview}</p>
         </div>
 
         {totalLikes !== null && totalLikes > 0 && (
           <div className="rounded-xl border border-white/10 bg-slate-900/60 p-3 sm:p-4 min-w-0">
-            <p className="text-2xl sm:text-3xl font-bold text-orange-400 tabular-nums">{totalLikes}</p>
-            <p className="text-xs sm:text-sm text-slate-400 mt-1">total likes on your reviews</p>
+            <p className="text-2xl sm:text-3xl font-bold text-orange-400 tabular-nums">{totalLikes.toLocaleString(locale === 'tr' ? 'tr-TR' : 'en-US')}</p>
+            <p className="text-xs sm:text-sm text-slate-400 mt-1">{c.likesOnReviews}</p>
           </div>
         )}
 
         {longestReview && (
           <div className="rounded-xl border border-white/10 bg-slate-900/60 p-3 sm:p-4 min-w-0">
             <p className="text-2xl sm:text-3xl font-bold text-orange-400 tabular-nums">{longestReview.length}</p>
-            <p className="text-xs sm:text-sm text-slate-400 mt-1">{longestReview.unit} on your longest review</p>
+            <p className="text-xs sm:text-sm text-slate-400 mt-1">{c.longest[longestReview.unit] ?? longestReview.unit}</p>
             <p className="mt-2 text-xs text-slate-400 truncate">
               {longestReview.title}{longestReview.year ? ` (${longestReview.year})` : ''}
             </p>
@@ -180,7 +182,7 @@ export default function ReviewAnalysisSection({ stats }: Props) {
             </div>
             <div className="min-w-0">
               <p className="text-xs font-bold uppercase tracking-widest text-orange-300">
-                Your Most Loyal Fan
+                {c.loyalFan}
               </p>
               <p className="text-base sm:text-lg font-bold text-white truncate">
                 {mostLoyalFan.liker.display_name || mostLoyalFan.liker.username}
@@ -191,7 +193,7 @@ export default function ReviewAnalysisSection({ stats }: Props) {
             <p className="text-3xl sm:text-4xl font-black text-orange-300 tabular-nums leading-none">
               {mostLoyalFan.count}
             </p>
-            <p className="mt-1 text-xs text-slate-400 whitespace-nowrap">reviews liked</p>
+            <p className="mt-1 text-xs text-slate-400 whitespace-nowrap">{c.reviewsLiked}</p>
           </div>
         </div>
       )}
@@ -200,7 +202,7 @@ export default function ReviewAnalysisSection({ stats }: Props) {
 
         {topWords.length > 0 && (
           <div className="w-full">
-            <p className="text-xs uppercase tracking-widest text-slate-500 mb-3">Most used words · tap to filter</p>
+            <p className="text-xs uppercase tracking-widest text-slate-500 mb-3">{c.topWords}</p>
             <div className="flex flex-wrap gap-x-3 gap-y-2 items-baseline">
               {topWords.map(({ word, count }, idx) => {
                 const isSelected = selectedWord === word;
@@ -228,13 +230,13 @@ export default function ReviewAnalysisSection({ stats }: Props) {
           <div className="w-full mt-4">
             <div className="flex items-center justify-between gap-3 rounded-lg bg-orange-500/20 px-4 py-3 mb-3">
               <p className="text-sm font-semibold text-orange-200">
-                Filtering: "<span className="font-mono">{selectedWord}</span>" · {filteredReviews.length} review{filteredReviews.length === 1 ? '' : 's'}
+                {c.filtering(filteredReviews.length)[0]}<span className="font-mono">{selectedWord}</span>{c.filtering(filteredReviews.length)[1]}
               </p>
               <button
                 onClick={() => setSelectedWord(null)}
                 className="text-xs font-bold px-3 py-1 rounded-full bg-orange-400 text-slate-900 hover:bg-orange-300 transition-colors"
               >
-                Clear
+                {c.clear}
               </button>
             </div>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -244,7 +246,7 @@ export default function ReviewAnalysisSection({ stats }: Props) {
             </ul>
             {filteredReviews.length > 6 && (
               <p className="mt-2 text-xs text-slate-300">
-                Showing 6 of {filteredReviews.length} reviews
+                {c.showingSix(filteredReviews.length)}
               </p>
             )}
           </div>
@@ -253,13 +255,13 @@ export default function ReviewAnalysisSection({ stats }: Props) {
         {selectedWord && filteredReviews.length === 0 && (
           <div className="w-full mt-4 text-center py-4">
             <p className="text-sm text-slate-400">
-              No reviews found containing "<span className="font-mono">{selectedWord}</span>"
+              {c.noneContaining[0]}<span className="font-mono">{selectedWord}</span>{c.noneContaining[1]}
             </p>
             <button
               onClick={() => setSelectedWord(null)}
               className="mt-2 text-xs font-bold px-3 py-1 rounded-full bg-slate-700 text-slate-200 hover:bg-slate-600 transition-colors"
             >
-              Clear filter
+              {c.clearFilter}
             </button>
           </div>
         )}
@@ -268,8 +270,8 @@ export default function ReviewAnalysisSection({ stats }: Props) {
           <details className="group w-full rounded-xl bg-slate-800/40 open:bg-slate-800/60">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-4 py-3 transition-colors duration-150 ease-out hover:bg-slate-800/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-400">
               <div className="flex items-baseline gap-3">
-                <p className="text-xs uppercase tracking-widest text-orange-300">Top 3 most-liked reviews</p>
-                <p className="text-xs text-slate-300">tap to expand</p>
+                <p className="text-xs uppercase tracking-widest text-orange-300">{c.topLiked}</p>
+                <p className="text-xs text-slate-300">{c.tapToExpand}</p>
               </div>
               <svg
                 aria-hidden="true"
@@ -319,7 +321,7 @@ export default function ReviewAnalysisSection({ stats }: Props) {
                           </span>
                         </header>
                         {review.text_preview && (
-                          <p className="mt-1.5 line-clamp-3 text-sm text-slate-300">{review.text_preview}</p>
+                          <p className="mt-1.5 line-clamp-3 text-sm text-slate-300 [overflow-wrap:anywhere]">{review.text_preview}</p>
                         )}
                         <div className="mt-auto pt-2">
                           <LikerRow
@@ -344,10 +346,10 @@ export default function ReviewAnalysisSection({ stats }: Props) {
                 <p className="text-xs uppercase tracking-widest text-orange-300">{t('results.reviews.all')}</p>
                 <p className="mt-1 text-xs text-slate-300">
                   {hasLikesData
-                    ? 'Sort by likes, length, or unliked long reviews.'
-                    : 'Sorted by length. Like counts are not in the Letterboxd export.'}
+                    ? c.sortHelp
+                    : c.sortedByLength}
                   {hiddenLinkOnlyCount > 0
-                    ? ` ${hiddenLinkOnlyCount} link-only review${hiddenLinkOnlyCount === 1 ? '' : 's'} hidden.`
+                    ? c.linkOnly(hiddenLinkOnlyCount)
                     : ''}
                 </p>
               </div>
@@ -357,19 +359,19 @@ export default function ReviewAnalysisSection({ stats }: Props) {
                   active={reviewSort === 'likes'}
                   onClick={() => { setReviewSort('likes'); setReviewPage(1); }}
                 >
-                  Most liked
+                  {c.sortLikes}
                 </ReviewSortButton>
                 <ReviewSortButton
                   active={reviewSort === 'length'}
                   onClick={() => { setReviewSort('length'); setReviewPage(1); }}
                 >
-                  Longest
+                  {c.sortLength}
                 </ReviewSortButton>
                 <ReviewSortButton
                   active={reviewSort === 'gems'}
                   onClick={() => { setReviewSort('gems'); setReviewPage(1); }}
                 >
-                  Hidden gems
+                  {c.sortGems}
                 </ReviewSortButton>
               </div>
               ) : null}
@@ -385,7 +387,7 @@ export default function ReviewAnalysisSection({ stats }: Props) {
                 onClick={() => setReviewPage((p) => p + 1)}
                 className="mt-4 w-full rounded-lg bg-slate-800/70 py-2.5 text-xs font-bold text-slate-300 hover:bg-slate-700 transition-colors"
               >
-                Show more reviews
+                {c.showMoreReviews}
               </button>
             )}
           </div>
@@ -399,11 +401,12 @@ type ReviewItem = NonNullable<NonNullable<StatsData['review_analysis']>['reviews
 
 /** Small poster to the left of a review card; falls back to a placeholder. */
 function ReviewPoster({ posterPath, title }: { posterPath?: string; title: string }) {
+  const c = useResultsCopy();
   const url = posterPath ? getPosterUrl(posterPath, 'grid') : null;
   return (
     <div className="w-24 shrink-0 sm:w-28">
       <div className="aspect-[2/3] overflow-hidden rounded-lg ring-1 ring-white/10">
-        <PosterImage src={url} alt={`${title} poster`} />
+        <PosterImage src={url} alt={c.poster(title)} />
       </div>
     </div>
   );
@@ -449,7 +452,8 @@ function LikerRow({
   likers?: ReviewLiker[];
   complete?: boolean;
 }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const c = useResultsCopy();
   const [open, setOpen] = useState(false);
 
   if (likeCount <= 0) {
@@ -461,7 +465,7 @@ function LikerRow({
     return (
       <span className="text-xs text-slate-400">
         ♥ {likeCount}
-        {complete === false ? ' · names unavailable' : ''}
+        {complete === false ? c.namesUnavailable : ''}
       </span>
     );
   }
@@ -483,7 +487,7 @@ function LikerRow({
           ))}
         </span>
         <span className="text-xs font-medium text-slate-400 transition-colors group-hover/likers:text-slate-200">
-          {extra > 0 ? `+${extra} · ` : ''}Liked by {open ? '↑' : '↓'}
+          {extra > 0 ? `+${extra} · ` : ''}{c.likedBy} {open ? '↑' : '↓'}
         </span>
       </button>
       {open && (
@@ -501,7 +505,7 @@ function LikerRow({
             </li>
           ))}
           {complete === false && (
-            <li className="text-xs text-slate-500">· some names unavailable</li>
+            <li className="text-xs text-slate-500">{c.someNamesUnavailable}</li>
           )}
         </ul>
       )}
@@ -511,6 +515,7 @@ function LikerRow({
 
 /** A single word-filtered review. Long text collapses to 3 lines with a Read more toggle. */
 function FilteredReviewCard({ review, showLikes = false }: { review: ReviewItem; showLikes?: boolean }) {
+  const c = useResultsCopy();
   const [expanded, setExpanded] = useState(false);
   const text = review.text ?? '';
   // ponytail: char-length proxy for "needs a toggle"; line-clamp-3 ≈ ~200 chars
@@ -525,7 +530,7 @@ function FilteredReviewCard({ review, showLikes = false }: { review: ReviewItem;
         ) : null}
       </div>
       <p className="text-xs text-slate-400 mb-2">{review.year || '—'}</p>
-      <p className={`text-xs text-slate-300 leading-relaxed ${expanded ? 'whitespace-pre-line' : 'line-clamp-3'}`}>
+      <p className={`text-xs text-slate-300 leading-relaxed [overflow-wrap:anywhere] ${expanded ? 'whitespace-pre-line' : 'line-clamp-3'}`}>
         {text}
       </p>
       {isLong && (
@@ -533,7 +538,7 @@ function FilteredReviewCard({ review, showLikes = false }: { review: ReviewItem;
           onClick={() => setExpanded((v) => !v)}
           className="mt-1.5 text-xs font-bold text-orange-300 hover:text-orange-200 transition-colors"
         >
-          {expanded ? 'Show less' : 'Read more'}
+          {expanded ? c.showLess : c.readMore}
         </button>
       )}
     </li>
@@ -565,12 +570,13 @@ function ReviewSortButton({
 }
 
 function FullReviewCard({ review, showLikes = false }: { review: ReviewItem; showLikes?: boolean }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const c = useResultsCopy();
   const [expanded, setExpanded] = useState(false);
   const text = review.text ?? '';
   const likes = review.likes ?? 0;
   const wordCount = reviewWordCount(review);
-  const wordLabel = wordCountLabel(wordCount);
+  const wordLabel = wordCountLabel(wordCount, c);
   const isLong = text.length > 260;
   const href = review.review_path ? `https://letterboxd.com${review.review_path}` : null;
 
@@ -588,7 +594,7 @@ function FullReviewCard({ review, showLikes = false }: { review: ReviewItem; sho
         <div className="min-w-0 flex-1">
           <header className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className={`truncate text-sm font-semibold text-slate-100 ${href ? 'transition-colors duration-150 group-hover:text-orange-200' : ''}`}>
+              <p className={`line-clamp-2 text-sm font-semibold text-slate-100 ${href ? 'transition-colors duration-150 group-hover:text-orange-200' : ''}`}>
                 {review.title}
               </p>
               <p className="mt-0.5 text-xs text-slate-400">
@@ -605,7 +611,7 @@ function FullReviewCard({ review, showLikes = false }: { review: ReviewItem; sho
             </span>
             ) : null}
           </header>
-          <p className={`mt-3 text-sm leading-relaxed text-slate-200 ${expanded ? 'whitespace-pre-line' : 'line-clamp-4'}`}>
+          <p className={`mt-3 text-sm leading-relaxed text-slate-200 [overflow-wrap:anywhere] ${expanded ? 'whitespace-pre-line' : 'line-clamp-4'}`}>
             {text}
           </p>
           {isLong && (
@@ -618,7 +624,7 @@ function FullReviewCard({ review, showLikes = false }: { review: ReviewItem; sho
               }}
               className="relative z-10 mt-2 text-xs font-bold text-orange-300 transition-colors hover:text-orange-200"
             >
-              {expanded ? 'Show less' : 'Read more'}
+              {expanded ? c.showLess : c.readMore}
             </button>
           )}
         </div>

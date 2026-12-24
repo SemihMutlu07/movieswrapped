@@ -1,5 +1,7 @@
 'use client';
 
+import { genreName, useResultsCopy } from '@/containers/results/resultsCopy';
+import { useOptionalI18n } from '@/i18n/I18nProvider';
 import React, { useState } from 'react';
 import { Info } from 'lucide-react';
 import { StatCard, GenreStatCard } from '@/components/results/Cards';
@@ -33,10 +35,12 @@ export default function HeroStats({
   onClickDirector?: () => void;
   onClickDecade?: () => void;
 }) {
-  const hoursLabel = `${Math.round(Math.max(0, hoursWatched)).toLocaleString()}h`;
+  const c = useResultsCopy();
+  const locale = useOptionalI18n()?.locale ?? 'en';
+  const hoursLabel = c.hours(Math.round(Math.max(0, hoursWatched)));
   const avgRatingLabel = typeof avgRating === 'number' && Number.isFinite(avgRating)
     ? `${avgRating.toFixed(1)}★`
-    : 'N/A';
+    : c.notAvailable;
   const [timeInfoOpen, setTimeInfoOpen] = useState(false);
 
   const showAvatar = Boolean(avatarUrl);
@@ -55,7 +59,7 @@ export default function HeroStats({
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={avatarUrl}
-                alt={`${username}'s Letterboxd avatar`}
+                alt={c.avatar(username)}
                 loading="eager"
                 decoding="async"
                 fetchPriority="high"
@@ -69,9 +73,9 @@ export default function HeroStats({
         )}
 
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 md:gap-4 items-stretch w-full" style={{ gridAutoRows: '1fr' }}>
-          <StatCard value={totalFilms} label="Films" size="large" color="text-white" onClick={onClickFilms} />
-          <StatCard value={avgRatingLabel} label="Avg Rating" size="large" color="text-white" onClick={onClickAvgRating} />
-          <GenreStatCard value={topGenre} label="Top Genre" onClick={onClickGenre} />
+          <StatCard value={totalFilms} label={c.filmsLabel} size="large" color="text-white" onClick={onClickFilms} />
+          <StatCard value={avgRatingLabel} label={c.avgRating} size="large" color="text-white" onClick={onClickAvgRating} />
+          <GenreStatCard value={topGenre} display={genreName(locale, topGenre)} label={c.topGenre} onClick={onClickGenre} />
 
           <button
             type="button"
@@ -83,9 +87,9 @@ export default function HeroStats({
             <span className="absolute top-2 right-2 transition-colors" style={{ color: 'rgba(255, 127, 0, 0.6)' }} aria-hidden>
               <Info className="w-4 h-4" />
             </span>
-            <div className="text-3xl md:text-4xl font-black mb-2" style={{ color: '#ff7f00' }}>{timePct}</div>
+            <div className="text-3xl md:text-4xl font-black mb-2" style={{ color: '#ff7f00' }}>{c.percent(timePct)}</div>
             <div className="text-xs md:text-sm uppercase tracking-wider opacity-80 font-medium" style={{ color: '#ff7f00' }}>
-              of your waking time spent on films
+              {c.wakingTime}
             </div>
             {timeInfoOpen && (
               <div
@@ -93,13 +97,13 @@ export default function HeroStats({
                 style={{ backgroundColor: 'rgba(30, 37, 45, 0.95)', borderWidth: 1, borderColor: 'rgba(255, 127, 0, 0.3)' }}
               >
                 <p className="text-xs md:text-sm leading-snug normal-case tracking-normal font-normal text-white/90">
-                  Your film hours divided by ~16 waking hours per day in your Letterboxd activity window. Capped at 100%.
+                  {c.wakingInfo}
                 </p>
               </div>
             )}
           </button>
 
-          <StatCard value={hoursLabel} label="Hours watched" size="large" color="text-white" style={{ color: '#3fbcf3' }} />
+          <StatCard value={hoursLabel} label={c.hoursWatched} size="large" color="text-white" style={{ color: '#3fbcf3' }} />
 
           <div
             onClick={onClickDecade}
@@ -108,9 +112,9 @@ export default function HeroStats({
             }`}
             style={{ backgroundColor: '#1b1c1e', borderWidth: 1, borderColor: '#1f262e' }}
           >
-            <div className="text-3xl md:text-4xl font-black mb-2 text-white">{favoriteDecade.name}</div>
+            <div className="text-3xl md:text-4xl font-black mb-2 text-white">{c.decadeName(favoriteDecade.name)}</div>
             <div className="text-xs md:text-sm uppercase tracking-wider opacity-80 font-medium text-white/70">
-              {favoriteDecade.count.toLocaleString()} films • Your peak decade
+              {c.peakDecade(favoriteDecade.count)}
             </div>
           </div>
         </div>

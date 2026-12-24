@@ -1,5 +1,6 @@
 import Link from 'next/link';
 
+import WrapPreview from '@/components/seo/WrapPreview';
 import {
   HREFLANG,
   LANDING_LOCALES,
@@ -45,6 +46,8 @@ export default function LandingExplainer({ locale }: { locale: LandingLocale }) 
           })}
         </nav>
       </div>
+
+      <WrapPreview locale={locale} />
 
       <article className="mx-auto flex w-full max-w-2xl flex-col gap-6">
         {/* Closed by default so the signup stays clean. The text stays in the HTML for search and the FAQ JSON-LD. */}

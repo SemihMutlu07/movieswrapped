@@ -5,12 +5,14 @@ import Link from 'next/link'
 import { StoryLanguageSwitch } from '@/components/LanguageSwitcher'
 import { StoryCard } from '@/components/story-lab/StoryCard'
 import { FilmTwinCard } from '@/components/year/FilmTwinCard'
+import { YearMomentCard } from '@/components/year/YearMomentCard'
 import { YearStoryPlayer } from '@/components/year/YearStoryPlayer'
 import { useOptionalI18n } from '@/i18n/I18nProvider'
 import { statusCopy } from '@/lib/story-year/storyCopy'
 import type { YearWrappedPayload } from '@/lib/api'
 import { yearStoryFromPayload, type WrappedStory } from '@/lib/story-year/fromYearPayload'
 import { visibleCards, type StoryCardId } from '@/lib/story-year/cardPlan'
+import { isMoment } from '@/lib/story-year/yearMoments'
 import { isStatusOnly, type StoryNotice } from '@/lib/story-year/wrapStatus'
 import { approvedSide, THEMES } from '@/lib/story-lab/variant'
 
@@ -139,6 +141,8 @@ export function YearStoryDeck({
           <div key={card} className="year-story-frame" data-presence={item.presence} data-card={card}>
             {card === '17-ikiz' && story.filmTwin ? (
               <FilmTwinCard story={story} twin={story.filmTwin} step={step} steps={deck.length} />
+            ) : isMoment(card) ? (
+              <YearMomentCard story={story} card={card} step={step} steps={deck.length} motion={false} />
             ) : card !== '17-ikiz' && card !== '00-durum' ? (
               <StoryCard
                 story={story}

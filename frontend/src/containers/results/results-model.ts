@@ -1,4 +1,8 @@
+import { resultsCopy } from "@/containers/results/resultsCopy";
+import type { Locale } from "@/i18n/locales";
 import type { StatsData } from "@/containers/results/sections/types";
+
+const dateTag = (locale: Locale) => (locale === "tr" ? "tr-TR" : "en-US");
 
 export type DecadeDatum = { decade: string; count: number };
 export type RatingDatum = { ratingNum: number; label: string; count: number };
@@ -10,7 +14,8 @@ export type AnalysisRange = {
 function formatExactRange(
   startValue: string,
   endValue: string,
-  totalDays?: number,
+  totalDays: number | undefined,
+  locale: Locale,
 ): AnalysisRange | null {
   const startDate = new Date(startValue);
   const endDate = new Date(endValue);
@@ -18,16 +23,17 @@ function formatExactRange(
     return null;
   }
 
+  const c = resultsCopy(locale);
   const calculatedDays = Math.max(
     1,
     Math.ceil(Math.abs(endDate.getTime() - startDate.getTime()) / 86_400_000),
   );
-  const startText = startDate.toLocaleDateString("en-US", {
+  const startText = startDate.toLocaleDateString(dateTag(locale), {
     year: "numeric",
     month: "short",
     day: "numeric",
   });
-  const endText = endDate.toLocaleDateString("en-US", {
+  const endText = endDate.toLocaleDateString(dateTag(locale), {
     year: "numeric",
     month: "short",
     day: "numeric",
@@ -37,18 +43,21 @@ function formatExactRange(
     actualRangeDays: Math.max(1, totalDays || calculatedDays),
     dateRangeText:
       startText === endText
-        ? `Analysed on ${startText}`
-        : `Analysed from ${startText} to ${endText}`,
+        ? c.rangeOn(startText)
+        : c.rangeFrom(startText, endText),
   };
 }
 
-export function buildAnalysisRange(stats: StatsData | null): AnalysisRange {
+export function buildAnalysisRange(stats: StatsData | null, locale: Locale = "en"): AnalysisRange {
+  const c = resultsCopy(locale);
   const period = stats?.analysis_period;
   if (period) {
     if (period.start_date && period.end_date) {
       const exactRange = formatExactRange(
         period.start_date,
         period.end_date,
+        undefined,
+        locale,
       );
       if (exactRange) return exactRange;
     }
@@ -56,18 +65,18 @@ export function buildAnalysisRange(stats: StatsData | null): AnalysisRange {
     if (period.key === "month") {
       return {
         actualRangeDays: 30,
-        dateRangeText: "Analysed over the past month",
+        dateRangeText: c.rangeMonth,
       };
     }
     if (period.key === "lifetime") {
       return {
         actualRangeDays: Math.max(1, stats?.data_timeline?.total_days || 365),
-        dateRangeText: "Analysed across your full Letterboxd history",
+        dateRangeText: c.rangeAll,
       };
     }
     return {
       actualRangeDays: 365,
-      dateRangeText: "Analysed over the past year",
+      dateRangeText: c.rangeYear,
     };
   }
 
@@ -77,6 +86,7 @@ export function buildAnalysisRange(stats: StatsData | null): AnalysisRange {
       timeline.earliest_date,
       timeline.latest_date,
       timeline.total_days,
+      locale,
     );
     if (exactRange) return exactRange;
   }
@@ -109,11 +119,11 @@ export function buildAnalysisRange(stats: StatsData | null): AnalysisRange {
                 Math.abs(endDate.getTime() - startDate.getTime()) / 86_400_000,
               ),
             );
-      const startText = startDate.toLocaleDateString("en-US", {
+      const startText = startDate.toLocaleDateString(dateTag(locale), {
         year: "numeric",
         month: "short",
       });
-      const endText = endDate.toLocaleDateString("en-US", {
+      const endText = endDate.toLocaleDateString(dateTag(locale), {
         year: "numeric",
         month: "short",
       });
@@ -122,15 +132,15 @@ export function buildAnalysisRange(stats: StatsData | null): AnalysisRange {
         actualRangeDays: daysDiff,
         dateRangeText:
           startText === endText
-            ? `Analysed in ${startText}`
-            : `Analysed from ${startText} to ${endText}`,
+            ? c.rangeOn(startText)
+            : c.rangeFrom(startText, endText),
       };
     }
   }
 
   return {
     actualRangeDays: 365,
-    dateRangeText: "Analysed over the past year",
+    dateRangeText: c.rangeYear,
   };
 }
 

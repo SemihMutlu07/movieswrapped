@@ -574,8 +574,12 @@ export function StoryCard({
           ))}
         </div>
         <p className="slab-copy">
-          {club.next ? <><b>{L.clubNext(club.next, club.remaining)}</b><br /></> : null}
-          {L.clubPace(club.daysLeft, club.daysLeft > 0 ? club.remaining / club.daysLeft : 0)}
+          {club.daysLeft > 0 ? (
+            <>
+              {club.next ? <><b>{L.clubNext(club.next, club.remaining)}</b><br /></> : null}
+              {L.clubPace(club.daysLeft, club.remaining / club.daysLeft)}
+            </>
+          ) : <b>{L.clubDone(club.count, story.year)}</b>}
         </p>
       </>
     )

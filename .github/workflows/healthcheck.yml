@@ -20,6 +20,18 @@ jobs:
             exit 1
           fi
 
+      # Fails when the waitlist table can't be read or a signup wasn't saved in the
+      # last 30 minutes. GitHub emails whoever last edited this schedule.
+      - name: Check that signups are being saved
+        if: ${{ !cancelled() }}
+        run: |
+          body=$(curl -s -w "\n%{http_code}" --max-time 20 https://wrapped-backend.onrender.com/health/waitlist || echo "000")
+          echo "$body"
+          if [ "$(echo "$body" | tail -1)" != "200" ]; then
+            echo "::error::Waitlist signups are failing"
+            exit 1
+          fi
+
       - name: Check frontend availability
         run: |
           status=$(curl -s -o /dev/null -w "%{http_code}" --max-time 15 -L https://movieswrapped.netlify.app/ || echo "000")

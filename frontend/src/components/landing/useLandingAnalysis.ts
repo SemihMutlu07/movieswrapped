@@ -15,7 +15,7 @@ import {
   testBackend,
 } from '@/lib/api';
 import { needsZipFallback, normalizeError, type NormalizedError } from '@/lib/errors';
-import { storyPath, yearPath } from '@/lib/routes';
+import { resultPath, yearPath } from '@/lib/routes';
 import { persistStats } from '@/lib/stats-storage';
 import {
   buildSummaryForPersistence,
@@ -390,7 +390,7 @@ export function useLandingAnalysis({
       }
 
       if (!stillCurrent()) return;
-      router.push(storyPath(detectedUsername));
+      router.push(resultPath(detectedUsername));
     } catch (err) {
       if (!stillCurrent() || (err instanceof Error && err.name === 'AbortError')) return;
       const normalized = normalizeError(err);

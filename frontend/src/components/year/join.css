@@ -154,6 +154,11 @@ select.mwj-field option { background: #1a1622; color: #fff; }
 .mwj-button:hover { background: #eaff80; }
 .mwj-button:active { scale: 0.98; }
 .mwj-button:disabled { opacity: 0.65; }
+.mwj-follow { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+.mwj-follow a { display: block; min-height: 56px; padding: 8px 20px; border-radius: 20px; border: 2px solid rgba(255, 255, 255, 0.35); background: rgba(10, 8, 13, 0.6); text-align: center; line-height: 1.3; transition: border-color 0.2s; }
+.mwj-follow a:hover { border-color: var(--lime); }
+.mwj-follow span { display: block; font-size: 13px; font-weight: 600; color: #cfc8da; }
+.mwj-follow strong { font-size: 16px; font-weight: 800; }
 .mwj-link { color: var(--lilac); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .mwj :is(a, button, summary, input[type="checkbox"]):focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .mwj-check { appearance: none; flex: none; width: 28px; height: 28px; border-radius: 9px; border: 2px solid rgba(255, 255, 255, 0.75); background: rgba(10, 8, 13, 0.6) center / 18px no-repeat; }
@@ -213,7 +218,29 @@ select.mwj-field option { background: #1a1622; color: #fff; }
 .mwj-hero { position: relative; isolation: isolate; padding: 190px 0 8px; }
 .mwj-hero > i { position: absolute; z-index: -1; top: -80px; right: -60px; width: min(86vw, 380px); aspect-ratio: 1; border-radius: 50%; }
 
+/* ---- guides */
+.mwj-guide-hero { position: relative; isolation: isolate; padding: 96px 0 8px; }
+.mwj-guide-hero > i { position: absolute; z-index: -1; top: -150px; right: -190px; width: 380px; aspect-ratio: 1; border-radius: 50%; }
+.mwj-cta { margin-top: 40px; border-radius: 24px; padding: 26px 24px 24px; color: var(--paper-ink); background: linear-gradient(155deg, #f3e2ff 0%, #d9b3ff 48%, #c08cff 100%); font-weight: 600; }
+.mwj-cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; color: #fff; }
+.mwj-cta-row > div { flex: 1 1 260px; }
+.mwj-cta .mwj-field { background: var(--ink); border-color: var(--ink); }
+.mwj-cta .mwj-button { flex: 1 0 180px; width: auto; }
+.mwj-steps { margin-top: 20px; display: grid; gap: 22px; counter-reset: step; }
+.mwj-steps > li { counter-increment: step; position: relative; padding-left: 58px; }
+.mwj-steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; background: var(--lime); color: var(--ink); font-size: 19px; font-weight: 900; }
+
+/* ---- what's in the wrap */
+.mwj-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
+.mwj-tiles > li { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; min-height: 158px; padding: 18px; border-radius: 20px; background: #1a1622; }
+.mwj-tiles > li > i { position: absolute; z-index: -1; top: -46px; right: -46px; width: 110px; aspect-ratio: 1; border-radius: 50%; }
+.mwj-tiles strong { font-size: clamp(20px, 6vw, 44px); line-height: 1; letter-spacing: -0.04em; }
+.mwj-tiles span { font-size: 15px; font-weight: 700; line-height: 1.3; }
+
 @media (min-width: 900px) {
+  .mwj-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .mwj-tiles > li { min-height: 190px; }
+  .mwj-tiles strong { font-size: 40px; }
   .mwj-stage { padding: 96px 48px 72px; }
   .mwj-grid[data-cols="2"] { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: center; gap: 80px; }
   .mwj-h1 { font-size: clamp(64px, 6.8vw, 92px); }

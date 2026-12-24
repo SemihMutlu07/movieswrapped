@@ -66,7 +66,7 @@
               <td class="px-4 py-2.5 text-slate-400">{{ run.error_stage or run.error_type or run.error_message or "—" }}</td>
               <td class="px-4 py-2.5 text-slate-500">{{ run._mtime[:16].replace("T", " ") }}</td>
               <td class="px-4 py-2.5 text-center">
-                {% if run.ok is sameas false %}<span class="text-[10px] px-2 py-0.5 rounded-full bg-red-500/10 text-red-400 border border-red-500/20">● Fail</span>{% else %}<span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">● OK</span>{% endif %}
+                {% if run.ok is sameas false %}<span class="whitespace-nowrap text-[10px] px-2 py-0.5 rounded-full bg-red-500/10 text-red-400 border border-red-500/20">● Fail</span>{% else %}<span class="whitespace-nowrap text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">● OK</span>{% endif %}
               </td>
             </tr>
             {% endmacro %}
@@ -121,8 +121,8 @@
 
     function runRowHtml(run, badgeCount, groupIdx, isChild) {
       const status = run.ok === false
-        ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-red-500/10 text-red-400 border border-red-500/20">● Fail</span>'
-        : '<span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">● OK</span>';
+        ? '<span class="whitespace-nowrap text-[10px] px-2 py-0.5 rounded-full bg-red-500/10 text-red-400 border border-red-500/20">● Fail</span>'
+        : '<span class="whitespace-nowrap text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">● OK</span>';
       const score = run.sinefil_meter?.score ?? '—';
       const error = run.error_stage || run.error_type || run.error_message || '—';
       const filename = encodeURIComponent(run._filename || '');

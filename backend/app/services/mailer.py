@@ -36,6 +36,9 @@ RETRY_STATUSES = frozenset({429, 500, 502, 503, 504})
 SEND_ATTEMPTS = 3
 MAX_RETRY_WAIT = 10.0
 _sleep = asyncio.sleep  # patched in tests
+# Resend error names that no retry fixes today. The batch sender stops on them.
+QUOTA_ERRORS = ("daily_quota_exceeded", "monthly_quota_exceeded")
+quota_exceeded: Optional[str] = None  # the last quota error seen, reset by the sender
 SITE = "https://movieswrapped.com"
 
 INK = "#0a080d"
@@ -386,13 +389,25 @@ def _row(content: str, padding: str = "0") -> str:
     return f'<tr><td style="padding:{padding}">{content}</td></tr>'
 
 
+def _hero_size(heading: str, lang: str) -> int:
+    """48px, or smaller when one long word (HAZIRLAYAMADIK.) would run off a 360px phone.
+
+    Chinese wraps between characters, so it always keeps the full size.
+    """
+    if lang == "zh-tw":
+        return 48
+    longest = max((len(word) for word in heading.split()), default=1)
+    return min(48, int(300 / (0.62 * longest)))
+
+
 def _hero(kicker: str, heading: str, username: str, lang: str, colors: str = SUNSET) -> str:
+    size = _hero_size(heading, lang)
     return (
         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
         f'<td bgcolor="{INK}" style="{_orb_corner(colors, 100, "70%", "104px")};border-radius:20px;padding:22px 8px 30px">'
         f'<p lang="en" style="margin:0;{SANS};font-size:13px;font-weight:800;color:#ffffff">{_e(kicker)}</p>'
         f'<div style="height:104px;font-size:0;line-height:0">&nbsp;</div>'
-        f'<p style="margin:0;{DISPLAY};font-size:48px;line-height:1;color:#ffffff;transform:rotate(-4deg);transform-origin:0 100%">'
+        f'<p style="margin:0;{DISPLAY};font-size:{size}px;line-height:1;color:#ffffff;transform:rotate(-4deg);transform-origin:0 100%">'
         f"{_e(_upper(heading, lang))}</p>"
         f'<p style="margin:14px 0 0;{SANS};font-size:22px;line-height:1.2;font-weight:800;color:{LIME};word-break:break-all">'
         f"@{_e(username)}</p></td></tr></table>"
@@ -852,6 +867,7 @@ async def _send(
         "Authorization": f"Bearer {settings.resend_api_key}",
         "Idempotency-Key": idempotency_key[:256],
     }
+    global quota_exceeded
     for attempt in range(1, SEND_ATTEMPTS + 1):
         try:
             async with httpx.AsyncClient(timeout=10.0) as client:
@@ -859,6 +875,10 @@ async def _send(
         except httpx.HTTPError as exc:
             log.warning("%s email failed for @%s: %s", kind, username, exc)
             return False
+        quota = next((name for name in QUOTA_ERRORS if resp.status_code == 429 and name in resp.text), None)
+        if quota:
+            quota_exceeded = quota
+            break
         if resp.status_code not in RETRY_STATUSES or attempt == SEND_ATTEMPTS:
             break
         wait = _retry_wait(resp, attempt)

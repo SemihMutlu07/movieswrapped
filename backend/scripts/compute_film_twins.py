@@ -6,11 +6,15 @@ and writes nothing. Pass --commit to store ``film_twin`` on each wrap.
     cd backend
     python -m scripts.compute_film_twins --year 2026
     python -m scripts.compute_film_twins --year 2026 --opt-out-file data/film_twin_opt_out.txt
-    python -m scripts.compute_film_twins --year 2026 --commit
+    python -m scripts.compute_film_twins --year 2026 --opt-in-file data/film_twin_opt_in.txt --commit
 
 Pool: ``year_wrapped`` rows for ``--year`` with ``status = 'ok'`` and a
 non-empty ``payload.entries``. Usernames in the opt-out file are dropped from
-the pool (they neither receive nor serve as a twin). Posters come from the
+the pool (they neither receive nor serve as a twin).
+
+Consent: a twin card shows one person's username and profile to another, and
+nobody agreed to that at signup. So ``--commit`` only runs with
+``--opt-in-file``, and only the usernames in it are matched, on both sides. Posters come from the
 ``films`` catalog. A match is omitted unless core, wildcard, and gift films
 all have a non-empty poster.
 
@@ -119,7 +123,9 @@ def diary_from_row(row: dict[str, Any]) -> Optional[dict[str, Any]]:
 def build_pool(
     rows: Iterable[dict[str, Any]],
     opt_out: Optional[set[str]] = None,
+    opt_in: Optional[set[str]] = None,
 ) -> dict[str, dict[str, Any]]:
+    """``opt_in`` None means everyone (dry runs only). An empty set means nobody."""
     blocked = {name.lower() for name in (opt_out or set())}
     pool: dict[str, dict[str, Any]] = {}
     for row in rows:
@@ -127,6 +133,8 @@ def build_pool(
         if member is None:
             continue
         if member["username"] in blocked:
+            continue
+        if opt_in is not None and member["username"] not in opt_in:
             continue
         pool[member["username"]] = member
     return pool
@@ -382,8 +390,9 @@ def compute_matches(
     rows: Iterable[dict[str, Any]],
     films: dict[str, dict[str, Any]],
     opt_out: Optional[set[str]] = None,
+    opt_in: Optional[set[str]] = None,
 ) -> dict[str, Any]:
-    pool = build_pool(rows, opt_out)
+    pool = build_pool(rows, opt_out, opt_in)
     df = document_frequency(pool)
     twins = assign_twins(pool, films, df) if pool else {}
     matched = {name: twin for name, twin in twins.items() if twin}
@@ -547,6 +556,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Precompute Film Twin matches. Dry-run unless --commit.")
     parser.add_argument("--year", type=int, default=2026)
     parser.add_argument("--opt-out-file", default=str(DEFAULT_OPT_OUT), help="Newline-separated usernames to exclude.")
+    parser.add_argument("--opt-in-file", default=None, help="Newline-separated usernames who agreed to be shown. Required with --commit.")
     parser.add_argument("--from-dir", default=None, help="Read prepared JSON files instead of Supabase year_wrapped.")
     parser.add_argument("--dry-run", action="store_true", help="Print the summary and write nothing (the default).")
     parser.add_argument("--commit", action="store_true", help="Write film_twin onto year_wrapped. Default is a dry run.")
@@ -555,6 +565,10 @@ def main(argv: Optional[list[str]] = None) -> int:
         print("pass either --commit or --dry-run, not both", flush=True)
         return 2
     commit = bool(args.commit)
+    opt_in = load_opt_out(Path(args.opt_in_file)) if args.opt_in_file else None
+    if commit and not opt_in:
+        print("--commit needs --opt-in-file with at least one username: nobody is shown to a stranger without agreeing", flush=True)
+        return 2
     opt_out = load_opt_out(Path(args.opt_out_file) if args.opt_out_file else None)
 
     if args.from_dir:
@@ -572,12 +586,17 @@ def main(argv: Optional[list[str]] = None) -> int:
             print("could not read films", flush=True)
             return 2
 
-    result = compute_matches(rows, films, opt_out)
+    result = compute_matches(rows, films, opt_out, opt_in)
     print(format_summary(result, args.year, commit=commit), flush=True)
     if not commit:
         return 0
     for name in opt_out:
         result["twins"].setdefault(name, None)
+    # A twin stored before someone's consent was asked for comes off too.
+    for row in rows:
+        stats = row.get("stats") if isinstance(row.get("stats"), dict) else {}
+        if stats.get("film_twin"):
+            result["twins"].setdefault(str(row.get("username") or "").lower(), None)
 
     if args.from_dir:
         print("refusing to write: --from-dir is a local dry-run source", flush=True)

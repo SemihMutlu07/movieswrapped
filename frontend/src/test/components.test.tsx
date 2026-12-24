@@ -179,7 +179,7 @@ describe('HeroStats', () => {
       />,
     );
 
-    expect(screen.getByAltText("alice's Letterboxd avatar")).toHaveAttribute(
+    expect(screen.getByAltText("alice’s Letterboxd avatar")).toHaveAttribute(
       'src',
       'https://a.ltrbxd.com/avatar.jpg',
     );

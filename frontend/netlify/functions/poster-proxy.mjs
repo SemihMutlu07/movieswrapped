@@ -19,6 +19,12 @@ const CORS = {
   'cache-control': 'public, max-age=86400',
 }
 
+// A poster never changes under its URL, so the CDN keeps it: a popular film is fetched once, not once per visitor.
+const KEEP = {
+  'netlify-cdn-cache-control': 'public, durable, max-age=31536000',
+  'netlify-vary': 'query=src',
+}
+
 export default async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS })
   const src = allowed(new URL(req.url).searchParams.get('src') || '')
@@ -29,7 +35,7 @@ export default async (req) => {
   if (!type.startsWith('image/')) return new Response('Not an image', { status: 502, headers: CORS })
   const bytes = await upstream.arrayBuffer()
   if (bytes.byteLength > 8 * 1024 * 1024) return new Response('Image is too large', { status: 413, headers: CORS })
-  return new Response(bytes, { status: 200, headers: { ...CORS, 'content-type': type } })
+  return new Response(bytes, { status: 200, headers: { ...CORS, ...KEEP, 'content-type': type } })
 }
 
 export const config = { path: '/api/poster-proxy' }

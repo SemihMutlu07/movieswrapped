@@ -61,6 +61,11 @@ export function landingFromSlug(slug: string): LandingLocale | null {
   return null;
 }
 
+/** Link preview image. Render the non-English ones with tools/wrapped-2026/og-landings.mjs. */
+export function landingOgImage(locale: LandingLocale): string {
+  return locale === 'en' ? OG_LANDING_IMAGE : `/assets/og-landing-${LANDING_SLUG[locale]}-1200x630.png`;
+}
+
 /** hreflang map relative to metadataBase. x-default is English. */
 export function landingLanguages(): Record<string, string> {
   const languages: Record<string, string> = {};
@@ -592,13 +597,13 @@ export function landingMetadata(locale: LandingLocale): Metadata {
       title: copy.metaTitle,
       description: copy.description,
       locale: OG_LOCALE[locale],
-      images: [{ url: OG_LANDING_IMAGE, width: 1200, height: 630, alt: copy.h1 }],
+      images: [{ url: landingOgImage(locale), width: 1200, height: 630, alt: copy.h1 }],
     },
     twitter: {
       card: 'summary_large_image',
       title: copy.metaTitle,
       description: copy.description,
-      images: [OG_LANDING_IMAGE],
+      images: [landingOgImage(locale)],
     },
     robots: { index: true, follow: true },
   };

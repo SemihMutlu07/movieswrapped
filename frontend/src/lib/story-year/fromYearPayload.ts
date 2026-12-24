@@ -68,6 +68,13 @@ function topCast(films: DiaryFilm[]): string | null {
   return top[0]
 }
 
+/** Today while the year is running, its last day after that. */
+export function wrapDay(year: number, now = new Date()): string {
+  const today = now.toISOString().slice(0, 10)
+  const last = `${year}-12-31`
+  return today < last ? today : last
+}
+
 /**
  * Year JSON → the lab's YearStory.
  * Does not scrape. A missing Letterboxd poster falls back to a TMDB poster
@@ -93,7 +100,7 @@ export function yearStoryFromPayload(payload: YearWrappedPayload, asOf?: string)
     username,
     displayName: username,
     year,
-    asOf: asOf || `${year}-12-10`,
+    asOf: asOf || wrapDay(year),
     films,
     reviews,
     spotlight: person

@@ -40,8 +40,7 @@ function titleLines(title: string) {
   );
 }
 
-function PosterCollage() {
-  const { t } = useI18n();
+function PosterCollage({ title }: { title: string }) {
   return (
     <section className="relative overflow-hidden">
       <ul className="grid min-h-[220px] max-h-[300px] grid-cols-6 gap-px overflow-hidden bg-[#14181c] sm:min-h-0 sm:max-h-[36vh] sm:grid-cols-8 lg:grid-cols-12">
@@ -68,7 +67,7 @@ function PosterCollage() {
           className="inline-block max-w-full bg-[#14181c] px-3 py-2.5 text-[clamp(2.15rem,10.4vw,3.35rem)] font-black italic leading-[0.95] tracking-[-0.03em] text-white shadow-[0_0_0_12px_#14181c] sm:max-w-[11ch] sm:px-3 sm:py-2 sm:text-[clamp(2.6rem,min(11vw,16svh),7.25rem)] sm:leading-[0.86] sm:tracking-[-0.04em] sm:shadow-none"
           style={DISPLAY}
         >
-          {titleLines(t('landing.hero.title'))}
+          {titleLines(title)}
         </h1>
       </div>
     </section>
@@ -230,19 +229,22 @@ export default function WrappedLanding({ view }: { view: LandingViewProps }) {
     view.translatedError && needsZipFallback(view.translatedError.reason),
   );
   const [showZip, setShowZip] = useState(false);
-  const zipOpen = showZip || zipRequired;
+  // Without the username box the page is about the ZIP, so it starts open.
+  const zipOnly = !view.showUsernameScrape;
+  const zipOpen = zipOnly || showZip || zipRequired;
 
   return (
     <div className="min-h-screen overflow-x-clip bg-[#14181c] text-white" data-landing-variant="wrapped">
-      <PosterCollage />
+      <PosterCollage title={t(zipOnly ? 'landing.zip.title' : 'landing.hero.title')} />
 
       <div className="mx-auto min-w-0 max-w-xl px-4 pb-16 pt-5 sm:px-6 sm:pb-24 sm:pt-4">
         <p className="max-w-[34rem] text-pretty text-[15px] leading-relaxed text-white sm:text-lg sm:leading-snug">
-          {t('landing.hero.promise')}
+          {t(zipOnly ? 'landing.zip.promise' : 'landing.hero.promise')}
         </p>
 
+        {zipOnly ? null : (
         <div className="mt-5">
-          {view.showUsernameScrape ? <UsernameScrapeSection view={view} /> : null}
+          <UsernameScrapeSection view={view} />
           <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
             <button
               type="button"
@@ -253,6 +255,7 @@ export default function WrappedLanding({ view }: { view: LandingViewProps }) {
             </button>
           </div>
         </div>
+        )}
 
         <div className="mt-4 space-y-4">
           <LandingFeedback view={view} />

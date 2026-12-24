@@ -9,10 +9,10 @@ import { SITE_URL } from '@/lib/seo';
 export const metadata: Metadata = { metadataBase: new URL(SITE_URL) };
 
 export const viewport: Viewport = {
-  themeColor: '#14181c',
+  themeColor: '#0a080d',
   viewportFit: 'cover',
 };
 
 export default function EnglishGuidesLayout({ children }: { children: ReactNode }) {
-  return <RootDocument locale="en" showLanguageSwitcher>{children}</RootDocument>;
+  return <RootDocument locale="en">{children}</RootDocument>;
 }
