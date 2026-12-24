@@ -55,7 +55,7 @@ Until the pre-drop redirects in `netlify.toml` are removed, `/year`, `/u/*`, and
 | Supabase `mw_new` | Project ref in `CLAUDE.md`: `ghumergebwwrwlykwjsu`. Anon key plus ops login (`SUPABASE_OPS_EMAIL` / `SUPABASE_OPS_PASSWORD`). | `CLAUDE.md`, `backend/app/config.py` |
 | Render | FastAPI from `backend/Dockerfile`, bind `0.0.0.0:$PORT`. Production base URL `https://wrapped-backend.onrender.com`. Health `GET /health` returned `{"status":"ok"}` on 19 Dec 2026. This repo has no `render.yaml`, so auto-deploy-from-`main` is not encoded here. | `backend/Dockerfile`, `netlify.toml`, live probe |
 | Netlify | Static Next.js export (`output: 'export'`). Build `frontend`, publish `out`. Custom domain `movieswrapped.com`. `/` currently 302s to `/join`. | `frontend/next.config.ts`, `netlify.toml` |
-| Resend | Waitlist confirmation and Dec 31 wrap mail. Needs `RESEND_API_KEY` and `MAIL_FROM`. | `backend/app/services/mailer.py`, `backend/app/config.py` |
+| Resend | Waitlist confirmation and Jan 1 wrap mail. Needs `RESEND_API_KEY` and `MAIL_FROM`. | `backend/app/services/mailer.py`, `backend/app/config.py` |
 | PostHog | Browser SDK, off when `NEXT_PUBLIC_POSTHOG_KEY` is missing. Consent-gated. No username or email in event properties. | `frontend/src/lib/posthog.ts` |
 | ZIP analyzer | Still live: `POST /api/analyze`, poll `GET /api/progress/{task_id}`, UI `/upload`, `/results`, `/story`. | `backend/app/main.py`, `frontend/src/app/(site)/upload/page.tsx` |
 
@@ -74,7 +74,7 @@ Created or altered under `backend/migrations/` (plus `ops_runs` in `backend/supa
 
 There is no `011_*.sql` on `main`. Latest numbered file on `main` is `017_db_hygiene_advisor.sql`. Migration `018_rls_initplan_select_auth_jwt.sql` is only on open PR [#225](https://github.com/SemihMutlu07/movieswrapped/pull/225).
 
-### Signup to Dec 31 mail
+### Signup to Jan 1 mail
 
 1. Visitor opens `/join` (or `/tr`, `/es`, `/zh-tw`, `/id`, `/pt-br`). The form posts to Render `POST /api/waitlist`.
 2. The API stores the row in `year_requests`, tries a teaser count, and sends a Resend confirmation. Unsubscribe is `GET/POST /api/waitlist/leave`, proxied by Netlify to Render.
@@ -235,7 +235,7 @@ Default is dry-run. `--commit` refuses to run without `--opt-in-file`: nobody is
 
 `netlify.toml` block `BEGIN pre-drop redirects` … `END pre-drop redirects` currently sends `/year`, `/year.txt`, `/u/*`, `/story`, `/story.txt`, `/lab`, `/lab.txt`, `/lab/*`, and `/dev/*` to `/join`.
 
-Open **draft** PR [#235](https://github.com/SemihMutlu07/movieswrapped/pull/235) removes the wrap-page redirects and leaves `/lab` and `/dev` closed. Merge only on Dec 31, wait for the Netlify deploy, then confirm in a private window that `/year?u=semihmutsuz` and `/u/semihmutsuz` show the wrap. `docs/wrapped-2026.md` also says to delete that block before wrap emails go out, including a Dec 30 test.
+Open **draft** PR [#235](https://github.com/SemihMutlu07/movieswrapped/pull/235) removes the wrap-page redirects and leaves `/lab` and `/dev` closed. Merge only on Jan 1, wait for the Netlify deploy, then confirm in a private window that `/year?u=semihmutsuz` and `/u/semihmutsuz` show the wrap. `docs/wrapped-2026.md` also says to delete that block before wrap emails go out, including a Dec 30 test.
 
 ### 6. Mailer
 
@@ -249,7 +249,7 @@ python -m scripts.send_year_wraps --send --limit 50           # first 50 emails
 python -m scripts.send_year_wraps --send                      # the rest
 ```
 
-Batch plan for Dec 31: dry run, one test address, 50, check bounces in Resend, 200, check again, then the rest. `--limit` counts emails, so the same command moves on to the next people each time.
+Batch plan for Jan 1: dry run, one test address, 50, check bounces in Resend, 200, check again, then the rest. `--limit` counts emails, so the same command moves on to the next people each time.
 
 `--send` stops before the first email while `/year` still redirects, and stops mid-run on a Resend quota error or after 5 failures in a row. Rerun to continue. For the Dec 30 test before the redirects are gone: `--only <username> --send --allow-closed-site`. `--skip-no-wrap-emails` leaves out the "we couldn't make your wrap" emails.
 
@@ -284,7 +284,7 @@ Snapshot as of 19 Dec 2026. Database counts below are from GitHub issues/comment
 | Pre-drop redirects | Still live. `/year?u=semihmutsuz` and `/u/semihmutsuz` redirect to `/join`. | `netlify.toml`; live probe 19 Dec 2026; draft PR #235 |
 | Waitlist vs wraps | Issue #226: 552 waitlist rows, 640 `year_wrapped` rows. Issue #200: waitlist batch still pending for Dec 20–28. | GitHub issues. The "~78 newer signups without 2026 wraps" and "~2,240 film slugs missing posters" figures were not found in the repo or in those issues, and were not re-counted against `mw_new`. |
 | Suppression skip | Not on `main`. | Open PR #236 |
-| Open PRs awaiting review | [#225](https://github.com/SemihMutlu07/movieswrapped/pull/225) migration 018; [#236](https://github.com/SemihMutlu07/movieswrapped/pull/236) then [#237](https://github.com/SemihMutlu07/movieswrapped/pull/237); [#238](https://github.com/SemihMutlu07/movieswrapped/pull/238) Film Twin v1; [#235](https://github.com/SemihMutlu07/movieswrapped/pull/235) Dec 31 only (draft). | GitHub open PR list, 19 Dec 2026 |
+| Open PRs awaiting review | [#225](https://github.com/SemihMutlu07/movieswrapped/pull/225) migration 018; [#236](https://github.com/SemihMutlu07/movieswrapped/pull/236) then [#237](https://github.com/SemihMutlu07/movieswrapped/pull/237); [#238](https://github.com/SemihMutlu07/movieswrapped/pull/238) Film Twin v1; [#235](https://github.com/SemihMutlu07/movieswrapped/pull/235) Jan 1 only (draft). | GitHub open PR list, 19 Dec 2026 |
 
 Other open PRs exist (lab work, scrape-era drafts, dependency bumps). They are outside this drop runbook.
 
