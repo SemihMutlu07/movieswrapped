@@ -42,6 +42,8 @@ function hslToHex(h: number, s: number, l: number): string {
 
 /** The three shades the prototype used, from one hue: a dark ground, a band, a light accent. */
 export function paletteFromHue(hue: number): Palette {
+  // No yellow or lime cards: posters in that band keep the ink palette.
+  if (hue >= 32 / 360 && hue <= 105 / 360) return INK_PALETTE
   const hi = hslToHex(hue, 0.7, 0.8)
   return {
     bg: hslToHex(hue, 0.38, 0.11),

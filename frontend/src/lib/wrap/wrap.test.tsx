@@ -11,7 +11,7 @@ import { parseCompare, type WrapCompare } from './compare'
 import { wrapCopy, wrapDate, wrapInt, wrapOneDecimal } from './copy'
 import { parseFilmTwin } from '@/lib/story-year/filmTwin'
 import { WRAP_LOCALES, resolveWrapLocale, wrapLocaleFromQuery } from './locale'
-import { paletteFromHue } from './palette'
+import { INK_PALETTE, paletteFromHue } from './palette'
 import { WRAP_CARD_IDS, wrapPlan } from './plan'
 
 const fixture = (id: string) => STORY_FIXTURES.find((item) => item.id === id)!
@@ -215,5 +215,12 @@ describe('film twin card', () => {
     expect(parseFilmTwin(payload)).toBeNull()
     const plan = wrapPlan(yearStoryFromPayload(payload)).map((card) => card.id)
     expect(plan).not.toContain('17-ikiz')
+  })
+})
+
+describe('wrap palette', () => {
+  it('never builds a yellow or lime card', () => {
+    for (const degrees of [32, 45, 60, 90, 105]) expect(paletteFromHue(degrees / 360)).toEqual(INK_PALETTE)
+    for (const degrees of [10, 140, 220, 330]) expect(paletteFromHue(degrees / 360)).not.toEqual(INK_PALETTE)
   })
 })
