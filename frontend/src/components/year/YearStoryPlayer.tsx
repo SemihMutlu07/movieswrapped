@@ -107,6 +107,7 @@ export function YearStoryPlayer({
       data-testid="year-story"
       data-status={story.status}
       data-player="true"
+      data-year-look="program"
       data-beat={beat}
       data-paused={paused ? 'true' : 'false'}
       lang={locale}

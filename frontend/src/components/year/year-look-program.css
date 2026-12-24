@@ -1,0 +1,309 @@
+/* Variant C: printed cinema program.
+   Cream tickets on an oxblood curtain, Fraunces display, perforated stub.
+   Same cards and diary data as the live year wrap. Preview-only skin. */
+
+[data-year-look='program'] {
+  --program-curtain: #3a1218;
+  --program-paper: #f4ead4;
+  --program-ink: #1c1410;
+  --program-stamp: #9b1d2a;
+  --program-brass: #8a6a2f;
+}
+
+main[data-year-look='program'] {
+  background:
+    radial-gradient(120% 80% at 50% 0%, #5a1c24 0%, var(--program-curtain) 42%, #22090d 100%) !important;
+  color: var(--program-paper) !important;
+}
+
+main[data-year-look='program'] > div > p:first-child {
+  color: #e8c9a0 !important;
+  letter-spacing: 0.22em;
+}
+
+main[data-year-look='program'] input {
+  background: var(--program-paper) !important;
+  color: var(--program-ink) !important;
+  border: 2px solid var(--program-ink) !important;
+  border-radius: 0 !important;
+}
+
+main[data-year-look='program'] input::placeholder {
+  color: #6b5a48 !important;
+}
+
+main[data-year-look='program'] button[type='submit'],
+main[data-year-look='program'] a.bg-\[\#00e054\] {
+  background: var(--program-stamp) !important;
+  color: var(--program-paper) !important;
+  border-radius: 0 !important;
+}
+
+main[data-year-look='program'] [role='status'],
+main[data-year-look='program'] [role='alert'],
+main[data-year-look='program'] [role='note'] {
+  background: var(--program-paper) !important;
+  color: var(--program-ink) !important;
+  border: 2px solid var(--program-ink) !important;
+  border-radius: 0 !important;
+}
+
+main[data-year-look='program'] [role='status'] h1,
+main[data-year-look='program'] [role='status'] p,
+main[data-year-look='program'] [role='alert'] p,
+main[data-year-look='program'] [role='note'] {
+  color: var(--program-ink) !important;
+}
+
+main[data-year-look='program'] [role='status'] p:last-child {
+  color: var(--program-stamp) !important;
+}
+
+.year-player[data-year-look='program'] {
+  background:
+    radial-gradient(90% 70% at 50% 10%, #5a1c24 0%, #3a1218 48%, #1a080b 100%);
+}
+
+.year-player[data-year-look='program'] .year-player-stage {
+  background: transparent;
+  box-shadow: 0 0 0 10px #2a0c10, 0 24px 50px rgba(0, 0, 0, 0.45);
+}
+
+.year-player[data-year-look='program'] .year-bars i {
+  height: 6px;
+  border-radius: 0;
+  background: rgba(244, 234, 212, 0.28);
+}
+
+.year-player[data-year-look='program'] .year-bars b {
+  background: #f4ead4;
+}
+
+.year-player[data-year-look='program'] .year-pause {
+  border-radius: 0;
+  background: #f4ead4;
+  color: #1c1410;
+  border: 1px solid #1c1410;
+}
+
+.year-player[data-year-look='program'] [data-testid='story-language-switch'] {
+  border-radius: 0 !important;
+  border: 1px solid #1c1410 !important;
+  background: #f4ead4 !important;
+}
+
+.year-player[data-year-look='program'] [data-testid='story-language-switch'] button {
+  border-radius: 0 !important;
+}
+
+.year-player[data-year-look='program'] [data-testid='story-language-switch'] button[aria-pressed='true'] {
+  background: #9b1d2a !important;
+  color: #f4ead4 !important;
+}
+
+.year-player[data-year-look='program'] [data-testid='story-language-switch'] button[aria-pressed='false'] {
+  color: #1c1410 !important;
+}
+
+.year-player[data-year-look='program'] .slab-card,
+.year-player[data-year-look='program'] .share-card,
+main[data-year-look='program'] .slab-card {
+  --bg: #f4ead4 !important;
+  --fg: #1c1410 !important;
+  --hi: #9b1d2a !important;
+  --hi2: #8a6a2f !important;
+  background-color: #f4ead4 !important;
+  background-image:
+    linear-gradient(90deg, rgba(28, 20, 16, 0.04) 1px, transparent 1px),
+    linear-gradient(rgba(28, 20, 16, 0.035) 1px, transparent 1px);
+  background-size: 18px 18px;
+  color: #1c1410 !important;
+  font-family: var(--font-fraunces), "Iowan Old Style", Palatino, Georgia, serif;
+  box-shadow: inset 0 0 0 3px #1c1410, inset 0 0 0 7px #f4ead4, inset 0 0 0 8px #1c1410;
+}
+
+.year-player[data-year-look='program'] .slab-card::before,
+main[data-year-look='program'] .slab-card::before,
+.year-player[data-year-look='program'] .share-card::before {
+  content: '';
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 16px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 8px 9px, #3a1218 4.5px, transparent 5px) 0 0 / 16px 18px;
+}
+
+.year-player[data-year-look='program'] .slab-card::after,
+main[data-year-look='program'] .slab-card::after,
+.year-player[data-year-look='program'] .share-card::after {
+  content: '';
+  position: absolute;
+  z-index: 3;
+  left: 18px;
+  right: 10px;
+  bottom: calc(7.2 * var(--u, 4px));
+  border-top: 1.5px dashed rgba(28, 20, 16, 0.45);
+  pointer-events: none;
+}
+
+.year-player[data-year-look='program'] .slab-card,
+main[data-year-look='program'] .slab-card {
+  padding-left: calc(11 * var(--u));
+  padding-right: calc(8 * var(--u));
+}
+
+.year-player[data-year-look='program'] .slab-h1,
+.year-player[data-year-look='program'] .slab-huge,
+.year-player[data-year-look='program'] .slab-quote,
+.year-player[data-year-look='program'] .slab-username,
+.year-player[data-year-look='program'] .slab-suffix,
+.year-player[data-year-look='program'] .slab-row3 b,
+.year-player[data-year-look='program'] .slab-sh b,
+.year-player[data-year-look='program'] .slab-facts b,
+.year-player[data-year-look='program'] .slab-meter u,
+.year-player[data-year-look='program'] .film-twin-badge,
+.year-player[data-year-look='program'] .share-name,
+.year-player[data-year-look='program'] .share-count,
+main[data-year-look='program'] .slab-h1,
+main[data-year-look='program'] .slab-huge {
+  font-family: var(--font-fraunces), "Iowan Old Style", Palatino, Georgia, serif;
+  font-stretch: 100%;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-transform: none;
+}
+
+.year-player[data-year-look='program'] .slab-h1,
+main[data-year-look='program'] .slab-h1 {
+  font-size: calc(9.6 * var(--u));
+  line-height: 0.92;
+}
+
+.year-player[data-year-look='program'] .slab-huge,
+main[data-year-look='program'] .slab-huge {
+  font-size: calc(28 * var(--u));
+  line-height: 0.82;
+}
+
+.year-player[data-year-look='program'] .slab-quote {
+  font-size: calc(6.6 * var(--u));
+  line-height: 1.05;
+  font-style: italic;
+}
+
+.year-player[data-year-look='program'] .slab-copy,
+.year-player[data-year-look='program'] .slab-tt,
+.year-player[data-year-look='program'] .slab-q2,
+main[data-year-look='program'] .slab-copy {
+  font-family: var(--slab-sans), sans-serif;
+  font-stretch: 100%;
+  font-weight: 600;
+}
+
+.year-player[data-year-look='program'] .slab-kicker,
+.year-player[data-year-look='program'] .slab-foot,
+.year-player[data-year-look='program'] .share-kicker,
+.year-player[data-year-look='program'] .share-foot,
+.year-player[data-year-look='program'] .share-label,
+.year-player[data-year-look='program'] .share-avg {
+  font-family: var(--slab-mono), monospace;
+  color: #1c1410;
+}
+
+.year-player[data-year-look='program'] .slab-kicker.hi,
+.year-player[data-year-look='program'] .hi {
+  color: #9b1d2a;
+}
+
+.year-player[data-year-look='program'] .hi2 {
+  color: #8a6a2f;
+}
+
+.year-player[data-year-look='program'] .slab-poster,
+.year-player[data-year-look='program'] .slab-titlecard,
+.year-player[data-year-look='program'] .share-row img {
+  border-radius: 0;
+  box-shadow: none;
+  outline: 2px solid #1c1410;
+  outline-offset: -2px;
+  max-width: 100%;
+}
+
+.year-player[data-year-look='program'] .slab-mosaic,
+.year-player[data-year-look='program'] .slab-grid,
+.year-player[data-year-look='program'] .slab-hero,
+.year-player[data-year-look='program'] .slab-fan,
+.year-player[data-year-look='program'] .slab-strip {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.year-player[data-year-look='program'] .slab-btn {
+  border-radius: 0;
+  background: #9b1d2a;
+  color: #f4ead4;
+  font-family: var(--slab-mono), monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.year-player[data-year-look='program'] .slab-facts div {
+  border-top-color: rgba(28, 20, 16, 0.28);
+}
+
+.year-player[data-year-look='program'] .slab-row3 b,
+.year-player[data-year-look='program'] .slab-facts b {
+  font-size: calc(6.4 * var(--u));
+}
+
+.year-player[data-year-look='program'] .film-twin-badge {
+  border-radius: 0;
+  background: #9b1d2a;
+  color: #f4ead4;
+}
+
+.year-player[data-year-look='program'] .share-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.year-player[data-year-look='program'] .share-count {
+  color: #9b1d2a;
+}
+
+.year-player[data-year-look='program'] .year-share-go {
+  border-radius: 0;
+  background: #9b1d2a;
+  color: #f4ead4;
+}
+
+.year-player[data-year-look='program'] .year-share-go.ghost {
+  background: transparent;
+  color: #f4ead4;
+  border: 1px solid rgba(244, 234, 212, 0.55);
+}
+
+.year-player[data-year-look='program'] .year-share-themes button[aria-selected='true'] {
+  outline-color: #f4ead4;
+}
+
+@media (max-width: 430px) {
+  .year-player[data-year-look='program'] .year-player-stage {
+    box-shadow: none;
+  }
+
+  .year-player[data-year-look='program'] .slab-copy,
+  main[data-year-look='program'] .slab-copy {
+    font-size: max(15px, calc(3.9 * var(--u)));
+    line-height: 1.28;
+  }
+
+  .year-player[data-year-look='program'] .slab-kicker,
+  main[data-year-look='program'] .slab-kicker {
+    font-size: max(11px, calc(2.45 * var(--u)));
+  }
+}

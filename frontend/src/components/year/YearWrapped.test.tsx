@@ -54,9 +54,11 @@ describe('YearWrapped', () => {
     );
 
     expect(screen.getByRole('status')).toHaveTextContent(/reading your 2026 diary/i);
+    expect(screen.getByRole('main')).toHaveAttribute('data-year-look', 'program');
     const story = await screen.findByTestId('year-story');
     expect(story).toHaveAttribute('data-status', 'tiny');
     expect(story).toHaveAttribute('data-player', 'true');
+    expect(story).toHaveAttribute('data-year-look', 'program');
     expect(story).toHaveTextContent('@semihmutsuz');
     expect(story).toHaveTextContent('3');
     expect(fetchYearWrapped.mock.calls[0][0]).toBe('semihmutsuz');
