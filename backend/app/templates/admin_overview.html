@@ -1,82 +1,177 @@
 {% extends "admin_base.html" %}
 {% block title %}Overview{% endblock %}
+{% block theme %}{% with tailwind = false %}{% include "admin_theme.html" %}{% endwith %}{% endblock %}
+{% block head %}
+<style>
+  * { box-sizing:border-box; }
+  h1,h2,h3,p,ul,dl,dd { margin:0; padding:0; } ul { list-style:none; }
+  .head { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:12px 24px; }
+  .head h1 { color:var(--text); font-size:30px; line-height:1.1; font-weight:800; letter-spacing:-.03em; text-wrap:balance; }
+  .head p { font-size:14px; color:var(--muted); }
+  .refresh { color:var(--text); font-weight:700; }
+  .card { background:var(--panel); border-radius:18px; padding:22px; }
+  .card h2 { color:var(--text); font-size:17px; font-weight:800; letter-spacing:-.01em; }
+  .sub { margin-top:4px; font-size:14px; line-height:1.45; color:var(--muted); }
+  .grid { display:grid; gap:16px; grid-template-columns:repeat(12,minmax(0,1fr)); }
+  .c4 { grid-column:span 4; } .c8 { grid-column:span 8; } .c6 { grid-column:span 6; } .c12 { grid-column:span 12; }
+  .big { display:block; color:var(--lime); font-size:84px; line-height:.95; font-weight:900; font-style:italic; letter-spacing:-.05em; margin-top:14px; }
+  .meter { height:10px; border-radius:99px; background:#2f2a4d; margin-top:18px; overflow:hidden; }
+  .meter i { display:block; height:100%; border-radius:99px; background:var(--violet); }
+  .facts { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-top:22px; }
+  .facts dt { font-size:14px; color:var(--muted); } .facts dd { color:var(--text); font-size:24px; font-weight:800; letter-spacing:-.02em; margin-top:2px; }
+  .facts small { display:block; font-size:13px; font-weight:500; color:var(--muted); letter-spacing:0; }
+  .plot { position:relative; margin-top:16px; } .plot svg { display:block; width:100%; height:auto; overflow:visible; }
+  .plot text { font:500 12px Figtree,Arial,sans-serif; fill:var(--muted); } .plot text.v { fill:var(--text); font-weight:700; }
+  .plot .hit { fill:transparent; outline:none; } .plot g.col:hover .bar, .plot g.col:focus-within .bar { fill:#a593ff; }
+  .tip { position:absolute; pointer-events:none; transform:translate(-50%,-100%); background:var(--raised); border:1px solid #473f57; border-radius:10px; padding:7px 11px; font-size:13px; color:var(--muted); white-space:nowrap; }
+  .tip b { display:block; color:var(--text); font-size:16px; } .tip[hidden] { display:none; }
+  details.data { margin-top:12px; font-size:14px; } details.data summary { cursor:pointer; color:var(--body); font-weight:600; padding:6px 0; }
+  details.data div { max-height:240px; overflow:auto; } table { border-collapse:collapse; width:100%; max-width:320px; font-variant-numeric:tabular-nums; }
+  th,td { text-align:left; padding:6px 8px 6px 0; border-bottom:1px solid var(--line); } th:last-child,td:last-child { text-align:right; }
+  .split { display:flex; gap:2px; height:22px; margin-top:20px; } .split i { display:block; min-width:4px; } .split i:first-child { border-radius:4px 0 0 4px; } .split i:last-child { border-radius:0 4px 4px 0; } .split i:only-child { border-radius:4px; }
+  .k-ready { background:var(--good); } .k-why { background:#7d748e; } .k-missing { background:var(--warn); }
+  .legend { display:flex; flex-wrap:wrap; gap:12px 32px; margin-top:16px; } .legend li { display:flex; gap:10px; align-items:baseline; font-size:14px; }
+  .legend i { width:11px; height:11px; border-radius:3px; flex:none; } .legend b { color:var(--text); font-size:20px; font-weight:800; }
+  .rows { margin-top:14px; } .rows li { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:3px 12px; font-size:14px; padding:6px 0; }
+  .rows .n { color:var(--text); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .rows .c { font-variant-numeric:tabular-nums; color:var(--muted); } .rows .c b { color:var(--text); }
+  .rows .t { grid-column:1/-1; height:6px; } .rows .t i { display:block; height:100%; min-width:3px; border-radius:0 4px 4px 0; background:var(--violet); }
+  .note { font-size:14px; line-height:1.5; color:var(--body); margin-top:12px; } .note b { color:var(--text); }
+  .issues { margin-top:8px; max-height:320px; overflow:auto; } .issues li { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:4px 12px; padding:12px 0; border-top:1px solid var(--line); font-size:14px; } .issues li:first-child { border-top:0; }
+  .issues p { color:var(--text); font-weight:600; overflow-wrap:anywhere; } .issues small { grid-column:2; font-size:13px; color:var(--muted); overflow-wrap:anywhere; } .issues time { color:var(--muted); font-size:13px; white-space:nowrap; }
+  .sev { font-weight:800; width:18px; height:18px; border-radius:50%; display:grid; place-items:center; font-size:12px; color:#0b0b0b; } .sev-error { background:var(--bad); color:#fff; } .sev-warning { background:var(--warn); } .sev-info { background:#7d748e; color:#fff; }
+  .more { display:inline-block; margin-top:18px; color:var(--text); font-weight:700; font-size:14px; }
+  .rows li.unset .t i { background:#7d748e; }
+  @media (max-width:600px) { .plot { margin-bottom:14px; } .plot text { font-size:25px; } .plot text.x { transform:translateY(12px); } .plot text.v { font-size:27px; } }
+  @media (max-width:860px) { .c4,.c8,.c6 { grid-column:span 12; } .big { font-size:72px; } .card { padding:18px; } }
+</style>
+{% endblock %}
+{% macro unavailable(what) %}<p class="note"><b>Couldn’t load {{ what }}.</b> The database didn’t answer. Refresh in a minute; if it stays like this, check Supabase and the Render logs.</p>{% endmacro %}
 {% block content %}
-    <section class="bg-slate-900 border {% if incidents %}border-red-500/30{% else %}border-slate-800{% endif %} rounded-xl overflow-hidden" aria-labelledby="incidents-title">
-      <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
-        <div>
-          <h2 id="incidents-title" class="text-sm font-bold text-white">Operational Incidents</h2>
-          <p class="text-[10px] text-slate-500 mt-0.5">Backend failures and frontend diagnostic reports</p>
-        </div>
-        {% if incidents %}
-        <span class="text-[10px] px-2 py-0.5 rounded-full bg-red-500/10 text-red-400 border border-red-500/20">{{ incidents|length }} active/recent</span>
-        {% endif %}
-      </div>
-      {% if incidents %}
-      <div class="divide-y divide-slate-800/70 max-h-72 overflow-y-auto scrollbar">
-        {% for incident in incidents %}
-        <div class="px-4 py-3 flex items-start justify-between gap-3 text-xs">
-          <div class="min-w-0">
-            <p class="{% if incident.severity == 'error' %}text-red-300{% elif incident.severity == 'warning' %}text-amber-300{% else %}text-slate-300{% endif %} font-medium truncate">{{ incident.message }}</p>
-            <p class="text-slate-500 mt-0.5">{{ incident.type }} · {{ incident.source }}{% if incident.detail %} · {{ incident.detail }}{% endif %}</p>
-          </div>
-          <span class="text-slate-500 shrink-0">{{ incident.created_at[:16].replace("T", " ") if incident.created_at else "—" }}</span>
-        </div>
+{% set s = overview.signups %}{% set r = overview.readiness %}{% set runs = overview.runs %}
+<div class="head">
+  <h1>{% if overview.days_left > 1 %}{{ overview.days_left }} days to the drop{% elif overview.days_left == 1 %}The drop is tomorrow{% elif overview.days_left == 0 %}Drop day{% else %}The 2026 wraps are out{% endif %}</h1>
+  <p>Live from the database, {{ overview.updated }} Istanbul time. <a class="refresh" href="/admin/dashboard">Refresh</a></p>
+</div>
+{% if not overview.connected %}
+<section class="card"><h2>No database connected</h2><p class="note">This server has no Supabase settings, so there are no live numbers to show.</p></section>
+{% endif %}
+<div class="grid">
+  <section class="card c4" aria-labelledby="waitlist-title">
+    <h2 id="waitlist-title">Waitlist signups</h2>
+    {% if s %}
+    <span class="big">{{ "{:,}".format(s.total) }}</span>
+    <div class="meter" role="img" aria-label="{{ s.goal_percent }}% of the {{ '{:,}'.format(s.goal) }} goal"><i style="width:{{ s.goal_percent }}%"></i></div>
+    <p class="sub">{% if s.total >= s.goal %}Past the {{ "{:,}".format(s.goal) }} goal{% else %}{{ "{:,}".format(s.goal - s.total) }} to go to the {{ "{:,}".format(s.goal) }} goal{% endif %}</p>
+    <dl class="facts">
+      <div><dt>Today</dt><dd>{{ s.today }}<small>{{ s.yesterday }} yesterday</small></dd></div>
+      <div><dt>Last 7 days</dt><dd>{{ s.week }}<small>{{ (s.week / 7) | round(1) }} a day</small></dd></div>
+      <div><dt>Wrap emails sent</dt><dd>{{ s.sent }}{% if s.failed %}<small>{{ s.failed }} failed</small>{% endif %}</dd></div>
+      <div><dt>Left the list</dt><dd>{{ s.removed }}</dd></div>
+    </dl>
+    {% elif overview.connected %}{{ unavailable("signups") }}{% else %}<p class="note">No data.</p>{% endif %}
+  </section>
+
+  <section class="card c8" aria-labelledby="daily-title">
+    <h2 id="daily-title">Signups per day</h2>
+    <p class="sub">People still on the list, by the day they joined. Today is still counting.</p>
+    {% if s and s.chart %}{% set c = s.chart %}
+    <div class="plot" id="plot">
+      <svg viewBox="0 0 {{ c.width }} {{ c.height }}" role="group" aria-label="Signups per day, column chart">
+        {% for g in c.grid %}<line x1="{{ c.left }}" x2="{{ c.right }}" y1="{{ g.y }}" y2="{{ g.y }}" stroke="#2e2839"/><text x="{{ c.left - 8 }}" y="{{ g.y + 4 }}" text-anchor="end">{{ g.label }}</text>{% endfor %}
+        <line x1="{{ c.left }}" x2="{{ c.right }}" y1="{{ c.base }}" y2="{{ c.base }}" stroke="#4a4258"/>
+        {% for b in c.columns %}
+        <g class="col">
+          {% if b.h %}<path class="bar" fill="#8b74f5" d="M{{ b.x }} {{ c.base }}V{{ b.y + b.r }}q0 {{ -b.r }} {{ b.r }} {{ -b.r }}h{{ (b.w - 2 * b.r) | round(1) }}q{{ b.r }} 0 {{ b.r }} {{ b.r }}V{{ c.base }}z"/>{% endif %}
+          {% if b.show_value %}<text class="v" x="{{ b.mid }}" y="{{ b.y - 6 }}" text-anchor="middle">{{ b.count }}</text>{% endif %}
+          {% if b.tick %}<text class="x" x="{{ b.mid }}" y="{{ c.height - 6 }}" text-anchor="{{ 'end' if b.today and b.slot_w < 30 else 'middle' }}">{{ "Today" if b.today else b.label }}</text>{% endif %}
+          <rect class="hit" tabindex="0" x="{{ b.slot_x }}" y="0" width="{{ b.slot_w }}" height="{{ c.base }}" data-x="{{ b.mid }}" data-y="{{ b.y }}" data-day="{{ b.label }}" data-n="{{ b.count }}" aria-label="{{ b.label }}: {{ b.count }} signups"/>
+        </g>
         {% endfor %}
-      </div>
-      {% else %}
-      <div class="px-4 py-6 text-center text-xs text-slate-600">No operational incidents recorded.</div>
-      {% endif %}
-    </section>
-
-    <section class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden" aria-labelledby="waitlist-title">
-      <div class="px-4 py-3 border-b border-slate-800">
-        <h2 id="waitlist-title" class="text-sm font-bold text-white">Waitlist signups</h2>
-        <p class="text-[10px] text-slate-500 mt-0.5">
-          {% if waitlist.total %}
-            {{ waitlist.total }} recent signup{{ "s" if waitlist.total != 1 else "" }}{% if waitlist.rows_capped %}, latest 1000{% endif %}. Counts only — no email addresses.
-          {% else %}
-            No waitlist signups loaded.
-          {% endif %}
-        </p>
-        {% if waitlist.total and not waitlist.columns_ready %}
-        <p class="text-[10px] text-amber-300/90 mt-1">Country and how they heard need the new database columns. Source below is the existing column.</p>
-        {% endif %}
-      </div>
-      {% if waitlist.total %}
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-slate-800">
-        {% for title, items in [("Source", waitlist.by_source), ("Country", waitlist.by_country), ("How they heard", waitlist.by_heard_from)] %}
-        <div class="bg-slate-900 p-4">
-          <p class="text-[10px] uppercase tracking-wider text-slate-500 font-medium mb-2">{{ title }}</p>
-          {% if items %}
-          <ul class="space-y-1 max-h-64 overflow-y-auto scrollbar">
-            {% for item in items %}
-            <li class="flex items-center justify-between gap-3 text-xs">
-              <span class="text-slate-300 truncate">{{ item.label }}</span>
-              <span class="text-white font-semibold shrink-0">{{ item.count }}</span>
-            </li>
-            {% endfor %}
-          </ul>
-          {% else %}
-          <p class="text-xs text-slate-600">—</p>
-          {% endif %}
-        </div>
-        {% endfor %}
-      </div>
-      {% endif %}
-    </section>
-
-    <div class="grid grid-cols-2 md:grid-cols-2 gap-3">
-      <a href="/admin/analysis" class="bg-slate-900 border border-slate-800 rounded-xl p-4 hover:border-orange-400/40 transition-colors">
-        <p class="text-[10px] uppercase tracking-wider text-slate-500 font-medium mb-1">Analysis Runs</p>
-        <p class="text-2xl font-black text-white">{{ runs_count }}</p>
-      </a>
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-        <p class="text-[10px] uppercase tracking-wider text-slate-500 font-medium mb-1">Mode</p>
-        <p class="text-2xl font-black text-emerald-400">CSV Upload</p>
-      </div>
+      </svg>
+      <div class="tip" id="tip" hidden><b></b><span></span></div>
     </div>
+    <details class="data"><summary>Show as a table</summary><div class="scrollbar"><table><thead><tr><th scope="col">Day</th><th scope="col">Signups</th></tr></thead><tbody>
+      {% for b in c.columns | reverse %}<tr><td>{{ b.label }}</td><td>{{ b.count }}</td></tr>{% endfor %}
+    </tbody></table></div></details>
+    {% elif s %}<p class="note">No signups yet.</p>{% elif overview.connected %}{{ unavailable("signups") }}{% else %}<p class="note">No data.</p>{% endif %}
+  </section>
 
-    <div class="text-center text-[10px] text-slate-600 pt-4 pb-8">
-      MoviesWrapped Admin · Durable ops dashboard
-    </div>
+  <section class="card c12" aria-labelledby="ready-title">
+    <h2 id="ready-title">Ready for the Jan 1 email</h2>
+    {% if r and r.total %}
+    <p class="sub">{{ r.percent }}% of the {{ "{:,}".format(r.total) }} signups still waiting have a finished wrap. {% if r.missing %}{{ r.missing }} would get no email if you sent it now.{% else %}Everyone would get an email.{% endif %}</p>
+    <div class="split" aria-hidden="true">{% for p in r.parts if p.count %}<i class="k-{{ p.key }}" style="flex:{{ p.count }} 0 0" title="{{ p.label }}: {{ p.count }}"></i>{% endfor %}</div>
+    <ul class="legend">{% for p in r.parts %}<li><i class="k-{{ p.key }}"></i><b>{{ "{:,}".format(p.count) }}</b> {{ p.label }}</li>{% endfor %}</ul>
+    {% elif r %}<p class="note">Nobody is waiting for an email right now.</p>
+    {% elif overview.connected %}{{ unavailable("the stored wraps") }}{% else %}<p class="note">No data.</p>{% endif %}
+  </section>
+
+  {% if s and s.total %}
+  {% for title, items in s.breakdowns %}
+  <section class="card c6">
+    <h2>{{ title }}</h2>
+    {% if items %}
+    <ul class="rows">{% for item in items %}
+      <li{% if item.label == "not set" %} class="unset"{% endif %}><span class="n">{{ item.label }}</span><span class="c"><b>{{ item.count }}</b> · {{ item.percent }}%</span><span class="t"><i style="width:{{ item.width }}%"></i></span></li>
+    {% endfor %}</ul>
+    {% elif not s.columns_ready %}<p class="note">Needs the new database columns from migration 015.</p>
+    {% else %}<p class="note">No answers yet.</p>{% endif %}
+  </section>
+  {% endfor %}
+  {% endif %}
+
+  <section class="card c4" aria-labelledby="runs-title">
+    <h2 id="runs-title">ZIP analyses</h2>
+    {% if runs and runs.total %}
+    <p class="sub">Uploads from the last {{ runs.retention_days }} days</p>
+    <dl class="facts">
+      <div><dt>Total</dt><dd>{{ "{:,}".format(runs.total) }}</dd></div>
+      <div><dt>Last 7 days</dt><dd>{{ runs.week }}</dd></div>
+      <div><dt>Worked</dt><dd>{% if runs.success_percent is not none %}{{ runs.success_percent }}%{% else %}–{% endif %}<small>{{ runs.failed }} failed</small></dd></div>
+      <div><dt>Films per person</dt><dd>{{ "{:,}".format(runs.average_films) if runs.average_films is not none else "–" }}<small>average</small></dd></div>
+    </dl>
+    {% elif runs %}<p class="note">No uploads in the last {{ runs.retention_days }} days.</p>
+    {% elif overview.connected %}{{ unavailable("the runs") }}{% else %}<p class="note">No data.</p>{% endif %}
+    <a class="more" href="/admin/analysis">See every run</a>
+  </section>
+
+  <section class="card c8" aria-labelledby="incidents-title">
+    <h2 id="incidents-title">Operational Incidents</h2>
+    <p class="sub">Backend errors and problem reports from the site, newest first. Times are UTC.</p>
+    {% if incidents %}
+    <ul class="issues scrollbar">
+      {% for incident in incidents %}{% set sev = incident.severity if incident.severity in ("error", "warning") else "info" %}
+      <li>
+        <span class="sev sev-{{ sev }}" role="img" aria-label="{{ sev }}">{{ "i" if sev == "info" else "!" }}</span>
+        <p>{{ incident.message }}</p>
+        <time>{{ incident.created_at[:16].replace("T", " ") if incident.created_at else "–" }}</time>
+        <small>{{ incident.type }} · {{ incident.source }}{% if incident.detail %} · {{ incident.detail }}{% endif %}</small>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}<p class="note">No operational incidents recorded.</p>{% endif %}
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  (function () {
+    var plot = document.getElementById('plot'), tip = document.getElementById('tip');
+    if (!plot) return;
+    var svg = plot.querySelector('svg'), box = svg.viewBox.baseVal;
+    plot.querySelectorAll('.hit').forEach(function (hit) {
+      function show() {
+        tip.children[0].textContent = hit.dataset.n;
+        tip.children[1].textContent = hit.dataset.day;
+        tip.hidden = false;
+        var half = tip.offsetWidth / 2, x = hit.dataset.x / box.width * svg.clientWidth;
+        tip.style.left = Math.max(half, Math.min(svg.clientWidth - half, x)) + 'px';
+        tip.style.top = (hit.dataset.y / box.height * svg.clientHeight - 10) + 'px';
+      }
+      function hide() { tip.hidden = true; }
+      hit.addEventListener('pointerenter', show); hit.addEventListener('focus', show);
+      hit.addEventListener('pointerleave', hide); hit.addEventListener('blur', hide);
+    });
+  })();
+</script>
 {% endblock %}

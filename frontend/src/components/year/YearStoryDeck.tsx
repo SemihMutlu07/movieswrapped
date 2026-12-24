@@ -4,14 +4,17 @@ import Link from 'next/link'
 
 import { StoryLanguageSwitch } from '@/components/LanguageSwitcher'
 import { StoryCard } from '@/components/story-lab/StoryCard'
+import { FilmTwinCard } from '@/components/year/FilmTwinCard'
+import { YearMomentCard } from '@/components/year/YearMomentCard'
 import { YearStoryPlayer } from '@/components/year/YearStoryPlayer'
 import { useOptionalI18n } from '@/i18n/I18nProvider'
 import { statusCopy } from '@/lib/story-year/storyCopy'
 import type { YearWrappedPayload } from '@/lib/api'
 import { yearStoryFromPayload, type WrappedStory } from '@/lib/story-year/fromYearPayload'
 import { visibleCards, type StoryCardId } from '@/lib/story-year/cardPlan'
+import { isMoment } from '@/lib/story-year/yearMoments'
 import { isStatusOnly, type StoryNotice } from '@/lib/story-year/wrapStatus'
-import { approvedSide, THEMES, type CardId } from '@/lib/story-lab/variant'
+import { approvedSide, THEMES } from '@/lib/story-lab/variant'
 
 import '@/components/story-lab/story-lab.css'
 import './year-story.css'
@@ -58,7 +61,13 @@ function StatusCard({
             <h2 className={`slab-h1${preparing ? ' slab-prepare' : ''}`}>{title}</h2>
             <p className="slab-copy">@{story.username}</p>
             <p className="slab-copy">{body}</p>
-            {preparing ? null : <Link href="/upload" className="slab-btn">{ctaLabel}</Link>}
+            {preparing ? (
+              <Link href={`/join?u=${encodeURIComponent(story.username)}&from=year`} className="slab-btn">
+                {i18n ? i18n.t('year.preparingCta') : ctaLabel}
+              </Link>
+            ) : (
+              <Link href="/upload" className="slab-btn">{ctaLabel}</Link>
+            )}
           </div>
         </article>
       </div>
@@ -116,7 +125,7 @@ export function YearStoryDeck({
     return (
       <YearStoryPlayer
         story={story}
-        cards={deck.map((item) => item.id as CardId)}
+        cards={deck.map((item) => item.id).filter((id): id is Exclude<StoryCardId, '00-durum'> => id !== '00-durum')}
         onShareLink={onShare}
       />
     )
@@ -126,20 +135,26 @@ export function YearStoryDeck({
   return (
     <div className="year-story" data-testid="year-story" data-status={story.status}>
       {cards.map((item) => {
-        const card = item.id as CardId
+        const card = item.id
         const step = deck.findIndex((entry) => entry.id === card)
         return (
           <div key={card} className="year-story-frame" data-presence={item.presence} data-card={card}>
-            <StoryCard
-              story={story}
-              card={card}
-              side={{ ...approvedSide(card), motion: 'off' }}
-              frame="story"
-              play={false}
-              step={step}
-              steps={deck.length}
-              onShare={card === '12-paylas' ? onShare : undefined}
-            />
+            {card === '17-ikiz' && story.filmTwin ? (
+              <FilmTwinCard story={story} twin={story.filmTwin} step={step} steps={deck.length} />
+            ) : isMoment(card) ? (
+              <YearMomentCard story={story} card={card} step={step} steps={deck.length} motion={false} />
+            ) : card !== '17-ikiz' && card !== '00-durum' ? (
+              <StoryCard
+                story={story}
+                card={card}
+                side={{ ...approvedSide(card), motion: 'off' }}
+                frame="story"
+                play={false}
+                step={step}
+                steps={deck.length}
+                onShare={card === '12-paylas' ? onShare : undefined}
+              />
+            ) : null}
           </div>
         )
       })}

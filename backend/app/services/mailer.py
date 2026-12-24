@@ -1,7 +1,7 @@
-"""Transactional email through Resend: the waitlist confirmation and the Dec 31 wrap.
+"""Transactional email through Resend: the waitlist confirmation and the 2026 wrap.
 
 Best effort only. A failed or skipped email never blocks a signup; the row is
-already saved and the Dec 31 send reads from Supabase, not from this module.
+already saved and the wrap send reads from Supabase, not from this module.
 
 Both emails use the 2026 wrapped look: near-black, lime slanted type, glowing
 sunset and violet spheres, a film strip and a lilac paper ticket. The HTML is
@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
+from datetime import datetime, timedelta, timezone
 import hmac
 import html
 import logging
@@ -28,12 +29,16 @@ from app.services import mailer_copy
 log = logging.getLogger(__name__)
 
 RESEND_URL = "https://api.resend.com/emails"
+RESEND_SUPPRESSIONS_URL = "https://api.resend.com/suppressions"
 # Resend answers 429 when we go over the rate limit and 5xx when it has a bad moment.
 # Both are safe to retry: the Idempotency-Key stops a second copy going out.
 RETRY_STATUSES = frozenset({429, 500, 502, 503, 504})
 SEND_ATTEMPTS = 3
 MAX_RETRY_WAIT = 10.0
 _sleep = asyncio.sleep  # patched in tests
+# Resend error names that no retry fixes today. The batch sender stops on them.
+QUOTA_ERRORS = ("daily_quota_exceeded", "monthly_quota_exceeded")
+quota_exceeded: Optional[str] = None  # the last quota error seen, reset by the sender
 SITE = "https://movieswrapped.com"
 
 INK = "#0a080d"
@@ -80,15 +85,16 @@ _MONTHS = {
 _COPY = {
     "en": {
         "subject": "You're on the list for your 2026 wrap",
-        "preheader": "Your Letterboxd 2026 wrap for @{username} lands on December 31.",
-        "ticket": "Admit one · Dec 31, 2026",
+        "preheader": "Your Letterboxd 2026 wrap for @{username} lands on January 1.",
+        "ticket": "Admit one · Jan 1, 2027",
         "heading": "You're on the list.",
         "in": "You're in,",
-        "body": "We'll email your Letterboxd 2026 wrap for @{username} on December 31.",
+        "body": "We'll email your Letterboxd 2026 wrap for @{username} on January 1.",
         "teaser": "Your public diary already shows {count} films this year.",
         "teaser_label": "films in 2026 so far",
         "teaser_label_one": "film in 2026 so far",
         "seat": "Seat reserved",
+        "position": "No. {position}",
         "keep": "Keep logging. Everything you watch until the drop counts.",
         "invite": "Bring a friend",
         "invite_line": "Wraps are better side by side. Send your friends the waitlist:",
@@ -101,7 +107,7 @@ _COPY = {
         "share_tag": "Post your card and tag us on Instagram {handle}.",
         "share_alt": "Your MoviesWrapped 2026 card for @{username}",
         "share_save": "Tap the card to open it, then save and post it.",
-        # Dec 31 wrap
+        # 2026 wrap
         "wrap_subject": "@{username}, your 2026 in film is here",
         "wrap_preheader": "{count} films, your busiest month and your top rated. Your 2026 wrap is ready.",
         "wrap_preheader_empty": "Your 2026 wrap is ready.",
@@ -123,18 +129,35 @@ _COPY = {
         "share_line": "Every stat, ready to share. Your wrap stays at this link:",
         "wrap_footer": "You got this because you joined the 2026 waitlist at movieswrapped.com. "
         "This is the only wrap email we send. Your email address is deleted now that it's out.",
+        # No wrap (#94)
+        "nowrap_subject": "@{username}, we couldn't make your 2026 wrap",
+        "nowrap_preheader": "Here's why, and what you can still do.",
+        "nowrap_heading": "We couldn't make your wrap.",
+        "nowrap_private": "We couldn't open the Letterboxd diary for @{username}. The profile may be private, renamed or deleted.",
+        "nowrap_private_next": "If you changed your username, join again with the new one and we'll make your wrap.",
+        "nowrap_empty": "@{username}'s public diary has no 2026 films with a watch date. A wrap counts diary logs, not films only marked as watched.",
+        "nowrap_empty_next": "You can still see your whole Letterboxd history: export your data from Letterboxd and drop the ZIP on MoviesWrapped.",
+        "nowrap_cta_private": "Join with another username",
+        "nowrap_cta_empty": "Upload your Letterboxd export",
+        # After the drop: signups get their wrap within a few days
+        "after_preheader": "Your Letterboxd 2026 wrap for @{username} is on its way.",
+        "after_ticket": "Admit one · 2026",
+        "after_body": "We'll email your Letterboxd 2026 wrap for @{username} within a few days.",
+        "after_keep": "Late December logs count too, as long as they're dated 2026.",
+        "after_footer": "You got this because you joined the list at movieswrapped.com. We only use your email for this and delete it once your wrap is sent.",
     },
     "tr": {
         "subject": "2026 wrap listesine girdin",
-        "preheader": "@{username} için Letterboxd 2026 özetin 31 Aralık'ta e-postanda.",
-        "ticket": "Tek kişilik giriş · 31 Aralık 2026",
+        "preheader": "@{username} için Letterboxd 2026 özetin 1 Ocak'ta e-postanda.",
+        "ticket": "Tek kişilik giriş · 1 Ocak 2027",
         "heading": "Listedesin.",
         "in": "Listedesin,",
-        "body": "@{username} için Letterboxd 2026 wrap'ini 31 Aralık'ta e-postayla göndereceğiz.",
+        "body": "@{username} için Letterboxd 2026 wrap'ini 1 Ocak'ta e-postayla göndereceğiz.",
         "teaser": "Herkese açık günlüğünde bu yıl şimdiden {count} film var.",
         "teaser_label": "2026'da şimdiye kadar film",
         "teaser_label_one": "2026'da şimdiye kadar film",
         "seat": "Yerin ayrıldı",
+        "position": "No. {position}",
         "keep": "Loglamaya devam et. Çıkışa kadar izlediğin her film sayılır.",
         "invite": "Arkadaşını getir",
         "invite_line": "Özetler yan yana daha güzel. Bekleme listesini arkadaşlarına gönder:",
@@ -147,7 +170,7 @@ _COPY = {
         "share_tag": "Kartını paylaş, Instagram'da {handle} hesaplarını etiketle.",
         "share_alt": "@{username} için MoviesWrapped 2026 kartın",
         "share_save": "Kartı açmak için dokun, sonra kaydedip paylaş.",
-        # Dec 31 wrap
+        # 2026 wrap
         "wrap_subject": "@{username}, 2026 film yılın hazır",
         "wrap_preheader": "{count} film, en yoğun ayın ve en yüksek puanların. 2026 özetin hazır.",
         "wrap_preheader_empty": "2026 özetin hazır.",
@@ -169,6 +192,22 @@ _COPY = {
         "share_line": "Bütün istatistikler paylaşmaya hazır. Özetin bu linkte duruyor:",
         "wrap_footer": "Bu e-postayı movieswrapped.com'daki 2026 bekleme listesine katıldığın için aldın. "
         "Gönderdiğimiz tek özet e-postası bu. Özet çıktığı için e-posta adresini artık siliyoruz.",
+        # No wrap (#94)
+        "nowrap_subject": "@{username}, 2026 özetini hazırlayamadık",
+        "nowrap_preheader": "Nedenini ve hâlâ neler yapabileceğini yazdık.",
+        "nowrap_heading": "Özetini hazırlayamadık.",
+        "nowrap_private": "@{username} için Letterboxd günlüğünü açamadık. Profil gizli olabilir, adı değişmiş ya da silinmiş olabilir.",
+        "nowrap_private_next": "Kullanıcı adını değiştirdiysen yenisiyle tekrar katıl, özetini hazırlayalım.",
+        "nowrap_empty": "@{username} kullanıcısının herkese açık günlüğünde izleme tarihi olan 2026 filmi yok. Özet, sadece izlendi olarak işaretlenen filmleri değil, günlük loglarını sayar.",
+        "nowrap_empty_next": "Tüm Letterboxd geçmişini yine de görebilirsin: Letterboxd'dan verini dışa aktar, ZIP dosyasını MoviesWrapped'e bırak.",
+        "nowrap_cta_private": "Başka bir kullanıcı adıyla katıl",
+        "nowrap_cta_empty": "Letterboxd dışa aktarımını yükle",
+        # After the drop: signups get their wrap within a few days
+        "after_preheader": "@{username} için Letterboxd 2026 özetin yolda.",
+        "after_ticket": "Tek kişilik giriş · 2026",
+        "after_body": "@{username} için Letterboxd 2026 özetini birkaç gün içinde e-postayla göndereceğiz.",
+        "after_keep": "2026 tarihli olduğu sürece Aralık sonu logları da sayılır.",
+        "after_footer": "Bu e-postayı movieswrapped.com'daki listeye katıldığın için aldın. E-postanı yalnızca bunun için kullanıyor ve özetin gönderilince siliyoruz.",
     },
 }
 
@@ -350,13 +389,25 @@ def _row(content: str, padding: str = "0") -> str:
     return f'<tr><td style="padding:{padding}">{content}</td></tr>'
 
 
+def _hero_size(heading: str, lang: str) -> int:
+    """48px, or smaller when one long word (HAZIRLAYAMADIK.) would run off a 360px phone.
+
+    Chinese wraps between characters, so it always keeps the full size.
+    """
+    if lang == "zh-tw":
+        return 48
+    longest = max((len(word) for word in heading.split()), default=1)
+    return min(48, int(300 / (0.62 * longest)))
+
+
 def _hero(kicker: str, heading: str, username: str, lang: str, colors: str = SUNSET) -> str:
+    size = _hero_size(heading, lang)
     return (
         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
         f'<td bgcolor="{INK}" style="{_orb_corner(colors, 100, "70%", "104px")};border-radius:20px;padding:22px 8px 30px">'
         f'<p lang="en" style="margin:0;{SANS};font-size:13px;font-weight:800;color:#ffffff">{_e(kicker)}</p>'
         f'<div style="height:104px;font-size:0;line-height:0">&nbsp;</div>'
-        f'<p style="margin:0;{DISPLAY};font-size:48px;line-height:1;color:#ffffff;transform:rotate(-4deg);transform-origin:0 100%">'
+        f'<p style="margin:0;{DISPLAY};font-size:{size}px;line-height:1;color:#ffffff;transform:rotate(-4deg);transform-origin:0 100%">'
         f"{_e(_upper(heading, lang))}</p>"
         f'<p style="margin:14px 0 0;{SANS};font-size:22px;line-height:1.2;font-weight:800;color:{LIME};word-break:break-all">'
         f"@{_e(username)}</p></td></tr></table>"
@@ -453,15 +504,35 @@ def _stars(rating: Optional[float]) -> str:
 # ---------------------------------------------------------------- waitlist confirmation
 
 
+# The 2026 drop: midnight in Istanbul (same moment as the site's countdown).
+DROP_AT = datetime(2027, 1, 1, tzinfo=timezone(timedelta(hours=3)))
+
+
+def _confirmation_copy(lang: str, now: Optional[datetime] = None) -> dict[str, str]:
+    """The confirmation strings; from the drop on, the after_* versions (no "on January 1")."""
+    c = _COPY[lang]
+    if (now or datetime.now(timezone.utc)) < DROP_AT:
+        return c
+    return {**c, **{key[len("after_"):]: value for key, value in c.items() if key.startswith("after_")}}
+
+
 def build_confirmation(
-    username: str, locale: str, film_count: int | None, capped: bool = False, leave: Optional[str] = None
+    username: str,
+    locale: str,
+    film_count: int | None,
+    capped: bool = False,
+    leave: Optional[str] = None,
+    now: Optional[datetime] = None,
+    position: Optional[int] = None,
 ) -> dict[str, str]:
     """Subject, HTML and plain-text bodies for the waitlist confirmation.
 
     `leave` is the signed unsubscribe link (leave_url); without it the link is left out.
+    `now` is for tests; after the Jan 1 drop the copy promises the wrap "within a few days".
+    `position` is the ticket number, same as on /join; without it the ticket shows the drop date.
     """
     lang = _lang(locale)
-    c = _COPY[lang]
+    c = _confirmation_copy(lang, now)
     user = _e(username)
     invite_url = f"{SITE}{_JOIN_PATHS.get(lang, '/' + lang)}?from=email"
     count_text = f"{film_count}+" if film_count and capped else str(film_count or "")
@@ -470,8 +541,10 @@ def build_confirmation(
     if film_count:
         lines.append(c["teaser"].format(count=count_text))
     lines.append(c["keep"])
+    number = c["position"].format(position=position) if position else None
+    ticket_text = [f"{c['seat']} · {number}"] if number else []
     text = "\n\n".join(
-        [c["heading"], *lines, f"{c['invite_line']} {invite_url}", _footer_text(c, c["footer"], leave, lang)]
+        [c["heading"], *ticket_text, *lines, f"{c['invite_line']} {invite_url}", _footer_text(c, c["footer"], leave, lang)]
     )
 
     ticket_bg = f"background-color:{PAPER};background-image:linear-gradient(155deg,#f0dcff 0%,#d9b3ff 45%,#c596ff 100%)"
@@ -484,7 +557,7 @@ def build_confirmation(
         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:22px">'
         f'<tr><td style="{perforation};padding-top:14px;{SANS};font-size:14px;font-weight:700;color:{PAPER_INK}">{_e(c["seat"])}</td>'
         f'<td align="right" style="{perforation};padding-top:12px;{DISPLAY};font-size:22px;'
-        f'line-height:1;color:{PAPER_INK};white-space:nowrap">31.12.2026</td></tr></table>'
+        f'line-height:1;color:{PAPER_INK};white-space:nowrap">{_e(number or "01.01.2027")}</td></tr></table>'
         "</td></tr></table>"
     )
 
@@ -515,7 +588,7 @@ def build_confirmation(
     }
 
 
-# ---------------------------------------------------------------- Dec 31 wrap
+# ---------------------------------------------------------------- 2026 wrap
 
 
 def wrap_url(username: str, locale: str) -> str:
@@ -529,7 +602,7 @@ def share_image_url(wrap: dict[str, Any]) -> Optional[str]:
 
 
 def build_wrap(username: str, locale: str, wrap: dict[str, Any], leave: Optional[str] = None) -> dict[str, str]:
-    """Subject, HTML and plain text for the Dec 31 wrap email.
+    """Subject, HTML and plain text for the 2026 wrap email.
 
     `wrap` is the payload from diary_year.get_year_wrapped (`stats`, plus an
     optional `share_image_url` once #93 renders the cards). `leave` is the
@@ -685,7 +758,7 @@ _LEAVE_COPY = {
     "en": {
         "title": "Leave the 2026 waitlist?",
         "ask": "This removes @{username} from the MoviesWrapped waitlist and deletes your email address. "
-        "You won't get the Dec 31 wrap email.",
+        "You won't get the January 1 wrap email.",
         "button": "Unsubscribe and delete my email",
         "done_title": "You're off the list.",
         "done": "Your email address is deleted and we won't email you again. "
@@ -696,7 +769,7 @@ _LEAVE_COPY = {
     "tr": {
         "title": "2026 bekleme listesinden çıkılsın mı?",
         "ask": "Bu işlem @{username} hesabını MoviesWrapped bekleme listesinden çıkarır ve e-posta adresini siler. "
-        "31 Aralık özet e-postası gelmez.",
+        "1 Ocak özet e-postası gelmez.",
         "button": "Abonelikten çık ve e-postamı sil",
         "done_title": "Listeden çıktın.",
         "done": "E-posta adresin silindi, sana bir daha e-posta göndermeyeceğiz. "
@@ -794,6 +867,7 @@ async def _send(
         "Authorization": f"Bearer {settings.resend_api_key}",
         "Idempotency-Key": idempotency_key[:256],
     }
+    global quota_exceeded
     for attempt in range(1, SEND_ATTEMPTS + 1):
         try:
             async with httpx.AsyncClient(timeout=10.0) as client:
@@ -801,6 +875,10 @@ async def _send(
         except httpx.HTTPError as exc:
             log.warning("%s email failed for @%s: %s", kind, username, exc)
             return False
+        quota = next((name for name in QUOTA_ERRORS if resp.status_code == 429 and name in resp.text), None)
+        if quota:
+            quota_exceeded = quota
+            break
         if resp.status_code not in RETRY_STATUSES or attempt == SEND_ATTEMPTS:
             break
         wait = _retry_wait(resp, attempt)
@@ -813,18 +891,103 @@ async def _send(
     return True
 
 
+async def suppressed_addresses() -> Optional[set[str]]:
+    """Every address on Resend's suppression list (hard bounces, complaints, manual), lowercased.
+
+    Resend skips these itself, but then the send looks successful. None when the
+    list could not be read; the caller then sends as before.
+    """
+    if not settings.resend_api_key:
+        return None
+    headers = {"Authorization": f"Bearer {settings.resend_api_key}"}
+    found: set[str] = set()
+    after: Optional[str] = None
+    try:
+        async with httpx.AsyncClient(timeout=10.0) as client:
+            for _ in range(200):  # 20,000 entries is far more than we will ever have
+                params = {"limit": "100", **({"after": after} if after else {})}
+                resp = await client.get(RESEND_SUPPRESSIONS_URL, params=params, headers=headers)
+                if resp.status_code >= 300:
+                    log.warning("suppression list unavailable: %s %s", resp.status_code, resp.text[:200])
+                    return None
+                body = resp.json()
+                page = body.get("data") or []
+                for item in page:
+                    email = str(item.get("email") or "").strip().lower()
+                    if email:
+                        found.add(email)
+                if not body.get("has_more") or not page:
+                    return found
+                after = page[-1].get("id")
+    except (httpx.HTTPError, ValueError) as exc:
+        log.warning("suppression list unavailable: %s", exc)
+        return None
+    return found
+
+
 async def send_waitlist_confirmation(
-    email: str, username: str, locale: str, film_count: int | None, capped: bool = False
+    email: str,
+    username: str,
+    locale: str,
+    film_count: int | None,
+    capped: bool = False,
+    position: Optional[int] = None,
 ) -> bool:
     """Send the confirmation. Returns True when Resend accepted it."""
     leave = leave_url(username, email, locale)
-    msg = build_confirmation(username, locale, film_count, capped, leave)
+    msg = build_confirmation(username, locale, film_count, capped, leave, position=position)
     # Same person + username never gets the confirmation twice, even on retries.
     return await _send(email, username, msg, "waitlist_confirmation", f"waitlist-{username}-{email}", leave)
 
 
+# Why a signup has no wrap (year_wrapped.status), and the next step we offer.
+NOWRAP_REASONS = ("private", "empty")
+
+
+def build_nowrap(username: str, locale: str, reason: str, leave: Optional[str] = None) -> dict[str, str]:
+    """Subject, HTML and plain text for a signup we could not build a wrap for (tracker #94).
+
+    `reason` is "private" (diary could not be opened: private, renamed or deleted)
+    or "empty" (no dated 2026 diary logs). Anything else is treated as "empty".
+    """
+    lang = _lang(locale)
+    c = _COPY[lang]
+    reason = reason if reason in NOWRAP_REASONS else "empty"
+    why = c[f"nowrap_{reason}"].format(username=username)
+    nxt = c[f"nowrap_{reason}_next"]
+    if reason == "private":
+        cta, url = c["nowrap_cta_private"], f"{SITE}{_JOIN_PATHS.get(lang, '/' + lang)}?from=nowrap"
+    else:
+        cta, url = c["nowrap_cta_empty"], f"{SITE}/upload?from=nowrap"
+    text = "\n\n".join([
+        c["nowrap_heading"],
+        why,
+        nxt,
+        f"{cta}: {url}",
+        _footer_text(c, c["wrap_footer"], leave, lang),
+    ])
+    inner = (
+        _row(_hero(c["wrap_kicker"], c["nowrap_heading"], username, lang))
+        + _row(_paragraph(_e(why)), "4px 8px 14px")
+        + _row(_paragraph(_e(nxt), MUTED), "0 8px 26px")
+        + _row(_button(cta, url), "0 8px 30px")
+    )
+    return {
+        "subject": c["nowrap_subject"].format(username=username),
+        "html": _shell(lang, c["nowrap_preheader"], inner, c["wrap_footer"], leave),
+        "text": text,
+    }
+
+
+async def send_nowrap_email(email: str, username: str, locale: str, reason: str) -> bool:
+    """Tell a signup why there is no wrap. Returns True when Resend accepted it."""
+    leave = leave_url(username, email, locale)
+    msg = build_nowrap(username, locale, reason, leave)
+    return await _send(email, username, msg, "year_nowrap", f"nowrap-2026-{username}-{email}", leave)
+
+
 async def send_wrap_email(email: str, username: str, locale: str, wrap: dict[str, Any]) -> bool:
-    """Send the Dec 31 wrap. Returns True when Resend accepted it."""
+    """Send the 2026 wrap. Returns True when Resend accepted it."""
     leave = leave_url(username, email, locale)
     msg = build_wrap(username, locale, wrap, leave)
     return await _send(email, username, msg, "year_wrap", f"wrap-2026-{username}-{email}", leave)

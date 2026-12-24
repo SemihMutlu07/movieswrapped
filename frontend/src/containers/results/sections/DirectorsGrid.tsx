@@ -13,6 +13,7 @@
  * Highest-rated tab is gated independently to directors_with_ratings presence.
  */
 
+import { useResultsCopy } from '@/containers/results/resultsCopy';
 import React, { useEffect, useMemo, useState, useCallback } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { getDirectTmdbImageUrl, getProfileUrl, tmdbSrcSet } from '@/lib/analytics';
@@ -63,6 +64,7 @@ export default function DirectorsGrid({ stats }: { stats: StatsData; onDirectorC
 }
 
 function DirectorsGridInner({ stats }: { stats: StatsData }) {
+  const c = useResultsCopy();
   const [mode, setMode] = useState<SectionToggle>('most_watched');
   const [selected, setSelected] = useState<DirectorCard | null>(null);
   const compact = useCompactLayout();
@@ -109,12 +111,12 @@ function DirectorsGridInner({ stats }: { stats: StatsData }) {
 
   return (
     <SectionShell
-      title="Directors"
+      title={c.directors}
       mode={mode}
       onToggle={handleToggle}
       ratedTabDisabled={!hasRatings}
-      ratedTabHint={!hasRatings ? 'Ratings data not available in this export' : undefined}
-      ratedTabTooltip="Your average rating across films you&apos;ve rated for each director (minimum 3 rated films)"
+      ratedTabHint={!hasRatings ? c.noRatings : undefined}
+      ratedTabTooltip={c.directorHint}
     >
       <div className={SECTION_GRID_CLASS.people}>
         {shown.map((d) => (
@@ -125,13 +127,13 @@ function DirectorsGridInner({ stats }: { stats: StatsData }) {
             liteMotion={compact}
             primaryStat={
               mode === 'highest_rated' && d.avg_rating != null
-                ? `★ ${d.avg_rating.toFixed(1)} avg`
-                : `${d.count} film${d.count !== 1 ? 's' : ''}`
+                ? c.avg(d.avg_rating.toFixed(1))
+                : c.films(d.count)
             }
             secondaryStat={
               mode === 'highest_rated' && d.avg_rating != null
-                ? `${d.count} film${d.count !== 1 ? 's' : ''}`
-                : d.avg_rating != null ? `★ ${d.avg_rating.toFixed(1)} avg` : undefined
+                ? c.films(d.count)
+                : d.avg_rating != null ? c.avg(d.avg_rating.toFixed(1)) : undefined
             }
             onShowFilms={
               d.films && d.films.length > 0
@@ -177,6 +179,7 @@ export function SectionShell({
   ratedTabTooltip?: string;
   children: React.ReactNode;
 }) {
+  const c = useResultsCopy();
   const activeTooltip = ratedTabTooltip
     ? ratedTabTooltip
     : ratedTabHint;
@@ -190,7 +193,7 @@ export function SectionShell({
             className={toggleClass(mode === 'most_watched')}
             onClick={() => onToggle('most_watched')}
           >
-            Most Watched
+            {c.mostWatched}
           </button>
           <button
             className={toggleClass(mode === 'highest_rated')}
@@ -199,7 +202,7 @@ export function SectionShell({
             title={ratedTabDisabled ? ratedTabHint : activeTooltip}
             style={ratedTabDisabled ? { opacity: 0.35, cursor: 'not-allowed' } : undefined}
           >
-            Highest Rated
+            {c.highestRated}
           </button>
         </div>
       </div>
@@ -226,6 +229,7 @@ export function PersonCard({
   /** Skip hover scale / blur-backdrop work on compact and reduced-motion. */
   liteMotion?: boolean;
 }) {
+  const c = useResultsCopy();
   const imageUrl = profilePath
     ? (liteMotion ? getDirectTmdbImageUrl(profilePath, 'w500') : getProfileUrl(profilePath, 'grid'))
     : null;
@@ -265,7 +269,7 @@ export function PersonCard({
         ? {
             role: 'button',
             tabIndex: 0,
-            'aria-label': `Show films with ${name}`,
+            'aria-label': c.showFilmsWith(name),
             onClick: () => {
               setClicked(true);
               onShowFilms!();
@@ -365,13 +369,14 @@ export function ShowMoreButton({
   onClick: () => void;
   remaining: number;
 }) {
+  const c = useResultsCopy();
   return (
     <div className="flex justify-center pt-2">
       <button
         onClick={onClick}
         className="text-xs font-semibold px-4 py-2 rounded-full border border-slate-700/50 text-slate-400 hover:text-white hover:border-slate-500 transition-colors"
       >
-        Show {Math.min(remaining, PAGE_SIZE)} more
+        {c.showMore(Math.min(remaining, PAGE_SIZE))}
       </button>
     </div>
   );

@@ -2,6 +2,7 @@ import type { YearWrappedEntry, YearWrappedPayload } from '@/lib/api'
 import { buildYearStory, isLetterboxdPoster } from '@/lib/story-lab/buildYearStory'
 import type { DiaryFilm, DiaryReview, YearStory } from '@/lib/story-lab/types'
 
+import { parseFilmTwin, type FilmTwin } from './filmTwin'
 import { withReviewSlots } from './reviewSlots'
 import { deriveWrapStatus, noticeFor, type StoryNotice, type WrapStatus } from './wrapStatus'
 
@@ -10,6 +11,7 @@ export type { StoryNotice, WrapStatus }
 export type WrappedStory = YearStory & {
   status: WrapStatus
   notice: StoryNotice | null
+  filmTwin: FilmTwin | null
 }
 
 function slugOf(entry: YearWrappedEntry): string {
@@ -66,6 +68,13 @@ function topCast(films: DiaryFilm[]): string | null {
   return top[0]
 }
 
+/** Today while the year is running, its last day after that. */
+export function wrapDay(year: number, now = new Date()): string {
+  const today = now.toISOString().slice(0, 10)
+  const last = `${year}-12-31`
+  return today < last ? today : last
+}
+
 /**
  * Year JSON → the lab's YearStory.
  * Does not scrape. A missing Letterboxd poster falls back to a TMDB poster
@@ -91,7 +100,7 @@ export function yearStoryFromPayload(payload: YearWrappedPayload, asOf?: string)
     username,
     displayName: username,
     year,
-    asOf: asOf || `${year}-12-10`,
+    asOf: asOf || wrapDay(year),
     films,
     reviews,
     spotlight: person
@@ -105,5 +114,6 @@ export function yearStoryFromPayload(payload: YearWrappedPayload, asOf?: string)
     ...story,
     status,
     notice: noticeFor(status, logs),
+    filmTwin: parseFilmTwin(payload),
   }
 }

@@ -9,10 +9,10 @@ import { SITE_URL } from '@/lib/seo';
 export const metadata: Metadata = { metadataBase: new URL(SITE_URL) };
 
 export const viewport: Viewport = {
-  themeColor: '#14181c',
+  themeColor: '#0a080d',
   viewportFit: 'cover',
 };
 
 export default function TurkishGuidesLayout({ children }: { children: ReactNode }) {
-  return <RootDocument locale="tr" showLanguageSwitcher>{children}</RootDocument>;
+  return <RootDocument locale="tr">{children}</RootDocument>;
 }

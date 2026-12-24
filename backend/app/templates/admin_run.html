@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>@{{ run.username or "anon" }} — Run Detail</title>
-<script src="https://cdn.tailwindcss.com"></script>
+{% include "admin_theme.html" %}
 <style>
   .json-viewer { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; line-height: 1.6; }
   .json-key { color: #94a3b8; }

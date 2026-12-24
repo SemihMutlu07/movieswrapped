@@ -5,6 +5,7 @@
  * Opened from the "+" button on a PersonCard in DirectorsGrid / CastGrid.
  */
 
+import { useResultsCopy } from '@/containers/results/resultsCopy';
 import React, { useEffect, useMemo, useState } from 'react';
 import IsolatedModal from '@/components/IsolatedModal';
 import { getTmdbImageUrl } from '@/lib/analytics';
@@ -26,6 +27,7 @@ interface PersonFilmsModalProps {
 
 export default function PersonFilmsModal({ open, onClose, name, films, profilePath, profileImageUrl, genre }: PersonFilmsModalProps) {
   const profileUrl = profileImageUrl || (profilePath ? getTmdbImageUrl(profilePath, 'w500') : null);
+  const c = useResultsCopy();
   const [profileFailed, setProfileFailed] = useState(false);
   const [posterPage, setPosterPage] = useState(1);
   const genreStyle = genre ? getGenreStyle(genre) : null;
@@ -54,7 +56,7 @@ export default function PersonFilmsModal({ open, onClose, name, films, profilePa
     <IsolatedModal
       open={open}
       onClose={onClose}
-      label={`${name} film shelf`}
+      label={c.shelfLabel(name)}
       panelClassName="max-w-2xl bg-[#1a1a1a] border border-white/10 rounded-2xl shadow-2xl"
     >
       <div className="relative min-h-[168px] shrink-0 overflow-hidden border-b border-white/[0.06]">
@@ -92,17 +94,17 @@ export default function PersonFilmsModal({ open, onClose, name, films, profilePa
             </div>
             <div className="min-w-0 pb-1">
               <p className={`text-xs font-semibold uppercase tracking-[0.22em] ${genreStyle ? genreStyle.soft : 'text-orange-300/70'}`}>
-                Film shelf
+                {c.shelf}
               </p>
               <p className="mt-1 text-2xl font-black leading-tight text-white md:text-3xl">{name}</p>
               <p className="mt-1 text-sm text-slate-400">
-                {films.length} film{films.length !== 1 ? 's' : ''} you watched
+                {c.youWatched(films.length)}
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            aria-label="Close"
+            aria-label={c.close}
             className="mb-auto w-8 h-8 grid place-items-center rounded-full text-slate-400 hover:text-white hover:bg-white/[0.06] transition-colors flex-shrink-0"
           >
             ✕
@@ -116,7 +118,7 @@ export default function PersonFilmsModal({ open, onClose, name, films, profilePa
           return (
             <div key={`${f.title}-${f.year}`} className="space-y-1.5">
               <div className={`relative aspect-[2/3] rounded-lg overflow-hidden bg-zinc-800 ring-1 ring-white/10 transition-all duration-150 hover:scale-[1.02] hover:shadow-2xl hover:shadow-black/40 ${genreStyle ? genreStyle.ring : 'hover:ring-orange-400/30'}`}>
-                <PosterImage src={poster} alt={`${f.title} poster`} />
+                <PosterImage src={poster} alt={c.poster(f.title)} />
                 {f.user_rating != null && (
                   <span className="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-black/75 text-[10px] font-bold text-yellow-400">
                     ★ {f.user_rating.toFixed(1)}
@@ -136,7 +138,7 @@ export default function PersonFilmsModal({ open, onClose, name, films, profilePa
             onClick={() => setPosterPage((p) => p + 1)}
             className="col-span-full rounded-lg bg-slate-800/70 py-2.5 text-xs font-bold text-slate-300 hover:bg-slate-700 transition-colors"
           >
-            Show more films
+            {c.showMoreFilms}
           </button>
         )}
       </div>

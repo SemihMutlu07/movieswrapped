@@ -129,24 +129,27 @@ export const getGenreStyle = (genre: string) => GENRE_STYLES[(genre || '').trim(
 
 export const GenreStatCard: React.FC<{
   value: string;
+  /** The genre's name in the page's language; `value` stays the TMDB name that picks the icon. */
+  display?: string;
   label: string;
   onClick?: () => void;
-}> = React.memo(function GenreStatCard({ value, label, onClick }) {
+}> = React.memo(function GenreStatCard({ value, display = value, label, onClick }) {
   const style = getGenreStyle(value);
   const Icon = style.icon;
   return (
     <motion.div
       variants={itemVariants}
       onClick={onClick}
-      title={value}
-      aria-label={`${label}: ${value}`}
+      title={display}
+      aria-label={`${label}: ${display}`}
       className={`${style.bg} backdrop-blur-sm border ${style.border} rounded-2xl p-4 md:p-6 transition-all duration-200 shadow-lg h-full min-h-[120px] md:min-h-[140px] grid place-content-center text-center ${
         onClick ? `cursor-pointer hover:scale-[1.04] ${style.hoverBg} active:scale-[0.97]` : `hover:scale-[1.02] ${style.hoverBg}`
       }`}
     >
       <div className="flex flex-col items-center">
-        <Icon className={`w-9 h-9 md:w-12 md:h-12 ${style.text} mb-2`} strokeWidth={1.75} />
-        <div className="uppercase tracking-wider opacity-80 font-medium text-[11px] md:text-sm">
+        <Icon className={`w-7 h-7 md:w-9 md:h-9 ${style.text} mb-1.5`} strokeWidth={1.75} />
+        <div className="text-[clamp(16px,4vw,24px)] font-black leading-tight text-white">{display}</div>
+        <div className="uppercase tracking-wider opacity-80 font-medium text-[11px] md:text-sm mt-1">
           {label}
         </div>
       </div>

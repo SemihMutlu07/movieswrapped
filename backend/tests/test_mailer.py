@@ -128,6 +128,44 @@ async def test_rate_limit_gives_up_after_three_tries(mail_on, monkeypatch):
     assert len(calls) == mailer.SEND_ATTEMPTS
 
 
+def _get_client(pages):
+    seen = []
+
+    class FakeClient:
+        def __init__(self, *a, **kw):
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *a):
+            return False
+
+        async def get(self, url, params=None, headers=None):
+            seen.append(dict(params or {}))
+            return pages[len(seen) - 1]
+
+    return FakeClient, seen
+
+
+@pytest.mark.asyncio
+async def test_suppression_list_is_paged_and_lowercased(mail_on):
+    FakeClient, seen = _get_client([
+        httpx.Response(200, json={"object": "list", "has_more": True, "data": [{"id": "s1", "email": "A@X.com"}]}),
+        httpx.Response(200, json={"object": "list", "has_more": False, "data": [{"id": "s2", "email": "b@y.com"}]}),
+    ])
+    with patch.object(mailer.httpx, "AsyncClient", FakeClient):
+        assert await mailer.suppressed_addresses() == {"a@x.com", "b@y.com"}
+    assert seen[0] == {"limit": "100"} and seen[1] == {"limit": "100", "after": "s1"}
+
+
+@pytest.mark.asyncio
+async def test_suppression_list_unavailable_returns_none(mail_on):
+    FakeClient, _ = _get_client([httpx.Response(403, text="not in beta")])
+    with patch.object(mailer.httpx, "AsyncClient", FakeClient):
+        assert await mailer.suppressed_addresses() is None
+
+
 @pytest.mark.asyncio
 async def test_rejection_and_network_errors_return_false(mail_on):
     FakeClient, _ = _fake_client(status=403, text='{"message":"domain is not verified"}')
@@ -158,12 +196,12 @@ async def test_signup_sends_only_for_new_rows(client, inserted, expect_send):
     send = AsyncMock(return_value=True)
     with patch("app.routes.waitlist.get_year_teaser", return_value=TEASER), \
             patch.object(supabase_ops, "insert_new", AsyncMock(return_value=inserted)), \
-            patch.object(supabase_ops, "count", AsyncMock(return_value=5)), \
+            patch.object(supabase_ops, "count", AsyncMock(return_value=143)), \
             patch.object(mailer, "send_waitlist_confirmation", send):
         resp = await client.post("/api/waitlist", json=GOOD)
     assert resp.status_code == 200
     if expect_send:
-        send.assert_called_once_with("fan@example.com", "someone", "tr", 47, False)
+        send.assert_called_once_with("fan@example.com", "someone", "tr", 47, False, 143)
     else:
         send.assert_not_called()
 
@@ -341,3 +379,67 @@ def test_new_languages_build_every_email():
     assert "3,5 ★" in mailer.build_wrap("someone", "es", wrap)["html"]
     assert 'lang="zh-Hant-TW"' in mailer.build_wrap("someone", "zh-TW", wrap)["html"]
     assert "https://movieswrapped.com/tr?from=email" in mailer.build_confirmation("someone", "tr", 1)["text"]
+
+
+@pytest.mark.parametrize("locale", ["en", "tr", "es", "pt-br", "id", "zh-tw"])
+def test_nowrap_email_is_localized_with_the_right_next_step(locale):
+    private = mailer.build_nowrap("<b>", locale, "private")
+    empty = mailer.build_nowrap("someone", locale, "empty")
+    assert "@&lt;b&gt;" in private["html"] and "@<b>" not in private["html"]
+    assert "?from=nowrap" in private["text"] and "/upload" not in private["text"]
+    assert "/upload?from=nowrap" in empty["text"]
+    assert empty["subject"].startswith("@someone")
+    assert mailer.build_nowrap("x", locale, "weird")["text"] == mailer.build_nowrap("x", locale, "empty")["text"]
+
+
+@pytest.mark.asyncio
+async def test_nowrap_send_uses_its_own_idempotency_key(mail_on):
+    FakeClient, calls = _fake_client()
+    with patch.object(mailer.httpx, "AsyncClient", FakeClient):
+        assert await mailer.send_nowrap_email("fan@example.com", "someone", "en", "empty") is True
+    assert calls[0]["headers"]["Idempotency-Key"] == "nowrap-2026-someone-fan@example.com"
+    assert calls[0]["json"]["tags"] == [{"name": "kind", "value": "year_nowrap"}]
+
+
+@pytest.mark.parametrize("locale", ["en", "tr", "es", "pt-br", "id", "zh-tw"])
+def test_confirmation_drops_the_jan_1_promise_after_the_drop(locale):
+    before = mailer.build_confirmation("someone", locale, 3, now=mailer.DROP_AT - mailer.timedelta(minutes=1))
+    after = mailer.build_confirmation("someone", locale, 3, now=mailer.DROP_AT)
+    assert before["text"] != after["text"]
+    for date in ("January 1", "Jan 1", "1 Ocak", "1 de enero", "1 ene", "1 de janeiro", "1 jan", "1 Januari", "1 Jan", "1 月 1", "1月1"):
+        assert date not in after["text"] and date not in after["html"]
+    c = mailer._COPY[mailer._lang(locale)]
+    assert c["after_body"].format(username="someone") in after["text"]
+    assert c["body"].format(username="someone") in before["text"]
+
+
+@pytest.mark.parametrize("locale,number", [
+    ("en", "No. 143"), ("tr", "No. 143"), ("es", "N.º 143"), ("pt-br", "N.º 143"), ("id", "No. 143"), ("zh-tw", "第 143 位"),
+])
+def test_confirmation_ticket_shows_the_number(locale, number):
+    msg = mailer.build_confirmation("someone", locale, 3, position=143)
+    assert number in msg["html"] and number in msg["text"]
+    assert "01.01.2027" not in msg["html"]
+
+
+def test_confirmation_ticket_without_a_number_shows_the_date():
+    msg = mailer.build_confirmation("someone", "en", 3)
+    assert "01.01.2027" in msg["html"] and "No. " not in msg["html"]
+
+
+@pytest.mark.asyncio
+async def test_quota_error_is_not_retried_and_is_reported(mail_on, monkeypatch):
+    monkeypatch.setattr(mailer, "quota_exceeded", None)
+    FakeClient, calls = _fake_client(429, '{"name":"daily_quota_exceeded","message":"You have reached your daily email quota."}')
+    with patch.object(mailer.httpx, "AsyncClient", FakeClient):
+        assert await mailer.send_wrap_email("fan@example.com", "someone", "en", WRAP) is False
+    assert len(calls) == 1
+    assert mailer.quota_exceeded == "daily_quota_exceeded"
+
+def test_long_heading_words_shrink_to_fit_a_phone():
+    # "HAZIRLAYAMADIK." at 48px was wider than a 390px screen.
+    assert mailer._hero_size("Özetini hazırlayamadık.", "tr") <= 33
+    assert "font-size:32px;line-height:1;color:#ffffff" in mailer.build_nowrap("someone", "tr", "private")["html"]
+    for lang in ("en", "tr"):
+        assert mailer._hero_size(mailer._COPY[lang]["wrap_heading"], lang) == 48
+    assert mailer._hero_size(mailer._COPY["zh-tw"]["nowrap_heading"], "zh-tw") == 48

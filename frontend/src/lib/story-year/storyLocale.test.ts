@@ -22,7 +22,7 @@ describe('story locale', () => {
     expect(storyCopy('en').filmsWord(4)).toBe('films')
     expect(storyCopy('en').logs(1)).toBe('log')
     expect(storyCopy('en').ratedLine(1)).toBe('1 rated film.')
-    expect(storyCopy('en').clubPace(12, 1.7)).toBe('12 days until 31 December. 1.7 films a day.')
+    expect(storyCopy('en').clubPace(12, 1.7)).toBe('12 days until December 31. 1.7 films a day.')
     expect(storyCopy('tr').filmsWord(1)).toBe('film')
     expect(storyCopy('tr').clubPace(12, 1.7)).toContain('1,7')
   })

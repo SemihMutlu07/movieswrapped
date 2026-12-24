@@ -3,10 +3,12 @@ name: Health Check
 on:
   schedule:
     - cron: "*/15 * * * *"
+    - cron: "17 6 * * *"
   workflow_dispatch: {}
 
 jobs:
   ping:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '*/15 * * * *'
     runs-on: ubuntu-latest
     steps:
       - name: Check backend /health
@@ -18,6 +20,18 @@ jobs:
             exit 1
           fi
 
+      # Fails when the waitlist table can't be read or a signup wasn't saved in the
+      # last 30 minutes. GitHub emails whoever last edited this schedule.
+      - name: Check that signups are being saved
+        if: ${{ !cancelled() }}
+        run: |
+          body=$(curl -s -w "\n%{http_code}" --max-time 20 https://wrapped-backend.onrender.com/health/waitlist || echo "000")
+          echo "$body"
+          if [ "$(echo "$body" | tail -1)" != "200" ]; then
+            echo "::error::Waitlist signups are failing"
+            exit 1
+          fi
+
       - name: Check frontend availability
         run: |
           status=$(curl -s -o /dev/null -w "%{http_code}" --max-time 15 -L https://movieswrapped.netlify.app/ || echo "000")
@@ -26,3 +40,17 @@ jobs:
             echo "::error::Frontend health check failed (HTTP $status)"
             exit 1
           fi
+
+  seo-drift:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 6 * * *'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20
+      - name: Read-only live SEO/AEO drift check
+        run: npm run test:seo-live

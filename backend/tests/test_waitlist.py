@@ -70,9 +70,23 @@ async def test_position_shows_from_one_hundred(client, supabase_on):
 
 
 @pytest.mark.asyncio
-async def test_joining_twice_is_not_an_error(client, supabase_on):
+async def test_joining_twice_shows_the_first_ticket_number(client, supabase_on):
+    t, ins, cnt = _patches(inserted=False, total=143)
+    select = patch.object(supabase_ops, "select", AsyncMock(return_value=[{"id": 150}]))
+    with t, ins, cnt as count_mock, select as select_mock:
+        resp = await client.post("/api/waitlist", json=GOOD)
+    assert resp.status_code == 200
+    assert resp.json()["already_joined"] is True
+    assert resp.json()["position"] == 143
+    params = select_mock.await_args.args[1]
+    assert params["username"] == "eq.someone" and params["email"] == "eq.fan@example.com"
+    count_mock.assert_awaited_once_with("year_requests", {"id": "lte.150"})
+
+
+@pytest.mark.asyncio
+async def test_joining_twice_still_works_when_the_number_cannot_be_read(client, supabase_on):
     t, ins, cnt = _patches(inserted=False)
-    with t, ins, cnt as count_mock:
+    with t, ins, cnt as count_mock, patch.object(supabase_ops, "select", AsyncMock(return_value=[])):
         resp = await client.post("/api/waitlist", json=GOOD)
     assert resp.status_code == 200
     assert resp.json()["already_joined"] is True
@@ -293,9 +307,33 @@ async def test_count_reads_the_content_range_total(supabase_on):
     fake = _FakeClient(_FakeResponse([{"id": 1}], {"content-range": "0-0/143"}))
     with patch.object(supabase_ops, "_client", AsyncMock(return_value=fake)):
         assert await supabase_ops.count("year_requests") == 143
+        assert await supabase_ops.count("year_requests", {"id": "lte.150"}) == 143
+    assert fake.calls[0][2]["params"] == {"select": "id"}
+    assert fake.calls[1][2]["params"] == {"select": "id", "id": "lte.150"}
 
 
 @pytest.mark.asyncio
 async def test_helpers_return_none_when_supabase_is_off():
     assert await supabase_ops.insert_new("year_requests", {}, on_conflict="username,email") is None
     assert await supabase_ops.count("year_requests") is None
+
+
+@pytest.mark.asyncio
+async def test_health_reports_a_signup_that_could_not_be_saved(monkeypatch):
+    from httpx import ASGITransport, AsyncClient
+
+    from app.main import create_app
+    from app.routes import waitlist
+
+    waitlist._failed_saves.clear()
+    monkeypatch.setattr(supabase_ops, "count", AsyncMock(return_value=900))
+    insert = AsyncMock()
+    monkeypatch.setattr(supabase_ops, "insert", insert)
+    async with AsyncClient(transport=ASGITransport(app=create_app()), base_url="https://test") as client:
+        assert (await client.get("/health/waitlist")).status_code == 200
+        waitlist._note_failed_save()
+        bad = await client.get("/health/waitlist")
+        assert bad.status_code == 503 and bad.json() == {"ok": False, "database": True, "failed_signups_30m": 1}
+        waitlist._failed_saves.clear()
+        monkeypatch.setattr(supabase_ops, "count", AsyncMock(return_value=None))
+        assert (await client.get("/health/waitlist")).json()["database"] is False

@@ -82,12 +82,12 @@ function englishGuides(): Record<GuideSlug, GuideCopy> {
     'letterboxd-wrapped': {
       metaTitle: 'Letterboxd Wrapped 2026: where it is and when it comes out',
       description:
-        'Letterboxd Wrapped is the official January recap (10 diary films, email on January 4). Movies Wrapped is the free fan-made alternative, emailed on 31 December.',
+        'Letterboxd Wrapped is the official January recap (10 diary films, email on January 4). Movies Wrapped is the free fan-made alternative, emailed on 1 January.',
       kicker: 'Independent guide',
       h1: 'Letterboxd Wrapped 2026',
       breadcrumb: 'Letterboxd Wrapped',
       lede:
-        'Letterboxd Wrapped is Letterboxd’s own year-in-review. Movies Wrapped is a separate, free tool that reads an export you download yourself. They answer different questions, and only one of them is official.',
+        'Letterboxd Wrapped is Letterboxd’s own year-in-review. Movies Wrapped is a separate, free, fan-made wrap: you type your username and get it by email. Only one of them is official.',
       sections: [
         {
           heading: 'The official recap',
@@ -106,7 +106,7 @@ function englishGuides(): Record<GuideSlug, GuideCopy> {
         {
           heading: 'What Movies Wrapped adds',
           paragraphs: [
-            'Until 31 December 2026, Movies Wrapped is a waitlist. Enter your public Letterboxd username at https://movieswrapped.com/join and the 2026 wrap is emailed that day. It is free, there is no Movies Wrapped account, and it does not ask for your Letterboxd password. That email is not from Letterboxd.',
+            'Until 1 January 2027, Movies Wrapped is a waitlist. Enter your public Letterboxd username at https://movieswrapped.com/join and the 2026 wrap is emailed that day. It is free, there is no Movies Wrapped account, and it does not ask for your Letterboxd password. That email is not from Letterboxd.',
             'A full-history dossier is separate. Export your Letterboxd data and upload the ZIP, or the CSV files inside it, at https://movieswrapped.com/upload. The dossier covers the history in that file: counts, ratings, directors, actors, genres, countries, review analysis, and a cinema-scale score. Review bodies and the full film list stay on your device.',
           ],
         },
@@ -114,7 +114,7 @@ function englishGuides(): Record<GuideSlug, GuideCopy> {
           heading: 'Which one to open',
           paragraphs: [
             'Use Letterboxd when you want the official year-in-review, the January email, or the summaries inside the Letterboxd app.',
-            'Use Movies Wrapped when you want the fan-made 2026 wrap on 31 December, when you logged fewer than 10 films this year, or when you want a breakdown of a full export rather than a single diary year.',
+            'Use Movies Wrapped when you want the fan-made 2026 wrap on 1 January, when you logged fewer than 10 films this year, or when you want a breakdown of a full export rather than a single diary year.',
           ],
         },
       ],
@@ -127,12 +127,12 @@ function englishGuides(): Record<GuideSlug, GuideCopy> {
         {
           question: 'When does Letterboxd Wrapped come out?',
           answer:
-            'Letterboxd’s 2026 Year in Review FAQ says the personal summary emails go out on 4 January 2027 (US time). You need Call Sheet notifications turned on, and at least 10 films logged in your diary for that year, to receive the email. Movies Wrapped emails its own 2026 wrap on 31 December 2026.',
+            'Letterboxd’s 2026 Year in Review FAQ says the personal summary emails go out on 4 January 2027 (US time). You need Call Sheet notifications turned on, and at least 10 films logged in your diary for that year, to receive the email. Movies Wrapped emails its own 2026 wrap on 1 January 2027.',
         },
         {
           question: 'Can I see Letterboxd Wrapped early?',
           answer:
-            'Letterboxd does not send the official email early. Movies Wrapped, an independent fan-made wrap, is emailed on 31 December 2026 if you join with your Letterboxd username at https://movieswrapped.com/join. It does not use your Letterboxd password. A full export can also be uploaded at https://movieswrapped.com/upload.',
+            'Letterboxd does not send the official email early. Movies Wrapped, an independent fan-made wrap, is emailed on 1 January 2027 if you join with your Letterboxd username at https://movieswrapped.com/join. It does not use your Letterboxd password. A full export can also be uploaded at https://movieswrapped.com/upload.',
         },
         {
           question: 'Is there a Letterboxd Wrapped alternative?',
@@ -273,12 +273,12 @@ function turkishGuides(): Record<GuideSlug, GuideCopy> {
     'letterboxd-wrapped': {
       metaTitle: 'Letterboxd Wrapped 2026: nerede ve ne zaman',
       description:
-        'Letterboxd Wrapped, resmi Ocak özetidir (yılda 10 günlük kaydı, e-posta 4 Ocak). Movies Wrapped ücretsiz, hayran yapımı alternatiftir; 31 Aralık’ta e-postalanır.',
+        'Letterboxd Wrapped, resmi Ocak özetidir (yılda 10 günlük kaydı, e-posta 4 Ocak). Movies Wrapped ücretsiz, hayran yapımı alternatiftir; 1 Ocak’ta e-postalanır.',
       kicker: 'Bağımsız rehber',
       h1: 'Letterboxd Wrapped 2026',
       breadcrumb: 'Letterboxd Wrapped',
       lede:
-        'Letterboxd Wrapped, Letterboxd’in kendi yıl özetidir. Movies Wrapped ise sizin indirdiğiniz dışa aktarımı okuyan ayrı ve ücretsiz bir araçtır. İkisi farklı sorulara cevap verir ve yalnızca biri resmidir.',
+        'Letterboxd Wrapped, Letterboxd’in kendi yıl özetidir. Movies Wrapped ise ayrı, ücretsiz ve hayran yapımı bir özettir: kullanıcı adınızı yazarsınız, özet e-postayla gelir. Yalnızca biri resmidir.',
       sections: [
         {
           heading: 'Resmi özet',
@@ -297,7 +297,7 @@ function turkishGuides(): Record<GuideSlug, GuideCopy> {
         {
           heading: 'Movies Wrapped ne ekler?',
           paragraphs: [
-            '31 Aralık 2026’ya kadar Movies Wrapped bir bekleme listesidir. Herkese açık Letterboxd kullanıcı adını https://movieswrapped.com/tr adresine yaz; 2026 özeti o gün e-postalanır. Ücretsizdir, Movies Wrapped hesabı yoktur ve Letterboxd şifren istenmez. O e-posta Letterboxd’den gelmez.',
+            '1 Ocak 2027’ye kadar Movies Wrapped bir bekleme listesidir. Herkese açık Letterboxd kullanıcı adını https://movieswrapped.com/tr adresine yaz; 2026 özeti o gün e-postalanır. Ücretsizdir, Movies Wrapped hesabı yoktur ve Letterboxd şifren istenmez. O e-posta Letterboxd’den gelmez.',
             'Tüm geçmişin dosyası ayrıdır. Letterboxd verini dışa aktar ve ZIP’i ya da içindeki CSV dosyalarını https://movieswrapped.com/upload adresine yükle. Dosya; sayılar, puanlar, yönetmenler, oyuncular, türler, ülkeler, inceleme analizi ve sinema ölçeği puanını kapsar. İnceleme metinleri ve tam film listesi cihazında kalır.',
           ],
         },
@@ -305,7 +305,7 @@ function turkishGuides(): Record<GuideSlug, GuideCopy> {
           heading: 'Hangisini açmalı?',
           paragraphs: [
             'Resmi yıl özetini, Ocak e-postasını veya Letterboxd uygulamasındaki özetleri istiyorsanız Letterboxd’i kullanın.',
-            '31 Aralık’taki hayran yapımı 2026 özetini, bu yıl 10’dan az film kaydettiyseniz veya tek bir yıl yerine tüm dışa aktarımın dökümünü istiyorsanız Movies Wrapped’i kullanın.',
+            '1 Ocak’taki hayran yapımı 2026 özetini, bu yıl 10’dan az film kaydettiyseniz veya tek bir yıl yerine tüm dışa aktarımın dökümünü istiyorsanız Movies Wrapped’i kullanın.',
           ],
         },
       ],
@@ -318,12 +318,12 @@ function turkishGuides(): Record<GuideSlug, GuideCopy> {
         {
           question: 'Letterboxd Wrapped ne zaman çıkar?',
           answer:
-            'Letterboxd’un 2026 Year in Review SSS’i, kişisel özet e-postalarının 4 Ocak 2027’de (ABD saati) çıkacağını yazar. E-postayı almak için Call Sheet bildirimleri açık olmalı ve o yıl günlüğe en az 10 film kaydedilmiş olmalıdır. Movies Wrapped kendi 2026 özetini 31 Aralık 2026’da e-postalar.',
+            'Letterboxd’un 2026 Year in Review SSS’i, kişisel özet e-postalarının 4 Ocak 2027’de (ABD saati) çıkacağını yazar. E-postayı almak için Call Sheet bildirimleri açık olmalı ve o yıl günlüğe en az 10 film kaydedilmiş olmalıdır. Movies Wrapped kendi 2026 özetini 1 Ocak 2027’de e-postalar.',
         },
         {
           question: 'Letterboxd Wrapped’i erken görebilir miyim?',
           answer:
-            'Letterboxd resmi e-postayı erken göndermez. Bağımsız ve hayran yapımı Movies Wrapped, https://movieswrapped.com/tr adresinde kullanıcı adınla katılırsan 31 Aralık 2026’da gelir. Letterboxd şifreni kullanmaz. Tam dışa aktarım ayrıca https://movieswrapped.com/upload adresine yüklenebilir.',
+            'Letterboxd resmi e-postayı erken göndermez. Bağımsız ve hayran yapımı Movies Wrapped, https://movieswrapped.com/tr adresinde kullanıcı adınla katılırsan 1 Ocak 2027’de gelir. Letterboxd şifreni kullanmaz. Tam dışa aktarım ayrıca https://movieswrapped.com/upload adresine yüklenebilir.',
         },
         {
           question: 'Letterboxd Wrapped alternatifi var mı?',

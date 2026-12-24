@@ -67,6 +67,7 @@ export type StoryCopy = {
   clubTitle: string
   clubNext: (next: number, remaining: number) => string
   clubPace: (days: number, perDay: number) => string
+  clubDone: (count: number, year: number) => string
   shareWord: string
   shareReviews: (count: number) => string
   shareHours: (count: number) => string
@@ -95,7 +96,10 @@ export type StoryCopy = {
   downloaded: string
   exportFailed: string
   themes: string
+  designs: string
   pause: string
+  previous: string
+  next: string
   play: string
   dayFilms: string
   hoursScreen: string
@@ -114,7 +118,7 @@ export function storyCopy(locale: Locale): StoryCopy {
       logs: (count) => storyPlural('en', count, 'log', 'logs'),
       rewatches: (count) => storyPlural('en', count, 'rewatch', 'rewatches'),
       madeIn: (year) => `${year} releases`,
-      hours: (hours, days, leftover) => `At least ${hours} hours. That’s ${days} days and ${leftover} hours.`,
+      hours: (hours, days, leftover) => `At least ${hours} ${storyPlural('en', hours, 'hour', 'hours')}. That’s ${days} ${storyPlural('en', days, 'day', 'days')} and ${leftover} ${storyPlural('en', leftover, 'hour', 'hours')}.`,
       firstLast: 'First and last',
       firstLastFive: 'You opened the year',
       firstLastPlain: 'Your first and last',
@@ -156,8 +160,9 @@ export function storyCopy(locale: Locale): StoryCopy {
       repeat: 'rewatch',
       club: 'Your club',
       clubTitle: 'club',
-      clubNext: (next, remaining) => `${remaining} films to the ${next} club.`,
-      clubPace: (days, perDay) => `${days} days until 31 December. ${storyDecimal('en', perDay)} ${storyPlural('en', perDay, 'film', 'films')} a day.`,
+      clubNext: (next, remaining) => `${remaining} ${storyPlural('en', remaining, 'film', 'films')} to the ${next} club.`,
+      clubPace: (days, perDay) => `${days} ${storyPlural('en', days, 'day', 'days')} until December 31. ${storyDecimal('en', perDay)} ${storyPlural('en', perDay, 'film', 'films')} a day.`,
+      clubDone: (count, year) => `${count} ${storyPlural('en', count, 'film', 'films')} in ${year}. That’s where you landed.`,
       shareWord: 'favorite word',
       shareReviews: (count) => storyPlural('en', count, 'review', 'reviews'),
       shareHours: (count) => storyPlural('en', count, 'hour', 'hours'),
@@ -171,7 +176,7 @@ export function storyCopy(locale: Locale): StoryCopy {
       undatedTitle: 'Films, but no diary.',
       undatedBody: 'The logs have no dates. Date them and the year lines up here.',
       tinyTitle: (logs) => (logs === 1 ? 'One log.' : `${logs} logs.`),
-      tinyBody: 'Films logged without a date don’t appear here. A ZIP brings the full year.',
+      tinyBody: 'Films logged without a date don’t appear here. Upload a ZIP to see the full year.',
       partialTitle: 'Part of the year.',
       partialBody: 'The feed stopped early. These cards are the logs we could read. A ZIP brings the rest.',
       noRatingsTitle: 'No stars.',
@@ -186,7 +191,10 @@ export function storyCopy(locale: Locale): StoryCopy {
       downloaded: 'Downloaded',
       exportFailed: 'Couldn’t make the image',
       themes: 'Card theme',
+      designs: 'Card design',
       pause: 'Pause',
+      previous: 'Previous card',
+      next: 'Next card',
       play: 'Play',
       dayFilms: 'films in one day',
       hoursScreen: 'hours on screen',
@@ -196,14 +204,14 @@ export function storyCopy(locale: Locale): StoryCopy {
   return {
     month: (index) => TR_MONTHS[index - 1] || '',
     shortMonth: (index) => TR_SHORT[index - 1] || '',
-    introEmpty: 'Bu yıl günlüğe film düşmemiş.',
-    introCounted: (count) => `${storyPlural('tr', count, 'kayıtta', 'kayıtta')} sayıldı ve sıralandı.`,
+    introEmpty: 'Bu yıl günlükte film yok.',
+    introCounted: (count) => `${storyPlural('tr', count, 'kayıt', 'kayıt')}, sayıldı ve sıralandı.`,
     tap: 'dokun →',
     films: () => 'farklı film',
     logs: (count) => storyPlural('tr', count, 'kayıt', 'kayıt'),
     rewatches: (count) => storyPlural('tr', count, 'tekrar', 'tekrar'),
     madeIn: (year) => `${year} yapımı`,
-    hours: (hours, days, leftover) => `En az ${hours} saat ekran. Yani ${days} gün ${leftover} saat.`,
+    hours: (hours, days, leftover) => `En az ${hours} saat film. Yani ${days} gün ${leftover} saat.`,
     firstLast: 'İlk ve son',
     firstLastFive: 'Yıla 5 yıldızla',
     firstLastPlain: 'İlk ve son',
@@ -221,12 +229,12 @@ export function storyCopy(locale: Locale): StoryCopy {
     rating: 'Puan',
     average: 'ortalama',
     noRating: 'puan yok',
-    ratedLine: (count) => `${count} puanlı film.`,
+    ratedLine: (count) => `${count} filme puan verdin.`,
     noFives: '5 yıldız yok.',
-    unratedYear: 'Bu yıl puanlanmamış.',
+    unratedYear: 'Bu yıl hiç puan vermemişsin.',
     perfect: 'Tam puan',
     timesFive: 'kez 5 yıldız',
-    averageLine: (count, average) => `${count} puanlı filmde ortalaman ${average}.`,
+    averageLine: (count, average) => `Puan verdiğin ${count} filmde ortalaman ${average}.`,
     rhythm: 'Yılın ritmi',
     filmsWord: (count) => storyPlural('tr', count, 'film', 'film'),
     reviews: 'İncelemelerin',
@@ -247,26 +255,27 @@ export function storyCopy(locale: Locale): StoryCopy {
     clubTitle: 'kulübü',
     clubNext: (next, remaining) => `${next} kulübüne ${remaining} film kaldı.`,
     clubPace: (days, perDay) => `31 Aralık’a ${days} gün var. Günde ${storyDecimal('tr', perDay)} ${storyPlural('tr', perDay, 'film', 'film')}.`,
+    clubDone: (count, year) => `${year} yılını ${count} filmle kapattın.`,
     shareWord: 'en sevdiğin kelime',
     shareReviews: (count) => storyPlural('tr', count, 'inceleme', 'inceleme'),
     shareHours: (count) => storyPlural('tr', count, 'saat', 'saat'),
     saveCards: 'Tüm kartları kaydet',
-    preparingTitle: 'Wrapped hazırlanıyor.',
+    preparingTitle: 'Özetin hazırlanıyor.',
     preparingBody: 'Bu yılın günlüğü henüz hazır değil. Hazır olunca hikâye burada açılır.',
-    emptyTitle: 'Bu yıl sessiz.',
+    emptyTitle: 'Sessiz bir yıl.',
     emptyBody: 'Günlükte 2026 filmi yok. Bir kayıt düştüğünde hikâye burada başlar.',
     privateTitle: 'Bu günlüğü açamadık.',
-    privateBody: 'Hesap gizli, yok, ya da hazır bir 2026 günlüğü durmuyor. ZIP yükle, yıl sende kalsın.',
+    privateBody: 'Hesap gizli olabilir, silinmiş olabilir ya da günlük henüz hazır değil. ZIP yüklersen yılını yine görebilirsin.',
     undatedTitle: 'Filmler var, günlük yok.',
-    undatedBody: 'İzlemeler tarihsiz duruyor. Günlüğe tarih koyunca yılın sırası burada çıkar.',
+    undatedBody: 'Kayıtlarında tarih yok. Tarih ekleyince yılın burada sıralanır.',
     tinyTitle: (logs) => (logs === 1 ? 'Tek kayıt.' : `${logs} kayıt.`),
-    tinyBody: 'Tarih koymadan tuttuğun filmler bu sayfada görünmez. ZIP, tam yılı getirir.',
+    tinyBody: 'Tarihsiz kaydettiğin filmler burada görünmez. ZIP yüklersen bütün yıl gelir.',
     partialTitle: 'Bu, yılın bir parçası.',
-    partialBody: 'Akış kesildi ya da liste RSS ile sınırlı. Kartlar okunan kayıtlar. ZIP tam günlüğü getirir.',
+    partialBody: 'Günlüğün tamamı okunamadı. Bu kartlar okuyabildiğimiz kayıtlardan. ZIP yüklersen gerisi de gelir.',
     noRatingsTitle: 'Yıldız yok.',
-    noRatingsBody: 'Bu yıl puanlanmamış. Filmler yine de duruyor.',
+    noRatingsBody: 'Bu yıl hiç puan vermemişsin. Filmler yine burada.',
     noReviewsTitle: 'Yazı yok.',
-    noReviewsBody: 'İnceleme düşmemiş. Kartlar filmlerden kuruldu.',
+    noReviewsBody: 'Bu yıl inceleme yok. Kartlar filmlerinden hazırlandı.',
     shareImage: 'Görseli paylaş',
     shareImageBusy: 'Hazırlanıyor',
     downloadPng: 'PNG indir',
@@ -275,11 +284,14 @@ export function storyCopy(locale: Locale): StoryCopy {
     downloaded: 'İndirildi',
     exportFailed: 'Görsel hazırlanamadı',
     themes: 'Kart teması',
+    designs: 'Kart tasarımı',
     pause: 'Duraklat',
+    previous: 'Önceki kart',
+    next: 'Sonraki kart',
     play: 'Oynat',
     dayFilms: 'film tek günde',
     hoursScreen: 'saat ekran',
-    youtube: 'incelemede youtube linki',
+    youtube: 'incelemede YouTube linki',
   }
 }
 

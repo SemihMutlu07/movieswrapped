@@ -319,7 +319,7 @@ describe('YearWrapped', () => {
         <YearWrapped initialUsername="semihmutsuz" />
       </I18nProvider>,
     );
-    const next = await screen.findByRole('button', { name: 'Next story' });
+    const next = await screen.findByRole('button', { name: /Next card|Sonraki kart/ });
     for (let step = 0; step < 16 && !screen.queryByRole('button', { name: /share the story/i }); step += 1) {
       fireEvent.click(next);
     }
@@ -348,7 +348,7 @@ describe('YearWrapped', () => {
         <YearWrapped initialUsername="ada" />
       </I18nProvider>,
     );
-    const next = await screen.findByRole('button', { name: 'Next story' });
+    const next = await screen.findByRole('button', { name: /Next card|Sonraki kart/ });
     for (let step = 0; step < 12 && screen.getByTestId('year-story').getAttribute('data-beat') !== 'share'; step += 1) {
       fireEvent.click(next);
     }

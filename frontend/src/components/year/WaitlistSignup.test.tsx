@@ -93,11 +93,11 @@ describe('WaitlistSignup', () => {
     expect(JSON.stringify(analyticsMocks.trackEvent.mock.calls)).not.toMatch(/semihmutsuz|fan@example.com/);
   });
 
-  it('counts down to midnight on December 31 in Istanbul', () => {
-    expect(timeToDrop(Date.parse('2026-12-16T21:46:30+03:00'))).toEqual({ days: 14, hours: 2, minutes: 13, seconds: 30 });
+  it('counts down to midnight on January 1 in Istanbul', () => {
+    expect(timeToDrop(Date.parse('2026-12-16T21:46:30+03:00'))).toEqual({ days: 15, hours: 2, minutes: 13, seconds: 30 });
     expect(timeToDrop(DROP_AT - 1000)).toEqual({ days: 0, hours: 0, minutes: 0, seconds: 1 });
     expect(timeToDrop(DROP_AT)).toBe('out');
-    expect(timeToDrop(Date.parse('2027-01-01T00:00:00+03:00'))).toBeNull();
+    expect(timeToDrop(Date.parse('2027-01-02T00:00:00+03:00'))).toBeNull();
   });
 
   it('ticks every second on the page', () => {
@@ -357,5 +357,50 @@ describe('WaitlistSignup', () => {
     const dialog = await screen.findByRole('dialog');
     fireEvent.click(within(dialog).getByRole('button', { name: /^copiar$/i }));
     await waitFor(() => expect(writeText).toHaveBeenCalledWith(`${window.location.origin}/es?from=share-link`));
+  });
+});
+
+describe('after the drop', () => {
+  it('drops the "on January 1" promise once the date has passed', async () => {
+    const realNow = Date.now;
+    Date.now = () => Date.parse('2027-01-02T12:00:00+03:00');
+    try {
+      fetchYearTeaser.mockResolvedValue({ ok: true, username: 'someone', year: 2026, film_count: 3, capped: false, source: 'rss' });
+      joinWaitlist.mockResolvedValue({ ok: true, username: 'someone', already_joined: false });
+      renderPage();
+      expect(await screen.findByText(/we send it within a few days/i)).toBeInTheDocument();
+      await findDiary('someone');
+      expect(await screen.findByText(/deleted after it is sent/i)).toBeInTheDocument();
+      expect(screen.queryByText(/January 1|Jan 1|December 31|Dec 31/i)).not.toBeInTheDocument();
+    } finally {
+      Date.now = realNow;
+    }
+  });
+});
+
+describe('coming from a wrap page', () => {
+  it('fills in the username from ?u=', async () => {
+    window.history.replaceState(null, '', '/join?u=%40SomeOne&from=year');
+    renderPage();
+    expect(await screen.findByDisplayValue('SomeOne')).toBeInTheDocument();
+  });
+});
+
+describe('follow links', () => {
+  it('shows the same accounts as the emails once someone has joined, not before', async () => {
+    fetchYearTeaser.mockResolvedValue({ ok: true, username: 'someone', year: 2026, film_count: 3, capped: false, source: 'rss' });
+    joinWaitlist.mockResolvedValue({ ok: true, on_list: true, already_joined: false, position: 7, username: 'someone', film_count: 3, capped: false });
+    renderPage();
+    expect(screen.queryByRole('navigation', { name: 'Follow us' })).not.toBeInTheDocument();
+    await findDiary('someone');
+    fireEvent.change(await screen.findByLabelText(/^email$/i), { target: { value: 'fan@example.com' } });
+    fireEvent.click(screen.getByRole('checkbox'));
+    fireEvent.click(screen.getByRole('button', { name: /save my spot/i }));
+    const nav = await screen.findByRole('navigation', { name: 'Follow us' });
+    expect(within(nav).getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual([
+      'https://www.instagram.com/berdan4real/',
+      'https://www.instagram.com/semihmutsuz/',
+      'https://letterboxd.com/semihmutsuz/',
+    ]);
   });
 });

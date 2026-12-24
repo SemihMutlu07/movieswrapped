@@ -10,6 +10,7 @@ type ResultsTopBarProps = {
   hasYearWindow?: boolean;
   statsWindow?: StatsWindow;
   onStatsWindowChange?: (next: StatsWindow) => void;
+  onShowStories?: () => void;
 };
 
 /**
@@ -23,6 +24,7 @@ export default function ResultsTopBar({
   hasYearWindow = false,
   statsWindow = 'lifetime',
   onStatsWindowChange,
+  onShowStories,
 }: ResultsTopBarProps) {
   const { t } = useI18n();
 
@@ -50,7 +52,16 @@ export default function ResultsTopBar({
             </div>
           ) : null}
         </div>
-        <div className="order-1 flex justify-end sm:order-none">
+        <div className="order-1 flex items-center justify-end gap-2 sm:order-none">
+          {onShowStories ? (
+            <button
+              type="button"
+              onClick={onShowStories}
+              className="min-h-9 rounded-full bg-white/10 px-4 text-xs font-bold text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400"
+            >
+              {t('results.share.viewStory')}
+            </button>
+          ) : null}
           <LanguageSwitcher variant="inline" />
         </div>
       </div>

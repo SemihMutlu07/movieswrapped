@@ -13,7 +13,7 @@ import {
   waitlistJoinFields,
   type SignupAttribution,
 } from '@/lib/signupAttribution';
-import DropCountdown from './DropCountdown';
+import DropCountdown, { dropKey, useAfterDrop } from './DropCountdown';
 import FitUsername from './FitUsername';
 import InviteModal from './InviteModal';
 
@@ -28,6 +28,13 @@ const HEARD_OPTIONS: { value: string; label: JoinKey }[] = [
   { value: 'friend', label: 'join.heard.friend' },
   { value: 'other', label: 'join.heard.other' },
 ];
+
+// Same accounts as FOLLOW in backend/app/services/mailer.py. `id` is what analytics sees.
+const FOLLOW_LINKS = [
+  { id: 'instagram_berdan', network: 'Instagram', handle: '@berdan4real', href: 'https://www.instagram.com/berdan4real/' },
+  { id: 'instagram_semih', network: 'Instagram', handle: '@semihmutsuz', href: 'https://www.instagram.com/semihmutsuz/' },
+  { id: 'letterboxd_semih', network: 'Letterboxd', handle: '@semihmutsuz', href: 'https://letterboxd.com/semihmutsuz/' },
+] as const;
 
 type Step = 'username' | 'email' | 'done';
 
@@ -69,7 +76,9 @@ function currentAttribution(): SignupAttribution {
 }
 
 export default function WaitlistSignup() {
-  const { t, locale, ready } = useJoinI18n();
+  const { t: tBase, locale, ready } = useJoinI18n();
+  const afterDrop = useAfterDrop();
+  const t: typeof tBase = (key, values) => tBase(dropKey(key, afterDrop), values);
   const viewTracked = useRef(false);
   const [step, setStep] = useState<Step>('username');
   const [draft, setDraft] = useState('');
@@ -87,6 +96,12 @@ export default function WaitlistSignup() {
   const stageRef = useRef<HTMLElement>(null);
   const countRef = useRef<HTMLDivElement>(null);
   const [orbSpot, setOrbSpot] = useState<string | null>(null);
+
+  useEffect(() => {
+    // /join?u=<name> (from a wrap page with no wrap yet): start with that username filled in.
+    const u = new URLSearchParams(window.location.search).get('u');
+    if (u) setDraft(u.trim().replace(/^@/, '').slice(0, 40));
+  }, []);
 
   useEffect(() => {
     // Once, after the visitor's language is known (it is part of the event).
@@ -271,7 +286,7 @@ export default function WaitlistSignup() {
               </div>
               <div className="mwj-ticket-foot">
                 <span>{t('join.tagline')}</span>
-                <span className="mwj-display mwj-ticket-n" style={{ fontSize: 24 }}>31.12.2026</span>
+                <span className="mwj-display mwj-ticket-n" style={{ fontSize: 24 }}>01.01.2027</span>
               </div>
             </div>
           </Ticket>
@@ -424,6 +439,24 @@ export default function WaitlistSignup() {
           >
             {t('join.share.button')}
           </button>
+          <nav aria-labelledby="join-follow" className="w-full">
+            <h3 id="join-follow" className="mwj-label text-center">{t('join.follow.title')}</h3>
+            <ul className="mwj-follow">
+              {FOLLOW_LINKS.map((link) => (
+                <li key={link.id}>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackEvent('follow_clicked', { account: link.id, surface: 'waitlist' })}
+                  >
+                    <span>{link.network}</span>
+                    <strong>{link.handle}</strong>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
           <InviteModal open={inviteOpen} onClose={() => setInviteOpen(false)} />
         </section>
       )}

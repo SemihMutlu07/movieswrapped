@@ -23,8 +23,8 @@ describe('ResultsTopBar', () => {
     const layout = container.querySelector('.grid');
     expect(layout?.className).toMatch(/grid-cols-1/);
     expect(layout?.className).toMatch(/sm:grid-cols-\[minmax\(0,1fr\)_auto_minmax\(0,1fr\)\]/);
-    expect(screen.getByRole('button', { name: 'All Time' }).className).toMatch(/whitespace-nowrap/);
-    expect(screen.getByRole('button', { name: 'Last 12 Months' }).className).toMatch(/whitespace-nowrap/);
+    expect(screen.getByRole('button', { name: 'All time' }).className).toMatch(/whitespace-nowrap/);
+    expect(screen.getByRole('button', { name: 'Last 12 months' }).className).toMatch(/whitespace-nowrap/);
     expect(screen.getByTestId('language-switcher')).toBeInTheDocument();
   });
 });

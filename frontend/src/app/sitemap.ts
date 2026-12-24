@@ -9,7 +9,7 @@ import { SITE_URL } from '@/lib/seo';
 export const dynamic = 'force-static';
 
 // Indexable documents: language landings, the guides, and privacy.
-// `/` is a 302 to /join until 31 Dec 2026, so it is not listed.
+// `/` is a 302 to /join until 1 Jan 2027, so it is not listed.
 // Personal diaries (/year, /u), results, and the story player stay out.
 export default function sitemap(): MetadataRoute.Sitemap {
   const absolute = (languages: Record<string, string>) =>

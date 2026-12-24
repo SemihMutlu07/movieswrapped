@@ -50,7 +50,7 @@ describe('LoadingScreen result transition', () => {
       const progress = screen.getByRole('progressbar');
       expect(progress).not.toHaveAttribute('aria-valuenow');
       expect(screen.queryByText(/Almost there|Typical|Remaining/i)).not.toBeInTheDocument();
-      expect(screen.getByText(/little trouble|longer/i)).toBeInTheDocument();
+      expect(screen.getByText(/taking a while/i)).toBeInTheDocument();
       expect(screen.getAllByText(/Elapsed 46s/)).toHaveLength(1);
     } finally {
       vi.useRealTimers();
@@ -85,7 +85,7 @@ describe('LoadingScreen result transition', () => {
       </I18nProvider>,
     );
 
-    expect(screen.getByText(/Queued — the analysis worker is starting up/i)).toBeInTheDocument();
+    expect(screen.getByText(/You’re in the queue. The analysis server is starting up/i)).toBeInTheDocument();
     // Normal "almost there" / elapsed copy must not appear in degraded mode.
     expect(screen.queryByText(/Almost there/i)).not.toBeInTheDocument();
   });
@@ -97,7 +97,7 @@ describe('LoadingScreen result transition', () => {
       </I18nProvider>,
     );
 
-    expect(screen.queryByText(/Queued — the analysis worker is starting up/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/You’re in the queue. The analysis server is starting up/i)).not.toBeInTheDocument();
   });
 });
 
@@ -144,7 +144,7 @@ describe('LoadingScreen mobile layout robustness', () => {
       </I18nProvider>,
     );
 
-    const englishQueued = screen.getByText(/Queued — the analysis worker is starting up/i);
+    const englishQueued = screen.getByText(/You’re in the queue. The analysis server is starting up/i);
     expect(englishQueued.className).toMatch(/break-words/);
     expect(englishQueued.className).toMatch(/text-pretty/);
 
@@ -154,7 +154,7 @@ describe('LoadingScreen mobile layout robustness', () => {
       </I18nProvider>,
     );
 
-    const turkishQueued = screen.getByText(/Sıraya alındı/i);
+    const turkishQueued = screen.getByText(/Sıradasın. Analiz sunucusu/i);
     expect(turkishQueued.className).toMatch(/break-words/);
   });
 

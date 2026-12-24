@@ -4,17 +4,49 @@ from __future__ import annotations
 
 import asyncio
 import re
+import time
+from typing import Any
 
 from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 
 from app.security import enforce_rate_limit
 from app.services.diary_year import DiaryYearError, WRAPPED_YEAR, get_year_teaser
-from app.services.year_store import read_published_year
+from app.services.year_store import StoreUnavailable, read_published_year
 
 router = APIRouter()
 
 _USERNAME = re.compile(r"^[a-z0-9_]{1,30}$")
+
+# Ready wraps don't change between batch runs, and there is no CDN in front of
+# Render, so every /u view used to read the full row from Supabase (#242).
+# Keep ready wraps in memory for a few minutes; "being_prepared" is never
+# cached, so a wrap shows up as soon as the batch writes it.
+_READY_TTL_SECONDS = 600
+_READY_MAX = 500
+_ready_cache: dict[tuple[str, int], tuple[float, dict[str, Any]]] = {}
+
+
+def reset_ready_cache() -> None:
+    _ready_cache.clear()
+
+
+def _cached_ready(key: tuple[str, int]) -> dict[str, Any] | None:
+    hit = _ready_cache.get(key)
+    if hit is None:
+        return None
+    stored_at, payload = hit
+    if time.monotonic() - stored_at > _READY_TTL_SECONDS:
+        _ready_cache.pop(key, None)
+        return None
+    return payload
+
+
+def _remember_ready(key: tuple[str, int], payload: dict[str, Any]) -> None:
+    if len(_ready_cache) >= _READY_MAX:
+        oldest = min(_ready_cache, key=lambda item: _ready_cache[item][0])
+        _ready_cache.pop(oldest, None)
+    _ready_cache[key] = (time.monotonic(), payload)
 
 
 @router.get("/api/year-wrapped")
@@ -23,7 +55,9 @@ async def year_wrapped(
     username: str = Query(""),
     year: int = Query(WRAPPED_YEAR),
 ):
-    enforce_rate_limit(request, "year_wrapped", limit=8, window=60)
+    # Phones on one mobile carrier often share an address, and on Jan 1 they all
+    # open their wrap at once. Ready wraps come from memory, so this can be generous.
+    enforce_rate_limit(request, "year_wrapped", limit=120, window=60)
     handle = username.strip().lstrip("@").lower()
     if not _USERNAME.match(handle):
         raise HTTPException(status_code=400, detail={
@@ -35,7 +69,18 @@ async def year_wrapped(
             "error_code": "invalid_year",
             "message": f"Year must be between 2010 and {WRAPPED_YEAR}.",
         })
-    payload = await read_published_year(handle, year)
+    key = (handle, year)
+    payload = _cached_ready(key)
+    if payload is None:
+        try:
+            payload = await read_published_year(handle, year)
+        except StoreUnavailable:
+            raise HTTPException(status_code=503, headers={"Retry-After": "3"}, detail={
+                "error_code": "wrap_unavailable",
+                "message": "We could not load this wrap right now. Try again in a moment.",
+            })
+        if payload.get("state") == "ready":
+            _remember_ready(key, payload)
     response = JSONResponse(content=payload)
     if payload.get("state") == "ready":
         response.headers["Cache-Control"] = "public, s-maxage=300, stale-while-revalidate=3600"

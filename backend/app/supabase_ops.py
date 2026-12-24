@@ -22,6 +22,9 @@ _background_tasks: set[asyncio.Task] = set()
 _access_token: str | None = None
 _access_token_expires_at = 0.0
 _auth_lock = asyncio.Lock()
+# Loading the CA bundle takes ~15 ms of CPU, and httpx does it for every new
+# client. One wrap page makes several calls, so all clients share this one.
+_ssl_context = httpx.create_ssl_context()
 
 
 async def _auth_headers() -> dict[str, str]:
@@ -30,7 +33,7 @@ async def _auth_headers() -> dict[str, str]:
         raise RuntimeError("Supabase ops credentials are not configured")
     async with _auth_lock:
         if not _access_token or time.monotonic() >= _access_token_expires_at:
-            async with httpx.AsyncClient(timeout=5.0) as client:
+            async with httpx.AsyncClient(timeout=5.0, verify=_ssl_context) as client:
                 response = await client.post(
                     f"{settings.supabase_url}/auth/v1/token",
                     params={"grant_type": "password"},
@@ -48,7 +51,7 @@ async def _auth_headers() -> dict[str, str]:
 
 
 async def _client() -> httpx.AsyncClient:
-    return httpx.AsyncClient(headers=await _auth_headers(), timeout=5.0)
+    return httpx.AsyncClient(headers=await _auth_headers(), timeout=5.0, verify=_ssl_context)
 
 
 def fire_and_forget(coro: Coroutine[Any, Any, Any]) -> None:
@@ -146,8 +149,8 @@ async def insert_new(table: str, row: dict[str, Any], *, on_conflict: str) -> bo
         return None
 
 
-async def count(table: str) -> int | None:
-    """Exact row count of `table`, or None when Supabase is off or the request failed."""
+async def count(table: str, match: dict[str, str] | None = None) -> int | None:
+    """Exact row count of `table` (only rows matching the PostgREST filters in `match`), or None when Supabase is off or the request failed."""
     if not settings.supabase_enabled:
         return None
     try:
@@ -155,7 +158,7 @@ async def count(table: str) -> int | None:
             resp = await client.get(
                 f"{settings.supabase_url}/rest/v1/{table}",
                 headers={"Prefer": "count=exact", "Range": "0-0"},
-                params={"select": "id"},
+                params={"select": "id", **(match or {})},
             )
             resp.raise_for_status()
             return int(resp.headers.get("content-range", "").rsplit("/", 1)[-1])
