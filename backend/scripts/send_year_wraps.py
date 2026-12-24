@@ -74,7 +74,12 @@ WRAP_COLUMNS = "username,status,payload"  # what this script reads from year_wra
 WRAP_PAGE = 200  # payloads are whole diaries; smaller pages stay clear of the statement timeout
 
 
-async def load_rows(only: Optional[str] = None) -> list[dict[str, Any]]:
+async def load_rows(only: Optional[str] = None) -> Optional[list[dict[str, Any]]]:
+    """Every sendable waitlist row. None when any page could not be read.
+
+    A failed read must never look like the end of the list: the run would report
+    nothing to do and exit 0.
+    """
     rows: list[dict[str, Any]] = []
     offset = 0
     while True:
@@ -87,7 +92,10 @@ async def load_rows(only: Optional[str] = None) -> list[dict[str, Any]]:
         }
         if only:
             params["username"] = f"eq.{only}"
-        page = await supabase_ops.select(TABLE, params)
+        page = await supabase_ops.select_strict(TABLE, params)
+        if page is None:
+            print(f"Could not read the waitlist (offset {offset}); nothing sent.")
+            return None
         rows.extend(page)
         if len(page) < PAGE:
             return rows
@@ -187,6 +195,8 @@ async def run(
             return Counter({"wrap_read_failed": 1})
         load_wrap, wrap_status = loaded
     rows = await load_rows(only)
+    if rows is None:
+        return Counter({"waitlist_read_failed": 1})
     blocked = await mailer.suppressed_addresses()
     if blocked is None:
         print("Resend suppression list not read; suppressed addresses are not pre-skipped (Resend still drops them).")
@@ -228,7 +238,7 @@ async def run(
                 break
             await _record(row_id, username, ok, tally, "sent_nowrap", f"no-wrap ({reason})")
             failures = 0 if ok else failures + 1
-            if failures >= MAX_FAILURES_IN_A_ROW:
+            if failures >= MAX_FAILURES_IN_A_ROW or tally["sent_status_not_saved"]:
                 break
             await sleep(SECONDS_BETWEEN_SENDS)
             continue
@@ -252,10 +262,12 @@ async def run(
             break
         await _record(row_id, username, ok, tally, "sent", f"{films} films")
         failures = 0 if ok else failures + 1
-        if failures >= MAX_FAILURES_IN_A_ROW:
+        if failures >= MAX_FAILURES_IN_A_ROW or tally["sent_status_not_saved"]:
             break
         await sleep(SECONDS_BETWEEN_SENDS)
 
+    if tally["sent_status_not_saved"]:
+        print("STOPPED: the email went out but the row was NOT saved. Check that row before rerunning.")
     if mailer.quota_exceeded:
         tally["stopped_quota"] = 1
         print(f"STOPPED: Resend refused the send ({mailer.quota_exceeded}). Upgrade the plan or wait, then rerun.")
@@ -317,7 +329,8 @@ def main(argv: Optional[list[str]] = None) -> int:
         preview=None if args.send else args.preview,
     ))
     stopped = tally["wrap_read_failed"] or tally["stopped_quota"] or tally["stopped_failures"]
-    return 1 if tally["failed"] or stopped else 0
+    unsafe = tally["waitlist_read_failed"] or tally["sent_status_not_saved"]
+    return 1 if tally["failed"] or stopped or unsafe else 0
 
 
 if __name__ == "__main__":
