@@ -316,13 +316,11 @@ export async function finishAnalysis(input: AnalysisFinishInput) {
 
 }
 
-/** Minimum number of scored runs before we trust a percentile enough to show it. */
-const MIN_SAMPLE_SIZE = 10;
-
 /**
  * Percentile of `score` among all persisted sinefil_meter values, i.e. the share of
  * users this score is more adventurous than. Returns null on error or if the sample
- * is too small to be meaningful (avoids "beats 100%" claims off a handful of rows).
+ * is too small to be meaningful (the sinefil_percentile RPC returns null under 10
+ * scored runs, so the page never claims "beats 100%" off a handful of rows).
  */
 export async function getSinefilPercentile(score: number): Promise<number | null> {
     const supabase = getSupabase();
