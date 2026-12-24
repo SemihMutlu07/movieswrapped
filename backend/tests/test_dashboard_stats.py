@@ -86,7 +86,7 @@ async def test_page_shows_live_counts_and_no_personal_data(monkeypatch, supabase
     many = [{**SIGNUPS[0], "username": f"user{i}"} for i in range(1204)]  # more than one page
     html = await _page(monkeypatch, {"year_requests": many, "year_wrapped": WRAPS, "ops_runs": [
         {"created_at": "2026-12-23T10:00:00Z", "ok": True, "total_films": 300}]})
-    for text in ("1,204", "Past the 1,000 goal", "How they heard", "Turkish", "TW", "Ready for the Dec 31 email"):
+    for text in ("1,204", "Past the 1,000 goal", "How they heard", "Turkish", "TW", "Ready for the Jan 1 email"):
         assert text in html
     assert "user7" not in html
 

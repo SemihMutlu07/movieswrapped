@@ -6,7 +6,7 @@ import type { JoinKey } from '@/i18n/joinCatalogs';
 import { useJoinI18n } from '@/i18n/JoinI18n';
 
 /** The 2026 drop: one shared moment, midnight in Istanbul (same as the public tracker). */
-export const DROP_AT = Date.parse('2026-12-31T00:00:00+03:00');
+export const DROP_AT = Date.parse('2027-01-01T00:00:00+03:00');
 const DAY = 86_400_000;
 
 export type TimeLeft = { days: number; hours: number; minutes: number; seconds: number };
@@ -25,7 +25,7 @@ export function timeToDrop(now: number): TimeLeft | 'out' | null {
   };
 }
 
-/** Signup copy that changes once the drop has happened: no more "on December 31". */
+/** Signup copy that changes once the drop has happened: no more "on January 1". */
 export const AFTER_DROP: Partial<Record<JoinKey, JoinKey>> = {
   'join.subtitle': 'join.after.subtitle',
   'join.teaser.none': 'join.after.teaserNone',

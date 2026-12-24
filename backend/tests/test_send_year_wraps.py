@@ -1,4 +1,4 @@
-"""Dec 31 batch sender: dry run by default, skips users without a wrap, marks and scrubs sent rows."""
+"""2026 wrap batch sender: dry run by default, skips users without a wrap, marks and scrubs sent rows."""
 
 from __future__ import annotations
 

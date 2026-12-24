@@ -18,7 +18,7 @@ from app.config import settings
 from app.services.diary_year import WRAPPED_YEAR
 
 SIGNUP_GOAL = 1000
-DROP_DAY = date(2026, 12, 31)
+DROP_DAY = date(2027, 1, 1)
 ISTANBUL = timezone(timedelta(hours=3))  # no daylight saving, and Render has no tzdata guarantee
 CHART_DAYS = 30
 PAGE = 1000
@@ -146,7 +146,7 @@ def chart(series: list[dict[str, Any]], width: int = 720, height: int = 190) -> 
 
 
 def readiness(rows: list[dict[str, Any]], wraps: Optional[list[dict[str, Any]]]) -> Optional[dict[str, Any]]:
-    """What the Dec 31 sender would do with each unsent signup. None when year_wrapped was not read.
+    """What the wrap sender would do with each unsent signup. None when year_wrapped was not read.
 
     The sender can also fall back to a wrap file in the repo, so it may reach a few more people.
     """

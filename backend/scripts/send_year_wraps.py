@@ -1,4 +1,4 @@
-"""Send the Dec 31 wrap emails to everyone on the 2026 waitlist. Run by hand, once.
+"""Send the 2026 wrap emails to everyone on the 2026 waitlist. Run by hand, once.
 
 DEFAULT IS DRY-RUN: it prints who would get an email and sends nothing.
 Pass --send to actually send.
@@ -15,7 +15,7 @@ the same command run again always moves on to the next people.
 
 --send stops before the first email when movieswrapped.com/year still redirects
 (the pre-drop redirects in netlify.toml), because every link in the emails would
-open /join. --allow-closed-site overrides that for the Dec 30 test, with --only.
+open /join. --allow-closed-site overrides that for a test the day before, with --only.
 It also stops when Resend says the daily or monthly quota is used up, or after
 5 failed sends in a row. Rerun to continue; nobody gets it twice.
 
@@ -288,7 +288,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     parser.add_argument("--preview", type=Path, metavar="DIR", help="dry run only: write one sample email per language here")
     parser.add_argument(
         "--allow-closed-site", action="store_true",
-        help="with --only: send although /year still redirects to /join (Dec 30 test)",
+        help="with --only: send although /year still redirects to /join (day-before test)",
     )
     args = parser.parse_args(argv)
     if args.allow_closed_site and not args.only:

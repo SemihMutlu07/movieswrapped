@@ -34,7 +34,7 @@ main{max-width:800px;margin:0 auto;padding:8px 0 60px}#su{margin:10px 16px 16px;
 <main><p id="su"></p><div id="m" class="p"></div></main>
 <script id="data" type="application/json">'''+data+'''</script><script>
 const E=JSON.parse(document.getElementById('data').textContent),$=(i)=>document.getElementById(i);let st={k:'join',l:'en',w:'p'};
-const O={k:[['join','Waitlist'],['wrap','Dec 31 wrap'],['empty','No films'],['ask','Unsubscribe'],['done','Unsubscribed']],l:[['en','English'],['tr','Türkçe'],['es','Español'],['pt-br','Português'],['id','Indonesia'],['zh-tw','繁中']],w:[['p','Phone'],['d','Desktop'],['t','Plain text']]};
+const O={k:[['join','Waitlist'],['wrap','Jan 1 wrap'],['empty','No films'],['ask','Unsubscribe'],['done','Unsubscribed']],l:[['en','English'],['tr','Türkçe'],['es','Español'],['pt-br','Português'],['id','Indonesia'],['zh-tw','繁中']],w:[['p','Phone'],['d','Desktop'],['t','Plain text']]};
 const root=$('m').attachShadow({mode:'open'});root.addEventListener('click',(e)=>e.preventDefault());root.addEventListener('submit',(e)=>e.preventDefault());
 function draw(){for(const g in O){$(g).innerHTML='';for(const [v,t] of O[g]){const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',st[g]===v);b.onclick=()=>{st[g]=v;draw();$(g).querySelector('[aria-pressed=true]').focus({preventScroll:true})};$(g).append(b)}}
 const [s,h,x]=E[st.l][st.k];$('su').innerHTML='';if(s){const b=document.createElement('b');b.textContent=s;$('su').append('Subject: ',b)}else $('su').textContent='Web page opened from the unsubscribe link';

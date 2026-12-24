@@ -14,7 +14,7 @@ ROWS = [
     {"id": 3, "email": "fan@example.com", "status": "waiting"},
     {"id": 4, "email": "bad@example.com", "status": "failed"},
 ]
-UNTIL = datetime(2027, 1, 1, tzinfo=job.ISTANBUL)
+UNTIL = datetime(2027, 1, 2, tzinfo=job.ISTANBUL)
 
 
 @pytest.fixture
@@ -33,7 +33,7 @@ async def test_dry_run_changes_nothing_and_prints_no_address(db, capsys):
     assert tally == {"already_deleted": 2, "would_delete": 2}
     db[1].assert_not_called()
     assert "@example.com" not in capsys.readouterr().out
-    assert db[0].await_args.args[1]["created_at"] == "lt.2026-12-31T21:00:00+00:00"
+    assert db[0].await_args.args[1]["created_at"] == "lt.2027-01-01T21:00:00+00:00"
 
 
 @pytest.mark.asyncio
@@ -47,6 +47,7 @@ async def test_commit_replaces_only_real_addresses(db):
 def test_refuses_to_delete_before_the_drop(db):
     assert job.main(["--commit"], today=date(2026, 12, 24)) == 3
     assert job.main(["--commit"], today=date(2026, 12, 31)) == 3
+    assert job.main(["--commit"], today=date(2027, 1, 1)) == 3
     db[1].assert_not_called()
     assert job.main(["--commit"], today=date(2027, 1, 5)) == 0
 

@@ -25,11 +25,11 @@ AND = {"es": " y ", "pt-br": " e ", "id": " dan ", "zh-tw": " 和 "}
 COPY = {
     "es": {
         "subject": "Ya estás en la lista para tu resumen de 2026",
-        "preheader": "El resumen de 2026 de @{username} llega el 31 de diciembre.",
-        "ticket": "Entrada individual · 31 dic 2026",
+        "preheader": "El resumen de 2026 de @{username} llega el 1 de enero.",
+        "ticket": "Entrada individual · 1 ene 2027",
         "heading": "Estás en la lista.",
         "in": "Estás en la lista,",
-        "body": "El 31 de diciembre te mandamos por correo el resumen de Letterboxd 2026 de @{username}.",
+        "body": "El 1 de enero te mandamos por correo el resumen de Letterboxd 2026 de @{username}.",
         "teaser": "Tu diario público ya tiene {count} películas este año.",
         "teaser_label": "películas en 2026 hasta ahora",
         "teaser_label_one": "película en 2026 hasta ahora",
@@ -87,11 +87,11 @@ COPY = {
     },
     "pt-br": {
         "subject": "Você está na lista da sua retrospectiva de 2026",
-        "preheader": "A retrospectiva de 2026 de @{username} chega em 31 de dezembro.",
-        "ticket": "Entrada individual · 31 dez 2026",
+        "preheader": "A retrospectiva de 2026 de @{username} chega em 1 de janeiro.",
+        "ticket": "Entrada individual · 1 jan 2027",
         "heading": "Você está na lista.",
         "in": "Você está na lista,",
-        "body": "Em 31 de dezembro mandamos por e-mail a retrospectiva do Letterboxd 2026 de @{username}.",
+        "body": "Em 1 de janeiro mandamos por e-mail a retrospectiva do Letterboxd 2026 de @{username}.",
         "teaser": "Seu diário público já tem {count} filmes neste ano.",
         "teaser_label": "filmes em 2026 até agora",
         "teaser_label_one": "filme em 2026 até agora",
@@ -149,11 +149,11 @@ COPY = {
     },
     "id": {
         "subject": "Kamu masuk daftar ringkasan 2026",
-        "preheader": "Ringkasan Letterboxd 2026 untuk @{username} datang 31 Desember.",
-        "ticket": "Tiket satu orang · 31 Des 2026",
+        "preheader": "Ringkasan Letterboxd 2026 untuk @{username} datang 1 Januari.",
+        "ticket": "Tiket satu orang · 1 Jan 2027",
         "heading": "Kamu masuk daftar.",
         "in": "Kamu masuk daftar,",
-        "body": "Kami kirim ringkasan Letterboxd 2026 untuk @{username} lewat email pada 31 Desember.",
+        "body": "Kami kirim ringkasan Letterboxd 2026 untuk @{username} lewat email pada 1 Januari.",
         "teaser": "Diary publikmu sudah berisi {count} film tahun ini.",
         "teaser_label": "film di 2026 sejauh ini",
         "teaser_label_one": "film di 2026 sejauh ini",
@@ -211,11 +211,11 @@ COPY = {
     },
     "zh-tw": {
         "subject": "你已加入 2026 回顧名單",
-        "preheader": "@{username} 的 2026 Letterboxd 回顧會在 12 月 31 日寄到。",
-        "ticket": "單人票 · 2026年12月31日",
+        "preheader": "@{username} 的 2026 Letterboxd 回顧會在 1 月 1 日寄到。",
+        "ticket": "單人票 · 2027年1月1日",
         "heading": "你在名單上了。",
         "in": "你在名單上了，",
-        "body": "12 月 31 日，我們會把 @{username} 的 2026 Letterboxd 回顧寄到你的信箱。",
+        "body": "1 月 1 日，我們會把 @{username} 的 2026 Letterboxd 回顧寄到你的信箱。",
         "teaser": "你的公開日記今年已經有 {count} 部電影。",
         "teaser_label": "部電影，2026 年至今",
         "teaser_label_one": "部電影，2026 年至今",
@@ -277,7 +277,7 @@ LEAVE_COPY = {
     "es": {
         "title": "¿Salir de la lista de 2026?",
         "ask": "Esto saca a @{username} de la lista de MoviesWrapped y borra tu correo. "
-        "No recibirás el resumen del 31 de diciembre.",
+        "No recibirás el resumen del 1 de enero.",
         "button": "Darme de baja y borrar mi correo",
         "done_title": "Ya no estás en la lista.",
         "done": "Borramos tu correo y no te escribiremos más. Tu resumen seguirá en la web cuando lo quieras.",
@@ -287,7 +287,7 @@ LEAVE_COPY = {
     "pt-br": {
         "title": "Sair da lista de 2026?",
         "ask": "Isto tira @{username} da lista do MoviesWrapped e apaga o seu e-mail. "
-        "Você não vai receber a retrospectiva de 31 de dezembro.",
+        "Você não vai receber a retrospectiva de 1 de janeiro.",
         "button": "Sair da lista e apagar meu e-mail",
         "done_title": "Você saiu da lista.",
         "done": "Seu e-mail foi apagado e não vamos escrever de novo. Sua retrospectiva continua no site quando você quiser.",
@@ -297,7 +297,7 @@ LEAVE_COPY = {
     "id": {
         "title": "Keluar dari daftar 2026?",
         "ask": "Ini menghapus @{username} dari daftar MoviesWrapped beserta alamat emailmu. "
-        "Kamu tidak akan menerima ringkasan 31 Desember.",
+        "Kamu tidak akan menerima ringkasan 1 Januari.",
         "button": "Berhenti dan hapus emailku",
         "done_title": "Kamu sudah keluar dari daftar.",
         "done": "Alamat emailmu sudah dihapus dan kami tidak akan mengirim email lagi. Ringkasanmu tetap ada di situs kapan pun kamu mau.",
@@ -306,7 +306,7 @@ LEAVE_COPY = {
     },
     "zh-tw": {
         "title": "要離開 2026 名單嗎？",
-        "ask": "這會把 @{username} 從 MoviesWrapped 名單移除，並刪除你的電子郵件地址。你不會收到 12 月 31 日的回顧信。",
+        "ask": "這會把 @{username} 從 MoviesWrapped 名單移除，並刪除你的電子郵件地址。你不會收到 1 月 1 日的回顧信。",
         "button": "取消訂閱並刪除我的電子郵件",
         "done_title": "你已離開名單。",
         "done": "你的電子郵件地址已刪除，我們不會再寄信給你。想看回顧時，網站上還是找得到。",

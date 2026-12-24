@@ -97,7 +97,7 @@
   </section>
 
   <section class="card c12" aria-labelledby="ready-title">
-    <h2 id="ready-title">Ready for the Dec 31 email</h2>
+    <h2 id="ready-title">Ready for the Jan 1 email</h2>
     {% if r and r.total %}
     <p class="sub">{{ r.percent }}% of the {{ "{:,}".format(r.total) }} signups still waiting have a finished wrap. {% if r.missing %}{{ r.missing }} would get no email if you sent it now.{% else %}Everyone would get an email.{% endif %}</p>
     <div class="split" aria-hidden="true">{% for p in r.parts if p.count %}<i class="k-{{ p.key }}" style="flex:{{ p.count }} 0 0" title="{{ p.label }}: {{ p.count }}"></i>{% endfor %}</div>

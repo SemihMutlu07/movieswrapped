@@ -74,7 +74,7 @@ with sync_playwright() as p:
 
     # Emails
     page.goto(BASE + "/lab/2026/emails/index.html")
-    for label, name in (("Waitlist", "email-1-waitlist"), ("Dec 31 wrap", "email-2-wrap"), ("Unsubscribe", "email-3-unsubscribe")):
+    for label, name in (("Waitlist", "email-1-waitlist"), ("Jan 1 wrap", "email-2-wrap"), ("Unsubscribe", "email-3-unsubscribe")):
         page.get_by_role("button", name=label, exact=True).click(); shot(name, 500, page.locator("#m"))
 
     # Wrapped: every screen in its most telling state
