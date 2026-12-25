@@ -5,11 +5,14 @@ import type { WrappedStory } from '@/lib/story-year/fromYearPayload'
 import { isStatusOnly, type StoryNotice } from '@/lib/story-year/wrapStatus'
 import { eraOf, genreCounts, uniqueFilms, yearGuess } from '@/lib/story-year/yearMoments'
 
+import type { Lead } from './orbs'
+
 export type WrapCardId =
   | '00-durum'
   | '01-intro'
   | '22-yuzde'
   | '02-toplam'
+  | '29-kulup'
   | '23-saat'
   | '24-tek'
   | '04-tam-puan'
@@ -22,6 +25,7 @@ export type WrapCardId =
   | '03-ilk-son'
   | '18-tahmin'
   | '13-seri'
+  | '30-gunler'
   | '05-ritim'
   | '14-en-uzun'
   | '15-kalpler'
@@ -31,6 +35,7 @@ export type WrapCardId =
   | '09-zendaya'
   | typeof FILM_TWIN_CARD_ID
   | '21-karakter'
+  | '31-tac'
   | '12-paylas'
 
 export const WRAP_CARD_IDS: WrapCardId[] = [
@@ -38,6 +43,7 @@ export const WRAP_CARD_IDS: WrapCardId[] = [
   '01-intro',
   '22-yuzde',
   '02-toplam',
+  '29-kulup',
   '23-saat',
   '24-tek',
   '04-tam-puan',
@@ -50,6 +56,7 @@ export const WRAP_CARD_IDS: WrapCardId[] = [
   '03-ilk-son',
   '18-tahmin',
   '13-seri',
+  '30-gunler',
   '05-ritim',
   '14-en-uzun',
   '15-kalpler',
@@ -59,6 +66,7 @@ export const WRAP_CARD_IDS: WrapCardId[] = [
   '09-zendaya',
   FILM_TWIN_CARD_ID,
   '21-karakter',
+  '31-tac',
   '12-paylas',
 ]
 
@@ -70,6 +78,7 @@ const ARC: WrapCardId[] = [
   '01-intro',
   '22-yuzde',
   '02-toplam',
+  '29-kulup',
   '23-saat',
   '24-tek',
   '04-tam-puan',
@@ -81,6 +90,7 @@ const ARC: WrapCardId[] = [
   '25-ortak',
   '03-ilk-son',
   '13-seri',
+  '30-gunler',
   '05-ritim',
   '14-en-uzun',
   '15-kalpler',
@@ -90,6 +100,7 @@ const ARC: WrapCardId[] = [
   '09-zendaya',
   FILM_TWIN_CARD_ID,
   '21-karakter',
+  '31-tac',
   '12-paylas',
 ]
 
@@ -141,6 +152,46 @@ export function fiveStarFilms(story: WrappedStory, limit = 12): StoryFilm[] {
   return out
 }
 
+/** The clubs, biggest first. Under fifty films there is no club, and no club card. */
+const CLUBS = [200, 100, 50] as const
+export type Club = { size: (typeof CLUBS)[number], color: Lead, next: number | null }
+
+export function clubOf(count: number): Club | null {
+  const at = CLUBS.findIndex((size) => count >= size)
+  if (at < 0) return null
+  return { size: CLUBS[at], color: (['orange', 'blue', 'green'] as const)[at], next: CLUBS[at - 1] ?? null }
+}
+
+/** The films that mark the way: the first, the round numbers, and where you are now. */
+export function clubRoad(count: number): number[] {
+  const last = count > 200 ? 200 : 150
+  return [...new Set([1, 50, 100, last, count])].filter((at) => at <= count).sort((a, b) => a - b)
+}
+
+export type WeekDay = { day: number, films: StoryFilm[] }
+
+/** Every watch by weekday, Monday first, best rated first inside a day. Null without a clear winner. */
+export function weekOf(story: WrappedStory): { days: WeekDay[], top: number } | null {
+  const days: WeekDay[] = Array.from({ length: 7 }, (_, day) => ({ day, films: [] }))
+  for (const film of story.films) {
+    const at = new Date(`${film.date}T12:00:00Z`).getUTCDay()
+    if (Number.isNaN(at)) continue
+    days[(at + 6) % 7].films.push(film)
+  }
+  const ranked = [...days].sort((a, b) => b.films.length - a.films.length)
+  if (story.stats.logs < 20 || ranked[0].films.length === ranked[1].films.length) return null
+  for (const item of days) item.films.sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0))
+  return { days, top: ranked[0].day }
+}
+
+/** Up to six films good enough to be the film of the year, best first. */
+export function crownFilms(story: WrappedStory): StoryFilm[] {
+  const top = fiveStarFilms(story, 6)
+  const taken = new Set(top.map((film) => film.slug))
+  const rest = personFilms(story.films, story.films.length).filter((film) => (film.rating ?? 0) >= 4 && !taken.has(film.slug))
+  return [...top, ...rest].slice(0, 6)
+}
+
 /** The person's films, best rated first: the grid under an actor or director portrait. */
 export function personFilms(films: StoryFilm[], limit = 8): StoryFilm[] {
   const seen = new Set<string>()
@@ -176,6 +227,7 @@ function states(story: WrappedStory): Record<WrapCardId, WrapCardState | 'hidden
     '01-intro': logs > 0 ? 'shown' : 'hidden',
     '22-yuzde': compare && logs > 0 ? 'shown' : 'hidden',
     '02-toplam': logs > 0 ? 'shown' : 'hidden',
+    '29-kulup': clubOf(films.length) ? 'shown' : 'hidden',
     '23-saat': story.stats.minutes > 0 && story.stats.hours > 0 ? 'shown' : 'hidden',
     '24-tek': compare && compare.only.length > 0 && !short ? 'shown' : 'hidden',
     '04-tam-puan': fiveStars.length > 0 ? 'shown' : 'hidden',
@@ -188,6 +240,7 @@ function states(story: WrappedStory): Record<WrapCardId, WrapCardState | 'hidden
     '03-ilk-son': ends && logs >= 2 ? 'shown' : 'hidden',
     '18-tahmin': guess && revealed ? 'shown' : 'hidden',
     '13-seri': story.streak && story.streak.days >= 2 ? 'shown' : 'hidden',
+    '30-gunler': weekOf(story) ? 'shown' : 'hidden',
     '05-ritim': story.months.filter((month) => month.count > 0).length >= 3 && story.peakMonth.count > 0 ? 'shown' : 'hidden',
     '14-en-uzun': story.longest && filmHasPoster(story.longest) ? 'shown' : 'hidden',
     '15-kalpler': story.hearts != null ? 'shown' : 'hidden',
@@ -197,6 +250,7 @@ function states(story: WrappedStory): Record<WrapCardId, WrapCardState | 'hidden
     '09-zendaya': story.spotlight && story.spotlight.films.length >= 3 ? 'shown' : 'hidden',
     [FILM_TWIN_CARD_ID]: story.filmTwin ? 'shown' : 'hidden',
     '21-karakter': films.length >= 8 ? 'shown' : 'hidden',
+    '31-tac': crownFilms(story).length >= 3 ? 'shown' : 'hidden',
     '12-paylas': logs > 0 ? 'shown' : 'hidden',
   }
 }
@@ -225,5 +279,6 @@ export function notice(story: WrappedStory): StoryNotice | null {
 }
 
 export const GUESS_CARD_ID: WrapCardId = '18-tahmin'
+export const CROWN_CARD_ID: WrapCardId = '31-tac'
 export const SHARE_CARD_ID: WrapCardId = '12-paylas'
 export const STATUS_CARD_ID: WrapCardId = '00-durum'

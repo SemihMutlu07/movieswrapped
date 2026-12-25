@@ -11,8 +11,10 @@ import { parseCompare, type WrapCompare } from './compare'
 import { wrapCopy, wrapDate, wrapInt, wrapOneDecimal } from './copy'
 import { parseFilmTwin } from '@/lib/story-year/filmTwin'
 import { WRAP_LOCALES, resolveWrapLocale, wrapLocaleFromQuery } from './locale'
-import { INK_PALETTE, paletteFromHue } from './palette'
-import { WRAP_CARD_IDS, wrapPlan } from './plan'
+import { SCENES } from './orbs'
+import { WRAP_CARD_IDS, clubOf, clubRoad, crownFilms, weekOf, wrapPlan } from './plan'
+import { SHARE_DESIGNS, shareDesigns } from './share'
+import { wrapTitles } from './titles'
 
 const fixture = (id: string) => STORY_FIXTURES.find((item) => item.id === id)!
 
@@ -68,13 +70,23 @@ describe('wrap copy', () => {
     }
   })
 
-  it('keeps the Turkish lines calm and suffix-free around numbers', () => {
-    const tr = wrapCopy('tr')
-    expect(tr.percentile('87', '592')).toEqual(['592 kişiyle kıyasla senden az izleyen: ', '%87', ''])
-    expect(tr.onlyLine('27', '592')).toEqual(['Bu ', '27', ' filmi 592 kişiden kimse izlememiş.'])
-    expect(tr.fiveOne).toBe('Zaten tek filme 5 yıldız vermişsin.')
-    expect(tr.fiveTwo).toBe('İki filme 5 yıldız vermişsin zaten.')
-    expect(tr.lovedLine).toBe('Kanaat önderi.')
+  it('has every title in every language, and every mark is closed', () => {
+    const say = (value: unknown): string[] => {
+      if (typeof value === 'function') return [String((value as (...args: unknown[]) => string)('7', '7', '7'))]
+      return value && typeof value === 'object' ? Object.values(value).flatMap(say) : [String(value)]
+    }
+    const keys = Object.keys(wrapTitles('en'))
+    for (const locale of WRAP_LOCALES) {
+      expect(Object.keys(wrapTitles(locale))).toEqual(keys)
+      for (const text of say(wrapTitles(locale))) {
+        expect(text.trim(), locale).toBeTruthy()
+        for (const line of text.split('\n')) expect((line.match(/\*/g) ?? []).length % 2, `${locale}: ${line}`).toBe(0)
+      }
+    }
+  })
+
+  it('drops "The" from the English movie types', () => {
+    for (const persona of Object.values(wrapCopy('en').personas)) expect(persona.name).not.toMatch(/^The /)
   })
 })
 
@@ -152,37 +164,81 @@ describe('wrap plan', () => {
   })
 })
 
-describe('palette', () => {
-  it('turns a hue into a dark ground and a light accent', () => {
-    const palette = paletteFromHue(0.05)
-    const channel = (hex: string, index: number) => parseInt(hex.slice(1 + index * 2, 3 + index * 2), 16)
-    expect(channel(palette.bg, 0)).toBeGreaterThan(channel(palette.bg, 2))
-    expect(channel(palette.bg, 0)).toBeLessThan(90)
-    expect(channel(palette.acc, 0)).toBeGreaterThan(200)
-    expect(palette.num).toBe(palette.acc)
+describe('colours', () => {
+  it('leads a third of the cards with each colour', () => {
+    const leads = Object.values(SCENES).map((scene) => scene.lead)
+    for (const color of ['orange', 'green', 'blue']) {
+      const share = leads.filter((lead) => lead === color).length / leads.length
+      expect(share, color).toBeGreaterThan(0.28)
+      expect(share, color).toBeLessThan(0.39)
+    }
+  })
+})
+
+describe('movie club', () => {
+  it('starts at fifty films and tops out at two hundred', () => {
+    expect(clubOf(49)).toBeNull()
+    expect(clubOf(50)).toEqual({ size: 50, color: 'green', next: 100 })
+    expect(clubOf(166)).toEqual({ size: 100, color: 'blue', next: 200 })
+    expect(clubOf(200)).toEqual({ size: 200, color: 'orange', next: null })
+    expect(clubRoad(166)).toEqual([1, 50, 100, 150, 166])
+    expect(clubRoad(50)).toEqual([1, 50])
+  })
+})
+
+describe('the cards you can touch', () => {
+  const heavy = yearStoryFromPayload(fixture('heavy').payload)
+
+  it('puts every watch on its weekday', () => {
+    const week = weekOf(heavy)
+    if (!week) throw new Error('the heavy year has a clear weekday')
+    expect(week.days.reduce((sum, day) => sum + day.films.length, 0)).toBe(heavy.films.length)
+    expect(week.days[week.top].films.length).toBe(Math.max(...week.days.map((day) => day.films.length)))
+  })
+
+  it('needs three good films to ask for a crown', () => {
+    for (const item of STORY_FIXTURES) {
+      const story = yearStoryFromPayload(item.payload)
+      const plan = wrapPlan(story).map((card) => card.id)
+      if (plan.includes('31-tac')) {
+        expect(crownFilms(story).length).toBeGreaterThanOrEqual(3)
+        expect(plan.at(-2)).toBe('31-tac')
+      }
+    }
   })
 })
 
 describe('share card', () => {
+  const story = yearStoryFromPayload(fixture('compare').payload)
+
   it('stays English whatever the wrap language', () => {
-    const story = yearStoryFromPayload(fixture('compare').payload)
     render(<YearShareCard story={story} />)
     expect(screen.getByText('@yeliz')).toBeInTheDocument()
     expect(screen.getByText('2026')).toBeInTheDocument()
     expect(screen.getByText('films')).toBeInTheDocument()
-    expect(screen.getByText('hours')).toBeInTheDocument()
-    expect(screen.getByText('only you')).toBeInTheDocument()
     expect(screen.getByText('five stars')).toBeInTheDocument()
-    expect(screen.getByText(/favourite actor/)).toBeInTheDocument()
-    expect(screen.getByText(/favourite director/)).toBeInTheDocument()
     expect(screen.getByText('movieswrapped.com')).toBeInTheDocument()
   })
 
-  it('drops the compare columns when the block is missing', () => {
-    const story = yearStoryFromPayload(fixture('with-credits').payload)
-    render(<YearShareCard story={story} />)
-    expect(screen.queryByText('only you')).not.toBeInTheDocument()
-    expect(screen.getByText('films')).toBeInTheDocument()
+  it('shows the crowned film', () => {
+    const film = crownFilms(story)[1]
+    render(<YearShareCard story={story} crown={film.slug} />)
+    expect(screen.getByText('Film of the year')).toBeInTheDocument()
+    expect(screen.getByText(film.displayTitle)).toBeInTheDocument()
+  })
+
+  it('offers only the designs a year has films for, and each one renders', () => {
+    for (const item of STORY_FIXTURES) {
+      const year = yearStoryFromPayload(item.payload)
+      const designs = shareDesigns(year)
+      expect(designs[0]).toBe('crown')
+      for (const design of designs) {
+        expect(SHARE_DESIGNS).toContain(design)
+        const { container, unmount } = render(<YearShareCard story={year} design={design} color="paper" />)
+        expect(container.textContent).not.toMatch(/NaN|undefined|null/)
+        unmount()
+      }
+    }
   })
 })
 
@@ -215,12 +271,5 @@ describe('film twin card', () => {
     expect(parseFilmTwin(payload)).toBeNull()
     const plan = wrapPlan(yearStoryFromPayload(payload)).map((card) => card.id)
     expect(plan).not.toContain('17-ikiz')
-  })
-})
-
-describe('wrap palette', () => {
-  it('never builds a yellow or lime card', () => {
-    for (const degrees of [32, 45, 60, 90, 105]) expect(paletteFromHue(degrees / 360)).toEqual(INK_PALETTE)
-    for (const degrees of [10, 140, 220, 330]) expect(paletteFromHue(degrees / 360)).not.toEqual(INK_PALETTE)
   })
 })

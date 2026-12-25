@@ -56,6 +56,8 @@ export function useStoryPlayer({ count, start = 0, timing }: { count: number, st
   }, [go, index])
 
   function onPointerDown(event: ReactPointerEvent) {
+    // Something to drag or scroll: the finger belongs to it, not to the story.
+    if ((event.target as HTMLElement).closest('[data-free]')) return
     holdRef.current = { x: event.clientX, y: event.clientY, at: performance.now(), held: false }
     window.setTimeout(() => {
       const hold = holdRef.current

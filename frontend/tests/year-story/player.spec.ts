@@ -59,9 +59,10 @@ for (const viewport of [
       const beat = await player.getAttribute('data-beat')
       if (!beat || seen.includes(beat)) break
       seen.push(beat)
-      await page.waitForTimeout(650)
+      // Let the entrance finish: a card still flying in is not an overflow.
+      await page.waitForTimeout(1700)
       if (beat === 'share') {
-        await expect(page.locator('.year-share-ui button')).toHaveCount(3)
+        await expect(page.locator('.year-share-ui button')).toHaveCount(15)
         await expect(page.locator('.year-player [data-share-card="true"]').first()).toBeVisible()
         await expect(page.locator('.year-player-stage')).toContainText('movieswrapped.com')
         await shot(page, `${viewport.name}/share`)
@@ -70,7 +71,7 @@ for (const viewport of [
       const audit = await page.evaluate((current) => {
         const card = document.querySelector(`.wr-card[data-card="${current}"]`)
         if (!(card instanceof HTMLElement)) return { ok: false, reason: 'missing card' }
-        const column = card.querySelector('.wr-p, .wr-ends, .wr-share') as HTMLElement | null
+        const column = card.querySelector('.wr-p, .wr-share') as HTMLElement | null
         if (!column || column.scrollHeight > column.clientHeight + 1) return { ok: false, reason: 'column overflow' }
         if (column.scrollWidth > column.clientWidth + 1) return { ok: false, reason: 'column sideways overflow' }
         // Layout boxes, not animated ones: an entrance slide must not look like an overlap.
@@ -119,14 +120,14 @@ test('hold pauses the parade and the story carries on after', async ({ page }) =
   await page.waitForTimeout(900)
   await page.getByRole('button', { name: 'Duraklat' }).click()
   await expect(player).toHaveAttribute('data-paused', 'true')
-  const frozen = await page.locator('.wr-parade-num').textContent()
+  const frozen = await page.locator('.wr-hl .huge').textContent()
   await page.waitForTimeout(900)
-  expect(await page.locator('.wr-parade-num').textContent()).toBe(frozen)
+  expect(await page.locator('.wr-hl .huge').textContent()).toBe(frozen)
   await page.getByRole('button', { name: 'Oynat' }).click()
   await page.waitForTimeout(900)
-  expect(Number(await page.locator('.wr-parade-num').textContent())).toBeGreaterThan(Number(frozen))
+  expect(Number(await page.locator('.wr-hl .huge').textContent())).toBeGreaterThan(Number(frozen))
   await page.keyboard.press('ArrowRight')
-  await expect(player).toHaveAttribute('data-beat', '23-saat')
+  await expect(player).toHaveAttribute('data-beat', '29-kulup')
 })
 
 test('the guess waits for a pick before moving on', async ({ page }) => {
@@ -141,6 +142,47 @@ test('the guess waits for a pick before moving on', async ({ page }) => {
   await expect(player).toHaveAttribute('data-beat', '05-ritim', { timeout: 8000 })
 })
 
+test('the club card turns over and the story waits for it', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 693 })
+  await page.goto('/dev/story-fixtures?fixture=compare&lang=en&beat=29-kulup')
+  const card = page.locator('.wr-club')
+  await page.waitForTimeout(1500)
+  await card.click()
+  await expect(card).toHaveAttribute('data-turned', 'true')
+  await page.waitForTimeout(9500)
+  await expect(page.locator('[data-player="true"]')).toHaveAttribute('data-beat', '29-kulup')
+  await page.keyboard.press('ArrowRight')
+  await expect(page.locator('[data-player="true"]')).toHaveAttribute('data-beat', '23-saat')
+})
+
+test('the strip stops at the last film and can be scrolled back', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 693 })
+  await page.goto('/dev/story-fixtures?fixture=compare&lang=en&beat=03-ilk-son')
+  const strip = page.locator('.wr-reel')
+  await expect(strip).toHaveAttribute('data-free', 'true', { timeout: 12_000 })
+  await expect(page.locator('.wr-now')).toContainText('film 88 of 88')
+  await strip.evaluate((node) => { node.scrollLeft = 0 })
+  await expect(page.locator('.wr-now')).toContainText('film 1 of 88')
+  await expect(page.locator('[data-player="true"]')).toHaveAttribute('data-beat', '03-ilk-son')
+})
+
+test('the crowned film goes on the share card, in every design', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 693 })
+  await page.goto('/dev/story-fixtures?fixture=compare&lang=en&beat=31-tac')
+  await page.waitForTimeout(1200)
+  const pick = page.locator('.wr-finals button').nth(2)
+  const title = ((await pick.getAttribute('aria-label')) || '').replace('Crown ', '')
+  await pick.click()
+  await expect(page.locator('[data-player="true"]')).toHaveAttribute('data-beat', 'share', { timeout: 8000 })
+  const share = page.locator('.year-player-stage [data-share-card="true"]')
+  await expect(share).toContainText(title)
+  for (const design of ['Lists', 'Mosaic', 'Club', 'Type']) {
+    await page.getByRole('button', { name: design, exact: true }).click()
+    await expect(share).toHaveAttribute('data-design', design.toLowerCase())
+    await expect(share).toContainText('movieswrapped.com')
+  }
+})
+
 test('the wrap speaks the device language and the share card stays English', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 693 })
   await page.goto('/dev/story-fixtures?fixture=compare&lang=fr&beat=01-intro')
@@ -148,9 +190,9 @@ test('the wrap speaks the device language and the share card stays English', asy
   await expect(page.locator('.year-player-stage .wr-card')).toContainText('Tout ce que tu as vu')
   await page.goto('/dev/story-fixtures?fixture=compare&lang=fr&beat=share')
   const share = page.locator('.year-player-stage [data-share-card="true"]')
-  await expect(share).toContainText('favourite actor')
+  await expect(share).toContainText('films')
   await expect(share).toContainText('five stars')
-  await expect(share).not.toContainText('acteur')
+  await expect(share).not.toContainText('étoiles')
   await expect(page.getByRole('button', { name: 'Partager l’image' })).toBeVisible()
 })
 

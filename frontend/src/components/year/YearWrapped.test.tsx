@@ -58,7 +58,8 @@ describe('YearWrapped', () => {
     expect(story).toHaveAttribute('data-status', 'tiny');
     expect(story).toHaveAttribute('data-player', 'true');
     expect(story).toHaveTextContent('@semihmutsuz');
-    expect(story).toHaveTextContent('3');
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+    await waitFor(() => expect(story).toHaveTextContent('You watched'));
     expect(fetchYearWrapped.mock.calls[0][0]).toBe('semihmutsuz');
     expect(fetchYearWrapped.mock.calls[0][1].aborted).toBe(false);
     expect(analyticsMocks.trackEvent).toHaveBeenCalledWith('year_viewed', {

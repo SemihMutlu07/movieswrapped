@@ -9,9 +9,10 @@ import type { StoryFilm } from '@/lib/story-lab/types'
 import { stars } from '@/lib/story-lab/turkish'
 import { FILM_TWIN_CARD_ID, filmTwinOptOutHref } from '@/lib/story-year/filmTwin'
 import type { WrappedStory } from '@/lib/story-year/fromYearPayload'
-import { eraOf, genreCounts, guessLabelOf, uniqueFilms, yearGuess, yearMomentStats } from '@/lib/wrap/cards'
+import { eraOf, genreCounts, guessLabelOf, uniqueFilms, yearGuess } from '@/lib/wrap/cards'
 import { wrapDate, wrapInt, wrapNumber, wrapOneDecimal, type WrapCopy } from '@/lib/wrap/copy'
 import type { WrapLocale } from '@/lib/wrap/locale'
+import { wrapTitles } from '@/lib/wrap/titles'
 import { usePersonPhoto } from '@/lib/wrap/people'
 import {
   bestRating,
@@ -21,38 +22,23 @@ import {
   personFilms,
   type WrapCardId,
 } from '@/lib/wrap/plan'
-import { personaFor, type PersonaId } from '@/lib/wrap-moments/moments'
+import { nameLang } from '@/lib/wrap-moments/moments'
 
-import { Fit, Line, Poster, Shell, delay, usePalette } from './WrapShell'
+import { countUp, posterOf, type CardProps } from './cardKit'
+import { ClubCard, CrownCard, EndsCard, PersonaCard, StreakCard, WeekCard } from './TouchCards'
+import { Fit, Line, Poster, Shell, Title, UserTag, delay } from './WrapShell'
 import { YearShareCard } from './YearShareCard'
 
-export type CardProps = {
-  story: WrappedStory
-  copy: WrapCopy
-  locale: WrapLocale
-  /** Milliseconds into this card. Stops while paused, so nothing moves under a held finger. */
-  elapsed: number
-  motion: boolean
-}
-
 const STILL_ELAPSED = 1_000_000
-
-function countUp(target: number, elapsed: number, delayMs = 350, durMs = 1500): number {
-  const t = Math.min(1, Math.max(0, (elapsed - delayMs) / durMs))
-  return Math.round(target * (1 - Math.pow(1 - t, 4)))
-}
-
-function clamp01(value: number): number {
-  return Math.min(1, Math.max(0, value))
-}
 
 function rnd(index: number, salt: number): number {
   const x = Math.sin(index * 12.9898 + salt * 78.233) * 43758.5453
   return x - Math.floor(x)
 }
 
-function posterOf(film: StoryFilm | null | undefined): string | null {
-  return film ? filmImageSrc(film) : null
+/** A name's capitals follow its own language: CELINE SCIAMMA on a Turkish card too. */
+function capitals(name: string): string {
+  return name.toLocaleUpperCase(nameLang(name))
 }
 
 function distinctDays(story: WrappedStory): number {
@@ -96,8 +82,8 @@ function CoverCard({ story, copy, motion }: CardProps) {
             ))}
           </div>
         )}
-        <p className="wr-k wr-up" style={delay(0.15)}>@{story.username}</p>
-        <Fit base={42} className="wr-huge wr-up" style={delay(0.3)} watch={story.year}>{story.year}</Fit>
+        <div className="wr-slam" style={delay(0.35)}><UserTag username={story.username} max={12.6} room={78} /></div>
+        <p className="wr-year wr-left" style={delay(0.75)}>{story.year}</p>
         <p className="wr-line wr-up" style={{ ...delay(0.85), marginTop: '2.4cqw' }}>{copy.cover}</p>
       </div>
     </Shell>
@@ -109,14 +95,12 @@ function CoverCard({ story, copy, motion }: CardProps) {
 function PercentileCard({ story, copy, locale, elapsed, motion }: CardProps) {
   const compare = story.compare
   if (!compare) return null
-  const logs = story.stats.logs
-  const shown = countUp(logs, elapsed)
+  const shown = countUp(compare.percentile, elapsed)
   const dots = Array.from({ length: 100 }, (_, index) => index)
   return (
     <Shell id="22-yuzde" motion={motion}>
       <div className="wr-p">
-        <p className="wr-k wr-up">{copy.watches}</p>
-        <Fit base={50} className="wr-huge wr-up" style={delay(0.06)} watch={shown}>{wrapInt(locale, shown)}</Fit>
+        <Title text={wrapTitles(locale).percentile(wrapInt(locale, shown))} big={30} />
         <div className="wr-dots" aria-hidden="true">
           {dots.map((dot) => (
             <i
@@ -126,7 +110,7 @@ function PercentileCard({ story, copy, locale, elapsed, motion }: CardProps) {
             />
           ))}
         </div>
-        <Line parts={copy.percentile(String(compare.percentile), wrapInt(locale, compare.people))} className="wr-line wr-up" style={{ ...delay(1.9), marginTop: 'auto' }} />
+        <Line parts={`${wrapInt(locale, story.stats.logs)} ${copy.watches} · ${copy.people(wrapInt(locale, compare.people))}`} className="wr-line wr-up" style={{ ...delay(1.9), marginTop: 'auto' }} />
       </div>
     </Shell>
   )
@@ -136,7 +120,7 @@ function PercentileCard({ story, copy, locale, elapsed, motion }: CardProps) {
 
 export const PARADE_MS = 7250
 
-function ParadeCard({ story, copy, locale, elapsed, motion }: CardProps) {
+function ParadeCard({ story, locale, elapsed, motion }: CardProps) {
   const films = uniqueFilms(story)
   const total = films.length
   const seconds = elapsed / 1000
@@ -153,8 +137,7 @@ function ParadeCard({ story, copy, locale, elapsed, motion }: CardProps) {
   return (
     <Shell id="02-toplam" motion={motion}>
       <div className="wr-p" style={{ paddingBottom: 0 }}>
-        <p className="wr-k wr-up">{copy.oneByOne}</p>
-        <Fit base={46} className="wr-huge wr-parade-num" watch={shown}>{wrapInt(locale, shown)}</Fit>
+        <Title text={wrapTitles(locale).count(wrapInt(locale, shown))} />
       </div>
       <div className="wr-pile" aria-hidden="true">
         {pile.map(({ film, index }) => (
@@ -171,7 +154,7 @@ function ParadeCard({ story, copy, locale, elapsed, motion }: CardProps) {
           />
         ))}
       </div>
-      <Line parts={copy.days(wrapInt(locale, days))} className="wr-line wr-parade-line" style={{ opacity: done ? 1 : 0 }} />
+      <Line parts={wrapTitles(locale).countLine(wrapInt(locale, days))} className="wr-line wr-parade-line" style={{ opacity: done ? 1 : 0 }} />
     </Shell>
   )
 }
@@ -185,8 +168,7 @@ function CountCard({ story, copy, locale, elapsed, motion }: CardProps) {
   return (
     <Shell id="02-toplam" motion={motion}>
       <div className="wr-p">
-        <p className="wr-k wr-up">{copy.filmsWord}</p>
-        <Fit base={46} className="wr-huge wr-up" style={delay(0.06)} watch={shown}>{wrapInt(locale, shown)}</Fit>
+        <Title text={wrapTitles(locale).count(wrapInt(locale, shown))} />
         {posters.length > 0 ? (
           <div
             className="wr-grid wr-up"
@@ -204,7 +186,7 @@ function CountCard({ story, copy, locale, elapsed, motion }: CardProps) {
             ))}
           </div>
         ) : null}
-        <Line parts={copy.days(wrapInt(locale, days))} className="wr-line wr-up" style={delay(0.9)} />
+        <Line parts={days > 1 ? wrapTitles(locale).countLine(wrapInt(locale, days)) : copy.filmsWord} className="wr-line wr-up" style={delay(0.9)} />
       </div>
     </Shell>
   )
@@ -229,14 +211,13 @@ function HoursCard({ story, copy, locale, elapsed, motion }: CardProps) {
   }
   const shown = countUp(hours, elapsed)
   return (
-    <Shell id="23-saat" motion={motion} palette={usePalette([])}>
+    <Shell id="23-saat" motion={motion}>
       <div className="wr-p">
-        <p className="wr-k wr-up">{copy.hours}</p>
-        <Fit base={52} className="wr-huge wr-up" style={delay(0.06)} watch={shown}>{wrapInt(locale, shown)}</Fit>
+        <Title text={wrapTitles(locale).hours(wrapInt(locale, shown))} />
         <div className="wr-days wr-up" style={delay(0.7)}>{cells}</div>
         {short
           ? <Line parts={copy.hoursShort} className="wr-line wr-up" style={{ ...delay(1.2), marginTop: '3.4cqw' }} />
-          : <Line parts={copy.hoursLine(wrapOneDecimal(locale, days))} className="wr-line wr-up" style={{ ...delay(1.2), marginTop: '3.4cqw' }} />}
+          : <Line parts={copy.hoursLine(wrapNumber(locale, Math.round(days * 10) / 10))} className="wr-line wr-up" style={{ ...delay(1.2), marginTop: '3.4cqw' }} />}
       </div>
     </Shell>
   )
@@ -248,15 +229,13 @@ function OnlyCard({ story, copy, locale, motion }: CardProps) {
   const compare = story.compare
   const count = compare?.only.length ?? 0
   const films = compare ? filmsBySlugs(story, compare.only, 21) : []
-  const palette = usePalette(films.map(posterOf))
   if (!compare) return null
   const few = count <= 3
   const cols = few ? Math.max(1, films.length) : 7
   return (
-    <Shell id="24-tek" palette={palette} motion={motion}>
+    <Shell id="24-tek" motion={motion}>
       <div className="wr-p">
-        <p className="wr-k wr-up">{copy.onlyKicker}</p>
-        <Fit base={44} className="wr-huge wr-up" style={delay(0.06)} watch={count}>{wrapInt(locale, count)}</Fit>
+        <Title text={wrapTitles(locale).only(wrapInt(locale, count), count)} />
         <div
           className={`wr-grid wr-up${few ? '' : ' wr-g7'}`}
           style={{ ...delay(0.45), marginTop: 'auto', gridTemplateColumns: few ? `repeat(${cols}, minmax(0, 1fr))` : undefined }}
@@ -276,23 +255,15 @@ function OnlyCard({ story, copy, locale, motion }: CardProps) {
 function FiveCard({ story, copy, locale, elapsed, motion }: CardProps) {
   const films = fiveStarFilms(story, 12)
   const count = story.stats.fiveStarCount
-  const palette = usePalette(films.map(posterOf))
   const tiny = count <= 2
-  const line = count === 1
-    ? copy.fiveOne
-    : count === 2
-      ? copy.fiveTwo
-      : count > 12
-        ? copy.fiveMany(wrapInt(locale, count))
-        : count <= 3
-          ? copy.fiveFew
-          : copy.fiveAll
+  const every = Math.round(story.stats.uniqueFilms / Math.max(1, count))
+  const line = count <= 3 || every < 2 ? copy.fiveFew : wrapTitles(locale).oneIn(every)
   const shown = countUp(count, elapsed, 300, 900)
   return (
-    <Shell id="04-tam-puan" palette={palette} motion={motion}>
+    <Shell id="04-tam-puan" motion={motion}>
       <div className="wr-p">
-        <p className="wr-k wr-up">{copy.fiveKicker}</p>
-        <Fit base={24} className="wr-huge wr-up" style={{ ...delay(0.06), marginTop: '1.2cqw' }} watch={shown}>{wrapInt(locale, shown)}</Fit>
+        <Title text={wrapTitles(locale).five(wrapInt(locale, shown), count)} />
+        <p className="wr-five" aria-hidden="true">{[0, 1, 2, 3, 4].map((star) => <b key={star} className="wr-pop" style={delay(0.35 + star * 0.09)}>★</b>)}</p>
         {tiny ? (
           <div className="wr-grid wr-up" style={{ ...delay(0.45), gridTemplateColumns: `repeat(${Math.max(1, films.length)}, minmax(0, 1fr))`, width: '68%', margin: 'auto auto 3.4cqw' }}>
             {films.map((film) => <Poster key={film.slug} src={filmImageSrc(film)} title={film.displayTitle} />)}
@@ -313,7 +284,6 @@ function FiveCard({ story, copy, locale, elapsed, motion }: CardProps) {
 function PersonCard({ id, role, story, copy, locale, motion }: CardProps & { id: '08-oyuncu' | '26-yonetmen', role: 'actor' | 'director' }) {
   const person = role === 'actor' ? story.actor : story.directors[0] ?? null
   const films = person ? personFilms(person.films, 8) : []
-  const palette = usePalette(films.map(posterOf))
   const photo = usePersonPhoto(person?.name, role)
   if (!person) return null
   const count = person.films.length
@@ -328,11 +298,12 @@ function PersonCard({ id, role, story, copy, locale, motion }: CardProps & { id:
       : best <= 0
         ? copy.personNone(wrapInt(locale, count))
         : copy.personBest(wrapInt(locale, count), wrapNumber(locale, best))
-  const portraitWidth = tiny ? 34 : sparse ? 56 : 36
+  const portraitWidth = sparse ? 38 : 30
   return (
-    <Shell id={id} palette={palette} motion={motion}>
+    <Shell id={id} motion={motion}>
       <div className="wr-p">
-        <div className="wr-who wr-up">
+        <Title text={role === 'actor' ? wrapTitles(locale).actor(capitals(person.name), count) : wrapTitles(locale).director(capitals(person.name), count)} />
+        <div className="wr-who wr-up" style={delay(0.2)}>
           {photo ? (
             <div className="portrait" style={{ ['--pw' as string]: `${portraitWidth}cqw` }}>
               {/* the TMDB 2:3 photo whole: no crop, no text on it */}
@@ -340,16 +311,12 @@ function PersonCard({ id, role, story, copy, locale, motion }: CardProps & { id:
               <img src={photo} alt={person.name} />
             </div>
           ) : null}
-          <div className="who-text">
-            <p className="wr-k">{role === 'actor' ? copy.actorKicker : copy.directorKicker}</p>
-            <h2 className="wr-name" style={{ ...(sparse ? { ['--fs' as string]: '7.6cqw' } : undefined), ...(photo ? undefined : { ['--fs' as string]: '10cqw' }) }}>
-              {person.name}
-            </h2>
-          </div>
+          <p className="wr-line who-text">{line}</p>
         </div>
         <div
           className="wr-pg wr-up"
-          style={{ ...delay(0.42), marginTop: tiny ? 'auto' : 'auto', marginBottom: tiny ? '3.4cqw' : 0, gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
+          data-cols={cols}
+          style={{ ...delay(0.42), marginTop: 'auto', gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
         >
           {films.map((film, index) => (
             <div key={film.slug} className="fi wr-up" style={delay(0.42 + index * 0.07)}>
@@ -358,7 +325,6 @@ function PersonCard({ id, role, story, copy, locale, motion }: CardProps & { id:
             </div>
           ))}
         </div>
-        <p className="wr-line wr-up" style={{ ...delay(1.1), marginTop: tiny ? 0 : 'auto', paddingTop: tiny ? 0 : '3cqw' }}>{line}</p>
       </div>
     </Shell>
   )
@@ -370,12 +336,11 @@ function CrowdCard({ id, kind, story, copy, locale, motion }: CardProps & { id: 
   const entry = story.compare ? story.compare[kind] : null
   const film = entry ? filmBySlug(story, entry.slug) : null
   const poster = posterOf(film)
-  const palette = usePalette([poster])
   if (!entry) return null
   return (
-    <Shell id={id} palette={palette} motion={motion}>
+    <Shell id={id} motion={motion}>
       <div className="wr-p wr-p-center">
-        <h2 className="wr-title wr-up" style={{ ['--fs' as string]: '6.4cqw' }}>{film?.displayTitle ?? entry.slug}</h2>
+        <Title text={kind === 'loved' ? wrapTitles(locale).loved : wrapTitles(locale).missed} base={9.8} />
         {poster ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img className="wr-hero wr-up" style={delay(0.18)} src={poster} alt={film?.displayTitle ?? ''} />
@@ -390,7 +355,7 @@ function CrowdCard({ id, kind, story, copy, locale, motion }: CardProps & { id: 
             <p className="wr-k">{copy.people(wrapInt(locale, entry.raters))}</p>
           </div>
         </div>
-        <Line parts={kind === 'loved' ? copy.lovedLine : copy.missedLine} className="wr-line wr-up" style={{ ...delay(1.2), marginTop: 'auto', paddingBottom: '4cqw' }} />
+        <p className="wr-line wr-up wr-film" style={{ ...delay(1.2), marginTop: 'auto' }}>{film?.displayTitle ?? entry.slug}</p>
       </div>
     </Shell>
   )
@@ -398,7 +363,7 @@ function CrowdCard({ id, kind, story, copy, locale, motion }: CardProps & { id: 
 
 /* ---------- the middle year ---------- */
 
-function MiddleCard({ story, copy, elapsed, motion }: CardProps) {
+function MiddleCard({ story, copy, locale, elapsed, motion }: CardProps) {
   const era = eraOf(story)
   if (!era) return null
   const max = Math.max(1, ...era.decades.map((item) => item.count))
@@ -407,8 +372,7 @@ function MiddleCard({ story, copy, elapsed, motion }: CardProps) {
   return (
     <Shell id="20-donem" motion={motion}>
       <div className="wr-p">
-        <p className="wr-k wr-up">{copy.middleKicker}</p>
-        <Fit base={46} className="wr-huge wr-up" style={delay(0.06)} watch={year}>{String(year)}</Fit>
+        <Title text={wrapTitles(locale).middle(String(year))} />
         <div className="wr-bars wr-up" style={delay(0.5)} aria-hidden="true">
           {era.decades.map((item, index) => (
             <div key={item.decade} className={`b${item.decade === peak ? ' me' : ''}`}>
@@ -426,11 +390,10 @@ function MiddleCard({ story, copy, elapsed, motion }: CardProps) {
 
 /* ---------- films in common ---------- */
 
-function SharedCard({ story, copy, locale, motion }: CardProps) {
+function SharedCard({ story, locale, motion }: CardProps) {
   const shared = story.compare?.shared ?? null
   const count = shared?.count ?? 0
   const films = shared ? filmsBySlugs(story, shared.slugs, 24) : []
-  const palette = usePalette(films.map(posterOf))
   if (!shared) return null
   const few = films.length <= 2
   const rotate = (offset: number) => (films.length === 0 ? [] : [...films.slice(offset), ...films.slice(0, offset)])
@@ -447,11 +410,9 @@ function SharedCard({ story, copy, locale, motion }: CardProps) {
   }
   const second = Math.min(11, Math.max(0, films.length - 1))
   return (
-    <Shell id="25-ortak" palette={palette} motion={motion}>
+    <Shell id="25-ortak" motion={motion}>
       <div className="wr-p">
-        <p className="wr-k wr-up">{copy.sharedKicker}</p>
-        <Fit base={44} className="wr-huge wr-up" style={delay(0.06)} watch={count}>{wrapInt(locale, count)}</Fit>
-        <Line parts={copy.sharedLine(wrapInt(locale, count))} className="wr-line wr-up" style={delay(0.8)} />
+        <Title text={wrapTitles(locale).shared(wrapInt(locale, count), count)} />
         {few ? (
           <div className="wr-grid wr-up" style={{ ...delay(0.9), marginTop: 'auto', marginBottom: '3.4cqw', gridTemplateColumns: `repeat(${Math.max(1, films.length)}, minmax(0, 1fr))`, width: '68%', alignSelf: 'center' }}>
             {films.map((film) => <Poster key={film.slug} src={filmImageSrc(film)} title={film.displayTitle} />)}
@@ -467,94 +428,17 @@ function SharedCard({ story, copy, locale, motion }: CardProps) {
   )
 }
 
-/* ---------- first and latest (live layout + our running strip) ---------- */
-
-export const ENDS_STRIP_MS = 6100
-
-function EndsCard({ story, copy, locale, elapsed, motion }: CardProps) {
-  const films = story.films
-  const first = story.firstWatch
-  const last = story.lastWatch
-  if (!first || !last || films.length === 0) return null
-  const total = films.length
-  const travel = Math.max(0, total * 14 + (total - 1) * 1 + 1.2 - 100)
-  const p = clamp01((elapsed - 550) / 5400)
-  const eased = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2
-  const at = Math.min(total - 1, Math.max(0, Math.round(eased * (total - 1))))
-  const reveal = clamp01((elapsed - 5000) / 800)
-  const second = total >= 2
-  return (
-    <Shell id="03-ilk-son" ground="paper" motion={motion}>
-      <div className="wr-ends">
-        <p className="k wr-up">{copy.endsKicker}</p>
-        <h1 className="wr-up" style={delay(0.1)}>
-          {copy.endsTitle}
-          <em>{copy.endsTitleEm}</em>
-        </h1>
-        <div className="two">
-          <div className="wr-up" style={delay(0.3)}>
-            <Poster src={posterOf(first)} title={first.displayTitle} />
-            <p>{wrapDate(locale, first.date, 'upper')}</p>
-            <b>{first.displayTitle}</b>
-          </div>
-          {second ? (
-            <div style={{ opacity: reveal, transform: `translateY(${(1 - reveal) * 6}cqw)` }}>
-              <Poster src={posterOf(last)} title={last.displayTitle} />
-              <p>{wrapDate(locale, last.date, 'upper')}</p>
-              <b>{last.displayTitle}</b>
-            </div>
-          ) : null}
-        </div>
-        <div className="stripwrap">
-          <div className="strip" style={{ transform: `translateX(${(-eased * travel).toFixed(2)}cqw)` }}>
-            {films.map((film, index) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img key={`${film.slug}-${index}`} src={filmImageSrc(film) ?? ''} alt="" />
-            ))}
-          </div>
-        </div>
-        <p className="date">{wrapDate(locale, films[at].date, 'upper')}</p>
-        {total > 2 ? <p className="between">{copy.between(wrapInt(locale, total - 2))}</p> : null}
-      </div>
-    </Shell>
-  )
-}
-
-/* ---------- streak ---------- */
-
-function StreakCard({ story, copy, locale, elapsed, motion }: CardProps) {
-  const streak = story.streak
-  if (!streak) return null
-  const films = streak.films.filter(filmHasPoster).slice(0, 4)
-  const shown = countUp(streak.days, elapsed, 300, 1000)
-  const range = `${wrapDate(locale, streak.start)} – ${wrapDate(locale, streak.end)}`
-  return (
-    <Shell id="13-seri" motion={motion}>
-      <div className="wr-p">
-        <p className="wr-k wr-up">{copy.streakDays}</p>
-        <Fit base={46} className="wr-huge wr-up" style={delay(0.06)} watch={shown}>{wrapInt(locale, shown)}</Fit>
-        <Line parts={range} className="wr-line wr-up" style={delay(0.6)} />
-        <div className={`wr-strip wr-up${films.length === 1 ? ' solo' : ''}`} style={delay(0.9)}>
-          {films.map((film) => <Poster key={`${film.slug}-${film.date}`} src={filmImageSrc(film)} title={film.displayTitle} />)}
-        </div>
-      </div>
-    </Shell>
-  )
-}
-
 /* ---------- months ---------- */
 
-function MonthsCard({ story, copy, motion }: CardProps) {
+function MonthsCard({ story, copy, locale, motion }: CardProps) {
   const months = story.months
   const peak = months.reduce((best, month) => (month.count > best.count ? month : best), months[0])
   const quiet = months.find((month) => month.count === story.quietMonth.count) ?? months[0]
   const max = Math.max(1, ...months.map((month) => month.count))
-  const palette = usePalette([])
   return (
-    <Shell id="05-ritim" palette={palette} motion={motion}>
+    <Shell id="05-ritim" motion={motion}>
       <div className="wr-p">
-        <p className="wr-k wr-up">{copy.rhythmKicker}</p>
-        <Fit base={30} className="wr-huge wr-up" style={{ ...delay(0.06), marginTop: '1.6cqw' }} watch={peak.month}>{copy.month(peak.month)}</Fit>
+        <Title text={wrapTitles(locale).months(copy.month(peak.month))} big={22} />
         <div className="wr-months wr-up" style={delay(0.5)} aria-hidden="true">
           {months.map((month, index) => (
             <div key={month.month} className={`m${month.month === peak.month ? ' peak' : ''}`}>
@@ -572,22 +456,18 @@ function MonthsCard({ story, copy, motion }: CardProps) {
 
 /* ---------- longest film ---------- */
 
-function LongestCard({ story, copy, locale, elapsed, motion }: CardProps) {
+function LongestCard({ story, locale, elapsed, motion }: CardProps) {
   const film = story.longest
   if (!film || !filmHasPoster(film)) return null
   const shown = countUp(film.runtime ?? 0, elapsed, 300, 900)
   return (
     <Shell id="14-en-uzun" motion={motion}>
       <div className="wr-p">
-        <p className="wr-k wr-up">{copy.longest}</p>
-        <Fit base={44} className="wr-huge wr-up" style={delay(0.06)} watch={shown}>{wrapInt(locale, shown)}</Fit>
-        <Line parts={copy.minutes} className="wr-line wr-up" style={delay(0.4)} />
-        <div className="wr-qrow wr-up" style={{ ...delay(0.8), marginTop: 'auto', marginBottom: '4cqw' }}>
+        <Title text={wrapTitles(locale).longest(wrapInt(locale, shown))} />
+        <div className="wr-long wr-swing" style={delay(0.5)}>
           <Poster src={filmImageSrc(film)} title={film.displayTitle} />
-          <div>
-            <p className="tt">{film.displayTitle}</p>
-            <p className="meta">{wrapDate(locale, film.date)}{film.rating ? ` · ${stars(film.rating)}` : ''}</p>
-          </div>
+          <p className="tt">{film.displayTitle}</p>
+          <p className="meta">{wrapDate(locale, film.date)}{film.rating ? ` · ${stars(film.rating)}` : ''}</p>
         </div>
       </div>
     </Shell>
@@ -596,7 +476,7 @@ function LongestCard({ story, copy, locale, elapsed, motion }: CardProps) {
 
 /* ---------- hearts ---------- */
 
-function HeartsCard({ story, copy, locale, elapsed, motion }: CardProps) {
+function HeartsCard({ story, locale, elapsed, motion }: CardProps) {
   const hearts = story.hearts
   if (hearts == null) return null
   const films = story.hearted.filter(filmHasPoster).slice(0, 4)
@@ -604,9 +484,7 @@ function HeartsCard({ story, copy, locale, elapsed, motion }: CardProps) {
   return (
     <Shell id="15-kalpler" motion={motion}>
       <div className="wr-p">
-        <p className="wr-k wr-up">{copy.heartsKicker}</p>
-        <Fit base={46} className="wr-huge wr-up" style={delay(0.06)} watch={shown}>{wrapInt(locale, shown)}</Fit>
-        <Line parts={copy.heartsUnit} className="wr-line wr-up" style={delay(0.4)} />
+        <Title text={wrapTitles(locale).hearts(wrapInt(locale, shown), hearts)} />
         <div className={`wr-strip wr-up${films.length === 1 ? ' solo' : ''}`} style={delay(0.9)}>
           {films.map((film) => <Poster key={`${film.slug}-${film.date}`} src={filmImageSrc(film)} title={film.displayTitle} />)}
         </div>
@@ -627,17 +505,15 @@ function GenreCard({ story, copy, locale, motion }: CardProps) {
       .sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0))
       .slice(0, 6)
     : []
-  const palette = usePalette(posters.map(posterOf))
   if (!top) return null
   const name = (genre: string) => (locale === 'tr' ? genreName('tr', genre) : genre)
   const max = Math.max(1, counts[0].count)
   const pct = Math.round((top.count / Math.max(1, films.length)) * 100)
   return (
-    <Shell id="19-tur" palette={palette} motion={motion}>
+    <Shell id="19-tur" motion={motion}>
       <div className="wr-p">
-        <p className="wr-k wr-up">{copy.genreKicker}</p>
-        <Fit base={32} className="wr-huge wr-up" style={delay(0.06)} watch={top.name}>{name(top.name)}</Fit>
-        <Line parts={copy.genreShare(top.count, pct)} className="wr-line wr-up" style={delay(0.4)} />
+        <Title text={wrapTitles(locale).genre(name(top.name))} big={24} />
+        <Line parts={copy.genreShare(top.count, pct)} className="wr-line wr-up" style={{ ...delay(0.4), marginTop: '5cqw' }} />
         {posters.length > 0 ? (
           <div className="wr-grid wr-g6 wr-up" style={{ ...delay(0.6), marginTop: 'auto', marginBottom: '3cqw' }}>
             {posters.map((film) => <Poster key={film.slug} src={filmImageSrc(film)} title={film.displayTitle} />)}
@@ -666,9 +542,8 @@ function ReviewsCard({ story, copy, locale, elapsed, motion }: CardProps) {
   return (
     <Shell id="06-incelemeler" motion={motion}>
       <div className="wr-p">
-        <p className="wr-k wr-up">{copy.reviewsKicker}</p>
-        <Fit base={44} className="wr-huge wr-up" style={delay(0.06)} watch={shown}>{wrapInt(locale, shown)}</Fit>
-        <p className="wr-line wr-up" style={{ ...delay(0.4), fontSize: '4.6cqw', fontWeight: 500, color: 'rgba(255,255,255,0.72)', marginTop: '1.6cqw' }}>
+        <Title text={wrapTitles(locale).reviews(wrapInt(locale, shown), reviews.count)} />
+        <p className="wr-line wr-up" style={{ ...delay(0.4), fontSize: '4.6cqw', fontWeight: 500, color: '#e3eaf0', marginTop: '4cqw' }}>
           {copy.reviewMeta(wrapInt(locale, reviews.words), wrapInt(locale, reviews.avgChars), reviews.turkishPct)}
         </p>
         <p className="wr-k wr-up" style={{ ...delay(0.8), marginTop: 'auto' }}>{copy.topWord}</p>
@@ -688,12 +563,11 @@ function ReviewsCard({ story, copy, locale, elapsed, motion }: CardProps) {
 
 function QuoteCard({ story, copy, locale, motion }: CardProps) {
   const hero = story.quotes.hero
-  const palette = usePalette([posterOf(hero?.film)])
   return (
-    <Shell id="07-cumlen" palette={palette} motion={motion}>
+    <Shell id="07-cumlen" motion={motion}>
       <div className="wr-p">
-        <p className="wr-k wr-up">{copy.yourLine}</p>
-        <blockquote className="wr-quote wr-up" style={{ ...delay(0.2), marginTop: '3cqw' }}>“{hero?.text ?? copy.noLine}”</blockquote>
+        <Title text={wrapTitles(locale).quote} />
+        <blockquote className="wr-quote wr-up" style={{ ...delay(0.5), marginTop: '8cqw' }}>“{hero?.text ?? copy.noLine}”</blockquote>
         {hero ? (
           <div className="wr-qrow wr-up" style={{ ...delay(0.8), marginTop: 'auto', marginBottom: '3cqw' }}>
             <Poster src={posterOf(hero.film)} title={hero.film.displayTitle} />
@@ -710,19 +584,23 @@ function QuoteCard({ story, copy, locale, motion }: CardProps) {
 
 /* ---------- spotlight ---------- */
 
-function SpotlightCard({ story, copy, locale, motion }: CardProps) {
+function SpotlightCard({ story, locale, motion }: CardProps) {
   const spot = story.spotlight
-  const films = spot ? spot.films.filter(filmHasPoster).slice(0, 4) : []
-  const palette = usePalette(films.map(posterOf))
+  const films = spot ? spot.films.filter(filmHasPoster) : []
   if (!spot) return null
   return (
-    <Shell id="09-zendaya" palette={palette} motion={motion}>
+    <Shell id="09-zendaya" motion={motion}>
       <div className="wr-p">
-        <p className="wr-k wr-up">{copy.spotlightKicker(spot.person)}</p>
-        <Fit base={46} className="wr-huge wr-up" style={delay(0.06)} watch={spot.films.length}>{wrapInt(locale, spot.films.length)}</Fit>
-        <div className={`wr-strip wr-up${films.length === 1 ? ' solo' : ''}`} style={{ ...delay(0.5), marginTop: '4cqw', marginBottom: '3cqw' }}>
-          {films.map((film) => <Poster key={`${film.slug}-${film.date}`} src={filmImageSrc(film)} title={film.displayTitle} />)}
-        </div>
+        <Title text={wrapTitles(locale).spotlight(capitals(spot.person), wrapInt(locale, spot.films.length))} />
+        {spot.quote ? (
+          <div className="wr-strip wr-up" style={{ ...delay(0.5), marginTop: '9cqw', marginBottom: '3cqw' }}>
+            {films.slice(0, 4).map((film) => <Poster key={`${film.slug}-${film.date}`} src={filmImageSrc(film)} title={film.displayTitle} />)}
+          </div>
+        ) : (
+          <div className="wr-grid wr-up" style={{ ...delay(0.5), margin: 'auto 0', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' }}>
+            {films.slice(0, 6).map((film) => <Poster key={`${film.slug}-${film.date}`} src={filmImageSrc(film)} title={film.displayTitle} />)}
+          </div>
+        )}
         {spot.quote ? (
           <blockquote className="wr-quote wr-up" style={{ ...delay(0.9), fontSize: '5.4cqw', marginTop: 'auto' }}>“{spot.quote}”</blockquote>
         ) : null}
@@ -733,9 +611,8 @@ function SpotlightCard({ story, copy, locale, motion }: CardProps) {
 
 /* ---------- film twin ---------- */
 
-function TwinCard({ story, copy, motion }: CardProps) {
+function TwinCard({ story, copy, locale, motion }: CardProps) {
   const twin = story.filmTwin
-  const palette = usePalette([twin?.coreFilm.poster, twin?.wildcardFilm.poster])
   if (!twin) return null
   const shared = (film: { poster: string, title: string, userRating: number | null, twinRating: number | null }, label: string) => (
     <div className="fi">
@@ -750,15 +627,14 @@ function TwinCard({ story, copy, motion }: CardProps) {
     </div>
   )
   return (
-    <Shell id={FILM_TWIN_CARD_ID} palette={palette} motion={motion}>
+    <Shell id={FILM_TWIN_CARD_ID} motion={motion}>
       <div className="wr-p">
         <div className="wr-twin-head wr-up">
-          <p className="wr-k">{copy.twinKicker}</p>
+          <Title text={wrapTitles(locale).twin(twin.twinUsername)} base={10} />
           <div className="wr-twin-who">
-            <Fit base={9} className="wr-name wr-twin-name" watch={twin.twinUsername}>@{twin.twinUsername}</Fit>
+            <p className="wr-line" style={{ fontSize: '5.4cqw' }}>{copy.twinShared(twin.sharedCount)}</p>
             <p className="wr-badge">{twin.matchPct}%</p>
           </div>
-          <p className="wr-line" style={{ fontSize: '5.4cqw' }}>{copy.twinShared(twin.sharedCount)}</p>
           <a
             className="wr-twin-follow"
             href={twin.profileUrl}
@@ -798,65 +674,6 @@ function TwinCard({ story, copy, motion }: CardProps) {
   )
 }
 
-/* ---------- persona ---------- */
-
-type Fact = { value: string, label: string }
-
-function personaFactsFor(id: PersonaId, story: WrappedStory, copy: WrapCopy, locale: WrapLocale): Fact[] {
-  const stats = yearMomentStats(story)
-  const f = copy.facts
-  const n = (value: number) => wrapInt(locale, value)
-  const all: Record<string, Fact | null> = {
-    timeTraveller: stats.medianYear ? { value: String(stats.medianYear), label: f.middleYear } : null,
-    firstWeek: stats.newReleases ? { value: n(stats.newReleases), label: f.newReleases } : null,
-    comfort: stats.rewatches > 1 ? { value: n(stats.rewatches), label: f.rewatches } : null,
-    marathoner: stats.busiestDay > 1 ? { value: n(stats.busiestDay), label: f.busiestDay } : null,
-    completionist: stats.topDirector && stats.topDirector.count > 1 ? { value: n(stats.topDirector.count), label: f.topDirector(stats.topDirector.name) } : null,
-    toughCrowd: stats.average != null && stats.ratedCount > 0 ? { value: `★ ${stats.average.toFixed(1)}`, label: f.average } : null,
-    writer: stats.reviews > 1 ? { value: n(stats.reviews), label: f.reviews } : null,
-    regular: stats.streakDays > 1 ? { value: n(stats.streakDays), label: f.streakDays } : null,
-    explorer: { value: n(stats.films), label: f.films },
-  }
-  const key = id === 'easyCrush' ? 'toughCrowd' : id
-  const rest = ['explorer', 'completionist', 'marathoner', 'toughCrowd', 'writer', 'regular', 'comfort'].filter((item) => item !== key)
-  return [key, ...rest].map((item) => all[item]).filter((fact): fact is Fact => Boolean(fact)).slice(0, 3)
-}
-
-function PersonaCard({ story, copy, locale, motion }: CardProps) {
-  const id = personaFor(yearMomentStats(story))
-  const persona = copy.personas[id]
-  const posters = [...story.fiveStars, ...uniqueFilms(story)].map(posterOf).filter((src): src is string => Boolean(src))
-  const unique = [...new Set(posters)].slice(0, 4)
-  const palette = usePalette(unique)
-  const facts = personaFactsFor(id, story, copy, locale)
-  return (
-    <Shell id="21-karakter" palette={palette} motion={motion}>
-      <div className="wr-p">
-        <p className="wr-k wr-up">{copy.personaKicker(story.username)}</p>
-        <Fit base={15} className="wr-name wr-up" style={{ ...delay(0.1), ['--fs' as string]: '15cqw' }} watch={persona.name}>{persona.name}</Fit>
-        <p className="wr-line wr-up" style={{ ...delay(0.5), fontSize: '5.8cqw', marginTop: '2.4cqw' }}>{persona.line}</p>
-        {unique.length > 0 ? (
-          <div className="wr-grid wr-g4 wr-up" style={{ ...delay(0.8), marginTop: 'auto', marginBottom: '3cqw' }}>
-            {unique.map((src, index) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img key={`${src}-${index}`} src={src} alt="" />
-            ))}
-          </div>
-        ) : null}
-        <p className="wr-k" style={{ marginTop: unique.length ? 0 : 'auto' }}>{copy.because}</p>
-        <div className="wr-facts wr-up" style={delay(1)}>
-          {facts.map((fact) => (
-            <div key={fact.label}>
-              <b>{fact.value}</b>
-              <span>{fact.label}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </Shell>
-  )
-}
-
 /* ---------- guess ---------- */
 
 function GuessCard({ story, copy, locale, motion, pick, onPick, onSkip }: CardProps & { pick: string | null, onPick: (id: string) => void, onSkip: () => void }) {
@@ -869,8 +686,7 @@ function GuessCard({ story, copy, locale, motion, pick, onPick, onSkip }: CardPr
   return (
     <Shell id="18-tahmin" motion={motion}>
       <div className="wr-p">
-        <p className="wr-k wr-up">{copy.guessKicker}</p>
-        <h2 className="wr-name wr-up" style={{ ...delay(0.1), ['--fs' as string]: '9.4cqw', marginTop: '2cqw' }}>{question}</h2>
+        <Title text={question} base={10.6} wrap />
         <div className="wr-options wr-up" style={delay(0.3)} data-picked={pick ? 'true' : 'false'}>
           {guess.options.map((option) => (
             <button
@@ -960,6 +776,9 @@ export function WrapCardView({
   pick = null,
   onPick,
   onSkip,
+  onHold,
+  crown = null,
+  onCrown,
   ctaLabel = '',
   ctaHref = '/upload',
 }: {
@@ -972,6 +791,11 @@ export function WrapCardView({
   pick?: string | null
   onPick?: (id: string) => void
   onSkip?: () => void
+  /** The person started playing with this card: stop the clock until they move on. */
+  onHold?: () => void
+  /** Slug of the film of the year. */
+  crown?: string | null
+  onCrown?: (slug: string) => void
   ctaLabel?: string
   ctaHref?: string
 }): ReactNode {
@@ -985,6 +809,8 @@ export function WrapCardView({
       return <PercentileCard {...props} />
     case '02-toplam':
       return story.stats.uniqueFilms >= 8 ? <ParadeCard {...props} /> : <CountCard {...props} />
+    case '29-kulup':
+      return <ClubCard {...props} onHold={onHold} />
     case '23-saat':
       return <HoursCard {...props} />
     case '24-tek':
@@ -1004,9 +830,11 @@ export function WrapCardView({
     case '25-ortak':
       return <SharedCard {...props} />
     case '03-ilk-son':
-      return <EndsCard {...props} />
+      return <EndsCard {...props} onHold={onHold} />
     case '13-seri':
       return <StreakCard {...props} />
+    case '30-gunler':
+      return <WeekCard {...props} onHold={onHold} />
     case '05-ritim':
       return <MonthsCard {...props} />
     case '14-en-uzun':
@@ -1025,6 +853,8 @@ export function WrapCardView({
       return <TwinCard {...props} />
     case '21-karakter':
       return <PersonaCard {...props} />
+    case '31-tac':
+      return <CrownCard {...props} crown={crown} onCrown={onCrown} onSkip={onSkip} />
     case '18-tahmin':
       return <GuessCard {...props} pick={pick} onPick={onPick ?? (() => undefined)} onSkip={onSkip ?? (() => undefined)} />
     case '12-paylas':

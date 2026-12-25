@@ -50,7 +50,7 @@ async function assertCard(page: Page, card: WrapCardId, presence: string) {
     .map((image) => image.currentSrc || image.src))
   expect(broken, broken.join('\n')).toEqual([])
   const box = await root.evaluate((element) => {
-    const column = element.querySelector('.wr-p, .wr-ends, .wr-share')
+    const column = element.querySelector('.wr-p, .wr-share')
     return {
       columnScroll: column ? column.scrollHeight - column.clientHeight : 0,
       columnWidth: column ? column.scrollWidth - column.clientWidth : 0,

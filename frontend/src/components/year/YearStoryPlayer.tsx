@@ -11,8 +11,11 @@ import type { WrappedStory } from '@/lib/story-year/fromYearPayload'
 import { wrapCopy } from '@/lib/wrap/copy'
 import { deviceWrapLocale, type WrapLocale } from '@/lib/wrap/locale'
 import { wrapPlan, type WrapCardId } from '@/lib/wrap/plan'
+import { SHARE_COLORS, crownedFilm, shareDesigns, shareFilms, type ShareColor, type ShareDesign } from '@/lib/wrap/share'
+import { wrapTitles } from '@/lib/wrap/titles'
 
 import { FILM_COUNT_VARIANT } from './wrap/filmCount'
+import { Orbs } from './wrap/Orbs'
 import { WrapCardView } from './wrap/WrapCards'
 import { YearShareCard } from './wrap/YearShareCard'
 
@@ -25,6 +28,7 @@ const BEAT_MS: Partial<Record<WrapCardId, number>> = {
   '01-intro': 5400,
   '22-yuzde': 6600,
   '02-toplam': 7250,
+  '29-kulup': 9000,
   '23-saat': 5600,
   '24-tek': 6600,
   '04-tam-puan': 7200,
@@ -35,7 +39,8 @@ const BEAT_MS: Partial<Record<WrapCardId, number>> = {
   '20-donem': 6800,
   '25-ortak': 6800,
   '03-ilk-son': 8600,
-  '13-seri': 6200,
+  '13-seri': 8200,
+  '30-gunler': 9000,
   '05-ritim': 6600,
   '14-en-uzun': 6000,
   '15-kalpler': 6000,
@@ -44,11 +49,16 @@ const BEAT_MS: Partial<Record<WrapCardId, number>> = {
   '07-cumlen': 7600,
   '09-zendaya': 6600,
   '17-ikiz': 7600,
-  '21-karakter': 7000,
+  '21-karakter': 12500,
 }
 
 /** Long enough to read the verdict, short enough to run into the reveal. */
 const VERDICT_MS = 2400
+/** The crown lands, the title comes up, and on to the share card. */
+const CROWNED_MS = 2800
+
+/** Cards with something to press or drag: the tap zones stay under it. */
+const TOUCH_BEATS: Beat[] = ['29-kulup', '03-ilk-son', '30-gunler', '31-tac']
 
 function beatLength(beat: WrapCardId, story: WrappedStory): number {
   if (beat === '02-toplam' && story.stats.uniqueFilms < 8) return 5800
@@ -78,9 +88,19 @@ export function YearStoryPlayer({
   const start = initialBeat && beats.includes(initialBeat) ? beats.indexOf(initialBeat) : 0
   const reduce = useReducedMotion()
   const [pick, setPick] = useState<string | null>(null)
+  /** The film of the year, crowned on its card or changed on the share page. */
+  const [crown, setCrown] = useState<string | null>(null)
+  const [crowned, setCrowned] = useState(false)
+  /** The card the person is playing with. Its clock stops until they move on. */
+  const [held, setHeld] = useState<Beat | null>(null)
+  const designs = useMemo(() => shareDesigns(story), [story])
+  const [design, setDesign] = useState<ShareDesign>('crown')
+  const [color, setColor] = useState<ShareColor>('night')
+  const titles = wrapTitles(locale)
   const timing = (at: number) => {
     const id = beats[at]
-    if (id === 'share') return null
+    if (id === 'share' || id === held) return null
+    if (id === '31-tac') return crowned ? CROWNED_MS : null
     if (id === '18-tahmin') return pick === null ? null : VERDICT_MS
     return beatLength(id, story)
   }
@@ -92,15 +112,33 @@ export function YearStoryPlayer({
     // The address bar chooses the opening beat once.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+  // A new card always starts fresh: playing, and with its clock running.
+  useEffect(() => {
+    setHeld(null)
+    setPaused(false)
+  }, [index, setPaused])
   const [exporting, setExporting] = useState(false)
   const [exportNote, setExportNote] = useState('')
   const exportRef = useRef<HTMLDivElement>(null)
 
   const beat = beats[index] ?? 'share'
   const onShare = beat === 'share'
-  const asking = beat === '18-tahmin' && pick === null
+  const asking = (beat === '18-tahmin' && pick === null) || beat === '31-tac'
   const length = timing(index)
   const elapsed = onShare || length == null ? 1_000_000 : progress * length
+
+  function changeFilm() {
+    const films = shareFilms(story)
+    const at = films.findIndex((film) => film.slug === crownedFilm(story, crown)?.slug)
+    setCrown(films[(at + 1) % films.length]?.slug ?? null)
+  }
+
+  function playAgain() {
+    setPick(null)
+    setCrown(null)
+    setCrowned(false)
+    go(0)
+  }
 
   async function exportCard(kind: 'image' | 'download') {
     const node = exportRef.current?.querySelector('[data-share-card="true"]')
@@ -133,11 +171,13 @@ export function YearStoryPlayer({
       data-player="true"
       data-beat={beat}
       data-paused={paused ? 'true' : 'false'}
+      data-touch={TOUCH_BEATS.includes(beat) ? 'true' : undefined}
       data-locale={locale}
       lang={locale}
     >
       <div className="year-player-stage" {...(onShare ? {} : stage)}>
-        {beat !== 'share' ? (
+        <Orbs card={beat === 'share' ? '12-paylas' : beat} live />
+        {beat !== 'share' && !asking ? (
           <div
             className="year-chrome"
             onPointerDown={(event) => event.stopPropagation()}
@@ -172,7 +212,7 @@ export function YearStoryPlayer({
           >
             {onShare ? (
               <div className="wr-frame">
-                <YearShareCard story={story} />
+                <YearShareCard story={story} design={design} color={color} crown={crown} />
               </div>
             ) : beat === '02-toplam' && FILM_COUNT_VARIANT === 'live' ? (
               <StoryCard
@@ -196,6 +236,12 @@ export function YearStoryPlayer({
                   pick={pick}
                   onPick={setPick}
                   onSkip={() => go(index + 1)}
+                  onHold={() => setHeld(beat)}
+                  crown={crowned ? crown : null}
+                  onCrown={(slug) => {
+                    setCrown(slug)
+                    setCrowned(true)
+                  }}
                 />
               </div>
             )}
@@ -210,6 +256,31 @@ export function YearStoryPlayer({
       </div>
       {onShare ? (
         <div className="year-share-ui">
+          {designs.length > 1 ? (
+            <div className="year-share-tabs" role="group" aria-label={titles.share.design}>
+              {designs.map((id) => (
+                <button key={id} type="button" aria-pressed={id === design} onClick={() => setDesign(id)}>{titles.share.designs[id]}</button>
+              ))}
+            </div>
+          ) : null}
+          <div className="year-share-colors">
+            <div role="group" aria-label={titles.share.color}>
+              {(Object.keys(SHARE_COLORS) as ShareColor[]).map((id) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-label={titles.share.colors[id]}
+                  aria-pressed={id === color}
+                  style={{ ['--c' as string]: SHARE_COLORS[id].ground }}
+                  onClick={() => setColor(id)}
+                />
+              ))}
+            </div>
+            {(design === 'crown' || design === 'lists') && shareFilms(story).length > 1 ? (
+              <button type="button" className="year-share-swap" onClick={changeFilm}>{titles.share.swap}</button>
+            ) : null}
+            <button type="button" className="year-share-swap" onClick={playAgain}>{titles.share.again}</button>
+          </div>
           <button type="button" className="year-share-go" onClick={() => { void exportCard('image') }} disabled={exporting}>
             {exporting ? copy.ui.shareImageBusy : copy.ui.shareImage}
           </button>
@@ -225,7 +296,7 @@ export function YearStoryPlayer({
         </div>
       ) : null}
       <div className="year-share-export" ref={exportRef} aria-hidden="true">
-        <YearShareCard story={story} mode="export" />
+        {onShare ? <YearShareCard story={story} mode="export" design={design} color={color} crown={crown} /> : null}
       </div>
     </div>
   )
