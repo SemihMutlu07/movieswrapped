@@ -68,12 +68,14 @@
   cursor: pointer;
 }
 
-.wm-big { line-height: 0.84; }
+.wm-big { line-height: 0.96; }
+.slab-card[lang='tr'] .wm-big { line-height: 1.08; padding-top: 0.06em; }
 .year-player .slab-card .wm-big { word-break: normal; }
 .wm-year { font-size: calc(39 * var(--u)); }
 .wm-line { font-size: calc(4.6 * var(--u)); font-weight: 650; }
 
 .year-player .wm-ends { flex: 0 0 auto; align-items: flex-start; }
+.wm-ends > div { display: flex; flex-direction: column; align-items: center; min-width: 0; }
 
 .slab-card .wm-user { text-transform: none; font-size: calc(3.1 * var(--u)); }
 
@@ -81,7 +83,14 @@
 
 .year-player .slab-card .wm-decades { flex: 1 1 0; min-height: 0; margin-top: calc(2 * var(--u)); }
 .year-player .slab-card .wm-decades .slab-col span, .year-player .slab-card .wm-decades .slab-col em { font-size: calc(2.4 * var(--u)); }
-.slab-card .wm-ends .slab-poster { max-height: calc(50 * var(--u)); }
+.slab-card .wm-ends .slab-poster {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(50 * var(--u));
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
 .wm-ends .slab-tt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .wm-ends .slab-date { color: var(--fg); }
 

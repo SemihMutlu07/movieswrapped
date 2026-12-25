@@ -353,10 +353,16 @@
   font-weight: 900;
   font-stretch: 72%;
   font-size: calc(12.4 * var(--u));
-  line-height: 0.86;
+  line-height: 1.02;
   letter-spacing: -0.01em;
   text-transform: uppercase;
   overflow-wrap: break-word;
+}
+
+/* Turkish uppercase İ and Ğ sit above the cap height. */
+.slab-card[lang='tr'] .slab-h1 {
+  line-height: 1.12;
+  padding-top: 0.08em;
 }
 
 .slab-huge {
@@ -432,10 +438,12 @@
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  margin: calc(1.2 * var(--u)) calc(-1.5 * var(--u)) calc(6 * var(--u));
+  gap: calc(1.1 * var(--u));
+  width: 100%;
+  margin: calc(1.2 * var(--u)) 0 calc(6 * var(--u));
 }
 
-.slab-fan .slab-shot { width: 28%; margin: 0 -1.4%; }
+.slab-fan .slab-shot { flex: 1 1 0; min-width: 0; width: auto; margin: 0; }
 
 .slab-card[data-poster='tilt'] .slab-fan .is-1 .slab-rot { transform: rotate(-8deg) translateY(4%); }
 .slab-card[data-poster='tilt'] .slab-fan .is-2 .slab-rot { transform: rotate(-2.5deg); }
@@ -541,6 +549,7 @@
   font-size: calc(1.7 * var(--u));
   line-height: 1;
 }
+.slab-col em { margin-bottom: calc(1.1 * var(--u)); }
 .slab-col span { margin-top: calc(0.45 * var(--u)); }
 .slab-col .slab-track {
   width: 100%;
