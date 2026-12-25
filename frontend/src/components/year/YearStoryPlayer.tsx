@@ -3,78 +3,142 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useEffect, useMemo, useRef, useState } from 'react'
 
-import { StoryLanguageSwitch } from '@/components/LanguageSwitcher'
 import { StoryCard } from '@/components/story-lab/StoryCard'
-import { FilmTwinCard } from '@/components/year/FilmTwinCard'
-import { useOptionalI18n } from '@/i18n/I18nProvider'
-import { storyCopy } from '@/lib/story-year/storyCopy'
-import { approvedSide, type CardId } from '@/lib/story-lab/variant'
-import { FILM_TWIN_CARD_ID } from '@/lib/story-year/filmTwin'
-import { isMoment, type MomentId } from '@/lib/story-year/yearMoments'
-import type { WrappedStory } from '@/lib/story-year/fromYearPayload'
-import { SHARE_THEME_IDS, shareTheme, type ShareThemeId } from '@/lib/story-year/shareThemes'
-import { availableDesigns, designDataFromStory, designLabel, SHARE_DESIGN_IDS, type ShareDesignId } from '@/lib/share-designs'
-import { downloadBlob, exportSharePng, shareImageFile } from '@/lib/story-year/exportShareCard'
-
-import { ShareDesignCanvas, type ShareDesignHandle } from './ShareDesignCanvas'
 import { useStoryPlayer } from '@/components/wrap-moments/useStoryPlayer'
-import { YearMomentCard } from './YearMomentCard'
-import { YearShareCard } from './YearShareCard'
+import { approvedSide } from '@/lib/story-lab/variant'
+import { downloadBlob, exportSharePng, shareImageFile } from '@/lib/story-year/exportShareCard'
+import type { WrappedStory } from '@/lib/story-year/fromYearPayload'
+import { wrapCopy } from '@/lib/wrap/copy'
+import { deviceWrapLocale, type WrapLocale } from '@/lib/wrap/locale'
+import { wrapPlan, type WrapCardId } from '@/lib/wrap/plan'
+import { SHARE_COLORS, crownedFilm, shareDesigns, shareFilms, type ShareColor, type ShareDesign } from '@/lib/wrap/share'
+import { wrapTitles } from '@/lib/wrap/titles'
 
-const BEAT_MS = 5600
+import { FILM_COUNT_VARIANT } from './wrap/filmCount'
+import { Orbs } from './wrap/Orbs'
+import { WrapCardView } from './wrap/WrapCards'
+import { YearShareCard } from './wrap/YearShareCard'
+
+import './wrap/wrap-story.css'
+
+type Beat = WrapCardId | 'share'
+
+/** How long a card stays up before the story moves on. */
+const BEAT_MS: Partial<Record<WrapCardId, number>> = {
+  '01-intro': 5400,
+  '22-yuzde': 6600,
+  '02-toplam': 7250,
+  '29-kulup': 9000,
+  '23-saat': 5600,
+  '24-tek': 6600,
+  '04-tam-puan': 7200,
+  '08-oyuncu': 7000,
+  '26-yonetmen': 7000,
+  '27-sevdigin': 6600,
+  '28-sevmedigin': 6600,
+  '20-donem': 6800,
+  '25-ortak': 6800,
+  '03-ilk-son': 8600,
+  '13-seri': 8200,
+  '30-gunler': 9000,
+  '05-ritim': 6600,
+  '14-en-uzun': 6000,
+  '15-kalpler': 6000,
+  '19-tur': 6600,
+  '06-incelemeler': 6600,
+  '07-cumlen': 7600,
+  '09-zendaya': 6600,
+  '17-ikiz': 7600,
+  '21-karakter': 12500,
+}
+
 /** Long enough to read the verdict, short enough to run into the reveal. */
 const VERDICT_MS = 2400
+/** The crown lands, the title comes up, and on to the share card. */
+const CROWNED_MS = 2800
 
-type Beat = CardId | MomentId | typeof FILM_TWIN_CARD_ID | 'share'
+/** Cards with something to press or drag: the tap zones stay under it. */
+const TOUCH_BEATS: Beat[] = ['29-kulup', '03-ilk-son', '30-gunler', '31-tac']
+
+function beatLength(beat: WrapCardId, story: WrappedStory): number {
+  if (beat === '02-toplam' && story.stats.uniqueFilms < 8) return 5800
+  if (beat === '08-oyuncu' || beat === '26-yonetmen') {
+    const count = beat === '08-oyuncu' ? story.actor?.films.length ?? 0 : story.directors[0]?.films.length ?? 0
+    return count <= 5 ? 6400 : 7200
+  }
+  return BEAT_MS[beat] ?? 6200
+}
 
 export function YearStoryPlayer({
   story,
-  cards,
   onShareLink,
   initialBeat = null,
-  initialTheme = null,
 }: {
   story: WrappedStory
-  cards: Array<CardId | MomentId | typeof FILM_TWIN_CARD_ID>
   onShareLink?: () => void
   initialBeat?: Beat | null
-  initialTheme?: ShareThemeId | null
 }) {
-  const beats: Beat[] = [...cards.filter((card) => card !== '12-paylas'), 'share']
+  const plan = wrapPlan(story)
+  const beats: Beat[] = useMemo(
+    () => [...plan.filter((item) => item.id !== '00-durum' && item.id !== '12-paylas').map((item) => item.id), 'share'],
+    [plan],
+  )
+  const [locale] = useState<WrapLocale>(() => deviceWrapLocale())
+  const copy = useMemo(() => wrapCopy(locale), [locale])
   const start = initialBeat && beats.includes(initialBeat) ? beats.indexOf(initialBeat) : 0
   const reduce = useReducedMotion()
-  const locale = useOptionalI18n()?.locale ?? 'tr'
-  const copy = storyCopy(locale)
   const [pick, setPick] = useState<string | null>(null)
+  /** The film of the year, crowned on its card or changed on the share page. */
+  const [crown, setCrown] = useState<string | null>(null)
+  const [crowned, setCrowned] = useState(false)
+  /** The card the person is playing with. Its clock stops until they move on. */
+  const [held, setHeld] = useState<Beat | null>(null)
+  const designs = useMemo(() => shareDesigns(story), [story])
+  const [design, setDesign] = useState<ShareDesign>('crown')
+  const [color, setColor] = useState<ShareColor>('night')
+  const titles = wrapTitles(locale)
   const timing = (at: number) => {
-    if (reduce || beats[at] === 'share') return null
-    if (beats[at] === '18-tahmin') return pick === null ? null : VERDICT_MS
-    return BEAT_MS
+    const id = beats[at]
+    if (id === 'share' || id === held) return null
+    if (id === '31-tac') return crowned ? CROWNED_MS : null
+    if (id === '18-tahmin') return pick === null ? null : VERDICT_MS
+    return beatLength(id, story)
   }
   const { index, setIndex, go, paused, setPaused, progress, stage, hit } = useStoryPlayer({ count: beats.length, start, timing })
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
-    const theme = params.get('theme')
     const requested = params.get('beat')
-    const wanted = SHARE_DESIGN_IDS.find((id) => id === params.get('design'))
-    if (wanted && designs.includes(wanted)) setDesign(wanted)
-    if (theme && (SHARE_THEME_IDS as readonly string[]).includes(theme)) setThemeId(theme as ShareThemeId)
     if (requested && beats.includes(requested as Beat)) setIndex(beats.indexOf(requested as Beat))
     // The address bar chooses the opening beat once.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-  const [themeId, setThemeId] = useState<ShareThemeId>(initialTheme ?? 'ink')
+  // A new card always starts fresh: playing, and with its clock running.
+  useEffect(() => {
+    setHeld(null)
+    setPaused(false)
+  }, [index, setPaused])
   const [exporting, setExporting] = useState(false)
   const [exportNote, setExportNote] = useState('')
   const exportRef = useRef<HTMLDivElement>(null)
-  const canvasRef = useRef<ShareDesignHandle>(null)
-  const [design, setDesign] = useState<ShareDesignId>('card')
-  const designData = useMemo(() => designDataFromStory(story), [story])
-  const designs = useMemo(() => availableDesigns(designData), [designData])
 
   const beat = beats[index] ?? 'share'
   const onShare = beat === 'share'
-  const asking = beat === '18-tahmin' && pick === null
+  const asking = (beat === '18-tahmin' && pick === null) || beat === '31-tac'
+  const length = timing(index)
+  const elapsed = onShare || length == null ? 1_000_000 : progress * length
+
+  function changeFilm() {
+    const films = shareFilms(story)
+    const at = films.findIndex((film) => film.slug === crownedFilm(story, crown)?.slug)
+    setCrown(films[(at + 1) % films.length]?.slug ?? null)
+  }
+
+  function playAgain() {
+    setPick(null)
+    setCrown(null)
+    setCrowned(false)
+    go(0)
+  }
 
   async function exportCard(kind: 'image' | 'download') {
     const node = exportRef.current?.querySelector('[data-share-card="true"]')
@@ -82,24 +146,22 @@ export function YearStoryPlayer({
     setExporting(true)
     setExportNote('')
     try {
-      if (design === 'card' && !(node instanceof HTMLElement)) throw new Error('Share card is missing')
-      const blob = design !== 'card' && canvasRef.current ? await canvasRef.current.toBlob() : await exportSharePng(node as HTMLElement)
-      const filename = `${story.username}-${story.year}-${design === 'card' ? themeId : `${design}-${themeId}`}.png`
+      if (!(node instanceof HTMLElement)) throw new Error('Share card is missing')
+      const blob = await exportSharePng(node)
+      const filename = `${story.username}-${story.year}.png`
       if (kind === 'image') {
         const result = await shareImageFile(blob, `@${story.username} · ${story.year}`, filename)
-        setExportNote(result === 'shared' ? copy.shared : copy.downloaded)
+        setExportNote(result === 'shared' ? copy.ui.shared : copy.ui.downloaded)
       } else {
         downloadBlob(blob, filename)
-        setExportNote(copy.downloaded)
+        setExportNote(copy.ui.downloaded)
       }
     } catch {
-      setExportNote(copy.exportFailed)
+      setExportNote(copy.ui.exportFailed)
     } finally {
       setExporting(false)
     }
   }
-
-  const theme = shareTheme(themeId)
 
   return (
     <div
@@ -109,24 +171,23 @@ export function YearStoryPlayer({
       data-player="true"
       data-beat={beat}
       data-paused={paused ? 'true' : 'false'}
+      data-touch={TOUCH_BEATS.includes(beat) ? 'true' : undefined}
+      data-locale={locale}
       lang={locale}
     >
-      <div
-        className="year-player-stage"
-        {...(onShare ? {} : stage)}
-      >
-        {beat !== 'share' ? (
+      <div className="year-player-stage" {...(onShare ? {} : stage)}>
+        <Orbs card={beat === 'share' ? '12-paylas' : beat} live />
+        {beat !== 'share' && !asking ? (
           <div
             className="year-chrome"
             onPointerDown={(event) => event.stopPropagation()}
             onPointerUp={(event) => event.stopPropagation()}
           >
-            <StoryLanguageSwitch />
             <button
               type="button"
               className="year-pause"
               aria-pressed={paused}
-              aria-label={paused ? copy.play : copy.pause}
+              aria-label={paused ? copy.ui.play : copy.ui.pause}
               onClick={() => setPaused((value) => !value)}
             >
               {paused ? '▶' : '❚❚'}
@@ -149,83 +210,93 @@ export function YearStoryPlayer({
             exit={reduce ? { opacity: 0 } : { opacity: 0, x: -28 }}
             transition={{ duration: reduce ? 0.01 : 0.38, ease: [0.22, 1, 0.36, 1] }}
           >
-            {beat === 'share' && design !== 'card' ? (
-              <ShareDesignCanvas ref={canvasRef} design={design} data={designData} theme={theme} locale={locale} label={`@${story.username} · ${story.year} · ${designLabel(design, locale)}`} />
-            ) : beat === 'share' ? <YearShareCard story={story} theme={theme} /> : beat === FILM_TWIN_CARD_ID && story.filmTwin ? (
-              <FilmTwinCard story={story} twin={story.filmTwin} step={index} steps={beats.length} />
-            ) : isMoment(beat) ? (
-              <YearMomentCard
-                story={story}
-                card={beat}
-                step={index}
-                steps={beats.length}
-                motion={!paused && !reduce}
-                pick={pick}
-                onPick={setPick}
-                onSkip={() => go(index + 1)}
-              />
-            ) : beat !== FILM_TWIN_CARD_ID ? (
+            {onShare ? (
+              <div className="wr-frame">
+                <YearShareCard story={story} design={design} color={color} crown={crown} />
+              </div>
+            ) : beat === '02-toplam' && FILM_COUNT_VARIANT === 'live' ? (
               <StoryCard
                 story={story}
-                card={beat}
-                side={{ ...approvedSide(beat), motion: reduce ? 'off' : 'soft' }}
+                card="02-toplam"
+                side={{ ...approvedSide('02-toplam'), motion: reduce ? 'off' : 'soft' }}
                 frame="story"
                 play={!paused && !reduce}
                 step={index}
                 steps={beats.length}
               />
-            ) : null}
+            ) : (
+              <div className="wr-frame">
+                <WrapCardView
+                  story={story}
+                  card={beat}
+                  copy={copy}
+                  locale={locale}
+                  elapsed={elapsed}
+                  motion={!reduce}
+                  pick={pick}
+                  onPick={setPick}
+                  onSkip={() => go(index + 1)}
+                  onHold={() => setHeld(beat)}
+                  crown={crowned ? crown : null}
+                  onCrown={(slug) => {
+                    setCrown(slug)
+                    setCrowned(true)
+                  }}
+                />
+              </div>
+            )}
           </motion.div>
         </AnimatePresence>
         {beat !== 'share' && !asking ? (
           <>
-            <button type="button" className="year-hit year-hit-back" aria-label={copy.previous} {...hit(-1)} />
-            <button type="button" className="year-hit year-hit-next" aria-label={copy.next} {...hit(1)} />
+            <button type="button" className="year-hit year-hit-back" aria-label={copy.ui.previous} {...hit(-1)} />
+            <button type="button" className="year-hit year-hit-next" aria-label={copy.ui.next} {...hit(1)} />
           </>
         ) : null}
       </div>
       {onShare ? (
         <div className="year-share-ui">
-          <div className="year-share-tools">
-            <StoryLanguageSwitch />
-          </div>
           {designs.length > 1 ? (
-            <div className="year-share-designs" role="group" aria-label={copy.designs}>
+            <div className="year-share-tabs" role="group" aria-label={titles.share.design}>
               {designs.map((id) => (
-                <button key={id} type="button" aria-pressed={id === design} onClick={() => setDesign(id)}>{designLabel(id, locale)}</button>
+                <button key={id} type="button" aria-pressed={id === design} onClick={() => setDesign(id)}>{titles.share.designs[id]}</button>
               ))}
             </div>
           ) : null}
-          <div className="year-share-themes" role="listbox" aria-label={copy.themes}>
-            {SHARE_THEME_IDS.map((id) => (
-              <button
-                key={id}
-                type="button"
-                role="option"
-                aria-selected={id === themeId}
-                aria-label={shareTheme(id).label}
-                data-theme={id}
-                style={{ background: shareTheme(id).bg, color: shareTheme(id).fg }}
-                onClick={() => setThemeId(id)}
-              />
-            ))}
+          <div className="year-share-colors">
+            <div role="group" aria-label={titles.share.color}>
+              {(Object.keys(SHARE_COLORS) as ShareColor[]).map((id) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-label={titles.share.colors[id]}
+                  aria-pressed={id === color}
+                  style={{ ['--c' as string]: SHARE_COLORS[id].ground }}
+                  onClick={() => setColor(id)}
+                />
+              ))}
+            </div>
+            {(design === 'crown' || design === 'lists') && shareFilms(story).length > 1 ? (
+              <button type="button" className="year-share-swap" onClick={changeFilm}>{titles.share.swap}</button>
+            ) : null}
+            <button type="button" className="year-share-swap" onClick={playAgain}>{titles.share.again}</button>
           </div>
           <button type="button" className="year-share-go" onClick={() => { void exportCard('image') }} disabled={exporting}>
-            {exporting ? copy.shareImageBusy : copy.shareImage}
+            {exporting ? copy.ui.shareImageBusy : copy.ui.shareImage}
           </button>
           <div className="year-share-secondary">
             <button type="button" className="year-share-go ghost" onClick={() => { void exportCard('download') }} disabled={exporting}>
-              {copy.downloadPng}
+              {copy.ui.downloadPng}
             </button>
             <button type="button" className="year-share-go ghost" onClick={onShareLink}>
-              {copy.shareLink}
+              {copy.ui.shareLink}
             </button>
           </div>
           {exportNote ? <p className="year-share-note">{exportNote}</p> : null}
         </div>
       ) : null}
       <div className="year-share-export" ref={exportRef} aria-hidden="true">
-        <YearShareCard story={story} theme={theme} mode="export" />
+        {onShare ? <YearShareCard story={story} mode="export" design={design} color={color} crown={crown} /> : null}
       </div>
     </div>
   )
