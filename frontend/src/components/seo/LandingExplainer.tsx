@@ -2,8 +2,6 @@ import Link from 'next/link';
 
 import WrapPreview from '@/components/seo/WrapPreview';
 import {
-  HREFLANG,
-  LANDING_LOCALES,
   LANDING_PATHS,
   getLanding,
   type LandingLocale,
@@ -28,23 +26,6 @@ export default function LandingExplainer({ locale }: { locale: LandingLocale }) 
             <path d="M6 22V8l5.5 8L15 10l3.5 6L24 8v14" fill="none" stroke="#0a080d" strokeWidth="3.6" strokeLinejoin="round" strokeLinecap="round" />
           </svg>
         </Link>
-        <nav aria-label={copy.languagesLabel}>
-          {LANDING_LOCALES.map((item) => {
-            const itemCopy = getLanding(item);
-            const current = item === locale;
-            return (
-              <Link
-                key={item}
-                href={LANDING_PATHS[item]}
-                hrefLang={HREFLANG[item]}
-                lang={HREFLANG[item]}
-                aria-current={current ? 'page' : undefined}
-              >
-                {itemCopy.shortLabel}
-              </Link>
-            );
-          })}
-        </nav>
       </div>
 
       <WrapPreview locale={locale} />
