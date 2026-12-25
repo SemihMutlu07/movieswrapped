@@ -14,6 +14,7 @@ from app.security import reset_rate_limits
 from app.services.diary_year import (
     DiaryYearError,
     FetchedPage,
+    _tmdb_poster,
     clear_diary_year_state,
     compute_year_stats,
     get_year_wrapped,
@@ -600,3 +601,45 @@ async def test_year_wrapped_route_caches_ready_wraps_only(client):
         await client.get("/api/year-wrapped", params={"username": "bob"})
         await client.get("/api/year-wrapped", params={"username": "bob"})
     assert reader.await_count == 2
+
+
+class _TmdbResponse:
+    def __init__(self, payload: dict):
+        self._payload = payload
+
+    def read(self):
+        return json.dumps(self._payload).encode("utf-8")
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_args):
+        return False
+
+
+def test_tmdb_poster_requires_an_exact_release_year(monkeypatch):
+    monkeypatch.setenv("TMDB_API_KEY", "test-key")
+    clear_diary_year_state()
+    searches = {
+        "Fingered": [{"title": "Deadful Melody", "release_date": "1994-01-01", "poster_path": "/deadful.jpg"}],
+        "The Tree": [{"title": "The Tree", "release_date": "2018-05-01", "poster_path": "/tree.jpg"}],
+        "Blank": [
+            {"title": "Blank", "release_date": "2022-01-01", "poster_path": "/blank-2022.jpg"},
+            {"title": "Blank", "release_date": "2023-06-01", "poster_path": "/blank-2023.jpg"},
+        ],
+        "Heat": [{"title": "Heat", "release_date": "1995-12-15", "poster_path": "/heat.jpg"}],
+    }
+
+    def fake_urlopen(request, timeout=8):
+        from urllib.parse import parse_qs, urlparse
+
+        query = parse_qs(urlparse(request.full_url).query).get("query", [""])[0]
+        return _TmdbResponse({"results": searches.get(query, [])})
+
+    monkeypatch.setattr("app.services.diary_year.urlopen", fake_urlopen)
+
+    assert _tmdb_poster("Fingered", 1972) is None
+    assert _tmdb_poster("The Tree", 2015) is None
+    assert _tmdb_poster("Blank", 2023) == "https://image.tmdb.org/t/p/w342/blank-2023.jpg"
+    assert _tmdb_poster("Heat", 1995) == "https://image.tmdb.org/t/p/w342/heat.jpg"
+    assert _tmdb_poster("Heat", None) is None

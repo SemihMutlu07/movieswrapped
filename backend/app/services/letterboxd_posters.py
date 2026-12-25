@@ -4,7 +4,8 @@ Poster URLs come from the film page itself (letterboxd.com/film/<slug>/), the
 same image Letterboxd shows. The page is fetched once per slug (cached),
 politely rate limited, and retried. The 600x900 URL is rewritten to the
 230x345 rendition, which loads when hotlinked from movieswrapped.com. When
-Letterboxd has no poster, the URL stays empty.
+Letterboxd has no poster, callers may use a TMDB poster only as a last
+resort, and only when the TMDB release year matches the film year.
 
 This runs from a home IP (the laptop). Datacenter hosts get a Cloudflare
 challenge, which stops the run as "blocked" instead of looking like missing
@@ -71,6 +72,30 @@ def poster_source_for_url(url: Any) -> Optional[str]:
     if host == TMDB_POSTER_HOST:
         return "tmdb"
     return None
+
+
+def parse_release_year(value: Any) -> Optional[int]:
+    """A four-digit year from an int or a TMDB ``release_date`` string."""
+    if isinstance(value, bool) or value is None:
+        return None
+    if isinstance(value, int):
+        return value if 1000 <= value <= 9999 else None
+    text = str(value).strip()
+    if len(text) >= 4 and text[:4].isdigit():
+        year = int(text[:4])
+        return year if 1000 <= year <= 9999 else None
+    return None
+
+
+def tmdb_year_matches(film_year: Any, tmdb_year: Any) -> bool:
+    """True only when both years are known and equal.
+
+    A missing year on either side skips the TMDB poster fallback, so a
+    wrong-film hit cannot slip in.
+    """
+    film = parse_release_year(film_year)
+    tmdb = parse_release_year(tmdb_year)
+    return film is not None and tmdb is not None and film == tmdb
 
 
 def is_letterboxd_poster_url(url: Any) -> bool:

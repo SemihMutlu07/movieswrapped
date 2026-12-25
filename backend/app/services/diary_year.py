@@ -18,6 +18,7 @@ from dataclasses import dataclass
 from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Optional
+from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 from bs4 import BeautifulSoup
@@ -55,6 +56,7 @@ _lock = threading.Lock()
 _cache: dict[str, tuple[float, dict[str, Any]]] = {}
 _inflight: dict[str, threading.Event] = {}
 _inflight_box: dict[str, Any] = {}
+_film_cache: dict[tuple[str, Optional[int]], dict[str, Any]] = {}
 _teaser_cache: dict[str, tuple[float, dict[str, Any]]] = {}
 _session_lock = threading.Lock()
 _safari: Any = None
@@ -85,6 +87,7 @@ def clear_diary_year_state() -> None:
         _cache.clear()
         _inflight.clear()
         _inflight_box.clear()
+        _film_cache.clear()
         _teaser_cache.clear()
 
 
@@ -819,9 +822,55 @@ def repair_stored_diary(payload: dict[str, Any]) -> dict[str, Any]:
     return payload
 
 
+def _tmdb_poster(title: str, year: Optional[int]) -> Optional[str]:
+    """Last-resort TMDB poster. Requires an exact release-year match.
+
+    Search hits whose ``release_date`` year differs from the film year are
+    skipped, so a same-title neighbour cannot supply the poster.
+    """
+    from app.services.letterboxd_posters import parse_release_year, tmdb_year_matches
+
+    key = os.getenv("TMDB_API_KEY", "").strip()
+    film_year = parse_release_year(year)
+    if not key or not title or film_year is None:
+        return None
+    cache_key = (title.strip().lower(), film_year)
+    with _lock:
+        cached = _film_cache.get(cache_key)
+    if cached is not None:
+        return cached.get("poster_url")
+    params = {"query": title, "api_key": key, "year": str(film_year)}
+    url = "https://api.themoviedb.org/3/search/movie?" + urlencode(params)
+    poster_url = None
+    try:
+        request = Request(url, headers={"Accept": "application/json"})
+        with urlopen(request, timeout=8) as response:  # noqa: S310 - TMDB search URL
+            payload = json.loads(response.read().decode("utf-8"))
+        for result in payload.get("results") or []:
+            if not isinstance(result, dict):
+                continue
+            if not tmdb_year_matches(film_year, result.get("release_date")):
+                continue
+            path = result.get("poster_path")
+            if isinstance(path, str) and path:
+                poster_url = "https://image.tmdb.org/t/p/w342" + path
+                break
+    except Exception:
+        poster_url = None
+    with _lock:
+        _film_cache[cache_key] = {"poster_url": poster_url}
+    return poster_url
+
+
 def _attach_posters(stats: dict[str, Any]) -> None:
-    """Leave top-rated posters as scraped. TMDB is never used as a poster source."""
-    del stats
+    """Fill blank top-rated posters from TMDB only when Letterboxd left them empty."""
+    for row in stats.get("top_rated") or []:
+        if not isinstance(row, dict) or row.get("poster_url"):
+            continue
+        poster = _tmdb_poster(str(row.get("title") or ""), row.get("release_year"))
+        if poster:
+            row["poster_url"] = poster
+            row["poster_source"] = "tmdb"
 
 
 def scrape_diary_year(

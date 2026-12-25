@@ -63,11 +63,21 @@ def test_resolver_cache_drops_foreign_urls(tmp_path):
 # --- the original pairing bug --------------------------------------------
 
 
-def test_attach_posters_does_not_fill_from_tmdb(monkeypatch):
+def test_attach_posters_fills_from_tmdb_only_when_blank(monkeypatch):
     monkeypatch.setenv("TMDB_API_KEY", "test-key")
-    stats = {"top_rated": [{"title": "Heat", "release_year": 1995}]}
+    monkeypatch.setattr(
+        "app.services.diary_year._tmdb_poster",
+        lambda title, year: "https://image.tmdb.org/t/p/w342/heat.jpg" if title == "Heat" and year == 1995 else None,
+    )
+    stats = {"top_rated": [
+        {"title": "Heat", "release_year": 1995},
+        {"title": "Fargo", "release_year": 1996, "poster_url": LB_URL, "poster_source": "letterboxd"},
+    ]}
     _attach_posters(stats)
-    assert stats["top_rated"][0].get("poster_url") is None
+    assert stats["top_rated"][0]["poster_url"].endswith("/heat.jpg")
+    assert stats["top_rated"][0]["poster_source"] == "tmdb"
+    assert stats["top_rated"][1]["poster_url"] == LB_URL
+    assert stats["top_rated"][1]["poster_source"] == "letterboxd"
 
 
 def test_rescrape_keeps_a_stored_letterboxd_poster_over_a_fresh_tmdb_one():
@@ -130,9 +140,9 @@ def test_assigned_poster_does_not_prefer_a_tmdb_url_labelled_letterboxd():
     assert assigned_poster(row, film) == (LB_URL, "letterboxd")
 
 
-def test_assigned_poster_does_not_serve_a_stored_tmdb_url():
+def test_assigned_poster_serves_a_stored_tmdb_url_labelled_tmdb():
     row = {"poster_url": TMDB_URL, "poster_source": "letterboxd"}
-    assert assigned_poster(row, None) == (None, None)
+    assert assigned_poster(row, None) == (TMDB_URL, "tmdb")
 
 
 def test_assigned_poster_returns_a_real_letterboxd_film_poster():
@@ -197,26 +207,26 @@ def test_film_row_corrects_a_meta_entry_labelled_letterboxd():
     from app.services.batch_year import _film_row
 
     row = _film_row({"slug": "heat", "title": "Heat", "poster_url": TMDB_URL, "poster_source": "letterboxd"})
-    assert row["poster_url"] is None
-    assert row["poster_source"] is None
+    assert row["poster_url"] == TMDB_URL
+    assert row["poster_source"] == "tmdb"
 
 
-def test_enrich_films_repairs_a_cached_meta_entry_labelled_letterboxd(tmp_path):
+def test_enrich_films_retries_letterboxd_on_a_tmdb_fallback_row(tmp_path):
     from app.services.batch_year import enrich_films
 
     meta = {"heat": {
-        "slug": "heat", "title": "Heat", "poster_url": TMDB_URL, "poster_source": "letterboxd",
-        "poster_checked": True, "tmdb_fetched": True, "tmdb_poster": TMDB_URL,
+        "slug": "heat", "title": "Heat", "year": 1995, "poster_url": TMDB_URL, "poster_source": "letterboxd",
+        "poster_checked": True, "tmdb_fetched": True, "tmdb_poster": TMDB_URL, "tmdb_year": "1995-12-15",
     }}
     meta_path = tmp_path / "film_meta.json"
-    resolver = PosterResolver(fetch=lambda u, t: pytest.fail("checked"), delay=0, sleeper=lambda _s: None)
+    resolver = PosterResolver(fetch=lambda u, t: _page("Not found", 404), delay=0, sleeper=lambda _s: None)
     enrich_films(
         {"heat": {"title": "Heat", "year": 1995}},
         meta=meta, meta_path=meta_path, resolver=resolver,
         enrich_film=lambda *a: {"tmdb_fetched": True}, force=False,
     )
-    assert meta["heat"]["poster_url"] is None
-    assert meta["heat"]["poster_source"] is None
+    assert meta["heat"]["poster_url"] == TMDB_URL
+    assert meta["heat"]["poster_source"] == "tmdb"
 
 
 # --- follower refresh enrich ---------------------------------------------

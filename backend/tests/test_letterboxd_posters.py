@@ -8,6 +8,7 @@ from app.services.letterboxd_posters import (
     PosterResolver,
     film_slug,
     poster_url_from_film_html,
+    tmdb_year_matches,
 )
 
 HTML = (
@@ -36,6 +37,13 @@ def test_poster_falls_back_to_first_poster_when_filename_differs():
     html = '<img src="https://a.ltrbxd.com/resized/film-poster/4/9/9/7/2/5/499725-bir-mac-gunlugu-0-600-0-900-crop.jpg?v=57e8">'
     url = poster_url_from_film_html(html, "a-soccer-game-journal")
     assert url and "499725-bir-mac-gunlugu-0-230-0-345-crop.jpg?v=57e8" in url
+
+
+def test_tmdb_year_matches_requires_both_years_equal():
+    assert tmdb_year_matches(2015, "2015-03-01") is True
+    assert tmdb_year_matches(2015, "2018-01-01") is False
+    assert tmdb_year_matches(None, "2015-01-01") is False
+    assert tmdb_year_matches(2015, None) is False
 
 
 def test_no_poster_in_html_returns_none():
@@ -169,34 +177,38 @@ def test_enrich_letterboxd_overwrites_tmdb_and_keeps_existing_when_letterboxd_ha
     rows = {r["title"]: r for r in json.loads(path.read_text(encoding="utf-8"))["stats"]["top_rated"]}
     assert rows["Another Woman"]["poster_url"].startswith("https://a.ltrbxd.com/")
     assert rows["Another Woman"]["poster_source"] == "letterboxd"
-    assert rows["Nope"]["poster_url"] is None
-    assert rows["Nope"].get("poster_source") is None
-    assert report["counts"] == {"letterboxd": 1, "tmdb_fallback": 0, "kept_existing": 0, "missing": 1}
+    assert rows["Nope"]["poster_url"] == "https://image.tmdb.org/t/p/w342/old.jpg"
+    assert rows["Nope"]["poster_source"] == "tmdb"
+    assert report["counts"] == {"letterboxd": 1, "tmdb_fallback": 0, "kept_existing": 1, "missing": 0}
 
 
-def test_enrich_letterboxd_without_overwrite_leaves_existing_posters(monkeypatch, tmp_path):
+def test_enrich_letterboxd_without_overwrite_upgrades_a_tmdb_poster(monkeypatch, tmp_path):
     path = _store(tmp_path, monkeypatch, "https://image.tmdb.org/t/p/w342/old.jpg")
     from app.services.follower_refresh import enrich_letterboxd_posters
 
     report = enrich_letterboxd_posters(2026, only=["semihmutsuz"], overwrite=False, resolver=_resolver())
-    rows = json.loads(path.read_text(encoding="utf-8"))["stats"]["top_rated"]
-    assert all(r["poster_url"].endswith("old.jpg") for r in rows)
-    assert report["counts"]["letterboxd"] == 0
-    assert report["updated"] == []
+    rows = {r["title"]: r for r in json.loads(path.read_text(encoding="utf-8"))["stats"]["top_rated"]}
+    assert rows["Another Woman"]["poster_url"].startswith("https://a.ltrbxd.com/")
+    assert rows["Another Woman"]["poster_source"] == "letterboxd"
+    assert rows["Nope"]["poster_url"].endswith("old.jpg")
+    assert report["counts"]["letterboxd"] == 1
 
 
-def test_enrich_letterboxd_leaves_poster_empty_when_letterboxd_has_none(monkeypatch, tmp_path):
+def test_enrich_letterboxd_uses_tmdb_only_as_fallback(monkeypatch, tmp_path):
     path = _store(tmp_path, monkeypatch, None)
     monkeypatch.setenv("TMDB_API_KEY", "test-key")
+    monkeypatch.setattr(
+        "app.services.follower_refresh._tmdb_poster",
+        lambda title, year: "https://image.tmdb.org/t/p/w342/" + title.lower().replace(" ", "-") + ".jpg",
+    )
     from app.services.follower_refresh import enrich_letterboxd_posters
 
     report = enrich_letterboxd_posters(2026, only=["semihmutsuz"], overwrite=True, resolver=_resolver())
     rows = {r["title"]: r for r in json.loads(path.read_text(encoding="utf-8"))["stats"]["top_rated"]}
     assert rows["Another Woman"]["poster_source"] == "letterboxd"
-    assert rows["Nope"]["poster_url"] is None
-    assert rows["Nope"].get("poster_source") is None
-    assert report["counts"]["tmdb_fallback"] == 0
-    assert report["counts"]["missing"] == 1
+    assert rows["Nope"]["poster_source"] == "tmdb"
+    assert rows["Nope"]["poster_url"].endswith("/nope.jpg")
+    assert report["counts"]["tmdb_fallback"] == 1
 
 
 def test_enrich_letterboxd_reports_a_block_and_keeps_files(monkeypatch, tmp_path):
