@@ -18,7 +18,6 @@ from dataclasses import dataclass
 from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Optional
-from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 from bs4 import BeautifulSoup
@@ -56,7 +55,6 @@ _lock = threading.Lock()
 _cache: dict[str, tuple[float, dict[str, Any]]] = {}
 _inflight: dict[str, threading.Event] = {}
 _inflight_box: dict[str, Any] = {}
-_film_cache: dict[tuple[str, Optional[int]], dict[str, Any]] = {}
 _teaser_cache: dict[str, tuple[float, dict[str, Any]]] = {}
 _session_lock = threading.Lock()
 _safari: Any = None
@@ -87,7 +85,6 @@ def clear_diary_year_state() -> None:
         _cache.clear()
         _inflight.clear()
         _inflight_box.clear()
-        _film_cache.clear()
         _teaser_cache.clear()
 
 
@@ -822,43 +819,9 @@ def repair_stored_diary(payload: dict[str, Any]) -> dict[str, Any]:
     return payload
 
 
-def _tmdb_poster(title: str, year: Optional[int]) -> Optional[str]:
-    key = os.getenv("TMDB_API_KEY", "").strip()
-    if not key or not title:
-        return None
-    cache_key = (title.strip().lower(), year)
-    with _lock:
-        cached = _film_cache.get(cache_key)
-    if cached is not None:
-        return cached.get("poster_url")
-    params = {"query": title, "api_key": key}
-    if year:
-        params["year"] = str(year)
-    url = "https://api.themoviedb.org/3/search/movie?" + urlencode(params)
-    poster_url = None
-    try:
-        request = Request(url, headers={"Accept": "application/json"})
-        with urlopen(request, timeout=8) as response:  # noqa: S310 - TMDB search URL
-            import json
-            payload = json.loads(response.read().decode("utf-8"))
-        results = payload.get("results") or []
-        if results and results[0].get("poster_path"):
-            poster_url = "https://image.tmdb.org/t/p/w342" + results[0]["poster_path"]
-    except Exception:
-        poster_url = None
-    with _lock:
-        _film_cache[cache_key] = {"poster_url": poster_url}
-    return poster_url
-
-
 def _attach_posters(stats: dict[str, Any]) -> None:
-    for row in stats.get("top_rated") or []:
-        if row.get("poster_url"):
-            continue
-        poster = _tmdb_poster(str(row.get("title") or ""), row.get("release_year"))
-        if poster:
-            row["poster_url"] = poster
-            row["poster_source"] = "tmdb"
+    """Leave top-rated posters as scraped. TMDB is never used as a poster source."""
+    del stats
 
 
 def scrape_diary_year(

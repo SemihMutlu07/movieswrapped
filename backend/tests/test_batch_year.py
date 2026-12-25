@@ -707,6 +707,43 @@ def test_a_network_error_mid_run_is_retried_not_a_crash(tmp_path, monkeypatch):
     assert {row["username"]: row["status"] for row in result["rows"]} == {"alice": "ok", "bob": "ok"}
 
 
+def test_enrich_films_does_not_fall_back_to_tmdb_poster(tmp_path):
+    from app.services.batch_year import enrich_films
+
+    class _EmptyResolver:
+        stats = {"fetched": 0, "cache_hits": 0, "not_found": 0, "no_poster": 0, "failed": 0}
+
+        def resolve(self, slug: str):
+            self.stats["no_poster"] += 1
+            return None
+
+        def close(self):
+            pass
+
+    meta: dict = {}
+    meta_path = tmp_path / "film_meta.json"
+    enrich_films(
+        {"heat": {"title": "Heat", "year": 1995}},
+        meta=meta,
+        meta_path=meta_path,
+        resolver=_EmptyResolver(),
+        enrich_film=lambda *a: {
+            "tmdb_fetched": True,
+            "tmdb_id": 949,
+            "runtime": 170,
+            "directors": ["Michael Mann"],
+            "cast": ["Al Pacino"],
+            "genres": ["Crime"],
+            "tmdb_poster": "https://image.tmdb.org/t/p/w342/heat.jpg",
+        },
+        force=False,
+    )
+    assert meta["heat"]["poster_url"] is None
+    assert meta["heat"]["poster_source"] is None
+    assert meta["heat"]["tmdb_id"] == 949
+    assert meta["heat"]["runtime"] == 170
+
+
 def test_poster_line_counts_sources_and_warns_when_blocked():
     from app.services.batch_year import _format_posters
 

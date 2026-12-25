@@ -210,7 +210,7 @@ def test_letterboxd_poster_wins_over_tmdb():
     assert assigned_poster(row, film) == ("https://a.ltrbxd.com/heat.jpg", "letterboxd")
 
 
-def test_tmdb_fills_only_a_blank_top_rated_row():
+def test_blank_top_rated_row_stays_blank_without_tmdb():
     payload = {
         "entries": [
             {"title": "Heat", "slug": "heat", "release_year": 1995},
@@ -225,10 +225,30 @@ def test_tmdb_fills_only_a_blank_top_rated_row():
         return "https://image.tmdb.org/t/p/w342/heat.jpg"
 
     fill_posters(payload, {}, tmdb_lookup=lookup)
-    assert calls == ["Heat"]
-    assert payload["stats"]["top_rated"][0]["poster_source"] == "tmdb"
-    assert payload["entries"][0]["poster_url"].endswith("/heat.jpg")
+    assert calls == []
+    assert "poster_url" not in payload["stats"]["top_rated"][0]
+    assert "poster_url" not in payload["entries"][0]
     assert "poster_url" not in payload["entries"][1]
+
+
+def test_read_path_clears_a_stored_tmdb_poster():
+    payload = {
+        "entries": [{
+            "title": "Heat",
+            "slug": "heat",
+            "poster_url": "https://image.tmdb.org/t/p/w342/heat.jpg",
+            "poster_source": "tmdb",
+        }],
+        "stats": {"top_rated": [{
+            "title": "Heat",
+            "slug": "heat",
+            "poster_url": "https://image.tmdb.org/t/p/w342/heat.jpg",
+            "poster_source": "letterboxd",
+        }]},
+    }
+    fill_posters(payload, {})
+    assert payload["entries"][0]["poster_url"] is None
+    assert payload["stats"]["top_rated"][0]["poster_url"] is None
 
 
 def _diary(username: str, entries: list[dict]) -> dict:
@@ -273,7 +293,6 @@ async def test_read_uses_supabase_payload_and_catalog_poster(monkeypatch):
 
     monkeypatch.setattr("app.services.year_store.load_wrap_row", row)
     monkeypatch.setattr("app.services.year_store.load_film_map", films)
-    monkeypatch.setattr("app.services.diary_year._tmdb_poster", lambda *_a, **_k: (_ for _ in ()).throw(AssertionError("tmdb")))
 
     published = await read_published_year("ada", 2026)
     assert published["state"] == "ready"
@@ -380,7 +399,6 @@ async def test_read_never_searches_tmdb_for_a_blank_poster(monkeypatch):
 
     monkeypatch.setattr("app.services.year_store.load_wrap_row", row)
     monkeypatch.setattr("app.services.year_store.load_film_map", no_films)
-    monkeypatch.setattr("app.services.diary_year._tmdb_poster", lambda *_a, **_k: (_ for _ in ()).throw(AssertionError("tmdb")))
 
     published = await read_published_year("ada", 2026)
     assert published["state"] == "ready"
@@ -400,7 +418,6 @@ async def test_read_falls_back_to_static_json_then_being_prepared(monkeypatch, t
 
     monkeypatch.setattr("app.services.year_store.load_wrap_row", no_row)
     monkeypatch.setattr("app.services.year_store.load_film_map", no_films)
-    monkeypatch.setattr("app.services.diary_year._tmdb_poster", lambda *_a, **_k: None)
 
     missing = await read_published_year("zzznone", 2026)
     assert missing["state"] == "being_prepared"

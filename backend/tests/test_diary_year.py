@@ -418,13 +418,9 @@ def test_stored_diary_view_does_not_call_tmdb(tmp_path, monkeypatch):
         "coverage": {"source": "diary_html", "partial": False},
     }), encoding="utf-8")
 
-    def poster(*_args, **_kwargs):
-        raise AssertionError("tmdb")
-
     def fetch(*_args, **_kwargs):
         raise AssertionError("letterboxd")
 
-    monkeypatch.setattr("app.services.diary_year._tmdb_poster", poster)
     served = get_year_wrapped("ada", 2026, fetch=fetch)
     assert served["stored"] is True
     assert served["stats"]["top_rated"][0]["poster_url"] is None
@@ -432,13 +428,6 @@ def test_stored_diary_view_does_not_call_tmdb(tmp_path, monkeypatch):
 
 def test_public_rss_view_does_not_call_tmdb(monkeypatch):
     monkeypatch.setenv("TMDB_API_KEY", "test-key")
-    called = {"n": 0}
-
-    def poster(*_args, **_kwargs):
-        called["n"] += 1
-        return "https://image.tmdb.org/t/p/w342/heat.jpg"
-
-    monkeypatch.setattr("app.services.diary_year._tmdb_poster", poster)
     rss = (
         "<?xml version='1.0' encoding='utf-8'?>"
         '<rss version="2.0" xmlns:letterboxd="https://letterboxd.com"><channel><item>'
@@ -453,7 +442,6 @@ def test_public_rss_view_does_not_call_tmdb(monkeypatch):
         return _page(rss, url=url, headers={"content-type": "application/rss+xml"})
 
     payload = get_year_wrapped("newuser", 2026, fetch=fetch, sleeper=lambda _s: None)
-    assert called["n"] == 0
     assert payload["source"] == "rss"
     assert payload["stats"]["top_rated"][0]["title"] == "Heat"
     assert payload["stats"]["top_rated"][0]["poster_url"] is None

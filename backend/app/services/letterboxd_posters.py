@@ -3,8 +3,8 @@
 Poster URLs come from the film page itself (letterboxd.com/film/<slug>/), the
 same image Letterboxd shows. The page is fetched once per slug (cached),
 politely rate limited, and retried. The 600x900 URL is rewritten to the
-230x345 rendition, which loads when hotlinked from movieswrapped.com. TMDB
-stays the fallback only when Letterboxd gives nothing.
+230x345 rendition, which loads when hotlinked from movieswrapped.com. When
+Letterboxd has no poster, the URL stays empty.
 
 This runs from a home IP (the laptop). Datacenter hosts get a Cloudflare
 challenge, which stops the run as "blocked" instead of looking like missing
@@ -74,7 +74,20 @@ def poster_source_for_url(url: Any) -> Optional[str]:
 
 
 def is_letterboxd_poster_url(url: Any) -> bool:
-    return poster_source_for_url(url) == "letterboxd"
+    """True only for a real Letterboxd film poster on a.ltrbxd.com.
+
+    The empty-poster placeholder and backdrop crops are not film posters.
+    """
+    text = url.strip() if isinstance(url, str) else ""
+    if not text or poster_source_for_url(text) != "letterboxd":
+        return False
+    host = (urlparse(text).hostname or "").lower()
+    if host != "a.ltrbxd.com":
+        return False
+    lowered = text.lower()
+    if "empty-poster" in lowered or "/backdrop" in lowered or "film-backdrop" in lowered:
+        return False
+    return True
 
 
 def poster_cache_path(default: Optional[str] = None) -> Path:
@@ -110,27 +123,63 @@ def _resize(url: str, w: str, h: str) -> str:
     return url.replace(f"-0-{w}-0-{h}-crop", f"-0-{POSTER_WIDTH}-0-{POSTER_HEIGHT}-crop", 1)
 
 
+def _portrait_crop(width: str, height: str) -> bool:
+    try:
+        return int(height) > int(width)
+    except (TypeError, ValueError):
+        return False
+
+
+def _poster_from_match(url: str, width: str, height: str) -> Optional[str]:
+    if not _portrait_crop(width, height):
+        return None
+    resized = _resize(url, width, height)
+    return resized if is_letterboxd_poster_url(resized) else None
+
+
 def poster_url_from_film_html(html: str, slug: str) -> Optional[str]:
     """The film's own poster, resized to 230x345.
 
-    The JSON-LD image is the film poster. The film-poster URLs in the markup
-    are the fallback, preferring a file named after the slug.
+    JSON-LD ``image`` is preferred when it is a portrait poster crop. Older
+    pages still expose the poster in ``film-poster`` markup. Empty-poster
+    placeholders, landscape backdrops, and ``og:image`` backdrops are ignored.
     """
     text = html or ""
     ld = LD_IMAGE_RE.search(text)
     if ld:
-        return _resize(ld.group("url"), ld.group("w"), ld.group("h"))
+        poster = _poster_from_match(ld.group("url"), ld.group("w"), ld.group("h"))
+        if poster:
+            return poster
+    preferred_230: Optional[str] = None
     best: Optional[re.Match[str]] = None
     for match in POSTER_RE.finditer(text):
+        if not _portrait_crop(match.group("w"), match.group("h")):
+            continue
         name = match.group("name")
-        if name.endswith("-" + slug) or name == slug:
+        named = name.endswith("-" + slug) or name == slug
+        if match.group("w") == str(POSTER_WIDTH) and match.group("h") == str(POSTER_HEIGHT) and named:
+            preferred_230 = match.group(0)
+            break
+        if named:
             best = match
             break
         if best is None:
             best = match
+        if (
+            preferred_230 is None
+            and match.group("w") == str(POSTER_WIDTH)
+            and match.group("h") == str(POSTER_HEIGHT)
+        ):
+            preferred_230 = match.group(0)
+    if best is not None:
+        name = best.group("name")
+        if name.endswith("-" + slug) or name == slug:
+            return _poster_from_match(best.group(0), best.group("w"), best.group("h"))
+    if preferred_230:
+        return preferred_230 if is_letterboxd_poster_url(preferred_230) else None
     if best is None:
         return None
-    return _resize(best.group(0), best.group("w"), best.group("h"))
+    return _poster_from_match(best.group(0), best.group("w"), best.group("h"))
 
 
 def _looks_blocked(page: FetchedPage) -> bool:

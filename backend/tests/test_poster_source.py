@@ -63,13 +63,11 @@ def test_resolver_cache_drops_foreign_urls(tmp_path):
 # --- the original pairing bug --------------------------------------------
 
 
-def test_attach_posters_labels_its_tmdb_poster(monkeypatch):
+def test_attach_posters_does_not_fill_from_tmdb(monkeypatch):
     monkeypatch.setenv("TMDB_API_KEY", "test-key")
-    monkeypatch.setattr("app.services.diary_year._tmdb_poster", lambda title, year: TMDB_URL)
     stats = {"top_rated": [{"title": "Heat", "release_year": 1995}]}
     _attach_posters(stats)
-    assert stats["top_rated"][0]["poster_url"] == TMDB_URL
-    assert stats["top_rated"][0]["poster_source"] == "tmdb"
+    assert stats["top_rated"][0].get("poster_url") is None
 
 
 def test_rescrape_keeps_a_stored_letterboxd_poster_over_a_fresh_tmdb_one():
@@ -132,9 +130,9 @@ def test_assigned_poster_does_not_prefer_a_tmdb_url_labelled_letterboxd():
     assert assigned_poster(row, film) == (LB_URL, "letterboxd")
 
 
-def test_assigned_poster_names_a_tmdb_film_url_tmdb_not_letterboxd():
+def test_assigned_poster_does_not_serve_a_stored_tmdb_url():
     row = {"poster_url": TMDB_URL, "poster_source": "letterboxd"}
-    assert assigned_poster(row, None) == (TMDB_URL, "tmdb")
+    assert assigned_poster(row, None) == (None, None)
 
 
 def test_assigned_poster_returns_a_real_letterboxd_film_poster():
@@ -199,7 +197,8 @@ def test_film_row_corrects_a_meta_entry_labelled_letterboxd():
     from app.services.batch_year import _film_row
 
     row = _film_row({"slug": "heat", "title": "Heat", "poster_url": TMDB_URL, "poster_source": "letterboxd"})
-    assert row["poster_source"] == "tmdb"
+    assert row["poster_url"] is None
+    assert row["poster_source"] is None
 
 
 def test_enrich_films_repairs_a_cached_meta_entry_labelled_letterboxd(tmp_path):
@@ -216,8 +215,8 @@ def test_enrich_films_repairs_a_cached_meta_entry_labelled_letterboxd(tmp_path):
         meta=meta, meta_path=meta_path, resolver=resolver,
         enrich_film=lambda *a: {"tmdb_fetched": True}, force=False,
     )
-    assert meta["heat"]["poster_url"] == TMDB_URL
-    assert meta["heat"]["poster_source"] == "tmdb"
+    assert meta["heat"]["poster_url"] is None
+    assert meta["heat"]["poster_source"] is None
 
 
 # --- follower refresh enrich ---------------------------------------------

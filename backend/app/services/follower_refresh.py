@@ -15,17 +15,9 @@ that run also refreshes everyone already on the list. There is no webhook.
 
     10 4 * * * cd /path/to/movieswrapped/backend && python -m app.services.follower_refresh --seed semihmutsuz
 
-Poster URLs can be filled later without touching Letterboxd. That path only
-calls TMDB for each stored ``stats.top_rated`` row that is still missing a
-poster. It needs ``TMDB_API_KEY`` and never fetches diary HTML:
-
-    cd backend
-    export TMDB_API_KEY=...
-    python -m app.services.follower_refresh --enrich-posters --year 2026
-
 Letterboxd's own poster for every top-rated film comes from the film page
-(--letterboxd-posters, run from a home IP). TMDB is only the fallback, and
---overwrite replaces poster URLs that are already stored:
+(--letterboxd-posters, run from a home IP). When Letterboxd has no poster,
+the URL stays empty. --overwrite replaces poster URLs that are already stored:
 
     python -m app.services.follower_refresh --letterboxd-posters --overwrite --year 2026
 
@@ -36,8 +28,7 @@ and try that request once more. A failure leaves any file already stored.
 
 Diary HTML is Cloudflare-challenged from this project's datacenter hosts. Run
 the scrape command from a home network. Commit backend/data/year_wrapped
-afterwards so the site can serve the files. ``--enrich-posters`` is safe on any
-host that can reach api.themoviedb.org.
+afterwards so the site can serve the files.
 """
 
 from __future__ import annotations
@@ -59,7 +50,6 @@ from app.services.diary_year import (
     FetchedPage,
     HEADERS,
     _attach_posters,
-    _tmdb_poster,
     _classify,
     compute_year_stats,
     load_stored_year,
@@ -470,12 +460,7 @@ def enrich_stored_posters(
     *,
     only: Optional[list[str]] = None,
 ) -> dict[str, Any]:
-    """Fill missing top_rated posters from TMDB. Does not contact Letterboxd."""
-    if not os.getenv("TMDB_API_KEY", "").strip():
-        raise DiaryYearError(
-            "tmdb_key_missing",
-            "Set TMDB_API_KEY before enriching posters. This step does not scrape Letterboxd.",
-        )
+    """Leave stored posters unchanged. TMDB is not a poster source."""
     started = time.perf_counter()
     if only is None:
         targets = _stored_usernames(year)
@@ -547,7 +532,7 @@ def enrich_letterboxd_posters(
     *,
     only: Optional[list[str]] = None,
     overwrite: bool = False,
-    tmdb_fallback: bool = True,
+    tmdb_fallback: bool = False,
     resolver: Optional[PosterResolver] = None,
     delay: float = 1.2,
 ) -> dict[str, Any]:
@@ -555,7 +540,7 @@ def enrich_letterboxd_posters(
 
     One film-page request per unique film (cached by slug). Without overwrite,
     rows that already have a poster are left alone. A film Letterboxd cannot
-    give a poster for keeps its stored poster, or gets TMDB's when it has none.
+    give a poster for stays empty. ``tmdb_fallback`` is ignored.
     """
     started = time.perf_counter()
     if only is None:
@@ -570,7 +555,7 @@ def enrich_letterboxd_posters(
         configured = os.getenv("LETTERBOXD_POSTER_CACHE", "").strip()
         cache_path = Path(configured) if configured else Path(__file__).resolve().parents[2] / "tmdb_cache" / "letterboxd_posters.json"
         resolver = PosterResolver(fetch=chrome131_fetch, delay=delay, cache_path=cache_path)
-    use_tmdb = tmdb_fallback and bool(os.getenv("TMDB_API_KEY", "").strip())
+    del tmdb_fallback
     report: dict[str, Any] = {
         "year": year,
         "started_at": _now(),
@@ -610,15 +595,15 @@ def enrich_letterboxd_posters(
                     poster = None
                 source = "letterboxd"
                 if not poster:
-                    if row.get("poster_url"):
-                        counts["kept_existing"] += 1
-                        continue
-                    poster = _tmdb_poster(str(row.get("title") or ""), row.get("release_year")) if use_tmdb else None
-                    source = "tmdb"
-                if not poster:
                     counts["missing"] += 1
+                    if overwrite and row.get("poster_url") and not is_letterboxd_poster_url(row.get("poster_url")):
+                        row["poster_url"] = None
+                        row["poster_source"] = None
+                        changed += 1
+                    elif row.get("poster_url"):
+                        counts["kept_existing"] += 1
                     continue
-                counts["letterboxd" if source == "letterboxd" else "tmdb_fallback"] += 1
+                counts["letterboxd"] += 1
                 if row.get("poster_url") != poster or row.get("poster_source") != source:
                     row["poster_url"] = poster
                     row["poster_source"] = source
@@ -655,12 +640,12 @@ def main(argv: Optional[list[str]] = None) -> int:
     parser.add_argument(
         "--enrich-posters",
         action="store_true",
-        help="Fill missing stats.top_rated posters via TMDB only. Does not scrape Letterboxd.",
+        help="Does not fill posters from TMDB. Use --letterboxd-posters on a home IP.",
     )
     parser.add_argument(
         "--letterboxd-posters",
         action="store_true",
-        help="Set stats.top_rated posters from each Letterboxd film page (home IP only). TMDB is the fallback.",
+        help="Set stats.top_rated posters from each Letterboxd film page (home IP only). Empty stays empty.",
     )
     parser.add_argument("--overwrite", action="store_true", help="With --letterboxd-posters: replace posters that are already stored.")
     parser.add_argument("--film-delay", type=float, default=1.2, help="Seconds between Letterboxd film page requests.")

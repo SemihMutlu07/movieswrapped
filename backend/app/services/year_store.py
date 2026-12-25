@@ -187,22 +187,20 @@ def _honest_pair(url: Optional[str], declared: Any) -> tuple[Optional[str], Opti
 
 
 def assigned_poster(row: dict[str, Any], film: Optional[dict[str, Any]]) -> tuple[Optional[str], Optional[str]]:
-    """Letterboxd poster first, then a poster already on the row, then TMDB.
+    """A Letterboxd poster from the films catalog, then from the row.
 
-    Only a ltrbxd.com URL counts as a Letterboxd poster. A stored source label
-    never makes a TMDB URL win or get named Letterboxd.
+    TMDB URLs are never served. When neither side has a Letterboxd poster,
+    the published poster stays empty.
     """
+    from app.services.letterboxd_posters import is_letterboxd_poster_url
+
     film = film or {}
     film_url, film_source = _honest_pair(_poster_url(film.get("poster_url")), film.get("poster_source"))
     row_url, row_source = _honest_pair(_poster_url(row.get("poster_url")), row.get("poster_source"))
-    if film_url and film_source == "letterboxd":
+    if film_url and film_source == "letterboxd" and is_letterboxd_poster_url(film_url):
         return film_url, "letterboxd"
-    if row_url and row_source == "letterboxd":
+    if row_url and row_source == "letterboxd" and is_letterboxd_poster_url(row_url):
         return row_url, "letterboxd"
-    if row_url:
-        return row_url, row_source or "tmdb"
-    if film_url:
-        return film_url, film_source or "tmdb"
     return None, None
 
 
@@ -211,34 +209,31 @@ def fill_posters(
     films_by_slug: dict[str, dict[str, Any]],
     tmdb_lookup: Optional[Callable[[str, Optional[int]], Optional[str]]] = None,
 ) -> dict[str, Any]:
-    """Put a poster on every diary row we can, without calling Letterboxd.
+    """Put a Letterboxd poster on every diary row we can, without calling Letterboxd.
 
-    The films catalog is the Letterboxd poster when the batch stored one, and
-    TMDB otherwise. A live TMDB search runs only for ``stats.top_rated`` rows
-    that are still blank, then that poster is copied onto the matching entry.
+    The films catalog supplies the poster when it stored a Letterboxd URL.
+    Stored ``image.tmdb.org`` posters are cleared on the published payload.
+    ``tmdb_lookup`` is ignored: a blank row stays blank.
     """
+    del tmdb_lookup
     stats = payload.get("stats") if isinstance(payload.get("stats"), dict) else {}
     top = [row for row in (stats.get("top_rated") or []) if isinstance(row, dict)]
     entries = [row for row in (payload.get("entries") or []) if isinstance(row, dict)]
 
-    def apply_row(row: dict[str, Any], *, allow_tmdb: bool) -> None:
+    def apply_row(row: dict[str, Any]) -> None:
         slug = film_slug(row)
         url, source = assigned_poster(row, films_by_slug.get(slug))
-        if url is None and allow_tmdb and tmdb_lookup is not None:
-            try:
-                found = tmdb_lookup(str(row.get("title") or ""), row.get("release_year"))
-            except Exception:
-                found = None
-            if _poster_url(found):
-                url, source = found, "tmdb"
         if url:
             row["poster_url"] = url
             row["poster_source"] = source
+        elif "poster_url" in row or "poster_source" in row:
+            row["poster_url"] = None
+            row["poster_source"] = None
 
     for row in entries:
-        apply_row(row, allow_tmdb=False)
+        apply_row(row)
     for row in top:
-        apply_row(row, allow_tmdb=True)
+        apply_row(row)
     by_slug = {film_slug(row): row for row in top if film_slug(row) and _poster_url(row.get("poster_url"))}
     for row in entries:
         if _poster_url(row.get("poster_url")):
@@ -484,11 +479,10 @@ async def load_wrap_row(username: str, year: int) -> Optional[dict[str, Any]]:
 async def read_published_year(username: str, year: int) -> dict[str, Any]:
     """Supabase diary, then the static JSON file, then a being-prepared shell.
 
-    Letterboxd is not fetched. Posters and credits come from the stored row,
-    then ``films`` (Letterboxd poster, otherwise the stored TMDB poster, plus
-    runtime, cast, directors, and genres). There is no TMDB title search here:
-    its first result is often a different film or an alternate poster (#241),
-    so a row with no stored poster stays blank.
+    Letterboxd is not fetched. Posters come from the stored row or ``films``
+    only when the URL is a Letterboxd poster. A stored TMDB URL is not served,
+    and a blank row stays blank. Credits (runtime, cast, directors, genres)
+    still come from the films catalog.
     """
     from app.services.diary_year import load_stored_year
 
