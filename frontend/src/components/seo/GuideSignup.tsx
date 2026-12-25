@@ -10,14 +10,14 @@ import { useAfterDrop } from '@/components/year/DropCountdown';
 const COPY = {
   en: {
     title: 'Get your 2026 wrap',
-    before: 'Free and fan-made. Type your Letterboxd username and we email it to you on December 31.',
+    before: 'Free and fan-made. Type your Letterboxd username and we email it to you on January 1.',
     after: 'Free and fan-made. Type your Letterboxd username and we email it to you within a few days.',
     label: 'Letterboxd username',
     button: 'Get my wrap',
   },
   tr: {
     title: '2026 özetini al',
-    before: "Ücretsiz ve hayran yapımı. Letterboxd kullanıcı adını yaz, 31 Aralık'ta e-postana gönderelim.",
+    before: "Ücretsiz ve hayran yapımı. Letterboxd kullanıcı adını yaz, 1 Ocak'ta e-postana gönderelim.",
     after: 'Ücretsiz ve hayran yapımı. Letterboxd kullanıcı adını yaz, birkaç gün içinde e-postana gönderelim.',
     label: 'Letterboxd kullanıcı adı',
     button: 'Özetimi al',

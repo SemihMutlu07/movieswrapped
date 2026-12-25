@@ -55,7 +55,7 @@ async def year_wrapped(
     username: str = Query(""),
     year: int = Query(WRAPPED_YEAR),
 ):
-    # Phones on one mobile carrier often share an address, and on Dec 31 they all
+    # Phones on one mobile carrier often share an address, and on Jan 1 they all
     # open their wrap at once. Ready wraps come from memory, so this can be generous.
     enforce_rate_limit(request, "year_wrapped", limit=120, window=60)
     handle = username.strip().lstrip("@").lower()

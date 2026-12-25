@@ -42,6 +42,50 @@ describe('WaitlistSignup', () => {
     document.cookie = 'mw_country=; expires=Thu, 01 Jan 1970 00:00:00 GMT';
   });
 
+  it('keeps the username field and Find my diary without the public-diary hint', () => {
+    const hints = [
+      /your diary has to be public/i,
+      /we only read it, nothing is posted/i,
+      /günlüğün herkese açık olmalı/i,
+      /tu diario tiene que ser público/i,
+      /seu diário precisa ser público/i,
+      /diary-mu harus publik/i,
+      /你的日記必須是公開的/,
+    ];
+    const landings: Array<{
+      locale: 'en' | 'tr' | 'es' | 'pt-BR' | 'id' | 'zh-TW';
+      label: RegExp;
+      submit: RegExp;
+    }> = [
+      { locale: 'en', label: /letterboxd username/i, submit: /find my diary/i },
+      { locale: 'tr', label: /letterboxd kullanıcı adı/i, submit: /günlüğümü bul/i },
+      { locale: 'es', label: /usuario de letterboxd/i, submit: /buscar mi diario/i },
+      { locale: 'pt-BR', label: /usuário do letterboxd/i, submit: /achar meu diário/i },
+      { locale: 'id', label: /username letterboxd/i, submit: /cari diary-ku/i },
+      { locale: 'zh-TW', label: /letterboxd 使用者名稱/i, submit: /找我的日記/ },
+    ];
+
+    for (const landing of landings) {
+      const { unmount } = render(
+        <I18nProvider locale={landing.locale === 'tr' ? 'tr' : 'en'}>
+          {landing.locale === 'en' || landing.locale === 'tr' ? (
+            <WaitlistSignup />
+          ) : (
+            <JoinLocaleProvider locale={landing.locale}>
+              <WaitlistSignup />
+            </JoinLocaleProvider>
+          )}
+        </I18nProvider>,
+      );
+      expect(screen.getByLabelText(landing.label)).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: landing.submit })).toBeInTheDocument();
+      for (const hint of hints) {
+        expect(screen.queryByText(hint)).not.toBeInTheDocument();
+      }
+      unmount();
+    }
+  });
+
   it('shows the teaser count, then saves the spot with consent', async () => {
     fetchYearTeaser.mockResolvedValue({ ok: true, username: 'semihmutsuz', year: 2026, film_count: 47, capped: false, source: 'rss' });
     joinWaitlist.mockResolvedValue({ ok: true, on_list: true, already_joined: false, position: null, username: 'semihmutsuz', film_count: 47, capped: false });
@@ -93,11 +137,11 @@ describe('WaitlistSignup', () => {
     expect(JSON.stringify(analyticsMocks.trackEvent.mock.calls)).not.toMatch(/semihmutsuz|fan@example.com/);
   });
 
-  it('counts down to midnight on December 31 in Istanbul', () => {
-    expect(timeToDrop(Date.parse('2026-12-16T21:46:30+03:00'))).toEqual({ days: 14, hours: 2, minutes: 13, seconds: 30 });
+  it('counts down to midnight on January 1 in Istanbul', () => {
+    expect(timeToDrop(Date.parse('2026-12-16T21:46:30+03:00'))).toEqual({ days: 15, hours: 2, minutes: 13, seconds: 30 });
     expect(timeToDrop(DROP_AT - 1000)).toEqual({ days: 0, hours: 0, minutes: 0, seconds: 1 });
     expect(timeToDrop(DROP_AT)).toBe('out');
-    expect(timeToDrop(Date.parse('2027-01-01T00:00:00+03:00'))).toBeNull();
+    expect(timeToDrop(Date.parse('2027-01-02T00:00:00+03:00'))).toBeNull();
   });
 
   it('ticks every second on the page', () => {
@@ -361,7 +405,7 @@ describe('WaitlistSignup', () => {
 });
 
 describe('after the drop', () => {
-  it('drops the "on December 31" promise once the date has passed', async () => {
+  it('drops the "on January 1" promise once the date has passed', async () => {
     const realNow = Date.now;
     Date.now = () => Date.parse('2027-01-02T12:00:00+03:00');
     try {
@@ -371,7 +415,7 @@ describe('after the drop', () => {
       expect(await screen.findByText(/we send it within a few days/i)).toBeInTheDocument();
       await findDiary('someone');
       expect(await screen.findByText(/deleted after it is sent/i)).toBeInTheDocument();
-      expect(screen.queryByText(/December 31/i)).not.toBeInTheDocument();
+      expect(screen.queryByText(/January 1|Jan 1|December 31|Dec 31/i)).not.toBeInTheDocument();
     } finally {
       Date.now = realNow;
     }

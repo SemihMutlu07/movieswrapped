@@ -266,6 +266,7 @@ def test_enrich_posters_fills_top_rated_without_letterboxd(monkeypatch, tmp_path
     assert report["updated"][0]["posters_added"] == 1
     enriched = json.loads((tmp_path / "2026" / "semihmutsuz.json").read_text(encoding="utf-8"))
     assert enriched["stats"]["top_rated"][0]["poster_url"] == "https://image.tmdb.org/t/p/w342/fargo.jpg"
+    assert enriched["stats"]["top_rated"][0]["poster_source"] == "tmdb"
     assert enriched["source"] == "diary_html"
     assert enriched["entries"][0]["title"] == "Fargo"
 

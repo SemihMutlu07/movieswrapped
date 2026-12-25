@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 import LetterboxdLanding from '@/components/LetterboxdLanding';
 
-// The ZIP / username analyzer. During the December waitlist "/" redirects to
+// The ZIP / username analyzer. During the waitlist "/" redirects to
 // /join (see netlify.toml), so this is where the analyzer stays reachable.
 const TITLE = 'Upload your Letterboxd export: your whole history, wrapped';
 const DESCRIPTION =

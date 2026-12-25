@@ -707,6 +707,81 @@ def test_a_network_error_mid_run_is_retried_not_a_crash(tmp_path, monkeypatch):
     assert {row["username"]: row["status"] for row in result["rows"]} == {"alice": "ok", "bob": "ok"}
 
 
+def test_enrich_films_falls_back_to_tmdb_when_year_matches(tmp_path):
+    from app.services.batch_year import enrich_films
+
+    class _EmptyResolver:
+        stats = {"fetched": 0, "cache_hits": 0, "not_found": 0, "no_poster": 0, "failed": 0}
+
+        def resolve(self, slug: str):
+            self.stats["no_poster"] += 1
+            return None
+
+        def close(self):
+            pass
+
+    meta: dict = {}
+    meta_path = tmp_path / "film_meta.json"
+    enrich_films(
+        {"heat": {"title": "Heat", "year": 1995}},
+        meta=meta,
+        meta_path=meta_path,
+        resolver=_EmptyResolver(),
+        enrich_film=lambda *a: {
+            "tmdb_fetched": True,
+            "tmdb_id": 949,
+            "runtime": 170,
+            "directors": ["Michael Mann"],
+            "cast": ["Al Pacino"],
+            "genres": ["Crime"],
+            "tmdb_poster": "https://image.tmdb.org/t/p/w342/heat.jpg",
+            "tmdb_year": "1995-12-15",
+        },
+        force=False,
+    )
+    assert meta["heat"]["poster_url"] == "https://image.tmdb.org/t/p/w342/heat.jpg"
+    assert meta["heat"]["poster_source"] == "tmdb"
+    assert meta["heat"]["tmdb_id"] == 949
+    assert meta["heat"]["runtime"] == 170
+
+
+def test_enrich_films_skips_tmdb_fallback_when_year_mismatches(tmp_path):
+    from app.services.batch_year import enrich_films
+
+    class _EmptyResolver:
+        stats = {"fetched": 0, "cache_hits": 0, "not_found": 0, "no_poster": 0, "failed": 0}
+
+        def resolve(self, slug: str):
+            self.stats["no_poster"] += 1
+            return None
+
+        def close(self):
+            pass
+
+    meta: dict = {}
+    meta_path = tmp_path / "film_meta.json"
+    enrich_films(
+        {"the-tree-2015": {"title": "The Tree", "year": 2015}},
+        meta=meta,
+        meta_path=meta_path,
+        resolver=_EmptyResolver(),
+        enrich_film=lambda *a: {
+            "tmdb_fetched": True,
+            "tmdb_id": 1,
+            "runtime": 90,
+            "directors": [],
+            "cast": [],
+            "genres": [],
+            "tmdb_poster": "https://image.tmdb.org/t/p/w342/tree.jpg",
+            "tmdb_year": "2018-01-01",
+        },
+        force=False,
+    )
+    assert meta["the-tree-2015"]["poster_url"] is None
+    assert meta["the-tree-2015"]["poster_source"] is None
+    assert meta["the-tree-2015"]["tmdb_id"] == 1
+
+
 def test_poster_line_counts_sources_and_warns_when_blocked():
     from app.services.batch_year import _format_posters
 

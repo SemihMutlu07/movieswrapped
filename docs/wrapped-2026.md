@@ -22,8 +22,8 @@ flowchart LR
   mail --> done["Ticket<br/>place in line"]
   done -->|invite a friend| join
   done --> confirm["Waitlist email"]
-  confirm --> wait["Dec 31 send"]
-  wait --> wrap["Dec 31 wrap email"]
+  confirm --> wait["Jan 1 send"]
+  wait --> wrap["Jan 1 wrap email"]
   wrap --> year["/year live wrap"]
   year -.->|to replace with| story["Wrapped story<br/>14 screens"]
   story --> card["Share card"]
@@ -50,7 +50,7 @@ flowchart LR
 ### Emails (2026 look)
 
 <table>
-<tr><td align="center"><img src="wrapped-2026/email-1-waitlist.jpg" width="180" alt="Waitlist email"><br>Waitlist email</td><td align="center"><img src="wrapped-2026/email-2-wrap.jpg" width="180" alt="Dec 31 wrap email"><br>Dec 31 wrap email</td><td align="center"><img src="wrapped-2026/email-3-unsubscribe.jpg" width="180" alt="Unsubscribe page"><br>Unsubscribe page</td></tr>
+<tr><td align="center"><img src="wrapped-2026/email-1-waitlist.jpg" width="180" alt="Waitlist email"><br>Waitlist email</td><td align="center"><img src="wrapped-2026/email-2-wrap.jpg" width="180" alt="Jan 1 wrap email"><br>Jan 1 wrap email</td><td align="center"><img src="wrapped-2026/email-3-unsubscribe.jpg" width="180" alt="Unsubscribe page"><br>Unsubscribe page</td></tr>
 </table>
 
 ### Wrapped (demo)
@@ -72,7 +72,7 @@ To retake every picture, build the site and run `python tools/wrapped-2026/scree
 
 ## Closed until the drop
 
-`netlify.toml` sends `/year`, `/u/...`, `/story`, `/lab` and `/dev` to `/join` until December 31, so nobody finds the wraps early. That also closes the overview page on the live site; open it with `npm run dev:frontend`. The wrap emails link to `/year`, so **delete the block between `BEGIN pre-drop redirects` and `END pre-drop redirects` and deploy before any wrap email goes out**, the December 30 test included.
+`netlify.toml` sends `/year`, `/u/...`, `/story`, `/lab` and `/dev` to `/join` until January 1, so nobody finds the wraps early. That also closes the overview page on the live site; open it with `npm run dev:frontend`. The wrap emails link to `/year`, so **delete the block between `BEGIN pre-drop redirects` and `END pre-drop redirects` and deploy before any wrap email goes out**, the December 30 test included.
 
 ## Logo
 

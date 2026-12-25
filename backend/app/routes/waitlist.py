@@ -1,4 +1,4 @@
-"""Waitlist for the 2026 year wrap: save username, email and consent until the Dec 31 drop."""
+"""Waitlist for the 2026 year wrap: save username, email and consent until the Jan 1 drop."""
 
 from __future__ import annotations
 

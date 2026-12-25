@@ -86,14 +86,14 @@
   status = 301
   force = true
 
-# December waitlist: `/` 302s to /join until the Dec 31 drop. While this
+# Waitlist: `/` 302s to /join until the Jan 1 drop. While this
 # redirect exists, /join is the indexable English URL (ENGLISH_LANDING_PATH
-# in frontend/src/lib/landings.ts). On Dec 31: delete this block, set that
+# in frontend/src/lib/landings.ts). On Jan 1: delete this block, set that
 # constant to `/`, and 301 /join to `/`. The analyzer stays at /upload.
 #
 # First, by browser language: a Turkish phone opening movieswrapped.com gets the
 # Turkish signup page. Only `/` does this, so the language links always work.
-# Crawlers send no language and get /join. Delete these four on Dec 31 too.
+# Crawlers send no language and get /join. Delete these four on Jan 1 too.
 [[redirects]]
   from = "/"
   to = "/tr"
@@ -128,7 +128,7 @@
   status = 302
   force = true
 
-# TEMPORARY, until the Dec 31 drop: pages nobody should find early go to /join.
+# TEMPORARY, until the Jan 1 drop: pages nobody should find early go to /join.
 # The .txt files are what the site's own links load, so those are closed too.
 # DELETE THIS WHOLE BLOCK BEFORE THE WRAP EMAILS GO OUT: they link to /year.
 # BEGIN pre-drop redirects
