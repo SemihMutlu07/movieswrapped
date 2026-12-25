@@ -1125,7 +1125,7 @@
 .wr-foot[data-in] { transition: opacity 0.6s, translate 0.6s var(--out); }
 .wr-film { font-size: 6cqw; }
 .wr-five { display: flex; gap: 1.3cqw; margin: 5cqw 0 3cqw; font-size: 8cqw; line-height: 1; color: var(--acc); }
-.wr-who { align-items: center; margin-top: 7cqw; }
+.wr-who { align-items: center; margin-top: calc(6 * var(--u)); }
 .wr-days, .wr-dots { margin-top: 7cqw; }
 .wr-days { margin-top: auto; }
 

@@ -298,14 +298,14 @@ function PersonCard({ id, role, story, copy, locale, motion }: CardProps & { id:
       : best <= 0
         ? copy.personNone(wrapInt(locale, count))
         : copy.personBest(wrapInt(locale, count), wrapNumber(locale, best))
-  const portraitWidth = sparse ? 38 : 30
+  const portraitWidth = sparse ? 38 : 24
   return (
     <Shell id={id} motion={motion}>
       <div className="wr-p">
         <Title text={role === 'actor' ? wrapTitles(locale).actor(capitals(person.name), count) : wrapTitles(locale).director(capitals(person.name), count)} />
         <div className="wr-who wr-up" style={delay(0.2)}>
           {photo ? (
-            <div className="portrait" style={{ ['--pw' as string]: `${portraitWidth}cqw` }}>
+            <div className="portrait" style={{ ['--pw' as string]: `calc(${portraitWidth} * var(--u))` }}>
               {/* the TMDB 2:3 photo whole: no crop, no text on it */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={photo} alt={person.name} />

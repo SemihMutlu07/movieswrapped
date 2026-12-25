@@ -112,6 +112,20 @@ for (const viewport of [
   })
 }
 
+test('a portrait, three title lines and two rows of films fit a short phone', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 })
+  for (const lang of ['en', 'fr', 'id']) {
+    await page.goto(`/dev/story-fixtures?fixture=compare&lang=${lang}&beat=08-oyuncu`)
+    await expect(page.locator('.wr-who .portrait img')).toBeVisible()
+    await page.waitForTimeout(1700)
+    const spare = await page.evaluate(() => {
+      const films = document.querySelector('.wr-pg')!.getBoundingClientRect().bottom
+      return document.querySelector('.wr-brand')!.getBoundingClientRect().top - films
+    })
+    expect(spare, lang).toBeGreaterThanOrEqual(0)
+  }
+})
+
 test('hold pauses the parade and the story carries on after', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 693 })
   await page.goto('/dev/story-fixtures?fixture=compare&lang=tr&beat=02-toplam')
