@@ -258,6 +258,71 @@ def fill_posters(
             continue
         row["poster_url"] = match.get("poster_url")
         row["poster_source"] = match.get("poster_source")
+    fill_film_twin_posters(payload, films_by_slug)
+    return payload
+
+
+def _film_twin_films(twin: dict[str, Any]) -> list[dict[str, Any]]:
+    films: list[dict[str, Any]] = []
+    for key in ("core_film", "wildcard_film", "gift_film"):
+        row = twin.get(key)
+        if isinstance(row, dict):
+            films.append(row)
+    for row in twin.get("unseen_favorites") or []:
+        if isinstance(row, dict):
+            films.append(row)
+    return films
+
+
+def film_twin_slugs(payload: dict[str, Any]) -> list[str]:
+    stats = payload.get("stats") if isinstance(payload.get("stats"), dict) else {}
+    twin = stats.get("film_twin")
+    if not isinstance(twin, dict):
+        return []
+    slugs: list[str] = []
+    for row in _film_twin_films(twin):
+        slug = film_slug(row)
+        if slug:
+            slugs.append(slug)
+    return slugs
+
+
+def fill_film_twin_posters(
+    payload: dict[str, Any],
+    films_by_slug: dict[str, dict[str, Any]],
+) -> dict[str, Any]:
+    """Refresh Film Twin posters from the films catalog. Never calls TMDB.
+
+    Letterboxd from ``films`` wins, then a Letterboxd URL already on the twin
+    film, then a stored TMDB poster. A live TMDB search is not used here.
+    """
+    stats = payload.get("stats") if isinstance(payload.get("stats"), dict) else {}
+    twin = stats.get("film_twin")
+    if not isinstance(twin, dict):
+        return payload
+    for film in _film_twin_films(twin):
+        slug = film_slug(film)
+        catalog = films_by_slug.get(slug) or {}
+        row = {
+            "slug": slug,
+            "poster_url": film.get("poster") or film.get("poster_url"),
+            "poster_source": film.get("poster_source"),
+        }
+        url, source = assigned_poster(row, catalog)
+        if url:
+            film["poster"] = url
+            film["poster_source"] = source
+        if not film.get("year") and catalog.get("year") is not None:
+            try:
+                year = int(catalog["year"])
+            except (TypeError, ValueError):
+                year = None
+            if year:
+                film["year"] = year
+        if slug and not film.get("film_url"):
+            film["film_url"] = f"https://letterboxd.com/film/{slug}/"
+        if slug and not film.get("slug"):
+            film["slug"] = slug
     return payload
 
 
@@ -428,7 +493,7 @@ def load_wraps_sync(year: int) -> Optional[dict[str, dict[str, Any]]]:
 
 # What the /u read path needs from films: poster plus the credits the story
 # uses for hours, longest film, and the actor card. The batch keeps "*".
-FILM_WRAP_COLUMNS = "slug,poster_url,poster_source,runtime,directors,cast,genres"
+FILM_WRAP_COLUMNS = "slug,poster_url,poster_source,year,runtime,directors,cast,genres"
 FILM_POSTER_COLUMNS = FILM_WRAP_COLUMNS
 # year_wrapped columns the /u read path uses. Skips the ``stats`` copy (payload holds it) and bookkeeping.
 WRAP_READ_COLUMNS = "username,year,status,last_error,payload"
@@ -546,6 +611,7 @@ async def read_published_year(username: str, year: int) -> dict[str, Any]:
             slug = film_slug(entry)
             if slug:
                 slugs.append(slug)
+    slugs.extend(film_twin_slugs(chosen if isinstance(chosen, dict) else {}))
     films = await load_film_map(slugs, columns=FILM_WRAP_COLUMNS)
     published = _as_ready(chosen, username, year, store)
     catalog = films or {}

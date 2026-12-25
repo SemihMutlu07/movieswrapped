@@ -361,9 +361,10 @@ export interface YearWrappedPayload {
       profile_url?: string;
       match_pct?: number;
       shared_count?: number;
-      core_film?: { slug?: string; title?: string; poster?: string; user_rating?: number; twin_rating?: number };
-      wildcard_film?: { slug?: string; title?: string; poster?: string; user_rating?: number; twin_rating?: number };
-      gift_film?: { slug?: string; title?: string; poster?: string; twin_rating?: number };
+      core_film?: { slug?: string; title?: string; poster?: string; year?: number; film_url?: string; user_rating?: number; twin_rating?: number };
+      wildcard_film?: { slug?: string; title?: string; poster?: string; year?: number; film_url?: string; user_rating?: number; twin_rating?: number };
+      gift_film?: { slug?: string; title?: string; poster?: string; year?: number; film_url?: string; twin_rating?: number };
+      unseen_favorites?: { slug?: string; title?: string; poster?: string; year?: number; film_url?: string; twin_rating?: number }[];
     } | null;
   };
   entries?: YearWrappedEntry[];

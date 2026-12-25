@@ -13,6 +13,10 @@ function TwinPoster({ film }: { film: FilmTwinFilm }) {
   )
 }
 
+function filmCaption(film: FilmTwinFilm): string {
+  return film.year ? `${film.title} (${film.year})` : film.title
+}
+
 function SharedFilm({
   film,
   label,
@@ -59,10 +63,13 @@ export function FilmTwinCard({
         wildcard: 'Wildcard',
         gift: 'Gift film',
         giftLine: `They gave it ${twin.giftFilm.twinRating}★ — you haven't logged it yet`,
+        unseen: 'More they loved',
+        unseenLine: (rating: number | null) => `${rating}★`,
         you: 'You',
         them: 'Them',
         optOut: 'Opt out of Film Twin',
         label: 'Film Twin',
+        openFilm: (title: string) => `Open ${title} on Letterboxd`,
       }
     : {
         kicker: 'Film Twin',
@@ -72,10 +79,13 @@ export function FilmTwinCard({
         wildcard: 'Joker',
         gift: 'Hediye film',
         giftLine: `O ${twin.giftFilm.twinRating}★ verdi — sen henüz kaydetmedin`,
+        unseen: 'Onun sevdikleri',
+        unseenLine: (rating: number | null) => `${rating}★`,
         you: 'Sen',
         them: 'O',
         optOut: "Film Twin'den çık",
         label: 'Film Twin',
+        openFilm: (title: string) => `${title} — Letterboxd`,
       }
 
   return (
@@ -122,14 +132,49 @@ export function FilmTwinCard({
           <SharedFilm film={twin.coreFilm} label={copy.core} youLabel={copy.you} twinLabel={copy.them} />
           <SharedFilm film={twin.wildcardFilm} label={copy.wildcard} youLabel={copy.you} twinLabel={copy.them} />
         </div>
-        <div className="film-twin-gift">
+        <a
+          className="film-twin-gift"
+          href={twin.giftFilm.filmUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={copy.openFilm(twin.giftFilm.title)}
+          onPointerDown={(event) => event.stopPropagation()}
+          onPointerUp={(event) => event.stopPropagation()}
+        >
           <TwinPoster film={twin.giftFilm} />
           <div>
             <p className="slab-kicker hi2">{copy.gift}</p>
-            <p className="slab-tt">{twin.giftFilm.title}</p>
+            <p className="slab-tt">{filmCaption(twin.giftFilm)}</p>
             <p className="slab-copy">{copy.giftLine}</p>
           </div>
-        </div>
+        </a>
+        {twin.unseenFavorites.length > 0 ? (
+          <div className="film-twin-unseen">
+            <p className="slab-kicker hi">{copy.unseen}</p>
+            <ul className="film-twin-unseen-list">
+              {twin.unseenFavorites.map((film) => (
+                <li key={film.slug}>
+                  <a
+                    className="film-twin-unseen-film"
+                    href={film.filmUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={copy.openFilm(film.title)}
+                    onPointerDown={(event) => event.stopPropagation()}
+                    onPointerUp={(event) => event.stopPropagation()}
+                  >
+                    <TwinPoster film={film} />
+                    <p className="slab-tt">{film.title}</p>
+                    <p className="film-twin-unseen-meta">
+                      {film.year ? <span>{film.year}</span> : null}
+                      <span>{copy.unseenLine(film.twinRating)}</span>
+                    </p>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
         <a
           className="film-twin-optout"
           href={filmTwinOptOutHref(story.username)}

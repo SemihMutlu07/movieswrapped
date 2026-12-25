@@ -17,7 +17,9 @@ from app.services.year_store import (
     apply_wrap_result,
     assigned_poster,
     fill_film_credits,
+    fill_film_twin_posters,
     fill_posters,
+    film_twin_slugs,
     fold_wrap_results,
     read_published_year,
 )
@@ -252,6 +254,45 @@ def test_read_path_serves_a_stored_tmdb_poster_labelled_tmdb():
     assert payload["stats"]["top_rated"][0]["poster_source"] == "tmdb"
 
 
+def test_film_twin_posters_prefer_letterboxd_and_never_call_tmdb():
+    payload = {
+        "entries": [{"title": "Heat", "slug": "heat", "poster_url": "https://a.ltrbxd.com/heat.jpg"}],
+        "stats": {
+            "top_rated": [],
+            "film_twin": {
+                "twin_username": "bea",
+                "gift_film": {
+                    "slug": "aftersun",
+                    "title": "Aftersun",
+                    "poster": "https://image.tmdb.org/t/p/w342/old.jpg",
+                    "poster_source": "tmdb",
+                    "twin_rating": 5.0,
+                },
+                "unseen_favorites": [{
+                    "slug": "past-lives",
+                    "title": "Past Lives",
+                    "poster": "",
+                    "twin_rating": 4.5,
+                }],
+            },
+        },
+    }
+    catalog = {
+        "aftersun": {"slug": "aftersun", "poster_url": "https://a.ltrbxd.com/aftersun.jpg", "poster_source": "letterboxd", "year": 2022},
+        "past-lives": {"slug": "past-lives", "poster_url": "https://a.ltrbxd.com/past-lives.jpg", "poster_source": "letterboxd", "year": 2023},
+    }
+    fill_film_twin_posters(payload, catalog)
+    gift = payload["stats"]["film_twin"]["gift_film"]
+    unseen = payload["stats"]["film_twin"]["unseen_favorites"][0]
+    assert gift["poster"] == "https://a.ltrbxd.com/aftersun.jpg"
+    assert gift["poster_source"] == "letterboxd"
+    assert gift["year"] == 2022
+    assert gift["film_url"] == "https://letterboxd.com/film/aftersun/"
+    assert unseen["poster"] == "https://a.ltrbxd.com/past-lives.jpg"
+    assert unseen["year"] == 2023
+    assert film_twin_slugs(payload) == ["aftersun", "past-lives"]
+
+
 def test_live_tmdb_lookup_never_replaces_a_letterboxd_poster():
     payload = {
         "entries": [{
@@ -316,6 +357,7 @@ async def test_read_uses_supabase_payload_and_catalog_poster(monkeypatch):
         assert "heat" in slugs
         assert "runtime" in (kwargs.get("columns") or "")
         assert "cast" in (kwargs.get("columns") or "")
+        assert "year" in (kwargs.get("columns") or "")
         return {"heat": {"slug": "heat", "poster_url": "https://a.ltrbxd.com/heat.jpg", "poster_source": "letterboxd"}}
 
     monkeypatch.setattr("app.services.year_store.load_wrap_row", row)
@@ -328,6 +370,56 @@ async def test_read_uses_supabase_payload_and_catalog_poster(monkeypatch):
     assert published["entries"][0]["rating"] == 2.5
     assert published["entries"][0]["poster_source"] == "letterboxd"
     assert published["stats"]["top_rated"][0]["poster_url"].endswith("/heat.jpg")
+
+
+@pytest.mark.asyncio
+async def test_read_loads_film_twin_slugs_and_fills_letterboxd_posters(monkeypatch):
+    body = _diary("ada", [{
+        "title": "Heat",
+        "slug": "heat",
+        "rating": 4.5,
+        "film_url": "https://letterboxd.com/film/heat/",
+        "poster_url": "https://a.ltrbxd.com/heat.jpg",
+        "poster_source": "letterboxd",
+    }])
+    body["stats"]["film_twin"] = {
+        "twin_username": "bea",
+        "gift_film": {
+            "slug": "aftersun",
+            "title": "Aftersun",
+            "poster": "https://image.tmdb.org/t/p/w342/old.jpg",
+            "twin_rating": 5.0,
+        },
+        "unseen_favorites": [{
+            "slug": "past-lives",
+            "title": "Past Lives",
+            "poster": "",
+            "twin_rating": 4.5,
+        }],
+    }
+
+    async def row(username, year):
+        return {"username": username, "year": year, "status": "ok", "payload": body}
+
+    async def films(slugs, **_kwargs):
+        assert "aftersun" in slugs
+        assert "past-lives" in slugs
+        return {
+            "heat": {"slug": "heat", "poster_url": "https://a.ltrbxd.com/heat.jpg", "poster_source": "letterboxd"},
+            "aftersun": {"slug": "aftersun", "poster_url": "https://a.ltrbxd.com/aftersun.jpg", "poster_source": "letterboxd", "year": 2022},
+            "past-lives": {"slug": "past-lives", "poster_url": "https://a.ltrbxd.com/past-lives.jpg", "poster_source": "letterboxd", "year": 2023},
+        }
+
+    monkeypatch.setattr("app.services.year_store.load_wrap_row", row)
+    monkeypatch.setattr("app.services.year_store.load_film_map", films)
+    monkeypatch.setattr("app.services.diary_year._tmdb_poster", lambda *_a, **_k: (_ for _ in ()).throw(AssertionError("tmdb")))
+
+    published = await read_published_year("ada", 2026)
+    gift = published["stats"]["film_twin"]["gift_film"]
+    unseen = published["stats"]["film_twin"]["unseen_favorites"][0]
+    assert gift["poster"] == "https://a.ltrbxd.com/aftersun.jpg"
+    assert gift["year"] == 2022
+    assert unseen["poster"] == "https://a.ltrbxd.com/past-lives.jpg"
 
 
 @pytest.mark.asyncio

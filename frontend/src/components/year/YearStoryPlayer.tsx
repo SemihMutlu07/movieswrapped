@@ -33,12 +33,14 @@ export function YearStoryPlayer({
   onShareLink,
   initialBeat = null,
   initialTheme = null,
+  startPaused = false,
 }: {
   story: WrappedStory
   cards: Array<CardId | MomentId | typeof FILM_TWIN_CARD_ID>
   onShareLink?: () => void
   initialBeat?: Beat | null
   initialTheme?: ShareThemeId | null
+  startPaused?: boolean
 }) {
   const beats: Beat[] = [...cards.filter((card) => card !== '12-paylas'), 'share']
   const start = initialBeat && beats.includes(initialBeat) ? beats.indexOf(initialBeat) : 0
@@ -51,7 +53,7 @@ export function YearStoryPlayer({
     if (beats[at] === '18-tahmin') return pick === null ? null : VERDICT_MS
     return BEAT_MS
   }
-  const { index, setIndex, go, paused, setPaused, progress, stage, hit } = useStoryPlayer({ count: beats.length, start, timing })
+  const { index, setIndex, go, paused, setPaused, progress, stage, hit } = useStoryPlayer({ count: beats.length, start, timing, startPaused })
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
     const theme = params.get('theme')

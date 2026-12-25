@@ -88,12 +88,16 @@ export function YearStoryDeck({
   onShare,
   ctaLabel,
   only = null,
+  initialBeat = null,
+  startPaused = false,
 }: {
   payload: YearWrappedPayload
   onShare?: () => void
   ctaLabel: string
   /** One beat, for the fixture harness. Null plays the whole story. */
   only?: StoryCardId | null
+  initialBeat?: StoryCardId | 'share' | null
+  startPaused?: boolean
 }) {
   const story = yearStoryFromPayload(payload)
   const plan = visibleCards(story)
@@ -124,9 +128,12 @@ export function YearStoryDeck({
   if (only == null) {
     return (
       <YearStoryPlayer
+        key={`${story.username}:${deck.map((item) => item.id).join(',')}:${initialBeat ?? ''}`}
         story={story}
         cards={deck.map((item) => item.id).filter((id): id is Exclude<StoryCardId, '00-durum'> => id !== '00-durum')}
         onShareLink={onShare}
+        initialBeat={initialBeat === '00-durum' ? null : initialBeat}
+        startPaused={startPaused}
       />
     )
   }
