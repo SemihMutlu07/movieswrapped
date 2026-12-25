@@ -34,10 +34,36 @@ describe('FilmTwinCard', () => {
     const optOut = screen.getByRole('link', { name: 'Opt out of Film Twin' })
     expect(optOut.getAttribute('href') || '').toMatch(/^mailto:semihmutlu220@gmail.com\?subject=/)
     const images = screen.getAllByRole('img')
-    expect(images).toHaveLength(3)
+    expect(images).toHaveLength(7)
     for (const image of images) {
       expect(image.getAttribute('src') || '').toMatch(/ltrbxd\.com/)
     }
+    expect(screen.getByText('More they loved')).toBeInTheDocument()
+    const unseen = screen.getByRole('link', { name: 'Open Another Round on Letterboxd' })
+    expect(unseen).toHaveAttribute('href', 'https://letterboxd.com/film/another-round/')
+    expect(unseen).toHaveAttribute('target', '_blank')
+    expect(screen.getByText('2020')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Open 100 METERS on Letterboxd' })).toHaveAttribute(
+      'href',
+      'https://letterboxd.com/film/100-meters-2025/',
+    )
+  })
+
+  it('still renders a v1 twin that only has a gift film', () => {
+    const payload = structuredClone(twinFixture.payload)
+    delete payload.stats!.film_twin!.unseen_favorites
+    const story = yearStoryFromPayload(payload)
+    expect(story.filmTwin?.unseenFavorites).toEqual([])
+    render(
+      <I18nProvider locale="en">
+        <div style={{ width: 390, height: 844 }}>
+          <FilmTwinCard story={story} twin={story.filmTwin!} step={3} steps={8} />
+        </div>
+      </I18nProvider>,
+    )
+    expect(screen.getAllByRole('img')).toHaveLength(3)
+    expect(screen.queryByText('More they loved')).not.toBeInTheDocument()
+    expect(screen.getByText('100 METERS (2025)')).toBeInTheDocument()
   })
 
   it('omits the card from the deck when film_twin is absent', () => {

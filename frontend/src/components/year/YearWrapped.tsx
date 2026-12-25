@@ -5,6 +5,8 @@ import Link from 'next/link';
 
 import { YearStoryDeck } from '@/components/year/YearStoryDeck';
 import { deriveWrapStatus } from '@/lib/story-year/wrapStatus';
+import { FILM_TWIN_CARD_ID, isFilmTwinPreview } from '@/lib/story-year/filmTwin';
+import { withFilmTwinPreview } from '@/lib/story-year/filmTwinPreview';
 import { useI18n } from '@/i18n/I18nProvider';
 import { trackEvent } from '@/lib/analytics';
 import { fetchYearWrapped, type YearWrappedPayload } from '@/lib/api';
@@ -46,6 +48,7 @@ export default function YearWrapped({
   // the prop counts until mount. ?u= and /u/<name> are read in the effect.
   const [username, setUsername] = useState(() => (initialUsername ? readUsername(initialUsername) : ''));
   const [urlRead, setUrlRead] = useState(Boolean(initialUsername));
+  const [twinPreview, setTwinPreview] = useState(false);
   const [draft, setDraft] = useState(username);
   const [payload, setPayload] = useState<YearWrappedPayload | null>(null);
   const [failure, setFailure] = useState<Failure | null>(null);
@@ -56,6 +59,7 @@ export default function YearWrapped({
     const next = readUsername(initialUsername);
     setUsername(next);
     setDraft(next);
+    setTwinPreview(isFilmTwinPreview(window.location.search));
     setUrlRead(true);
   }, [initialUsername]);
 
@@ -99,6 +103,11 @@ export default function YearWrapped({
         if (controller.signal.aborted) return;
         const err = error as { code?: string; message?: string; evidence?: YearWrappedPayload['evidence']; name?: string };
         if (err.name === 'AbortError') return;
+        if (twinPreview) {
+          setPayload(withFilmTwinPreview(null));
+          setLoading(false);
+          return;
+        }
         setFailure({
           code: err.code || 'scrape_failed',
           message: err.message || copyRef.current('year.failedTitle'),
@@ -107,7 +116,7 @@ export default function YearWrapped({
         setLoading(false);
       });
     return () => controller.abort();
-  }, [username]);
+  }, [username, twinPreview]);
 
   async function share() {
     const name = payload?.username || username;
@@ -129,9 +138,12 @@ export default function YearWrapped({
     }
   }
 
-  const stats = payload?.stats;
+  const shown = twinPreview
+    ? (payload ? withFilmTwinPreview(payload) : (loading ? null : withFilmTwinPreview(null)))
+    : payload;
+  const stats = shown?.stats;
   const blocked = failure?.evidence?.blocked || failure?.evidence?.attempts || [];
-  const wrapState = payload ? yearWrapState(payload) : null;
+  const wrapState = shown ? yearWrapState(shown) : null;
 
   return (
     <main
@@ -233,32 +245,38 @@ export default function YearWrapped({
           </section>
         )}
 
-        {payload?.source === 'rss' && deriveWrapStatus(payload) !== 'preparing' && (
+        {shown?.source === 'rss' && deriveWrapStatus(shown) !== 'preparing' && (
           <div role="note" className="rounded-2xl border border-[#ff8000]/40 bg-[#ff8000]/10 p-4 text-sm leading-6 text-white">
-            {stats && stats.entry_count > 0 && payload.coverage?.partial && t('year.rssPartial', {
+            {stats && stats.entry_count > 0 && shown.coverage?.partial && t('year.rssPartial', {
               count: stats.entry_count,
-              oldest: payload.coverage.oldest_watch || '—',
-              newest: payload.coverage.newest_watch || '—',
+              oldest: shown.coverage.oldest_watch || '—',
+              newest: shown.coverage.newest_watch || '—',
             })}
-            {stats && stats.entry_count > 0 && !payload.coverage?.partial && t('year.rssComplete', {
+            {stats && stats.entry_count > 0 && !shown.coverage?.partial && t('year.rssComplete', {
               count: stats.entry_count,
-              oldest: payload.coverage?.oldest_watch || '—',
-              newest: payload.coverage?.newest_watch || '—',
+              oldest: shown.coverage?.oldest_watch || '—',
+              newest: shown.coverage?.newest_watch || '—',
             })}
-            {stats && stats.entry_count === 0 && t('year.rssEmpty', { feed: payload.coverage?.feed_items || 0 })}
+            {stats && stats.entry_count === 0 && t('year.rssEmpty', { feed: shown.coverage?.feed_items || 0 })}
             <Link href="/upload" className="mt-3 inline-block min-h-12 bg-[#00e054] px-4 py-3 text-sm font-bold text-[#14181c]">
               {t('year.zip')}
             </Link>
           </div>
         )}
 
-        {payload?.stored && yearWrapState(payload) === 'ready' ? (
+        {shown?.stored && yearWrapState(shown) === 'ready' ? (
           <p className="text-sm text-[#9ab]">{t('year.stored')}</p>
         ) : null}
       </div>
-      {payload ? (
+      {shown ? (
         <div className="mx-auto mt-6 w-full max-w-6xl">
-          <YearStoryDeck payload={payload} onShare={() => { void share(); }} ctaLabel={t('year.zip')} />
+          <YearStoryDeck
+            payload={shown}
+            onShare={() => { void share(); }}
+            ctaLabel={t('year.zip')}
+            initialBeat={twinPreview ? FILM_TWIN_CARD_ID : null}
+            startPaused={twinPreview}
+          />
         </div>
       ) : null}
     </main>

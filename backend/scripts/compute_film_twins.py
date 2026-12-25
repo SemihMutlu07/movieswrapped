@@ -16,7 +16,9 @@ Consent: a twin card shows one person's username and profile to another, and
 nobody agreed to that at signup. So ``--commit`` only runs with
 ``--opt-in-file``, and only the usernames in it are matched, on both sides. Posters come from the
 ``films`` catalog. A match is omitted unless core, wildcard, and gift films
-all have a non-empty poster.
+all have a non-empty poster. ``unseen_favorites`` lists up to five more
+films the twin rated 4.0+ that this user has not logged; a film without a
+catalog poster is skipped.
 
 This command does not scrape Letterboxd, does not call TMDB, and does not
 touch the wrap mail drop. ``--commit`` reads year_wrapped first and refuses
@@ -40,6 +42,8 @@ SHRINK_K = 5
 RATING_SPAN = 4.5
 CORE_MIN = 4.0
 GIFT_MIN = 4.5
+UNSEEN_MIN = 4.0
+UNSEEN_LIMIT = 5
 HUB_FRACTION = 0.025
 HUB_MIN = 3
 COLD_MIN_SHARED_WATCHED = 3
@@ -80,6 +84,18 @@ def _poster(value: Any) -> Optional[str]:
     return None
 
 
+def _year(value: Any) -> Optional[int]:
+    if isinstance(value, bool) or value is None:
+        return None
+    try:
+        year = int(value)
+    except (TypeError, ValueError):
+        return None
+    if 1870 <= year <= 2100:
+        return year
+    return None
+
+
 def diary_from_row(row: dict[str, Any]) -> Optional[dict[str, Any]]:
     """A pool member: ok status, non-empty entries, username."""
     if str(row.get("status") or "") != "ok":
@@ -93,6 +109,7 @@ def diary_from_row(row: dict[str, Any]) -> Optional[dict[str, Any]]:
     watched: set[str] = set()
     ratings: dict[str, float] = {}
     titles: dict[str, str] = {}
+    years: dict[str, int] = {}
     for entry in payload.get("entries") or []:
         if not isinstance(entry, dict):
             continue
@@ -102,6 +119,9 @@ def diary_from_row(row: dict[str, Any]) -> Optional[dict[str, Any]]:
         watched.add(slug)
         title = str(entry.get("title") or slug).strip() or slug
         titles[slug] = title
+        year = _year(entry.get("release_year") if entry.get("release_year") is not None else entry.get("year"))
+        if year is not None:
+            years[slug] = year
         rating = _rating(entry.get("rating"))
         if rating is None:
             continue
@@ -115,6 +135,7 @@ def diary_from_row(row: dict[str, Any]) -> Optional[dict[str, Any]]:
         "watched": watched,
         "ratings": ratings,
         "titles": titles,
+        "years": years,
         "mean": mean,
         "row": row,
     }
@@ -249,13 +270,27 @@ def pair_score(
     }
 
 
-def film_meta(slug: str, films: dict[str, dict[str, Any]], titles: dict[str, str]) -> Optional[dict[str, str]]:
+def film_meta(
+    slug: str,
+    films: dict[str, dict[str, Any]],
+    titles: dict[str, str],
+    years: Optional[dict[str, int]] = None,
+) -> Optional[dict[str, Any]]:
     row = films.get(slug) or {}
     poster = _poster(row.get("poster_url"))
     if not poster:
         return None
     title = str(row.get("title") or titles.get(slug) or slug).strip() or slug
-    return {"slug": slug, "title": title, "poster": poster}
+    meta: dict[str, Any] = {
+        "slug": slug,
+        "title": title,
+        "poster": poster,
+        "film_url": f"https://letterboxd.com/film/{slug}/",
+    }
+    year = _year(row.get("year")) or _year((years or {}).get(slug))
+    if year is not None:
+        meta["year"] = year
+    return meta
 
 
 def pick_signature_films(
@@ -264,8 +299,10 @@ def pick_signature_films(
     films: dict[str, dict[str, Any]],
     df: dict[str, int],
     n_users: int,
-) -> Optional[dict[str, dict[str, Any]]]:
-    """Core, wildcard, and gift. All three need a catalog poster."""
+) -> Optional[dict[str, Any]]:
+    """Core, wildcard, gift, and unseen favorites. Signature films need a catalog poster."""
+    years = {**(user.get("years") or {}), **(twin.get("years") or {})}
+    titles = {**user["titles"], **twin["titles"]}
     shared_favs: list[tuple[str, float, float, float]] = []
     for slug, user_rating in user["ratings"].items():
         twin_rating = twin["ratings"].get(slug)
@@ -273,7 +310,7 @@ def pick_signature_films(
             continue
         if user_rating < CORE_MIN or twin_rating < CORE_MIN:
             continue
-        meta = film_meta(slug, films, {**user["titles"], **twin["titles"]})
+        meta = film_meta(slug, films, titles, years)
         if meta is None:
             continue
         close = rating_closeness(user_rating, twin_rating, user["mean"], twin["mean"])
@@ -294,7 +331,7 @@ def pick_signature_films(
             continue
         if slug in user["watched"]:
             continue
-        meta = film_meta(slug, films, twin["titles"])
+        meta = film_meta(slug, films, twin["titles"], years)
         if meta is None:
             continue
         gifts.append((idf(slug, df, n_users) * twin_rating, slug, twin_rating))
@@ -303,16 +340,45 @@ def pick_signature_films(
     gifts.sort(key=lambda item: (-item[0], item[1]))
     gift_slug, gift_rating = gifts[0][1], gifts[0][2]
 
-    core_meta = film_meta(core_slug, films, user["titles"])
-    wild_meta = film_meta(wild_slug, films, user["titles"])
-    gift_meta = film_meta(gift_slug, films, twin["titles"])
+    core_meta = film_meta(core_slug, films, user["titles"], years)
+    wild_meta = film_meta(wild_slug, films, user["titles"], years)
+    gift_meta = film_meta(gift_slug, films, twin["titles"], years)
     if not core_meta or not wild_meta or not gift_meta:
         return None
     return {
         "core_film": {**core_meta, "user_rating": core_user, "twin_rating": core_twin},
         "wildcard_film": {**wild_meta, "user_rating": wild_user, "twin_rating": wild_twin},
         "gift_film": {**gift_meta, "twin_rating": gift_rating},
+        "unseen_favorites": pick_unseen_favorites(user, twin, films, df, n_users, exclude={gift_slug}),
     }
+
+
+def pick_unseen_favorites(
+    user: dict[str, Any],
+    twin: dict[str, Any],
+    films: dict[str, dict[str, Any]],
+    df: dict[str, int],
+    n_users: int,
+    exclude: Optional[set[str]] = None,
+) -> list[dict[str, Any]]:
+    """Twin films rated 4.0+ that this user has not logged. Poster required."""
+    years = {**(user.get("years") or {}), **(twin.get("years") or {})}
+    blocked = set(exclude or ())
+    ranked: list[tuple[float, float, str, dict[str, Any], float]] = []
+    for slug, twin_rating in twin["ratings"].items():
+        if twin_rating < UNSEEN_MIN:
+            continue
+        if slug in user["watched"] or slug in blocked:
+            continue
+        meta = film_meta(slug, films, twin["titles"], years)
+        if meta is None:
+            continue
+        ranked.append((twin_rating, idf(slug, df, n_users), slug, meta, twin_rating))
+    ranked.sort(key=lambda item: (-item[0], -item[1], item[2]))
+    picked: list[dict[str, Any]] = []
+    for _rating, _idf, _slug, meta, twin_rating in ranked[:UNSEEN_LIMIT]:
+        picked.append({**meta, "twin_rating": twin_rating})
+    return picked
 
 
 def hub_cap(n_users: int) -> int:
@@ -454,7 +520,8 @@ def format_summary(result: dict[str, Any], year: int, *, commit: bool) -> str:
             f"{twin['match_pct']}% shared {twin['shared_count']} "
             f"core {twin['core_film']['slug']} "
             f"wildcard {twin['wildcard_film']['slug']} "
-            f"gift {twin['gift_film']['slug']}"
+            f"gift {twin['gift_film']['slug']} "
+            f"unseen {len(twin.get('unseen_favorites') or [])}"
         )
     lines.append("commit: writing film_twin" if commit else "dry-run: nothing written")
     return "\n".join(lines)
@@ -544,11 +611,15 @@ def films_from_rows(rows: Iterable[dict[str, Any]]) -> dict[str, dict[str, Any]]
             poster = _poster(entry.get("poster_url"))
             if not slug or not poster:
                 continue
-            films[slug] = {
+            row = {
                 "slug": slug,
                 "title": entry.get("title") or slug,
                 "poster_url": poster,
             }
+            year = _year(entry.get("release_year") if entry.get("release_year") is not None else entry.get("year"))
+            if year is not None:
+                row["year"] = year
+            films[slug] = row
     return films
 
 
