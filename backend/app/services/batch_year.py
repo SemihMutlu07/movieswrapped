@@ -91,7 +91,16 @@ from app.services.follower_refresh import (
     chrome131_fetch,
     read_followers,
 )
-from app.services.letterboxd_posters import FILM_DELAY_SECONDS, LetterboxdBlocked, PosterResolver, film_slug
+from app.services.letterboxd_posters import (
+    FILM_DELAY_SECONDS,
+    LetterboxdBlocked,
+    PosterResolver,
+    film_slug,
+    is_letterboxd_poster_url,
+    poster_source_for_url,
+    tmdb_year_matches,
+    truthful_poster_source,
+)
 
 logger = logging.getLogger("letterboxd_wrapped.batch_year")
 
@@ -718,7 +727,7 @@ def cache_plan(slugs: list[str], meta: dict[str, Any], posters: set[str]) -> dic
     poster_hits = poster_fetches = meta_hits = tmdb_lookups = 0
     for slug in slugs:
         row = meta.get(slug) if isinstance(meta.get(slug), dict) else {}
-        if row.get("poster_checked") or slug in posters:
+        if is_letterboxd_poster_url(row.get("poster_url")) or slug in posters:
             poster_hits += 1
         else:
             poster_fetches += 1
@@ -744,12 +753,21 @@ def apply_film_meta(payload: dict[str, Any], meta_by_slug: dict[str, dict[str, A
         meta = meta_by_slug.get(slug)
         if not meta:
             return
-        if meta.get("poster_url") and (
-            row.get("poster_url") != meta.get("poster_url") or row.get("poster_source") != meta.get("poster_source")
-        ):
-            row["poster_url"] = meta["poster_url"]
-            row["poster_source"] = meta.get("poster_source")
-            changed = True
+        meta_url = meta.get("poster_url")
+        if is_letterboxd_poster_url(meta_url):
+            if row.get("poster_url") != meta_url or row.get("poster_source") != "letterboxd":
+                row["poster_url"] = meta_url
+                row["poster_source"] = "letterboxd"
+                changed = True
+        elif is_letterboxd_poster_url(row.get("poster_url")):
+            if row.get("poster_source") != "letterboxd":
+                row["poster_source"] = "letterboxd"
+                changed = True
+        elif poster_source_for_url(meta_url) == "tmdb":
+            if row.get("poster_url") != meta_url or row.get("poster_source") != "tmdb":
+                row["poster_url"] = meta_url
+                row["poster_source"] = "tmdb"
+                changed = True
         for key in ("tmdb_id", "runtime", "directors", "cast", "genres"):
             if meta.get(key) is None:
                 continue
@@ -813,6 +831,7 @@ def default_enrich_film(slug: str, title: str, year: Optional[int], poster_url: 
         "cast": (details.get("cast") or [])[:10],
         "genres": details.get("genres") or [],
         "tmdb_poster": _tmdb_poster(details.get("poster_path")),
+        "tmdb_year": details.get("release_date") or None,
     }
 
 
@@ -839,8 +858,13 @@ def enrich_films(
         for slug, info in films.items():
             existing = meta.get(slug) if isinstance(meta.get(slug), dict) else {}
             poster = existing.get("poster_url") if isinstance(existing.get("poster_url"), str) else None
-            source = existing.get("poster_source") if existing.get("poster_source") in ("letterboxd", "tmdb") else None
-            checked = bool(existing.get("poster_checked")) and not force
+            # A stored Letterboxd poster is done. TMDB fallback rows are retried
+            # so a film that later gains a Letterboxd poster can be upgraded.
+            checked = (
+                bool(existing.get("poster_checked"))
+                and not force
+                and is_letterboxd_poster_url(poster)
+            )
             if checked:
                 counts["poster_cache_hits"] += 1
             elif not blocked:
@@ -858,8 +882,7 @@ def enrich_films(
                         counts["poster_cache_hits"] += 1
                     elif int(resolver.stats.get("fetched") or 0) > fetched_before:
                         counts["poster_fetches"] += 1
-                    poster = found if isinstance(found, str) and found else None
-                    source = "letterboxd" if poster else None
+                    poster = found if isinstance(found, str) and is_letterboxd_poster_url(found) else None
             if not force and existing.get("tmdb_fetched"):
                 tmdb: dict[str, Any] = existing
                 counts["meta_cache_hits"] += 1
@@ -872,20 +895,25 @@ def enrich_films(
             merged["title"] = info.get("title") or merged.get("title") or slug
             merged["year"] = info.get("year") if info.get("year") is not None else merged.get("year")
             merged["updated_at"] = _now()
+            film_year = merged.get("year")
+            tmdb_poster = tmdb.get("tmdb_poster") if isinstance(tmdb.get("tmdb_poster"), str) else None
+            tmdb_year = tmdb.get("tmdb_year")
+            year_ok = tmdb_year_matches(film_year, tmdb_year)
+            fallback = tmdb_poster if tmdb_poster and year_ok and poster_source_for_url(tmdb_poster) == "tmdb" else None
             if checked:
                 merged["poster_checked"] = True
-                if poster and source == "letterboxd":
-                    merged["poster_url"] = poster
-                    merged["poster_source"] = "letterboxd"
-                elif poster and source == "tmdb":
-                    merged["poster_url"] = poster
-                    merged["poster_source"] = "tmdb"
-                elif tmdb.get("tmdb_poster") and not poster:
-                    merged["poster_url"] = tmdb["tmdb_poster"]
-                    merged["poster_source"] = "tmdb"
-                else:
-                    merged["poster_url"] = poster
-                    merged["poster_source"] = source
+            if poster and is_letterboxd_poster_url(poster):
+                merged["poster_url"] = poster
+                merged["poster_source"] = "letterboxd"
+            elif fallback:
+                merged["poster_url"] = fallback
+                merged["poster_source"] = "tmdb"
+            elif poster_source_for_url(existing.get("poster_url")) == "tmdb":
+                merged["poster_url"] = existing.get("poster_url")
+                merged["poster_source"] = "tmdb"
+            else:
+                merged["poster_url"] = None
+                merged["poster_source"] = None
             if tmdb.get("tmdb_fetched"):
                 merged["tmdb_fetched"] = True
                 merged["tmdb_id"] = tmdb.get("tmdb_id")
@@ -893,14 +921,19 @@ def enrich_films(
                 merged["directors"] = tmdb.get("directors") or []
                 merged["cast"] = tmdb.get("cast") or []
                 merged["genres"] = tmdb.get("genres") or []
-                if not merged.get("poster_url") and tmdb.get("tmdb_poster"):
-                    merged["poster_url"] = tmdb["tmdb_poster"]
-                    merged["poster_source"] = "tmdb"
-                    # A challenged film page is not a finished poster check: the next run tries Letterboxd again.
-                    if checked:
-                        merged["poster_checked"] = True
+                if tmdb.get("tmdb_poster"):
+                    merged["tmdb_poster"] = tmdb.get("tmdb_poster")
+                if tmdb.get("tmdb_year"):
+                    merged["tmdb_year"] = tmdb.get("tmdb_year")
             elif not existing.get("tmdb_fetched"):
                 merged["tmdb_fetched"] = False
+            if merged.get("poster_url"):
+                merged["poster_source"] = truthful_poster_source(
+                    merged["poster_url"], merged.get("poster_source")
+                )
+                if merged["poster_source"] == "letterboxd" and not is_letterboxd_poster_url(merged["poster_url"]):
+                    merged["poster_url"] = None
+                    merged["poster_source"] = None
             meta[slug] = merged
             dirty += 1
             if dirty % 25 == 0:
@@ -912,15 +945,18 @@ def enrich_films(
 
 
 def _film_row(meta: dict[str, Any]) -> dict[str, Any]:
-    source = meta.get("poster_source")
-    if source not in ("letterboxd", "tmdb"):
-        source = None
+    poster = meta.get("poster_url") if isinstance(meta.get("poster_url"), str) else None
+    source = truthful_poster_source(poster, meta.get("poster_source"))
+    if source == "letterboxd" and not is_letterboxd_poster_url(poster):
+        poster, source = None, None
+    elif source not in ("letterboxd", "tmdb"):
+        poster, source = None, None
     year = meta.get("year")
     return {
         "slug": meta["slug"],
         "title": meta.get("title"),
         "year": year if isinstance(year, int) else None,
-        "poster_url": meta.get("poster_url"),
+        "poster_url": poster,
         "poster_source": source,
         "tmdb_id": meta.get("tmdb_id"),
         "runtime": meta.get("runtime") if isinstance(meta.get("runtime"), int) else None,
@@ -1068,8 +1104,8 @@ def _format_posters(film_map: dict[str, Any], meta: dict[str, Any], enrich_stats
     line = f"posters: letterboxd={counts['letterboxd']}, tmdb={counts['tmdb']}, none={counts['none']}"
     if enrich_stats.get("poster_blocked"):
         line += (
-            "\nWARNING: Letterboxd blocked the poster fetch, so the rest fell back to TMDB."
-            " Re-run from a home connection to get Letterboxd posters."
+            "\nWARNING: Letterboxd blocked the poster fetch, so remaining films used TMDB"
+            " or stayed empty. Re-run from a home connection to get Letterboxd posters."
         )
     return line
 
