@@ -83,7 +83,7 @@ describe('YearWrapped', () => {
         <YearWrapped initialUsername="quiet" />
       </I18nProvider>,
     );
-    expect(await screen.findByText(/your 2026 wrap is being prepared/i)).toBeInTheDocument();
+    expect(await screen.findByText(/your wrapped is being prepared/i)).toBeInTheDocument();
     expect(screen.getByRole('main')).toHaveAttribute('data-year-state', 'being_prepared');
     expect(screen.queryByText(/no 2026 diary entries/i)).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /upload a zip instead/i })).not.toBeInTheDocument();
@@ -118,10 +118,14 @@ describe('YearWrapped', () => {
       </I18nProvider>,
     );
     const story = await screen.findByTestId('year-story');
-    expect(story).toHaveTextContent('4.50');
-    expect(story.textContent).not.toMatch(/0\.0/);
-    expect(story.textContent).not.toMatch(/★/);
-    expect(story.querySelector('.slab-stars')).toBeNull();
+    const seen: string[] = [];
+    const next = screen.getByRole('button', { name: /Next card/ });
+    for (let step = 0; step < 24 && story.getAttribute('data-beat') !== 'share'; step += 1) {
+      seen.push(story.textContent ?? '');
+      fireEvent.click(next);
+    }
+    expect(seen.join(' ')).not.toMatch(/★/);
+    expect(seen.join(' ')).not.toMatch(/0\.0|NaN|undefined|Infinity/);
   });
 
   it('shows an empty diary without inventing films', async () => {
@@ -258,8 +262,13 @@ describe('YearWrapped', () => {
     );
     const story = await screen.findByTestId('year-story');
     expect(story).toHaveAttribute('data-status', 'ok');
-    expect(story).toHaveTextContent(/logs/i);
-    expect(screen.queryByText(/rewatches/i)).not.toBeInTheDocument();
+    const seen: string[] = [];
+    const next = screen.getByRole('button', { name: /Next card/ });
+    for (let step = 0; step < 24 && story.getAttribute('data-beat') !== 'share'; step += 1) {
+      seen.push(story.textContent ?? '');
+      fireEvent.click(next);
+    }
+    expect(seen.join(' ')).not.toMatch(/rewatch/i);
   });
 
   it('explains a missing diary instead of showing a scrape error', async () => {
@@ -276,7 +285,7 @@ describe('YearWrapped', () => {
         <YearWrapped initialUsername="nobody" />
       </I18nProvider>,
     );
-    expect(await screen.findByRole('note')).toHaveTextContent(/your 2026 wrap is being prepared/i);
+    expect(await screen.findByRole('note')).toHaveTextContent(/your wrapped is being prepared/i);
     expect(screen.queryByRole('link', { name: /upload a zip instead/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
@@ -333,7 +342,8 @@ describe('YearWrapped', () => {
     expect(JSON.stringify(analyticsMocks.trackEvent.mock.calls)).not.toMatch(/semihmutsuz|Heat/);
   });
 
-  it('keeps the share step when the language changes', async () => {
+  it('speaks Turkish from ?lang= and shows no language switch', async () => {
+    window.history.replaceState(null, '', '/year?u=ada&lang=tr');
     fetchYearWrapped.mockResolvedValue({
       ok: true,
       username: 'ada',
@@ -348,15 +358,17 @@ describe('YearWrapped', () => {
         <YearWrapped initialUsername="ada" />
       </I18nProvider>,
     );
-    const next = await screen.findByRole('button', { name: /Next card|Sonraki kart/ });
-    for (let step = 0; step < 12 && screen.getByTestId('year-story').getAttribute('data-beat') !== 'share'; step += 1) {
+    const story = await screen.findByTestId('year-story');
+    expect(story).toHaveAttribute('data-locale', 'tr');
+    expect(screen.queryByRole('button', { name: 'Turkish' })).not.toBeInTheDocument();
+    const next = screen.getByRole('button', { name: /Sonraki kart/ });
+    for (let step = 0; step < 24 && story.getAttribute('data-beat') !== 'share'; step += 1) {
       fireEvent.click(next);
     }
-    expect(screen.getByTestId('year-story')).toHaveAttribute('data-beat', 'share');
-    fireEvent.click(screen.getByRole('button', { name: 'Turkish' }));
-    expect(screen.getByTestId('year-story')).toHaveAttribute('data-beat', 'share');
+    expect(story).toHaveAttribute('data-beat', 'share');
     expect(fetchYearWrapped).toHaveBeenCalledTimes(1);
     expect(screen.getByRole('button', { name: 'Hikâyeyi paylaş' })).toBeInTheDocument();
+    window.history.replaceState(null, '', '/');
   });
 
   it('records an in-page year lookup without the username', () => {

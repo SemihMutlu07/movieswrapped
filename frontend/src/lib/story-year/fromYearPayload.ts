@@ -2,6 +2,8 @@ import type { YearWrappedEntry, YearWrappedPayload } from '@/lib/api'
 import { buildYearStory, isLetterboxdPoster } from '@/lib/story-lab/buildYearStory'
 import type { DiaryFilm, DiaryReview, YearStory } from '@/lib/story-lab/types'
 
+import { parseCompare, type WrapCompare } from '@/lib/wrap/compare'
+
 import { parseFilmTwin, type FilmTwin } from './filmTwin'
 import { withReviewSlots } from './reviewSlots'
 import { deriveWrapStatus, noticeFor, type StoryNotice, type WrapStatus } from './wrapStatus'
@@ -12,6 +14,8 @@ export type WrappedStory = YearStory & {
   status: WrapStatus
   notice: StoryNotice | null
   filmTwin: FilmTwin | null
+  /** The optional compare block. Null when the API did not send one. */
+  compare: WrapCompare | null
 }
 
 function slugOf(entry: YearWrappedEntry): string {
@@ -115,5 +119,6 @@ export function yearStoryFromPayload(payload: YearWrappedPayload, asOf?: string)
     status,
     notice: noticeFor(status, logs),
     filmTwin: parseFilmTwin(payload),
+    compare: parseCompare(payload),
   }
 }
