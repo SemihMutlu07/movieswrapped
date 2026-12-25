@@ -28,9 +28,11 @@ describe('guide documents', () => {
     expect(urls).toContain('https://movieswrapped.com/join');
     expect(urls).not.toContain('https://movieswrapped.com');
     expect(urls).toContain('https://movieswrapped.com/letterboxd-wrapped');
+    expect(urls).toContain('https://movieswrapped.com/letterboxd-wrapped-alternatives');
     expect(urls).toContain('https://movieswrapped.com/cinema-scale');
     expect(urls).toContain('https://movieswrapped.com/export-letterboxd-data');
     expect(urls).toContain('https://movieswrapped.com/letterboxd-wrapped-nedir');
+    expect(urls).toContain('https://movieswrapped.com/letterboxd-wrapped-alternatifleri');
     expect(urls).toContain('https://movieswrapped.com/letterboxd-verisi-disa-aktarma');
     expect(urls).toContain('https://movieswrapped.com/sinema-olcegi');
     expect(urls.some((url) => url.includes('/story'))).toBe(false);
@@ -56,6 +58,32 @@ describe('guide documents', () => {
     expect(guideForPath('/sinema-olcegi/')).toEqual({ slug: 'cinema-scale', locale: 'tr' });
     expect(guideForPath('/cinema-scale')).toEqual({ slug: 'cinema-scale', locale: 'en' });
     expect(guideForPath('/join')).toBeNull();
+    expect(guideMetadata('en', 'letterboxd-wrapped-alternatives').alternates?.canonical).toBe(
+      '/letterboxd-wrapped-alternatives',
+    );
+    expect(guideMetadata('tr', 'letterboxd-wrapped-alternatives').alternates?.canonical).toBe(
+      '/letterboxd-wrapped-alternatifleri',
+    );
+    expect(guideForPath('/letterboxd-wrapped-alternatives')).toEqual({
+      slug: 'letterboxd-wrapped-alternatives',
+      locale: 'en',
+    });
+  });
+
+  it('leads the alternatives comparison with works-now, no CSV, and the official January 4 date', () => {
+    const en = getGuide('en', 'letterboxd-wrapped-alternatives');
+    const text = JSON.stringify(en);
+    expect(en.h1).toBe('Letterboxd Wrapped alternatives');
+    expect(text).toMatch(/works now/i);
+    expect(text).toMatch(/no CSV export/i);
+    expect(text).toContain('4 January 2027');
+    expect(text).toMatch(/not affiliated/i);
+    expect(text).not.toMatch(/Superwrapped|Letterboxd Rewind|Kinolog|Reelquill|letterboxdwrapped\.app/i);
+    const graph = guideJsonLd('en', 'letterboxd-wrapped-alternatives')['@graph'] as { '@type': string }[];
+    expect(graph.map((node) => node['@type'])).toEqual(['WebPage', 'BreadcrumbList', 'Article', 'FAQPage']);
+    expect(guideJsonLd('en', 'letterboxd-wrapped')['@graph'].some((node) => node['@type'] === 'WebPage')).toBe(
+      false,
+    );
   });
 
   it('points llms.txt at every guide and keeps the public files in sync', () => {
@@ -71,5 +99,12 @@ describe('guide documents', () => {
     }
     expect(JSON.stringify(getGuide('en', 'letterboxd-wrapped'))).not.toContain('movieswrapped.com/en');
     expect(JSON.stringify(getGuide('tr', 'export-letterboxd-data'))).not.toContain('movieswrapped.com/tr');
+    expect(llms).toContain('works now');
+    expect(llms).toContain('No CSV export');
+    expect(llms).toContain('https://movieswrapped.com/letterboxd-wrapped-alternatives');
+    expect(llms).toContain('4 January');
+    expect(llms).toMatch(/not affiliated/i);
+    expect(full).toContain('Movies Wrapped works now with a public Letterboxd username');
+    expect(full).toContain('Letterboxd Wrapped alternatives');
   });
 });

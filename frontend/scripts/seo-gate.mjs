@@ -27,6 +27,8 @@ const PAGE_LANG = {
   '/pt-br': 'pt-BR',
   '/letterboxd-wrapped': 'en',
   '/letterboxd-wrapped-nedir': 'tr',
+  '/letterboxd-wrapped-alternatives': 'en',
+  '/letterboxd-wrapped-alternatifleri': 'tr',
   '/export-letterboxd-data': 'en',
   '/letterboxd-verisi-disa-aktarma': 'tr',
   '/cinema-scale': 'en',
@@ -44,6 +46,8 @@ const PAGE_SCHEMA = {
   '/pt-br': ['WebSite', 'Organization', 'WebApplication', 'FAQPage'],
   '/letterboxd-wrapped': ['WebSite', 'Organization', 'WebApplication', 'BreadcrumbList', 'Article', 'FAQPage'],
   '/letterboxd-wrapped-nedir': ['WebSite', 'Organization', 'WebApplication', 'BreadcrumbList', 'Article', 'FAQPage'],
+  '/letterboxd-wrapped-alternatives': ['WebSite', 'Organization', 'WebApplication', 'WebPage', 'BreadcrumbList', 'Article', 'FAQPage'],
+  '/letterboxd-wrapped-alternatifleri': ['WebSite', 'Organization', 'WebApplication', 'WebPage', 'BreadcrumbList', 'Article', 'FAQPage'],
   '/export-letterboxd-data': ['WebSite', 'Organization', 'WebApplication', 'BreadcrumbList', 'Article', 'FAQPage', 'HowTo'],
   '/letterboxd-verisi-disa-aktarma': ['WebSite', 'Organization', 'WebApplication', 'BreadcrumbList', 'Article', 'FAQPage', 'HowTo'],
   '/cinema-scale': ['WebSite', 'Organization', 'WebApplication', 'BreadcrumbList', 'Article', 'FAQPage'],
@@ -52,8 +56,8 @@ const PAGE_SCHEMA = {
 };
 
 const GUIDE_LINK_SETS = [
-  ['/letterboxd-wrapped', '/export-letterboxd-data', '/cinema-scale'],
-  ['/letterboxd-wrapped-nedir', '/letterboxd-verisi-disa-aktarma', '/sinema-olcegi'],
+  ['/letterboxd-wrapped', '/letterboxd-wrapped-alternatives', '/export-letterboxd-data', '/cinema-scale'],
+  ['/letterboxd-wrapped-nedir', '/letterboxd-wrapped-alternatifleri', '/letterboxd-verisi-disa-aktarma', '/sinema-olcegi'],
 ];
 
 const CONTENT_FILES = [
@@ -550,7 +554,7 @@ export function runBuiltGate({ dropDay = false, outDir = resolve(FRONTEND_DIR, '
       readAsset,
       errors,
     });
-    if (['/join', '/tr', '/zh-tw', '/es', '/id', '/pt-br', '/letterboxd-wrapped', '/letterboxd-wrapped-nedir'].includes(path)) {
+    if (['/join', '/tr', '/zh-tw', '/es', '/id', '/pt-br', '/letterboxd-wrapped', '/letterboxd-wrapped-nedir', '/letterboxd-wrapped-alternatives', '/letterboxd-wrapped-alternatifleri'].includes(path)) {
       const facts = checkContentFacts({ [path]: blockText(html) });
       errors.push(...facts.map((message) => `built ${message}`));
     }

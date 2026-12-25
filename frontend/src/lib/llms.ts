@@ -12,7 +12,7 @@ export function renderLlmsTxt(): string {
   const lines: string[] = [
     '# Movies Wrapped',
     '',
-    `> ${getLanding('en').description} ${getLanding('en').disclaimer} No Letterboxd password is asked. Until 1 January 2027, join with a public Letterboxd username at ${SITE_URL}/join and the 2026 wrap is emailed that day.`,
+    `> ${getLanding('en').description} ${getLanding('en').disclaimer} No Letterboxd password is asked. Open ${SITE_URL}/year with a public username, or join at ${SITE_URL}/join if that username has no wrap yet. Compare alternatives at ${SITE_URL}/letterboxd-wrapped-alternatives.`,
     '',
     '## Start here',
     '',
@@ -61,8 +61,8 @@ export function renderLlmsFull(): string {
     '',
     en.disclaimer,
     '',
-    'Until 1 January 2027 the English page is a waitlist. Enter a public Letterboxd username and an email. The 2026 wrap is emailed on 1 January. A separate full-history dossier from a ZIP you export yourself stays at ' +
-      `${SITE_URL}/upload. Movies Wrapped does not ask for a Letterboxd password.`,
+    'Movies Wrapped works now with a public Letterboxd username. No CSV export is needed. Open ' +
+      `${SITE_URL}/year and enter a public username. If that username has no wrap yet, join at ${SITE_URL}/join. A separate full-history dossier from a ZIP you export yourself stays at ${SITE_URL}/upload. Movies Wrapped does not ask for a Letterboxd password. Comparison: ${SITE_URL}/letterboxd-wrapped-alternatives.`,
     '',
     '## Languages',
     '',
