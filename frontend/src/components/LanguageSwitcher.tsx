@@ -72,10 +72,11 @@ export default function LanguageSwitcher({
   variant?: 'fixed' | 'inline';
 }) {
   const pathname = usePathname() || '/';
-  const path = pathname.split(/[?#]/, 1)[0].replace(/\/+$/, '');
-  const isHome = path === '';
+  const livePath = typeof window !== 'undefined' ? window.location.pathname : pathname;
+  const path = livePath.split(/[?#]/, 1)[0].replace(/\/+$/, '') || '/';
+  const isHome = path === '/';
   const isYear = path === '/year' || path.startsWith('/u/');
-  if (variant === 'fixed' && (isHome || isStoryPath(pathname) || isResultsPath(pathname) || isYear)) {
+  if (variant === 'fixed' && (isHome || isStoryPath(path) || isResultsPath(path) || isYear)) {
     return null;
   }
 

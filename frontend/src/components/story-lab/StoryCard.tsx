@@ -9,7 +9,7 @@ import { storyCopy } from '@/lib/story-year/storyCopy'
 import { cardSummary } from '@/lib/story-lab/summaries'
 import { filmCaption, formatDayMonth, formatRange, stars } from '@/lib/story-lab/turkish'
 import type { StoryFilm, StoryQuote, YearStory } from '@/lib/story-lab/types'
-import { CARD_IDS, CARD_LABELS, THEMES, type CardId, type VariantSide } from '@/lib/story-lab/variant'
+import { CARD_IDS, THEMES, cardLabel, type CardId, type VariantSide } from '@/lib/story-lab/variant'
 
 import { Shot } from './Poster'
 
@@ -76,7 +76,7 @@ function Shell({
       data-poster={side.poster}
       data-motion={side.motion}
       data-export-root={mode === 'export' ? 'true' : undefined}
-      aria-label={CARD_LABELS[card]}
+      aria-label={cardLabel(card, lang)}
       style={{
         ['--bg' as string]: theme.bg,
         ['--fg' as string]: theme.fg,
@@ -107,6 +107,7 @@ function WideCard({
   exportUnit,
   step,
   steps,
+  lang = 'tr',
 }: {
   story: YearStory
   card: CardId
@@ -115,11 +116,12 @@ function WideCard({
   exportUnit?: number
   step?: number
   steps?: number
+  lang?: 'en' | 'tr'
 }) {
   const summary = cardSummary(story, card)
   const huge = summary.headline.length <= 8
   return (
-    <Shell story={story} card={card} side={side} frame="wide" mode={mode} exportUnit={exportUnit} step={step} steps={steps}>
+    <Shell story={story} card={card} side={side} frame="wide" mode={mode} exportUnit={exportUnit} step={step} steps={steps} lang={lang}>
       <div className="slab-wide-posters">
         {summary.posters.slice(0, 3).map((film, index) => (
           <Shot key={`${film.slug}-${film.date}`} film={film} index={index + 1} mode={mode} />
@@ -220,7 +222,7 @@ export function StoryCard({
   if (frame === 'wide') {
     return (
       <div data-settled={settled ? 'true' : 'false'} style={{ width: '100%', height: '100%' }}>
-        <WideCard story={story} card={card} side={side} mode={mode} exportUnit={exportUnit} step={step} steps={steps} />
+        <WideCard story={story} card={card} side={side} mode={mode} exportUnit={exportUnit} step={step} steps={steps} lang={locale} />
       </div>
     )
   }
@@ -320,7 +322,7 @@ export function StoryCard({
         ) : null}
         <div className="slab-lead">
           <p className="slab-huge"><CountUp value={story.rewatchFilms.length} play={motionOn} /></p>
-          <h2 className="slab-h1">× {L.timesWord}</h2>
+          <h2 className="slab-h1">{L.timesWord}</h2>
         </div>
       </>
     )
