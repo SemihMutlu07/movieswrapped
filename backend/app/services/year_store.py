@@ -239,6 +239,55 @@ def fill_posters(
     return payload
 
 
+def _blank_credit(value: Any) -> bool:
+    return value is None or value == [] or value == ""
+
+
+def _clean_runtime(value: Any) -> Optional[int]:
+    if isinstance(value, float):
+        value = int(value)
+    if isinstance(value, int) and value > 0:
+        return value
+    return None
+
+
+def _clean_names(value: Any) -> Optional[list[str]]:
+    if not isinstance(value, list):
+        return None
+    names = [str(item).strip() for item in value if str(item).strip()]
+    return names or None
+
+
+def fill_film_credits(
+    payload: dict[str, Any],
+    films_by_slug: dict[str, dict[str, Any]],
+) -> dict[str, Any]:
+    """Copy runtime, cast, directors, and genres from the films catalog.
+
+    The year story uses these for hours, the longest film, and the actor card.
+    A credit already on the diary row stays. Empty catalog values are ignored.
+    This does not call TMDB.
+    """
+    stats = payload.get("stats") if isinstance(payload.get("stats"), dict) else {}
+    rows = [row for row in (payload.get("entries") or []) if isinstance(row, dict)]
+    rows.extend(row for row in (stats.get("top_rated") or []) if isinstance(row, dict))
+    for row in rows:
+        film = films_by_slug.get(film_slug(row)) or {}
+        if not film:
+            continue
+        if _blank_credit(row.get("runtime")):
+            runtime = _clean_runtime(film.get("runtime"))
+            if runtime is not None:
+                row["runtime"] = runtime
+        for key in ("directors", "cast", "genres"):
+            if not _blank_credit(row.get(key)):
+                continue
+            names = _clean_names(film.get(key))
+            if names is not None:
+                row[key] = names
+    return payload
+
+
 def merge_film(previous: Optional[dict[str, Any]], incoming: dict[str, Any]) -> dict[str, Any]:
     """Don't blank a stored poster or credit list with an empty incoming value.
 
@@ -341,8 +390,10 @@ def load_wraps_sync(year: int) -> Optional[dict[str, dict[str, Any]]]:
     return asyncio.run(load_wrap_map(year))
 
 
-# What the /u read path needs from films: only the poster (#242). The batch keeps "*".
-FILM_POSTER_COLUMNS = "slug,poster_url,poster_source"
+# What the /u read path needs from films: poster plus the credits the story
+# uses for hours, longest film, and the actor card. The batch keeps "*".
+FILM_WRAP_COLUMNS = "slug,poster_url,poster_source,runtime,directors,cast,genres"
+FILM_POSTER_COLUMNS = FILM_WRAP_COLUMNS
 # year_wrapped columns the /u read path uses. Skips the ``stats`` copy (payload holds it) and bookkeeping.
 WRAP_READ_COLUMNS = "username,year,status,last_error,payload"
 
@@ -407,10 +458,11 @@ async def load_wrap_row(username: str, year: int) -> Optional[dict[str, Any]]:
 async def read_published_year(username: str, year: int) -> dict[str, Any]:
     """Supabase diary, then the static JSON file, then a being-prepared shell.
 
-    Letterboxd is not fetched. Posters come from the stored row, then ``films``
-    (Letterboxd, otherwise the stored TMDB poster). There is no TMDB title
-    search here: its first result is often a different film or an alternate
-    poster (#241), so a row with no stored poster stays blank.
+    Letterboxd is not fetched. Posters and credits come from the stored row,
+    then ``films`` (Letterboxd poster, otherwise the stored TMDB poster, plus
+    runtime, cast, directors, and genres). There is no TMDB title search here:
+    its first result is often a different film or an alternate poster (#241),
+    so a row with no stored poster stays blank.
     """
     from app.services.diary_year import load_stored_year
 
@@ -458,7 +510,9 @@ async def read_published_year(username: str, year: int) -> dict[str, Any]:
             slug = film_slug(entry)
             if slug:
                 slugs.append(slug)
-    films = await load_film_map(slugs, columns=FILM_POSTER_COLUMNS)
+    films = await load_film_map(slugs, columns=FILM_WRAP_COLUMNS)
     published = _as_ready(chosen, username, year, store)
-    fill_posters(published, films or {})
+    catalog = films or {}
+    fill_posters(published, catalog)
+    fill_film_credits(published, catalog)
     return published
