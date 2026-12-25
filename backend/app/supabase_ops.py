@@ -168,19 +168,23 @@ async def count(table: str, match: dict[str, str] | None = None) -> int | None:
 
 
 async def update(table: str, match: dict[str, str], values: dict[str, Any]) -> bool:
-    """PATCH the rows matching `match` (PostgREST filters, e.g. {"id": "eq.5"}). False on any error."""
+    """PATCH exactly one row matching `match` (PostgREST filters, e.g. {"id": "eq.5"}).
+
+    True only when Supabase confirms exactly one updated row. A bare 2xx is not
+    enough: PostgREST answers 2xx when the filter matched nothing.
+    """
     if not settings.supabase_enabled:
         return False
     try:
         async with await _client() as client:
             resp = await client.patch(
                 f"{settings.supabase_url}/rest/v1/{table}",
-                headers={"Prefer": "return=minimal"},
+                headers={"Prefer": "return=representation"},
                 params=match,
                 json=values,
             )
             resp.raise_for_status()
-            return True
+            return len(resp.json()) == 1
     except Exception as exc:
         logger.warning("Failed to update rows in %s: %s", table, exc)
         return False
