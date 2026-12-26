@@ -1,5 +1,6 @@
 import type { YearWrappedPayload } from '@/lib/api'
 
+import compare from './compare.json'
 import diaryNotUsed from './diary-not-used.json'
 import empty from './empty.json'
 import englishReviews from './english-reviews.json'
@@ -23,6 +24,7 @@ export type StoryFixture = {
 }
 
 export const STORY_FIXTURES: StoryFixture[] = [
+  compare,
   tinyOne,
   tinyThree,
   filmTwin,
