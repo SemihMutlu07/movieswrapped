@@ -26,16 +26,12 @@ export function medianOf(values: number[]): number | null {
   return sorted[Math.floor((sorted.length - 1) / 2)]
 }
 
-/**
- * The one thing that stands out most. Each signal is measured against the point
- * where it becomes unusual, and the strongest one wins, so the name always
- * comes from the person's own numbers.
- */
-export function personaFor(stats: MomentStats): PersonaId {
+/** How strong each signal is. 1 is the point where it becomes unusual. */
+export function personaSignals(stats: MomentStats): [PersonaId, number][] {
   const films = Math.max(1, stats.films)
   const logs = Math.max(1, stats.logs)
   const rated = stats.average != null && stats.ratedCount >= 10
-  const signals: [PersonaId, number][] = [
+  return [
     ['timeTraveller', stats.medianYear == null ? 0 : 1 + (1995 - stats.medianYear) / 20],
     ['firstWeek', stats.newReleases == null ? 0 : stats.newReleases / films / 0.5],
     ['comfort', stats.rewatches >= 5 ? stats.rewatches / logs / 0.2 : 0],
@@ -46,7 +42,15 @@ export function personaFor(stats: MomentStats): PersonaId {
     ['writer', stats.reviews >= 10 ? stats.reviews / logs / 0.6 : 0],
     ['regular', stats.streakDays / 8],
   ]
-  const [id, strength] = signals.reduce((best, next) => (next[1] > best[1] ? next : best))
+}
+
+/**
+ * The one thing that stands out most. Each signal is measured against the point
+ * where it becomes unusual, and the strongest one wins, so the name always
+ * comes from the person's own numbers.
+ */
+export function personaFor(stats: MomentStats): PersonaId {
+  const [id, strength] = personaSignals(stats).reduce((best, next) => (next[1] > best[1] ? next : best))
   return strength >= 1 ? id : 'explorer'
 }
 

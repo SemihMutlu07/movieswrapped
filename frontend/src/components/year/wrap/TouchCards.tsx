@@ -374,9 +374,10 @@ const SPIN_AT = Array.from({ length: SPINS + 1 }, (_, spin) => {
 export const TYPE_LANDS_MS = SPIN_AT[SPINS]
 const TYPE_OPENS_MS = TYPE_LANDS_MS + 1300
 
-export function PersonaCard({ story, copy, locale, elapsed, motion }: CardProps) {
+/** `type` shows one type whatever the numbers say. Only the /movie-types test page sets it. */
+export function PersonaCard({ story, copy, locale, elapsed, motion, type: chosen }: CardProps & { type?: PersonaId }) {
   const t = wrapTitles(locale)
-  const id = personaFor(yearMomentStats(story))
+  const id = chosen ?? personaFor(yearMomentStats(story))
   const persona = copy.personas[id]
   const now = motion ? elapsed : TYPE_OPENS_MS
   const landed = now >= TYPE_LANDS_MS
