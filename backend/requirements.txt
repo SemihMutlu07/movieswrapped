@@ -26,7 +26,7 @@ idna==3.19
 Jinja2==3.1.6
 MarkupSafe==3.0.2
 multidict==6.9.1
-numpy==2.4.6
+numpy==2.5.5
 packaging==25.0
 # 2.3.1 SIGSEGV in get_datetime_metadata_from_dtype on Python 3.14 + numpy 2.4
 # (X370 worker). Upper bound stays off pandas 3 (an open >=2.3.3 resolves to 3.x).
