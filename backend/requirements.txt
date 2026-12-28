@@ -1,6 +1,6 @@
 fastapi==0.141.1
 uvicorn
-python-multipart==0.0.32
+python-multipart==0.0.37
 Jinja2
 zipstream-ng
 pydantic-settings
@@ -37,7 +37,7 @@ pydantic==2.14.0
 pydantic_core==2.50.0
 python-dateutil==2.9.0.post0
 python-dotenv==1.2.2
-python-multipart==0.0.32
+python-multipart==0.0.37
 pytz==2026.3.post1
 requests==2.33.0
 curl_cffi==0.16.3
