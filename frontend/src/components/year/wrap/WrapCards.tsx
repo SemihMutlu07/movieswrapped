@@ -171,6 +171,22 @@ function PercentileCard({ story, copy, locale, elapsed, motion }: CardProps) {
 
 export const PARADE_MS = 7250
 
+/** Last decoded posters among films already counted. Later films wait until they decode. */
+export function paradeReadyPile(
+  films: StoryFilm[],
+  shown: number,
+  ready: ReadonlySet<string>,
+): { film: StoryFilm, index: number }[] {
+  return films
+    .map((film, index) => ({ film, index }))
+    .filter((item) => {
+      if (item.index >= shown || !filmHasPoster(item.film)) return false
+      const src = filmImageSrc(item.film)
+      return Boolean(src && ready.has(src))
+    })
+    .slice(-16)
+}
+
 function ParadePoster({ film, index }: { film: StoryFilm, index: number }) {
   const src = filmImageSrc(film) ?? ''
   return (
@@ -196,17 +212,38 @@ function ParadeCard({ story, locale, elapsed, motion }: CardProps) {
   for (const at of schedule) {
     if (at <= seconds) shown += 1
   }
-  const pile = films
-    .map((film, index) => ({ film, index }))
-    .filter((item) => item.index < shown && filmHasPoster(item.film) && item.index >= shown - 16)
+  const [ready, setReady] = useState(() => new Set<string>())
+  const pile = paradeReadyPile(films, shown, ready)
   const done = shown >= total
   const days = distinctDays(story)
   useEffect(() => {
-    for (const film of uniqueFilms(story).slice(Math.max(0, shown - 1), shown + 8)) {
+    let cancelled = false
+    const mark = (src: string) => {
+      if (cancelled) return
+      setReady((current) => {
+        if (current.has(src)) return current
+        const next = new Set(current)
+        next.add(src)
+        return next
+      })
+    }
+    const list = uniqueFilms(story)
+    const watch = [
+      ...list.slice(0, 16),
+      ...list.slice(Math.max(0, shown - 16), Math.min(list.length, shown + 8)),
+    ]
+    for (const film of watch) {
       const src = filmImageSrc(film)
       if (!src) continue
       const image = new Image()
+      image.onload = () => {
+        if (image.naturalWidth > 0) mark(src)
+      }
       image.src = src
+      if (image.complete && image.naturalWidth > 0) mark(src)
+    }
+    return () => {
+      cancelled = true
     }
   }, [story, shown])
   return (

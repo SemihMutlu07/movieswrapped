@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
-import { WrapCardView } from '@/components/year/wrap/WrapCards'
+import { paradeReadyPile, WrapCardView } from '@/components/year/wrap/WrapCards'
 import { YearShareCard } from '@/components/year/wrap/YearShareCard'
 import { STORY_FIXTURES } from '@/lib/story-year/fixtures'
 import { yearStoryFromPayload } from '@/lib/story-year/fromYearPayload'
@@ -16,6 +16,7 @@ import { WRAP_CARD_IDS, clubOf, clubRoad, crownFilms, fiveStarUniqueCount, uniqu
 import { SHARE_COLORS, SHARE_DESIGNS, isCanvasShareDesign, shareDesigns } from './share'
 import { wrapTitles } from './titles'
 import { verdictPair } from './verdict'
+import { filmImageSrc } from '@/lib/story-lab/buildYearStory'
 import { uniqueFilms } from '@/lib/story-year/yearMoments'
 import { personaFor } from '@/lib/wrap-moments/moments'
 import { yearMomentStats } from './cards'
@@ -433,6 +434,17 @@ describe('wrap card numbers', () => {
     expect(story.films.some((film) => film.runtime == null)).toBe(true)
     const { container } = render(<WrapCardView story={story} card="23-saat" copy={wrapCopy('en')} locale="en" motion={false} />)
     expect(container.textContent).toMatch(/at least/i)
+  })
+
+  it('keeps undecoded parade posters off the pile', () => {
+    const story = yearStoryFromPayload(fixture('compare').payload)
+    const films = uniqueFilms(story).filter((film) => filmImageSrc(film))
+    expect(films.length).toBeGreaterThan(16)
+    const ready = new Set(films.slice(0, 4).map((film) => filmImageSrc(film)!))
+    const pile = paradeReadyPile(films, films.length, ready)
+    expect(pile.map((item) => item.film.slug)).toEqual(films.slice(0, 4).map((film) => film.slug))
+    const { container } = render(<WrapCardView story={story} card="02-toplam" copy={wrapCopy('en')} locale="en" motion={false} elapsed={3200} />)
+    expect(container.querySelectorAll('.wr-pile img')).toHaveLength(0)
   })
 
   it('hides a best rating when fewer than two of those films are rated', () => {
