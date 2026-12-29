@@ -103,6 +103,14 @@ describe('year story player', () => {
     expect(index()).toBe(0)
   })
 
+  it('keeps the next control on the weekday card', () => {
+    const heavy = yearStoryFromPayload(storyFixture('heavy')!.payload)
+    render(<YearStoryPlayer story={heavy} initialBeat="30-gunler" />)
+    expect(root().getAttribute('data-beat')).toBe('30-gunler')
+    expect(root().getAttribute('data-touch')).toBe('true')
+    expect(document.querySelector('.year-hit-next')).not.toBeNull()
+  })
+
   it('8: a press across the end of a card moves one card', async () => {
     render(<YearStoryPlayer story={story} />)
     await wait(5300)

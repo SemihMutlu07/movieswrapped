@@ -410,7 +410,7 @@ function FiveCard({ story, copy, locale, elapsed, motion }: CardProps) {
 
 function PersonCard({ id, role, story, copy, locale, motion }: CardProps & { id: '08-oyuncu' | '26-yonetmen', role: 'actor' | 'director' }) {
   const person = role === 'actor' ? story.actor : story.directors[0] ?? null
-  const films = person ? personFilms(person.films, 8) : []
+  const films = person ? personFilms(person.films, person.films.length) : []
   const fetchedPhoto = usePersonPhoto(person?.name, role)
   if (!person) return null
   const scorsese = role === 'director' && /scorsese/i.test(person.name)
@@ -418,7 +418,7 @@ function PersonCard({ id, role, story, copy, locale, motion }: CardProps & { id:
   const count = uniqueSlugCount(person.films)
   const tiny = count <= 2
   const sparse = count <= 5
-  const cols = tiny || sparse ? Math.max(1, films.length) : 4
+  const cols = tiny || sparse ? Math.max(1, films.length) : films.length > 8 ? 5 : 4
   const rated = films.filter((film) => (film.rating ?? 0) > 0)
   const best = bestRating(films)
   const line = count === 1
@@ -570,7 +570,7 @@ function SharedCard({ story, locale, motion }: CardProps) {
 function MonthsCard({ story, copy, locale, motion }: CardProps) {
   const months = story.months
   const peak = months.reduce((best, month) => (month.count > best.count ? month : best), months[0])
-  const quiet = months.find((month) => month.count === story.quietMonth.count) ?? months[0]
+  const quiet = months.reduce((best, month) => (month.count < best.count ? month : best), months[0])
   const max = Math.max(1, ...months.map((month) => month.count))
   return (
     <Shell id="05-ritim" motion={motion}>

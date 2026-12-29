@@ -8,7 +8,7 @@ import type { WrappedStory } from '@/lib/story-year/fromYearPayload'
 import { uniqueFilms, yearMomentStats } from '@/lib/wrap/cards'
 import { wrapDate, wrapInt, wrapWeekday, type WrapCopy } from '@/lib/wrap/copy'
 import type { WrapLocale } from '@/lib/wrap/locale'
-import { clubOf, clubRoad, crownFilms, weekOf } from '@/lib/wrap/plan'
+import { clubOf, clubRoad, crownFilms, streakNights, weekOf } from '@/lib/wrap/plan'
 import { wrapTitles } from '@/lib/wrap/titles'
 import { PERSONA_IDS, personaFor, type PersonaId } from '@/lib/wrap-moments/moments'
 
@@ -247,27 +247,21 @@ export function EndsCard({ story, locale, elapsed, motion, onHold }: CardProps &
 
 /* ---------- streak: one day after another ---------- */
 
-const STREAK_SLOTS = 8
-
 export function StreakCard({ story, locale, elapsed, motion }: CardProps) {
   const t = wrapTitles(locale)
   const streak = story.streak
   if (!streak) return null
   const films = story.films.filter((film) => film.date >= streak.start && film.date <= streak.end)
   const watches = films.length
-  const start = Date.parse(`${streak.start}T12:00:00Z`)
-  const slots = Math.min(STREAK_SLOTS, streak.days)
-  // A longer run shows eight of its nights, spread evenly from the first to the last.
-  const nights = Array.from({ length: slots }, (_, index) => {
-    const offset = slots > 1 ? Math.round((index * (streak.days - 1)) / (slots - 1)) : 0
-    const date = new Date(start + offset * 86_400_000).toISOString().slice(0, 10)
-    const that = films.filter((film) => film.date === date)
-    return { date, number: offset + 1, film: that.find(filmHasPoster) ?? that[0] ?? null }
+  const nights = streakNights(streak.start, streak.days).map((night) => {
+    const that = films.filter((film) => film.date === night.date)
+    return { ...night, film: that.find(filmHasPoster) ?? that[0] ?? null }
   })
+  const slots = nights.length
   const pace = Math.min(460, 3700 / slots)
   const lit = Math.max(0, Math.min(slots, Math.floor((elapsed - 500) / pace) + 1))
   const done = lit === slots
-  const shown = lit > 0 ? nights[lit - 1].number : 0
+  const shown = lit <= 0 ? 0 : lit >= slots ? streak.days : Math.max(1, Math.round((lit / slots) * streak.days))
   const cols = slots === 6 ? 3 : slots <= 4 ? slots : 4
   const month = (iso: string) => new Intl.DateTimeFormat(WRAP_TAGS[locale], { month: 'short', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`))
   return (

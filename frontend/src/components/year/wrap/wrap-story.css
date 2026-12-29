@@ -437,16 +437,29 @@
 .wr-pg {
   display: grid;
   gap: 2.2cqw 1.7cqw;
-  max-width: min(100%, 41cqh);
-  margin: 3cqw auto auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  max-width: 100%;
+  margin: 3cqw auto 0;
+  align-content: end;
+  grid-auto-rows: minmax(0, 1fr);
 }
 
 .wr-pg .fi {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
   min-width: 0;
+  min-height: 0;
 }
 
 .wr-pg img {
-  width: 100%;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(100% - 5.2cqw);
+  margin-inline: auto;
   aspect-ratio: 2 / 3;
   object-fit: cover;
   border-radius: 1cqw;
@@ -1517,6 +1530,12 @@
 
 /* ---------- player ---------- */
 .year-player[data-touch] .year-hit { pointer-events: none; }
+/* Weekday circles stay tappable. The far right edge still advances. */
+.year-player[data-touch][data-beat='30-gunler'] .year-hit-next {
+  pointer-events: auto;
+  width: 11%;
+  z-index: 6;
+}
 .year-player[data-paused='true'] :is(.wr-card, .wr-orbs) * { animation-play-state: paused; }
 
 .year-player .year-chrome {

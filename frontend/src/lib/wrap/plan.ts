@@ -219,6 +219,23 @@ export function bestRating(films: StoryFilm[]): number {
   return films.reduce((best, film) => Math.max(best, film.rating ?? 0), 0)
 }
 
+/** How many streak nights the chain can show. A longer run keeps the last nights, in order. */
+export const STREAK_SLOTS = 8
+
+/** Consecutive nights of a streak. Longer runs show the closing nights so the dates stay next to each other. */
+export function streakNights(start: string, days: number, slots = STREAK_SLOTS): { date: string, number: number }[] {
+  const count = Math.min(slots, Math.max(0, days))
+  const first = Math.max(0, days - count)
+  const origin = Date.parse(`${start}T12:00:00Z`)
+  return Array.from({ length: count }, (_, index) => {
+    const offset = first + index
+    return {
+      date: new Date(origin + offset * 86_400_000).toISOString().slice(0, 10),
+      number: offset + 1,
+    }
+  })
+}
+
 function states(story: WrappedStory): Record<WrapCardId, WrapCardState | 'hidden'> {
   const compare = story.compare
   const logs = story.stats.logs

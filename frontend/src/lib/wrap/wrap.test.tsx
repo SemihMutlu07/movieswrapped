@@ -12,7 +12,7 @@ import { wrapCopy, wrapDate, wrapInt, wrapOneDecimal } from './copy'
 import { parseFilmTwin } from '@/lib/story-year/filmTwin'
 import { WRAP_LOCALES, resolveWrapLocale, wrapLocaleFromQuery } from './locale'
 import { SCENES } from './orbs'
-import { WRAP_CARD_IDS, clubOf, clubRoad, crownFilms, fiveStarUniqueCount, uniqueSlugCount, weekOf, wrapPlan } from './plan'
+import { WRAP_CARD_IDS, clubOf, clubRoad, crownFilms, fiveStarUniqueCount, personFilms, streakNights, uniqueSlugCount, weekOf, wrapPlan } from './plan'
 import { SHARE_COLORS, SHARE_DESIGNS, isCanvasShareDesign, shareDesigns } from './share'
 import { wrapTitles } from './titles'
 import { verdictPair } from './verdict'
@@ -454,5 +454,47 @@ describe('wrap card numbers', () => {
     render(<WrapCardView story={story} card="08-oyuncu" copy={wrapCopy('en')} locale="en" motion={false} />)
     if (rated.length < 2) expect(screen.queryByText(/best rating/i)).toBeNull()
     expect(uniqueSlugCount(story.actor.films)).toBeGreaterThan(0)
+  })
+
+  it('names the quietest bar, including a month that is still open', () => {
+    const story = structuredClone(yearStoryFromPayload(fixture('heavy').payload))
+    story.months = story.months.map((month) => ({ ...month, count: month.month === 12 ? 1 : month.month === 5 ? 7 : 12 }))
+    story.quietMonth = { name: 'May', count: 7 }
+    const { container } = render(<WrapCardView story={story} card="05-ritim" copy={wrapCopy('en')} locale="en" motion={false} />)
+    expect(container.textContent).toContain('Quietest month December: 1.')
+    expect(container.textContent).not.toContain('Quietest month May: 7.')
+  })
+
+  it('shows every poster the actor and director titles count', () => {
+    const story = structuredClone(yearStoryFromPayload(fixture('with-credits').payload))
+    const source = story.films.find((film) => filmImageSrc(film))
+    if (!source) throw new Error('with-credits needs a poster')
+    const posters = Array.from({ length: 15 }, (_, index) => ({ ...source, slug: `poster-${index}`, title: `Poster ${index}`, displayTitle: `Poster ${index}` }))
+    if (!story.actor) throw new Error('with-credits needs an actor')
+    story.actor.films = posters.slice(0, 9)
+    const actor = render(<WrapCardView story={story} card="08-oyuncu" copy={wrapCopy('en')} locale="en" motion={false} />)
+    expect(actor.container.querySelectorAll('.wr-pg .fi')).toHaveLength(9)
+    actor.unmount()
+    if (!story.directors[0]) throw new Error('with-credits needs a director')
+    story.directors[0].films = posters
+    const director = render(<WrapCardView story={story} card="26-yonetmen" copy={wrapCopy('en')} locale="en" motion={false} />)
+    expect(director.container.querySelectorAll('.wr-pg .fi')).toHaveLength(15)
+    expect(director.container.querySelector('.wr-pg')?.getAttribute('data-cols')).toBe('5')
+  })
+
+  it('keeps a long streak on consecutive nights and still lands on the full count', () => {
+    expect(streakNights('2026-03-09', 25).map((night) => night.date.slice(8))).toEqual(['26', '27', '28', '29', '30', '31', '01', '02'])
+    const story = structuredClone(yearStoryFromPayload(fixture('heavy').payload))
+    if (!story.streak) throw new Error('heavy needs a streak')
+    story.streak = { ...story.streak, days: 25, start: '2026-03-09', end: '2026-04-02' }
+    const { container } = render(<WrapCardView story={story} card="13-seri" copy={wrapCopy('en')} locale="en" motion={false} elapsed={8000} />)
+    const days = [...container.querySelectorAll('.wr-chain-day b')].map((node) => node.textContent)
+    expect(days).toEqual(['26', '27', '28', '29', '30', '31', '1', '2'])
+    expect(container.textContent).toMatch(/25/)
+  })
+
+  it('still caps a plain personFilms call at eight', () => {
+    const story = yearStoryFromPayload(fixture('heavy').payload)
+    expect(personFilms(story.films).length).toBeLessThanOrEqual(8)
   })
 })
