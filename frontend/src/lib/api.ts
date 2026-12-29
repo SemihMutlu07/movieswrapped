@@ -382,6 +382,15 @@ export interface YearWrappedPayload {
   fetch_status?: string | null;
   store?: 'supabase' | 'static' | string;
   stored?: boolean;
+  /** Optional precomputed comparison with other saved 2026 wraps. Null or absent: compare cards hide. */
+  compare?: {
+    people: number;
+    percentile: number;
+    only: string[];
+    shared: { count: number; slugs: string[] } | null;
+    loved: { slug: string; you: number; them: number; raters: number } | null;
+    missed: { slug: string; you: number; them: number; raters: number } | null;
+  } | null;
   coverage?: {
     source?: string;
     partial?: boolean;

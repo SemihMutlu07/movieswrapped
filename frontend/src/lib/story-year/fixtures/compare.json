@@ -1,0 +1,2304 @@
+{
+ "id": "compare",
+ "sourceNote": "Synthetic rich diary with runtime, cast, directors, genres and the optional compare block (592 people). For the new wrap cards and share card.",
+ "payload": {
+  "ok": true,
+  "username": "yeliz",
+  "year": 2026,
+  "source": "diary_html",
+  "stored": true,
+  "stats": {
+   "entry_count": 88,
+   "unique_films": 88,
+   "rewatch_known": true,
+   "rewatch_count": 2,
+   "rated_count": 88,
+   "average_rating": 3.69,
+   "busiest_month": "2026-03",
+   "top_rated": [
+    {
+     "title": "Aftersun",
+     "release_year": 2022,
+     "rating": 5,
+     "watch_date": "2026-01-31",
+     "film_url": "https://letterboxd.com/film/aftersun/",
+     "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1000-poster-0-230-0-345-crop.jpg",
+     "poster_source": "letterboxd"
+    },
+    {
+     "title": "Heat",
+     "release_year": 1995,
+     "rating": 5,
+     "watch_date": "2026-02-01",
+     "film_url": "https://letterboxd.com/film/heat/",
+     "poster_url": "https://a.ltrbxd.com/resized/film-poster/2/1001-poster-0-230-0-345-crop.jpg",
+     "poster_source": "letterboxd"
+    },
+    {
+     "title": "Certain Women",
+     "release_year": 2016,
+     "rating": 5,
+     "watch_date": "2026-02-02",
+     "film_url": "https://letterboxd.com/film/certain-women/",
+     "poster_url": "https://a.ltrbxd.com/resized/film-poster/3/1002-poster-0-230-0-345-crop.jpg",
+     "poster_source": "letterboxd"
+    },
+    {
+     "title": "Past Lives",
+     "release_year": 2023,
+     "rating": 5,
+     "watch_date": "2026-02-03",
+     "film_url": "https://letterboxd.com/film/past-lives/",
+     "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/1003-poster-0-230-0-345-crop.jpg",
+     "poster_source": "letterboxd"
+    },
+    {
+     "title": "Rebecca",
+     "release_year": 1940,
+     "rating": 5,
+     "watch_date": "2026-03-19",
+     "film_url": "https://letterboxd.com/film/rebecca/",
+     "poster_url": "https://a.ltrbxd.com/resized/film-poster/19/1018-poster-0-230-0-345-crop.jpg",
+     "poster_source": "letterboxd"
+    },
+    {
+     "title": "Dune: Part Three",
+     "release_year": 2026,
+     "rating": 5,
+     "watch_date": "2026-03-26",
+     "film_url": "https://letterboxd.com/film/dune-part-three/",
+     "poster_url": "https://a.ltrbxd.com/resized/film-poster/20/1019-poster-0-230-0-345-crop.jpg",
+     "poster_source": "letterboxd"
+    },
+    {
+     "title": "The Worst Person in the World",
+     "release_year": 2021,
+     "rating": 5,
+     "watch_date": "2026-04-03",
+     "film_url": "https://letterboxd.com/film/the-worst-person-in-the-world/",
+     "poster_url": "https://a.ltrbxd.com/resized/film-poster/21/1020-poster-0-230-0-345-crop.jpg",
+     "poster_source": "letterboxd"
+    },
+    {
+     "title": "Ticket of No Return",
+     "release_year": 1979,
+     "rating": 5,
+     "watch_date": "2026-04-07",
+     "film_url": "https://letterboxd.com/film/ticket-of-no-return/",
+     "poster_url": "https://a.ltrbxd.com/resized/film-poster/22/1021-poster-0-230-0-345-crop.jpg",
+     "poster_source": "letterboxd"
+    }
+   ]
+  },
+  "compare": {
+   "people": 592,
+   "percentile": 87,
+   "only": [
+    "aftersun",
+    "hamnet",
+    "past-lives",
+    "it-was-just-an-accident",
+    "showing-up",
+    "nouvelle-vague",
+    "old-joy",
+    "portrait-of-a-lady-on-fire",
+    "blue-velvet",
+    "dune-part-three",
+    "the-piano-teacher",
+    "anora",
+    "poor-things",
+    "burning",
+    "burning-days",
+    "once-upon-a-time-in-anatolia",
+    "kaili-blues",
+    "in-the-mood-for-love",
+    "fallen-angels",
+    "oldboy",
+    "peppermint-candy",
+    "jackie",
+    "roma",
+    "birth",
+    "interstellar",
+    "the-red-shoes",
+    "black-narcissus"
+   ],
+   "shared": {
+    "count": 37,
+    "slugs": [
+     "petite-maman",
+     "the-secret-agent",
+     "showing-up",
+     "no-other-choice",
+     "first-cow",
+     "nouvelle-vague",
+     "night-moves",
+     "wendy-and-lucy",
+     "old-joy",
+     "river-of-grass",
+     "toni-erdmann",
+     "portrait-of-a-lady-on-fire",
+     "the-souvenir",
+     "yellow-letters",
+     "blue-velvet",
+     "rear-window",
+     "rebecca",
+     "dune-part-three",
+     "the-worst-person-in-the-world",
+     "ticket-of-no-return",
+     "the-piano-teacher",
+     "elevator-to-the-gallows",
+     "memoria",
+     "anora",
+     "the-substance",
+     "perfect-days",
+     "poor-things",
+     "anatomy-of-a-fall",
+     "drive-my-car",
+     "burning",
+     "the-lighthouse",
+     "parasite",
+     "burning-days",
+     "about-dry-grasses",
+     "winter-sleep",
+     "once-upon-a-time-in-anatolia",
+     "uzak"
+    ]
+   },
+   "loved": {
+    "slug": "heat",
+    "you": 5.0,
+    "them": 3.1,
+    "raters": 16
+   },
+   "missed": {
+    "slug": "blue-velvet",
+    "you": 1.5,
+    "them": 4.0,
+    "raters": 34
+   }
+  },
+  "entries": [
+   {
+    "title": "Aftersun",
+    "release_year": 2022,
+    "watch_date": "2026-01-31",
+    "rating": 5,
+    "rewatch": false,
+    "slug": "aftersun",
+    "film_url": "https://letterboxd.com/film/aftersun/",
+    "runtime": 92,
+    "cast": [
+     "Greta Lee",
+     "Al Pacino"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Park Chan-wook"
+    ],
+    "genres": [
+     "Drama"
+    ],
+    "liked": true,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/1/1000-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Bugonia",
+    "release_year": 2025,
+    "watch_date": "2026-01-31",
+    "rating": 4,
+    "rewatch": false,
+    "slug": "bugonia",
+    "film_url": "https://letterboxd.com/film/bugonia/",
+    "runtime": 92,
+    "cast": [
+     "Al Pacino"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Park Chan-wook"
+    ],
+    "genres": [
+     "Comedy",
+     "Drama"
+    ],
+    "liked": true,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/81/1080-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Heat",
+    "release_year": 1995,
+    "watch_date": "2026-02-01",
+    "rating": 5,
+    "rewatch": false,
+    "slug": "heat",
+    "film_url": "https://letterboxd.com/film/heat/",
+    "runtime": 99,
+    "cast": [
+     "Paul Mescal"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Bong Joon-ho"
+    ],
+    "genres": [
+     "Drama",
+     "Romance"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/2/1001-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Hamnet",
+    "release_year": 2025,
+    "watch_date": "2026-02-01",
+    "rating": 4,
+    "rewatch": false,
+    "slug": "hamnet",
+    "film_url": "https://letterboxd.com/film/hamnet/",
+    "runtime": 99,
+    "cast": [
+     "Greta Lee",
+     "Paul Mescal"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Bong Joon-ho"
+    ],
+    "genres": [
+     "Horror"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/82/1081-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Certain Women",
+    "release_year": 2016,
+    "watch_date": "2026-02-02",
+    "rating": 5,
+    "rewatch": false,
+    "slug": "certain-women",
+    "film_url": "https://letterboxd.com/film/certain-women/",
+    "runtime": 106,
+    "cast": [
+     "Tilda Swinton"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Yorgos Lanthimos"
+    ],
+    "genres": [
+     "Thriller",
+     "Drama"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/3/1002-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "One Battle After Another",
+    "release_year": 2025,
+    "watch_date": "2026-02-02",
+    "rating": 3.5,
+    "rewatch": false,
+    "slug": "one-battle-after-another",
+    "film_url": "https://letterboxd.com/film/one-battle-after-another/",
+    "runtime": 106,
+    "cast": [
+     "Tilda Swinton"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Yorgos Lanthimos"
+    ],
+    "genres": [
+     "Sci-Fi",
+     "Drama"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/83/1082-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Past Lives",
+    "release_year": 2023,
+    "watch_date": "2026-02-03",
+    "rating": 5,
+    "rewatch": false,
+    "slug": "past-lives",
+    "film_url": "https://letterboxd.com/film/past-lives/",
+    "runtime": 113,
+    "cast": [
+     "Greta Lee",
+     "Song Kang-ho"
+    ],
+    "directors": [
+     "Chloé Zhao"
+    ],
+    "genres": [
+     "Comedy",
+     "Drama"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/4/1003-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Sinners",
+    "release_year": 2025,
+    "watch_date": "2026-02-03",
+    "rating": 3.5,
+    "rewatch": false,
+    "slug": "sinners",
+    "film_url": "https://letterboxd.com/film/sinners/",
+    "runtime": 113,
+    "cast": [
+     "Song Kang-ho"
+    ],
+    "directors": [
+     "Chloé Zhao"
+    ],
+    "genres": [
+     "Drama",
+     "Comedy"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/84/1083-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Meek's Cutoff",
+    "release_year": 2010,
+    "watch_date": "2026-02-04",
+    "rating": 4.5,
+    "rewatch": false,
+    "slug": "meeks-cutoff",
+    "film_url": "https://letterboxd.com/film/meeks-cutoff/",
+    "runtime": 120,
+    "cast": [
+     "Tang Wei"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Agnès Varda"
+    ],
+    "genres": [
+     "Horror"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/5/1004-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "It Was Just an Accident",
+    "release_year": 2025,
+    "watch_date": "2026-02-04",
+    "rating": 3,
+    "rewatch": false,
+    "slug": "it-was-just-an-accident",
+    "film_url": "https://letterboxd.com/film/it-was-just-an-accident/",
+    "runtime": 120,
+    "cast": [
+     "Greta Lee",
+     "Tang Wei"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Agnès Varda"
+    ],
+    "genres": [
+     "Drama"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/85/1084-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Petite Maman",
+    "release_year": 2021,
+    "watch_date": "2026-02-05",
+    "rating": 4.5,
+    "rewatch": true,
+    "slug": "petite-maman",
+    "film_url": "https://letterboxd.com/film/petite-maman/",
+    "runtime": 127,
+    "cast": [
+     "Cate Blanchett"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Wim Wenders"
+    ],
+    "genres": [
+     "Sci-Fi",
+     "Drama"
+    ],
+    "liked": true,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/6/1005-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "The Secret Agent",
+    "release_year": 2025,
+    "watch_date": "2026-02-05",
+    "rating": 3,
+    "rewatch": false,
+    "slug": "the-secret-agent",
+    "film_url": "https://letterboxd.com/film/the-secret-agent/",
+    "runtime": 127,
+    "cast": [
+     "Cate Blanchett"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Wim Wenders"
+    ],
+    "genres": [
+     "Drama",
+     "Romance"
+    ],
+    "liked": true,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/86/1085-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Showing Up",
+    "release_year": 2022,
+    "watch_date": "2026-02-07",
+    "rating": 4.5,
+    "rewatch": true,
+    "slug": "showing-up",
+    "film_url": "https://letterboxd.com/film/showing-up/",
+    "runtime": 134,
+    "cast": [
+     "Greta Lee",
+     "Willem Dafoe"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Celine Sciamma"
+    ],
+    "genres": [
+     "Drama",
+     "Comedy"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/7/1006-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "No Other Choice",
+    "release_year": 2025,
+    "watch_date": "2026-02-07",
+    "rating": 2.5,
+    "rewatch": false,
+    "slug": "no-other-choice",
+    "film_url": "https://letterboxd.com/film/no-other-choice/",
+    "runtime": 134,
+    "cast": [
+     "Willem Dafoe"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Celine Sciamma"
+    ],
+    "genres": [
+     "Thriller",
+     "Drama"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/87/1086-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "First Cow",
+    "release_year": 2019,
+    "watch_date": "2026-02-09",
+    "rating": 4,
+    "rewatch": false,
+    "slug": "first-cow",
+    "film_url": "https://letterboxd.com/film/first-cow/",
+    "runtime": 141,
+    "cast": [
+     "Renate Reinsve"
+    ],
+    "directors": [
+     "Kelly Reichardt"
+    ],
+    "genres": [
+     "Drama"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/8/1007-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Nouvelle Vague",
+    "release_year": 2025,
+    "watch_date": "2026-02-09",
+    "rating": 2,
+    "rewatch": false,
+    "slug": "nouvelle-vague",
+    "film_url": "https://letterboxd.com/film/nouvelle-vague/",
+    "runtime": 141,
+    "cast": [
+     "Greta Lee",
+     "Renate Reinsve"
+    ],
+    "directors": [
+     "Kelly Reichardt"
+    ],
+    "genres": [
+     "Comedy",
+     "Drama"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/88/1087-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Night Moves",
+    "release_year": 2013,
+    "watch_date": "2026-02-11",
+    "rating": 4,
+    "rewatch": false,
+    "slug": "night-moves",
+    "film_url": "https://letterboxd.com/film/night-moves/",
+    "runtime": 148,
+    "cast": [
+     "Mia Goth"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Park Chan-wook"
+    ],
+    "genres": [
+     "Drama",
+     "Romance"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/9/1008-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Wendy and Lucy",
+    "release_year": 2008,
+    "watch_date": "2026-02-14",
+    "rating": 4,
+    "rewatch": false,
+    "slug": "wendy-and-lucy",
+    "film_url": "https://letterboxd.com/film/wendy-and-lucy/",
+    "runtime": 155,
+    "cast": [
+     "Greta Lee",
+     "Greta Lee"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Bong Joon-ho"
+    ],
+    "genres": [
+     "Thriller",
+     "Drama"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/10/1009-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Old Joy",
+    "release_year": 2006,
+    "watch_date": "2026-02-16",
+    "rating": 3.5,
+    "rewatch": false,
+    "slug": "old-joy",
+    "film_url": "https://letterboxd.com/film/old-joy/",
+    "runtime": 162,
+    "cast": [
+     "Al Pacino"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Yorgos Lanthimos"
+    ],
+    "genres": [
+     "Comedy",
+     "Drama"
+    ],
+    "liked": true,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/11/1010-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "River of Grass",
+    "release_year": 1994,
+    "watch_date": "2026-02-18",
+    "rating": 3.5,
+    "rewatch": false,
+    "slug": "river-of-grass",
+    "film_url": "https://letterboxd.com/film/river-of-grass/",
+    "runtime": 169,
+    "cast": [
+     "Paul Mescal"
+    ],
+    "directors": [
+     "Chloé Zhao"
+    ],
+    "genres": [
+     "Horror"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/12/1011-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Toni Erdmann",
+    "release_year": 2016,
+    "watch_date": "2026-02-19",
+    "rating": 3,
+    "rewatch": false,
+    "slug": "toni-erdmann",
+    "film_url": "https://letterboxd.com/film/toni-erdmann/",
+    "runtime": 96,
+    "cast": [
+     "Greta Lee",
+     "Tilda Swinton"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Agnès Varda"
+    ],
+    "genres": [
+     "Sci-Fi",
+     "Drama"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/13/1012-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Portrait of a Lady on Fire",
+    "release_year": 2019,
+    "watch_date": "2026-02-22",
+    "rating": 3,
+    "rewatch": false,
+    "slug": "portrait-of-a-lady-on-fire",
+    "film_url": "https://letterboxd.com/film/portrait-of-a-lady-on-fire/",
+    "runtime": 103,
+    "cast": [
+     "Song Kang-ho"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Wim Wenders"
+    ],
+    "genres": [
+     "Drama",
+     "Comedy"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/14/1013-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "The Souvenir",
+    "release_year": 2019,
+    "watch_date": "2026-03-02",
+    "rating": 2.5,
+    "rewatch": false,
+    "slug": "the-souvenir",
+    "film_url": "https://letterboxd.com/film/the-souvenir/",
+    "runtime": 110,
+    "cast": [
+     "Tang Wei"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Celine Sciamma"
+    ],
+    "genres": [
+     "Drama"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/15/1014-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Yellow Letters",
+    "release_year": 2024,
+    "watch_date": "2026-03-05",
+    "rating": 2,
+    "rewatch": false,
+    "slug": "yellow-letters",
+    "film_url": "https://letterboxd.com/film/yellow-letters/",
+    "runtime": 117,
+    "cast": [
+     "Greta Lee",
+     "Cate Blanchett"
+    ],
+    "directors": [
+     "Kelly Reichardt"
+    ],
+    "genres": [
+     "Drama",
+     "Romance"
+    ],
+    "liked": true,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/16/1015-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Blue Velvet",
+    "release_year": 1986,
+    "watch_date": "2026-03-10",
+    "rating": 1.5,
+    "rewatch": false,
+    "slug": "blue-velvet",
+    "film_url": "https://letterboxd.com/film/blue-velvet/",
+    "runtime": 124,
+    "cast": [
+     "Willem Dafoe"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Park Chan-wook"
+    ],
+    "genres": [
+     "Thriller",
+     "Drama"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/17/1016-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Rear Window",
+    "release_year": 1954,
+    "watch_date": "2026-03-15",
+    "rating": 1,
+    "rewatch": false,
+    "slug": "rear-window",
+    "film_url": "https://letterboxd.com/film/rear-window/",
+    "runtime": 131,
+    "cast": [
+     "Renate Reinsve"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Bong Joon-ho"
+    ],
+    "genres": [
+     "Comedy",
+     "Drama"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/18/1017-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Rebecca",
+    "release_year": 1940,
+    "watch_date": "2026-03-19",
+    "rating": 5,
+    "rewatch": false,
+    "slug": "rebecca",
+    "film_url": "https://letterboxd.com/film/rebecca/",
+    "runtime": 138,
+    "cast": [
+     "Greta Lee",
+     "Mia Goth"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Yorgos Lanthimos"
+    ],
+    "genres": [
+     "Horror"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/19/1018-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Dune: Part Three",
+    "release_year": 2026,
+    "watch_date": "2026-03-26",
+    "rating": 5,
+    "rewatch": false,
+    "slug": "dune-part-three",
+    "film_url": "https://letterboxd.com/film/dune-part-three/",
+    "runtime": 145,
+    "cast": [
+     "Greta Lee"
+    ],
+    "directors": [
+     "Chloé Zhao"
+    ],
+    "genres": [
+     "Sci-Fi",
+     "Drama"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/20/1019-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "The Worst Person in the World",
+    "release_year": 2021,
+    "watch_date": "2026-04-03",
+    "rating": 5,
+    "rewatch": false,
+    "slug": "the-worst-person-in-the-world",
+    "film_url": "https://letterboxd.com/film/the-worst-person-in-the-world/",
+    "runtime": 152,
+    "cast": [
+     "Al Pacino"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Agnès Varda"
+    ],
+    "genres": [
+     "Drama",
+     "Comedy"
+    ],
+    "liked": true,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/21/1020-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Ticket of No Return",
+    "release_year": 1979,
+    "watch_date": "2026-04-07",
+    "rating": 5,
+    "rewatch": false,
+    "slug": "ticket-of-no-return",
+    "film_url": "https://letterboxd.com/film/ticket-of-no-return/",
+    "runtime": 159,
+    "cast": [
+     "Greta Lee",
+     "Paul Mescal"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Wim Wenders"
+    ],
+    "genres": [
+     "Drama"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/22/1021-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "The Piano Teacher",
+    "release_year": 2001,
+    "watch_date": "2026-04-16",
+    "rating": 4.5,
+    "rewatch": false,
+    "slug": "the-piano-teacher",
+    "film_url": "https://letterboxd.com/film/the-piano-teacher/",
+    "runtime": 166,
+    "cast": [
+     "Tilda Swinton"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Celine Sciamma"
+    ],
+    "genres": [
+     "Drama",
+     "Romance"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/23/1022-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Elevator to the Gallows",
+    "release_year": 1958,
+    "watch_date": "2026-04-20",
+    "rating": 4.5,
+    "rewatch": false,
+    "slug": "elevator-to-the-gallows",
+    "film_url": "https://letterboxd.com/film/elevator-to-the-gallows/",
+    "runtime": 93,
+    "cast": [
+     "Song Kang-ho"
+    ],
+    "directors": [
+     "Kelly Reichardt"
+    ],
+    "genres": [
+     "Thriller",
+     "Drama"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/24/1023-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Memoria",
+    "release_year": 2021,
+    "watch_date": "2026-04-24",
+    "rating": 4.5,
+    "rewatch": false,
+    "slug": "memoria",
+    "film_url": "https://letterboxd.com/film/memoria/",
+    "runtime": 100,
+    "cast": [
+     "Greta Lee",
+     "Tang Wei"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Park Chan-wook"
+    ],
+    "genres": [
+     "Comedy",
+     "Drama"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/25/1024-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Anora",
+    "release_year": 2024,
+    "watch_date": "2026-04-25",
+    "rating": 4,
+    "rewatch": false,
+    "slug": "anora",
+    "film_url": "https://letterboxd.com/film/anora/",
+    "runtime": 107,
+    "cast": [
+     "Cate Blanchett"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Bong Joon-ho"
+    ],
+    "genres": [
+     "Horror"
+    ],
+    "liked": true,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/26/1025-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "The Substance",
+    "release_year": 2024,
+    "watch_date": "2026-05-04",
+    "rating": 4,
+    "rewatch": false,
+    "slug": "the-substance",
+    "film_url": "https://letterboxd.com/film/the-substance/",
+    "runtime": 114,
+    "cast": [
+     "Willem Dafoe"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Yorgos Lanthimos"
+    ],
+    "genres": [
+     "Sci-Fi",
+     "Drama"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/27/1026-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Perfect Days",
+    "release_year": 2023,
+    "watch_date": "2026-05-05",
+    "rating": 4,
+    "rewatch": false,
+    "slug": "perfect-days",
+    "film_url": "https://letterboxd.com/film/perfect-days/",
+    "runtime": 121,
+    "cast": [
+     "Greta Lee",
+     "Renate Reinsve"
+    ],
+    "directors": [
+     "Chloé Zhao"
+    ],
+    "genres": [
+     "Drama",
+     "Comedy"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/28/1027-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Poor Things",
+    "release_year": 2023,
+    "watch_date": "2026-05-08",
+    "rating": 3.5,
+    "rewatch": false,
+    "slug": "poor-things",
+    "film_url": "https://letterboxd.com/film/poor-things/",
+    "runtime": 128,
+    "cast": [
+     "Mia Goth"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Agnès Varda"
+    ],
+    "genres": [
+     "Drama"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/29/1028-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Anatomy of a Fall",
+    "release_year": 2023,
+    "watch_date": "2026-05-28",
+    "rating": 3.5,
+    "rewatch": false,
+    "slug": "anatomy-of-a-fall",
+    "film_url": "https://letterboxd.com/film/anatomy-of-a-fall/",
+    "runtime": 135,
+    "cast": [
+     "Greta Lee"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Wim Wenders"
+    ],
+    "genres": [
+     "Drama",
+     "Romance"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/30/1029-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Drive My Car",
+    "release_year": 2021,
+    "watch_date": "2026-05-29",
+    "rating": 3,
+    "rewatch": false,
+    "slug": "drive-my-car",
+    "film_url": "https://letterboxd.com/film/drive-my-car/",
+    "runtime": 142,
+    "cast": [
+     "Greta Lee",
+     "Al Pacino"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Celine Sciamma"
+    ],
+    "genres": [
+     "Thriller",
+     "Drama"
+    ],
+    "liked": true,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/31/1030-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Burning",
+    "release_year": 2018,
+    "watch_date": "2026-06-03",
+    "rating": 3,
+    "rewatch": false,
+    "slug": "burning",
+    "film_url": "https://letterboxd.com/film/burning/",
+    "runtime": 149,
+    "cast": [
+     "Paul Mescal"
+    ],
+    "directors": [
+     "Kelly Reichardt"
+    ],
+    "genres": [
+     "Comedy",
+     "Drama"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/32/1031-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "The Lighthouse",
+    "release_year": 2019,
+    "watch_date": "2026-06-07",
+    "rating": 2.5,
+    "rewatch": false,
+    "slug": "the-lighthouse",
+    "film_url": "https://letterboxd.com/film/the-lighthouse/",
+    "runtime": 156,
+    "cast": [
+     "Tilda Swinton"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Park Chan-wook"
+    ],
+    "genres": [
+     "Horror"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/33/1032-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Parasite",
+    "release_year": 2019,
+    "watch_date": "2026-06-10",
+    "rating": 2,
+    "rewatch": false,
+    "slug": "parasite",
+    "film_url": "https://letterboxd.com/film/parasite/",
+    "runtime": 163,
+    "cast": [
+     "Greta Lee",
+     "Song Kang-ho"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Bong Joon-ho"
+    ],
+    "genres": [
+     "Sci-Fi",
+     "Drama"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/34/1033-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Burning Days",
+    "release_year": 2022,
+    "watch_date": "2026-06-15",
+    "rating": 1.5,
+    "rewatch": false,
+    "slug": "burning-days",
+    "film_url": "https://letterboxd.com/film/burning-days/",
+    "runtime": 170,
+    "cast": [
+     "Tang Wei"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Yorgos Lanthimos"
+    ],
+    "genres": [
+     "Drama",
+     "Comedy"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/35/1034-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "About Dry Grasses",
+    "release_year": 2023,
+    "watch_date": "2026-06-25",
+    "rating": 1,
+    "rewatch": false,
+    "slug": "about-dry-grasses",
+    "film_url": "https://letterboxd.com/film/about-dry-grasses/",
+    "runtime": 97,
+    "cast": [
+     "Cate Blanchett"
+    ],
+    "directors": [
+     "Chloé Zhao"
+    ],
+    "genres": [
+     "Drama"
+    ],
+    "liked": true,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/36/1035-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Winter Sleep",
+    "release_year": 2014,
+    "watch_date": "2026-07-05",
+    "rating": 5,
+    "rewatch": false,
+    "slug": "winter-sleep",
+    "film_url": "https://letterboxd.com/film/winter-sleep/",
+    "runtime": 104,
+    "cast": [
+     "Greta Lee",
+     "Willem Dafoe"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Agnès Varda"
+    ],
+    "genres": [
+     "Drama",
+     "Romance"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/37/1036-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Once Upon a Time in Anatolia",
+    "release_year": 2011,
+    "watch_date": "2026-07-07",
+    "rating": 5,
+    "rewatch": false,
+    "slug": "once-upon-a-time-in-anatolia",
+    "film_url": "https://letterboxd.com/film/once-upon-a-time-in-anatolia/",
+    "runtime": 111,
+    "cast": [
+     "Renate Reinsve"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Wim Wenders"
+    ],
+    "genres": [
+     "Thriller",
+     "Drama"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/38/1037-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Uzak",
+    "release_year": 2002,
+    "watch_date": "2026-07-10",
+    "rating": 5,
+    "rewatch": false,
+    "slug": "uzak",
+    "film_url": "https://letterboxd.com/film/uzak/",
+    "runtime": 118,
+    "cast": [
+     "Mia Goth"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Celine Sciamma"
+    ],
+    "genres": [
+     "Comedy",
+     "Drama"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/39/1038-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Climates",
+    "release_year": 2006,
+    "watch_date": "2026-07-22",
+    "rating": 5,
+    "rewatch": false,
+    "slug": "climates",
+    "film_url": "https://letterboxd.com/film/climates/",
+    "runtime": 125,
+    "cast": [
+     "Greta Lee",
+     "Greta Lee"
+    ],
+    "directors": [
+     "Kelly Reichardt"
+    ],
+    "genres": [
+     "Horror"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/40/1039-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Kaili Blues",
+    "release_year": 2015,
+    "watch_date": "2026-07-23",
+    "rating": 4.5,
+    "rewatch": false,
+    "slug": "kaili-blues",
+    "film_url": "https://letterboxd.com/film/kaili-blues/",
+    "runtime": 132,
+    "cast": [
+     "Al Pacino"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Park Chan-wook"
+    ],
+    "genres": [
+     "Sci-Fi",
+     "Drama"
+    ],
+    "liked": true,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/41/1040-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Long Day's Journey Into Night",
+    "release_year": 2018,
+    "watch_date": "2026-08-03",
+    "rating": 4.5,
+    "rewatch": false,
+    "slug": "long-days-journey-into-night",
+    "film_url": "https://letterboxd.com/film/long-days-journey-into-night/",
+    "runtime": 139,
+    "cast": [
+     "Paul Mescal"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Bong Joon-ho"
+    ],
+    "genres": [
+     "Drama",
+     "Comedy"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/42/1041-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "A Brighter Summer Day",
+    "release_year": 1991,
+    "watch_date": "2026-08-04",
+    "rating": 4.5,
+    "rewatch": false,
+    "slug": "a-brighter-summer-day",
+    "film_url": "https://letterboxd.com/film/a-brighter-summer-day/",
+    "runtime": 146,
+    "cast": [
+     "Greta Lee",
+     "Tilda Swinton"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Yorgos Lanthimos"
+    ],
+    "genres": [
+     "Drama"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/43/1042-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "In the Mood for Love",
+    "release_year": 2000,
+    "watch_date": "2026-08-06",
+    "rating": 4,
+    "rewatch": false,
+    "slug": "in-the-mood-for-love",
+    "film_url": "https://letterboxd.com/film/in-the-mood-for-love/",
+    "runtime": 153,
+    "cast": [
+     "Song Kang-ho"
+    ],
+    "directors": [
+     "Chloé Zhao"
+    ],
+    "genres": [
+     "Drama",
+     "Romance"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/44/1043-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Chungking Express",
+    "release_year": 1994,
+    "watch_date": "2026-08-07",
+    "rating": 4,
+    "rewatch": false,
+    "slug": "chungking-express",
+    "film_url": "https://letterboxd.com/film/chungking-express/",
+    "runtime": 160,
+    "cast": [
+     "Tang Wei"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Agnès Varda"
+    ],
+    "genres": [
+     "Thriller",
+     "Drama"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/45/1044-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Happy Together",
+    "release_year": 1997,
+    "watch_date": "2026-08-11",
+    "rating": 4,
+    "rewatch": false,
+    "slug": "happy-together",
+    "film_url": "https://letterboxd.com/film/happy-together/",
+    "runtime": 167,
+    "cast": [
+     "Greta Lee",
+     "Cate Blanchett"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Wim Wenders"
+    ],
+    "genres": [
+     "Comedy",
+     "Drama"
+    ],
+    "liked": true,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/46/1045-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Fallen Angels",
+    "release_year": 1995,
+    "watch_date": "2026-08-18",
+    "rating": 3.5,
+    "rewatch": false,
+    "slug": "fallen-angels",
+    "film_url": "https://letterboxd.com/film/fallen-angels/",
+    "runtime": 94,
+    "cast": [
+     "Willem Dafoe"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Celine Sciamma"
+    ],
+    "genres": [
+     "Horror"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/47/1046-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "The Handmaiden",
+    "release_year": 2016,
+    "watch_date": "2026-08-21",
+    "rating": 3.5,
+    "rewatch": false,
+    "slug": "the-handmaiden",
+    "film_url": "https://letterboxd.com/film/the-handmaiden/",
+    "runtime": 101,
+    "cast": [
+     "Renate Reinsve"
+    ],
+    "directors": [
+     "Kelly Reichardt"
+    ],
+    "genres": [
+     "Sci-Fi",
+     "Drama"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/48/1047-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Decision to Leave",
+    "release_year": 2022,
+    "watch_date": "2026-08-27",
+    "rating": 3,
+    "rewatch": false,
+    "slug": "decision-to-leave",
+    "film_url": "https://letterboxd.com/film/decision-to-leave/",
+    "runtime": 108,
+    "cast": [
+     "Greta Lee",
+     "Mia Goth"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Park Chan-wook"
+    ],
+    "genres": [
+     "Drama",
+     "Comedy"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/49/1048-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Oldboy",
+    "release_year": 2003,
+    "watch_date": "2026-09-08",
+    "rating": 3,
+    "rewatch": false,
+    "slug": "oldboy",
+    "film_url": "https://letterboxd.com/film/oldboy/",
+    "runtime": 115,
+    "cast": [
+     "Greta Lee"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Bong Joon-ho"
+    ],
+    "genres": [
+     "Drama"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/50/1049-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Poetry",
+    "release_year": 2010,
+    "watch_date": "2026-09-11",
+    "rating": 2.5,
+    "rewatch": false,
+    "slug": "poetry",
+    "film_url": "https://letterboxd.com/film/poetry/",
+    "runtime": 122,
+    "cast": [
+     "Al Pacino"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Yorgos Lanthimos"
+    ],
+    "genres": [
+     "Drama",
+     "Romance"
+    ],
+    "liked": true,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/51/1050-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Secret Sunshine",
+    "release_year": 2007,
+    "watch_date": "2026-09-12",
+    "rating": 2,
+    "rewatch": false,
+    "slug": "secret-sunshine",
+    "film_url": "https://letterboxd.com/film/secret-sunshine/",
+    "runtime": 129,
+    "cast": [
+     "Greta Lee",
+     "Paul Mescal"
+    ],
+    "directors": [
+     "Chloé Zhao"
+    ],
+    "genres": [
+     "Thriller",
+     "Drama"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/52/1051-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Peppermint Candy",
+    "release_year": 1999,
+    "watch_date": "2026-09-17",
+    "rating": 1.5,
+    "rewatch": false,
+    "slug": "peppermint-candy",
+    "film_url": "https://letterboxd.com/film/peppermint-candy/",
+    "runtime": 136,
+    "cast": [
+     "Tilda Swinton"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Agnès Varda"
+    ],
+    "genres": [
+     "Comedy",
+     "Drama"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/53/1052-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "The Power of the Dog",
+    "release_year": 2021,
+    "watch_date": "2026-09-20",
+    "rating": 1,
+    "rewatch": false,
+    "slug": "the-power-of-the-dog",
+    "film_url": "https://letterboxd.com/film/the-power-of-the-dog/",
+    "runtime": 143,
+    "cast": [
+     "Song Kang-ho"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Wim Wenders"
+    ],
+    "genres": [
+     "Horror"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/54/1053-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Spencer",
+    "release_year": 2021,
+    "watch_date": "2026-09-26",
+    "rating": 5,
+    "rewatch": false,
+    "slug": "spencer",
+    "film_url": "https://letterboxd.com/film/spencer/",
+    "runtime": 150,
+    "cast": [
+     "Greta Lee",
+     "Tang Wei"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Celine Sciamma"
+    ],
+    "genres": [
+     "Sci-Fi",
+     "Drama"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/55/1054-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Jackie",
+    "release_year": 2016,
+    "watch_date": "2026-09-30",
+    "rating": 5,
+    "rewatch": false,
+    "slug": "jackie",
+    "film_url": "https://letterboxd.com/film/jackie/",
+    "runtime": 157,
+    "cast": [
+     "Cate Blanchett"
+    ],
+    "directors": [
+     "Kelly Reichardt"
+    ],
+    "genres": [
+     "Drama",
+     "Comedy"
+    ],
+    "liked": true,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/56/1055-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Ida",
+    "release_year": 2013,
+    "watch_date": "2026-10-02",
+    "rating": 5,
+    "rewatch": false,
+    "slug": "ida",
+    "film_url": "https://letterboxd.com/film/ida/",
+    "runtime": 164,
+    "cast": [
+     "Willem Dafoe"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Park Chan-wook"
+    ],
+    "genres": [
+     "Drama"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/57/1056-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Cold War",
+    "release_year": 2018,
+    "watch_date": "2026-10-04",
+    "rating": 5,
+    "rewatch": false,
+    "slug": "cold-war",
+    "film_url": "https://letterboxd.com/film/cold-war/",
+    "runtime": 171,
+    "cast": [
+     "Greta Lee",
+     "Renate Reinsve"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Bong Joon-ho"
+    ],
+    "genres": [
+     "Drama",
+     "Romance"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/58/1057-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Roma",
+    "release_year": 2018,
+    "watch_date": "2026-10-08",
+    "rating": 4.5,
+    "rewatch": false,
+    "slug": "roma",
+    "film_url": "https://letterboxd.com/film/roma/",
+    "runtime": 98,
+    "cast": [
+     "Mia Goth"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Yorgos Lanthimos"
+    ],
+    "genres": [
+     "Thriller",
+     "Drama"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/59/1058-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "The Zone of Interest",
+    "release_year": 2023,
+    "watch_date": "2026-10-10",
+    "rating": 4.5,
+    "rewatch": false,
+    "slug": "the-zone-of-interest",
+    "film_url": "https://letterboxd.com/film/the-zone-of-interest/",
+    "runtime": 105,
+    "cast": [
+     "Greta Lee"
+    ],
+    "directors": [
+     "Chloé Zhao"
+    ],
+    "genres": [
+     "Comedy",
+     "Drama"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/60/1059-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Under the Skin",
+    "release_year": 2013,
+    "watch_date": "2026-10-13",
+    "rating": 4.5,
+    "rewatch": false,
+    "slug": "under-the-skin",
+    "film_url": "https://letterboxd.com/film/under-the-skin/",
+    "runtime": 112,
+    "cast": [
+     "Greta Lee",
+     "Al Pacino"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Agnès Varda"
+    ],
+    "genres": [
+     "Horror"
+    ],
+    "liked": true,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/61/1060-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Birth",
+    "release_year": 2004,
+    "watch_date": "2026-10-14",
+    "rating": 4,
+    "rewatch": false,
+    "slug": "birth",
+    "film_url": "https://letterboxd.com/film/birth/",
+    "runtime": 119,
+    "cast": [
+     "Paul Mescal"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Wim Wenders"
+    ],
+    "genres": [
+     "Sci-Fi",
+     "Drama"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/62/1061-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Sexy Beast",
+    "release_year": 2000,
+    "watch_date": "2026-10-16",
+    "rating": 4,
+    "rewatch": false,
+    "slug": "sexy-beast",
+    "film_url": "https://letterboxd.com/film/sexy-beast/",
+    "runtime": 126,
+    "cast": [
+     "Tilda Swinton"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Celine Sciamma"
+    ],
+    "genres": [
+     "Drama",
+     "Comedy"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/63/1062-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "The Prestige",
+    "release_year": 2006,
+    "watch_date": "2026-10-17",
+    "rating": 4,
+    "rewatch": false,
+    "slug": "the-prestige",
+    "film_url": "https://letterboxd.com/film/the-prestige/",
+    "runtime": 133,
+    "cast": [
+     "Greta Lee",
+     "Song Kang-ho"
+    ],
+    "directors": [
+     "Kelly Reichardt"
+    ],
+    "genres": [
+     "Drama"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/64/1063-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Interstellar",
+    "release_year": 2014,
+    "watch_date": "2026-10-20",
+    "rating": 3.5,
+    "rewatch": false,
+    "slug": "interstellar",
+    "film_url": "https://letterboxd.com/film/interstellar/",
+    "runtime": 140,
+    "cast": [
+     "Tang Wei"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Park Chan-wook"
+    ],
+    "genres": [
+     "Drama",
+     "Romance"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/65/1064-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Oppenheimer",
+    "release_year": 2023,
+    "watch_date": "2026-10-21",
+    "rating": 3.5,
+    "rewatch": false,
+    "slug": "oppenheimer",
+    "film_url": "https://letterboxd.com/film/oppenheimer/",
+    "runtime": 147,
+    "cast": [
+     "Cate Blanchett"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Bong Joon-ho"
+    ],
+    "genres": [
+     "Thriller",
+     "Drama"
+    ],
+    "liked": true,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/66/1065-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Poor Cow",
+    "release_year": 1967,
+    "watch_date": "2026-10-22",
+    "rating": 3,
+    "rewatch": false,
+    "slug": "poor-cow",
+    "film_url": "https://letterboxd.com/film/poor-cow/",
+    "runtime": 154,
+    "cast": [
+     "Greta Lee",
+     "Willem Dafoe"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Yorgos Lanthimos"
+    ],
+    "genres": [
+     "Comedy",
+     "Drama"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/67/1066-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "The Red Shoes",
+    "release_year": 1948,
+    "watch_date": "2026-10-23",
+    "rating": 3,
+    "rewatch": false,
+    "slug": "the-red-shoes",
+    "film_url": "https://letterboxd.com/film/the-red-shoes/",
+    "runtime": 161,
+    "cast": [
+     "Renate Reinsve"
+    ],
+    "directors": [
+     "Chloé Zhao"
+    ],
+    "genres": [
+     "Horror"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/68/1067-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Brief Encounter",
+    "release_year": 1945,
+    "watch_date": "2026-10-25",
+    "rating": 2.5,
+    "rewatch": false,
+    "slug": "brief-encounter",
+    "film_url": "https://letterboxd.com/film/brief-encounter/",
+    "runtime": 168,
+    "cast": [
+     "Mia Goth"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Agnès Varda"
+    ],
+    "genres": [
+     "Sci-Fi",
+     "Drama"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/69/1068-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "A Matter of Life and Death",
+    "release_year": 1946,
+    "watch_date": "2026-10-26",
+    "rating": 2,
+    "rewatch": false,
+    "slug": "a-matter-of-life-and-death",
+    "film_url": "https://letterboxd.com/film/a-matter-of-life-and-death/",
+    "runtime": 95,
+    "cast": [
+     "Greta Lee",
+     "Greta Lee"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Wim Wenders"
+    ],
+    "genres": [
+     "Drama",
+     "Comedy"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/70/1069-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Black Narcissus",
+    "release_year": 1947,
+    "watch_date": "2026-10-27",
+    "rating": 1.5,
+    "rewatch": false,
+    "slug": "black-narcissus",
+    "film_url": "https://letterboxd.com/film/black-narcissus/",
+    "runtime": 102,
+    "cast": [
+     "Al Pacino"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Celine Sciamma"
+    ],
+    "genres": [
+     "Drama"
+    ],
+    "liked": true,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/71/1070-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Rosetta",
+    "release_year": 1999,
+    "watch_date": "2026-11-08",
+    "rating": 1,
+    "rewatch": false,
+    "slug": "rosetta",
+    "film_url": "https://letterboxd.com/film/rosetta/",
+    "runtime": 109,
+    "cast": [
+     "Paul Mescal"
+    ],
+    "directors": [
+     "Kelly Reichardt"
+    ],
+    "genres": [
+     "Drama",
+     "Romance"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/72/1071-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "The Child",
+    "release_year": 2005,
+    "watch_date": "2026-11-13",
+    "rating": 5,
+    "rewatch": false,
+    "slug": "the-child",
+    "film_url": "https://letterboxd.com/film/the-child/",
+    "runtime": 116,
+    "cast": [
+     "Greta Lee",
+     "Tilda Swinton"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Park Chan-wook"
+    ],
+    "genres": [
+     "Thriller",
+     "Drama"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/73/1072-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Two Days, One Night",
+    "release_year": 2014,
+    "watch_date": "2026-11-18",
+    "rating": 5,
+    "rewatch": false,
+    "slug": "two-days-one-night",
+    "film_url": "https://letterboxd.com/film/two-days-one-night/",
+    "runtime": 123,
+    "cast": [
+     "Song Kang-ho"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Bong Joon-ho"
+    ],
+    "genres": [
+     "Comedy",
+     "Drama"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/74/1073-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "The Unknown Girl",
+    "release_year": 2016,
+    "watch_date": "2026-11-19",
+    "rating": 5,
+    "rewatch": false,
+    "slug": "the-unknown-girl",
+    "film_url": "https://letterboxd.com/film/the-unknown-girl/",
+    "runtime": 130,
+    "cast": [
+     "Tang Wei"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Yorgos Lanthimos"
+    ],
+    "genres": [
+     "Horror"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/75/1074-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Young Ahmed",
+    "release_year": 2019,
+    "watch_date": "2026-11-24",
+    "rating": 5,
+    "rewatch": false,
+    "slug": "young-ahmed",
+    "film_url": "https://letterboxd.com/film/young-ahmed/",
+    "runtime": 137,
+    "cast": [
+     "Greta Lee",
+     "Cate Blanchett"
+    ],
+    "directors": [
+     "Chloé Zhao"
+    ],
+    "genres": [
+     "Sci-Fi",
+     "Drama"
+    ],
+    "liked": true,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/76/1075-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Tori and Lokita",
+    "release_year": 2022,
+    "watch_date": "2026-11-30",
+    "rating": 4.5,
+    "rewatch": false,
+    "slug": "tori-and-lokita",
+    "film_url": "https://letterboxd.com/film/tori-and-lokita/",
+    "runtime": 144,
+    "cast": [
+     "Willem Dafoe"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Agnès Varda"
+    ],
+    "genres": [
+     "Drama",
+     "Comedy"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/77/1076-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Sicilia!",
+    "release_year": 2025,
+    "watch_date": "2026-12-09",
+    "rating": 4.5,
+    "rewatch": false,
+    "slug": "sicilia!",
+    "film_url": "https://letterboxd.com/film/sicilia!/",
+    "runtime": 151,
+    "cast": [
+     "Renate Reinsve"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Wim Wenders"
+    ],
+    "genres": [
+     "Drama"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/78/1077-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "The Silence of a Falling Body",
+    "release_year": 2025,
+    "watch_date": "2026-12-15",
+    "rating": 4.5,
+    "rewatch": false,
+    "slug": "the-silence-of-a-falling-body",
+    "film_url": "https://letterboxd.com/film/the-silence-of-a-falling-body/",
+    "runtime": 158,
+    "cast": [
+     "Greta Lee",
+     "Mia Goth"
+    ],
+    "directors": [
+     "Celine Sciamma",
+     "Celine Sciamma"
+    ],
+    "genres": [
+     "Drama",
+     "Romance"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/79/1078-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   },
+   {
+    "title": "Digger",
+    "release_year": 2025,
+    "watch_date": "2026-12-16",
+    "rating": 4,
+    "rewatch": false,
+    "slug": "digger",
+    "film_url": "https://letterboxd.com/film/digger/",
+    "runtime": 165,
+    "cast": [
+     "Greta Lee"
+    ],
+    "directors": [
+     "Kelly Reichardt"
+    ],
+    "genres": [
+     "Thriller",
+     "Drama"
+    ],
+    "liked": false,
+    "poster_url": "https://a.ltrbxd.com/resized/film-poster/80/1079-poster-0-230-0-345-crop.jpg",
+    "poster_source": "letterboxd"
+   }
+  ],
+  "reviews": [
+   {
+    "title": "Aftersun",
+    "date": "2026-01-31",
+    "lang": "en",
+    "text": "A film about memory that keeps its distance.",
+    "rewatch": false,
+    "url": "https://letterboxd.com/yeliz/film/aftersun/"
+   },
+   {
+    "title": "Past Lives",
+    "date": "2026-01-31",
+    "lang": "en",
+    "text": "Greta Lee holds the whole film in one look.\nA quiet film about the life you did not live.",
+    "rewatch": false,
+    "url": "https://letterboxd.com/yeliz/film/past-lives/"
+   },
+   {
+    "title": "Portrait of a Lady on Fire",
+    "date": "2026-02-01",
+    "lang": "tr",
+    "text": "Ateşin portresi, bakışın filmi. İki saat boyunca kimse bağırmıyor.",
+    "rewatch": false,
+    "url": "https://letterboxd.com/yeliz/film/portrait-of-a-lady-on-fire/"
+   }
+  ]
+ }
+}
