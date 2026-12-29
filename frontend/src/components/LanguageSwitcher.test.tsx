@@ -11,10 +11,11 @@ vi.mock('next/navigation', () => ({
 
 import LanguageSwitcher from './LanguageSwitcher';
 
-function renderSwitcher(pathname: string, variant?: 'fixed' | 'inline') {
+function renderSwitcher(pathname: string, variant?: 'fixed' | 'inline', locale: 'en' | 'tr' = 'en') {
   nav.pathname = pathname;
+  window.history.replaceState(null, '', pathname);
   return render(
-    <I18nProvider locale="en">
+    <I18nProvider locale={locale}>
       <LanguageSwitcher variant={variant} />
     </I18nProvider>,
   );
@@ -23,6 +24,7 @@ function renderSwitcher(pathname: string, variant?: 'fixed' | 'inline') {
 describe('LanguageSwitcher', () => {
   beforeEach(() => {
     nav.pathname = '/';
+    window.history.replaceState(null, '', '/');
   });
 
   it('hides the EN/TR control on the homepage', () => {
@@ -52,5 +54,18 @@ describe('LanguageSwitcher', () => {
     renderSwitcher('/results', 'inline');
     expect(screen.getByRole('button', { name: 'English' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Turkish' })).toBeInTheDocument();
+  });
+
+  it('stays on the join page', () => {
+    renderSwitcher('/join', undefined, 'tr');
+    expect(screen.getByRole('button', { name: 'İngilizce' })).toBeInTheDocument();
+  });
+
+  it('hides the fixed control on year wraps so the story switch is the only one', () => {
+    for (const path of ['/year', '/u/semihmutsuz']) {
+      const view = renderSwitcher(path, undefined, 'tr');
+      expect(view.container.querySelector('button')).toBeNull();
+      view.unmount();
+    }
   });
 });

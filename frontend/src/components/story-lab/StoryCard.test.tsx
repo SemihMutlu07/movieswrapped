@@ -154,4 +154,31 @@ describe('StoryCard', () => {
     expect(container.querySelector('img')).toBeNull()
     expect(container.textContent).not.toMatch(/★/)
   })
+
+  it('labels the intro card in the active language', () => {
+    const tr = render(
+      <StoryCard story={story} card="01-intro" side={approvedSide('01-intro')} frame="story" play={false} />,
+    )
+    expect(tr.container.querySelector('[data-card="01-intro"]')).toHaveAttribute('aria-label', 'Giriş')
+    tr.unmount()
+
+    const en = render(
+      <I18nProvider locale="en">
+        <StoryCard story={story} card="01-intro" side={approvedSide('01-intro')} frame="story" play={false} />
+      </I18nProvider>,
+    )
+    expect(en.container.querySelector('[data-card="01-intro"]')).toHaveAttribute('aria-label', 'Intro')
+    en.unmount()
+  })
+
+  it('writes the rewatch count without a second times mark', () => {
+    const { container } = render(
+      <div style={{ width: 390, height: 844 }}>
+        <StoryCard story={story} card="16-tekrar" side={approvedSide('16-tekrar')} frame="story" play={false} />
+      </div>,
+    )
+    const heading = container.querySelector('[data-card="16-tekrar"] .slab-h1')
+    expect(heading?.textContent).toBe('kez')
+    expect(container.textContent).not.toMatch(/×\s*kez/i)
+  })
 })

@@ -40,6 +40,29 @@ export const CARD_LABELS: Record<CardId, string> = {
   '12-paylas': 'Paylaş',
 }
 
+export const CARD_LABELS_EN: Record<CardId, string> = {
+  '01-intro': 'Intro',
+  '02-toplam': 'Total',
+  '03-ilk-son': 'First and last',
+  '04-tam-puan': '5 stars',
+  '16-tekrar': 'Rewatch',
+  '13-seri': 'Streak',
+  '05-ritim': 'Rhythm',
+  '14-en-uzun': 'Longest',
+  '15-kalpler': 'Hearts',
+  '06-incelemeler': 'Reviews',
+  '07-cumlen': 'Your line',
+  '08-oyuncu': 'Actor',
+  '09-zendaya': 'Zendaya',
+  '10-you-can-see-everything': 'Everything',
+  '11-kulup': 'Club',
+  '12-paylas': 'Share',
+}
+
+export function cardLabel(card: CardId, locale: 'en' | 'tr' = 'tr'): string {
+  return locale === 'en' ? CARD_LABELS_EN[card] : CARD_LABELS[card]
+}
+
 export const THEME_IDS = ['ink', 'paper', 'flame', 'cobalt', 'acid', 'forest', 'pink'] as const
 export type ThemeId = (typeof THEME_IDS)[number]
 
