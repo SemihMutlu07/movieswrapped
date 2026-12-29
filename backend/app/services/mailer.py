@@ -6,11 +6,11 @@ already saved and the wrap send reads from Supabase, not from this module.
 Both emails use the circles and grain wrap look: Letterboxd charcoal, orange,
 green and blue circles, a green username tag. The HTML is built from tables and
 inline styles because email clients (Gmail above all) drop <style> blocks,
-flexbox and web fonts. Circles are CSS gradients that fall back to a flat
-colour. Grain is a repeating SVG that can drop without hiding the text. Wrap
-emails show Letterboxd posters on the top rated films; the film name stays in
-the row when images are off. Figtree loads where it can (Apple Mail, iOS) and
-falls back to the system font.
+flexbox and web fonts. Circles are hosted PNGs on movieswrapped.com, each a
+complete circle. Grain is a repeating SVG that can drop without hiding the
+text. Wrap emails show Letterboxd posters on the top rated films; the film name
+stays in the row when images are off. Figtree loads where it can (Apple Mail,
+iOS) and falls back to the system font.
 """
 
 from __future__ import annotations
@@ -53,10 +53,12 @@ ORANGE = "#ff8000"
 BLUE = "#40bcf4"
 LINK = "#9dffc6"
 
-# Same circles as the wrap screens. Flat fallbacks sit in bgcolor.
-ORANGE_ORB = "#ffd08a 0%,#ff9a2e 18%,#ff8000 42%,#c94a00 72%,#3a1606 100%"
-GREEN_ORB = "#9dffc6 0%,#33ea7c 18%,#00d050 40%,#007a3a 72%,#0b2818 100%"
-BLUE_ORB = "#b5e9ff 0%,#6accf8 18%,#40bcf4 40%,#1b6fae 72%,#0e2438 100%"
+# Complete circles, hosted with the static site so the URLs resolve after merge.
+ORB_SRC = {
+    "orange": f"{SITE}/email/orb-orange.png",
+    "green": f"{SITE}/email/orb-green.png",
+    "blue": f"{SITE}/email/orb-blue.png",
+}
 GRAIN = (
     "url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22%3E"
     "%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.85%22 numOctaves=%222%22 stitchTiles=%22stitch%22/%3E"
@@ -264,14 +266,17 @@ def leave_url(username: str, email: str, locale: str) -> Optional[str]:
 # ---------------------------------------------------------------- building blocks
 
 
-def _circles(base: str = INK) -> str:
-    """Orange, green and blue circles plus grain. Gradients fall back to the flat charcoal."""
+def _field(base: str = INK) -> str:
+    """Charcoal ground plus grain. Orbs are separate images, never a clipped wash."""
+    return f"background-color:{base};background-image:{GRAIN};background-repeat:repeat"
+
+
+def _orb(color: str, size: int) -> str:
+    """A complete circle. Empty alt keeps the row quiet when images are off."""
+    src = ORB_SRC[color]
     return (
-        f"background-color:{base};background-image:"
-        f"radial-gradient(circle 92px at 94% 8%,{ORANGE_ORB}),"
-        f"radial-gradient(circle 70px at 6% 96%,{GREEN_ORB}),"
-        f"radial-gradient(circle 54px at 78% 92%,{BLUE_ORB}),"
-        f"{GRAIN};background-repeat:no-repeat,no-repeat,no-repeat,repeat"
+        f'<img src="{src}" width="{size}" height="{size}" alt="" '
+        f'style="display:block;width:{size}px;height:{size}px;border:0">'
     )
 
 
@@ -290,9 +295,14 @@ def _count_block(number: str, label: str, lang: str) -> str:
     size = {1: 72, 2: 72, 3: 64, 4: 52}.get(len(number), 40)
     return (
         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
-        f'<td align="center" bgcolor="{PANEL}" style="{_circles(PANEL)};border-radius:20px;padding:28px 16px 24px">'
-        f'<p style="margin:0;{DISPLAY};font-size:{size}px;line-height:1;color:{GREEN}">{_e(number)}</p>'
-        f'<p style="margin:10px 12px 0;{SANS};font-size:16px;line-height:1.3;font-weight:700;color:#ffffff">'
+        f'<td bgcolor="{PANEL}" style="{_field(PANEL)};border-radius:20px;padding:18px 16px 24px">'
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
+        f'<td width="44" valign="top">{_orb("green", 36)}</td>'
+        f'<td></td>'
+        f'<td width="52" align="right" valign="top">{_orb("orange", 48)}</td>'
+        "</tr></table>"
+        f'<p style="margin:8px 0 0;{DISPLAY};font-size:{size}px;line-height:1;color:{GREEN};text-align:center">{_e(number)}</p>'
+        f'<p style="margin:10px 12px 0;{SANS};font-size:16px;line-height:1.3;font-weight:700;color:#ffffff;text-align:center">'
         f"{_e(label)}</p>"
         "</td></tr></table>"
     )
@@ -373,9 +383,9 @@ def _shell(lang: str, preheader: str, inner: str, footer_text: str, leave: Optio
         "<title>MoviesWrapped</title></head>"
         f'<body style="margin:0;padding:0;background:{INK}" bgcolor="{INK}">'
         f'<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:{INK}">{_e(preheader)}{pad}</div>'
-        f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{INK}" style="{_circles()}">'
-        '<tr><td align="center" style="padding:16px 16px 36px">'
-        f'<table role="presentation" lang="{mailer_copy.HTML_LANG.get(lang, lang)}" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px">'
+        f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{INK}" style="width:100%;max-width:100%;{_field()}">'
+        '<tr><td align="center" style="padding:16px 12px 36px">'
+        f'<table role="presentation" lang="{mailer_copy.HTML_LANG.get(lang, lang)}" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:520px">'
         f"{inner}"
         f'<tr><td style="padding:28px 4px 0;border-top:1px solid {LINE}">'
         f'<p style="margin:0 0 10px;{SANS};font-size:18px;font-weight:800;letter-spacing:-0.02em;color:#ffffff">movieswrapped</p>'
@@ -413,11 +423,19 @@ def _hero(kicker: str, heading: str, username: str, lang: str) -> str:
     wrap = "keep-all" if lang == "zh-tw" else "normal"
     return (
         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
-        f'<td bgcolor="{INK}" style="{_circles()};border-radius:20px;padding:28px 16px 26px">'
-        f'<p lang="en" style="margin:0 0 18px;{SANS};font-size:13px;font-weight:800;letter-spacing:0.08em;color:#ffffff">{_e(kicker)}</p>'
-        f'<p style="margin:0 0 16px;{DISPLAY};font-size:{size}px;line-height:1;color:#ffffff;word-break:{wrap}">'
+        f'<td bgcolor="{INK}" style="{_field()};border-radius:20px;padding:22px 16px 20px">'
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
+        f'<td valign="middle"><p lang="en" style="margin:0;{SANS};font-size:13px;font-weight:800;letter-spacing:0.08em;color:#ffffff">{_e(kicker)}</p></td>'
+        f'<td width="92" align="right" valign="top">{_orb("orange", 84)}</td>'
+        "</tr></table>"
+        f'<p style="margin:16px 0;{DISPLAY};font-size:{size}px;line-height:1;color:#ffffff;word-break:{wrap}">'
         f"{_e(_upper(heading, lang))}</p>"
-        f"{_username_tag(username)}</td></tr></table>"
+        f"{_username_tag(username)}"
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:14px"><tr>'
+        f'<td valign="bottom">{_orb("green", 28)}</td>'
+        f'<td align="right" valign="bottom">{_orb("blue", 36)}</td>'
+        "</tr></table>"
+        "</td></tr></table>"
     )
 
 
@@ -712,7 +730,7 @@ def build_wrap(username: str, locale: str, wrap: dict[str, Any], leave: Optional
             if poster:
                 poster_cell = (
                     f'<td width="52" valign="top" style="padding:10px 10px 10px 0">'
-                    f'<img src="{_e(poster)}" width="46" height="69" alt="{_e(t["title"])}" '
+                    f'<img src="{_e(poster)}" width="46" height="69" alt="" '
                     f'style="display:block;width:46px;height:69px;border:0;border-radius:4px;background:{PANEL}"></td>'
                 )
             border = f"border-top:1px solid {LINE};" if i > 1 else ""
@@ -825,7 +843,7 @@ def build_leave_page(locale: str, state: str, username: str = "", action: str = 
         f"<title>{_e(heading)} · MoviesWrapped</title>"
         '<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,700;0,800;1,900&amp;display=swap" rel="stylesheet">'
         "</head>"
-        f'<body style="margin:0;padding:0 20px 56px;min-height:100vh;box-sizing:border-box;{_circles()};background-repeat:no-repeat,no-repeat,no-repeat,repeat">'
+        f'<body style="margin:0;padding:0 20px 56px;min-height:100vh;box-sizing:border-box;{_field()}" bgcolor="{INK}">'
         '<div style="max-width:460px;margin:0 auto">'
         f'<p style="margin:0;padding:24px 0 48px;{SANS};font-size:18px;font-weight:800;letter-spacing:-0.02em;color:#ffffff">movieswrapped</p>'
         f'<h1 style="margin:0 0 24px;{DISPLAY};font-size:42px;line-height:1.02;color:#ffffff">'

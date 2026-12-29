@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 from unittest.mock import AsyncMock, patch
 
 import httpx
@@ -260,11 +261,18 @@ def test_emails_use_the_circles_and_grain_look():
     join = mailer.build_confirmation("someone", "en", 47, position=12)
     wrap = mailer.build_wrap("someone", "en", WRAP)
     empty = mailer.build_wrap("someone", "en", {"stats": {"entry_count": 0}})
+    public = Path(__file__).resolve().parents[2] / "frontend" / "public" / "email"
+    for name in ("orb-orange.png", "orb-green.png", "orb-blue.png"):
+        assert (public / name).is_file()
     for msg in (join, wrap, empty):
         html = msg["html"]
         assert "#14181c" in html and "#00e054" in html
-        assert "#ff8000" in html and "#40bcf4" in html
         assert "feTurbulence" in html
+        assert "https://movieswrapped.com/email/orb-orange.png" in html
+        assert "https://movieswrapped.com/email/orb-green.png" in html
+        assert "https://movieswrapped.com/email/orb-blue.png" in html
+        assert "radial-gradient" not in html
+        assert 'alt=""' in html
         for old in PURPLE:
             assert old not in html
         assert msg["text"]
@@ -288,7 +296,6 @@ def test_wrap_email_shows_letterboxd_posters_and_keeps_the_title():
     }
     html = mailer.build_wrap("someone", "en", wrap)["html"]
     assert f'src="{poster}"' in html
-    assert 'alt="Heat"' in html
     assert "Heat" in html and "No Poster" in html
     assert "image.tmdb.org" not in html
 
@@ -358,9 +365,9 @@ async def test_sends_one_click_unsubscribe_headers(mail_on, leave_on):
 
 
 def test_share_image_shows_only_when_hosted():
-    assert "<img" not in mailer.build_wrap("someone", "en", WRAP)["html"]
+    assert "cdn.example.com" not in mailer.build_wrap("someone", "en", WRAP)["html"]
     bad = mailer.build_wrap("someone", "en", {**WRAP, "share_image_url": "javascript:alert(1)"})
-    assert "<img" not in bad["html"]
+    assert "javascript:alert(1)" not in bad["html"]
     img = "https://cdn.example.com/2026/someone.png"
     msg = mailer.build_wrap("someone", "en", {**WRAP, "share_image_url": img})
     assert f'src="{img}"' in msg["html"] and "tag us on Instagram @berdan4real &amp; @semihmutsuz" in msg["html"]
@@ -368,7 +375,7 @@ def test_share_image_shows_only_when_hosted():
     tr = mailer.build_wrap("someone", "tr", {**WRAP, "share_image_url": img})
     assert "@berdan4real ve @semihmutsuz hesaplarını etiketle" in tr["html"]
     empty = mailer.build_wrap("someone", "en", {"stats": {"entry_count": 0}, "share_image_url": img})
-    assert "<img" not in empty["html"]  # no card for an empty year
+    assert img not in empty["html"]  # no card for an empty year
 
 
 def test_wrap_email_shows_months_and_days_from_the_diary():
