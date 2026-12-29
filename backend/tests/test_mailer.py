@@ -253,6 +253,46 @@ def test_wrap_email_without_logs():
     assert "Your top rated" not in msg["html"] and "Average rating" not in msg["html"]
 
 
+PURPLE = ("#6d28ff", "#d8bcff", "#dcb8ff", "#c026d3", "#dcfb4d", "#0a080d")
+
+
+def test_emails_use_the_circles_and_grain_look():
+    join = mailer.build_confirmation("someone", "en", 47, position=12)
+    wrap = mailer.build_wrap("someone", "en", WRAP)
+    empty = mailer.build_wrap("someone", "en", {"stats": {"entry_count": 0}})
+    for msg in (join, wrap, empty):
+        html = msg["html"]
+        assert "#14181c" in html and "#00e054" in html
+        assert "#ff8000" in html and "#40bcf4" in html
+        assert "feTurbulence" in html
+        for old in PURPLE:
+            assert old not in html
+        assert msg["text"]
+        assert "/privacy?lang=en" in html
+    leave = "https://movieswrapped.com/api/waitlist/leave?u=someone&t=abc&lang=en"
+    assert leave.replace("&", "&amp;") in mailer.build_confirmation("someone", "en", 3, leave=leave)["html"]
+    assert leave in mailer.build_wrap("someone", "en", WRAP, leave=leave)["text"]
+
+
+def test_wrap_email_shows_letterboxd_posters_and_keeps_the_title():
+    poster = "https://a.ltrbxd.com/resized/film-poster/1/heat.jpg"
+    wrap = {
+        **WRAP,
+        "stats": {
+            **WRAP["stats"],
+            "top_rated": [
+                {"title": "Heat", "rating": 5.0, "film_url": "https://letterboxd.com/film/heat/", "poster_url": poster},
+                {"title": "No Poster", "rating": 4.5, "poster_url": "https://image.tmdb.org/t/p/w342/x.jpg"},
+            ],
+        },
+    }
+    html = mailer.build_wrap("someone", "en", wrap)["html"]
+    assert f'src="{poster}"' in html
+    assert 'alt="Heat"' in html
+    assert "Heat" in html and "No Poster" in html
+    assert "image.tmdb.org" not in html
+
+
 @pytest.mark.asyncio
 async def test_wrap_send_uses_its_own_idempotency_key(mail_on):
     FakeClient, calls = _fake_client()
@@ -424,7 +464,7 @@ def test_confirmation_ticket_shows_the_number(locale, number):
 
 def test_confirmation_ticket_without_a_number_shows_the_date():
     msg = mailer.build_confirmation("someone", "en", 3)
-    assert "01.01.2027" in msg["html"] and "No. " not in msg["html"]
+    assert "Jan 1, 2027" in msg["html"] and "01.01.2027" not in msg["html"] and "No. " not in msg["html"]
 
 
 @pytest.mark.asyncio
@@ -442,4 +482,5 @@ def test_long_heading_words_shrink_to_fit_a_phone():
     assert "font-size:32px;line-height:1;color:#ffffff" in mailer.build_nowrap("someone", "tr", "private")["html"]
     for lang in ("en", "tr"):
         assert mailer._hero_size(mailer._COPY[lang]["wrap_heading"], lang) == 48
-    assert mailer._hero_size(mailer._COPY["zh-tw"]["nowrap_heading"], "zh-tw") == 48
+    assert mailer._hero_size(mailer._COPY["zh-tw"]["nowrap_heading"], "zh-tw") <= 32
+    assert mailer._hero_size(mailer._COPY["zh-tw"]["heading"], "zh-tw") >= 32
