@@ -47,6 +47,8 @@ _sleep = asyncio.sleep  # patched in tests
 QUOTA_ERRORS = ("daily_quota_exceeded", "monthly_quota_exceeded")
 quota_exceeded: Optional[str] = None  # the last quota error seen, reset by the sender
 SITE = "https://movieswrapped.com"
+# Same public contact as the privacy page, FeedbackFab, and Film Twin opt-out.
+PUBLIC_CONTACT = "semihmutlu220@gmail.com"
 
 INK = "#14181c"
 PANEL = "#1e252d"
@@ -786,7 +788,7 @@ def build_wrap(username: str, locale: str, wrap: dict[str, Any], leave: Optional
             text_parts.append(f"{c['share_tag'].format(handle=_share_handles(lang))}\n{image}")
         else:
             text_parts.append(c["share_post"].format(handle=_share_handles(lang)))
-    if _reply_ready():
+    if count and _reply_ready():
         text_parts.append(c["reply_line"])
     text_parts.append(_footer_text(c, c["wrap_footer"], leave, lang))
     text = "\n\n".join(text_parts)
@@ -893,7 +895,7 @@ def build_wrap(username: str, locale: str, wrap: dict[str, Any], leave: Optional
             "0 0 26px",
         ) if count else _row("", "0 0 12px"))
         + (_row(share_html, "0 0 30px") if share_html else "")
-        + (_row(_paragraph(_e(c["reply_line"]), TEXT, 16, "center"), "0 8px 26px") if _reply_ready() else "")
+        + (_row(_paragraph(_e(c["reply_line"]), TEXT, 16, "center"), "0 8px 26px") if count and _reply_ready() else "")
     )
     preheader = (c["wrap_preheader"] if count else c["wrap_preheader_empty"]).format(count=count)
     return {
@@ -916,6 +918,7 @@ _LEAVE_COPY = {
         "done": "Your email address is deleted and we won't email you again. "
         "Your wrap is still on the site whenever you want it.",
         "bad": "This link is broken or incomplete. Open it straight from the email, or reply to that email and we'll remove you.",
+        "bad_contact": "This link is broken or incomplete. Open it straight from the email, or write to {email} and we'll remove you.",
         "back": "Back to MoviesWrapped",
     },
     "tr": {
@@ -927,6 +930,7 @@ _LEAVE_COPY = {
         "done": "E-posta adresin silindi, sana bir daha e-posta göndermeyeceğiz. "
         "Özetin istediğin zaman sitede duruyor.",
         "bad": "Bu link bozuk ya da eksik. Doğrudan e-postadan aç ya da o e-postayı yanıtla, seni biz çıkaralım.",
+        "bad_contact": "Bu link bozuk ya da eksik. Doğrudan e-postadan aç ya da {email} adresine yaz, seni biz çıkaralım.",
         "back": "MoviesWrapped'e dön",
     },
 }
@@ -953,7 +957,8 @@ def build_leave_page(locale: str, state: str, username: str = "", action: str = 
         body = _paragraph(_e(c["done"]), BODY, 17)
     else:
         heading = c["title"]
-        body = _paragraph(_e(c["bad"]), BODY, 17)
+        bad = c["bad"] if _reply_ready() else c["bad_contact"].format(email=PUBLIC_CONTACT)
+        body = _paragraph(_e(bad), BODY, 17)
     return (
         "<!DOCTYPE html>"
         f'<html lang="{mailer_copy.HTML_LANG.get(lang, lang)}"><head><meta charset="utf-8">'

@@ -298,6 +298,7 @@ LEAVE_COPY = {
         "done_title": "Ya no estás en la lista.",
         "done": "Borramos tu correo y no te escribiremos más. Tu resumen seguirá en la web cuando lo quieras.",
         "bad": "Este enlace está roto o incompleto. Ábrelo directamente desde el correo, o responde a ese correo y te damos de baja.",
+        "bad_contact": "Este enlace está roto o incompleto. Ábrelo directamente desde el correo, o escribe a {email} y te damos de baja.",
         "back": "Volver a MoviesWrapped",
     },
     "pt-br": {
@@ -308,6 +309,7 @@ LEAVE_COPY = {
         "done_title": "Você saiu da lista.",
         "done": "Seu e-mail foi apagado e não vamos escrever de novo. Sua retrospectiva continua no site quando você quiser.",
         "bad": "Este link está quebrado ou incompleto. Abra direto do e-mail, ou responda àquele e-mail e a gente tira você da lista.",
+        "bad_contact": "Este link está quebrado ou incompleto. Abra direto do e-mail, ou escreva para {email} e a gente tira você da lista.",
         "back": "Voltar ao MoviesWrapped",
     },
     "id": {
@@ -318,6 +320,7 @@ LEAVE_COPY = {
         "done_title": "Kamu sudah keluar dari daftar.",
         "done": "Alamat emailmu sudah dihapus dan kami tidak akan mengirim email lagi. Ringkasanmu tetap ada di situs kapan pun kamu mau.",
         "bad": "Tautan ini rusak atau tidak lengkap. Buka langsung dari emailnya, atau balas email itu dan kami akan menghapusmu.",
+        "bad_contact": "Tautan ini rusak atau tidak lengkap. Buka langsung dari emailnya, atau tulis ke {email} dan kami akan menghapusmu.",
         "back": "Kembali ke MoviesWrapped",
     },
     "zh-tw": {
@@ -327,6 +330,7 @@ LEAVE_COPY = {
         "done_title": "你已離開名單。",
         "done": "你的電子郵件地址已刪除，我們不會再寄信給你。想看回顧時，網站上還是找得到。",
         "bad": "這個連結已損壞或不完整。請直接從信中打開，或回覆那封信，我們會幫你移除。",
+        "bad_contact": "這個連結已損壞或不完整。請直接從信中打開，或寫信到 {email}，我們會幫你移除。",
         "back": "回到 MoviesWrapped",
     },
 }

@@ -558,10 +558,27 @@ def test_reply_invitation_shows_only_when_reply_to_is_set(monkeypatch):
     assert shown["html"].index(invite) < shown["html"].index("How we handle your data")
     join = mailer.build_confirmation("someone", "en", 3)
     assert invite not in join["html"]
+    empty = mailer.build_wrap("someone", "en", {"stats": {"entry_count": 0}})
+    assert invite not in empty["html"] and invite not in empty["text"]
     for lang in LANGS:
         msg = mailer.build_wrap("someone", lang, WRAP)
         assert mailer._COPY[lang]["reply_line"] in msg["html"]
         assert mailer._COPY[lang]["reply_line"] in msg["text"]
+
+
+def test_broken_leave_page_points_to_public_contact_when_reply_to_is_empty(monkeypatch):
+    contact = mailer.PUBLIC_CONTACT
+    monkeypatch.setattr(settings, "mail_reply_to", "")
+    for lang in LANGS:
+        page = mailer.build_leave_page(lang, "bad")
+        assert contact in page
+        assert mailer._e(mailer._LEAVE_COPY[lang]["bad_contact"].format(email=contact)) in page
+        assert mailer._e(mailer._LEAVE_COPY[lang]["bad"]) not in page
+    monkeypatch.setattr(settings, "mail_reply_to", "wrap-replies@example.com")
+    for lang in LANGS:
+        page = mailer.build_leave_page(lang, "bad")
+        assert mailer._e(mailer._LEAVE_COPY[lang]["bad"]) in page
+        assert contact not in page
 
 
 def test_long_heading_words_shrink_to_fit_a_phone():
