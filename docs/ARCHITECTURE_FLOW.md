@@ -229,7 +229,7 @@ python -m scripts.compute_film_twins --year 2026
 python -m scripts.compute_film_twins --year 2026 --opt-in-file data/film_twin_opt_in.txt --commit
 ```
 
-Default is dry-run. `--commit` refuses to run without `--opt-in-file`: nobody is shown to a stranger without agreeing (#243). It writes `film_twin` onto `year_wrapped`. `--from-dir` is a local dry-run source and refuses writes.
+Default is dry-run. `--commit` refuses to run without `--opt-in-file`: nobody is shown to a stranger without agreeing (#243). It writes `film_twin` onto `year_wrapped`, including `unseen_favorites` (up to five twin films rated 4.0+ that the user has not logged). `--from-dir` is a local dry-run source and refuses writes. Preview the card on a Deploy Preview at `/year.html?u=semihmutsuz&demo=twin`.
 
 ### 5. Pre-drop redirect removal
 

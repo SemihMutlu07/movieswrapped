@@ -7,9 +7,9 @@ const SWIPE_PX = 48
  * Tap, swipe, hold and arrow keys for a deck of cards.
  * `timing` gives a card's length in ms, or null for a card that waits for the person.
  */
-export function useStoryPlayer({ count, start = 0, timing }: { count: number, start?: number, timing: (index: number) => number | null }) {
+export function useStoryPlayer({ count, start = 0, timing, startPaused = false }: { count: number, start?: number, timing: (index: number) => number | null, startPaused?: boolean }) {
   const [index, setIndex] = useState(start)
-  const [paused, setPaused] = useState(false)
+  const [paused, setPaused] = useState(startPaused)
   const [progress, setProgress] = useState(0)
   /** How far into the card we are, so letting go of a hold carries on instead of starting over. */
   const elapsedRef = useRef(0)

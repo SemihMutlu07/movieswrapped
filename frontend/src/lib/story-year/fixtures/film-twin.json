@@ -1,6 +1,6 @@
 {
  "id": "film-twin",
- "sourceNote": "tiny-three diary plus a complete film_twin payload with Letterboxd posters on core, wildcard, and gift.",
+ "sourceNote": "tiny-three diary plus a complete film_twin payload with Letterboxd posters on core, wildcard, gift, and unseen favorites.",
  "payload": {
   "ok": true,
   "username": "ece",
@@ -33,6 +33,8 @@
     "core_film": {
      "slug": "dancer-in-the-dark",
      "title": "Dancer in the Dark",
+     "year": 2000,
+     "film_url": "https://letterboxd.com/film/dancer-in-the-dark/",
      "poster": "https://a.ltrbxd.com/resized/sm/upload/pq/pq/ri/6q/snWzVgZGcau8LjZMqsYWevGgw6c-0-230-0-345-crop.jpg?v=0befd3d267",
      "user_rating": 5.0,
      "twin_rating": 4.5
@@ -40,6 +42,8 @@
     "wildcard_film": {
      "slug": "sentimental-value-2025",
      "title": "Sentimental Value",
+     "year": 2025,
+     "film_url": "https://letterboxd.com/film/sentimental-value-2025/",
      "poster": "https://a.ltrbxd.com/resized/film-poster/1/0/1/3/3/5/7/1013357-sentimental-value-2025-0-230-0-345-crop.jpg?v=e89e64a309",
      "user_rating": 4.0,
      "twin_rating": 5.0
@@ -47,9 +51,45 @@
     "gift_film": {
      "slug": "100-meters-2025",
      "title": "100 METERS",
+     "year": 2025,
+     "film_url": "https://letterboxd.com/film/100-meters-2025/",
      "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/7/7/4/8/9/1177489-100-meters-2025-0-230-0-345-crop.jpg?v=8624aa1018",
      "twin_rating": 5.0
-    }
+    },
+    "unseen_favorites": [
+     {
+      "slug": "another-round",
+      "title": "Another Round",
+      "year": 2020,
+      "film_url": "https://letterboxd.com/film/another-round/",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/5/0/8/2/4/6/508246-another-round-0-230-0-345-crop.jpg?v=6227862b11",
+      "twin_rating": 5.0
+     },
+     {
+      "slug": "die-my-love",
+      "title": "Die My Love",
+      "year": 2025,
+      "film_url": "https://letterboxd.com/film/die-my-love/",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/9/3/1/4/8/0/931480-die-my-love-0-230-0-345-crop.jpg?v=0aac5c73bb",
+      "twin_rating": 5.0
+     },
+     {
+      "slug": "another-woman",
+      "title": "Another Woman",
+      "year": 1988,
+      "film_url": "https://letterboxd.com/film/another-woman/",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/3/7/8/7/0/37870-another-woman-0-230-0-345-crop.jpg?v=5071148630",
+      "twin_rating": 4.5
+     },
+     {
+      "slug": "a-bugs-life",
+      "title": "A Bug's Life",
+      "year": 1998,
+      "film_url": "https://letterboxd.com/film/a-bugs-life/",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/4/7/1/1/1/47111-a-bug-s-life-0-230-0-345-crop.jpg?v=30ec62f056",
+      "twin_rating": 4.5
+     }
+    ]
    }
   },
   "entries": [

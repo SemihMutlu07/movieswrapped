@@ -18,6 +18,7 @@ vi.mock('@/lib/analytics', () => analyticsMocks);
 describe('YearWrapped', () => {
   beforeEach(() => {
     localStorage.setItem('mw_locale', 'tr');
+    window.history.replaceState(null, '', '/');
     fetchYearWrapped.mockReset();
     analyticsMocks.trackEvent.mockReset();
   });
@@ -357,6 +358,60 @@ describe('YearWrapped', () => {
     expect(screen.getByTestId('year-story')).toHaveAttribute('data-beat', 'share');
     expect(fetchYearWrapped).toHaveBeenCalledTimes(1);
     expect(screen.getByRole('button', { name: 'Hikâyeyi paylaş' })).toBeInTheDocument();
+  });
+
+  it('opens the Film Twin preview only when demo=twin is set', async () => {
+    window.history.replaceState(null, '', '/year.html?u=semihmutsuz&demo=twin');
+    fetchYearWrapped.mockResolvedValue({
+      ok: true,
+      username: 'semihmutsuz',
+      year: 2026,
+      source: 'diary_html',
+      stored: true,
+      stats: {
+        entry_count: 3,
+        rewatch_known: true,
+        average_rating: 4.5,
+        top_rated: [{ title: 'Heat', rating: 5, watch_date: '2026-03-02', film_url: 'https://letterboxd.com/film/heat/', poster_url: 'https://a.ltrbxd.com/resized/film-poster/heat.jpg' }],
+      },
+      entries: [
+        { title: 'Heat', release_year: 1995, watch_date: '2026-03-02', rating: 5, rewatch: false, slug: 'heat', film_url: 'https://letterboxd.com/film/heat/', poster_url: 'https://a.ltrbxd.com/resized/film-poster/heat.jpg' },
+        { title: 'Ali: Fear Eats the Soul', release_year: 1974, watch_date: '2026-03-04', rating: 4, rewatch: true, slug: 'ali-fear-eats-the-soul', film_url: 'https://letterboxd.com/film/ali-fear-eats-the-soul/', poster_url: 'https://a.ltrbxd.com/resized/film-poster/ali.jpg' },
+        { title: 'Columbus', release_year: 2017, watch_date: '2026-01-02', rating: 4.5, rewatch: false, slug: 'columbus-2017', film_url: 'https://letterboxd.com/film/columbus-2017/', poster_url: 'https://a.ltrbxd.com/resized/film-poster/columbus.jpg' },
+      ],
+    });
+    render(
+      <I18nProvider locale="en">
+        <YearWrapped />
+      </I18nProvider>,
+    );
+    const story = await screen.findByTestId('year-story');
+    expect(story).toHaveAttribute('data-beat', '17-ikiz');
+    expect(story).toHaveAttribute('data-paused', 'true');
+    expect(screen.getByText('@deniz')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Open Another Round on Letterboxd' })).toBeInTheDocument();
+  });
+
+  it('does not inject the Film Twin preview without the demo parameter', async () => {
+    window.history.replaceState(null, '', '/year.html?u=semihmutsuz');
+    fetchYearWrapped.mockResolvedValue({
+      ok: true,
+      username: 'semihmutsuz',
+      year: 2026,
+      source: 'diary_html',
+      stored: true,
+      stats: { entry_count: 1, rewatch_known: false, average_rating: 4, top_rated: [] },
+      entries: [{ title: 'Heat', watch_date: '2026-01-02', rating: 4, rewatch: false, slug: 'heat', poster_url: 'https://a.ltrbxd.com/heat.jpg' }],
+    });
+    render(
+      <I18nProvider locale="en">
+        <YearWrapped />
+      </I18nProvider>,
+    );
+    const story = await screen.findByTestId('year-story');
+    expect(story).not.toHaveAttribute('data-beat', '17-ikiz');
+    expect(screen.queryByText('@deniz')).not.toBeInTheDocument();
+    expect(screen.queryByText('More they loved')).not.toBeInTheDocument();
   });
 
   it('records an in-page year lookup without the username', () => {

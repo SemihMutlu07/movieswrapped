@@ -17,6 +17,7 @@ from scripts.compute_film_twins import (
     main,
     pair_score,
     pick_signature_films,
+    pick_unseen_favorites,
     rating_closeness,
     shrinkage,
 )
@@ -299,6 +300,8 @@ def test_posterless_gift_is_skipped_for_the_next_candidate():
     assert picked is not None
     assert picked["gift_film"]["slug"] == "real-gift"
     assert picked["gift_film"]["poster"]
+    assert picked["gift_film"]["film_url"] == "https://letterboxd.com/film/real-gift/"
+    assert picked["unseen_favorites"] == []
 
 
 def test_apply_twin_writes_stats_and_payload_stats():
@@ -349,6 +352,80 @@ def test_only_people_who_opted_in_are_matched():
     rows = [_row(name, SHARED) for name in ("ada", "bea", "cam")]
     assert set(build_pool(rows, opt_in={"ada", "bea"})) == {"ada", "bea"}
     assert build_pool(rows, opt_in=set()) == {}
+
+
+def test_unseen_favorites_are_high_rated_unwatched_and_need_posters():
+    user = {
+        "username": "ada",
+        "watched": {"heat", "past-lives", "aftersun"},
+        "ratings": {"heat": 5.0, "past-lives": 4.5, "aftersun": 4.0},
+        "titles": {},
+        "years": {"heat": 1995},
+        "mean": 4.5,
+    }
+    twin = {
+        "username": "bea",
+        "watched": {"heat", "past-lives", "aftersun", "gift-film", "seen-low", "unseen-high", "unseen-mid", "blank-unseen", "already-logged"},
+        "ratings": {
+            "heat": 5.0,
+            "past-lives": 4.5,
+            "aftersun": 4.5,
+            "gift-film": 5.0,
+            "seen-low": 3.5,
+            "unseen-high": 5.0,
+            "unseen-mid": 4.0,
+            "blank-unseen": 4.5,
+            "already-logged": 5.0,
+        },
+        "titles": {
+            "gift-film": "Gift Film",
+            "unseen-high": "Unseen High",
+            "unseen-mid": "Unseen Mid",
+        },
+        "years": {"unseen-high": 2019, "unseen-mid": 2001, "gift-film": 2025},
+        "mean": 4.6,
+    }
+    user["watched"].add("already-logged")
+    df = {slug: 2 for slug in user["watched"] | twin["watched"]}
+    df["unseen-high"] = 1
+    films = _catalog(list(df), missing={"blank-unseen"})
+    films["unseen-high"]["year"] = 2019
+    films["unseen-mid"]["year"] = 2001
+    films["gift-film"]["year"] = 2025
+    picked = pick_unseen_favorites(user, twin, films, df, 8, exclude={"gift-film"})
+    slugs = [row["slug"] for row in picked]
+    assert slugs == ["unseen-high", "unseen-mid"]
+    assert picked[0]["twin_rating"] == 5.0
+    assert picked[0]["year"] == 2019
+    assert picked[0]["poster"]
+    assert picked[0]["film_url"] == "https://letterboxd.com/film/unseen-high/"
+    assert "gift-film" not in slugs
+    assert "already-logged" not in slugs
+    assert "seen-low" not in slugs
+    assert "blank-unseen" not in slugs
+    signature = pick_signature_films(
+        {
+            **user,
+            "watched": {"heat", "past-lives", "aftersun", "columbus-2017", "showing-up"},
+            "ratings": {"heat": 5.0, "past-lives": 4.5, "aftersun": 4.0, "columbus-2017": 4.5, "showing-up": 4.0},
+        },
+        {
+            **twin,
+            "ratings": {
+                **twin["ratings"],
+                "columbus-2017": 4.0,
+                "showing-up": 4.5,
+            },
+        },
+        _catalog(["heat", "past-lives", "aftersun", "columbus-2017", "showing-up", "gift-film", "unseen-high", "unseen-mid"]),
+        {slug: 2 for slug in ["heat", "past-lives", "aftersun", "columbus-2017", "showing-up", "gift-film", "unseen-high", "unseen-mid"]},
+        8,
+    )
+    assert signature is not None
+    unseen = [row["slug"] for row in signature["unseen_favorites"]]
+    assert "unseen-high" in unseen
+    assert signature["gift_film"]["slug"] not in unseen
+    assert len(unseen) <= 5
 
 
 def test_commit_refuses_without_consent(tmp_path: Path, capsys):
