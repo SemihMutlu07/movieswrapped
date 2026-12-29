@@ -121,7 +121,7 @@ Merged PR [#220](https://github.com/SemihMutlu07/movieswrapped/pull/220). `defau
 
 `is_fresh` requires `ok`, `source == "diary_html"`, a non-partial diary, and a parseable `generated_at` within `--fresh-days` (default 7). `_stamp_fresh` returns false when the stamp is missing.
 
-`_save_diary` stamps `generated_at` on both public JSON and the `--store supabase` work files in `data/year_wrapped/_batch/payloads/<year>/`. The stamp is the scrape time and survives later poster repaints. Work files written before this fix have no stamp and are scraped once more. Finished users are enriched and saved every 20 users. Three blocked or failed users in a row stop the run; rerun the same command to resume.
+`_save_diary` stamps `generated_at` on both public JSON and the `--store supabase` work files in `data/year_wrapped/_batch/payloads/<year>/`. The stamp is the scrape time and survives later poster repaints. Work files written before this fix have no stamp and are scraped once more. Finished users are enriched and saved every 20 users. Three blocked or failed users in a row stop the run; rerun the same command to resume. `--missing-only` leaves `ok`, `empty`, and `private` rows untouched. A wrap whose poster lookups did not finish is held back from Supabase until a rerun.
 
 On this checkout, all 176 committed files in `backend/data/year_wrapped/2026/` (excluding index/report files) have `generated_at`. The pitfall is the supabase-only work files and any laptop copy that lacks the stamp. Targeted runs should pass an explicit list:
 

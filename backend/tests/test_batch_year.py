@@ -65,6 +65,7 @@ def _paths(tmp_path: Path) -> dict:
 def _run(tmp_path, monkeypatch, **kwargs):
     monkeypatch.setenv("YEAR_WRAPPED_DIR", str(tmp_path / "store"))
     monkeypatch.delenv("TMDB_API_KEY", raising=False)
+    monkeypatch.setattr("app.services.batch_year.load_films_sync", lambda _slugs: {})
     paths = _paths(tmp_path)
     defaults = {
         "seeds": ["semihmutsuz"],
@@ -77,6 +78,7 @@ def _run(tmp_path, monkeypatch, **kwargs):
         "resolver": _Resolver(),
         "load_waitlist": lambda: [],
         "upsert_rows": lambda table, rows, on_conflict: True,
+        "load_wraps": lambda _year: {},
         **paths,
     }
     defaults.update(kwargs)

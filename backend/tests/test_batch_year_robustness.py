@@ -56,14 +56,15 @@ def test_repeated_failures_stop_the_run_and_keep_finished_users(tmp_path, monkey
     assert "FAILED (3)" in result["summary"]
     report = json.loads((tmp_path / "report.json").read_text())
     assert report["stopped"] and report["failed"] == ["a", "b", "c"]
-    assert [rows[0]["username"] for t, rows in saved if t == "year_wrapped"][0] == "good"
+    assert result["held_back"] == ["good"]
+    assert (tmp_path / "store" / "2026" / "good.json").is_file()
     done = json.loads((tmp_path / "checkpoint.json").read_text())["done"]
     assert "finished_at" not in done["a"] and "d" not in done
 
     seen.clear()
     monkeypatch.setattr(batch_year, "scrape_diary_year", lambda u, y, **_k: seen.append(u) or _full(u))
     again = _run(tmp_path, monkeypatch, seeds=[], users=users)
-    assert seen == ["a", "b", "c", "d", "e"]
+    assert seen == ["d", "e", "a", "b", "c"]
     assert again["stopped"] is None
 
 
@@ -191,3 +192,112 @@ def test_cli_refuses_fast_rates_and_render(monkeypatch):
 def test_cli_fails_when_posters_were_blocked(monkeypatch):
     monkeypatch.setattr(batch_year, "run_batch", lambda **_k: {"rows": [], "enrich": {"poster_blocked": True}})
     assert main(["--users", "ada"]) == 1
+
+
+def _db(saved):
+    return lambda t, rows, _c: saved.append((t, rows)) or True
+
+
+def _written(saved):
+    return {rows[0]["username"]: rows[0] for t, rows in saved if t == "year_wrapped"}
+
+
+def test_missing_only_leaves_saved_wraps_untouched(tmp_path, monkeypatch, capsys):
+    from app.services.diary_year import write_stored_year
+
+    monkeypatch.setenv("YEAR_WRAPPED_DIR", str(tmp_path / "store"))
+    for name in ("ok", "retry", "local"):
+        write_stored_year(_full(name))
+    before = (tmp_path / "store" / "2026" / "ok.json").read_bytes()
+    stored = {"ok": {"status": "ok"}, "empty": {"status": "empty"}, "priv": {"status": "private"},
+              "retry": {"status": "needs_rescrape", "payload": _full("retry")}}
+    seen, saved = [], []
+    monkeypatch.setattr(batch_year, "scrape_diary_year", lambda u, y, **_k: seen.append(u) or _full(u))
+    kwargs = dict(seeds=[], users=[*stored, "local", "new"], store="both", missing_only=True,
+                  load_wraps=lambda _y: stored, upsert_rows=_db(saved))
+
+    dry = _run(tmp_path, monkeypatch, dry_run=True, **kwargs)
+    assert dry["already_saved"] == 3 and dry["estimate"]["users_to_scrape"] == 2 and not saved
+    assert "already saved, left untouched 3" in capsys.readouterr().out
+
+    _run(tmp_path, monkeypatch, **kwargs)
+    assert seen == ["retry", "new"]
+    assert set(_written(saved)) == {"retry", "local", "new"}
+    assert (tmp_path / "store" / "2026" / "ok.json").read_bytes() == before
+
+
+@pytest.mark.parametrize("missing_only", [True, False])
+def test_unreadable_wraps_stop_before_scraping(tmp_path, monkeypatch, missing_only):
+    monkeypatch.setattr(batch_year, "scrape_diary_year", lambda *_a, **_k: pytest.fail("scraped"))
+    with pytest.raises(DiaryYearError):
+        _run(tmp_path, monkeypatch, seeds=[], users=["a"], store="both", missing_only=missing_only, load_wraps=lambda _y: None)
+
+
+class _Blocked(_Resolver):
+    def resolve(self, slug):
+        raise LetterboxdBlocked("blocked")
+
+
+def test_wrap_is_held_back_when_posters_could_not_be_fetched(tmp_path, monkeypatch):
+    saved = []
+    monkeypatch.setattr(batch_year, "scrape_diary_year", lambda u, y, **_k: _full(u))
+    kwargs = dict(seeds=[], users=["a"], store="both", missing_only=True, upsert_rows=_db(saved))
+    result = _run(tmp_path, monkeypatch, resolver=_Blocked(), **kwargs)
+    assert result["held_back"] == ["a"] and not _written(saved)
+
+    monkeypatch.setattr(batch_year, "scrape_diary_year", lambda *_a, **_k: pytest.fail("rescraped"))
+    _run(tmp_path, monkeypatch, **kwargs)
+    assert all(e["poster_source"] == "letterboxd" for e in _written(saved)["a"]["payload"]["entries"])
+
+
+def test_refresh_keeps_posters_already_stored(tmp_path, monkeypatch):
+    saved = []
+    previous = _full("a")
+    for entry in previous["entries"]:
+        entry["poster_url"] = f"https://a.ltrbxd.com/old-{entry['slug']}.jpg"
+    monkeypatch.setattr(batch_year, "scrape_diary_year", lambda u, y, **_k: _full(u))
+    _run(tmp_path, monkeypatch, seeds=[], users=["a"], store="both", resolver=_Blocked(), upsert_rows=_db(saved),
+         load_wraps=lambda _y: {"a": {"status": "ok", "payload": previous}})
+    body = _written(saved)["a"]["payload"]
+    assert all(e["poster_url"].startswith("https://a.ltrbxd.com/old-") for e in body["entries"] + body["stats"]["top_rated"])
+
+
+def test_unreadable_films_hold_back_wraps(tmp_path, monkeypatch):
+    saved = []
+    monkeypatch.setenv("YEAR_WRAPPED_DIR", str(tmp_path / "store"))
+    monkeypatch.setattr(batch_year, "scrape_diary_year", lambda u, y, **_k: _full(u))
+    monkeypatch.setattr(batch_year, "load_films_sync", lambda _s: None)
+    from tests.test_batch_year import _no_tmdb, _paths
+    result = batch_year.run_batch(seeds=[], users=["a"], year=2026, sleeper=lambda _s: None, resolver=_Resolver(),
+                                  enrich_film=_no_tmdb, load_wraps=lambda _y: {}, upsert_rows=_db(saved), **_paths(tmp_path))
+    assert result["held_back"] == ["a"] and not saved
+
+
+@pytest.mark.parametrize("status,html,expected", [
+    (404, "<title>Page not found</title>", "private_or_missing"),
+    (200, "<title>Letterboxd</title>This profile is private", "private_or_missing"),
+    (200, "<title>ada's diary - Letterboxd</title>", "empty_year"),
+])
+def test_missing_private_or_empty_accounts_do_not_halt(tmp_path, monkeypatch, status, html, expected):
+    result = _run(tmp_path, monkeypatch, seeds=[], users=list("abcde"), fetch=lambda url, _t: _page(html, url, status=status))
+    assert result["stopped"] is None
+    assert [row["status"] for row in result["rows"]] == [expected] * 5
+
+
+def test_rerun_gets_past_the_users_that_stopped_it(tmp_path, monkeypatch):
+    seen = []
+
+    def scrape(username, year, **_k):
+        seen.append(username)
+        if username in "abc":
+            raise DiaryYearError("scrape_blocked", "always blocked")
+        return _full(username)
+
+    monkeypatch.setattr(batch_year, "scrape_diary_year", scrape)
+    users = list("abcde")
+    assert _run(tmp_path, monkeypatch, seeds=[], users=users)["not_attempted"] == ["d", "e"]
+    seen.clear()
+    again = _run(tmp_path, monkeypatch, seeds=[], users=users)
+    assert seen[:2] == ["d", "e"] and again["stopped"] is None
+    # With nothing working at all, a rerun still stops.
+    assert _run(tmp_path, monkeypatch, seeds=[], users=users)["stopped"]
