@@ -189,8 +189,8 @@ def test_cli_refuses_fast_rates_and_render(monkeypatch):
         main(["--users", "ada"])
 
 
-def test_cli_fails_when_posters_were_blocked(monkeypatch):
-    monkeypatch.setattr(batch_year, "run_batch", lambda **_k: {"rows": [], "enrich": {"poster_blocked": True}})
+def test_cli_fails_when_posters_were_blocked(tmp_path, monkeypatch):
+    monkeypatch.setattr(batch_year, "run_batch", lambda **_k: {"rows": [], "enrich": {"poster_blocked": True}, "report": str(tmp_path / "r.json")})
     assert main(["--users", "ada"]) == 1
 
 
