@@ -77,7 +77,7 @@ export function YearShareCard({
       const num = (value: number) => ({ fontSize: px(Math.min(52, 96 / nameWidthEm(n(value)))) })
       return (
         <>
-          {orb(0, 150, 240, 40)}{orb(1, 230, -125, 160)}{orb(2, 64, 126, 140)}
+          {orb(0, 150, 240, 40)}{orb(1, 230, -125, 160)}{orb(2, 64, 120, 140)}
           <div className="in">
             {tag(30)}
             <p className="huge" style={{ fontSize: px(76), marginTop: px(12) }}>{story.year}</p>

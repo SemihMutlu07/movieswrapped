@@ -11,7 +11,7 @@ type Scene = { lead: Lead, orbs: [Spot, Spot, Spot] }
  * They sit behind posters and in the open middle of a card, or peek in from a corner,
  * so the title above and the closing line below stay on dark ground. */
 export const SCENES: Record<WrapCardId, Scene> = {
-  '00-durum': { lead: 'green', orbs: [[150, 290, 730], [260, -110, -90], [100, 320, 110]] },
+  '00-durum': { lead: 'green', orbs: [[150, 300, 740], [260, -110, -90], [100, 320, 110]] },
   '01-intro': { lead: 'green', orbs: [[230, 240, 90], [120, -50, 330], [190, -110, 40]] },
   '22-yuzde': { lead: 'blue', orbs: [[110, 320, 90], [130, -70, 700], [270, 215, 545]] },
   '02-toplam': { lead: 'orange', orbs: [[350, 20, 315], [120, -200, 700], [110, 315, 285]] },
