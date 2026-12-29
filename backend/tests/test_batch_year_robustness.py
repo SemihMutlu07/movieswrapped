@@ -301,3 +301,17 @@ def test_rerun_gets_past_the_users_that_stopped_it(tmp_path, monkeypatch):
     assert seen[:2] == ["d", "e"] and again["stopped"] is None
     # With nothing working at all, a rerun still stops.
     assert _run(tmp_path, monkeypatch, seeds=[], users=users)["stopped"]
+
+
+def test_stop_on_a_chunk_boundary_fetches_no_posters(tmp_path, monkeypatch):
+    monkeypatch.setattr(batch_year, "SAVE_EVERY", 4)
+
+    def scrape(username, year, **_k):
+        if username == "good":
+            return _full(username)
+        raise DiaryYearError("scrape_blocked", "nope")
+
+    monkeypatch.setattr(batch_year, "scrape_diary_year", scrape)
+    resolver = _Resolver()
+    _run(tmp_path, monkeypatch, seeds=[], users=["good", "a", "b", "c", "d"], resolver=resolver)
+    assert resolver.calls == []

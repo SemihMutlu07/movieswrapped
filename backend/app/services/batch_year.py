@@ -1690,14 +1690,14 @@ def run_batch(
         return failures if name in failed_before and reached else failures + 1
 
     for position, username in enumerate(targets):
-        if len(rows) - saved_upto >= SAVE_EVERY:
-            save_progress()
         if failures >= MAX_FAILURES_IN_A_ROW:
             stopped = f"{failures} users in a row were blocked or failed"
             not_attempted = targets[position:]
             poster_lookup.blocked = True
             print(f"STOPPED: {stopped}. Saving finished users; {len(not_attempted)} not attempted.", flush=True)
             break
+        if len(rows) - saved_upto >= SAVE_EVERY:
+            save_progress()
         existing = existing_by_user[username]
         existing = existing_by_user[username]
         fresh = _fresh(username)
