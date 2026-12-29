@@ -12,7 +12,7 @@ import { wrapCopy, wrapDate, wrapInt, wrapOneDecimal } from './copy'
 import { parseFilmTwin } from '@/lib/story-year/filmTwin'
 import { WRAP_LOCALES, resolveWrapLocale, wrapLocaleFromQuery } from './locale'
 import { SCENES } from './orbs'
-import { WRAP_CARD_IDS, clubOf, clubRoad, crownFilms, fiveStarUniqueCount, personFilms, streakNights, uniqueSlugCount, weekOf, wrapPlan } from './plan'
+import { WRAP_CARD_IDS, clubOf, clubRoad, crownFilms, fiveStarFilms, fiveStarUniqueCount, personFilms, streakNights, uniqueSlugCount, weekOf, wrapPlan } from './plan'
 import { SHARE_COLORS, SHARE_DESIGNS, isCanvasShareDesign, shareDesigns } from './share'
 import { wrapTitles } from './titles'
 import { verdictPair } from './verdict'
@@ -306,6 +306,16 @@ describe('share card', () => {
     expect(screen.getByText('movieswrapped.com')).toBeInTheDocument()
   })
 
+  it('keeps a long five-star title on the lists card', () => {
+    const story = structuredClone(yearStoryFromPayload(fixture('compare').payload))
+    const film = fiveStarFilms(story, 1)[0] ?? story.films[0]
+    film.displayTitle = 'The Worst Person in the World'
+    film.rating = 5
+    story.fiveStars = [film, ...story.fiveStars.filter((item) => item.slug !== film.slug)]
+    const { container } = render(<YearShareCard story={story} design="lists" />)
+    expect(container.textContent).toContain('The Worst Person in the World')
+  })
+
   it('shows the crowned film on the crown design', () => {
     const film = crownFilms(story)[1]
     render(<YearShareCard story={story} design="crown" crown={film.slug} />)
@@ -496,5 +506,35 @@ describe('wrap card numbers', () => {
   it('still caps a plain personFilms call at eight', () => {
     const story = yearStoryFromPayload(fixture('heavy').payload)
     expect(personFilms(story.films).length).toBeLessThanOrEqual(8)
+  })
+
+  it('says unique films on the count card, apart from the reel log count', () => {
+    expect(wrapTitles('en').countLine('10')).toMatch(/unique films/)
+    expect(wrapTitles('tr').countLine('10')).toMatch(/farklı film/)
+    expect(wrapTitles('en').endsAt('1 Jan', '166', '166')).toMatch(/log 166 of 166/)
+    const story = yearStoryFromPayload(fixture('heavy').payload)
+    const { container } = render(<WrapCardView story={story} card="02-toplam" copy={wrapCopy('en')} locale="en" motion={false} elapsed={8000} />)
+    expect(container.textContent).toMatch(/unique films/)
+  })
+
+  it('says how many five-star films are not on the poster grid', () => {
+    const story = structuredClone(yearStoryFromPayload(fixture('with-credits').payload))
+    const source = story.films.find((film) => film.rating === 5 && filmImageSrc(film)) ?? story.films[0]
+    story.films = Array.from({ length: 15 }, (_, index) => ({ ...source, slug: `star-${index}`, rating: 5 }))
+    story.fiveStars = story.films
+    story.stats.fiveStarCount = 15
+    const { container } = render(<WrapCardView story={story} card="04-tam-puan" copy={wrapCopy('en')} locale="en" motion={false} />)
+    expect(container.querySelectorAll('.wr-grid img, .wr-g4 img').length).toBe(12)
+    expect(container.textContent).toContain('+3 more')
+  })
+
+  it('explains the hours dots in every wrap language', () => {
+    for (const locale of WRAP_LOCALES) {
+      expect(wrapCopy(locale).hoursLegend('1', 1).length).toBeGreaterThan(8)
+      expect(wrapCopy(locale).fiveMore('3').length).toBeGreaterThan(2)
+    }
+    const story = yearStoryFromPayload(fixture('heavy').payload)
+    const { container } = render(<WrapCardView story={story} card="23-saat" copy={wrapCopy('en')} locale="en" motion={false} />)
+    expect(container.textContent).toMatch(/Orange marks every 24 dots/)
   })
 })

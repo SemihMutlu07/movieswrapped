@@ -10,8 +10,10 @@ export type WrapCopy = {
   watches: string
   hoursLine: (days: string) => Accent
   hoursShort: string
+  hoursLegend: (each: string, step: number) => string
   onlyLine: (count: string, people: string) => Accent
   fiveFew: string
+  fiveMore: (count: string) => string
   noRating: string
   personNone: (count: string) => string
   personCount: (count: string) => string
@@ -107,8 +109,10 @@ const EN: WrapCopy = {
   watches: 'watches',
   hoursLine: (days) => ['That is ', `${days} days`, ' non-stop.'],
   hoursShort: 'Less than a day.',
+  hoursLegend: (each, step) => step === 1 ? 'Each dot is one hour. Orange marks every 24 dots.' : `Each dot is ${each} hours. Orange marks every 24 dots.`,
   onlyLine: (count, people) => [`None of ${people} people watched these `, count, ' films.'],
   fiveFew: 'Hard to impress.',
+  fiveMore: (count) => `+${count} more`,
   noRating: 'no rating',
   personNone: (count) => `${count} films. You rated none.`,
   personCount: (count) => `${count} films.`,
@@ -200,8 +204,10 @@ const TR: WrapCopy = {
   watches: 'izleme',
   hoursLine: (days) => ['Kesintisiz ', `${days} gün`, ' eder.'],
   hoursShort: 'Bir günden az.',
+  hoursLegend: (each, step) => step === 1 ? 'Her nokta bir saat. Turuncu her 24 noktayı işaretler.' : `Her nokta ${each} saat. Turuncu her 24 noktayı işaretler.`,
   onlyLine: (count, people) => ['Bu ', count, ` filmi ${people} kişiden kimse izlememiş.`],
   fiveFew: 'Zor beğeniyorsun.',
+  fiveMore: (count) => `+${count} tane daha`,
   noRating: 'puan yok',
   personNone: (count) => `${count} film. Hiçbirine puan vermemişsin.`,
   personCount: (count) => `${count} film.`,
@@ -293,8 +299,10 @@ const ES: WrapCopy = {
   watches: 'visionados',
   hoursLine: (days) => ['Son ', `${days} días`, ' sin parar.'],
   hoursShort: 'Menos de un día.',
+  hoursLegend: (each, step) => step === 1 ? 'Cada punto es una hora. El naranja marca cada 24 puntos.' : `Cada punto son ${each} horas. El naranja marca cada 24 puntos.`,
   onlyLine: (count, people) => [`Nadie entre ${people} personas vio estas `, count, ' películas.'],
   fiveFew: 'Difícil de convencer.',
+  fiveMore: (count) => `+${count} más`,
   noRating: 'sin nota',
   personNone: (count) => `${count} películas. No puntuaste ninguna.`,
   personCount: (count) => `${count} películas.`,
@@ -386,8 +394,10 @@ const PT: WrapCopy = {
   watches: 'sessões',
   hoursLine: (days) => ['São ', `${days} dias`, ' sem parar.'],
   hoursShort: 'Menos de um dia.',
+  hoursLegend: (each, step) => step === 1 ? 'Cada ponto é uma hora. O laranja marca cada 24 pontos.' : `Cada ponto são ${each} horas. O laranja marca cada 24 pontos.`,
   onlyLine: (count, people) => [`Ninguém entre ${people} pessoas viu estes `, count, ' filmes.'],
   fiveFew: 'Difícil de agradar.',
+  fiveMore: (count) => `+${count} a mais`,
   noRating: 'sem nota',
   personNone: (count) => `${count} filmes. Você não deu nota a nenhum.`,
   personCount: (count) => `${count} filmes.`,
@@ -479,8 +489,10 @@ const ID: WrapCopy = {
   watches: 'tontonan',
   hoursLine: (days) => ['Setara ', `${days} hari`, ' tanpa henti.'],
   hoursShort: 'Kurang dari sehari.',
+  hoursLegend: (each, step) => step === 1 ? 'Setiap titik adalah satu jam. Oranye menandai setiap 24 titik.' : `Setiap titik adalah ${each} jam. Oranye menandai setiap 24 titik.`,
   onlyLine: (count, people) => [`Tak satu pun dari ${people} orang menonton `, count, ' film ini.'],
   fiveFew: 'Susah dibuat terkesan.',
+  fiveMore: (count) => `+${count} lagi`,
   noRating: 'tanpa nilai',
   personNone: (count) => `${count} film. Tak satu pun kamu nilai.`,
   personCount: (count) => `${count} film.`,
@@ -572,8 +584,10 @@ const FR: WrapCopy = {
   watches: 'visionnages',
   hoursLine: (days) => ['Soit ', `${days} jours`, ' d’affilée.'],
   hoursShort: 'Moins d’une journée.',
+  hoursLegend: (each, step) => step === 1 ? 'Chaque point est une heure. L’orange marque tous les 24 points.' : `Chaque point vaut ${each} heures. L’orange marque tous les 24 points.`,
   onlyLine: (count, people) => [`Personne parmi ${people} n’a vu ces `, count, ' films.'],
   fiveFew: 'Pas facile à convaincre.',
+  fiveMore: (count) => `+${count} de plus`,
   noRating: 'pas noté',
   personNone: (count) => `${count} films. Tu n’en as noté aucun.`,
   personCount: (count) => `${count} films.`,
@@ -665,8 +679,10 @@ const ZH: WrapCopy = {
   watches: '觀影次數',
   hoursLine: (days) => ['相當於不間斷 ', `${days} 天`, '。'],
   hoursShort: '不到一天。',
+  hoursLegend: (each, step) => step === 1 ? '每個點是一小時。橘色標出每 24 個點。' : `每個點是 ${each} 小時。橘色標出每 24 個點。`,
   onlyLine: (count, people) => [`${people} 人當中，沒有人看過這 `, count, ' 部片。'],
   fiveFew: '很難取悅。',
+  fiveMore: (count) => `還有 ${count} 部`,
   noRating: '未評分',
   personNone: (count) => `${count} 部片，你都沒有評分。`,
   personCount: (count) => `${count} 部片。`,

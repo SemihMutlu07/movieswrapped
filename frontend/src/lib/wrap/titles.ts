@@ -71,7 +71,7 @@ export type WrapTitles = {
 
 const EN: WrapTitles = {
   count: (n) => `You watched\n#*${n}*`,
-  countLine: (days) => `films, on ${days} different days.`,
+  countLine: (days) => `unique films, on ${days} different days.`,
   percentile: (pct) => `You watched more than\n#*${pct}%*\nof everyone here`,
   hours: (n) => `You spent\n#*${n}*\nhours watching`,
   hoursAtLeast: (n) => `You spent\n#*at least ${n}*\nhours watching`,
@@ -133,7 +133,7 @@ const EN: WrapTitles = {
 
 const TR: WrapTitles = {
   count: (n) => `Bu yıl tam\n#*${n}*`,
-  countLine: (days) => `film izledin, ${days} ayrı günde.`,
+  countLine: (days) => `farklı film, ${days} ayrı günde.`,
   percentile: (pct) => `Senden az izleyenler\n#*%${pct}*`,
   hours: (n) => `Film izleyerek geçen\n#*${n}*\nsaat`,
   hoursAtLeast: (n) => `En az\n#*${n}*\nsaat film izledin`,
@@ -195,7 +195,7 @@ const TR: WrapTitles = {
 
 const ES: WrapTitles = {
   count: (n) => `Viste\n#*${n}*`,
-  countLine: (days) => `películas, en ${days} días distintos.`,
+  countLine: (days) => `películas distintas, en ${days} días distintos.`,
   percentile: (pct) => `Viste más que el\n#*${pct}%*\nde la gente`,
   hours: (n) => `Pasaste\n#*${n}*\nhoras viendo cine`,
   hoursAtLeast: (n) => `Pasaste\n#*al menos ${n}*\nhoras viendo cine`,
@@ -257,7 +257,7 @@ const ES: WrapTitles = {
 
 const PT: WrapTitles = {
   count: (n) => `Você viu\n#*${n}*`,
-  countLine: (days) => `filmes, em ${days} dias diferentes.`,
+  countLine: (days) => `filmes diferentes, em ${days} dias diferentes.`,
   percentile: (pct) => `Você viu mais que\n#*${pct}%*\ndas pessoas`,
   hours: (n) => `Você passou\n#*${n}*\nhoras vendo filmes`,
   hoursAtLeast: (n) => `Você passou\n#*pelo menos ${n}*\nhoras vendo filmes`,
@@ -319,7 +319,7 @@ const PT: WrapTitles = {
 
 const ID: WrapTitles = {
   count: (n) => `Kamu menonton\n#*${n}*`,
-  countLine: (days) => `film, dalam ${days} hari berbeda.`,
+  countLine: (days) => `film berbeda, dalam ${days} hari berbeda.`,
   percentile: (pct) => `Kamu menonton lebih dari\n#*${pct}%*\norang di sini`,
   hours: (n) => `Kamu menonton selama\n#*${n}*\njam`,
   hoursAtLeast: (n) => `Kamu menonton setidaknya\n#*${n}*\njam`,
@@ -381,7 +381,7 @@ const ID: WrapTitles = {
 
 const FR: WrapTitles = {
   count: (n) => `Tu as vu\n#*${n}*`,
-  countLine: (days) => `films, sur ${days} jours différents.`,
+  countLine: (days) => `films différents, sur ${days} jours différents.`,
   percentile: (pct) => `Tu en as vu plus que\n#*${pct} %*\ndes gens ici`,
   hours: (n) => `Tu as passé\n#*${n}*\nheures devant des films`,
   hoursAtLeast: (n) => `Tu as passé\n#*au moins ${n}*\nheures devant des films`,
@@ -443,7 +443,7 @@ const FR: WrapTitles = {
 
 const ZH: WrapTitles = {
   count: (n) => `你今年看了\n#*${n}*`,
-  countLine: (days) => `部電影，分布在 ${days} 個日子。`,
+  countLine: (days) => `部不重複的電影，分布在 ${days} 個日子。`,
   percentile: (pct) => `你看得比\n#*${pct}%*\n的人還多`,
   hours: (n) => `你看電影花了\n#*${n}*\n小時`,
   hoursAtLeast: (n) => `你看電影至少花了\n#*${n}*\n小時`,

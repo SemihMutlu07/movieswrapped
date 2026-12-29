@@ -343,9 +343,10 @@ function HoursCard({ story, copy, locale, elapsed, motion }: CardProps) {
             </svg>
           ) : null}
         </div>
+        <p className="wr-line wr-up" style={{ ...delay(1.05), marginTop: '2.2cqw', fontSize: '3.6cqw' }}>{copy.hoursLegend(wrapInt(locale, step), step)}</p>
         {short
-          ? <Line parts={copy.hoursShort} className="wr-line wr-up" style={{ ...delay(1.2), marginTop: '3.4cqw' }} />
-          : <Line parts={copy.hoursLine(wrapNumber(locale, Math.round(days * 10) / 10))} className="wr-line wr-up" style={{ ...delay(1.2), marginTop: '3.4cqw' }} />}
+          ? <Line parts={copy.hoursShort} className="wr-line wr-up" style={{ ...delay(1.2), marginTop: '2.2cqw' }} />
+          : <Line parts={copy.hoursLine(wrapNumber(locale, Math.round(days * 10) / 10))} className="wr-line wr-up" style={{ ...delay(1.2), marginTop: '2.2cqw' }} />}
       </div>
     </Shell>
   )
@@ -400,6 +401,7 @@ function FiveCard({ story, copy, locale, elapsed, motion }: CardProps) {
             {films.map((film) => <Poster key={film.slug} src={filmImageSrc(film)} title={film.displayTitle} />)}
           </div>
         )}
+        {count > films.length ? <p className="wr-line wr-up" style={{ ...delay(1), marginTop: '2.2cqw' }}>{copy.fiveMore(wrapInt(locale, count - films.length))}</p> : null}
         <Line parts={line} className="wr-line wr-up" style={{ ...delay(1.1), marginTop: tiny || quad ? 0 : 'auto', paddingTop: tiny ? 0 : '2.6cqw', fontSize: '6.6cqw' }} />
       </div>
     </Shell>
