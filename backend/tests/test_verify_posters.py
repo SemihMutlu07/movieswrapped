@@ -95,12 +95,15 @@ def test_batch_cli_runs_the_check(tmp_path, monkeypatch, capsys):
     assert batch_year.main(["--users", "ada", "--store", "json"]) == 0
     assert "poster check: PASS" in capsys.readouterr().out
 
-    result["enrich"] = {"poster_blocked": True}
+    blocked = {**result, "enrich": {"poster_blocked": True}}
     monkeypatch.setattr(batch_year, "chrome131_fetch", lambda *_a: pytest.fail("fetched after a block"))
-    assert batch_year.main(["--users", "ada", "--store", "json"]) == 1
+    assert vp.check_after_batch(blocked, year=2026, store="json") is False
 
     (tmp_path / "meta.json").write_text(json.dumps({"heat": {"no_letterboxd_poster_at": batch_year._now()}}))
-    assert batch_year.main(["--users", "ada", "--store", "json"]) == 0
+    assert vp.check_after_batch(blocked, year=2026, store="json") is True
+
+    (tmp_path / "posters.json").write_text(json.dumps({"heat": LB}))
+    assert batch_year.main(["--users", "ada", "--store", "json"]) == 1
 
 
 @pytest.mark.parametrize("status,confirmed", [(404, True), (500, False)])

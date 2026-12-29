@@ -64,6 +64,8 @@ def verify_posters(
 ) -> dict[str, Any]:
     """Count distinct films by poster source and collect violations.
 
+    A film counts as missing only when no wrap has a poster for it.
+
     With ``catalog`` (films rows) each poster is the one the API would serve.
     ``confirmed_absent`` holds slugs whose Letterboxd page was just read and had none.
     """
@@ -95,6 +97,8 @@ def verify_posters(
             })
             item["users"].add(str(payload.get("username") or ""))
 
+    with_poster = {key for key, source in seen if source != "missing"}
+    seen = {k: item for k, item in seen.items() if k[1] != "missing" or k[0] not in with_poster}
     counts = {"letterboxd": 0, "tmdb": 0, "missing": 0, "invalid": 0}
     violations: list[dict[str, Any]] = []
     missing: list[dict[str, Any]] = []
