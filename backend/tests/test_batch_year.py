@@ -65,6 +65,7 @@ def _paths(tmp_path: Path) -> dict:
 def _run(tmp_path, monkeypatch, **kwargs):
     monkeypatch.setenv("YEAR_WRAPPED_DIR", str(tmp_path / "store"))
     monkeypatch.delenv("TMDB_API_KEY", raising=False)
+    monkeypatch.setattr("app.services.batch_year.load_films_sync", lambda _slugs: {})
     paths = _paths(tmp_path)
     defaults = {
         "seeds": ["semihmutsuz"],
@@ -77,6 +78,7 @@ def _run(tmp_path, monkeypatch, **kwargs):
         "resolver": _Resolver(),
         "load_waitlist": lambda: [],
         "upsert_rows": lambda table, rows, on_conflict: True,
+        "load_wraps": lambda _year: {},
         **paths,
     }
     defaults.update(kwargs)
@@ -409,8 +411,8 @@ def test_checkpoint_resumes_without_rereading_followers(tmp_path, monkeypatch):
         "include_waitlist": False,
         "followers": {"semihmutsuz": {"usernames": ["pal"], "pages": 3, "reported_count": 1}},
         "done": {"semihmutsuz": {
-            "status": "scrape_blocked",
-            "reason": "challenged",
+            "status": "private_or_missing",
+            "reason": "private",
             "entry_count": 0,
             "finished_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         }},
@@ -428,7 +430,7 @@ def test_checkpoint_resumes_without_rereading_followers(tmp_path, monkeypatch):
     result = _run(tmp_path, monkeypatch, read_followers_fn=reader, **paths)
     assert seen == ["pal"]
     statuses = {row["username"]: row["status"] for row in result["rows"]}
-    assert statuses == {"semihmutsuz": "scrape_blocked", "pal": "ok"}
+    assert statuses == {"semihmutsuz": "private_or_missing", "pal": "ok"}
 
 
 def test_batch_upsert_keeps_null_rating_and_needs_rescrape_flag(tmp_path, monkeypatch):
