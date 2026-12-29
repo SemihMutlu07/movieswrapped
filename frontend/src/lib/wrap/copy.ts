@@ -14,6 +14,7 @@ export type WrapCopy = {
   fiveFew: string
   noRating: string
   personNone: (count: string) => string
+  personCount: (count: string) => string
   personBest: (count: string, rating: string) => string
   personOne: string
   personTwo: string
@@ -110,6 +111,7 @@ const EN: WrapCopy = {
   fiveFew: 'Hard to impress.',
   noRating: 'no rating',
   personNone: (count) => `${count} films. You rated none.`,
+  personCount: (count) => `${count} films.`,
   personBest: (count, rating) => `${count} films. Your best rating: ${rating}/5.`,
   personOne: 'You have only seen one of their films.',
   personTwo: 'You have only seen two of their films.',
@@ -202,6 +204,7 @@ const TR: WrapCopy = {
   fiveFew: 'Zor beğeniyorsun.',
   noRating: 'puan yok',
   personNone: (count) => `${count} film. Hiçbirine puan vermemişsin.`,
+  personCount: (count) => `${count} film.`,
   personBest: (count, rating) => `${count} film. En yüksek puanın: ${rating}/5.`,
   personOne: 'Zaten tek filmini izlemişsin.',
   personTwo: 'İki filmini izlemişsin zaten.',
@@ -294,6 +297,7 @@ const ES: WrapCopy = {
   fiveFew: 'Difícil de convencer.',
   noRating: 'sin nota',
   personNone: (count) => `${count} películas. No puntuaste ninguna.`,
+  personCount: (count) => `${count} películas.`,
   personBest: (count, rating) => `${count} películas. Tu mejor nota: ${rating}/5.`,
   personOne: 'Solo has visto una de sus películas.',
   personTwo: 'Solo has visto dos de sus películas.',
@@ -386,6 +390,7 @@ const PT: WrapCopy = {
   fiveFew: 'Difícil de agradar.',
   noRating: 'sem nota',
   personNone: (count) => `${count} filmes. Você não deu nota a nenhum.`,
+  personCount: (count) => `${count} filmes.`,
   personBest: (count, rating) => `${count} filmes. Sua maior nota: ${rating}/5.`,
   personOne: 'Você só viu um filme dele.',
   personTwo: 'Você só viu dois filmes dele.',
@@ -478,6 +483,7 @@ const ID: WrapCopy = {
   fiveFew: 'Susah dibuat terkesan.',
   noRating: 'tanpa nilai',
   personNone: (count) => `${count} film. Tak satu pun kamu nilai.`,
+  personCount: (count) => `${count} film.`,
   personBest: (count, rating) => `${count} film. Nilai tertinggimu: ${rating}/5.`,
   personOne: 'Kamu baru menonton satu filmnya.',
   personTwo: 'Kamu baru menonton dua filmnya.',
@@ -570,6 +576,7 @@ const FR: WrapCopy = {
   fiveFew: 'Pas facile à convaincre.',
   noRating: 'pas noté',
   personNone: (count) => `${count} films. Tu n’en as noté aucun.`,
+  personCount: (count) => `${count} films.`,
   personBest: (count, rating) => `${count} films. Ta meilleure note : ${rating}/5.`,
   personOne: 'Tu n’as vu qu’un de ses films.',
   personTwo: 'Tu n’as vu que deux de ses films.',
@@ -662,6 +669,7 @@ const ZH: WrapCopy = {
   fiveFew: '很難取悅。',
   noRating: '未評分',
   personNone: (count) => `${count} 部片，你都沒有評分。`,
+  personCount: (count) => `${count} 部片。`,
   personBest: (count, rating) => `${count} 部片。你給的最高分：${rating}/5。`,
   personOne: '你只看過對方的一部片。',
   personTwo: '你只看過對方的兩部片。',

@@ -161,10 +161,10 @@ export function Shell({
 }
 
 /** A poster: the whole 2:3 frame, never a crop. */
-export function Poster({ src, title, className }: { src: string | null | undefined, title: string, className?: string }) {
+export function Poster({ src, title, className, eager = false }: { src: string | null | undefined, title: string, className?: string, eager?: boolean }) {
   if (!src) return null
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img className={className} src={src} alt={title} loading="lazy" />
+    <img className={className} src={src} alt={title} loading={eager ? 'eager' : 'lazy'} />
   )
 }

@@ -36,11 +36,11 @@ function dragScroll(event: ReactPointerEvent<HTMLElement>) {
 }
 
 /** One film in a row of films. Without a poster its title keeps the place. */
-function Frame({ film, className }: { film: StoryFilm, className?: string }) {
+function Frame({ film, className, eager = false }: { film: StoryFilm, className?: string, eager?: boolean }) {
   const src = filmImageSrc(film)
   return src ? (
     // eslint-disable-next-line @next/next/no-img-element
-    <img className={className} src={src} alt="" draggable={false} />
+    <img className={className} src={src} alt="" draggable={false} loading={eager ? 'eager' : 'lazy'} />
   ) : <i className={`blank${className ? ` ${className}` : ''}`}>{film.displayTitle}</i>
 }
 
@@ -155,6 +155,7 @@ export function ClubCard({ story, locale, elapsed, motion, onHold }: CardProps &
 /* ---------- first and last: the strip runs once, then it is yours to scroll ---------- */
 
 export const ENDS_STRIP_MS = 6000
+const REEL_WINDOW = 16
 
 export function EndsCard({ story, locale, elapsed, motion, onHold }: CardProps & Hold) {
   const t = wrapTitles(locale)
@@ -168,6 +169,8 @@ export function EndsCard({ story, locale, elapsed, motion, onHold }: CardProps &
   const p = clamp01((elapsed - 700) / 5000)
   const eased = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2
   const at = free ? scrolled : Math.round(eased * (total - 1))
+  const windowStart = Math.max(0, Math.min(total - REEL_WINDOW, at - Math.floor(REEL_WINDOW / 2)))
+  const windowEnd = Math.min(total, windowStart + REEL_WINDOW)
 
   useEffect(() => {
     const el = strip.current
@@ -182,13 +185,21 @@ export function EndsCard({ story, locale, elapsed, motion, onHold }: CardProps &
     // Runs once, when the strip arrives.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [free])
+  useEffect(() => {
+    for (const item of [first, last]) {
+      const src = item ? posterOf(item) : null
+      if (!src) continue
+      const image = new Image()
+      image.src = src
+    }
+  }, [first, last])
 
   if (!first || !last || total === 0) return null
   const film = films[Math.max(0, Math.min(total - 1, at))]
   const arrived = elapsed >= 5200
   const end = (item: StoryFilm, label: string) => (
     <>
-      <Poster src={posterOf(item)} title={item.displayTitle} />
+      <Poster src={posterOf(item)} title={item.displayTitle} eager />
       <b>{label} · {wrapDate(locale, item.date)}</b>
       <span>{item.displayTitle}</span>
     </>
@@ -216,9 +227,12 @@ export function EndsCard({ story, locale, elapsed, motion, onHold }: CardProps &
           }}
         >
           <div>
-            {films.map((item, index) => (
-              <Frame key={`${item.slug}-${index}`} film={item} className={index === at ? 'mid' : undefined} />
-            ))}
+            {windowStart > 0 ? <i className="blank" aria-hidden="true" style={{ width: `calc(${windowStart} * 19.8 * var(--u) - 1.3 * var(--u))`, background: 'transparent' }} /> : null}
+            {films.slice(windowStart, windowEnd).map((item, offset) => {
+              const index = windowStart + offset
+              return <Frame key={`${item.slug}-${index}`} film={item} className={index === at ? 'mid' : undefined} eager={index === 0 || index === total - 1} />
+            })}
+            {windowEnd < total ? <i className="blank" aria-hidden="true" style={{ width: `calc(${total - windowEnd} * 19.8 * var(--u) - 1.3 * var(--u))`, background: 'transparent' }} /> : null}
           </div>
         </div>
         <div className="wr-now">
@@ -240,6 +254,7 @@ export function StreakCard({ story, locale, elapsed, motion }: CardProps) {
   const streak = story.streak
   if (!streak) return null
   const films = story.films.filter((film) => film.date >= streak.start && film.date <= streak.end)
+  const watches = films.length
   const start = Date.parse(`${streak.start}T12:00:00Z`)
   const slots = Math.min(STREAK_SLOTS, streak.days)
   // A longer run shows eight of its nights, spread evenly from the first to the last.
@@ -279,7 +294,7 @@ export function StreakCard({ story, locale, elapsed, motion }: CardProps) {
             </div>
           ))}
         </div>
-        <p className="wr-line wr-foot" data-in={done ? 'true' : 'false'}>{t.streakLine(wrapInt(locale, films.length))}</p>
+        <p className="wr-line wr-foot" data-in={done ? 'true' : 'false'}>{t.streakLine(wrapInt(locale, watches))}</p>
       </div>
     </Shell>
   )
@@ -319,7 +334,7 @@ export function WeekCard({ story, locale, motion, onHold }: CardProps & Hold) {
                 className="wr-ball wr-pop"
                 data-color={top ? 'orange' : WEEK_COLORS[slot]}
                 aria-pressed={item.day === day}
-                aria-label={`${wrapWeekday(locale, item.day)}, ${t.films(wrapInt(locale, item.films.length), item.films.length)}`}
+                aria-label={`${wrapWeekday(locale, item.day)}, ${t.watches(wrapInt(locale, item.films.length), item.films.length)}`}
                 style={{ left: `${x}%`, top: `${y}%`, ['--size' as string]: size.toFixed(1), ...delay(top ? 1.05 : 0.3 + slot * 0.09) }}
                 onClick={() => {
                   setPicked(item.day)

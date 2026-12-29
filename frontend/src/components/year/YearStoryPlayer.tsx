@@ -1,7 +1,7 @@
 'use client'
 
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { StoryCard } from '@/components/story-lab/StoryCard'
 import { useStoryPlayer } from '@/components/wrap-moments/useStoryPlayer'
@@ -122,12 +122,13 @@ export function YearStoryPlayer({
   }, [index, setPaused])
   const [exporting, setExporting] = useState(false)
   const [exportNote, setExportNote] = useState('')
+  const [readyLook, setReadyLook] = useState('')
   const exportRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<ShareDesignHandle>(null)
   const designData = useMemo(() => designDataFromStory(story), [story])
   const canvasTheme = useMemo(() => {
     const theme = SHARE_COLORS[color]
-    return { id: color, bg: theme.ground, fg: theme.ink, hi: theme.hi }
+    return { id: color, bg: theme.ground, fg: theme.ink, hi: theme.hi, tag: theme.tag, tagInk: theme.tagInk }
   }, [color])
   const canvasLocale = locale === 'tr' ? 'tr' : 'en'
 
@@ -138,6 +139,9 @@ export function YearStoryPlayer({
   const lookRef = useRef(look)
   lookRef.current = look
   useEffect(() => setExportNote(''), [look])
+  const canvasLook = `${design}|${color}|${canvasLocale}`
+  const onCanvasReady = useCallback((ready: boolean) => { if (ready) setReadyLook(canvasLook) }, [canvasLook])
+  const shareReady = !isCanvasShareDesign(design) || readyLook === canvasLook
   const asking = (beat === '18-tahmin' && pick === null) || beat === '31-tac'
   const length = timing(index)
   const elapsed = onShare || length == null ? 1_000_000 : progress * length
@@ -158,7 +162,7 @@ export function YearStoryPlayer({
 
   async function exportCard(kind: 'image' | 'download') {
     const node = exportRef.current?.querySelector('[data-share-card="true"]')
-    if (exporting) return
+    if (exporting || !shareReady) return
     setExporting(true)
     setExportNote('')
     const tapped = lookRef.current
@@ -249,6 +253,9 @@ export function YearStoryPlayer({
                     theme={canvasTheme}
                     locale={canvasLocale}
                     label={`@${story.username} ${story.year} ${titles.share.designs[design]}`}
+                    onReady={onCanvasReady}
+                    look="wrap"
+                    key={canvasLook}
                   />
                 ) : (
                   <YearShareCard story={story} design={design} color={color} crown={crown} />
@@ -321,12 +328,12 @@ export function YearStoryPlayer({
             ) : null}
             <button type="button" className="year-share-swap" onClick={playAgain}>{titles.share.again}</button>
           </div>
-          <button type="button" className="year-share-go" onClick={() => { void exportCard('image') }} disabled={exporting}>
-            {exporting ? copy.ui.shareImageBusy : copy.ui.shareImage}
+          <button type="button" className="year-share-go" onClick={() => { void exportCard('image') }} disabled={exporting || !shareReady}>
+            {exporting || !shareReady ? copy.ui.shareImageBusy : copy.ui.shareImage}
           </button>
           <div className="year-share-secondary">
-            <button type="button" className="year-share-go ghost" onClick={() => { void exportCard('download') }} disabled={exporting}>
-              {copy.ui.downloadPng}
+            <button type="button" className="year-share-go ghost" onClick={() => { void exportCard('download') }} disabled={exporting || !shareReady}>
+              {exporting || !shareReady ? copy.ui.shareImageBusy : copy.ui.downloadPng}
             </button>
             <button type="button" className="year-share-go ghost" onClick={onShareLink}>
               {copy.ui.shareLink}

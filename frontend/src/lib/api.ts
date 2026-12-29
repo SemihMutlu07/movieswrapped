@@ -416,6 +416,22 @@ async function readYearPayload(response: Response): Promise<YearWrappedPayload |
 }
 
 const YEAR_RETRY_MS = [1000, 3000];
+/** Long enough for a Render cold start. After this the page tries static JSON, then Try again. */
+export const YEAR_LOAD_MS = 65_000;
+
+function yearFetchSignal(parent: AbortSignal | undefined, ms: number): { signal: AbortSignal, cancel: () => void } {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), Math.max(0, ms));
+  const onAbort = () => controller.abort();
+  parent?.addEventListener('abort', onAbort);
+  return {
+    signal: controller.signal,
+    cancel: () => {
+      clearTimeout(timer);
+      parent?.removeEventListener('abort', onAbort);
+    },
+  };
+}
 
 export async function fetchYearWrapped(username: string, signal?: AbortSignal, year = 2026): Promise<YearWrappedPayload> {
   // Backend reads Supabase, then the static JSON on the server. The file under
@@ -423,27 +439,35 @@ export async function fetchYearWrapped(username: string, signal?: AbortSignal, y
   // This read does not call TMDB.
   const handle = username.trim().replace(/^@/, '').toLowerCase();
   const apiUrl = `${API_BASE}${yearWrappedEndpoint(handle, year)}`;
+  const deadline = Date.now() + YEAR_LOAD_MS;
+  const left = () => deadline - Date.now();
   let apiPayload: YearWrappedPayload | null = null;
   // A busy or waking server is not an answer: try again before giving up.
-  for (let attempt = 0; ; attempt += 1) {
+  for (let attempt = 0; left() > 0; attempt += 1) {
+    const timed = yearFetchSignal(signal, left());
     try {
-      const response = await fetch(apiUrl, { signal, headers: { Accept: 'application/json' } });
+      const response = await fetch(apiUrl, { signal: timed.signal, headers: { Accept: 'application/json' } });
       apiPayload = await readYearPayload(response);
       if (response.status !== 429 && response.status < 500) break;
     } catch (error) {
       if (signal?.aborted) throw error;
+    } finally {
+      timed.cancel();
     }
-    if (attempt >= YEAR_RETRY_MS.length) break;
+    if (attempt >= YEAR_RETRY_MS.length || left() <= YEAR_RETRY_MS[attempt]) break;
     await new Promise((resolve) => setTimeout(resolve, YEAR_RETRY_MS[attempt]));
     if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
   }
   if (apiPayload && yearWrapState(apiPayload) === 'ready') return apiPayload;
+  const storedWait = yearFetchSignal(signal, Math.max(1_000, left()));
   try {
-    const stored = await fetch(`/year-wrapped/${year}/${handle}.json`, { signal, headers: { Accept: 'application/json' } });
+    const stored = await fetch(`/year-wrapped/${year}/${handle}.json`, { signal: storedWait.signal, headers: { Accept: 'application/json' } });
     const prepared = await readYearPayload(stored);
     if (prepared && yearWrapState(prepared) === 'ready') return prepared;
   } catch (error) {
     if (signal?.aborted) throw error;
+  } finally {
+    storedWait.cancel();
   }
   if (apiPayload && yearWrapState(apiPayload) === 'being_prepared') return apiPayload;
   // Only the server can say "not ready yet". Without its answer, say it didn't load.

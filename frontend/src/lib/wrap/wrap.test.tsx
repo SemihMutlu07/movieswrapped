@@ -12,7 +12,7 @@ import { wrapCopy, wrapDate, wrapInt, wrapOneDecimal } from './copy'
 import { parseFilmTwin } from '@/lib/story-year/filmTwin'
 import { WRAP_LOCALES, resolveWrapLocale, wrapLocaleFromQuery } from './locale'
 import { SCENES } from './orbs'
-import { WRAP_CARD_IDS, clubOf, clubRoad, crownFilms, weekOf, wrapPlan } from './plan'
+import { WRAP_CARD_IDS, clubOf, clubRoad, crownFilms, fiveStarUniqueCount, uniqueSlugCount, weekOf, wrapPlan } from './plan'
 import { SHARE_COLORS, SHARE_DESIGNS, isCanvasShareDesign, shareDesigns } from './share'
 import { wrapTitles } from './titles'
 import { verdictPair } from './verdict'
@@ -407,5 +407,40 @@ describe('film twin card', () => {
     expect(parseFilmTwin(payload)).toBeNull()
     const plan = wrapPlan(yearStoryFromPayload(payload)).map((card) => card.id)
     expect(plan).not.toContain('17-ikiz')
+  })
+})
+
+describe('wrap card numbers', () => {
+  it('counts unique five-star films, not five-star logs', () => {
+    const story = yearStoryFromPayload(fixture('heavy').payload)
+    expect(fiveStarUniqueCount(story)).toBeLessThanOrEqual(story.stats.fiveStarCount)
+    const { container } = render(<WrapCardView story={story} card="04-tam-puan" copy={wrapCopy('en')} locale="en" motion={false} />)
+    expect(container.textContent).toMatch(new RegExp(`${fiveStarUniqueCount(story)} films?`))
+  })
+
+  it('says log N of N on the first and last strip', () => {
+    expect(wrapTitles('en').endsAt('1 Jan', '166', '166')).toBe('1 Jan · log 166 of 166')
+    expect(wrapTitles('tr').endsAt('1 Oca', '166', '166')).toMatch(/kayıt/)
+  })
+
+  it('says watches on the streak and weekday lines', () => {
+    expect(wrapTitles('en').streakLine('9')).toMatch(/watches/)
+    expect(wrapTitles('en').weekDay('Saturday', 34)).toMatch(/watches/)
+  })
+
+  it('says at least when a runtime is missing', () => {
+    const story = yearStoryFromPayload(fixture('no-credits').payload)
+    expect(story.films.some((film) => film.runtime == null)).toBe(true)
+    const { container } = render(<WrapCardView story={story} card="23-saat" copy={wrapCopy('en')} locale="en" motion={false} />)
+    expect(container.textContent).toMatch(/at least/i)
+  })
+
+  it('hides a best rating when fewer than two of those films are rated', () => {
+    const story = yearStoryFromPayload(fixture('with-credits').payload)
+    if (!story.actor) throw new Error('with-credits needs an actor')
+    const rated = story.actor.films.filter((film) => (film.rating ?? 0) > 0)
+    render(<WrapCardView story={story} card="08-oyuncu" copy={wrapCopy('en')} locale="en" motion={false} />)
+    if (rated.length < 2) expect(screen.queryByText(/best rating/i)).toBeNull()
+    expect(uniqueSlugCount(story.actor.films)).toBeGreaterThan(0)
   })
 })

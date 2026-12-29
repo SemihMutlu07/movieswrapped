@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { STORY_FIXTURES } from '@/lib/story-year/fixtures'
 import { yearStoryFromPayload } from '@/lib/story-year/fromYearPayload'
 
-import { compareTones, heatCells, lineupTiers, mosaicGrid, toneOf, upperTitle, type DesignFilm } from './draw'
+import { calendarPosters, compareTones, heatCells, lineupTiers, mosaicGrid, toneOf, upperTitle, wrapMosaicFilms, wrapMosaicLayout, type DesignFilm } from './draw'
 import { availableDesigns, designDataFromStory, designPosterSrc } from './index'
 
 const film = (title: string, rating: number | null): DesignFilm => ({ key: title, title, date: '2026-01-01', rating, src: null })
@@ -61,5 +61,24 @@ describe('which designs show up', () => {
   it('asks for small posters through our own proxy', () => {
     const src = designPosterSrc({ posterPath: '/abc.jpg', posterUrl: null })
     expect(decodeURIComponent(src ?? '')).toBe('/api/poster-proxy?src=https://image.tmdb.org/t/p/w185/abc.jpg')
+  })
+})
+
+describe('wrap mosaic and calendar sources', () => {
+  const data = (id: string) => designDataFromStory(yearStoryFromPayload(STORY_FIXTURES.find((fixture) => fixture.id === id)!.payload))
+
+  it('keeps wrap mosaic to whole rows and at most 120 posters', () => {
+    const heavy = data('heavy')
+    const layout = wrapMosaicLayout(Math.min(120, heavy.films.filter((film) => film.src).length))
+    expect(layout.tiles).toBe(layout.cols * layout.rows)
+    expect(wrapMosaicFilms(heavy).length).toBeLessThanOrEqual(120)
+    expect(wrapMosaicFilms(heavy).length).toBe(wrapMosaicLayout(Math.min(120, heavy.films.filter((film) => film.src).length)).tiles)
+  })
+
+  it('loads only the calendar posters the card paints', () => {
+    const year = data('compare')
+    const painted = calendarPosters(year)
+    expect(painted.length).toBeGreaterThan(0)
+    expect(painted.length).toBeLessThan(year.logs.length)
   })
 })

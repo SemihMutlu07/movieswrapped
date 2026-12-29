@@ -53,7 +53,7 @@ describe('YearWrapped', () => {
       </I18nProvider>,
     );
 
-    expect(screen.getByRole('status')).toHaveTextContent(/reading your 2026 diary/i);
+    expect(screen.getByRole('status')).toHaveTextContent(/loading your 2026 wrap/i);
     const story = await screen.findByTestId('year-story');
     expect(story).toHaveAttribute('data-status', 'tiny');
     expect(story).toHaveAttribute('data-player', 'true');

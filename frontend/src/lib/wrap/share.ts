@@ -7,12 +7,12 @@ import { clubOf, crownFilms, fiveStarFilms, personFilms } from './plan'
 
 export const SHARE_DESIGNS = ['crown', 'lists', 'mosaic', 'calendar', 'club'] as const
 export type ShareDesign = (typeof SHARE_DESIGNS)[number]
-export type CanvasShareDesign = 'calendar'
-export type CardShareDesign = Exclude<ShareDesign, CanvasShareDesign>
+export type CanvasShareDesign = 'calendar' | 'mosaic'
+export type CardShareDesign = Exclude<ShareDesign, 'calendar'>
 export type ShareColor = 'night' | 'orange' | 'green' | 'blue' | 'paper'
 
 export function isCanvasShareDesign(design: ShareDesign): design is CanvasShareDesign {
-  return design === 'calendar'
+  return design === 'calendar' || design === 'mosaic'
 }
 
 /** The three circles, or a light version of the ground's own colour. */

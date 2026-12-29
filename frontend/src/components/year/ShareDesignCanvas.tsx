@@ -3,7 +3,7 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react'
 
 import type { Locale } from '@/i18n/locales'
-import { drawCalendar, drawLineup, drawMosaic, drawSummary, fonts, H, lineupPosters, mosaicFilms, summaryPosters, W, type DesignData, type DesignTheme, type DrawContext } from '@/lib/share-designs/draw'
+import { calendarPosters, drawCalendar, drawLineup, drawMosaic, drawSummary, drawWrapMosaic, fonts, H, lineupPosters, mosaicFilms, summaryPosters, wrapMosaicFilms, W, type DesignData, type DesignTheme, type DrawContext } from '@/lib/share-designs/draw'
 import type { CanvasDesign } from '@/lib/share-designs'
 
 export type ShareDesignHandle = { toBlob: () => Promise<Blob> }
@@ -24,14 +24,14 @@ function loadPoster(src: string): Promise<HTMLImageElement | null> {
   return loading
 }
 
-function sourcesFor(design: CanvasDesign, data: DesignData): string[] {
-  const films = design === 'mosaic' ? mosaicFilms(data) : design === 'lineup' ? lineupPosters(data.films) : design === 'summary' ? summaryPosters(data) : data.logs
+export function sourcesFor(design: CanvasDesign, data: DesignData, look: 'live' | 'wrap' = 'live'): string[] {
+  const films = design === 'mosaic' ? (look === 'wrap' ? wrapMosaicFilms(data) : mosaicFilms(data)) : design === 'lineup' ? lineupPosters(data.films) : design === 'summary' ? summaryPosters(data) : design === 'calendar' ? calendarPosters(data) : data.logs
   return [...new Set(films.flatMap((film) => (film.src ? [film.src] : [])))]
 }
 
 /** One picture for both the preview and the file, so what you see is what you share. */
-export const ShareDesignCanvas = forwardRef<ShareDesignHandle, { design: CanvasDesign, data: DesignData, theme: DesignTheme, locale: Locale, label: string }>(
-  function ShareDesignCanvas({ design, data, theme, locale, label }, ref) {
+export const ShareDesignCanvas = forwardRef<ShareDesignHandle, { design: CanvasDesign, data: DesignData, theme: DesignTheme, locale: Locale, label: string, onReady?: (ready: boolean) => void, look?: 'live' | 'wrap' }>(
+  function ShareDesignCanvas({ design, data, theme, locale, label, onReady, look = 'live' }, ref) {
     const canvasRef = useRef<HTMLCanvasElement>(null)
     const doneRef = useRef<Promise<void>>(Promise.resolve())
     const [progress, setProgress] = useState(0)
@@ -45,12 +45,13 @@ export const ShareDesignCanvas = forwardRef<ShareDesignHandle, { design: CanvasD
       const images = new Map<string, HTMLImageElement>()
       const draw: DrawContext = { ctx, data, theme, locale, family, images }
       const paint = (ready: boolean) => {
-        if (design === 'mosaic') drawMosaic(draw, ready)
+        if (design === 'mosaic' && look === 'wrap') drawWrapMosaic(draw)
+        else if (design === 'mosaic') drawMosaic(draw, ready)
         else if (design === 'lineup') drawLineup(draw)
         else if (design === 'summary') drawSummary(draw)
         else drawCalendar(draw)
       }
-      const sources = sourcesFor(design, data)
+      const sources = sourcesFor(design, data, look)
       const queue = [...sources]
       let loaded = 0
       const worker = async () => {
@@ -63,15 +64,19 @@ export const ShareDesignCanvas = forwardRef<ShareDesignHandle, { design: CanvasD
         }
       }
       setProgress(sources.length > 0 ? 0 : 1)
+      onReady?.(sources.length === 0)
       doneRef.current = (async () => {
         await Promise.all([fonts.display(80, family), fonts.strong(40, family), fonts.light(30, family), fonts.label(26, family)].map((font) => document.fonts?.load(font, 'Ağ★').catch(() => [])))
         if (!live) return
         paint(false)
         await Promise.all(Array.from({ length: 10 }, worker))
-        if (live) paint(true)
+        if (live) {
+          paint(true)
+          onReady?.(true)
+        }
       })()
       return () => { live = false }
-    }, [design, data, theme, locale])
+    }, [design, data, theme, locale, onReady, look])
 
     useImperativeHandle(ref, () => ({
       async toBlob() {

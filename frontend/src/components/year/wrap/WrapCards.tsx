@@ -19,7 +19,9 @@ import {
   filmBySlug,
   filmsBySlugs,
   fiveStarFilms,
+  fiveStarUniqueCount,
   personFilms,
+  uniqueSlugCount,
   type WrapCardId,
 } from '@/lib/wrap/plan'
 import { nameLang } from '@/lib/wrap-moments/moments'
@@ -29,7 +31,6 @@ import { ClubCard, CrownCard, EndsCard, PersonaCard, StreakCard, WeekCard } from
 import { VerdictCard } from './VerdictCard'
 import { Fit, Line, Poster, Shell, Title, UserTag, delay } from './WrapShell'
 import { YearShareCard } from './YearShareCard'
-import { useGrain } from './Orbs'
 
 const STILL_ELAPSED = 1_000_000
 
@@ -94,7 +95,15 @@ function CoverCard({ story, copy, motion }: CardProps) {
   const posters = films.map(posterOf).filter((src): src is string => Boolean(src))
   const wall = posters.length >= 6
   const columns = 6
-  const rows = 10
+  const rows = 4
+  useEffect(() => {
+    for (const film of uniqueFilms(story).slice(0, 16)) {
+      const src = posterOf(film)
+      if (!src) continue
+      const image = new Image()
+      image.src = src
+    }
+  }, [story])
   return (
     <Shell id="01-intro" motion={motion}>
       {wall ? (
@@ -104,7 +113,7 @@ function CoverCard({ story, copy, motion }: CardProps) {
               <div key={column} className="wr-col" style={{ ['--dur' as string]: `${22 + (column % 3) * 4}s` }}>
                 {Array.from({ length: rows }, (_, row) => (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img key={row} src={posters[(column * rows + row) % posters.length]} alt="" />
+                  <img key={row} src={posters[(column * rows + row) % posters.length]} alt="" loading={row < 2 ? 'eager' : 'lazy'} />
                 ))}
               </div>
             ))}
@@ -162,6 +171,22 @@ function PercentileCard({ story, copy, locale, elapsed, motion }: CardProps) {
 
 export const PARADE_MS = 7250
 
+function ParadePoster({ film, index }: { film: StoryFilm, index: number }) {
+  const src = filmImageSrc(film) ?? ''
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={src}
+      alt=""
+      style={{
+        ['--x' as string]: `${((rnd(index, 1) - 0.5) * 38).toFixed(1)}cqw`,
+        ['--y' as string]: `${((rnd(index, 2) - 0.5) * 30).toFixed(1)}cqw`,
+        ['--r' as string]: `${((rnd(index, 3) - 0.5) * 17).toFixed(1)}deg`,
+      }}
+    />
+  )
+}
+
 function ParadeCard({ story, locale, elapsed, motion }: CardProps) {
   const films = uniqueFilms(story)
   const total = films.length
@@ -176,6 +201,14 @@ function ParadeCard({ story, locale, elapsed, motion }: CardProps) {
     .filter((item) => item.index < shown && filmHasPoster(item.film) && item.index >= shown - 16)
   const done = shown >= total
   const days = distinctDays(story)
+  useEffect(() => {
+    for (const film of uniqueFilms(story).slice(Math.max(0, shown - 1), shown + 8)) {
+      const src = filmImageSrc(film)
+      if (!src) continue
+      const image = new Image()
+      image.src = src
+    }
+  }, [story, shown])
   return (
     <Shell id="02-toplam" motion={motion}>
       <div className="wr-p" style={{ paddingBottom: 0 }}>
@@ -183,17 +216,7 @@ function ParadeCard({ story, locale, elapsed, motion }: CardProps) {
       </div>
       <div className="wr-pile" aria-hidden="true">
         {pile.map(({ film, index }) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            key={index}
-            src={filmImageSrc(film) ?? ''}
-            alt=""
-            style={{
-              ['--x' as string]: `${((rnd(index, 1) - 0.5) * 38).toFixed(1)}cqw`,
-              ['--y' as string]: `${((rnd(index, 2) - 0.5) * 30).toFixed(1)}cqw`,
-              ['--r' as string]: `${((rnd(index, 3) - 0.5) * 17).toFixed(1)}deg`,
-            }}
-          />
+          <ParadePoster key={film.slug} film={film} index={index} />
         ))}
       </div>
       <Line parts={wrapTitles(locale).countLine(wrapInt(locale, days))} className="wr-line wr-parade-line" style={{ opacity: done ? 1 : 0 }} />
@@ -240,10 +263,11 @@ function HoursCard({ story, copy, locale, elapsed, motion }: CardProps) {
   const hours = story.stats.hours
   const days = hours / 24
   const short = days < 1
-  const count = Math.max(1, Math.round(hours))
+  const missingRuntime = story.films.some((film) => film.runtime == null)
+  const raw = Math.max(1, Math.round(hours))
+  const step = raw > 200 ? Math.ceil(raw / 200) : 1
+  const count = Math.ceil(raw / step)
   const [boxRef, box] = useBox<HTMLDivElement>()
-  const grainStyle = useGrain()
-  const grain = String((grainStyle as Record<string, string>)['--grain'] || '').replace(/^url\(["']?|["']?\)$/g, '')
   const cols = box.w > 0 && box.h > 0 ? dotColumns(count, box.w, box.h) : count <= 8 ? count : Math.ceil(Math.sqrt(count))
   const rows = Math.ceil(count / cols)
   const size = box.w > 0 && box.h > 0 ? Math.max(3, Math.min(box.w / cols, box.h / rows) * 0.88) : 0
@@ -251,10 +275,11 @@ function HoursCard({ story, copy, locale, elapsed, motion }: CardProps) {
   const t = Math.min(1, Math.max(0, (elapsed - 500) / 2100))
   const shown = motion === false ? count : Math.min(count, Math.ceil(t * count))
   const shownHours = countUp(hours, elapsed)
+  const title = missingRuntime ? wrapTitles(locale).hoursAtLeast(wrapInt(locale, shownHours)) : wrapTitles(locale).hours(wrapInt(locale, shownHours))
   return (
     <Shell id="23-saat" motion={motion}>
       <div className="wr-p">
-        <Title text={wrapTitles(locale).hours(wrapInt(locale, shownHours))} />
+        <Title text={title} />
         <div className="wr-hours" ref={boxRef}>
           {box.w > 0 && box.h > 0 ? (
             <svg className="wr-hours-svg" width={box.w} height={box.h} viewBox={`0 0 ${box.w} ${box.h}`} aria-hidden="true">
@@ -267,11 +292,6 @@ function HoursCard({ story, copy, locale, elapsed, motion }: CardProps) {
                   <stop offset="0" stopColor="#ffd08a" /><stop offset="0.18" stopColor="#ff9a2e" />
                   <stop offset="0.42" stopColor="#ff8000" /><stop offset="0.72" stopColor="#c94a00" /><stop offset="1" stopColor="#3a1606" />
                 </radialGradient>
-                {grain ? (
-                  <pattern id="wr-dot-grain" width="240" height="240" patternUnits="userSpaceOnUse">
-                    <image href={grain} width="240" height="240" />
-                  </pattern>
-                ) : null}
               </defs>
               {Array.from({ length: count }, (_, index) => {
                 const row = Math.floor(index / cols)
@@ -280,10 +300,7 @@ function HoursCard({ story, copy, locale, elapsed, motion }: CardProps) {
                 const cy = ((row + 0.5) * box.h) / rows
                 const hot = (index + 1) % 24 === 0
                 return (
-                  <g key={index} opacity={index < shown ? 1 : 0}>
-                    <circle cx={cx} cy={cy} r={radius} fill={hot ? 'url(#wr-dot-orange)' : 'url(#wr-dot-green)'} stroke="rgba(255,255,255,0.24)" strokeWidth={Math.max(0.4, radius * 0.04)} />
-                    {grain ? <circle cx={cx} cy={cy} r={radius} fill="url(#wr-dot-grain)" opacity={0.42} style={{ mixBlendMode: 'overlay' }} /> : null}
-                  </g>
+                  <circle key={index} cx={cx} cy={cy} r={radius} fill={hot ? 'url(#wr-dot-orange)' : 'url(#wr-dot-green)'} stroke="rgba(255,255,255,0.24)" strokeWidth={Math.max(0.4, radius * 0.04)} opacity={index < shown ? 1 : 0} />
                 )
               })}
             </svg>
@@ -322,7 +339,7 @@ function OnlyCard({ story, copy, locale, motion }: CardProps) {
 
 function FiveCard({ story, copy, locale, elapsed, motion }: CardProps) {
   const films = fiveStarFilms(story, 12)
-  const count = story.stats.fiveStarCount
+  const count = fiveStarUniqueCount(story)
   const tiny = count <= 2
   const quad = films.length === 4
   const every = Math.round(story.stats.uniqueFilms / Math.max(1, count))
@@ -361,18 +378,21 @@ function PersonCard({ id, role, story, copy, locale, motion }: CardProps & { id:
   if (!person) return null
   const scorsese = role === 'director' && /scorsese/i.test(person.name)
   const photo = scorsese ? '/images/scorsese-absolute-cinema.jpg' : fetchedPhoto
-  const count = person.films.length
+  const count = uniqueSlugCount(person.films)
   const tiny = count <= 2
   const sparse = count <= 5
   const cols = tiny || sparse ? Math.max(1, films.length) : 4
+  const rated = films.filter((film) => (film.rating ?? 0) > 0)
   const best = bestRating(films)
   const line = count === 1
     ? copy.personOne
     : count === 2
       ? copy.personTwo
-      : best <= 0
+      : rated.length === 0
         ? copy.personNone(wrapInt(locale, count))
-        : copy.personBest(wrapInt(locale, count), wrapNumber(locale, best))
+        : rated.length < 2
+          ? copy.personCount(wrapInt(locale, count))
+          : copy.personBest(wrapInt(locale, count), wrapNumber(locale, best))
   const portraitWidth = 30.5
   const initials = person.name.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join('')
   return (

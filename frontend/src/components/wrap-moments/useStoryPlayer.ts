@@ -52,11 +52,16 @@ export function useStoryPlayer({ count, start = 0, timing }: { count: number, st
   useEffect(() => {
     if (stopped || hidden || length == null) return
     let frame = 0
+    let painted = -1
     const started = performance.now() - elapsedRef.current
     const tick = (now: number) => {
       elapsedRef.current = now - started
       const t = Math.min(1, elapsedRef.current / length)
-      setProgress(t)
+      // Keep the bar moving without rebuilding the whole player every frame.
+      if (t >= 1 || now - painted >= 50) {
+        painted = now
+        setProgress(t)
+      }
       if (t >= 1) {
         setIndex((current) => Math.min(count - 1, current + 1))
         setProgress(0)

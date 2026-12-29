@@ -9,7 +9,7 @@ import type { WrappedStory } from '@/lib/story-year/fromYearPayload'
 import { posterExportSrc } from '@/lib/story-year/posterExport'
 import { uniqueFilms, yearMomentStats } from '@/lib/wrap/cards'
 import { wrapCopy, wrapInt } from '@/lib/wrap/copy'
-import { clubOf, clubRoad, fiveStarFilms, wrapPlan } from '@/lib/wrap/plan'
+import { clubOf, clubRoad, fiveStarFilms, fiveStarUniqueCount, wrapPlan } from '@/lib/wrap/plan'
 import { SHARE_COLORS, crownedFilm, type CardShareDesign, type ShareColor } from '@/lib/wrap/share'
 import { personaFor } from '@/lib/wrap-moments/moments'
 
@@ -85,7 +85,7 @@ export function YearShareCard({
               <div className="pic">{poster(film)}</div>
               <div className="nums">
                 <b className="huge" style={num(count)}>{n(count)}</b><span>{plural(count, 'film')}</span>
-                {story.stats.fiveStarCount > 0 ? <><b className="huge" style={num(story.stats.fiveStarCount)}>{n(story.stats.fiveStarCount)}</b><span>five stars</span></> : null}
+                {fiveStarUniqueCount(story) > 0 ? <><b className="huge" style={num(fiveStarUniqueCount(story))}>{n(fiveStarUniqueCount(story))}</b><span>five stars</span></> : null}
               </div>
             </div>
             {film ? (

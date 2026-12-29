@@ -49,7 +49,7 @@ export default function YearWrapped({
   const [draft, setDraft] = useState(username);
   const [payload, setPayload] = useState<YearWrappedPayload | null>(null);
   const [failure, setFailure] = useState<Failure | null>(null);
-  const [loading, setLoading] = useState(Boolean(initialUsername));
+  const [loading, setLoading] = useState(true);
   const [elapsed, setElapsed] = useState(0);
 
   useEffect(() => {
@@ -57,6 +57,7 @@ export default function YearWrapped({
     setUsername(next);
     setDraft(next);
     setUrlRead(true);
+    if (!next) setLoading(false);
   }, [initialUsername]);
 
   useEffect(() => {

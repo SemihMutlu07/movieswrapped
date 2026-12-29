@@ -139,6 +139,15 @@ export function filmsBySlugs(story: WrappedStory, slugs: string[], limit: number
   return out
 }
 
+export function uniqueSlugCount(films: StoryFilm[]): number {
+  return new Set(films.map((film) => film.slug)).size
+}
+
+/** Unique films that got five stars, whether or not they have a poster. */
+export function fiveStarUniqueCount(story: WrappedStory): number {
+  return uniqueSlugCount(story.films.filter((film) => film.rating === 5))
+}
+
 /** Five-star films with posters, best first: the ones the share card and the five-star card show. */
 export function fiveStarFilms(story: WrappedStory, limit = 12): StoryFilm[] {
   const seen = new Set<string>()
