@@ -4,10 +4,16 @@ import type { LandingLocale } from '@/lib/landings';
  * Real wrap screens from @semihmutsuz, captured from the 2026 wrap preview.
  * Only this diary is shown on the public welcome pages.
  */
-const SHOTS = [
+const EN_SHOTS = [
   { src: '/join-wrap/cover.webp', key: 'cover' },
   { src: '/join-wrap/five-stars.webp', key: 'fiveStars' },
   { src: '/join-wrap/movie-type.webp', key: 'movieType' },
+] as const;
+
+const TR_SHOTS = [
+  { src: '/join-wrap/tr/cover.webp', key: 'cover' },
+  { src: '/join-wrap/tr/five-stars.webp', key: 'fiveStars' },
+  { src: '/join-wrap/tr/movie-type.webp', key: 'movieType' },
 ] as const;
 
 const COPY: Record<LandingLocale, {
@@ -29,7 +35,7 @@ const COPY: Record<LandingLocale, {
     note: '@semihmutsuz’un şimdiye kadarki 2026 günlüğünden. Seninki kendi günlüğünden hazırlanır, paylaşmalık kartı da olur.',
     cover: '@semihmutsuz 2026 özet kapağı, film posterleriyle',
     fiveStars: '27 filme 5 yıldız, @semihmutsuz posterleriyle',
-    movieType: '@semihmutsuz film tipi: All-day pass, dört posterle',
+    movieType: '@semihmutsuz film tipi: Tam gün bilet, dört posterle',
   },
   'zh-TW': {
     title: '你會看到什麼',
@@ -63,11 +69,12 @@ const COPY: Record<LandingLocale, {
 
 export default function WrapPreview({ locale }: { locale: LandingLocale }) {
   const copy = COPY[locale];
+  const shots = locale === 'tr' ? TR_SHOTS : EN_SHOTS;
   return (
     <section aria-labelledby="wrap-preview" className="mx-auto mb-14 w-full max-w-[1080px]">
       <h2 id="wrap-preview" className="mwj-display mwj-h2">{copy.title}</h2>
       <ul className="mwj-shots">
-        {SHOTS.map((shot) => (
+        {shots.map((shot) => (
           <li key={shot.src}>
             <img
               src={shot.src}
