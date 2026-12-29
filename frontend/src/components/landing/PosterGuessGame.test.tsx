@@ -83,23 +83,16 @@ describe('PosterGuessGame accessibility and focus', () => {
   });
 
   it('cancels the suggestion close timer when the game unmounts', () => {
-    const ids: Array<ReturnType<typeof setTimeout>> = [];
-    const realSet = globalThis.setTimeout;
-    const setSpy = vi.spyOn(globalThis, 'setTimeout').mockImplementation(((handler: TimerHandler, timeout?: number, ...args: unknown[]) => {
-      const id = realSet(handler, timeout, ...args);
-      if (timeout === 100) ids.push(id);
-      return id;
-    }) as typeof setTimeout);
-    const clearSpy = vi.spyOn(globalThis, 'clearTimeout');
+    vi.useFakeTimers();
     try {
       const { unmount } = renderGame();
+      const pending = vi.getTimerCount();
       fireEvent.blur(screen.getByRole('combobox'));
-      expect(ids).toHaveLength(1);
+      expect(vi.getTimerCount()).toBe(pending + 1);
       unmount();
-      expect(clearSpy).toHaveBeenCalledWith(ids[0]);
+      expect(vi.getTimerCount()).toBe(pending);
     } finally {
-      setSpy.mockRestore();
-      clearSpy.mockRestore();
+      vi.useRealTimers();
     }
   });
 });
