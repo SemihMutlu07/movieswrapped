@@ -861,6 +861,7 @@ def enrich_films(
             poster = existing.get("poster_url") if isinstance(existing.get("poster_url"), str) else None
             # A stored Letterboxd poster is done. TMDB fallback rows are retried
             # so a film that later gains a Letterboxd poster can be upgraded.
+            failed_before = int(resolver.stats.get("failed") or 0)
             checked = (
                 bool(existing.get("poster_checked"))
                 and not force
@@ -910,6 +911,11 @@ def enrich_films(
             )
             if checked:
                 merged["poster_checked"] = True
+            # A failed film page is not proof that Letterboxd has no poster.
+            if checked and not poster and int(resolver.stats.get("failed") or 0) == failed_before:
+                merged["no_letterboxd_poster_at"] = merged["updated_at"]
+            elif poster or not checked or int(resolver.stats.get("failed") or 0) > failed_before:
+                merged.pop("no_letterboxd_poster_at", None)
             if poster and is_letterboxd_poster_url(poster):
                 merged["poster_url"] = poster
                 merged["poster_source"] = "letterboxd"
@@ -1683,6 +1689,11 @@ def main(argv: Optional[list[str]] = None) -> int:
             user_delay=args.user_delay,
             film_delay=args.film_delay,
         )
+        if not result.get("dry_run"):
+            from app.services.verify_posters import check_after_batch
+
+            if not check_after_batch(result, year=args.year, store=args.store):
+                return 1
     except DiaryYearError as exc:
         print(json.dumps({"ok": False, "code": exc.code, "message": exc.message}, ensure_ascii=False, indent=2))
         return 2
