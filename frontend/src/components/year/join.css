@@ -231,16 +231,19 @@ select.mwj-field option { background: #1a1622; color: #fff; }
 .mwj-steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; background: var(--lime); color: var(--ink); font-size: 19px; font-weight: 900; }
 
 /* ---- what's in the wrap */
-.mwj-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
-.mwj-tiles > li { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; min-height: 158px; padding: 18px; border-radius: 20px; background: #1a1622; }
-.mwj-tiles > li > i { position: absolute; z-index: -1; top: -46px; right: -46px; width: 110px; aspect-ratio: 1; border-radius: 50%; }
-.mwj-tiles strong { font-size: clamp(20px, 6vw, 44px); line-height: 1; letter-spacing: -0.04em; }
-.mwj-tiles span { font-size: 15px; font-weight: 700; line-height: 1.3; }
+.mwj-shots { display: flex; justify-content: center; align-items: flex-end; margin: 28px 0 0; padding: 8px 0 18px; list-style: none; }
+.mwj-shots > li { flex: 0 0 auto; }
+.mwj-shots img { display: block; width: min(42vw, 168px); height: auto; border-radius: 18px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); background: #14181c; }
+.mwj-shots > li:nth-child(1) { transform: rotate(-9deg) translate(10px, 16px); z-index: 1; }
+.mwj-shots > li:nth-child(2) { z-index: 3; }
+.mwj-shots > li:nth-child(2) img { width: min(48vw, 190px); }
+.mwj-shots > li:nth-child(3) { transform: rotate(9deg) translate(-10px, 16px); z-index: 2; }
 
 @media (min-width: 900px) {
-  .mwj-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .mwj-tiles > li { min-height: 190px; }
-  .mwj-tiles strong { font-size: 40px; }
+  .mwj-shots { gap: 18px; padding-bottom: 8px; }
+  .mwj-shots img, .mwj-shots > li:nth-child(2) img { width: 220px; }
+  .mwj-shots > li:nth-child(1) { transform: rotate(-8deg) translateY(18px); }
+  .mwj-shots > li:nth-child(3) { transform: rotate(8deg) translateY(18px); }
   .mwj-stage { padding: 96px 48px 72px; }
   .mwj-grid[data-cols="2"] { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: center; gap: 80px; }
   .mwj-h1 { font-size: clamp(64px, 6.8vw, 92px); }
