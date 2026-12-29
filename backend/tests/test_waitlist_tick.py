@@ -27,7 +27,7 @@ NOW = datetime(2026, 1, 2, 12, 0, tzinfo=timezone.utc)
 def _paths(tmp_path: Path) -> tuple[Path, Path]:
     folder = tmp_path / "_batch"
     folder.mkdir()
-    return folder / "2026-tick.lock", folder / "2026-tick.json"
+    return folder / "2026-batch.lock", folder / "2026-tick.json"
 
 
 def _ok_result(**extra):
@@ -59,6 +59,28 @@ def test_offline_exits_quietly_and_does_not_run(tmp_path, capsys):
     assert called == []
     assert capsys.readouterr().out == ""
     assert not status_file.exists()
+
+
+def test_tick_skips_quietly_when_manual_batch_holds_the_lock(tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("YEAR_WRAPPED_DIR", str(tmp_path))
+    lock_file, status_file = _paths(tmp_path)
+    fd = os.open(lock_file, os.O_CREAT | os.O_RDWR, 0o644)
+    fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    called = []
+    try:
+        code = run_tick(
+            online=lambda: True,
+            runner=lambda _dry: called.append("ran") or _ok_result(),
+            lock_file=lock_file,
+            status_file=status_file,
+        )
+    finally:
+        fcntl.flock(fd, fcntl.LOCK_UN)
+        os.close(fd)
+    assert code == 0
+    assert called == []
+    assert capsys.readouterr().out == ""
+    assert waitlist_tick.lock_path() == lock_file
 
 
 def test_second_tick_exits_when_lock_is_held(tmp_path):

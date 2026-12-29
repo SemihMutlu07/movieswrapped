@@ -1,8 +1,9 @@
 """Opt-in laptop tick for new 2026 waitlist wraps. Does not install itself.
 
 Letterboxd challenges datacenter IPs. Run this from the home laptop only.
-Each tick takes a lock, exits quietly if offline, skips for 6 hours after a
-blocked stop, then runs the same catch-up command as a manual laptop run:
+Each tick takes the same lock as ``batch_year``, exits quietly if offline or
+if a manual batch is already running, skips for 6 hours after a blocked stop,
+then runs the same catch-up command as a manual laptop run:
 
     cd backend
     python -m scripts.waitlist_tick --dry-run
@@ -10,6 +11,10 @@ blocked stop, then runs the same catch-up command as a manual laptop run:
 
 That command is ``batch_year --include-waitlist --year 2026 --store both
 --missing-only``. Saved ``ok``, ``empty``, and ``private`` wraps stay untouched.
+
+A manual ``batch_year`` run takes the same lock. If a tick is already running,
+the manual command exits and asks you to wait or stop the timer first:
+``systemctl --user stop waitlist-tick.timer``.
 
 Sample systemd user units live in ``docs/laptop/``. Copy them by hand after
 editing the paths. Nothing in this repo enables the timer.
@@ -27,7 +32,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable, Iterator, Optional
 
-from app.services.batch_year import run_batch, store_root
+from app.services.batch_year import batch_lock_path, run_batch, store_root
 from app.services.diary_year import DiaryYearError
 
 YEAR = 2026
@@ -44,7 +49,7 @@ def tick_dir() -> Path:
 
 
 def lock_path() -> Path:
-    return tick_dir() / f"{YEAR}-tick.lock"
+    return batch_lock_path(YEAR)
 
 
 def status_path() -> Path:

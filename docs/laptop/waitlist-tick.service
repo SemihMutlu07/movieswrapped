@@ -7,6 +7,9 @@
 #   systemctl --user enable --now waitlist-tick.timer
 #
 # Home laptop only. Do not copy these units to Render or any datacenter host.
+# A tick skips quietly while a manual batch_year run holds the shared lock.
+# Before a manual batch_year run, stop the timer if a tick may be active:
+#   systemctl --user stop waitlist-tick.timer
 
 [Unit]
 Description=Movies Wrapped waitlist catch-up tick (laptop only)
