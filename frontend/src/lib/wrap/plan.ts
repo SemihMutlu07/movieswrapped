@@ -76,13 +76,12 @@ export const WRAP_CARD_IDS: WrapCardId[] = [
 export type WrapCardState = 'shown' | 'fallback'
 export type WrapPlanItem = { id: WrapCardId, state: WrapCardState }
 
-/** The story arc: our cards first, then the rest of the live wrap, the guess before its answer. */
+/** The story arc: our cards first, then the rest of the live wrap, the guess before its answer.
+ * Cards cut in #304 stay out: percentile, only you saw, and likes. */
 const ARC: WrapCardId[] = [
   '01-intro',
-  '22-yuzde',
   '02-toplam',
   '23-saat',
-  '24-tek',
   '04-tam-puan',
   '32-karar',
   '08-oyuncu',
@@ -96,7 +95,6 @@ const ARC: WrapCardId[] = [
   '30-gunler',
   '05-ritim',
   '14-en-uzun',
-  '15-kalpler',
   '19-tur',
   '06-incelemeler',
   '07-cumlen',
@@ -228,11 +226,11 @@ function states(story: WrappedStory): Record<WrapCardId, WrapCardState | 'hidden
   return {
     '00-durum': story.notice ? 'shown' : 'hidden',
     '01-intro': logs > 0 ? 'shown' : 'hidden',
-    '22-yuzde': compare && logs > 0 ? 'shown' : 'hidden',
+    '22-yuzde': 'hidden',
     '02-toplam': logs > 0 ? 'shown' : 'hidden',
     '29-kulup': 'hidden',
     '23-saat': story.stats.minutes > 0 && story.stats.hours > 0 ? 'shown' : 'hidden',
-    '24-tek': compare && compare.only.length > 0 && !short ? 'shown' : 'hidden',
+    '24-tek': 'hidden',
     '04-tam-puan': fiveStars.length > 0 ? 'shown' : 'hidden',
     '32-karar': verdictPair(story) ? 'shown' : 'hidden',
     '08-oyuncu': actor ? 'shown' : 'hidden',
@@ -247,7 +245,7 @@ function states(story: WrappedStory): Record<WrapCardId, WrapCardState | 'hidden
     '30-gunler': weekOf(story) ? 'shown' : 'hidden',
     '05-ritim': story.months.filter((month) => month.count > 0).length >= 3 && story.peakMonth.count > 0 ? 'shown' : 'hidden',
     '14-en-uzun': story.longest && filmHasPoster(story.longest) ? 'shown' : 'hidden',
-    '15-kalpler': story.hearts != null ? 'shown' : 'hidden',
+    '15-kalpler': 'hidden',
     '19-tur': (genres[0]?.count ?? 0) >= 5 ? 'shown' : 'hidden',
     '06-incelemeler': story.reviews.count > 0 ? (story.reviews.topWord ? 'shown' : 'fallback') : 'hidden',
     '07-cumlen': story.quotes.hero ? 'shown' : 'hidden',

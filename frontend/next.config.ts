@@ -5,7 +5,6 @@ const apiBase = process.env.NEXT_PUBLIC_API_BASE ?? 'http://localhost:8000';
 
 const nextConfig: NextConfig = {
   output: 'export',
-  allowedDevOrigins: ['laptop.tailfd153d.ts.net', '100.*'],
   devIndicators: {
     position: 'top-right',
   },

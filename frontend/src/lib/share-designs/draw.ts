@@ -519,7 +519,7 @@ export function drawCalendar(d: DrawContext) {
   const step = (W - PAD * 2 + 3) / weeks
   const box = step - 3
   const heatTop = 296
-  const level = (count: number) => (count === 0 ? tint(theme.fg, 0.09) : count === 1 ? tint(theme.hi, 0.36) : count === 2 ? tint(theme.hi, 0.6) : count === 3 ? tint(theme.hi, 0.8) : theme.hi)
+  const level = (count: number) => (count === 0 ? tint(theme.fg, 0.09) : count === 1 ? tint(theme.hi, 0.45) : count === 2 ? tint(theme.hi, 0.68) : count === 3 ? tint(theme.hi, 0.85) : theme.hi)
   ctx.font = fonts.label(20, family)
   for (let month = 1; month <= 12; month += 1) {
     const first = cells.find((cell) => cell.date === `${data.year}-${String(month).padStart(2, '0')}-01`)
@@ -571,7 +571,13 @@ export function drawCalendar(d: DrawContext) {
     ctx.textAlign = 'left'
     ctx.font = fonts.strong(46, family)
     ctx.fillStyle = peak ? theme.hi : theme.fg
-    ctx.fillText(story.shortMonth(index + 1).toLocaleUpperCase(locale === 'tr' ? 'tr-TR' : 'en-US'), PAD, middle + 16)
+    const month = story.shortMonth(index + 1).toLocaleUpperCase(locale === 'tr' ? 'tr-TR' : 'en-US')
+    // No highlight colour of its own: the busiest month sits on an inverted chip.
+    if (peak && theme.hi === theme.fg) {
+      ctx.fillRect(PAD - 10, middle - 30, ctx.measureText(month).width + 20, 60)
+      ctx.fillStyle = theme.bg
+    }
+    ctx.fillText(month, PAD, middle + 16)
     ctx.font = fonts.label(27, family)
     ctx.fillStyle = theme.fg
     ctx.textAlign = 'right'

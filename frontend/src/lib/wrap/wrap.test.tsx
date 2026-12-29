@@ -13,10 +13,12 @@ import { parseFilmTwin } from '@/lib/story-year/filmTwin'
 import { WRAP_LOCALES, resolveWrapLocale, wrapLocaleFromQuery } from './locale'
 import { SCENES } from './orbs'
 import { WRAP_CARD_IDS, clubOf, clubRoad, crownFilms, weekOf, wrapPlan } from './plan'
-import { SHARE_DESIGNS, isCanvasShareDesign, shareDesigns } from './share'
+import { SHARE_COLORS, SHARE_DESIGNS, isCanvasShareDesign, shareDesigns } from './share'
 import { wrapTitles } from './titles'
 import { verdictPair } from './verdict'
 import { uniqueFilms } from '@/lib/story-year/yearMoments'
+import { personaFor } from '@/lib/wrap-moments/moments'
+import { yearMomentStats } from './cards'
 
 const fixture = (id: string) => STORY_FIXTURES.find((item) => item.id === id)!
 
@@ -84,6 +86,16 @@ describe('wrap copy', () => {
         expect(text.trim(), locale).toBeTruthy()
         for (const line of text.split('\n')) expect((line.match(/\*/g) ?? []).length % 2, `${locale}: ${line}`).toBe(0)
       }
+    }
+  })
+
+  it('has no em dash in any language', () => {
+    const say = (value: unknown): string[] => {
+      if (typeof value === 'function') return say((value as (...args: unknown[]) => unknown)('7', '7', '7'))
+      return value && typeof value === 'object' ? Object.values(value).flatMap(say) : [String(value)]
+    }
+    for (const locale of WRAP_LOCALES) {
+      for (const text of [...say(wrapCopy(locale)), ...say(wrapTitles(locale))]) expect(text, locale).not.toContain('\u2014')
     }
   })
 
@@ -175,18 +187,25 @@ describe('wrap plan', () => {
 
   it('shows the crowd cards when compare is present and the year has volume', () => {
     const plan = wrapPlan(yearStoryFromPayload(fixture('compare').payload)).map((card) => card.id)
-    for (const card of ['22-yuzde', '24-tek', '27-sevdigin', '28-sevmedigin', '25-ortak']) {
+    for (const card of ['27-sevdigin', '28-sevmedigin', '25-ortak']) {
       expect(plan, card).toContain(card)
     }
     expect(plan.indexOf('27-sevdigin')).toBeLessThan(plan.indexOf('28-sevmedigin'))
+  })
+
+  it('keeps the cards cut in #304 off, even when the data for them is there', () => {
+    const story = yearStoryFromPayload(fixture('compare').payload)
+    expect(story.compare?.only.length).toBeGreaterThan(0)
+    const plan = wrapPlan({ ...story, hearts: 12 }).map((card) => card.id)
+    for (const card of ['22-yuzde', '24-tek', '15-kalpler']) expect(plan, card).not.toContain(card)
+    expect(plan.slice(plan.indexOf('01-intro'), plan.indexOf('01-intro') + 2)).toEqual(['01-intro', '02-toplam'])
   })
 
   it('is a short story under ten logs: no crowd cards even with compare', () => {
     const payload = structuredClone(fixture('tiny-three').payload)
     payload.compare = compare
     const plan = wrapPlan(yearStoryFromPayload(payload)).map((card) => card.id)
-    expect(plan).toContain('22-yuzde')
-    for (const card of ['24-tek', '27-sevdigin', '28-sevmedigin', '25-ortak']) {
+    for (const card of ['22-yuzde', '24-tek', '27-sevdigin', '28-sevmedigin', '25-ortak']) {
       expect(plan, card).not.toContain(card)
     }
   })
@@ -209,6 +228,34 @@ describe('colours', () => {
       const share = leads.filter((lead) => lead === color).length / leads.length
       expect(share, color).toBeGreaterThan(0.28)
       expect(share, color).toBeLessThan(0.39)
+    }
+  })
+
+  it('keeps the circles out of the title band and the closing line', () => {
+    // How much of a band of the text column a circle covers.
+    const cover = ([size, x, y]: number[], top: number, bottom: number) => {
+      let hit = 0
+      let all = 0
+      for (let px = 40; px <= 350; px += 10) {
+        for (let py = top; py <= bottom; py += 10) {
+          all += 1
+          if (Math.hypot(px - x - size / 2, py - y - size / 2) < size / 2) hit += 1
+        }
+      }
+      return hit / all
+    }
+    const live = new Set(STORY_FIXTURES.flatMap((item) => wrapPlan(yearStoryFromPayload(item.payload)).map((card) => card.id)))
+    live.delete('12-paylas')
+    live.delete('21-karakter') // its top is a solid panel
+    live.delete('00-durum') // its text sits in the middle
+    expect(live.size).toBeGreaterThan(12)
+    for (const id of live) {
+      for (const orb of SCENES[id].orbs) {
+        // The cover keeps all its text at the bottom.
+        if (id !== '01-intro') expect(cover(orb, 80, 180), `${id} title`).toBeLessThan(0.08)
+        // Person cards end on posters, whose ratings have plates of their own.
+        if (id !== '08-oyuncu' && id !== '26-yonetmen') expect(cover(orb, 720, 780), `${id} closing line`).toBeLessThan(0.08)
+      }
     }
   })
 })
@@ -263,6 +310,56 @@ describe('share card', () => {
     render(<YearShareCard story={story} design="crown" crown={film.slug} />)
     expect(screen.getByText('Film of the year')).toBeInTheDocument()
     expect(screen.getByText(film.displayTitle)).toBeInTheDocument()
+  })
+
+  it('carries the movie type badge on the crown and lists designs', () => {
+    const name = wrapCopy('en').personas[personaFor(yearMomentStats(story))].name
+    for (const design of ['crown', 'lists'] as const) {
+      const { container, unmount } = render(<YearShareCard story={story} design={design} />)
+      const badge = container.querySelector('.badge')
+      expect(badge, design).toHaveTextContent(name)
+      expect(badge?.querySelector('svg.wr-icon')).not.toBeNull()
+      unmount()
+    }
+    const { container } = render(<YearShareCard story={yearStoryFromPayload(fixture('tiny-three').payload)} />)
+    expect(container.querySelector('.badge')).toBeNull()
+  })
+
+  it('fills whole rows on the mosaic and one column per stop on the club', () => {
+    let seen = 0
+    for (const item of STORY_FIXTURES) {
+      const year = yearStoryFromPayload(item.payload)
+      const designs = shareDesigns(year)
+      if (designs.includes('mosaic')) {
+        const { container, unmount } = render(<YearShareCard story={year} design="mosaic" />)
+        const wall = container.querySelector<HTMLElement>('.wall')!
+        const cols = Number(/repeat\((\d+)/.exec(wall.style.gridTemplateColumns)?.[1])
+        const rows = Number(/repeat\((\d+)/.exec(wall.style.gridTemplateRows)?.[1])
+        expect(wall.children.length, item.id).toBe(cols * rows)
+        seen += 1
+        unmount()
+      }
+      if (designs.includes('club')) {
+        const { container, unmount } = render(<YearShareCard story={year} design="club" />)
+        const fan = container.querySelector<HTMLElement>('.fan')!
+        expect(fan.style.gridTemplateColumns).toContain(`repeat(${clubRoad(uniqueFilms(year).length).length},`)
+        unmount()
+      }
+    }
+    expect(seen).toBeGreaterThan(0)
+  })
+
+  it('keeps text on every share colour at 4.5:1 or better', () => {
+    const light = (hex: string) => {
+      const [r, g, b] = [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b
+    }
+    const ratio = (a: string, b: string) => (Math.max(light(a), light(b)) + 0.05) / (Math.min(light(a), light(b)) + 0.05)
+    for (const [id, theme] of Object.entries(SHARE_COLORS)) {
+      expect(ratio(theme.ink, theme.ground), id).toBeGreaterThanOrEqual(4.5)
+      expect(ratio(theme.hi, theme.ground), id).toBeGreaterThanOrEqual(4.5)
+      expect(ratio(theme.tagInk, theme.tag), id).toBeGreaterThanOrEqual(4.5)
+    }
   })
 
   it('offers only the designs a year has films for, and each one renders', () => {

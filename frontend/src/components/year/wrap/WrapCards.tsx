@@ -896,8 +896,9 @@ function StatusCard({ story, copy, motion, ctaLabel, ctaHref }: CardProps & { ct
         <h2 className="wr-title wr-up" style={{ ...delay(0.1), ['--fs' as string]: '9cqw' }}>{text.title}</h2>
         <p className="wr-line wr-up" style={{ fontSize: '5.2cqw', fontWeight: 500, color: 'rgba(255,255,255,0.78)', marginTop: '3cqw' }}>{text.body}</p>
         <p className="wr-k wr-up" style={{ marginTop: '4cqw' }}>@{story.username}</p>
-        <div className="wr-up" style={delay(0.5)}>
+        <div className="wr-status-actions wr-up" style={delay(0.5)}>
           <Link href={ctaHref} className="wr-btn">{ctaLabel}</Link>
+          {status === 'preparing' ? <Link href="/upload" className="wr-btn ghost">{copy.ui.zipCta}</Link> : null}
         </div>
       </div>
     </Shell>

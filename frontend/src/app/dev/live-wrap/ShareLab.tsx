@@ -42,7 +42,7 @@ export function ShareLab({
   const titles = wrapTitles('en')
   const theme = SHARE_COLORS[color]
   const canvasTheme = useMemo(
-    () => ({ id: color, bg: theme.ground, fg: theme.ink, hi: theme.tag }),
+    () => ({ id: color, bg: theme.ground, fg: theme.ink, hi: theme.hi }),
     [color, theme],
   )
   const topPosters = useMemo(

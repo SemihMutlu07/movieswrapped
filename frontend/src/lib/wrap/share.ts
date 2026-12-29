@@ -17,16 +17,17 @@ export function isCanvasShareDesign(design: ShareDesign): design is CanvasShareD
 
 /** The three circles, or a light version of the ground's own colour. */
 type Tone = 'orange' | 'green' | 'blue' | 'orange-light' | 'green-light' | 'blue-light'
-type Theme = { ground: string, ink: string, tag: string, tagInk: string, orbs: [Tone, Tone, Tone] }
+/** `hi` is the highlight for text drawn straight on the ground, so it always reads at 4.5:1. */
+type Theme = { ground: string, ink: string, tag: string, tagInk: string, hi: string, orbs: [Tone, Tone, Tone] }
 
 const INK = '#14181c'
 
 export const SHARE_COLORS: Record<ShareColor, Theme> = {
-  night: { ground: INK, ink: '#ffffff', tag: '#00e054', tagInk: INK, orbs: ['blue', 'orange', 'green'] },
-  orange: { ground: '#ff8000', ink: INK, tag: INK, tagInk: '#ffffff', orbs: ['orange-light', 'blue', 'orange-light'] },
-  green: { ground: '#00e054', ink: INK, tag: INK, tagInk: '#ffffff', orbs: ['green-light', 'orange', 'green-light'] },
-  blue: { ground: '#40bcf4', ink: INK, tag: INK, tagInk: '#ffffff', orbs: ['blue-light', 'green', 'blue-light'] },
-  paper: { ground: '#f3efe6', ink: INK, tag: '#ff8000', tagInk: INK, orbs: ['blue', 'orange', 'green'] },
+  night: { ground: INK, ink: '#ffffff', tag: '#00e054', tagInk: INK, hi: '#00e054', orbs: ['blue', 'orange', 'green'] },
+  orange: { ground: '#ff8000', ink: INK, tag: INK, tagInk: '#ffffff', hi: INK, orbs: ['orange-light', 'blue', 'orange-light'] },
+  green: { ground: '#00e054', ink: INK, tag: INK, tagInk: '#ffffff', hi: INK, orbs: ['green-light', 'orange', 'green-light'] },
+  blue: { ground: '#40bcf4', ink: INK, tag: INK, tagInk: '#ffffff', hi: INK, orbs: ['blue-light', 'green', 'blue-light'] },
+  paper: { ground: '#f3efe6', ink: INK, tag: '#ff8000', tagInk: INK, hi: '#a84300', orbs: ['blue', 'orange', 'green'] },
 }
 
 /** The designs this year has enough films for. The first one always works. */

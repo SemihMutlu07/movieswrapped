@@ -127,7 +127,7 @@ export function YearStoryPlayer({
   const designData = useMemo(() => designDataFromStory(story), [story])
   const canvasTheme = useMemo(() => {
     const theme = SHARE_COLORS[color]
-    return { id: color, bg: theme.ground, fg: theme.ink, hi: theme.tag }
+    return { id: color, bg: theme.ground, fg: theme.ink, hi: theme.hi }
   }, [color])
   const canvasLocale = locale === 'tr' ? 'tr' : 'en'
 

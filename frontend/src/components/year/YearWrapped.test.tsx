@@ -69,7 +69,7 @@ describe('YearWrapped', () => {
     expect(JSON.stringify(analyticsMocks.trackEvent.mock.calls)).not.toMatch(/semihmutsuz|Heat/);
   });
 
-  it('exposes a being-prepared state without an empty-diary upload prompt', async () => {
+  it('invites a username with no wrap to join the list or upload a ZIP', async () => {
     fetchYearWrapped.mockResolvedValue({
       ok: true,
       state: 'being_prepared',
@@ -84,10 +84,14 @@ describe('YearWrapped', () => {
         <YearWrapped initialUsername="quiet" />
       </I18nProvider>,
     );
-    expect(await screen.findByText(/your wrapped is being prepared/i)).toBeInTheDocument();
+    const note = await screen.findByRole('note');
+    expect(note).toHaveTextContent(/no 2026 wrap here yet/i);
+    expect(note).toHaveTextContent(/join the list with it and we email you the wrap within a few days/i);
+    expect(note).not.toHaveTextContent(/being prepared/i);
     expect(screen.getByRole('main')).toHaveAttribute('data-year-state', 'being_prepared');
     expect(screen.queryByText(/no 2026 diary entries/i)).not.toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: /upload a zip instead/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Join the list' })).toHaveAttribute('href', '/join?u=quiet&from=year');
+    expect(screen.getByRole('link', { name: /upload a zip instead/i })).toHaveAttribute('href', '/upload');
   });
 
   it('does not show a zero or missing rating as stars', async () => {
@@ -286,8 +290,8 @@ describe('YearWrapped', () => {
         <YearWrapped initialUsername="nobody" />
       </I18nProvider>,
     );
-    expect(await screen.findByRole('note')).toHaveTextContent(/your wrapped is being prepared/i);
-    expect(screen.queryByRole('link', { name: /upload a zip instead/i })).not.toBeInTheDocument();
+    expect(await screen.findByRole('note')).toHaveTextContent(/no 2026 wrap here yet/i);
+    expect(screen.getByRole('link', { name: /upload a zip instead/i })).toHaveAttribute('href', '/upload');
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 

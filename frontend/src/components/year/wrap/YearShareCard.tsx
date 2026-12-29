@@ -13,6 +13,7 @@ import { clubOf, clubRoad, fiveStarFilms, wrapPlan } from '@/lib/wrap/plan'
 import { SHARE_COLORS, crownedFilm, type CardShareDesign, type ShareColor } from '@/lib/wrap/share'
 import { personaFor } from '@/lib/wrap-moments/moments'
 
+import { MOVIE_TYPES, MovieTypeIcon } from './MovieTypes'
 import { useGrain } from './Orbs'
 import { Mark, UserTag } from './WrapShell'
 
@@ -62,39 +63,50 @@ export function YearShareCard({
   }
   const orb = (at: 0 | 1 | 2, size: number, left: number, top: number) => <i className="orb" data-tone={theme.orbs[at]} style={box(size, left, top)} />
   const tag = (max: number, room = 262) => <UserTag username={story.username} max={max} room={room} unit="var(--s)" />
+  /** The movie type the wrap ended on, as a badge in its own colour. */
+  const badge = (fit: boolean) => hasType ? (
+    <div className="badge" data-color={MOVIE_TYPES[type].color}>
+      <MovieTypeIcon id={type} />
+      <p><span>Movie type</span><b style={{ fontSize: px(fit ? Math.min(23, 200 / (nameWidthEm(persona.name) * 1.2)) : Math.min(15, 92 / (Math.max(...persona.name.split(' ').map(nameWidthEm)) * 1.25))) }}>{persona.name}</b></p>
+    </div>
+  ) : null
   const months = [...story.months].filter((month) => month.count > 0).sort((a, b) => b.count - a.count || a.month - b.month).slice(0, 5)
 
   const designs: Record<CardShareDesign, () => ReactNode> = {
-    crown: () => (
-      <>
-        {orb(0, 230, 190, -70)}{orb(1, 240, -90, 400)}{orb(2, 130, 245, 330)}
-        <div className="in">
-          {tag(34)}
-          <p className="huge" style={{ fontSize: px(88), marginTop: px(14) }}>{story.year}</p>
-          <div className="pair">
-            <div className="pic">{poster(film)}</div>
-            <div className="nums">
-              <b className="huge">{n(count)}</b><span>{plural(count, 'film')}</span>
-              {story.stats.fiveStarCount > 0 ? <><b className="huge">{n(story.stats.fiveStarCount)}</b><span>five stars</span></> : null}
+    crown: () => {
+      const num = (value: number) => ({ fontSize: px(Math.min(52, 96 / nameWidthEm(n(value)))) })
+      return (
+        <>
+          {orb(0, 150, 240, 40)}{orb(1, 230, -125, 160)}{orb(2, 64, 126, 140)}
+          <div className="in">
+            {tag(30)}
+            <p className="huge" style={{ fontSize: px(76), marginTop: px(12) }}>{story.year}</p>
+            <div className="pair" data-tall={hasType ? undefined : 'true'}>
+              <div className="pic">{poster(film)}</div>
+              <div className="nums">
+                <b className="huge" style={num(count)}>{n(count)}</b><span>{plural(count, 'film')}</span>
+                {story.stats.fiveStarCount > 0 ? <><b className="huge" style={num(story.stats.fiveStarCount)}>{n(story.stats.fiveStarCount)}</b><span>five stars</span></> : null}
+              </div>
             </div>
+            {film ? (
+              <div className="cap">
+                <p className="small">{picked ? 'Film of the year' : film.rating ? 'Best rated film' : 'Watched this year'}</p>
+                <p className="film">{film.displayTitle}</p>
+              </div>
+            ) : null}
+            {badge(true)}
           </div>
-          {film ? (
-            <>
-              <p className="small" style={{ marginTop: px(12) }}>{picked ? 'Film of the year' : film.rating ? 'Best rated film' : 'Watched this year'}</p>
-              <p className="film">{film.displayTitle}</p>
-            </>
-          ) : null}
-        </div>
-      </>
-    ),
+        </>
+      )
+    },
     lists: () => (
       <>
-        {orb(0, 250, 150, -60)}{orb(1, 100, -30, 112)}{orb(2, 80, 262, 170)}
+        {orb(0, 250, 168, -70)}{orb(1, 110, -40, 108)}{orb(2, 70, 272, 150)}
         <div className="round">{poster(film)}</div>
         <div className="in">
-          <p className="huge" style={{ fontSize: px(56), marginTop: px(8) }}>{story.year}</p>
-          <div className="at" style={{ top: px(196) }}>{tag(27)}</div>
-          <div className="cols" style={{ top: px(272) }}>
+          <p className="huge" style={{ fontSize: px(54), marginTop: px(10) }}>{story.year}</p>
+          <div className="at" style={{ top: px(190) }}>{tag(27)}</div>
+          <div className="cols" style={{ top: px(262) }}>
             <div>
               <p className="small">Five-star films</p>
               {five.map((item, index) => <p key={item.slug} className="li"><i>{index + 1}</i><span>{item.displayTitle}</span></p>)}
@@ -104,29 +116,34 @@ export function YearShareCard({
               {months.map((month, index) => <p key={month.month} className="li"><i>{index + 1}</i><span>{EN.month(month.month)}</span><em>{month.count}</em></p>)}
             </div>
           </div>
-          <div className="cols" style={{ top: px(432) }}>
+          <div className="cols low" style={{ top: px(hasType ? 428 : 440) }}>
             <div>
               <p className="small">Films watched</p>
-              <p className="huge" style={{ fontSize: px(44), marginTop: px(6) }}>{n(count)}</p>
+              <p className="huge" style={{ fontSize: px(Math.min(50, 120 / nameWidthEm(n(count)))), marginTop: px(8) }}>{n(count)}</p>
             </div>
-            {hasType ? (
-              <div>
-                <p className="small">Movie type</p>
-                <p className="film" style={{ fontSize: px(Math.min(21, 122 / Math.max(...persona.name.split(' ').map(nameWidthEm)))), marginTop: px(8) }}>{persona.name}</p>
-              </div>
-            ) : null}
+            {badge(false)}
           </div>
         </div>
       </>
     ),
     mosaic: () => {
-      const wall = films.filter((item) => filmImageSrc(item)).slice(0, 266)
-      // The most columns of whole posters that still leave room for the name under them.
-      let cols = 5
-      while (cols < 19 && Math.ceil(wall.length / cols) * (320 / cols) * 1.5 > 474) cols += 1
+      const all = films.filter((item) => filmImageSrc(item)).slice(0, 266)
+      // Whole rows only, in one fixed box: the grid that shows the most posters with the least crop.
+      const room = 452
+      let cols = 3
+      let best = Infinity
+      for (let c = 3; c <= 19; c += 1) {
+        const r = Math.min(Math.floor(all.length / c), Math.ceil((room * c) / 480))
+        if (r < 1) break
+        const crop = Math.abs(Math.log((room / r) / ((320 / c) * 1.5)))
+        const cost = crop * 2 + (1 - (r * c) / all.length)
+        if (cost < best) { best = cost; cols = c }
+      }
+      const rows = Math.max(1, Math.min(Math.floor(all.length / cols), Math.ceil((room * cols) / 480)))
+      const wall = all.slice(0, rows * cols)
       return (
         <>
-          <div className="wall" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>{wall.map((item) => poster(item, item.slug))}</div>
+          <div className="wall" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))` }}>{wall.map((item) => poster(item, item.slug))}</div>
           <div className="foot">
             {tag(25, 170)}
             <p><b className="huge">{n(count)}</b>{plural(count, 'film')} in {story.year}</p>
@@ -134,23 +151,26 @@ export function YearShareCard({
         </>
       )
     },
-    club: () => (
-      <>
-        {orb(0, 340, -120, 250)}{orb(1, 170, 215, -50)}
-        <div className="in">
-          {tag(34)}
-          <p className="huge" style={{ fontSize: px(118), marginTop: px(62) }}>{club?.size}+</p>
-          <p className="huge" style={{ fontSize: px(44), marginTop: px(16) }}>Movie club</p>
-          <div className="end">
-            <div className="fan">
-              {clubRoad(films.length).map((at) => <div key={at}>{poster(films[at - 1])}<b>{at}</b></div>)}
+    club: () => {
+      const road = clubRoad(films.length)
+      return (
+        <>
+          {orb(0, 280, -140, 272)}{orb(1, 170, 225, -60)}
+          <div className="in">
+            {tag(32)}
+            <p className="huge" style={{ fontSize: px(112), marginTop: px(30) }}>{club?.size}+</p>
+            <p className="huge" style={{ fontSize: px(44), marginTop: px(14) }}>Movie club</p>
+            <div className="end">
+              <div className="fan" style={{ gridTemplateColumns: `repeat(${road.length}, minmax(0, ${px(92)}))` }}>
+                {road.map((at) => <div key={at}>{poster(films[at - 1])}<b>{at}</b></div>)}
+              </div>
+              <p className="ends"><span>{n(count)} {plural(count, 'film')}</span><span>{club?.next ?? ''}</span></p>
+              <u><i style={{ width: `${club?.next ? (films.length / club.next) * 100 : 100}%` }} /></u>
             </div>
-            <p className="ends"><span>{n(count)} {plural(count, 'film')}</span><span>{club?.next ?? ''}</span></p>
-            <u><i style={{ width: `${club?.next ? (films.length / club.next) * 100 : 100}%` }} /></u>
           </div>
-        </div>
-      </>
-    ),
+        </>
+      )
+    },
   }
 
   return (
@@ -165,6 +185,7 @@ export function YearShareCard({
         ['--ci' as string]: theme.ink,
         ['--ct' as string]: theme.tag,
         ['--cx' as string]: theme.tagInk,
+        ['--ch' as string]: theme.hi,
         ...grain,
       }}
     >
