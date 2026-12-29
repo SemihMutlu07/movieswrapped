@@ -206,7 +206,7 @@ export function IdeasPlayground({
                     <p className="mt-2.5 text-center text-xs font-extrabold leading-snug">
                       &ldquo;{sampleReview}&rdquo;
                     </p>
-                    <p className="mt-1 text-center font-mono text-[10px] text-black/50">— {sampleReviewFilm}</p>
+                    <p className="mt-1 text-center font-mono text-[10px] text-black/50">{sampleReviewFilm}</p>
                   </div>
                 )}
 

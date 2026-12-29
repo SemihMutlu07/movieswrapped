@@ -25,7 +25,7 @@ export function PortraitFrame({
     .slice(0, 2)
     .map((part) => part[0])
     .join('')
-    .toUpperCase() || '—';
+    .toUpperCase() || '–';
 
   return (
     <div className={classes('relative aspect-[2/3] shrink-0 overflow-hidden border border-current/25 bg-current/5', className)}>

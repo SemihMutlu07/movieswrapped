@@ -204,7 +204,7 @@ export default function YearWrapped({
                 <ul className="mt-2 space-y-3 text-xs leading-5 text-white/75">
                   {blocked.map((item, index) => (
                     <li key={`${item.url || 'attempt'}-${index}`} className="rounded-2xl border border-white/10 bg-black/30 p-3">
-                      <p>HTTP {item.http_status ?? '—'} · {item.page_title || 'no title'}</p>
+                      <p>{item.http_status != null ? 'HTTP ' + item.http_status : 'HTTP status unknown'} · {item.page_title || 'no title'}</p>
                       {item.cf_ray && <p>cf-ray {item.cf_ray}{item.cf_mitigated ? ` · ${item.cf_mitigated}` : ''}</p>}
                       {item.fetcher && <p>{item.fetcher}</p>}
                       {item.url && <p className="break-all">{item.url}</p>}
@@ -238,13 +238,13 @@ export default function YearWrapped({
           <div role="note" className="rounded-2xl border border-[#ff8000]/40 bg-[#ff8000]/10 p-4 text-sm leading-6 text-white">
             {stats && stats.entry_count > 0 && payload.coverage?.partial && t('year.rssPartial', {
               count: stats.entry_count,
-              oldest: payload.coverage.oldest_watch || '—',
-              newest: payload.coverage.newest_watch || '—',
+              oldest: payload.coverage.oldest_watch || '–',
+              newest: payload.coverage.newest_watch || '–',
             })}
             {stats && stats.entry_count > 0 && !payload.coverage?.partial && t('year.rssComplete', {
               count: stats.entry_count,
-              oldest: payload.coverage?.oldest_watch || '—',
-              newest: payload.coverage?.newest_watch || '—',
+              oldest: payload.coverage?.oldest_watch || '–',
+              newest: payload.coverage?.newest_watch || '–',
             })}
             {stats && stats.entry_count === 0 && t('year.rssEmpty', { feed: payload.coverage?.feed_items || 0 })}
             <Link href="/upload" className="mt-3 inline-block min-h-12 bg-[#00e054] px-4 py-3 text-sm font-bold text-[#14181c]">

@@ -26,7 +26,7 @@ export function PersonFrame({
     .slice(0, 2)
     .map((part) => part[0])
     .join('')
-    .toUpperCase() || '—';
+    .toUpperCase() || '–';
   const src = imageUrl(person.headshotUrl);
   return (
     <div className={`relative overflow-hidden bg-black ${className}`}>

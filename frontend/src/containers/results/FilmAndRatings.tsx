@@ -392,7 +392,7 @@ export function RatingBucketModal({
                   </div>
                   <p className="mt-2 line-clamp-2 text-xs font-semibold leading-tight text-white">{film.title}</p>
                   <p className="mt-0.5 text-[11px] text-slate-500">
-                    {film.year ?? '—'} · {c.communityShort(film.communityRating ? film.communityRating.toFixed(1) : '—')}
+                    {film.year ?? '–'} · {c.communityShort(film.communityRating ? film.communityRating.toFixed(1) : '–')}
                   </p>
                 </div>
               );
@@ -477,7 +477,7 @@ function DecadeModal({
                   <div className="relative aspect-[2/3] overflow-hidden rounded-xl bg-slate-900 ring-1 ring-white/10 transition-transform duration-150 group-hover:scale-[1.02] group-hover:ring-purple-300/40">
                     <PosterImage src={poster} alt={c.poster(film.title)} />
                     <span className="absolute bottom-2 right-2 rounded-full bg-black/80 px-2 py-0.5 text-xs font-bold text-purple-300">
-                      {film.year ?? '—'}
+                      {film.year ?? '–'}
                     </span>
                   </div>
                   <p className="mt-2 line-clamp-2 text-xs font-semibold leading-tight text-white">{film.title}</p>

@@ -687,7 +687,7 @@ function ReviewsCard({ story, copy, locale, elapsed, motion }: CardProps) {
           {copy.reviewMeta(wrapInt(locale, reviews.words), wrapInt(locale, reviews.avgChars), reviews.turkishPct)}
         </p>
         <p className="wr-k wr-up" style={{ ...delay(0.8), marginTop: 'auto' }}>{copy.topWord}</p>
-        <Fit base={22} className="wr-huge wr-up" style={{ ...delay(0.9), ['--fs' as string]: '22cqw', color: 'var(--acc)', marginTop: '1.6cqw' }} watch={top?.word}>{top?.word ?? '—'}</Fit>
+        <Fit base={22} className="wr-huge wr-up" style={{ ...delay(0.9), ['--fs' as string]: '22cqw', color: 'var(--acc)', marginTop: '1.6cqw' }} watch={top?.word}>{top?.word ?? '–'}</Fit>
         <Line parts={top ? copy.times(top.count) : copy.noneYet} className="wr-line wr-up" style={{ ...delay(1.1), marginTop: '1.6cqw', fontSize: '5.4cqw' }} />
         {reviews.chips.length > 0 ? (
           <div className="wr-chips wr-up" style={delay(1.3)}>

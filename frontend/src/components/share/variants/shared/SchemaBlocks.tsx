@@ -53,11 +53,11 @@ export const StatGrid: React.FC<StatGridProps> = ({
 }) => {
   const nicheScore = `%${Math.round(data.cinemaScale)}`;
   const topWord = data.topReviewWords?.[0];
-  const reviewStat = topWord ? `"${topWord.word}" x${topWord.count}` : '—';
+  const reviewStat = topWord ? `"${topWord.word}" x${topWord.count}` : '–';
   const cinemaScaleStr = `${Math.round(data.cinemaScale)}/100`;
   const peakDecadeStr = data.peakDecade
     ? `${data.peakDecade}, ${data.peakDecadeCount} films`
-    : '—';
+    : '–';
 
   return (
     <div className={containerClassName}>
@@ -79,7 +79,7 @@ export const StatGrid: React.FC<StatGridProps> = ({
       <div className={boxClassName}>
         <span className={labelClassName}>Peak Decade</span>
         <div className="flex flex-col">
-          <span className={valueClassName}>{data.peakDecade || '—'}</span>
+          <span className={valueClassName}>{data.peakDecade || '–'}</span>
           {data.peakDecadeCount > 0 && (
             <span className={subValueClassName}>{data.peakDecadeCount} films</span>
           )}

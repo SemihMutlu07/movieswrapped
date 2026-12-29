@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>@{{ run.username or "anon" }} — Run Detail</title>
+<title>Run Detail: @{{ run.username or "anon" }}</title>
 {% include "admin_theme.html" %}
 <style>
   .json-viewer { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; line-height: 1.6; }
@@ -42,7 +42,7 @@
         </div>
         <div class="text-right">
           <p class="text-[10px] uppercase tracking-wider text-slate-500 font-medium mb-1">Cinema Scale</p>
-          <p class="text-3xl font-black text-orange-400">{{ run.sinefil_meter.score if run.sinefil_meter else "—" }}</p>
+          <p class="text-3xl font-black text-orange-400">{{ run.sinefil_meter.score if run.sinefil_meter else "–" }}</p>
           <p class="text-xs text-slate-500">{{ run.sinefil_meter.type if run.sinefil_meter else "" }}</p>
         </div>
       </div>
@@ -52,19 +52,19 @@
     <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
       <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
         <p class="text-[10px] uppercase tracking-wider text-slate-500 font-medium mb-1">Total Films</p>
-        <p class="text-xl font-black text-white">{{ run.total_films or "—" }}</p>
+        <p class="text-xl font-black text-white">{{ run.total_films or "–" }}</p>
       </div>
       <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
         <p class="text-[10px] uppercase tracking-wider text-slate-500 font-medium mb-1">Avg Rating</p>
-        <p class="text-xl font-black text-white">{{ "%.1f" % run.stats.average_rating if run.stats and run.stats.average_rating else "—" }}★</p>
+        <p class="text-xl font-black text-white">{{ "%.1f" % run.stats.average_rating if run.stats and run.stats.average_rating else "–" }}★</p>
       </div>
       <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
         <p class="text-[10px] uppercase tracking-wider text-slate-500 font-medium mb-1">Days Watched</p>
-        <p class="text-xl font-black text-white">{{ run.stats.days_watched or "—" }}</p>
+        <p class="text-xl font-black text-white">{{ run.stats.days_watched or "–" }}</p>
       </div>
       <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
         <p class="text-[10px] uppercase tracking-wider text-slate-500 font-medium mb-1">Countries</p>
-        <p class="text-xl font-black text-white">{{ run.stats.total_countries or "—" }}</p>
+        <p class="text-xl font-black text-white">{{ run.stats.total_countries or "–" }}</p>
       </div>
     </div>
 
@@ -72,23 +72,23 @@
     <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
       <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
         <p class="text-[10px] uppercase tracking-wider text-slate-500 font-medium mb-1">Duration</p>
-        <p class="text-xl font-black text-white">{{ run.duration_seconds if run.duration_seconds is not none else "—" }}{% if run.duration_seconds is not none %}s{% endif %}</p>
+        <p class="text-xl font-black text-white">{{ run.duration_seconds if run.duration_seconds is not none else "–" }}{% if run.duration_seconds is not none %}s{% endif %}</p>
       </div>
       <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
         <p class="text-[10px] uppercase tracking-wider text-slate-500 font-medium mb-1">Queue</p>
-        <p class="text-xl font-black text-white">{{ run.queue_wait_seconds if run.queue_wait_seconds is not none else "—" }}{% if run.queue_wait_seconds is not none %}s{% endif %}</p>
+        <p class="text-xl font-black text-white">{{ run.queue_wait_seconds if run.queue_wait_seconds is not none else "–" }}{% if run.queue_wait_seconds is not none %}s{% endif %}</p>
       </div>
       <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
         <p class="text-[10px] uppercase tracking-wider text-slate-500 font-medium mb-1">Worker</p>
-        <p class="text-xl font-black text-white">{{ run.worker_seconds if run.worker_seconds is not none else "—" }}{% if run.worker_seconds is not none %}s{% endif %}</p>
+        <p class="text-xl font-black text-white">{{ run.worker_seconds if run.worker_seconds is not none else "–" }}{% if run.worker_seconds is not none %}s{% endif %}</p>
       </div>
       <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
         <p class="text-[10px] uppercase tracking-wider text-slate-500 font-medium mb-1">Scrape</p>
-        <p class="text-xl font-black text-white">{{ run.scrape_seconds if run.scrape_seconds is not none else "—" }}{% if run.scrape_seconds is not none %}s{% endif %}</p>
+        <p class="text-xl font-black text-white">{{ run.scrape_seconds if run.scrape_seconds is not none else "–" }}{% if run.scrape_seconds is not none %}s{% endif %}</p>
       </div>
       <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
         <p class="text-[10px] uppercase tracking-wider text-slate-500 font-medium mb-1">Analysis</p>
-        <p class="text-xl font-black text-white">{{ run.analysis_seconds if run.analysis_seconds is not none else "—" }}{% if run.analysis_seconds is not none %}s{% endif %}</p>
+        <p class="text-xl font-black text-white">{{ run.analysis_seconds if run.analysis_seconds is not none else "–" }}{% if run.analysis_seconds is not none %}s{% endif %}</p>
       </div>
     </div>
 
@@ -109,45 +109,45 @@
       <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
         <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
           <p class="text-[10px] uppercase tracking-wider text-slate-500 font-medium mb-1">Match</p>
-          <p class="text-xl font-black text-white">{{ run.tmdb_match_seconds if run.tmdb_match_seconds is not none else "—" }}{% if run.tmdb_match_seconds is not none %}s{% endif %}</p>
+          <p class="text-xl font-black text-white">{{ run.tmdb_match_seconds if run.tmdb_match_seconds is not none else "–" }}{% if run.tmdb_match_seconds is not none %}s{% endif %}</p>
         </div>
         <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
           <p class="text-[10px] uppercase tracking-wider text-slate-500 font-medium mb-1">Metadata</p>
-          <p class="text-xl font-black text-white">{{ run.tmdb_metadata_seconds if run.tmdb_metadata_seconds is not none else "—" }}{% if run.tmdb_metadata_seconds is not none %}s{% endif %}</p>
+          <p class="text-xl font-black text-white">{{ run.tmdb_metadata_seconds if run.tmdb_metadata_seconds is not none else "–" }}{% if run.tmdb_metadata_seconds is not none %}s{% endif %}</p>
         </div>
         <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
           <p class="text-[10px] uppercase tracking-wider text-slate-500 font-medium mb-1">Local Stats</p>
-          <p class="text-xl font-black text-white">{{ run.local_statistics_seconds if run.local_statistics_seconds is not none else "—" }}{% if run.local_statistics_seconds is not none %}s{% endif %}</p>
+          <p class="text-xl font-black text-white">{{ run.local_statistics_seconds if run.local_statistics_seconds is not none else "–" }}{% if run.local_statistics_seconds is not none %}s{% endif %}</p>
         </div>
         <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
           <p class="text-[10px] uppercase tracking-wider text-emerald-500 font-medium mb-1">Cache Hits</p>
-          <p class="text-xl font-black text-emerald-400">{{ run.cache_hits if run.cache_hits is not none else "—" }}</p>
+          <p class="text-xl font-black text-emerald-400">{{ run.cache_hits if run.cache_hits is not none else "–" }}</p>
         </div>
         <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
           <p class="text-[10px] uppercase tracking-wider text-orange-500 font-medium mb-1">Cache Misses</p>
-          <p class="text-xl font-black text-orange-400">{{ run.cache_misses if run.cache_misses is not none else "—" }}</p>
+          <p class="text-xl font-black text-orange-400">{{ run.cache_misses if run.cache_misses is not none else "–" }}</p>
         </div>
       </div>
       <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
         <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
           <p class="text-[10px] uppercase tracking-wider text-slate-500 font-medium mb-1">Outbound</p>
-          <p class="text-xl font-black text-white">{{ run.outbound_requests if run.outbound_requests is not none else "—" }}</p>
+          <p class="text-xl font-black text-white">{{ run.outbound_requests if run.outbound_requests is not none else "–" }}</p>
         </div>
         <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
           <p class="text-[10px] uppercase tracking-wider text-slate-500 font-medium mb-1">Empty</p>
-          <p class="text-xl font-black text-white">{{ run.empty_results if run.empty_results is not none else "—" }}</p>
+          <p class="text-xl font-black text-white">{{ run.empty_results if run.empty_results is not none else "–" }}</p>
         </div>
         <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
           <p class="text-[10px] uppercase tracking-wider text-red-500 font-medium mb-1">Net Errors</p>
-          <p class="text-xl font-black text-red-400">{{ run.network_errors if run.network_errors is not none else "—" }}</p>
+          <p class="text-xl font-black text-red-400">{{ run.network_errors if run.network_errors is not none else "–" }}</p>
         </div>
         <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
           <p class="text-[10px] uppercase tracking-wider text-yellow-500 font-medium mb-1">Retries</p>
-          <p class="text-xl font-black text-yellow-400">{{ run.retries if run.retries is not none else "—" }}</p>
+          <p class="text-xl font-black text-yellow-400">{{ run.retries if run.retries is not none else "–" }}</p>
         </div>
         <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
           <p class="text-[10px] uppercase tracking-wider text-red-500 font-medium mb-1">429s</p>
-          <p class="text-xl font-black text-red-400">{{ run.tmdb_429s if run.tmdb_429s is not none else "—" }}</p>
+          <p class="text-xl font-black text-red-400">{{ run.tmdb_429s if run.tmdb_429s is not none else "–" }}</p>
         </div>
       </div>
       {% if run.tmdb and run.tmdb.by_endpoint_family %}
@@ -181,10 +181,10 @@
       <div class="divide-y divide-slate-800/70">
         {% for event in run.trace_events or [] %}
         <div class="px-4 py-3 grid grid-cols-[80px_140px_1fr] gap-3 items-start text-xs">
-          <div class="text-slate-500 tabular-nums">{{ event.elapsed_seconds if event.elapsed_seconds is not none else "—" }}{% if event.elapsed_seconds is not none %}s{% endif %}</div>
+          <div class="text-slate-500 tabular-nums">{{ event.elapsed_seconds if event.elapsed_seconds is not none else "–" }}{% if event.elapsed_seconds is not none %}s{% endif %}</div>
           <div class="{% if event.level == 'error' %}text-red-300{% else %}text-orange-300{% endif %} font-medium">{{ event.stage }}</div>
           <div>
-            <p class="text-slate-300">{{ event.message or "—" }}</p>
+            <p class="text-slate-300">{{ event.message or "–" }}</p>
             {% if event.metrics %}
             <p class="text-slate-500 mt-1">{{ event.metrics }}</p>
             {% endif %}

@@ -16,7 +16,7 @@
       </div>
       <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
         <p class="text-[10px] uppercase tracking-wider text-slate-500 font-medium mb-1">Avg Films</p>
-        <p id="analysis-avg-films" class="text-2xl font-black text-white">{% set ns = namespace(total=0, count=0) %}{% for run in runs %}{% if run.total_films is not none %}{% set ns.total = ns.total + run.total_films %}{% set ns.count = ns.count + 1 %}{% endif %}{% endfor %}{% if ns.count > 0 %}{{ (ns.total / ns.count) | round(1) }}{% else %}—{% endif %}</p>
+        <p id="analysis-avg-films" class="text-2xl font-black text-white">{% set ns = namespace(total=0, count=0) %}{% for run in runs %}{% if run.total_films is not none %}{% set ns.total = ns.total + run.total_films %}{% set ns.count = ns.count + 1 %}{% endif %}{% endfor %}{% if ns.count > 0 %}{{ (ns.total / ns.count) | round(1) }}{% else %}?{% endif %}</p>
       </div>
     </div>
 
@@ -55,15 +55,15 @@
                 </div>
               </td>
               <td class="px-4 py-2.5 text-slate-400">{{ run.source }}</td>
-              <td class="px-4 py-2.5 text-right text-slate-300 tabular-nums">{{ run.total_films or "—" }}</td>
-              <td class="px-4 py-2.5 text-right text-slate-300 tabular-nums">{{ run.sinefil_meter.score if run.sinefil_meter else "—" }}</td>
-              <td class="px-4 py-2.5 text-right text-slate-300 tabular-nums">{{ run.duration_seconds if run.duration_seconds is not none else "—" }}{% if run.duration_seconds is not none %}s{% endif %}</td>
-              <td class="px-4 py-2.5 text-right text-slate-300 tabular-nums">{{ run.queue_wait_seconds if run.queue_wait_seconds is not none else "—" }}{% if run.queue_wait_seconds is not none %}s{% endif %}</td>
-              <td class="px-4 py-2.5 text-right text-slate-300 tabular-nums">{{ run.scrape_seconds if run.scrape_seconds is not none else "—" }}{% if run.scrape_seconds is not none %}s{% endif %}</td>
-              <td class="px-4 py-2.5 text-right text-slate-300 tabular-nums">{{ run.analysis_seconds if run.analysis_seconds is not none else "—" }}{% if run.analysis_seconds is not none %}s{% endif %}</td>
-              <td class="px-4 py-2.5 text-slate-300">{{ run.bottleneck_stage or "—" }}{% if run.bottleneck_seconds is not none %} <span class="text-slate-500">({{ run.bottleneck_seconds }}s)</span>{% endif %}</td>
-              <td class="px-4 py-2.5 text-right text-slate-300 tabular-nums">{{ run.duration_seconds_per_film if run.duration_seconds_per_film is defined else "—" }}</td>
-              <td class="px-4 py-2.5 text-slate-400">{{ run.error_stage or run.error_type or run.error_message or "—" }}</td>
+              <td class="px-4 py-2.5 text-right text-slate-300 tabular-nums">{{ run.total_films or "–" }}</td>
+              <td class="px-4 py-2.5 text-right text-slate-300 tabular-nums">{{ run.sinefil_meter.score if run.sinefil_meter else "–" }}</td>
+              <td class="px-4 py-2.5 text-right text-slate-300 tabular-nums">{{ run.duration_seconds if run.duration_seconds is not none else "–" }}{% if run.duration_seconds is not none %}s{% endif %}</td>
+              <td class="px-4 py-2.5 text-right text-slate-300 tabular-nums">{{ run.queue_wait_seconds if run.queue_wait_seconds is not none else "–" }}{% if run.queue_wait_seconds is not none %}s{% endif %}</td>
+              <td class="px-4 py-2.5 text-right text-slate-300 tabular-nums">{{ run.scrape_seconds if run.scrape_seconds is not none else "–" }}{% if run.scrape_seconds is not none %}s{% endif %}</td>
+              <td class="px-4 py-2.5 text-right text-slate-300 tabular-nums">{{ run.analysis_seconds if run.analysis_seconds is not none else "–" }}{% if run.analysis_seconds is not none %}s{% endif %}</td>
+              <td class="px-4 py-2.5 text-slate-300">{{ run.bottleneck_stage or "–" }}{% if run.bottleneck_seconds is not none %} <span class="text-slate-500">({{ run.bottleneck_seconds }}s)</span>{% endif %}</td>
+              <td class="px-4 py-2.5 text-right text-slate-300 tabular-nums">{{ run.duration_seconds_per_film if run.duration_seconds_per_film is defined else "–" }}</td>
+              <td class="px-4 py-2.5 text-slate-400">{{ run.error_stage or run.error_type or run.error_message or "–" }}</td>
               <td class="px-4 py-2.5 text-slate-500">{{ run._mtime[:16].replace("T", " ") }}</td>
               <td class="px-4 py-2.5 text-center">
                 {% if run.ok is sameas false %}<span class="whitespace-nowrap text-[10px] px-2 py-0.5 rounded-full bg-red-500/10 text-red-400 border border-red-500/20">● Fail</span>{% else %}<span class="whitespace-nowrap text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">● OK</span>{% endif %}
@@ -84,7 +84,7 @@
 {% include "admin_js_common.html" %}
 <script>
     function fmtBottleneck(run) {
-      if (!run.bottleneck_stage) return '—';
+      if (!run.bottleneck_stage) return '–';
       const seconds = run.bottleneck_seconds === null || run.bottleneck_seconds === undefined ? '' : ` <span class="text-slate-500">(${run.bottleneck_seconds}s)</span>`;
       return `${escapeHtml(run.bottleneck_stage)}${seconds}`;
     }
@@ -110,7 +110,7 @@
       const filmCounts = runs.map(run => run.total_films).filter(value => typeof value === 'number');
       const avgFilms = filmCounts.length
         ? (filmCounts.reduce((sum, value) => sum + value, 0) / filmCounts.length).toFixed(1)
-        : '—';
+        : '–';
       document.getElementById('analysis-count').textContent = runs.length;
       document.getElementById('analysis-success-count').textContent = success;
       const failedNode = document.getElementById('analysis-failed-count');
@@ -123,8 +123,8 @@
       const status = run.ok === false
         ? '<span class="whitespace-nowrap text-[10px] px-2 py-0.5 rounded-full bg-red-500/10 text-red-400 border border-red-500/20">● Fail</span>'
         : '<span class="whitespace-nowrap text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">● OK</span>';
-      const score = run.sinefil_meter?.score ?? '—';
-      const error = run.error_stage || run.error_type || run.error_message || '—';
+      const score = run.sinefil_meter?.score ?? '–';
+      const error = run.error_stage || run.error_type || run.error_message || '–';
       const filename = encodeURIComponent(run._filename || '');
       const countBadge = badgeCount > 1
         ? `<button type="button" onclick="toggleRunGroup(${groupIdx})" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-700 text-slate-400 font-mono hover:bg-slate-600 cursor-pointer">×${badgeCount}</button>`
@@ -139,14 +139,14 @@
             </div>
           </td>
           <td class="px-4 py-2.5 text-slate-400">${escapeHtml(run.source)}</td>
-          <td class="px-4 py-2.5 text-right text-slate-300 tabular-nums">${run.total_films ?? '—'}</td>
+          <td class="px-4 py-2.5 text-right text-slate-300 tabular-nums">${run.total_films ?? '–'}</td>
           <td class="px-4 py-2.5 text-right text-slate-300 tabular-nums">${escapeHtml(score)}</td>
           <td class="px-4 py-2.5 text-right text-slate-300 tabular-nums">${fmtSeconds(run.duration_seconds)}</td>
           <td class="px-4 py-2.5 text-right text-slate-300 tabular-nums">${fmtSeconds(run.queue_wait_seconds)}</td>
           <td class="px-4 py-2.5 text-right text-slate-300 tabular-nums">${fmtSeconds(run.scrape_seconds)}</td>
           <td class="px-4 py-2.5 text-right text-slate-300 tabular-nums">${fmtSeconds(run.analysis_seconds)}</td>
           <td class="px-4 py-2.5 text-slate-300">${fmtBottleneck(run)}</td>
-          <td class="px-4 py-2.5 text-right text-slate-300 tabular-nums">${run.duration_seconds_per_film ?? '—'}</td>
+          <td class="px-4 py-2.5 text-right text-slate-300 tabular-nums">${run.duration_seconds_per_film ?? '–'}</td>
           <td class="px-4 py-2.5 text-slate-400">${escapeHtml(error)}</td>
           <td class="px-4 py-2.5 text-slate-500">${shortTime(run._mtime)}</td>
           <td class="px-4 py-2.5 text-center">${status}</td>

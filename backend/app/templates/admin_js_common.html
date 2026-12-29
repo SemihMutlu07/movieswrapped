@@ -1,9 +1,9 @@
 <script>
   function shortTime(value) {
-    return value ? value.replace('T', ' ').slice(0, 16) : '—';
+    return value ? value.replace('T', ' ').slice(0, 16) : '–';
   }
   function escapeHtml(value) {
-    return String(value ?? '—')
+    return String(value ?? '–')
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
@@ -11,7 +11,7 @@
       .replace(/'/g, '&#039;');
   }
   function fmtSeconds(value) {
-    return value === null || value === undefined ? '—' : `${value}s`;
+    return value === null || value === undefined ? '–' : `${value}s`;
   }
   function okBadge(ok) {
     return ok === false
