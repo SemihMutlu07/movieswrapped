@@ -98,6 +98,16 @@ def tmdb_year_matches(film_year: Any, tmdb_year: Any) -> bool:
     return film is not None and tmdb is not None and film == tmdb
 
 
+# TMDB posters cleared on 25 Dec 2026 as a different movie (poster audit 29 Dec).
+# Their stored TMDB poster must never come back. Extend with MW_TMDB_POSTER_DENYLIST=slug,slug.
+TMDB_POSTER_DENYLIST = frozenset({"blank-2023", "nesting-2", "singularity-2025", "the-tree-2015"})
+
+
+def tmdb_poster_denylist() -> frozenset[str]:
+    extra = {s.strip() for s in os.getenv("MW_TMDB_POSTER_DENYLIST", "").split(",") if s.strip()}
+    return TMDB_POSTER_DENYLIST | frozenset(extra)
+
+
 def is_letterboxd_poster_url(url: Any) -> bool:
     """True only for a real Letterboxd film poster on a.ltrbxd.com.
 

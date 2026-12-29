@@ -26,6 +26,13 @@ async def _no_sleep(_):
     return None
 
 
+@pytest.fixture(autouse=True)
+def _suppression_list_read_ok():
+    """Real sends now stop when the list is unreadable; tests that need that patch it themselves."""
+    with patch.object(mailer, "suppressed_addresses", AsyncMock(return_value=set())):
+        yield
+
+
 @pytest.mark.asyncio
 async def test_dry_run_sends_and_writes_nothing():
     send, update = AsyncMock(return_value=True), AsyncMock(return_value=True)
@@ -259,3 +266,36 @@ async def test_unsaved_sent_status_stops_the_run():
         tally = await job.run(send=True, load_wrap=_load, sleep=_no_sleep)
     assert tally["sent_status_not_saved"] == 1
     assert send.await_count == 1
+
+
+@pytest.mark.asyncio
+async def test_real_send_stops_when_suppression_list_cannot_be_read():
+    send, update = AsyncMock(return_value=True), AsyncMock(return_value=True)
+    with patch.object(supabase_ops, "select_strict", AsyncMock(return_value=ROWS)), \
+            patch.object(supabase_ops, "update", update), \
+            patch.object(mailer, "send_wrap_email", send), \
+            patch.object(mailer, "send_nowrap_email", send), \
+            patch.object(mailer, "suppressed_addresses", AsyncMock(return_value=None)):
+        tally = await job.run(send=True, load_wrap=_load, sleep=_no_sleep)
+    assert tally == {"suppression_read_failed": 1}
+    send.assert_not_called()
+    update.assert_not_called()
+
+
+@pytest.mark.asyncio
+async def test_dry_run_continues_when_suppression_list_cannot_be_read():
+    with patch.object(supabase_ops, "select_strict", AsyncMock(return_value=ROWS)), \
+            patch.object(supabase_ops, "update", AsyncMock(return_value=True)), \
+            patch.object(mailer, "suppressed_addresses", AsyncMock(return_value=None)):
+        tally = await job.run(send=False, load_wrap=_load, sleep=_no_sleep)
+    assert tally == {"would_send": 2, "no_wrap": 1}
+
+
+def test_main_exits_nonzero_when_suppression_list_cannot_be_read(monkeypatch):
+    from collections import Counter
+
+    monkeypatch.setattr(type(job.settings), "supabase_enabled", property(lambda _: True))
+    monkeypatch.setattr(type(job.settings), "mail_enabled", property(lambda _: True))
+    monkeypatch.setattr(job, "wrap_page_open", AsyncMock(return_value=True))
+    monkeypatch.setattr(job, "run", AsyncMock(return_value=Counter({"suppression_read_failed": 1})))
+    assert job.main(["--send"]) == 1
