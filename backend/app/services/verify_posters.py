@@ -211,7 +211,7 @@ def check_after_batch(result: dict[str, Any], *, year: int, store: str) -> bool:
 
     payloads = []
     for row in result.get("rows") or []:
-        if row.get("status") in ("scrape_blocked", "partial", "private_or_missing"):
+        if row.get("held_back") or row.get("status") in ("scrape_blocked", "partial", "private_or_missing"):
             continue
         payload = batch_year.load_existing(row["username"], year)
         if servable_payload(payload):
