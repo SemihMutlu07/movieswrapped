@@ -3,14 +3,19 @@
 Best effort only. A failed or skipped email never blocks a signup; the row is
 already saved and the wrap send reads from Supabase, not from this module.
 
-Both emails use the circles and grain wrap look: Letterboxd charcoal, orange,
-green and blue circles, a green username tag. The HTML is built from tables and
-inline styles because email clients (Gmail above all) drop <style> blocks,
-flexbox and web fonts. Circles are hosted PNGs on movieswrapped.com, each a
-complete circle. Grain is a repeating SVG that can drop without hiding the
-text. Wrap emails show Letterboxd posters on the top rated films; the film name
-stays in the row when images are off. Figtree loads where it can (Apple Mail,
-iOS) and falls back to the system font.
+Both emails use the circles wrap look: orange, green and blue circles, a green
+username tag. The HTML is built from tables and inline styles because email
+clients (Gmail above all) drop <style> blocks, flexbox and web fonts. Circles
+are hosted PNGs on movieswrapped.com, each a complete circle.
+
+The inline default is a light paper field. Gmail on iOS fully inverts a dark
+email into a washed light one, and Windows Outlook ignores prefers-color-scheme.
+A light default survives style stripping and inverts into a dark field. Apple
+Mail and clients that keep <style> get the charcoal wrap look from a dark
+media query. Outlook.com gets the same charcoal rules under data-ogsc and
+data-ogsb. Wrap emails show Letterboxd posters on the top rated films; the
+film name stays in the row when images are off. Figtree loads where it can
+(Apple Mail, iOS) and falls back to the system font.
 """
 
 from __future__ import annotations
@@ -52,6 +57,14 @@ GREEN = "#00e054"
 ORANGE = "#ff8000"
 BLUE = "#40bcf4"
 LINK = "#9dffc6"
+# Light default. Off-white, not pure white, so Gmail inversion stays gentler.
+PAGE = "#f3f1ec"
+CARD = "#fffdf9"
+EDGE = "#c4bdb2"
+TEXT = "#14181c"
+MUTED_L = "#3d4a54"
+GREEN_TEXT = "#0a6b32"
+LINK_L = "#0a6b32"
 
 # Complete circles, hosted with the static site so the URLs resolve after merge.
 ORB_SRC = {
@@ -59,11 +72,31 @@ ORB_SRC = {
     "green": f"{SITE}/email/orb-green.png",
     "blue": f"{SITE}/email/orb-blue.png",
 }
-GRAIN = (
-    "url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22%3E"
-    "%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.85%22 numOctaves=%222%22 stitchTiles=%22stitch%22/%3E"
-    "%3C/filter%3E%3Crect width=%22120%22 height=%22120%22 filter=%22url(%23n)%22 opacity=%22.22%22/%3E%3C/svg%3E')"
-)
+# Dark rules only. Light is the inline default, so a client that drops <style>
+# or ignores media queries still shows readable light mail. linear-gradient of
+# the same color stops some clients from inverting a solid fill twice.
+SCHEME_CSS = """
+:root{color-scheme:light dark;supported-color-schemes:light dark}
+body,.mw-page,.mw-hero,.mw-panel,.mw-btn{color-scheme:light dark}
+@media (prefers-color-scheme:dark){
+body,.mw-page,.mw-hero{background-color:#14181c!important;background-image:linear-gradient(#14181c,#14181c)!important}
+.mw-panel{background-color:#1e252d!important;background-image:linear-gradient(#1e252d,#1e252d)!important;border-color:#2c3440!important}
+.mw-ink{color:#e8eef2!important}
+.mw-head,.mw-strong{color:#ffffff!important}
+.mw-muted{color:#9aa7b2!important}
+.mw-link{color:#9dffc6!important}
+.mw-green{color:#00e054!important}
+.mw-line,.mw-rule{border-color:#2c3440!important}
+.mw-bar0{background-color:#2c3440!important}
+}
+[data-ogsb] body,[data-ogsb] .mw-page,[data-ogsb] .mw-hero{background-color:#14181c!important;background-image:linear-gradient(#14181c,#14181c)!important}
+[data-ogsb] .mw-panel{background-color:#1e252d!important;background-image:linear-gradient(#1e252d,#1e252d)!important;border-color:#2c3440!important}
+[data-ogsc] .mw-ink{color:#e8eef2!important}
+[data-ogsc] .mw-head,[data-ogsc] .mw-strong{color:#ffffff!important}
+[data-ogsc] .mw-muted{color:#9aa7b2!important}
+[data-ogsc] .mw-link{color:#9dffc6!important}
+[data-ogsc] .mw-green{color:#00e054!important}
+""".strip()
 
 # Follow links in both emails (tracker #74). Label, URL.
 FOLLOW = [
@@ -109,9 +142,13 @@ _COPY = {
         "follow": "Follow us",
         "leave": "Unsubscribe and delete my email",
         "fan": "MoviesWrapped is an independent fan project, not affiliated with Letterboxd.",
-        "share_tag": "Post your card and tag us on Instagram {handle}.",
+        "share_tag": "Share your card on Instagram or anywhere else. Tag {handle} on Instagram.",
         "share_alt": "Your MoviesWrapped 2026 card for @{username}",
-        "share_save": "Tap the card to open it, then save and post it.",
+        "share_save": "Tap the card to open it, then save it and share it wherever you post.",
+        "open_why": "Your full wrap has the rest of your year, from your first film, {first}, to your latest, {last}.",
+        "open_why_short": "Your full wrap has the rest of your {count}-film year.",
+        "share_post": "Save a card from the wrap, then share it on Instagram or anywhere else. Tag {handle} if you post on Instagram.",
+        "reply_line": "What was the film of your year? Just reply and tell us. We read every reply.",
         # 2026 wrap
         "wrap_subject": "@{username}, your 2026 in film is here",
         "wrap_preheader": "{count} films, your busiest month and your top rated. Your 2026 wrap is ready.",
@@ -172,9 +209,13 @@ _COPY = {
         "follow": "Bizi takip et",
         "leave": "Abonelikten çık ve e-postamı sil",
         "fan": "MoviesWrapped bağımsız bir hayran projesidir, Letterboxd ile bağlantılı değildir.",
-        "share_tag": "Kartını paylaş, Instagram'da {handle} hesaplarını etiketle.",
+        "share_tag": "Kartını Instagram'da veya başka bir yerde paylaş. Instagram'da {handle} hesaplarını etiketle.",
         "share_alt": "@{username} için MoviesWrapped 2026 kartın",
-        "share_save": "Kartı açmak için dokun, sonra kaydedip paylaş.",
+        "share_save": "Kartı açmak için dokun, sonra kaydet ve paylaştığın yerde paylaş.",
+        "open_why": "Tam özetinde yılının geri kalanı var: ilk filmin {first}, son filmin {last}.",
+        "open_why_short": "Tam özetinde {count} filmlik yılının geri kalanı var.",
+        "share_post": "Özetten bir kart kaydet, sonra Instagram'da veya başka bir yerde paylaş. Instagram'da paylaşırsan {handle} hesaplarını etiketle.",
+        "reply_line": "Yılının filmi hangisiydi? Yanıtla, bize anlat. Her yanıtı okuyoruz.",
         # 2026 wrap
         "wrap_subject": "@{username}, 2026 film yılın hazır",
         "wrap_preheader": "{count} film, en yoğun ayın ve en yüksek puanların. 2026 özetin hazır.",
@@ -266,9 +307,9 @@ def leave_url(username: str, email: str, locale: str) -> Optional[str]:
 # ---------------------------------------------------------------- building blocks
 
 
-def _field(base: str = INK) -> str:
-    """Charcoal ground plus grain. Orbs are separate images, never a clipped wash."""
-    return f"background-color:{base};background-image:{GRAIN};background-repeat:repeat"
+def _field(base: str = PAGE) -> str:
+    """Solid fill. The matching gradient stops some clients inverting the color twice."""
+    return f"background-color:{base};background-image:linear-gradient({base},{base})"
 
 
 def _orb(color: str, size: int) -> str:
@@ -295,14 +336,14 @@ def _count_block(number: str, label: str, lang: str) -> str:
     size = {1: 72, 2: 72, 3: 64, 4: 52}.get(len(number), 40)
     return (
         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
-        f'<td bgcolor="{PANEL}" style="{_field(PANEL)};border-radius:20px;padding:18px 16px 24px">'
+        f'<td class="mw-panel" bgcolor="{CARD}" style="{_field(CARD)};border:1px solid {EDGE};border-radius:20px;padding:18px 16px 24px">'
         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
         f'<td width="44" valign="top">{_orb("green", 36)}</td>'
         f'<td></td>'
         f'<td width="52" align="right" valign="top">{_orb("orange", 48)}</td>'
         "</tr></table>"
-        f'<p style="margin:8px 0 0;{DISPLAY};font-size:{size}px;line-height:1;color:{GREEN};text-align:center">{_e(number)}</p>'
-        f'<p style="margin:10px 12px 0;{SANS};font-size:16px;line-height:1.3;font-weight:700;color:#ffffff;text-align:center">'
+        f'<p class="mw-green" style="margin:8px 0 0;{DISPLAY};font-size:{size}px;line-height:1;color:{GREEN_TEXT};text-align:center">{_e(number)}</p>'
+        f'<p class="mw-head" style="margin:10px 12px 0;{SANS};font-size:16px;line-height:1.3;font-weight:700;color:{TEXT};text-align:center">'
         f"{_e(label)}</p>"
         "</td></tr></table>"
     )
@@ -324,7 +365,7 @@ def _ticket_date(c: dict[str, str]) -> str:
 def _button(label: str, url: str) -> str:
     return (
         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
-        f'<td align="center" bgcolor="{GREEN}" style="background:{GREEN};border-radius:99px">'
+        f'<td class="mw-btn" align="center" bgcolor="{GREEN}" style="background-color:{GREEN};background-image:linear-gradient({GREEN},{GREEN});border-radius:99px">'
         f'<a href="{_e(url)}" target="_blank" style="display:block;padding:17px 24px;{SANS};font-size:17px;'
         f'line-height:22px;font-weight:800;color:{INK};text-decoration:none">{_e(label)}</a></td></tr></table>'
     )
@@ -332,27 +373,44 @@ def _button(label: str, url: str) -> str:
 
 def _heading(text: str, lang: str, size: int = 26) -> str:
     return (
-        f'<p style="margin:0;{DISPLAY};font-size:{size}px;line-height:1.1;color:#ffffff">{_e(_upper(text, lang))}</p>'
+        f'<p class="mw-head" style="margin:0;{DISPLAY};font-size:{size}px;line-height:1.1;color:{TEXT}">{_e(_upper(text, lang))}</p>'
     )
 
 
-def _paragraph(text: str, color: str = BODY, size: int = 16, align: str = "left") -> str:
+def _tone(color: str) -> str:
+    if color in (MUTED, MUTED_L):
+        return "mw-muted"
+    if color in ("#ffffff", "#fff", TEXT):
+        return "mw-head"
+    return "mw-ink"
+
+
+def _paragraph(text: str, color: str = TEXT, size: int = 16, align: str = "left") -> str:
     return (
-        f'<p style="margin:0 0 14px;{SANS};font-size:{size}px;line-height:1.55;color:{color};text-align:{align}">'
+        f'<p class="{_tone(color)}" style="margin:0 0 14px;{SANS};font-size:{size}px;line-height:1.55;color:{color};text-align:{align}">'
         f"{text}</p>"
     )
 
 
+def _share_handles(lang: str) -> str:
+    return _AND[lang].join(TAG_HANDLES)
+
+
 def _follow_html(label: str) -> str:
     links = " &nbsp;·&nbsp; ".join(
-        f'<a href="{_e(url)}" target="_blank" style="color:#ffffff;text-decoration:none;font-weight:700">{_e(name)}</a>'
+        f'<a class="mw-head" href="{_e(url)}" target="_blank" style="color:{TEXT};text-decoration:none;font-weight:700">{_e(name)}</a>'
         for name, url in FOLLOW
     )
     return (
-        f'<p style="margin:0 0 14px;{SANS};font-size:13px;line-height:1.6;color:{MUTED}">'
-        f'<span style="{SANS};font-size:13px;font-weight:800;color:{GREEN}">'
+        f'<p class="mw-muted" style="margin:0 0 14px;{SANS};font-size:13px;line-height:1.6;color:{MUTED_L}">'
+        f'<span class="mw-green" style="{SANS};font-size:13px;font-weight:800;color:{GREEN_TEXT}">'
         f"{_e(label)}</span><br>{links}</p>"
     )
+
+
+def _reply_ready() -> bool:
+    """Show the reply invitation only when a Reply-To address is configured."""
+    return bool(settings.mail_reply_to.strip())
 
 
 def _footer_text(c: dict[str, str], footer: str, leave: Optional[str], lang: str) -> str:
@@ -368,31 +426,34 @@ def _shell(lang: str, preheader: str, inner: str, footer_text: str, leave: Optio
     c = _COPY[lang]
     privacy_url = f"{SITE}/privacy?lang={_site_lang(lang)}"
     leave_html = (
-        f'<a href="{_e(leave)}" style="color:{LINK};text-decoration:underline">{_e(c["leave"])}</a> &nbsp;·&nbsp; '
+        f'<a class="mw-link" href="{_e(leave)}" style="color:{LINK_L};text-decoration:underline">{_e(c["leave"])}</a> &nbsp;·&nbsp; '
         if leave
         else ""
     )
     # Zero-width spacers keep the inbox preview from pulling in body text after the preheader.
     pad = "&#847;&zwnj;&nbsp;" * 60
+    style = f"<style type=\"text/css\">{SCHEME_CSS}</style>"
     return (
         "<!DOCTYPE html>"
         f'<html lang="{mailer_copy.HTML_LANG.get(lang, lang)}"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
-        '<meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark">'
+        '<meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark">'
+        f"{style}"
         '<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,600;0,700;0,800;1,900&amp;display=swap" rel="stylesheet">'
         "<title>MoviesWrapped</title></head>"
-        f'<body style="margin:0;padding:0;background:{INK}" bgcolor="{INK}">'
-        f'<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:{INK}">{_e(preheader)}{pad}</div>'
-        f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{INK}" style="width:100%;max-width:100%;{_field()}">'
+        f'<body class="body mw-page" style="margin:0;padding:0;{_field()}" bgcolor="{PAGE}">'
+        f"{style}"
+        f'<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:{PAGE}">{_e(preheader)}{pad}</div>'
+        f'<table class="mw-page" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{PAGE}" style="width:100%;max-width:100%;{_field()}">'
         '<tr><td align="center" style="padding:16px 12px 36px">'
         f'<table role="presentation" lang="{mailer_copy.HTML_LANG.get(lang, lang)}" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:520px">'
         f"{inner}"
-        f'<tr><td style="padding:28px 4px 0;border-top:1px solid {LINE}">'
-        f'<p style="margin:0 0 10px;{SANS};font-size:18px;font-weight:800;letter-spacing:-0.02em;color:#ffffff">movieswrapped</p>'
+        f'<tr><td class="mw-rule" style="padding:28px 4px 0;border-top:1px solid {EDGE}">'
+        f'<p class="mw-head" style="margin:0 0 10px;{SANS};font-size:18px;font-weight:800;letter-spacing:-0.02em;color:{TEXT}">movieswrapped</p>'
         f"{_follow_html(c['follow'])}"
-        f'<p style="margin:0 0 10px;{SANS};font-size:12px;line-height:1.6;color:{MUTED}">{_e(footer_text)} {_e(c["fan"])}</p>'
-        f'<p style="margin:0;{SANS};font-size:12px;line-height:1.6;color:{MUTED}">{leave_html}'
-        f'<a href="{privacy_url}" style="color:{LINK};text-decoration:underline">{_e(c["privacy"])}</a></p>'
+        f'<p class="mw-muted" style="margin:0 0 10px;{SANS};font-size:12px;line-height:1.6;color:{MUTED_L}">{_e(footer_text)} {_e(c["fan"])}</p>'
+        f'<p class="mw-muted" style="margin:0;{SANS};font-size:12px;line-height:1.6;color:{MUTED_L}">{leave_html}'
+        f'<a class="mw-link" href="{privacy_url}" style="color:{LINK_L};text-decoration:underline">{_e(c["privacy"])}</a></p>'
         "</td></tr></table></td></tr></table></body></html>"
     )
 
@@ -423,12 +484,12 @@ def _hero(kicker: str, heading: str, username: str, lang: str) -> str:
     wrap = "keep-all" if lang == "zh-tw" else "normal"
     return (
         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
-        f'<td bgcolor="{INK}" style="{_field()};border-radius:20px;padding:22px 16px 20px">'
+        f'<td class="mw-hero mw-panel" bgcolor="{CARD}" style="{_field(CARD)};border:1px solid {EDGE};border-radius:20px;padding:22px 16px 20px">'
         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
-        f'<td valign="middle"><p lang="en" style="margin:0;{SANS};font-size:13px;font-weight:800;letter-spacing:0.08em;color:#ffffff">{_e(kicker)}</p></td>'
+        f'<td valign="middle"><p class="mw-head" lang="en" style="margin:0;{SANS};font-size:13px;font-weight:800;letter-spacing:0.08em;color:{TEXT}">{_e(kicker)}</p></td>'
         f'<td width="92" align="right" valign="top">{_orb("orange", 84)}</td>'
         "</tr></table>"
-        f'<p style="margin:16px 0;{DISPLAY};font-size:{size}px;line-height:1;color:#ffffff;word-break:{wrap}">'
+        f'<p class="mw-head" style="margin:16px 0;{DISPLAY};font-size:{size}px;line-height:1;color:{TEXT};word-break:{wrap}">'
         f"{_e(_upper(heading, lang))}</p>"
         f"{_username_tag(username)}"
         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:14px"><tr>'
@@ -455,6 +516,43 @@ def _fmt_day(iso: Optional[str], lang: str) -> Optional[str]:
     if lang in mailer_copy.DAY_FORMAT:
         return mailer_copy.DAY_FORMAT[lang].format(day=day, month=name)
     return f"{day} {name}" if lang == "tr" else f"{name[:3]} {day}"
+
+
+def _year_bookends(entries: Any, year: int) -> tuple[Optional[str], Optional[str]]:
+    """First and last dated titles. The email lists neither film."""
+    dated: list[tuple[str, str]] = []
+    for entry in entries if isinstance(entries, list) else []:
+        if not isinstance(entry, dict):
+            continue
+        day, title = entry.get("watch_date"), entry.get("title")
+        if isinstance(day, str) and day.startswith(f"{year}-") and isinstance(title, str) and title.strip():
+            dated.append((day[:10], title.strip()))
+    if len(dated) < 2:
+        return None, None
+    dated.sort()
+    first, last = dated[0][1], dated[-1][1]
+    if first == last:
+        return None, None
+    return first, last
+
+
+def _open_reason(
+    c: dict[str, str],
+    count: int,
+    stats: dict[str, Any],
+    top: list[dict[str, Any]],
+    lang: str,
+    entries: Any = None,
+    year: int = 2026,
+) -> str:
+    """Tease wrap-only story. Do not repeat the highlight stats already in the email."""
+    del stats, top, lang
+    first, last = _year_bookends(entries, year)
+    if count and first and last:
+        return c["open_why"].format(first=first, last=last)
+    if count:
+        return c["open_why_short"].format(count=count)
+    return ""
 
 
 def _fmt_month(ym: Optional[str], lang: str) -> Optional[str]:
@@ -505,13 +603,14 @@ def _month_chart(months: list[int], lang: str) -> str:
         bar = (
             f'<div style="height:{max(6, round(120 * n / top))}px;border-radius:7px;{fill};font-size:0;line-height:0">&nbsp;</div>'
             if n
-            else f'<div style="height:3px;border-radius:2px;background:{LINE};font-size:0;line-height:0">&nbsp;</div>'
+            else f'<div class="mw-bar0" style="height:3px;border-radius:2px;background:{EDGE};font-size:0;line-height:0">&nbsp;</div>'
         )
-        tone = GREEN if best else "#ffffff"
+        tone = GREEN_TEXT if best else TEXT
+        tone_class = ' class="mw-green"' if best else ' class="mw-head"'
         cells.append(
             f'<td width="8.33%" valign="bottom" align="center" style="padding:0 3px">'
-            f'<p style="margin:0 0 5px;{SANS};font-size:12px;line-height:1;font-weight:700;color:{tone}">{n or "&nbsp;"}</p>{bar}'
-            f'<p style="margin:7px 0 0;{SANS};font-size:12px;line-height:1;color:{MUTED}">{i + 1 if lang == "zh-tw" else _MONTHS[lang][i][0].upper()}</p></td>'
+            f'<p{tone_class} style="margin:0 0 5px;{SANS};font-size:12px;line-height:1;font-weight:700;color:{tone}">{n or "&nbsp;"}</p>{bar}'
+            f'<p class="mw-muted" style="margin:7px 0 0;{SANS};font-size:12px;line-height:1;color:{MUTED_L}">{i + 1 if lang == "zh-tw" else _MONTHS[lang][i][0].upper()}</p></td>'
         )
     return (
         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed">'
@@ -572,17 +671,17 @@ def build_confirmation(
         [c["heading"], *ticket_text, *lines, f"{c['invite_line']} {invite_url}", _footer_text(c, c["footer"], leave, lang)]
     )
 
-    perforation = f"border-top:2px dashed {LINE}"
+    perforation = f"border-top:2px dashed {EDGE}"
     ticket = (
         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate">'
-        f'<tr><td bgcolor="{PANEL}" style="background:{PANEL};border-radius:14px;padding:22px 22px 18px;border:1px solid {LINE}">'
-        f'<p style="margin:0;{SANS};font-size:14px;font-weight:700;color:{GREEN}">{_e(c["ticket"])}</p>'
+        f'<tr><td class="mw-panel mw-line" bgcolor="{CARD}" style="{_field(CARD)};border-radius:14px;padding:22px 22px 18px;border:1px solid {EDGE}">'
+        f'<p class="mw-green" style="margin:0;{SANS};font-size:14px;font-weight:700;color:{GREEN_TEXT}">{_e(c["ticket"])}</p>'
         f'<div style="height:16px;font-size:0;line-height:0">&nbsp;</div>'
         f"{_username_tag(username)}"
         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:22px">'
-        f'<tr><td style="{perforation};padding-top:14px;{SANS};font-size:14px;font-weight:700;color:#ffffff">{_e(c["seat"])}</td>'
-        f'<td align="right" style="{perforation};padding-top:12px;{DISPLAY};font-size:22px;'
-        f'line-height:1;color:#ffffff;white-space:nowrap">{_e(number or _ticket_date(c))}</td></tr></table>'
+        f'<tr><td class="mw-head mw-rule" style="{perforation};padding-top:14px;{SANS};font-size:14px;font-weight:700;color:{TEXT}">{_e(c["seat"])}</td>'
+        f'<td class="mw-head mw-rule" align="right" style="{perforation};padding-top:12px;{DISPLAY};font-size:22px;'
+        f'line-height:1;color:{TEXT};white-space:nowrap">{_e(number or _ticket_date(c))}</td></tr></table>'
         "</td></tr></table>"
     )
 
@@ -593,7 +692,7 @@ def build_confirmation(
 
     html_lines = [line for line in lines if not (film_count and line == c["teaser"].format(count=count_text))]
     body_html = "".join(
-        _paragraph(_e(line).replace("@" + user, f'<strong style="color:#ffffff">@{user}</strong>'))
+        _paragraph(_e(line).replace("@" + user, f'<strong class="mw-strong" style="color:{TEXT}">@{user}</strong>'))
         for line in html_lines
     )
 
@@ -602,7 +701,7 @@ def build_confirmation(
         + _row(body_html, "18px 8px 12px")
         + _row(ticket, "6px 0 26px")
         + (_row(teaser_block, "10px 0 28px") if teaser_block else "")
-        + _row(_paragraph(_e(c["invite_line"]), BODY, 16) + _button(c["invite"], invite_url), "0 8px 34px")
+        + _row(_paragraph(_e(c["invite_line"]), TEXT, 16) + _button(c["invite"], invite_url), "0 8px 34px")
     )
     preheader = c["preheader"].format(username=username)
     return {
@@ -678,16 +777,24 @@ def build_wrap(username: str, locale: str, wrap: dict[str, Any], leave: Optional
             c["top"] + "\n" + "\n".join(f"{i}. {t['title']} {_stars(t.get('rating'))}" for i, t in enumerate(top, 1))
         )
     image = share_image_url(wrap) if count else None
+    reason = _open_reason(c, count, stats, top, lang, wrap.get("entries") if count else None, int(wrap.get("year") or 2026))
+    if reason:
+        text_parts.append(reason)
     text_parts.append(f"{c['cta']}: {url}")
-    if image:
-        text_parts.append(f"{c['share_tag'].format(handle=_AND[lang].join(TAG_HANDLES))}\n{image}")
+    if count:
+        if image:
+            text_parts.append(f"{c['share_tag'].format(handle=_share_handles(lang))}\n{image}")
+        else:
+            text_parts.append(c["share_post"].format(handle=_share_handles(lang)))
+    if _reply_ready():
+        text_parts.append(c["reply_line"])
     text_parts.append(_footer_text(c, c["wrap_footer"], leave, lang))
     text = "\n\n".join(text_parts)
 
     # HTML
     hero = _count_block(str(count), c["film_label"] if count == 1 else c["films_label"], lang)
     if count == 0:
-        hero += f'<div style="height:22px"></div>{_paragraph(_e(c["empty"]), BODY, 16, "center")}'
+        hero += f'<div style="height:22px"></div>{_paragraph(_e(c["empty"]), TEXT, 16, "center")}'
 
     chart_html = ""
     if sum(1 for n in months if n) >= 2:
@@ -703,10 +810,10 @@ def build_wrap(username: str, locale: str, wrap: dict[str, Any], leave: Optional
             cells.append(
                 f'<td width="50%" valign="top" style="padding:5px">'
                 f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
-                f'<td bgcolor="{PANEL}" style="background:{PANEL};border-radius:16px;padding:18px 16px 16px;'
-                f'border-top:4px solid {accents[i]}">'
-                f'<p style="margin:0;{DISPLAY};font-size:28px;line-height:1.05;color:#ffffff">{_e(value)}</p>'
-                f'<p style="margin:6px 0 0;{SANS};font-size:14px;line-height:1.3;font-weight:600;color:{MUTED}">{_e(label)}</p>'
+                f'<td class="mw-panel" bgcolor="{CARD}" style="{_field(CARD)};border-radius:16px;padding:18px 16px 16px;'
+                f'border:1px solid {EDGE};border-top:4px solid {accents[i]}">'
+                f'<p class="mw-head" style="margin:0;{DISPLAY};font-size:28px;line-height:1.05;color:{TEXT}">{_e(value)}</p>'
+                f'<p class="mw-muted" style="margin:6px 0 0;{SANS};font-size:14px;line-height:1.3;font-weight:600;color:{MUTED_L}">{_e(label)}</p>'
                 "</td></tr></table></td>"
             )
         if len(cells) % 2:
@@ -724,26 +831,29 @@ def build_wrap(username: str, locale: str, wrap: dict[str, Any], leave: Optional
             title = _e(t["title"])
             link = t.get("film_url")
             if isinstance(link, str) and link.startswith("https://letterboxd.com/"):
-                title = f'<a href="{_e(link)}" target="_blank" style="color:#ffffff;text-decoration:none">{title}</a>'
+                title = f'<a class="mw-head" href="{_e(link)}" target="_blank" style="color:{TEXT};text-decoration:none">{title}</a>'
             poster = _letterboxd_poster(t.get("poster_url"))
             poster_cell = ""
             if poster:
                 poster_cell = (
                     f'<td width="52" valign="top" style="padding:10px 10px 10px 0">'
                     f'<img src="{_e(poster)}" width="46" height="69" alt="" '
-                    f'style="display:block;width:46px;height:69px;border:0;border-radius:4px;background:{PANEL}"></td>'
+                    f'style="display:block;width:46px;height:69px;border:0;border-radius:4px;background:{CARD}"></td>'
                 )
-            border = f"border-top:1px solid {LINE};" if i > 1 else ""
+            border = f"border-top:1px solid {EDGE};" if i > 1 else ""
+            rule = " mw-rule" if i > 1 else ""
             items.append(
-                f'<tr><td width="28" valign="top" style="{border}padding:13px 0;{DISPLAY};font-size:22px;line-height:24px;color:{GREEN}">{i}</td>'
+                f'<tr><td width="28" valign="top" class="mw-green {rule.strip()}" style="{border}padding:13px 0;{DISPLAY};font-size:22px;line-height:24px;color:{GREEN_TEXT}">{i}</td>'
                 f"{poster_cell}"
-                f'<td valign="middle" style="{border}padding:14px 8px 14px 0;{SANS};font-size:16px;line-height:22px;font-weight:700;color:#ffffff">{title}</td>'
-                f'<td align="right" valign="middle" style="{border}padding:14px 0;{SANS};font-size:15px;line-height:22px;'
-                f'color:{GREEN};white-space:nowrap">{_stars(t.get("rating"))}</td></tr>'
+                f'<td class="mw-head{rule}" valign="middle" style="{border}padding:14px 8px 14px 0;{SANS};font-size:16px;line-height:22px;font-weight:700;color:{TEXT}">{title}</td>'
+                f'<td class="mw-green {rule.strip()}" align="right" valign="middle" style="{border}padding:14px 0;{SANS};font-size:15px;line-height:22px;'
+                f'color:{GREEN_TEXT};white-space:nowrap">{_stars(t.get("rating"))}</td></tr>'
             )
         top_html = (
             f'{_heading(c["top"], lang)}<div style="height:8px"></div>'
-            f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">{"".join(items)}</table>'
+            f'<table class="mw-panel" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{CARD}" '
+            f'style="{_field(CARD)};border:1px solid {EDGE};border-radius:16px;padding:4px 12px">'
+            f"{''.join(items)}</table>"
         )
 
     share_html = ""
@@ -752,10 +862,16 @@ def build_wrap(username: str, locale: str, wrap: dict[str, Any], leave: Optional
             f'<a href="{_e(image)}" target="_blank" style="text-decoration:none">'
             f'<img src="{_e(image)}" width="100%" alt="{_e(c["share_alt"].format(username=username))}" '
             f'style="display:block;width:100%;max-width:520px;height:auto;border:0;border-radius:12px"></a>'
-            f'<p style="margin:14px 0 4px;{SANS};font-size:18px;font-weight:800;line-height:1.3;color:#ffffff;text-align:center">'
-            f'{_e(c["share_tag"].format(handle=_AND[lang].join(TAG_HANDLES)))}</p>'
-            + _paragraph(_e(c["share_save"]), MUTED, 13, "center")
+            f'<p class="mw-head" style="margin:14px 0 4px;{SANS};font-size:18px;font-weight:800;line-height:1.3;color:{TEXT};text-align:center">'
+            f'{_e(c["share_tag"].format(handle=_share_handles(lang)))}</p>'
+            + _paragraph(_e(c["share_save"]), MUTED_L, 13, "center")
         )
+
+    handles = _share_handles(lang)
+    reason_html = _paragraph(_e(reason), TEXT, 16, "center") if reason else ""
+    share_step = ""
+    if count and not image:
+        share_step = _paragraph(_e(c["share_post"].format(handle=handles)), TEXT, 16, "center")
 
     inner = (
         _row(_hero(c["wrap_kicker"], c["wrap_heading"], username, lang))
@@ -763,18 +879,21 @@ def build_wrap(username: str, locale: str, wrap: dict[str, Any], leave: Optional
         + (_row(chart_html, "0 8px 20px") if chart_html else "")
         + (_row(tile_html, "0 3px 34px") if tile_html else "")
         + (_row(top_html, "0 8px 30px") if top_html else "")
+        + (_row(reason_html, "0 8px 12px") if reason_html else "")
         + _row(_button(c["cta"], url), "0 8px 16px")
+        + (_row(share_step, "0 8px 10px") if share_step else "")
         + (_row(
             _paragraph(
-                f'{_e(c["share_line"])}<br><a href="{_e(url)}" style="color:{LINK};text-decoration:underline">'
+                f'{_e(c["share_line"])}<br><a class="mw-link" href="{_e(url)}" style="color:{LINK_L};text-decoration:underline">'
                 f"movieswrapped.com/year?u={_e(username)}</a>",
-                MUTED,
+                MUTED_L,
                 13,
                 "center",
             ),
             "0 0 26px",
         ) if count else _row("", "0 0 12px"))
         + (_row(share_html, "0 0 30px") if share_html else "")
+        + (_row(_paragraph(_e(c["reply_line"]), TEXT, 16, "center"), "0 8px 26px") if _reply_ready() else "")
     )
     preheader = (c["wrap_preheader"] if count else c["wrap_preheader_empty"]).format(count=count)
     return {
@@ -843,7 +962,7 @@ def build_leave_page(locale: str, state: str, username: str = "", action: str = 
         f"<title>{_e(heading)} · MoviesWrapped</title>"
         '<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,700;0,800;1,900&amp;display=swap" rel="stylesheet">'
         "</head>"
-        f'<body style="margin:0;padding:0 20px 56px;min-height:100vh;box-sizing:border-box;{_field()}" bgcolor="{INK}">'
+        f'<body style="margin:0;padding:0 20px 56px;min-height:100vh;box-sizing:border-box;{_field(INK)}" bgcolor="{INK}">'
         '<div style="max-width:460px;margin:0 auto">'
         f'<p style="margin:0;padding:24px 0 48px;{SANS};font-size:18px;font-weight:800;letter-spacing:-0.02em;color:#ffffff">movieswrapped</p>'
         f'<h1 style="margin:0 0 24px;{DISPLAY};font-size:42px;line-height:1.02;color:#ffffff">'
@@ -1002,7 +1121,7 @@ def build_nowrap(username: str, locale: str, reason: str, leave: Optional[str] =
     inner = (
         _row(_hero(c["wrap_kicker"], c["nowrap_heading"], username, lang))
         + _row(_paragraph(_e(why)), "4px 8px 14px")
-        + _row(_paragraph(_e(nxt), MUTED), "0 8px 26px")
+        + _row(_paragraph(_e(nxt), MUTED_L), "0 8px 26px")
         + _row(_button(cta, url), "0 8px 30px")
     )
     return {

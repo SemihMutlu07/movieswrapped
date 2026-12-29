@@ -16,7 +16,12 @@ for l in('en','tr','es','pt-br','id','zh-tw'):
     c=m.build_confirmation('semihmutsuz',l,166,False,'#');w=m.build_wrap('semihmutsuz',l,W,'#');e=m.build_wrap('semihmutsuz',l,{'stats':{'entry_count':0}},'#')
     E[l]={'join':[c['subject'],c['html'],c['text']],'wrap':[w['subject'],w['html'],w['text']],'empty':[e['subject'],e['html'],e['text']],'ask':['',m.build_leave_page(l,'ask','semihmutsuz','#'),''],'done':['',m.build_leave_page(l,'done'),'']}
 def body(h):
-    st,inn=re.search(r'<body style="([^"]*)"[^>]*>(.*)</body>',h,re.S).groups();return f'<div style="{st}">{inn}</div>'
+    m=re.search(r'<body([^>]*)>(.*)</body>',h,re.S)
+    attrs,inn=m.group(1),m.group(2)
+    st=re.search(r'style="([^"]*)"',attrs).group(1)
+    cls=re.search(r'class="([^"]*)"',attrs)
+    klass=f' class="{cls.group(1)}"' if cls else ''
+    return f'<div{klass} style="{st}">{inn}</div>'
 for l in E:
     for k in E[l]:E[l][k][1]=body(E[l][k][1])
 data=json.dumps(E,ensure_ascii=False).replace('</','<\\/')
