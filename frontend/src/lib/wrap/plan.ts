@@ -222,6 +222,26 @@ export function bestRating(films: StoryFilm[]): number {
 /** How many streak nights the chain can show. A longer run keeps the last nights, in order. */
 export const STREAK_SLOTS = 8
 
+/** Dot grid for the hours card. At most 200 dots. Orange is a full day, or a full week once each dot is several hours. */
+export function hoursDots(hours: number): { raw: number, step: number, count: number, markHours: number, unit: 'day' | 'week' } {
+  const raw = Math.max(1, Math.round(hours))
+  if (raw <= 200) return { raw, step: 1, count: raw, markHours: 24, unit: 'day' }
+  let step = Math.ceil(raw / 200)
+  while (168 % step !== 0) step += 1
+  while (Math.ceil(raw / step) > 200) {
+    step += 1
+    while (168 % step !== 0) step += 1
+  }
+  return { raw, step, count: Math.ceil(raw / step), markHours: 168, unit: 'week' }
+}
+
+/** True when this dot is the one that finishes a full day or a full week. */
+export function hoursDotHot(index: number, step: number, raw: number, markHours: number): boolean {
+  const before = index * step
+  const after = Math.min(raw, (index + 1) * step)
+  return Math.floor(after / markHours) > Math.floor(before / markHours)
+}
+
 /** Consecutive nights of a streak. Longer runs show the closing nights so the dates stay next to each other. */
 export function streakNights(start: string, days: number, slots = STREAK_SLOTS): { date: string, number: number }[] {
   const count = Math.min(slots, Math.max(0, days))

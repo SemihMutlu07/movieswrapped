@@ -20,6 +20,8 @@ import {
   filmsBySlugs,
   fiveStarFilms,
   fiveStarUniqueCount,
+  hoursDotHot,
+  hoursDots,
   personFilms,
   uniqueSlugCount,
   type WrapCardId,
@@ -301,9 +303,7 @@ function HoursCard({ story, copy, locale, elapsed, motion }: CardProps) {
   const days = hours / 24
   const short = days < 1
   const missingRuntime = story.films.some((film) => film.runtime == null)
-  const raw = Math.max(1, Math.round(hours))
-  const step = raw > 200 ? Math.ceil(raw / 200) : 1
-  const count = Math.ceil(raw / step)
+  const { raw, step, count, markHours, unit } = hoursDots(hours)
   const [boxRef, box] = useBox<HTMLDivElement>()
   const cols = box.w > 0 && box.h > 0 ? dotColumns(count, box.w, box.h) : count <= 8 ? count : Math.ceil(Math.sqrt(count))
   const rows = Math.ceil(count / cols)
@@ -335,7 +335,7 @@ function HoursCard({ story, copy, locale, elapsed, motion }: CardProps) {
                 const col = index % cols
                 const cx = ((col + 0.5) * box.w) / cols
                 const cy = ((row + 0.5) * box.h) / rows
-                const hot = (index + 1) % 24 === 0
+                const hot = hoursDotHot(index, step, raw, markHours)
                 return (
                   <circle key={index} cx={cx} cy={cy} r={radius} fill={hot ? 'url(#wr-dot-orange)' : 'url(#wr-dot-green)'} stroke="rgba(255,255,255,0.24)" strokeWidth={Math.max(0.4, radius * 0.04)} opacity={index < shown ? 1 : 0} />
                 )
@@ -343,7 +343,7 @@ function HoursCard({ story, copy, locale, elapsed, motion }: CardProps) {
             </svg>
           ) : null}
         </div>
-        <p className="wr-line wr-up" style={{ ...delay(1.05), marginTop: '2.2cqw', fontSize: '3.6cqw' }}>{copy.hoursLegend(wrapInt(locale, step), step)}</p>
+        <p className="wr-line wr-up" style={{ ...delay(1.05), marginTop: '2.2cqw', fontSize: '3.6cqw' }}>{copy.hoursLegend(wrapInt(locale, step), step, unit)}</p>
         {short
           ? <Line parts={copy.hoursShort} className="wr-line wr-up" style={{ ...delay(1.2), marginTop: '2.2cqw' }} />
           : <Line parts={copy.hoursLine(wrapNumber(locale, Math.round(days * 10) / 10))} className="wr-line wr-up" style={{ ...delay(1.2), marginTop: '2.2cqw' }} />}
@@ -412,7 +412,7 @@ function FiveCard({ story, copy, locale, elapsed, motion }: CardProps) {
 
 function PersonCard({ id, role, story, copy, locale, motion }: CardProps & { id: '08-oyuncu' | '26-yonetmen', role: 'actor' | 'director' }) {
   const person = role === 'actor' ? story.actor : story.directors[0] ?? null
-  const films = person ? personFilms(person.films, person.films.length) : []
+  const films = person ? personFilms(person.films, 15) : []
   const fetchedPhoto = usePersonPhoto(person?.name, role)
   if (!person) return null
   const scorsese = role === 'director' && /scorsese/i.test(person.name)
@@ -464,6 +464,7 @@ function PersonCard({ id, role, story, copy, locale, motion }: CardProps & { id:
             </div>
           ))}
         </div>
+        {count > films.length ? <p className="wr-line wr-up" style={{ ...delay(1), marginTop: '2.2cqw' }}>{copy.fiveMore(wrapInt(locale, count - films.length))}</p> : null}
       </div>
     </Shell>
   )

@@ -12,7 +12,7 @@ import { wrapCopy, wrapDate, wrapInt, wrapOneDecimal } from './copy'
 import { parseFilmTwin } from '@/lib/story-year/filmTwin'
 import { WRAP_LOCALES, resolveWrapLocale, wrapLocaleFromQuery } from './locale'
 import { SCENES } from './orbs'
-import { WRAP_CARD_IDS, clubOf, clubRoad, crownFilms, fiveStarFilms, fiveStarUniqueCount, personFilms, streakNights, uniqueSlugCount, weekOf, wrapPlan } from './plan'
+import { WRAP_CARD_IDS, clubOf, clubRoad, crownFilms, fiveStarFilms, fiveStarUniqueCount, hoursDotHot, hoursDots, personFilms, streakNights, uniqueSlugCount, weekOf, wrapPlan } from './plan'
 import { SHARE_COLORS, SHARE_DESIGNS, isCanvasShareDesign, shareDesigns } from './share'
 import { wrapTitles } from './titles'
 import { verdictPair } from './verdict'
@@ -490,6 +490,18 @@ describe('wrap card numbers', () => {
     const director = render(<WrapCardView story={story} card="26-yonetmen" copy={wrapCopy('en')} locale="en" motion={false} />)
     expect(director.container.querySelectorAll('.wr-pg .fi')).toHaveLength(15)
     expect(director.container.querySelector('.wr-pg')?.getAttribute('data-cols')).toBe('5')
+    expect(director.container.textContent).not.toMatch(/\+\d+ more/)
+  })
+
+  it('caps a large actor grid at 15 posters and says how many more', () => {
+    const story = structuredClone(yearStoryFromPayload(fixture('with-credits').payload))
+    const source = story.films.find((film) => filmImageSrc(film))
+    if (!source) throw new Error('with-credits needs a poster')
+    if (!story.actor) throw new Error('with-credits needs an actor')
+    story.actor.films = Array.from({ length: 22 }, (_, index) => ({ ...source, slug: `many-${index}`, title: `Many ${index}`, displayTitle: `Many ${index}` }))
+    const { container } = render(<WrapCardView story={story} card="08-oyuncu" copy={wrapCopy('en')} locale="en" motion={false} />)
+    expect(container.querySelectorAll('.wr-pg .fi')).toHaveLength(15)
+    expect(container.textContent).toContain('+7 more')
   })
 
   it('keeps a long streak on consecutive nights and still lands on the full count', () => {
@@ -529,12 +541,21 @@ describe('wrap card numbers', () => {
   })
 
   it('explains the hours dots in every wrap language', () => {
+    expect(hoursDots(48)).toMatchObject({ step: 1, unit: 'day', markHours: 24 })
+    expect(hoursDotHot(23, 1, 48, 24)).toBe(true)
+    expect(hoursDotHot(22, 1, 48, 24)).toBe(false)
+    const scaled = hoursDots(1353)
+    expect(scaled.count).toBeLessThanOrEqual(200)
+    expect(scaled.unit).toBe('week')
+    expect(168 % scaled.step).toBe(0)
     for (const locale of WRAP_LOCALES) {
-      expect(wrapCopy(locale).hoursLegend('1', 1).length).toBeGreaterThan(8)
+      expect(wrapCopy(locale).hoursLegend('1', 1, 'day').length).toBeGreaterThan(8)
+      expect(wrapCopy(locale).hoursLegend('7', 7, 'week').length).toBeGreaterThan(8)
       expect(wrapCopy(locale).fiveMore('3').length).toBeGreaterThan(2)
+      expect(wrapCopy(locale).hoursLegend('7', 7, 'week')).not.toMatch(/24/)
     }
     const story = yearStoryFromPayload(fixture('heavy').payload)
     const { container } = render(<WrapCardView story={story} card="23-saat" copy={wrapCopy('en')} locale="en" motion={false} />)
-    expect(container.textContent).toMatch(/Orange marks every 24 dots/)
+    expect(container.textContent).toMatch(/Orange is one full (day|week)/)
   })
 })

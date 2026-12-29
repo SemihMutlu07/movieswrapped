@@ -116,7 +116,7 @@ export function YearShareCard({
               {months.map((month, index) => <p key={month.month} className="li"><i>{index + 1}</i><span>{EN.month(month.month)}</span><em>{month.count}</em></p>)}
             </div>
           </div>
-          <div className="cols low" style={{ top: px(hasType ? 428 : 440) }}>
+          <div className="cols low" style={{ top: px(hasType ? 448 : 460) }}>
             <div>
               <p className="small">Films watched</p>
               <p className="huge" style={{ fontSize: px(Math.min(50, 120 / nameWidthEm(n(count)))), marginTop: px(8) }}>{n(count)}</p>

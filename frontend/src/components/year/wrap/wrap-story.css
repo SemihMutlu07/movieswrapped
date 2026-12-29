@@ -1504,8 +1504,9 @@
 .wr-share .round img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
 .wr-share .at { position: absolute; left: calc(17 * var(--s)); }
 .wr-share .cols { position: absolute; left: calc(20 * var(--s)); right: calc(20 * var(--s)); display: grid; grid-template-columns: 1.1fr 1fr; gap: calc(14 * var(--s)); }
+.wr-share .cols:not(.low) { max-height: calc(176 * var(--s)); overflow: hidden; }
 .wr-share .cols > div { min-width: 0; }
-.wr-share .li { display: flex; align-items: flex-start; gap: calc(6 * var(--s)); margin-top: calc(5 * var(--s)); font-size: calc(13 * var(--s)); font-weight: 800; line-height: 1.2; }
+.wr-share .li { display: flex; align-items: flex-start; gap: calc(6 * var(--s)); margin-top: calc(3 * var(--s)); font-size: calc(11.5 * var(--s)); font-weight: 800; line-height: 1.12; }
 .wr-share .li i { flex: none; width: calc(9 * var(--s)); font-style: normal; opacity: 0.75; }
 .wr-share .li span { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
 .wr-share .li em { margin-left: auto; font-style: normal; }
