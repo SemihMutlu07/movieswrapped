@@ -81,4 +81,25 @@ describe('PosterGuessGame accessibility and focus', () => {
     expect(screen.getByRole('button', { name: 'Tahmin et' })).toBeInTheDocument();
     expect(screen.getByPlaceholderText('Bu hangi film? Öneriler için yazmaya başla')).toBeInTheDocument();
   });
+
+  it('cancels the suggestion close timer when the game unmounts', () => {
+    const ids: Array<ReturnType<typeof setTimeout>> = [];
+    const realSet = globalThis.setTimeout;
+    const setSpy = vi.spyOn(globalThis, 'setTimeout').mockImplementation(((handler: TimerHandler, timeout?: number, ...args: unknown[]) => {
+      const id = realSet(handler, timeout, ...args);
+      if (timeout === 100) ids.push(id);
+      return id;
+    }) as typeof setTimeout);
+    const clearSpy = vi.spyOn(globalThis, 'clearTimeout');
+    try {
+      const { unmount } = renderGame();
+      fireEvent.blur(screen.getByRole('combobox'));
+      expect(ids).toHaveLength(1);
+      unmount();
+      expect(clearSpy).toHaveBeenCalledWith(ids[0]);
+    } finally {
+      setSpy.mockRestore();
+      clearSpy.mockRestore();
+    }
+  });
 });
