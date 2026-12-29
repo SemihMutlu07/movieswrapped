@@ -27,6 +27,9 @@ def test_020_only_defines_functions():
 def test_finish_requires_session_owner_and_input_limits():
     sql = _sql(FUNCS)
     assert "and session_id = p_session_id" in sql
+    # analysis_runs.id is uuid on mw_new; comparing it to a text parameter fails at call time.
+    assert "where id = p_id::uuid" in sql
+    assert "where id = p_id\n" not in sql
     assert "char_length(p_session_id) > 100" in sql
     assert "p_score < 0 or p_score > 100" in sql
     assert "pg_column_size(p_summary) > 200000" in sql

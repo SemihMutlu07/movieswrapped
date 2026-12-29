@@ -62,7 +62,7 @@ security definer
 set search_path = public
 as $$
 begin
-  if p_id is null or p_id = '' or char_length(p_id) > 100 then
+  if p_id is null or p_id !~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' then
     raise exception 'invalid run id';
   end if;
   if p_session_id is null or p_session_id = '' or char_length(p_session_id) > 100 then
@@ -84,7 +84,7 @@ begin
          average_rating = p_average_rating,
          total_countries = p_total_countries,
          analysis_version = coalesce(p_analysis_version, analysis_version)
-   where id = p_id
+   where id = p_id::uuid
      and session_id = p_session_id;
 end $$;
 
