@@ -24,7 +24,45 @@ def test_021_enables_rls_and_closes_reads():
     assert not re.search(r"(?im)^\s*(begin|commit|rollback|start transaction)\s*;", sql)
 
 
-def test_rollback_021_restores_public_read():
-    rb21 = _sql(ROLLBACK_021).lower()
-    assert "grant all on public.analysis_runs" in rb21
-    assert "create policy \"public read user sessions\"" in rb21
+PRE_021_POLICIES = {
+    ("user_sessions", "Allow anon insert user_sessions", "insert"),
+    ("user_sessions", "Allow anon select user_sessions", "select"),
+    ("user_sessions", "Allow anon update user_sessions", "update"),
+    ("feedback", "Allow anon insert feedback", "insert"),
+    ("feedback", "Allow anon select feedback", "select"),
+    ("analysis_runs", "Allow anon insert analysis_runs", "insert"),
+    ("analysis_runs", "Allow anon select analysis_runs", "select"),
+    ("analysis_runs", "Allow anon update analysis_runs", "update"),
+    ("ops_runs", "ops_runs_anon_all", "all"),
+    ("ops_runs", "ops_runs_anon_insert", "insert"),
+    ("ops_runs", "ops_runs_anon_select", "select"),
+}
+
+
+def test_rollback_021_restores_exact_pre_021_policies():
+    rb21 = _sql(ROLLBACK_021)
+    created = set(
+        (t, n, c.lower())
+        for n, t, c in re.findall(
+            r'create policy "([^"]+)" on public\.(\w+)\s+as permissive for (\w+) to anon', rb21
+        )
+    )
+    assert created == PRE_021_POLICIES
+    assert rb21.lower().count("create policy") == len(PRE_021_POLICIES)
+
+
+def test_rollback_021_removes_what_021_added_and_never_widens_public():
+    low = _sql(ROLLBACK_021).lower()
+    for name, table in re.findall(r'create policy "([^"]+)" on public\.(\w+)', _sql(CLOSE).lower()):
+        assert f'drop policy if exists "{name}" on public.{table}' in low
+    for table in ("user_sessions", "feedback", "analysis_runs", "ops_runs"):
+        assert f"grant all on public.{table} to anon;" in low
+    assert "to anon, public" not in low
+    assert "to public" not in low
+    assert "authenticated" not in re.sub(r"(?m)^--.*$", "", low)
+    assert "emergency only" in low
+
+
+def test_rollback_files_are_not_forward_migrations():
+    for path in MIGRATIONS.glob("rollback_*.sql"):
+        assert not re.match(r"^\d{3}_", path.name)
