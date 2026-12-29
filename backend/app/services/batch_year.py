@@ -98,6 +98,7 @@ from app.services.letterboxd_posters import (
     film_slug,
     is_letterboxd_poster_url,
     poster_source_for_url,
+    tmdb_poster_denylist,
     tmdb_year_matches,
     truthful_poster_source,
 )
@@ -860,6 +861,7 @@ def enrich_films(
             poster = existing.get("poster_url") if isinstance(existing.get("poster_url"), str) else None
             # A stored Letterboxd poster is done. TMDB fallback rows are retried
             # so a film that later gains a Letterboxd poster can be upgraded.
+            failed_before = int(resolver.stats.get("failed") or 0)
             checked = (
                 bool(existing.get("poster_checked"))
                 and not force
@@ -899,16 +901,30 @@ def enrich_films(
             tmdb_poster = tmdb.get("tmdb_poster") if isinstance(tmdb.get("tmdb_poster"), str) else None
             tmdb_year = tmdb.get("tmdb_year")
             year_ok = tmdb_year_matches(film_year, tmdb_year)
-            fallback = tmdb_poster if tmdb_poster and year_ok and poster_source_for_url(tmdb_poster) == "tmdb" else None
+            denied = slug in tmdb_poster_denylist()
+            # TMDB only when this run confirmed Letterboxd has no poster, the year matches,
+            # and the film is not one whose TMDB poster was cleared as a different movie.
+            fallback = (
+                tmdb_poster
+                if tmdb_poster and year_ok and checked and not denied and poster_source_for_url(tmdb_poster) == "tmdb"
+                else None
+            )
             if checked:
                 merged["poster_checked"] = True
+            # A failed film page is not proof that Letterboxd has no poster.
+            if checked and not poster and int(resolver.stats.get("failed") or 0) == failed_before:
+                merged["no_letterboxd_poster_at"] = merged["updated_at"]
+            elif poster or not checked or int(resolver.stats.get("failed") or 0) > failed_before:
+                merged.pop("no_letterboxd_poster_at", None)
             if poster and is_letterboxd_poster_url(poster):
                 merged["poster_url"] = poster
                 merged["poster_source"] = "letterboxd"
             elif fallback:
                 merged["poster_url"] = fallback
                 merged["poster_source"] = "tmdb"
-            elif poster_source_for_url(existing.get("poster_url")) == "tmdb":
+            elif not checked and not denied and poster_source_for_url(existing.get("poster_url")) == "tmdb":
+                # Letterboxd could not be checked this run (blocked): keep what was there.
+                # Once Letterboxd is checked, an old TMDB poster is never carried forward.
                 merged["poster_url"] = existing.get("poster_url")
                 merged["poster_source"] = "tmdb"
             else:
@@ -1673,6 +1689,11 @@ def main(argv: Optional[list[str]] = None) -> int:
             user_delay=args.user_delay,
             film_delay=args.film_delay,
         )
+        if not result.get("dry_run"):
+            from app.services.verify_posters import check_after_batch
+
+            if not check_after_batch(result, year=args.year, store=args.store):
+                return 1
     except DiaryYearError as exc:
         print(json.dumps({"ok": False, "code": exc.code, "message": exc.message}, ensure_ascii=False, indent=2))
         return 2

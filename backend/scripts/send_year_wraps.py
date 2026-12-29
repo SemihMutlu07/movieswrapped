@@ -199,7 +199,12 @@ async def run(
         return Counter({"waitlist_read_failed": 1})
     blocked = await mailer.suppressed_addresses()
     if blocked is None:
-        print("Resend suppression list not read; suppressed addresses are not pre-skipped (Resend still drops them).")
+        if send:
+            # Fail closed: without the list a bounced or complained address would be mailed
+            # again and its row marked sent while Resend silently drops it.
+            print("Resend suppression list not read; nothing sent. Fix RESEND_API_KEY or retry later.")
+            return Counter({"suppression_read_failed": 1})
+        print("Resend suppression list not read; a real send would stop here (dry run continues).")
     else:
         print(f"{len(blocked)} address(es) on Resend's suppression list will be skipped")
     tally: Counter = Counter()
@@ -329,7 +334,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         preview=None if args.send else args.preview,
     ))
     stopped = tally["wrap_read_failed"] or tally["stopped_quota"] or tally["stopped_failures"]
-    unsafe = tally["waitlist_read_failed"] or tally["sent_status_not_saved"]
+    unsafe = tally["waitlist_read_failed"] or tally["suppression_read_failed"] or tally["sent_status_not_saved"]
     return 1 if tally["failed"] or stopped or unsafe else 0
 
 

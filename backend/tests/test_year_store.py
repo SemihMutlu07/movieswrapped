@@ -278,6 +278,32 @@ def test_live_tmdb_lookup_never_replaces_a_letterboxd_poster():
     assert payload["stats"]["top_rated"][0]["poster_source"] == "letterboxd"
 
 
+def test_read_path_never_serves_a_denied_tmdb_poster(monkeypatch):
+    monkeypatch.setenv("MW_TMDB_POSTER_DENYLIST", "sodoma")
+    wrong = "https://image.tmdb.org/t/p/w342/wrong.jpg"
+    payload = {
+        "entries": [
+            {"title": "Nesting 2", "slug": "nesting-2", "poster_url": wrong, "poster_source": "tmdb"},
+            {"title": "Blank", "slug": "blank-2023"},
+            {"title": "The Tree", "slug": "the-tree-2015", "poster_url": "https://a.ltrbxd.com/tree.jpg"},
+        ],
+        "stats": {"top_rated": [{"title": "Sodoma", "film_url": "https://letterboxd.com/film/sodoma/", "release_year": 1970}]},
+    }
+    calls: list[str] = []
+
+    def lookup(title, year):
+        calls.append(title)
+        return wrong
+
+    fill_posters(payload, {"blank-2023": {"poster_url": wrong, "poster_source": "tmdb"}}, tmdb_lookup=lookup)
+    assert calls == []
+    assert payload["entries"][0]["poster_url"] is None
+    assert payload["entries"][0]["poster_source"] is None
+    assert "poster_url" not in payload["entries"][1]
+    assert payload["entries"][2]["poster_source"] == "letterboxd"
+    assert "poster_url" not in payload["stats"]["top_rated"][0]
+
+
 def _diary(username: str, entries: list[dict]) -> dict:
     return {
         "ok": True,

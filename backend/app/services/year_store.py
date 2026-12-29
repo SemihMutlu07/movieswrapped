@@ -219,8 +219,9 @@ def fill_posters(
     search for a still-blank ``stats.top_rated`` row. Live search never
     replaces a Letterboxd URL. The lookup itself must year-check.
     """
-    from app.services.letterboxd_posters import poster_source_for_url
+    from app.services.letterboxd_posters import poster_source_for_url, tmdb_poster_denylist
 
+    denied = tmdb_poster_denylist()
     stats = payload.get("stats") if isinstance(payload.get("stats"), dict) else {}
     top = [row for row in (stats.get("top_rated") or []) if isinstance(row, dict)]
     entries = [row for row in (payload.get("entries") or []) if isinstance(row, dict)]
@@ -228,6 +229,10 @@ def fill_posters(
     def apply_row(row: dict[str, Any], *, allow_tmdb: bool) -> None:
         slug = film_slug(row)
         url, source = assigned_poster(row, films_by_slug.get(slug))
+        if slug.lower() in denied:
+            allow_tmdb = False
+            if source == "tmdb":
+                url, source = None, None
         if url is None and allow_tmdb and tmdb_lookup is not None:
             year = row.get("release_year")
             if year is None:
