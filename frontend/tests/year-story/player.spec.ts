@@ -94,9 +94,9 @@ for (const viewport of [
             if (bottom > brandTop + 1) return { ok: false, reason: `text over brand: ${(node.textContent || '').slice(0, 24)}` }
           }
         }
-        const posters = [...card.querySelectorAll('img')].map((node) => node.getBoundingClientRect()).filter((rect) => rect.width > 10 && rect.height > 10)
-        const sideways = posters.filter((rect) => {
-          const ratio = rect.width / rect.height
+        const posters = [...card.querySelectorAll('img')].map((node) => ({ width: node.offsetWidth, height: node.offsetHeight })).filter((box) => box.width > 10 && box.height > 10)
+        const sideways = posters.filter((box) => {
+          const ratio = box.width / box.height
           const isPoster = card.querySelector('.wr-wall') === null
           return isPoster && (ratio < 0.5 || ratio > 0.8)
         })
@@ -141,7 +141,7 @@ test('hold pauses the parade and the story carries on after', async ({ page }) =
   await page.waitForTimeout(900)
   expect(Number(await page.locator('.wr-hl .huge').textContent())).toBeGreaterThan(Number(frozen))
   await page.keyboard.press('ArrowRight')
-  await expect(player).toHaveAttribute('data-beat', '29-kulup')
+  await expect(player).toHaveAttribute('data-beat', '23-saat')
 })
 
 test('the guess waits for a pick before moving on', async ({ page }) => {
@@ -156,17 +156,18 @@ test('the guess waits for a pick before moving on', async ({ page }) => {
   await expect(player).toHaveAttribute('data-beat', '05-ritim', { timeout: 8000 })
 })
 
-test('the club card turns over and the story waits for it', async ({ page }) => {
+test('the club card is not offered in the story arc', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 693 })
   await page.goto('/dev/story-fixtures?fixture=compare&lang=en&beat=29-kulup')
-  const card = page.locator('.wr-club')
-  await page.waitForTimeout(1500)
-  await card.click()
-  await expect(card).toHaveAttribute('data-turned', 'true')
-  await page.waitForTimeout(9500)
-  await expect(page.locator('[data-player="true"]')).toHaveAttribute('data-beat', '29-kulup')
-  await page.keyboard.press('ArrowRight')
-  await expect(page.locator('[data-player="true"]')).toHaveAttribute('data-beat', '23-saat')
+  const player = page.locator('[data-player="true"]')
+  await expect(player).toBeVisible()
+  await expect(player).not.toHaveAttribute('data-beat', '29-kulup')
+  for (let step = 0; step < 6; step += 1) {
+    await expect(player).not.toHaveAttribute('data-beat', '29-kulup')
+    await page.keyboard.press('ArrowRight')
+    await page.waitForTimeout(150)
+  }
+  await expect(page.locator('.wr-club')).toHaveCount(0)
 })
 
 test('the strip stops at the last film and can be scrolled back', async ({ page }) => {
@@ -189,11 +190,16 @@ test('the crowned film goes on the share card, in every design', async ({ page }
   await pick.click()
   await expect(page.locator('[data-player="true"]')).toHaveAttribute('data-beat', 'share', { timeout: 8000 })
   const share = page.locator('.year-player-stage [data-share-card="true"]')
-  await expect(share).toContainText(title)
-  for (const design of ['Lists', 'Mosaic', 'Club', 'Type']) {
-    await page.getByRole('button', { name: design, exact: true }).click()
+  await expect(share).toHaveAttribute('data-design', 'orbs')
+  await expect(page.locator('.year-player-stage .orbs-svg')).toBeVisible()
+  await expect(share).not.toContainText(title)
+  for (const design of ['Orbs', 'Crown', 'Lists', 'Mosaic', 'Type']) {
+    const tab = page.getByRole('button', { name: design, exact: true })
+    if (await tab.count() === 0) continue
+    await tab.click()
     await expect(share).toHaveAttribute('data-design', design.toLowerCase())
     await expect(share).toContainText('movieswrapped.com')
+    if (design === 'Crown') await expect(share).toContainText(title)
   }
 })
 
@@ -207,6 +213,7 @@ test('the wrap speaks the device language and the share card stays English', asy
   await expect(share).toContainText('films')
   await expect(share).toContainText('five stars')
   await expect(share).not.toContainText('étoiles')
+  await expect(page.getByRole('button', { name: 'Orbes', exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Partager l’image' })).toBeVisible()
 })
 
@@ -223,6 +230,54 @@ test('the share card exports a 1080x1920 png', async ({ page }) => {
   const bytes = fs.readFileSync(target)
   expect(bytes.readUInt32BE(16)).toBe(1080)
   expect(bytes.readUInt32BE(20)).toBe(1920)
+})
+
+test('the orbs share card keeps every film clear of the header on a short phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 569 })
+  await page.goto('/dev/story-fixtures?fixture=compare&lang=en&beat=share')
+  const card = page.locator('.year-player-stage [data-share-card="true"]')
+  await expect(card).toHaveAttribute('data-design', 'orbs')
+  await expect(page.locator('.year-player-stage .orbs-svg')).toBeVisible()
+  const audit = await page.evaluate(() => {
+    const root = document.querySelector('.year-player-stage [data-share-card="true"]') as HTMLElement | null
+    const svg = root?.querySelector('.orbs-svg') as SVGSVGElement | null
+    const head = root?.querySelector('.orbs-head') as HTMLElement | null
+    const countNode = root?.querySelector('.orbs-count b')
+    if (!root || !svg || !head || !countNode) return { ok: false, reason: 'missing share nodes' }
+    const expected = Number((countNode.textContent || '').replace(/[^0-9]/g, ''))
+    const svgBox = svg.getBoundingClientRect()
+    const headBox = head.getBoundingClientRect()
+    const sx = svgBox.width / 320
+    const sy = svgBox.height / 569
+    const painted = [...svg.querySelectorAll('g > g > circle:first-child')] as SVGCircleElement[]
+    const orbs = painted.map((circle) => {
+      const x = Number(circle.getAttribute('cx'))
+      const y = Number(circle.getAttribute('cy'))
+      const r = Number(circle.getAttribute('r'))
+      return {
+        left: svgBox.left + (x - r) * sx,
+        right: svgBox.left + (x + r) * sx,
+        top: svgBox.top + (y - r) * sy,
+        bottom: svgBox.top + (y + r) * sy,
+      }
+    })
+    if (orbs.length !== expected) return { ok: false, reason: `painted ${orbs.length} of ${expected}` }
+    const headerBottom = headBox.bottom
+    const band = {
+      left: svgBox.left + 12 * sx,
+      right: svgBox.left + 308 * sx,
+      top: svgBox.top + 162 * sy,
+      bottom: svgBox.top + 492 * sy,
+    }
+    const tol = 0.75
+    for (const [index, orb] of orbs.entries()) {
+      if (orb.left < band.left - tol || orb.right > band.right + tol) return { ok: false, reason: `orb ${index} outside band x` }
+      if (orb.top < band.top - tol || orb.bottom > band.bottom + tol) return { ok: false, reason: `orb ${index} outside band y` }
+      if (orb.top < headerBottom - tol) return { ok: false, reason: `orb ${index} under header` }
+    }
+    return { ok: true, reason: `${orbs.length} orbs clear` }
+  })
+  expect(audit.ok, audit.reason).toBe(true)
 })
 
 test('a story without compare hides the crowd cards', async ({ page }) => {

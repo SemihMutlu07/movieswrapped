@@ -29,7 +29,7 @@ import type {
 const STOP = new Set(`
 a an the of and to in is it that for on with as at by from or be this his her they we you i me my your our not but so if just about into over after before then also very can will their them what when where who how which all some any no nor too own same other such only most both each per via
 ve bir bu da de mi mı mu mü ki o ama için ile çok daha en gibi kadar sonra önce ben sen biz siz var yok değil olan olarak diye hem ya veya yani şey şu her hiç göre karşı sadece bile ise eğer çünkü fakat ancak pek az şimdi zaten işte onu bunu şunu bana sana bize size benim senin onun onların kendi seni beni bizi ta
-film filmi filme filmin filmde filmden filmsin filmler filmleri filmlerin filmlere
+film filmi filme filmin filmde filmden filmsin filmler filmleri filmlerin filmlere movie movies films filme filmes pelicula película peliculas películas filmnya filem 电影 影片 電影
 iyi güzel fazla olduğunu böyle değil yok biraz ile
 `.split(/\s+/).filter(Boolean))
 
@@ -97,6 +97,34 @@ function quoteFrom(film: StoryFilm, text: string): StoryQuote {
     dateLabel: formatDayMonth(film.date, 'full'),
     stars: stars(film.rating),
   }
+}
+
+
+/** Up to four excerpts around the repeated word, each cut on word borders. */
+function repeatedCards(films: StoryFilm[], reviews: DiaryReview[], word: string) {
+  const cards: { film: StoryFilm, before: string, word: string, after: string }[] = []
+  for (const review of reviews) {
+    const text = (review.text ?? '').trim()
+    if (!text || /https?:\/\/|youtu\.?be/i.test(text)) continue
+    const film = findFilm(films, review.title, review.date)
+    if (!film) continue
+    const words = Array.from(text.matchAll(/[\p{L}]+/gu))
+    const at = words.findIndex((item) => item[0].toLocaleLowerCase('tr-TR') === word)
+    if (at < 0) continue
+    const from = Math.max(0, at - 5)
+    const to = Math.min(words.length - 1, at + 5)
+    const start = words[from].index ?? 0
+    const wordStart = words[at].index ?? 0
+    const wordEnd = wordStart + words[at][0].length
+    const end = (words[to].index ?? 0) + words[to][0].length
+    const beforeRaw = text.slice(start, wordStart).replace(/\s+/g, ' ')
+    const afterRaw = text.slice(wordEnd, end).replace(/\s+/g, ' ')
+    const before = `${from > 0 ? '…' : ''}${beforeRaw.trim()}${/\s$/.test(beforeRaw) ? ' ' : ''}`
+    const after = `${/^\s/.test(afterRaw) ? ' ' : ''}${afterRaw.trim()}${end < text.length ? '…' : ''}`
+    cards.push({ film, before, word: text.slice(wordStart, wordEnd), after })
+    if (cards.length >= 4) break
+  }
+  return cards
 }
 
 function oneLineQuotes(films: StoryFilm[], reviews: DiaryReview[]): StoryQuote[] {
@@ -304,6 +332,7 @@ export function filmImageSrc(
 ): string | null {
   if (film.posterUrl && isLetterboxdPoster(film.posterUrl)) return film.posterUrl
   if (film.posterPath) {
+    if (film.posterPath.startsWith('/demo/')) return film.posterPath
     const clean = film.posterPath.replace(/^\/+/, '')
     if (mode === 'export') {
       const base = (process.env.NEXT_PUBLIC_API_BASE || '').replace(/\/$/, '')
@@ -439,6 +468,10 @@ export function buildYearStory(input: StoryBuildInput): YearStory {
     }
   }
   const ranked = [...content.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'tr'))
+  const repeatedWord = ranked[0]
+  const repeated = reviews.length >= 10 && repeatedWord && repeatedWord[1] >= 5
+    ? { word: repeatedWord[0], count: repeatedWord[1], cards: repeatedCards(ordered, reviews, repeatedWord[0]) }
+    : null
   const quotes = oneLineQuotes(ordered, input.reviews)
   const hero = quotes[0] ?? null
   const more = quotes.slice(1).sort((a, b) => b.text.length - a.text.length).slice(0, 2)
@@ -521,6 +554,7 @@ export function buildYearStory(input: StoryBuildInput): YearStory {
       youtubeMentions: input.reviews.filter((review) => /youtube|youtu\.be/i.test(review.text ?? '')).length,
       topWord: ranked[0] ? { word: ranked[0][0], count: ranked[0][1] } : null,
       chips: ranked.slice(1, 4).map(([word, count]) => ({ word, count })),
+      repeated,
     },
     quotes: { hero, more },
     actor,

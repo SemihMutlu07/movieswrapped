@@ -13,8 +13,10 @@ import { parseFilmTwin } from '@/lib/story-year/filmTwin'
 import { WRAP_LOCALES, resolveWrapLocale, wrapLocaleFromQuery } from './locale'
 import { SCENES } from './orbs'
 import { WRAP_CARD_IDS, clubOf, clubRoad, crownFilms, weekOf, wrapPlan } from './plan'
-import { SHARE_DESIGNS, shareDesigns } from './share'
+import { SHARE_DESIGNS, isCanvasShareDesign, shareDesigns } from './share'
 import { wrapTitles } from './titles'
+import { verdictPair } from './verdict'
+import { uniqueFilms } from '@/lib/story-year/yearMoments'
 
 const fixture = (id: string) => STORY_FIXTURES.find((item) => item.id === id)!
 
@@ -119,10 +121,46 @@ describe('wrap plan', () => {
       const plan = wrapPlan(yearStoryFromPayload(item.payload)).map((card) => card.id)
       expect(plan).not.toContain('16-tekrar')
       expect(plan).not.toContain('11-kulup')
+      expect(plan).not.toContain('29-kulup')
       expect(plan).not.toContain('10-you-can-see-everything')
       if (plan.length > 1) expect(plan.at(-1)).toBe('12-paylas')
       for (const id of plan) expect(WRAP_CARD_IDS).toContain(id)
     }
+  })
+
+  it('adds the verdict card after five stars only when a verdict pair exists', () => {
+    for (const item of STORY_FIXTURES) {
+      const story = yearStoryFromPayload(item.payload)
+      const plan = wrapPlan(story).map((card) => card.id)
+      const pair = verdictPair(story)
+      expect(plan.includes('32-karar'), item.id).toBe(pair !== null)
+      if (pair && plan.includes('04-tam-puan')) {
+        expect(plan.indexOf('32-karar'), item.id).toBe(plan.indexOf('04-tam-puan') + 1)
+      }
+    }
+    const compare = yearStoryFromPayload(fixture('compare').payload)
+    const plan = wrapPlan(compare).map((card) => card.id)
+    expect(plan).toContain('32-karar')
+    expect(plan).not.toContain('29-kulup')
+    const tiny = yearStoryFromPayload(fixture('tiny-three').payload)
+    expect(verdictPair(tiny)).toBeNull()
+    expect(wrapPlan(tiny).map((card) => card.id)).not.toContain('32-karar')
+  })
+
+  it('shows the verdict card for an eligible year and nothing for an ineligible one', () => {
+    const { container, unmount } = render(
+      <WrapCardView story={yearStoryFromPayload(fixture('compare').payload)} card="32-karar" copy={wrapCopy('en')} locale="en" motion={false} />,
+    )
+    const pair = verdictPair(yearStoryFromPayload(fixture('compare').payload))!
+    expect(container.textContent).toContain(pair.winner.displayTitle)
+    expect(container.textContent).toContain(pair.loser.displayTitle)
+    expect(container.textContent).toContain('beats')
+    unmount()
+    const empty = render(
+      <WrapCardView story={yearStoryFromPayload(fixture('tiny-one').payload)} card="32-karar" copy={wrapCopy('en')} locale="en" motion={false} />,
+    )
+    expect(empty.container.textContent).toBe('')
+    empty.unmount()
   })
 
   it('hides the four crowd cards when compare is absent', () => {
@@ -220,9 +258,9 @@ describe('share card', () => {
     expect(screen.getByText('movieswrapped.com')).toBeInTheDocument()
   })
 
-  it('shows the crowned film', () => {
+  it('shows the crowned film on the crown design', () => {
     const film = crownFilms(story)[1]
-    render(<YearShareCard story={story} crown={film.slug} />)
+    render(<YearShareCard story={story} design="crown" crown={film.slug} />)
     expect(screen.getByText('Film of the year')).toBeInTheDocument()
     expect(screen.getByText(film.displayTitle)).toBeInTheDocument()
   })
@@ -231,9 +269,10 @@ describe('share card', () => {
     for (const item of STORY_FIXTURES) {
       const year = yearStoryFromPayload(item.payload)
       const designs = shareDesigns(year)
-      expect(designs[0]).toBe('crown')
+      expect(designs[0], item.id).toBe('crown')
       for (const design of designs) {
         expect(SHARE_DESIGNS).toContain(design)
+        if (isCanvasShareDesign(design)) continue
         const { container, unmount } = render(<YearShareCard story={year} design={design} color="paper" />)
         expect(container.textContent).not.toMatch(/NaN|undefined|null/)
         unmount()

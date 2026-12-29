@@ -388,3 +388,40 @@ describe('YearWrapped', () => {
     expect(JSON.stringify(analyticsMocks.trackEvent.mock.calls)).not.toContain('ada');
   });
 });
+
+describe('YearWrapped share link', () => {
+  beforeEach(() => {
+    fetchYearWrapped.mockReset();
+    analyticsMocks.trackEvent.mockReset();
+  });
+
+  it('3: a closed share sheet copies nothing and records nothing', async () => {
+    fetchYearWrapped.mockResolvedValue({
+      ok: true,
+      username: 'ada',
+      year: 2026,
+      source: 'diary_html',
+      stored: true,
+      stats: { entry_count: 1, rewatch_known: false, average_rating: 4, top_rated: [] },
+      entries: [{ title: 'Heat', watch_date: '2026-01-02', rating: 4, rewatch: false, slug: 'heat' }],
+    });
+    const share = vi.fn().mockRejectedValue(new DOMException('closed', 'AbortError'));
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal('navigator', { languages: ['en'], share, clipboard: { writeText } });
+    render(
+      <I18nProvider locale="en">
+        <YearWrapped initialUsername="ada" />
+      </I18nProvider>,
+    );
+    const next = await screen.findByRole('button', { name: /Next card/ });
+    for (let step = 0; step < 24 && !screen.queryByRole('button', { name: /share the story/i }); step += 1) {
+      fireEvent.click(next);
+    }
+    fireEvent.click(await screen.findByRole('button', { name: /share the story/i }));
+    await waitFor(() => expect(share).toHaveBeenCalled());
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(writeText).not.toHaveBeenCalled();
+    expect(analyticsMocks.trackEvent.mock.calls.filter(([name]) => String(name).startsWith('share_link'))).toEqual([]);
+    vi.unstubAllGlobals();
+  });
+});

@@ -6,6 +6,7 @@ import { isStatusOnly, type StoryNotice } from '@/lib/story-year/wrapStatus'
 import { eraOf, genreCounts, uniqueFilms, yearGuess } from '@/lib/story-year/yearMoments'
 
 import type { Lead } from './orbs'
+import { verdictPair } from './verdict'
 
 export type WrapCardId =
   | '00-durum'
@@ -16,6 +17,7 @@ export type WrapCardId =
   | '23-saat'
   | '24-tek'
   | '04-tam-puan'
+  | '32-karar'
   | '08-oyuncu'
   | '26-yonetmen'
   | '27-sevdigin'
@@ -47,6 +49,7 @@ export const WRAP_CARD_IDS: WrapCardId[] = [
   '23-saat',
   '24-tek',
   '04-tam-puan',
+  '32-karar',
   '08-oyuncu',
   '26-yonetmen',
   '27-sevdigin',
@@ -78,10 +81,10 @@ const ARC: WrapCardId[] = [
   '01-intro',
   '22-yuzde',
   '02-toplam',
-  '29-kulup',
   '23-saat',
   '24-tek',
   '04-tam-puan',
+  '32-karar',
   '08-oyuncu',
   '26-yonetmen',
   '27-sevdigin',
@@ -227,10 +230,11 @@ function states(story: WrappedStory): Record<WrapCardId, WrapCardState | 'hidden
     '01-intro': logs > 0 ? 'shown' : 'hidden',
     '22-yuzde': compare && logs > 0 ? 'shown' : 'hidden',
     '02-toplam': logs > 0 ? 'shown' : 'hidden',
-    '29-kulup': clubOf(films.length) ? 'shown' : 'hidden',
+    '29-kulup': 'hidden',
     '23-saat': story.stats.minutes > 0 && story.stats.hours > 0 ? 'shown' : 'hidden',
     '24-tek': compare && compare.only.length > 0 && !short ? 'shown' : 'hidden',
     '04-tam-puan': fiveStars.length > 0 ? 'shown' : 'hidden',
+    '32-karar': verdictPair(story) ? 'shown' : 'hidden',
     '08-oyuncu': actor ? 'shown' : 'hidden',
     '26-yonetmen': director ? 'shown' : 'hidden',
     '27-sevdigin': compare?.loved && !short ? 'shown' : 'hidden',
@@ -247,7 +251,10 @@ function states(story: WrappedStory): Record<WrapCardId, WrapCardState | 'hidden
     '19-tur': (genres[0]?.count ?? 0) >= 5 ? 'shown' : 'hidden',
     '06-incelemeler': story.reviews.count > 0 ? (story.reviews.topWord ? 'shown' : 'fallback') : 'hidden',
     '07-cumlen': story.quotes.hero ? 'shown' : 'hidden',
-    '09-zendaya': story.spotlight && story.spotlight.films.length >= 3 ? 'shown' : 'hidden',
+    '09-zendaya':
+      story.spotlight && story.spotlight.films.length >= 3 && story.spotlight.person !== story.actor?.name
+        ? 'shown'
+        : 'hidden',
     [FILM_TWIN_CARD_ID]: story.filmTwin ? 'shown' : 'hidden',
     '21-karakter': films.length >= 8 ? 'shown' : 'hidden',
     '31-tac': crownFilms(story).length >= 3 ? 'shown' : 'hidden',

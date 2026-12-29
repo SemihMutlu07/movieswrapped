@@ -145,6 +145,11 @@ export type YearStory = {
     youtubeMentions: number
     topWord: { word: string, count: number } | null
     chips: { word: string, count: number }[]
+    repeated: {
+      word: string
+      count: number
+      cards: { film: StoryFilm, before: string, word: string, after: string }[]
+    } | null
   }
   quotes: { hero: StoryQuote | null, more: StoryQuote[] }
   actor: PersonRun | null

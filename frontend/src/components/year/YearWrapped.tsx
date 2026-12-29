@@ -118,8 +118,9 @@ export default function YearWrapped({
         trackEvent('share_link_succeeded', { surface: 'year', method: 'system_share' });
         return;
       }
-    } catch {
-      /* dismissed share sheet */
+    } catch (error) {
+      // Closing the share sheet is a choice: copy nothing, record nothing.
+      if ((error as { name?: string } | null)?.name === 'AbortError') return;
     }
     try {
       await navigator.clipboard.writeText(url);

@@ -3,11 +3,17 @@ import type { StoryFilm } from '@/lib/story-lab/types'
 import type { WrappedStory } from '@/lib/story-year/fromYearPayload'
 import { uniqueFilms } from '@/lib/story-year/yearMoments'
 
-import { clubOf, crownFilms, fiveStarFilms, personFilms, wrapPlan } from './plan'
+import { clubOf, crownFilms, fiveStarFilms, personFilms } from './plan'
 
-export const SHARE_DESIGNS = ['crown', 'lists', 'mosaic', 'club', 'type'] as const
+export const SHARE_DESIGNS = ['crown', 'lists', 'mosaic', 'calendar', 'club'] as const
 export type ShareDesign = (typeof SHARE_DESIGNS)[number]
+export type CanvasShareDesign = 'calendar'
+export type CardShareDesign = Exclude<ShareDesign, CanvasShareDesign>
 export type ShareColor = 'night' | 'orange' | 'green' | 'blue' | 'paper'
+
+export function isCanvasShareDesign(design: ShareDesign): design is CanvasShareDesign {
+  return design === 'calendar'
+}
 
 /** The three circles, or a light version of the ground's own colour. */
 type Tone = 'orange' | 'green' | 'blue' | 'orange-light' | 'green-light' | 'blue-light'
@@ -26,12 +32,13 @@ export const SHARE_COLORS: Record<ShareColor, Theme> = {
 /** The designs this year has enough films for. The first one always works. */
 export function shareDesigns(story: WrappedStory): ShareDesign[] {
   const films = uniqueFilms(story)
+  const activeMonths = story.months.filter((month) => month.count > 0).length
   const has: Record<ShareDesign, boolean> = {
     crown: true,
-    lists: fiveStarFilms(story, 3).length >= 3 && story.months.filter((month) => month.count > 0).length >= 3,
-    mosaic: films.filter(filmHasPoster).length >= 20,
+    lists: fiveStarFilms(story, 3).length >= 3 && activeMonths >= 3,
+    mosaic: films.filter(filmHasPoster).length >= 9,
+    calendar: story.films.length >= 10 && activeMonths >= 3,
     club: clubOf(films.length) != null,
-    type: wrapPlan(story).some((item) => item.id === '21-karakter'),
   }
   return SHARE_DESIGNS.filter((design) => has[design])
 }

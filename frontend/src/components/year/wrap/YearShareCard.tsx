@@ -10,10 +10,9 @@ import { posterExportSrc } from '@/lib/story-year/posterExport'
 import { uniqueFilms, yearMomentStats } from '@/lib/wrap/cards'
 import { wrapCopy, wrapInt } from '@/lib/wrap/copy'
 import { clubOf, clubRoad, fiveStarFilms, wrapPlan } from '@/lib/wrap/plan'
-import { SHARE_COLORS, crownedFilm, type ShareColor, type ShareDesign } from '@/lib/wrap/share'
+import { SHARE_COLORS, crownedFilm, type CardShareDesign, type ShareColor } from '@/lib/wrap/share'
 import { personaFor } from '@/lib/wrap-moments/moments'
 
-import { MovieTypeIcon } from './MovieTypes'
 import { useGrain } from './Orbs'
 import { Mark, UserTag } from './WrapShell'
 
@@ -36,7 +35,7 @@ export function YearShareCard({
 }: {
   story: WrappedStory
   mode?: 'display' | 'export'
-  design?: ShareDesign
+  design?: CardShareDesign
   color?: ShareColor
   /** Slug of the film of the year. Without one, the best rated film stands in. */
   crown?: string | null
@@ -65,7 +64,7 @@ export function YearShareCard({
   const tag = (max: number, room = 262) => <UserTag username={story.username} max={max} room={room} unit="var(--s)" />
   const months = [...story.months].filter((month) => month.count > 0).sort((a, b) => b.count - a.count || a.month - b.month).slice(0, 5)
 
-  const designs: Record<ShareDesign, () => ReactNode> = {
+  const designs: Record<CardShareDesign, () => ReactNode> = {
     crown: () => (
       <>
         {orb(0, 230, 190, -70)}{orb(1, 240, -90, 400)}{orb(2, 130, 245, 330)}
@@ -113,7 +112,7 @@ export function YearShareCard({
             {hasType ? (
               <div>
                 <p className="small">Movie type</p>
-                <p className="film" style={{ fontSize: px(21), marginTop: px(8) }}>{persona.name}</p>
+                <p className="film" style={{ fontSize: px(Math.min(21, 122 / Math.max(...persona.name.split(' ').map(nameWidthEm)))), marginTop: px(8) }}>{persona.name}</p>
               </div>
             ) : null}
           </div>
@@ -149,18 +148,6 @@ export function YearShareCard({
             <p className="ends"><span>{n(count)} {plural(count, 'film')}</span><span>{club?.next ?? ''}</span></p>
             <u><i style={{ width: `${club?.next ? (films.length / club.next) * 100 : 100}%` }} /></u>
           </div>
-        </div>
-      </>
-    ),
-    type: () => (
-      <>
-        {orb(0, 300, 110, 170)}{orb(1, 130, -50, -40)}{orb(2, 120, -40, 420)}
-        <div className="in">
-          <div style={{ marginTop: px(14) }}>{tag(30)}</div>
-          <p className="film" style={{ fontSize: px(19), marginTop: px(28) }}>Movie type</p>
-          <p className="huge lines" style={{ fontSize: px(Math.min(52, 264 / Math.max(...persona.name.split(' ').map((word) => nameWidthEm(word) * 1.15)))), marginTop: px(14) }}>{persona.name}</p>
-          <div className="icon"><MovieTypeIcon id={type} /></div>
-          <p className="film end">{persona.line}</p>
         </div>
       </>
     ),

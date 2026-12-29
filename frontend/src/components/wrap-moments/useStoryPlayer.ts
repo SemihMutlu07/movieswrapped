@@ -9,12 +9,16 @@ const SWIPE_PX = 48
  */
 export function useStoryPlayer({ count, start = 0, timing }: { count: number, start?: number, timing: (index: number) => number | null }) {
   const [index, setIndex] = useState(start)
+  /** An explicit pause: the button or Space. A finger on the stage is `holding`, never this. */
   const [paused, setPaused] = useState(false)
+  const [holding, setHolding] = useState(false)
+  const [hidden, setHidden] = useState(false)
   const [progress, setProgress] = useState(0)
   /** How far into the card we are, so letting go of a hold carries on instead of starting over. */
   const elapsedRef = useRef(0)
-  const holdRef = useRef<{ x: number, y: number, at: number, held: boolean } | null>(null)
+  const holdRef = useRef<{ x: number, from: number, timer: number, held: boolean } | null>(null)
   const length = timing(index)
+  const stopped = paused || holding
 
   const go = useCallback((next: number) => {
     setIndex(Math.max(0, Math.min(count - 1, next)))
@@ -24,7 +28,29 @@ export function useStoryPlayer({ count, start = 0, timing }: { count: number, st
   useEffect(() => { elapsedRef.current = 0 }, [index])
 
   useEffect(() => {
-    if (paused || length == null) return
+    const onVisibility = () => setHidden(document.visibilityState === 'hidden')
+    onVisibility()
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => document.removeEventListener('visibilitychange', onVisibility)
+  }, [])
+
+  // The release can land outside the stage, or on a control that stops propagation: listen in capture.
+  useEffect(() => {
+    function release() {
+      window.clearTimeout(holdRef.current?.timer)
+      setHolding(false)
+    }
+    window.addEventListener('pointerup', release, true)
+    window.addEventListener('pointercancel', release, true)
+    return () => {
+      release()
+      window.removeEventListener('pointerup', release, true)
+      window.removeEventListener('pointercancel', release, true)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (stopped || hidden || length == null) return
     let frame = 0
     const started = performance.now() - elapsedRef.current
     const tick = (now: number) => {
@@ -40,7 +66,7 @@ export function useStoryPlayer({ count, start = 0, timing }: { count: number, st
     }
     frame = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(frame)
-  }, [index, count, length, paused])
+  }, [index, count, length, stopped, hidden])
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
@@ -58,42 +84,41 @@ export function useStoryPlayer({ count, start = 0, timing }: { count: number, st
   function onPointerDown(event: ReactPointerEvent) {
     // Something to drag or scroll: the finger belongs to it, not to the story.
     if ((event.target as HTMLElement).closest('[data-free]')) return
-    holdRef.current = { x: event.clientX, y: event.clientY, at: performance.now(), held: false }
-    window.setTimeout(() => {
-      const hold = holdRef.current
-      if (hold && performance.now() - hold.at >= HOLD_MS) {
-        hold.held = true
-        setPaused(true)
-      }
+    window.clearTimeout(holdRef.current?.timer)
+    const hold = { x: event.clientX, from: index, held: false, timer: 0 }
+    hold.timer = window.setTimeout(() => {
+      hold.held = true
+      setHolding(true)
     }, HOLD_MS)
+    holdRef.current = hold
   }
 
   function onPointerUp(event: ReactPointerEvent) {
     const hold = holdRef.current
     holdRef.current = null
-    if (!hold) return
-    if (hold.held) {
-      setPaused(false)
-      return
-    }
+    if (!hold || hold.held) return
     const target = event.target as HTMLElement
     if (target.closest('button:not(.year-hit), a')) return
+    // One gesture, one card, counted from where the press began: the clock may have moved on since.
+    const move = (step: 1 | -1) => {
+      if (hold.from + step !== index) go(hold.from + step)
+    }
     const dx = event.clientX - hold.x
     if (Math.abs(dx) > SWIPE_PX) {
-      go(index + (dx < 0 ? 1 : -1))
+      move(dx < 0 ? 1 : -1)
       return
     }
     if (target.closest('.year-hit')) {
-      go(index + (target.closest('.year-hit-back') ? -1 : 1))
+      move(target.closest('.year-hit-back') ? -1 : 1)
       return
     }
     const bounds = (event.currentTarget as HTMLElement).getBoundingClientRect()
-    go(index + (event.clientX - bounds.left < bounds.width * 0.32 ? -1 : 1))
+    move(event.clientX - bounds.left < bounds.width * 0.32 ? -1 : 1)
   }
 
   /** The tap zones. A real tap is handled on the stage, so a hold or a swipe can start on them too; this is for the keyboard. */
   const hit = (step: 1 | -1) => ({ onClick: (event: { detail: number }) => { if (event.detail === 0) go(index + step) } })
 
-  const stage = { onPointerDown, onPointerUp, onPointerCancel: () => { holdRef.current = null; setPaused(false) } }
-  return { index, setIndex, go, paused, setPaused, progress, stage, hit }
+  const stage = { onPointerDown, onPointerUp, onPointerCancel: () => { holdRef.current = null } }
+  return { index, setIndex, go, paused, setPaused, stopped, progress, stage, hit }
 }

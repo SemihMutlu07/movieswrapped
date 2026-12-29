@@ -1,0 +1,40 @@
+/* The "every film an orb" share card: header text over one inline SVG cluster. */
+.wr-share .orbs-head {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  /* The orb cluster starts at 184 in card units; keep the header clear above that band. */
+  max-height: calc(178 * var(--s));
+  padding: calc(12 * var(--s)) calc(16 * var(--s)) 0;
+  pointer-events: none;
+}
+.wr-share .orbs-year {
+  margin: calc(2 * var(--s)) 0 0;
+  font-size: calc(62 * var(--s));
+}
+.wr-share .orbs-count {
+  display: flex;
+  align-items: baseline;
+  gap: calc(7 * var(--s));
+  margin-top: calc(2 * var(--s));
+  font-size: calc(14 * var(--s));
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.wr-share .orbs-count .huge {
+  font-size: calc(30 * var(--s));
+  rotate: 0deg;
+}
+.wr-share .orbs-svg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}

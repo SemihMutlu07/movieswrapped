@@ -10,7 +10,7 @@ export type WrapTitles = {
   countLine: (days: string) => string
   percentile: (pct: string) => string
   hours: (n: string) => string
-  only: (n: string, count: number) => string
+  only: (people: string, count: number) => string
   five: (n: string, count: number) => string
   oneIn: (n: number) => string
   actor: (name: string, count: number) => string
@@ -26,6 +26,7 @@ export type WrapTitles = {
   last: string
   streak: (n: string) => string
   streakLine: (films: string) => string
+  streakMonths: (months: string) => string
   week: (day: string) => string
   weekDay: (day: string, films: number) => string
   weekHint: string
@@ -35,6 +36,7 @@ export type WrapTitles = {
   hearts: (n: string, count: number) => string
   genre: (name: string) => string
   reviews: (n: string, count: number) => string
+  repeated: (word: string, n: string) => string
   quote: string
   spotlight: (name: string, n: string) => string
   twin: (user: string) => string
@@ -51,13 +53,17 @@ export type WrapTitles = {
   crown: string
   crownHint: string
   crownPick: (film: string) => string
+  /** The small word between two film titles; never inflects a title. */
+  verdict: string
   share: {
     design: string
     color: string
-    designs: Record<'crown' | 'lists' | 'mosaic' | 'club' | 'type', string>
+    designs: Record<'orbs' | 'crown' | 'lists' | 'mosaic' | 'lineup' | 'calendar' | 'club' | 'type', string>
     colors: Record<'night' | 'orange' | 'green' | 'blue' | 'paper', string>
     swap: string
     again: string
+    /** Shown after an export. es, pt, id, fr and zh need a native reader. */
+    posterMissing: string
   }
 }
 
@@ -66,7 +72,7 @@ const EN: WrapTitles = {
   countLine: (days) => `films, on ${days} different days.`,
   percentile: (pct) => `You watched more than\n#*${pct}%*\nof everyone here`,
   hours: (n) => `You spent\n#*${n}*\nhours watching`,
-  only: (n, count) => `*${n} ${count === 1 ? 'film' : 'films'}*\nonly you watched`,
+  only: (people, count) => `None of *${people}* people saw\n#*${count === 1 ? 'this film' : `these ${count}`}*`,
   five: (n, count) => `*${n} ${count === 1 ? 'film' : 'films'}*\ngot your 5 stars`,
   oneIn: (n) => `That’s 1 in every ${n}.`,
   actor: (name, count) => `You saw\n*${name}*\nin ${count} ${count === 1 ? 'film' : 'films'}`,
@@ -82,6 +88,7 @@ const EN: WrapTitles = {
   last: 'Last',
   streak: (n) => `#*${n}*\ndays in a row`,
   streakLine: (films) => `${films} films, not one night off.`,
+  streakMonths: (months) => `In ${months}`,
   week: (day) => `*${day}*\nis movie night`,
   weekDay: (day, films) => `*${films}* ${films === 1 ? 'film' : 'films'} on ${day}s`,
   weekHint: 'Tap a day to see its films',
@@ -91,6 +98,7 @@ const EN: WrapTitles = {
   hearts: (n, count) => `You liked\n#*${n}*\n${count === 1 ? 'film' : 'films'}`,
   genre: (name) => `You kept going back to\n#*${name}*`,
   reviews: (n, count) => `You wrote\n#*${n}*\n${count === 1 ? 'review' : 'reviews'}`,
+  repeated: (word, n) => `You repeated\n*${word}*\n#*${n}* times`,
   quote: 'Your *line*\nof the year',
   spotlight: (name, n) => `You watched\n*${name}*\n${n} times`,
   twin: (user) => `Your film twin is\n*@${user}*`,
@@ -107,13 +115,15 @@ const EN: WrapTitles = {
   crown: '*Crown* your film\nof the year',
   crownHint: 'Tap one to crown it.',
   crownPick: (film) => `Crown ${film}`,
+  verdict: 'beats',
   share: {
     design: 'Design',
     color: 'Color',
-    designs: { crown: 'Crown', lists: 'Lists', mosaic: 'Mosaic', club: 'Club', type: 'Type' },
+    designs: { orbs: 'Orbs', crown: 'Crown', lists: 'Lists', mosaic: 'Mosaic', lineup: 'Line-up', calendar: 'Calendar', club: 'Club', type: 'Type' },
     colors: { night: 'Night', orange: 'Orange', green: 'Green', blue: 'Blue', paper: 'Paper' },
     swap: 'Change film',
     again: 'Play again',
+    posterMissing: 'A poster is missing from this image. Try again.',
   },
 }
 
@@ -122,7 +132,7 @@ const TR: WrapTitles = {
   countLine: (days) => `film izledin, ${days} ayrı günde.`,
   percentile: (pct) => `Senden az izleyenler\n#*%${pct}*`,
   hours: (n) => `Film izleyerek geçen\n#*${n}*\nsaat`,
-  only: (n) => `*${n} filmi*\nsadece sen izledin`,
+  only: (people, count) => `*${people}* kişiden hiçbiri\n#*${count === 1 ? 'bu filmi' : `bu ${count} filmi`}*\nizlemedi`,
   five: (n) => `*${n} filme*\n5 yıldız verdin`,
   oneIn: (n) => `Her ${n} filmden biri.`,
   actor: (name, count) => `*${name}*\n${count} filmde karşındaydı`,
@@ -138,6 +148,7 @@ const TR: WrapTitles = {
   last: 'Son',
   streak: (n) => `#*${n}*\ngün üst üste`,
   streakLine: (films) => `${films} film. Tek gece boş geçmedi.`,
+  streakMonths: (months) => `${months} ayında`,
   week: (day) => `*${day}*\nfilm gecen`,
   weekDay: (day, films) => `${day}: *${films}* film`,
   weekHint: 'Bir güne dokun, filmlerini gör',
@@ -147,6 +158,7 @@ const TR: WrapTitles = {
   hearts: (n) => `Kalp bıraktın\n#*${n}*\nfilme`,
   genre: (name) => `Dönüp dolaşıp geldin\n#*${name}*`,
   reviews: (n) => `Bu yıl yazdığın\n#*${n}*\ninceleme`,
+  repeated: (word, n) => `Bu kelimeyi\n*${word}*\n#*${n}* kez yazdın`,
   quote: 'Yılın *cümlesi*\nsenden',
   spotlight: (name, n) => `*${name}*\nbu yıl ${n} kez\nkarşındaydı`,
   twin: (user) => `Film ikizin\n*@${user}*`,
@@ -163,13 +175,15 @@ const TR: WrapTitles = {
   crown: 'Yılın filmine\n*tacını* tak',
   crownHint: 'Birine dokun, taç onun olsun.',
   crownPick: (film) => `Tacı ver: ${film}`,
+  verdict: 'kazandı',
   share: {
     design: 'Tasarım',
     color: 'Renk',
-    designs: { crown: 'Taç', lists: 'Liste', mosaic: 'Mozaik', club: 'Kulüp', type: 'Tip' },
+    designs: { orbs: 'Küre', crown: 'Taç', lists: 'Liste', mosaic: 'Mozaik', lineup: 'Festival', calendar: 'Takvim', club: 'Kulüp', type: 'Tip' },
     colors: { night: 'Gece', orange: 'Turuncu', green: 'Yeşil', blue: 'Mavi', paper: 'Kâğıt' },
     swap: 'Filmi değiştir',
     again: 'Baştan izle',
+    posterMissing: 'Bu görselde bir afiş eksik. Tekrar dene.',
   },
 }
 
@@ -178,7 +192,7 @@ const ES: WrapTitles = {
   countLine: (days) => `películas, en ${days} días distintos.`,
   percentile: (pct) => `Viste más que el\n#*${pct}%*\nde la gente`,
   hours: (n) => `Pasaste\n#*${n}*\nhoras viendo cine`,
-  only: (n, count) => `*${n} ${count === 1 ? 'película' : 'películas'}*\nque solo viste tú`,
+  only: (people, count) => `Ninguna de *${people}* personas\nvio *${count === 1 ? 'esta película' : `estas ${count}`}*`,
   five: (n, count) => `*${n} ${count === 1 ? 'película' : 'películas'}*\ncon tus 5 estrellas`,
   oneIn: (n) => `Es 1 de cada ${n}.`,
   actor: (name, count) => `Viste a\n*${name}*\nen ${count} ${count === 1 ? 'película' : 'películas'}`,
@@ -194,6 +208,7 @@ const ES: WrapTitles = {
   last: 'Última',
   streak: (n) => `#*${n}*\ndías seguidos`,
   streakLine: (films) => `${films} películas, ni una noche libre.`,
+  streakMonths: (months) => `En ${months}`,
   week: (day) => `*${day}*:\nnoche de cine`,
   weekDay: (day, films) => `*${films}* ${films === 1 ? 'película' : 'películas'} en ${day}`,
   weekHint: 'Toca un día para ver sus películas',
@@ -203,6 +218,7 @@ const ES: WrapTitles = {
   hearts: (n, count) => `Te gustaron\n#*${n}*\n${count === 1 ? 'película' : 'películas'}`,
   genre: (name) => `Siempre volvías a\n#*${name}*`,
   reviews: (n, count) => `Escribiste\n#*${n}*\n${count === 1 ? 'reseña' : 'reseñas'}`,
+  repeated: (word, n) => `Repetiste\n*${word}*\n#*${n}* veces`,
   quote: 'Tu *frase*\ndel año',
   spotlight: (name, n) => `Viste a\n*${name}*\n${n} veces`,
   twin: (user) => `Tu gemelo de cine es\n*@${user}*`,
@@ -219,13 +235,15 @@ const ES: WrapTitles = {
   crown: '*Corona* tu película\ndel año',
   crownHint: 'Toca una para coronarla.',
   crownPick: (film) => `Coronar ${film}`,
+  verdict: 'vence a',
   share: {
     design: 'Diseño',
     color: 'Color',
-    designs: { crown: 'Corona', lists: 'Listas', mosaic: 'Mosaico', club: 'Club', type: 'Tipo' },
+    designs: { orbs: 'Orbes', crown: 'Corona', lists: 'Listas', mosaic: 'Mosaico', lineup: 'Cartel', calendar: 'Calendario', club: 'Club', type: 'Tipo' },
     colors: { night: 'Noche', orange: 'Naranja', green: 'Verde', blue: 'Azul', paper: 'Papel' },
     swap: 'Cambiar película',
     again: 'Ver otra vez',
+    posterMissing: 'Falta un póster en esta imagen. Inténtalo de nuevo.',
   },
 }
 
@@ -234,7 +252,7 @@ const PT: WrapTitles = {
   countLine: (days) => `filmes, em ${days} dias diferentes.`,
   percentile: (pct) => `Você viu mais que\n#*${pct}%*\ndas pessoas`,
   hours: (n) => `Você passou\n#*${n}*\nhoras vendo filmes`,
-  only: (n, count) => `*${n} ${count === 1 ? 'filme' : 'filmes'}*\nque só você viu`,
+  only: (people, count) => `Ninguém entre *${people}* pessoas\nviu *${count === 1 ? 'este filme' : `estes ${count}`}*`,
   five: (n, count) => `*${n} ${count === 1 ? 'filme' : 'filmes'}*\ncom suas 5 estrelas`,
   oneIn: (n) => `É 1 a cada ${n}.`,
   actor: (name, count) => `Você viu\n*${name}*\nem ${count} ${count === 1 ? 'filme' : 'filmes'}`,
@@ -250,6 +268,7 @@ const PT: WrapTitles = {
   last: 'Último',
   streak: (n) => `#*${n}*\ndias seguidos`,
   streakLine: (films) => `${films} filmes, nenhuma noite de folga.`,
+  streakMonths: (months) => `Em ${months}`,
   week: (day) => `*${day}*:\nnoite de cinema`,
   weekDay: (day, films) => `*${films}* ${films === 1 ? 'filme' : 'filmes'}: ${day}`,
   weekHint: 'Toque em um dia para ver os filmes',
@@ -259,6 +278,7 @@ const PT: WrapTitles = {
   hearts: (n, count) => `Você curtiu\n#*${n}*\n${count === 1 ? 'filme' : 'filmes'}`,
   genre: (name) => `Você sempre voltava para\n#*${name}*`,
   reviews: (n, count) => `Você escreveu\n#*${n}*\n${count === 1 ? 'crítica' : 'críticas'}`,
+  repeated: (word, n) => `Você repetiu\n*${word}*\n#*${n}* vezes`,
   quote: 'Sua *frase*\ndo ano',
   spotlight: (name, n) => `Você viu\n*${name}*\n${n} vezes`,
   twin: (user) => `Seu gêmeo de cinema é\n*@${user}*`,
@@ -275,13 +295,15 @@ const PT: WrapTitles = {
   crown: '*Coroe* o seu filme\ndo ano',
   crownHint: 'Toque em um para coroar.',
   crownPick: (film) => `Coroar ${film}`,
+  verdict: 'vence',
   share: {
     design: 'Design',
     color: 'Cor',
-    designs: { crown: 'Coroa', lists: 'Listas', mosaic: 'Mosaico', club: 'Clube', type: 'Tipo' },
+    designs: { orbs: 'Orbes', crown: 'Coroa', lists: 'Listas', mosaic: 'Mosaico', lineup: 'Festival', calendar: 'Calendário', club: 'Clube', type: 'Tipo' },
     colors: { night: 'Noite', orange: 'Laranja', green: 'Verde', blue: 'Azul', paper: 'Papel' },
     swap: 'Trocar filme',
     again: 'Ver de novo',
+    posterMissing: 'Falta um pôster nesta imagem. Tente de novo.',
   },
 }
 
@@ -290,7 +312,7 @@ const ID: WrapTitles = {
   countLine: (days) => `film, dalam ${days} hari berbeda.`,
   percentile: (pct) => `Kamu menonton lebih dari\n#*${pct}%*\norang di sini`,
   hours: (n) => `Kamu menonton selama\n#*${n}*\njam`,
-  only: (n) => `*${n} film*\nhanya kamu yang nonton`,
+  only: (people, count) => `Tak satu pun dari *${people}* orang\nmenonton *${count === 1 ? 'film ini' : `${count} film ini`}*`,
   five: (n) => `*${n} film*\ndapat 5 bintangmu`,
   oneIn: (n) => `Itu 1 dari setiap ${n}.`,
   actor: (name, count) => `Kamu melihat\n*${name}*\ndi ${count} film`,
@@ -306,6 +328,7 @@ const ID: WrapTitles = {
   last: 'Terakhir',
   streak: (n) => `#*${n}*\nhari berturut-turut`,
   streakLine: (films) => `${films} film, tanpa libur semalam pun.`,
+  streakMonths: (months) => `Pada ${months}`,
   week: (day) => `*${day}*\nmalam filmmu`,
   weekDay: (day, films) => `*${films}* film di hari ${day}`,
   weekHint: 'Ketuk satu hari untuk melihat filmnya',
@@ -315,6 +338,7 @@ const ID: WrapTitles = {
   hearts: (n) => `Kamu menyukai\n#*${n}*\nfilm`,
   genre: (name) => `Kamu selalu kembali ke\n#*${name}*`,
   reviews: (n) => `Kamu menulis\n#*${n}*\nulasan`,
+  repeated: (word, n) => `Kamu menulis\n*${word}*\n#*${n}* kali`,
   quote: '*Kalimatmu*\ntahun ini',
   spotlight: (name, n) => `Kamu menonton\n*${name}*\n${n} kali`,
   twin: (user) => `Kembaran filmmu\n*@${user}*`,
@@ -331,13 +355,15 @@ const ID: WrapTitles = {
   crown: '*Mahkotai* film\nterbaikmu tahun ini',
   crownHint: 'Ketuk satu untuk dimahkotai.',
   crownPick: (film) => `Mahkotai ${film}`,
+  verdict: 'mengalahkan',
   share: {
     design: 'Desain',
     color: 'Warna',
-    designs: { crown: 'Juara', lists: 'Daftar', mosaic: 'Mosaik', club: 'Klub', type: 'Tipe' },
+    designs: { orbs: 'Bola', crown: 'Juara', lists: 'Daftar', mosaic: 'Mosaik', lineup: 'Festival', calendar: 'Kalender', club: 'Klub', type: 'Tipe' },
     colors: { night: 'Malam', orange: 'Oranye', green: 'Hijau', blue: 'Biru', paper: 'Kertas' },
     swap: 'Ganti film',
     again: 'Putar lagi',
+    posterMissing: 'Ada poster yang hilang di gambar ini. Coba lagi.',
   },
 }
 
@@ -346,7 +372,7 @@ const FR: WrapTitles = {
   countLine: (days) => `films, sur ${days} jours différents.`,
   percentile: (pct) => `Tu en as vu plus que\n#*${pct} %*\ndes gens ici`,
   hours: (n) => `Tu as passé\n#*${n}*\nheures devant des films`,
-  only: (n, count) => `*${n} ${count === 1 ? 'film' : 'films'}*\nque toi seul as vu${count === 1 ? '' : 's'}`,
+  only: (people, count) => `Aucun des *${people}* membres\nn’a vu *${count === 1 ? 'ce film' : `ces ${count}`}*`,
   five: (n, count) => `*${n} ${count === 1 ? 'film' : 'films'}*\navec tes 5 étoiles`,
   oneIn: (n) => `Soit 1 sur ${n}.`,
   actor: (name, count) => `Tu as vu\n*${name}*\ndans ${count} ${count === 1 ? 'film' : 'films'}`,
@@ -362,6 +388,7 @@ const FR: WrapTitles = {
   last: 'Dernier',
   streak: (n) => `#*${n}*\njours d’affilée`,
   streakLine: (films) => `${films} films, pas un soir de repos.`,
+  streakMonths: (months) => `En ${months}`,
   week: (day) => `*${day}*,\nc’est soirée ciné`,
   weekDay: (day, films) => `*${films}* ${films === 1 ? 'film' : 'films'} le ${day}`,
   weekHint: 'Touche un jour pour voir ses films',
@@ -371,6 +398,7 @@ const FR: WrapTitles = {
   hearts: (n, count) => `Tu as aimé\n#*${n}*\n${count === 1 ? 'film' : 'films'}`,
   genre: (name) => `Tu revenais toujours à\n#*${name}*`,
   reviews: (n, count) => `Tu as écrit\n#*${n}*\n${count === 1 ? 'critique' : 'critiques'}`,
+  repeated: (word, n) => `Tu as répété\n*${word}*\n#*${n}* fois`,
   quote: 'Ta *phrase*\nde l’année',
   spotlight: (name, n) => `Tu as vu\n*${name}*\n${n} fois`,
   twin: (user) => `Ton jumeau de cinéma\n*@${user}*`,
@@ -387,13 +415,15 @@ const FR: WrapTitles = {
   crown: '*Couronne* ton film\nde l’année',
   crownHint: 'Touche un film pour le couronner.',
   crownPick: (film) => `Couronner ${film}`,
+  verdict: 'bat',
   share: {
     design: 'Modèle',
     color: 'Couleur',
-    designs: { crown: 'Sacre', lists: 'Listes', mosaic: 'Mosaïque', club: 'Club', type: 'Profil' },
+    designs: { orbs: 'Orbes', crown: 'Sacre', lists: 'Listes', mosaic: 'Mosaïque', lineup: 'Affiche', calendar: 'Calendrier', club: 'Club', type: 'Profil' },
     colors: { night: 'Nuit', orange: 'Orange', green: 'Vert', blue: 'Bleu', paper: 'Papier' },
     swap: 'Changer de film',
     again: 'Revoir',
+    posterMissing: 'Il manque une affiche sur cette image. Réessaie.',
   },
 }
 
@@ -402,7 +432,7 @@ const ZH: WrapTitles = {
   countLine: (days) => `部電影，分布在 ${days} 個日子。`,
   percentile: (pct) => `你看得比\n#*${pct}%*\n的人還多`,
   hours: (n) => `你看電影花了\n#*${n}*\n小時`,
-  only: (n) => `*${n} 部電影*\n只有你看過`,
+  only: (people, count) => `*${people}* 人中沒有人看過\n#*${count === 1 ? '這部電影' : `這 ${count} 部電影`}*`,
   five: (n) => `*${n} 部電影*\n拿到你的五星`,
   oneIn: (n) => `每 ${n} 部才有 1 部。`,
   actor: (name, count) => `你在 ${count} 部電影裡\n看見 *${name}*`,
@@ -418,6 +448,7 @@ const ZH: WrapTitles = {
   last: '最後一部',
   streak: (n) => `#*${n}*\n天連續看片`,
   streakLine: (films) => `${films} 部電影，一晚都沒停。`,
+  streakMonths: (months) => `${months}期間`,
   week: (day) => `*${day}*\n是你的電影夜`,
   weekDay: (day, films) => `${day}：*${films}* 部電影`,
   weekHint: '點一天，看看那天的電影',
@@ -427,6 +458,7 @@ const ZH: WrapTitles = {
   hearts: (n) => `你喜歡了\n#*${n}*\n部電影`,
   genre: (name) => `你總是回到\n#*${name}*`,
   reviews: (n) => `你寫了\n#*${n}*\n篇評論`,
+  repeated: (word, n) => `你重複寫了\n*${word}*\n#*${n}* 次`,
   quote: '你的*年度*\n一句話',
   spotlight: (name, n) => `你看了\n*${name}*\n${n} 次`,
   twin: (user) => `你的電影雙胞胎\n*@${user}*`,
@@ -443,13 +475,15 @@ const ZH: WrapTitles = {
   crown: '為你的年度電影\n戴上*皇冠*',
   crownHint: '點一部為它加冕。',
   crownPick: (film) => `為 ${film} 加冕`,
+  verdict: '勝過',
   share: {
     design: '設計',
     color: '顏色',
-    designs: { crown: '皇冠', lists: '清單', mosaic: '拼貼', club: '俱樂部', type: '類型' },
+    designs: { orbs: '球體', crown: '皇冠', lists: '清單', mosaic: '拼貼', lineup: '片單', calendar: '日曆', club: '俱樂部', type: '類型' },
     colors: { night: '夜晚', orange: '橘色', green: '綠色', blue: '藍色', paper: '紙張' },
     swap: '換一部',
     again: '重新播放',
+    posterMissing: '這張圖片少了一張海報。請再試一次。',
   },
 }
 

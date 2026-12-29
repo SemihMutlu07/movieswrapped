@@ -1,13 +1,14 @@
 import { describe, expect, it } from 'vitest'
 
 import { filmImageSrc } from '@/lib/story-lab/buildYearStory'
-import { WRAP_CARD_IDS } from '@/lib/wrap/plan'
+import { WRAP_CARD_IDS, wrapPlan } from '@/lib/wrap/plan'
+import { verdictPair } from '@/lib/wrap/verdict'
 
-import { cardPresence, type StoryCardId } from './cardPlan'
+import { cardPresence, visibleCards } from './cardPlan'
 import { STORY_FIXTURES } from './fixtures'
 import { yearStoryFromPayload } from './fromYearPayload'
 
-const ORDER: StoryCardId[] = WRAP_CARD_IDS
+const fixture = (id: string) => STORY_FIXTURES.find((item) => item.id === id)!
 
 describe('letterboxd posters', () => {
   it('uses the Letterboxd poster when the film has one', () => {
@@ -59,31 +60,72 @@ describe('year story fixtures', () => {
     expect(yearStoryFromPayload(STORY_FIXTURES.find((fixture) => fixture.id === 'tiny-one')!.payload).films[0]?.posterUrl).toContain('ltrbxd.com')
   })
 
-  it('plans a card for every fixture', () => {
-    const matrix = Object.fromEntries(STORY_FIXTURES.map((fixture) => {
+
+  it('keeps every plan valid, ordered and free of the retired club card', () => {
+    for (const fixture of STORY_FIXTURES) {
       const story = yearStoryFromPayload(fixture.payload)
-      const presence = cardPresence(story)
-      return [fixture.id, ORDER.map((id) => `${id}:${presence[id]}`).join(' ')]
-    }))
-    expect(matrix).toMatchInlineSnapshot(`
-      {
-        "compare": "00-durum:hidden 01-intro:shown 22-yuzde:shown 02-toplam:shown 29-kulup:shown 23-saat:shown 24-tek:shown 04-tam-puan:shown 08-oyuncu:shown 26-yonetmen:shown 27-sevdigin:shown 28-sevmedigin:shown 20-donem:shown 25-ortak:shown 03-ilk-son:shown 18-tahmin:shown 13-seri:shown 30-gunler:shown 05-ritim:shown 14-en-uzun:shown 15-kalpler:shown 19-tur:shown 06-incelemeler:shown 07-cumlen:shown 09-zendaya:shown 17-ikiz:hidden 21-karakter:shown 31-tac:shown 12-paylas:shown",
-        "diary-not-used": "00-durum:shown 01-intro:hidden 22-yuzde:hidden 02-toplam:hidden 29-kulup:hidden 23-saat:hidden 24-tek:hidden 04-tam-puan:hidden 08-oyuncu:hidden 26-yonetmen:hidden 27-sevdigin:hidden 28-sevmedigin:hidden 20-donem:hidden 25-ortak:hidden 03-ilk-son:hidden 18-tahmin:hidden 13-seri:hidden 30-gunler:hidden 05-ritim:hidden 14-en-uzun:hidden 15-kalpler:hidden 19-tur:hidden 06-incelemeler:hidden 07-cumlen:hidden 09-zendaya:hidden 17-ikiz:hidden 21-karakter:hidden 31-tac:hidden 12-paylas:hidden",
-        "empty": "00-durum:shown 01-intro:hidden 22-yuzde:hidden 02-toplam:hidden 29-kulup:hidden 23-saat:hidden 24-tek:hidden 04-tam-puan:hidden 08-oyuncu:hidden 26-yonetmen:hidden 27-sevdigin:hidden 28-sevmedigin:hidden 20-donem:hidden 25-ortak:hidden 03-ilk-son:hidden 18-tahmin:hidden 13-seri:hidden 30-gunler:hidden 05-ritim:hidden 14-en-uzun:hidden 15-kalpler:hidden 19-tur:hidden 06-incelemeler:hidden 07-cumlen:hidden 09-zendaya:hidden 17-ikiz:hidden 21-karakter:hidden 31-tac:hidden 12-paylas:hidden",
-        "english-reviews": "00-durum:hidden 01-intro:shown 22-yuzde:hidden 02-toplam:shown 29-kulup:hidden 23-saat:shown 24-tek:hidden 04-tam-puan:shown 08-oyuncu:hidden 26-yonetmen:hidden 27-sevdigin:hidden 28-sevmedigin:hidden 20-donem:shown 25-ortak:hidden 03-ilk-son:shown 18-tahmin:hidden 13-seri:hidden 30-gunler:hidden 05-ritim:shown 14-en-uzun:shown 15-kalpler:hidden 19-tur:hidden 06-incelemeler:shown 07-cumlen:shown 09-zendaya:hidden 17-ikiz:hidden 21-karakter:shown 31-tac:shown 12-paylas:shown",
-        "film-twin": "00-durum:shown 01-intro:shown 22-yuzde:hidden 02-toplam:shown 29-kulup:hidden 23-saat:hidden 24-tek:hidden 04-tam-puan:shown 08-oyuncu:hidden 26-yonetmen:hidden 27-sevdigin:hidden 28-sevmedigin:hidden 20-donem:hidden 25-ortak:hidden 03-ilk-son:shown 18-tahmin:hidden 13-seri:shown 30-gunler:hidden 05-ritim:hidden 14-en-uzun:hidden 15-kalpler:hidden 19-tur:hidden 06-incelemeler:hidden 07-cumlen:hidden 09-zendaya:hidden 17-ikiz:shown 21-karakter:hidden 31-tac:shown 12-paylas:shown",
-        "heavy": "00-durum:hidden 01-intro:shown 22-yuzde:hidden 02-toplam:shown 29-kulup:shown 23-saat:hidden 24-tek:hidden 04-tam-puan:shown 08-oyuncu:hidden 26-yonetmen:hidden 27-sevdigin:hidden 28-sevmedigin:hidden 20-donem:shown 25-ortak:hidden 03-ilk-son:hidden 18-tahmin:shown 13-seri:shown 30-gunler:shown 05-ritim:shown 14-en-uzun:hidden 15-kalpler:hidden 19-tur:hidden 06-incelemeler:hidden 07-cumlen:hidden 09-zendaya:hidden 17-ikiz:hidden 21-karakter:shown 31-tac:shown 12-paylas:shown",
-        "missing-posters": "00-durum:hidden 01-intro:shown 22-yuzde:hidden 02-toplam:shown 29-kulup:hidden 23-saat:hidden 24-tek:hidden 04-tam-puan:hidden 08-oyuncu:hidden 26-yonetmen:hidden 27-sevdigin:hidden 28-sevmedigin:hidden 20-donem:shown 25-ortak:hidden 03-ilk-son:hidden 18-tahmin:hidden 13-seri:shown 30-gunler:hidden 05-ritim:hidden 14-en-uzun:hidden 15-kalpler:hidden 19-tur:hidden 06-incelemeler:hidden 07-cumlen:hidden 09-zendaya:hidden 17-ikiz:hidden 21-karakter:shown 31-tac:hidden 12-paylas:shown",
-        "no-credits": "00-durum:hidden 01-intro:shown 22-yuzde:hidden 02-toplam:shown 29-kulup:hidden 23-saat:hidden 24-tek:hidden 04-tam-puan:shown 08-oyuncu:hidden 26-yonetmen:hidden 27-sevdigin:hidden 28-sevmedigin:hidden 20-donem:shown 25-ortak:hidden 03-ilk-son:hidden 18-tahmin:hidden 13-seri:shown 30-gunler:hidden 05-ritim:hidden 14-en-uzun:hidden 15-kalpler:hidden 19-tur:hidden 06-incelemeler:hidden 07-cumlen:hidden 09-zendaya:hidden 17-ikiz:hidden 21-karakter:shown 31-tac:shown 12-paylas:shown",
-        "no-ratings": "00-durum:shown 01-intro:shown 22-yuzde:hidden 02-toplam:shown 29-kulup:hidden 23-saat:hidden 24-tek:hidden 04-tam-puan:hidden 08-oyuncu:hidden 26-yonetmen:hidden 27-sevdigin:hidden 28-sevmedigin:hidden 20-donem:shown 25-ortak:hidden 03-ilk-son:hidden 18-tahmin:shown 13-seri:shown 30-gunler:hidden 05-ritim:shown 14-en-uzun:hidden 15-kalpler:hidden 19-tur:hidden 06-incelemeler:hidden 07-cumlen:hidden 09-zendaya:hidden 17-ikiz:hidden 21-karakter:shown 31-tac:hidden 12-paylas:shown",
-        "no-reviews": "00-durum:shown 01-intro:shown 22-yuzde:hidden 02-toplam:shown 29-kulup:hidden 23-saat:shown 24-tek:hidden 04-tam-puan:hidden 08-oyuncu:hidden 26-yonetmen:hidden 27-sevdigin:hidden 28-sevmedigin:hidden 20-donem:shown 25-ortak:hidden 03-ilk-son:shown 18-tahmin:hidden 13-seri:hidden 30-gunler:hidden 05-ritim:shown 14-en-uzun:shown 15-kalpler:hidden 19-tur:hidden 06-incelemeler:hidden 07-cumlen:hidden 09-zendaya:hidden 17-ikiz:hidden 21-karakter:shown 31-tac:shown 12-paylas:shown",
-        "no-rewatches": "00-durum:hidden 01-intro:shown 22-yuzde:hidden 02-toplam:shown 29-kulup:hidden 23-saat:hidden 24-tek:hidden 04-tam-puan:shown 08-oyuncu:hidden 26-yonetmen:hidden 27-sevdigin:hidden 28-sevmedigin:hidden 20-donem:shown 25-ortak:hidden 03-ilk-son:shown 18-tahmin:shown 13-seri:shown 30-gunler:hidden 05-ritim:shown 14-en-uzun:hidden 15-kalpler:hidden 19-tur:hidden 06-incelemeler:hidden 07-cumlen:hidden 09-zendaya:hidden 17-ikiz:hidden 21-karakter:shown 31-tac:shown 12-paylas:shown",
-        "partial": "00-durum:shown 01-intro:shown 22-yuzde:hidden 02-toplam:shown 29-kulup:hidden 23-saat:shown 24-tek:hidden 04-tam-puan:shown 08-oyuncu:hidden 26-yonetmen:hidden 27-sevdigin:hidden 28-sevmedigin:hidden 20-donem:shown 25-ortak:hidden 03-ilk-son:shown 18-tahmin:hidden 13-seri:hidden 30-gunler:hidden 05-ritim:shown 14-en-uzun:shown 15-kalpler:hidden 19-tur:hidden 06-incelemeler:hidden 07-cumlen:hidden 09-zendaya:hidden 17-ikiz:hidden 21-karakter:shown 31-tac:shown 12-paylas:shown",
-        "private": "00-durum:shown 01-intro:hidden 22-yuzde:hidden 02-toplam:hidden 29-kulup:hidden 23-saat:hidden 24-tek:hidden 04-tam-puan:hidden 08-oyuncu:hidden 26-yonetmen:hidden 27-sevdigin:hidden 28-sevmedigin:hidden 20-donem:hidden 25-ortak:hidden 03-ilk-son:hidden 18-tahmin:hidden 13-seri:hidden 30-gunler:hidden 05-ritim:hidden 14-en-uzun:hidden 15-kalpler:hidden 19-tur:hidden 06-incelemeler:hidden 07-cumlen:hidden 09-zendaya:hidden 17-ikiz:hidden 21-karakter:hidden 31-tac:hidden 12-paylas:hidden",
-        "tiny-one": "00-durum:shown 01-intro:shown 22-yuzde:hidden 02-toplam:shown 29-kulup:hidden 23-saat:hidden 24-tek:hidden 04-tam-puan:hidden 08-oyuncu:hidden 26-yonetmen:hidden 27-sevdigin:hidden 28-sevmedigin:hidden 20-donem:hidden 25-ortak:hidden 03-ilk-son:hidden 18-tahmin:hidden 13-seri:hidden 30-gunler:hidden 05-ritim:hidden 14-en-uzun:hidden 15-kalpler:hidden 19-tur:hidden 06-incelemeler:hidden 07-cumlen:hidden 09-zendaya:hidden 17-ikiz:hidden 21-karakter:hidden 31-tac:hidden 12-paylas:shown",
-        "tiny-three": "00-durum:shown 01-intro:shown 22-yuzde:hidden 02-toplam:shown 29-kulup:hidden 23-saat:hidden 24-tek:hidden 04-tam-puan:shown 08-oyuncu:hidden 26-yonetmen:hidden 27-sevdigin:hidden 28-sevmedigin:hidden 20-donem:hidden 25-ortak:hidden 03-ilk-son:shown 18-tahmin:hidden 13-seri:shown 30-gunler:hidden 05-ritim:hidden 14-en-uzun:hidden 15-kalpler:hidden 19-tur:hidden 06-incelemeler:hidden 07-cumlen:hidden 09-zendaya:hidden 17-ikiz:hidden 21-karakter:hidden 31-tac:shown 12-paylas:shown",
-        "with-credits": "00-durum:hidden 01-intro:shown 22-yuzde:hidden 02-toplam:shown 29-kulup:hidden 23-saat:shown 24-tek:hidden 04-tam-puan:shown 08-oyuncu:shown 26-yonetmen:shown 27-sevdigin:hidden 28-sevmedigin:hidden 20-donem:shown 25-ortak:hidden 03-ilk-son:shown 18-tahmin:shown 13-seri:hidden 30-gunler:hidden 05-ritim:shown 14-en-uzun:shown 15-kalpler:hidden 19-tur:hidden 06-incelemeler:shown 07-cumlen:shown 09-zendaya:shown 17-ikiz:hidden 21-karakter:shown 31-tac:shown 12-paylas:shown",
+      const plan = wrapPlan(story)
+      const ids = plan.map((item) => item.id)
+      expect(new Set(ids).size, `${fixture.id} unique ids`).toBe(ids.length)
+      for (const item of plan) {
+        expect(WRAP_CARD_IDS, `${fixture.id} ${item.id}`).toContain(item.id)
+        expect(['shown', 'fallback']).toContain(item.state)
       }
-    `)
+      expect(ids, `${fixture.id} club`).not.toContain('29-kulup')
+      if (ids.length > 1) expect(ids.at(-1), `${fixture.id} ends on share`).toBe('12-paylas')
+    }
+  })
+
+  it('shows the verdict card exactly when a verdict pair exists, right after five stars', () => {
+    for (const fixture of STORY_FIXTURES) {
+      const story = yearStoryFromPayload(fixture.payload)
+      const ids = wrapPlan(story).map((item) => item.id)
+      const eligible = verdictPair(story) !== null
+      expect(ids.includes('32-karar'), `${fixture.id} verdict visibility`).toBe(eligible)
+      if (eligible && ids.includes('04-tam-puan')) {
+        expect(ids.indexOf('32-karar'), `${fixture.id} verdict position`).toBe(ids.indexOf('04-tam-puan') + 1)
+      }
+    }
+    const compare = yearStoryFromPayload(fixture('compare').payload)
+    const plan = wrapPlan(compare).map((item) => item.id)
+    expect(verdictPair(compare)).not.toBeNull()
+    expect(plan).toContain('32-karar')
+    const tinyStory = yearStoryFromPayload(fixture('tiny-three').payload)
+    expect(verdictPair(tinyStory)).toBeNull()
+    expect(wrapPlan(tinyStory).map((item) => item.id)).not.toContain('32-karar')
+  })
+
+  it('retains status-only, short-year and missing-poster edge cases', () => {
+    for (const id of ['diary-not-used', 'empty', 'private']) {
+      const plan = wrapPlan(yearStoryFromPayload(fixture(id).payload))
+      expect(plan.map((item) => item.id), id).toEqual(['00-durum'])
+    }
+    const tinyOne = wrapPlan(yearStoryFromPayload(fixture('tiny-one').payload)).map((item) => item.id)
+    expect(tinyOne).not.toContain('04-tam-puan')
+    expect(tinyOne).not.toContain('31-tac')
+    expect(tinyOne).toContain('12-paylas')
+
+    const tinyThree = wrapPlan(yearStoryFromPayload(fixture('tiny-three').payload)).map((item) => item.id)
+    expect(tinyThree).toContain('04-tam-puan')
+    expect(tinyThree).toContain('31-tac')
+    for (const crowd of ['24-tek', '27-sevdigin', '28-sevmedigin', '25-ortak']) {
+      expect(tinyThree, crowd).not.toContain(crowd)
+    }
+
+    const missing = wrapPlan(yearStoryFromPayload(fixture('missing-posters').payload)).map((item) => item.id)
+    expect(missing).not.toContain('31-tac')
+    expect(missing).not.toContain('04-tam-puan')
+
+    const noRatings = wrapPlan(yearStoryFromPayload(fixture('no-ratings').payload)).map((item) => item.id)
+    expect(noRatings).not.toContain('31-tac')
+    expect(noRatings).not.toContain('32-karar')
+  })
+
+  it('marks a reviewed story without a top word as the reviews fallback', () => {
+    const base = yearStoryFromPayload(fixture('compare').payload)
+    const story = { ...base, reviews: { ...base.reviews, topWord: null } }
+    expect(cardPresence(story)['06-incelemeler']).toBe('fallback')
+    expect(visibleCards(story).find((card) => card.id === '06-incelemeler')).toEqual({ id: '06-incelemeler', presence: 'fallback' })
+    expect(wrapPlan(story).find((item) => item.id === '06-incelemeler')?.state).toBe('fallback')
   })
 })

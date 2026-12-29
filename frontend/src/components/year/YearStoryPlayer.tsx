@@ -5,15 +5,17 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { StoryCard } from '@/components/story-lab/StoryCard'
 import { useStoryPlayer } from '@/components/wrap-moments/useStoryPlayer'
+import { designDataFromStory } from '@/lib/share-designs'
 import { approvedSide } from '@/lib/story-lab/variant'
 import { downloadBlob, exportSharePng, shareImageFile } from '@/lib/story-year/exportShareCard'
 import type { WrappedStory } from '@/lib/story-year/fromYearPayload'
 import { wrapCopy } from '@/lib/wrap/copy'
 import { deviceWrapLocale, type WrapLocale } from '@/lib/wrap/locale'
 import { wrapPlan, type WrapCardId } from '@/lib/wrap/plan'
-import { SHARE_COLORS, crownedFilm, shareDesigns, shareFilms, type ShareColor, type ShareDesign } from '@/lib/wrap/share'
+import { SHARE_COLORS, crownedFilm, isCanvasShareDesign, shareDesigns, shareFilms, type ShareColor, type ShareDesign } from '@/lib/wrap/share'
 import { wrapTitles } from '@/lib/wrap/titles'
 
+import { ShareDesignCanvas, type ShareDesignHandle } from './ShareDesignCanvas'
 import { FILM_COUNT_VARIANT } from './wrap/filmCount'
 import { Orbs } from './wrap/Orbs'
 import { WrapCardView } from './wrap/WrapCards'
@@ -32,6 +34,7 @@ const BEAT_MS: Partial<Record<WrapCardId, number>> = {
   '23-saat': 5600,
   '24-tek': 6600,
   '04-tam-puan': 7200,
+  '32-karar': 6600,
   '08-oyuncu': 7000,
   '26-yonetmen': 7000,
   '27-sevdigin': 6600,
@@ -78,7 +81,7 @@ export function YearStoryPlayer({
   onShareLink?: () => void
   initialBeat?: Beat | null
 }) {
-  const plan = wrapPlan(story)
+  const plan = useMemo(() => wrapPlan(story), [story])
   const beats: Beat[] = useMemo(
     () => [...plan.filter((item) => item.id !== '00-durum' && item.id !== '12-paylas').map((item) => item.id), 'share'],
     [plan],
@@ -94,7 +97,7 @@ export function YearStoryPlayer({
   /** The card the person is playing with. Its clock stops until they move on. */
   const [held, setHeld] = useState<Beat | null>(null)
   const designs = useMemo(() => shareDesigns(story), [story])
-  const [design, setDesign] = useState<ShareDesign>('crown')
+  const [design, setDesign] = useState<ShareDesign>(() => designs[0] ?? 'crown')
   const [color, setColor] = useState<ShareColor>('night')
   const titles = wrapTitles(locale)
   const timing = (at: number) => {
@@ -104,7 +107,7 @@ export function YearStoryPlayer({
     if (id === '18-tahmin') return pick === null ? null : VERDICT_MS
     return beatLength(id, story)
   }
-  const { index, setIndex, go, paused, setPaused, progress, stage, hit } = useStoryPlayer({ count: beats.length, start, timing })
+  const { index, setIndex, go, paused, setPaused, stopped, progress, stage, hit } = useStoryPlayer({ count: beats.length, start, timing })
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
     const requested = params.get('beat')
@@ -120,9 +123,21 @@ export function YearStoryPlayer({
   const [exporting, setExporting] = useState(false)
   const [exportNote, setExportNote] = useState('')
   const exportRef = useRef<HTMLDivElement>(null)
+  const canvasRef = useRef<ShareDesignHandle>(null)
+  const designData = useMemo(() => designDataFromStory(story), [story])
+  const canvasTheme = useMemo(() => {
+    const theme = SHARE_COLORS[color]
+    return { id: color, bg: theme.ground, fg: theme.ink, hi: theme.tag }
+  }, [color])
+  const canvasLocale = locale === 'tr' ? 'tr' : 'en'
 
   const beat = beats[index] ?? 'share'
   const onShare = beat === 'share'
+  /** What the share card looks like now: a note about another look is stale. */
+  const look = `${onShare}|${design}|${color}|${crown}`
+  const lookRef = useRef(look)
+  lookRef.current = look
+  useEffect(() => setExportNote(''), [look])
   const asking = (beat === '18-tahmin' && pick === null) || beat === '31-tac'
   const length = timing(index)
   const elapsed = onShare || length == null ? 1_000_000 : progress * length
@@ -137,6 +152,7 @@ export function YearStoryPlayer({
     setPick(null)
     setCrown(null)
     setCrowned(false)
+    setExportNote('')
     go(0)
   }
 
@@ -145,19 +161,32 @@ export function YearStoryPlayer({
     if (exporting) return
     setExporting(true)
     setExportNote('')
+    const tapped = lookRef.current
+    const note = (text: string) => {
+      if (lookRef.current === tapped) setExportNote(text)
+    }
     try {
-      if (!(node instanceof HTMLElement)) throw new Error('Share card is missing')
-      const blob = await exportSharePng(node)
-      const filename = `${story.username}-${story.year}.png`
-      if (kind === 'image') {
-        const result = await shareImageFile(blob, `@${story.username} · ${story.year}`, filename)
-        setExportNote(result === 'shared' ? copy.ui.shared : copy.ui.downloaded)
+      let blob: Blob
+      let missing = 0
+      if (isCanvasShareDesign(design)) {
+        if (!canvasRef.current) throw new Error('Share canvas is missing')
+        blob = await canvasRef.current.toBlob()
       } else {
-        downloadBlob(blob, filename)
-        setExportNote(copy.ui.downloaded)
+        if (!(node instanceof HTMLElement)) throw new Error('Share card is missing')
+        const exported = await exportSharePng(node)
+        blob = exported.blob
+        missing = exported.missing
       }
+      const filename = `${story.username}-${story.year}-${design}.png`
+      let result: 'shared' | 'downloaded' | 'cancelled' = 'downloaded'
+      if (kind === 'image') result = await shareImageFile(blob, `@${story.username} · ${story.year}`, filename)
+      else downloadBlob(blob, filename)
+      if (result === 'cancelled') return
+      // A saved file with a hole in it is worth saying even if the look has changed since.
+      if (missing > 0) setExportNote(titles.share.posterMissing)
+      else note(result === 'shared' ? copy.ui.shared : copy.ui.downloaded)
     } catch {
-      setExportNote(copy.ui.exportFailed)
+      note(copy.ui.exportFailed)
     } finally {
       setExporting(false)
     }
@@ -170,7 +199,7 @@ export function YearStoryPlayer({
       data-status={story.status}
       data-player="true"
       data-beat={beat}
-      data-paused={paused ? 'true' : 'false'}
+      data-paused={stopped ? 'true' : 'false'}
       data-touch={TOUCH_BEATS.includes(beat) ? 'true' : undefined}
       data-locale={locale}
       lang={locale}
@@ -212,7 +241,18 @@ export function YearStoryPlayer({
           >
             {onShare ? (
               <div className="wr-frame">
-                <YearShareCard story={story} design={design} color={color} crown={crown} />
+                {isCanvasShareDesign(design) ? (
+                  <ShareDesignCanvas
+                    ref={canvasRef}
+                    design={design}
+                    data={designData}
+                    theme={canvasTheme}
+                    locale={canvasLocale}
+                    label={`@${story.username} ${story.year} ${titles.share.designs[design]}`}
+                  />
+                ) : (
+                  <YearShareCard story={story} design={design} color={color} crown={crown} />
+                )}
               </div>
             ) : beat === '02-toplam' && FILM_COUNT_VARIANT === 'live' ? (
               <StoryCard
@@ -220,7 +260,7 @@ export function YearStoryPlayer({
                 card="02-toplam"
                 side={{ ...approvedSide('02-toplam'), motion: reduce ? 'off' : 'soft' }}
                 frame="story"
-                play={!paused && !reduce}
+                play={!stopped && !reduce}
                 step={index}
                 steps={beats.length}
               />
@@ -292,11 +332,11 @@ export function YearStoryPlayer({
               {copy.ui.shareLink}
             </button>
           </div>
-          {exportNote ? <p className="year-share-note">{exportNote}</p> : null}
+          {exportNote ? <p className="year-share-note" role="status">{exportNote}</p> : null}
         </div>
       ) : null}
       <div className="year-share-export" ref={exportRef} aria-hidden="true">
-        {onShare ? <YearShareCard story={story} mode="export" design={design} color={color} crown={crown} /> : null}
+        {onShare && !isCanvasShareDesign(design) ? <YearShareCard story={story} mode="export" design={design} color={color} crown={crown} /> : null}
       </div>
     </div>
   )

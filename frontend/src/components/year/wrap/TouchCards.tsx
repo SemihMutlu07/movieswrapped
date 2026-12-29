@@ -14,6 +14,8 @@ import { PERSONA_IDS, personaFor, type PersonaId } from '@/lib/wrap-moments/mome
 
 import { clamp01, countUp, posterOf, type CardProps } from './cardKit'
 import { MOVIE_TYPES, MovieTypeIcon } from './MovieTypes'
+import { WRAP_TAGS } from '@/lib/wrap/locale'
+
 import { Fit, Poster, Shell, Title, delay } from './WrapShell'
 
 type Hold = { onHold?: () => void }
@@ -251,16 +253,25 @@ export function StreakCard({ story, locale, elapsed, motion }: CardProps) {
   const lit = Math.max(0, Math.min(slots, Math.floor((elapsed - 500) / pace) + 1))
   const done = lit === slots
   const shown = lit > 0 ? nights[lit - 1].number : 0
-  const cols = slots <= 4 ? slots : 4
+  const cols = slots === 6 ? 3 : slots <= 4 ? slots : 4
+  const month = (iso: string) => new Intl.DateTimeFormat(WRAP_TAGS[locale], { month: 'short', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`))
   return (
     <Shell id="13-seri" motion={motion}>
       <div className="wr-p">
-        <div className={done ? 'wr-land' : undefined}><Title text={t.streak(wrapInt(locale, shown))} base={14.5} big={39} /></div>
+        <div className={done ? 'wr-land' : undefined}><Title text={t.streak(wrapInt(locale, shown))} base={10.5} big={26} /></div>
         <div className="wr-chain" aria-hidden="true">
           <s><i style={{ width: `${slots > 1 ? (Math.max(0, lit - 1) / (slots - 1)) * 100 : 0}%` }} /></s>
-          {nights.map((night, index) => <b key={night.date} data-on={index < lit ? 'true' : 'false'}>{Number(night.date.slice(8))}</b>)}
+          {nights.map((night, index) => {
+            const changes = index === 0 || month(night.date) !== month(nights[index - 1].date)
+            return (
+              <span key={night.date} className="wr-chain-day">
+                <b data-on={index < lit ? 'true' : 'false'}>{Number(night.date.slice(8))}</b>
+                {changes ? <em>{month(night.date)}</em> : null}
+              </span>
+            )
+          })}
         </div>
-        <div className="wr-nights" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, width: cols < 4 ? `${cols * 25}%` : undefined }}>
+        <div className="wr-nights" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
           {nights.map((night, index) => (
             <div key={night.date} data-on={index < lit ? 'true' : 'false'}>
               <span>{wrapDate(locale, night.date)}</span>
