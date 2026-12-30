@@ -12,6 +12,7 @@ import type { WrappedStory } from '@/lib/story-year/fromYearPayload'
 import { wrapCopy } from '@/lib/wrap/copy'
 import { deviceWrapLocale, type WrapLocale } from '@/lib/wrap/locale'
 import { wrapPlan, type WrapCardId } from '@/lib/wrap/plan'
+import { waitForPersonPhotos } from '@/lib/wrap/people'
 import { SHARE_COLORS, crownedFilm, favoritePerson, isCanvasShareDesign, shareDesigns, shareFilms, sharePeople, type ShareColor, type ShareDesign } from '@/lib/wrap/share'
 import { wrapTitles } from '@/lib/wrap/titles'
 
@@ -198,6 +199,14 @@ export function YearStoryPlayer({
         blob = await canvasRef.current.toBlob()
       } else {
         if (!(node instanceof HTMLElement)) throw new Error('Share card is missing')
+        if (design === 'picks') {
+          await waitForPersonPhotos([
+            { name: chosenActor?.name, role: 'actor' },
+            { name: chosenDirector?.name, role: 'director' },
+          ])
+          // Let React commit the resolved portraits into the hidden export card before cloning it.
+          await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
+        }
         const exported = await exportSharePng(node)
         blob = exported.blob
         missing = exported.missing
