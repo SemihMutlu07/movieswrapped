@@ -62,9 +62,18 @@ for (const viewport of [
       // Let the entrance finish: a card still flying in is not an overflow.
       await page.waitForTimeout(1700)
       if (beat === 'share') {
-        await expect(page.locator('.year-share-ui button')).toHaveCount(15)
-        await expect(page.locator('.year-player [data-share-card="true"]').first()).toBeVisible()
+        const shareCard = page.locator('.year-player [data-share-card="true"]').first()
+        await expect(shareCard).toBeVisible()
+        await expect(shareCard).toHaveAttribute('data-design', 'crown')
         await expect(page.locator('.year-player-stage')).toContainText('movieswrapped.com')
+        const designTabs = page.locator('.year-share-tabs button')
+        expect(await designTabs.count()).toBeGreaterThanOrEqual(3)
+        await expect(page.locator('.year-share-tabs button[aria-pressed="true"]')).toHaveText('Crown')
+        await expect(page.locator('.year-share-colors [role="group"] button')).toHaveCount(5)
+        await expect(page.locator('.year-share-colors button[aria-pressed="true"]')).toHaveAttribute('aria-label', 'Night')
+        await expect(page.getByRole('button', { name: 'Share image' })).toBeEnabled()
+        await expect(page.getByRole('button', { name: 'Download PNG' })).toBeEnabled()
+        await expect(page.getByRole('button', { name: 'Share the story' })).toBeVisible()
         await shot(page, `${viewport.name}/share`)
         break
       }
@@ -190,16 +199,28 @@ test('the crowned film goes on the share card, in every design', async ({ page }
   await pick.click()
   await expect(page.locator('[data-player="true"]')).toHaveAttribute('data-beat', 'share', { timeout: 8000 })
   const share = page.locator('.year-player-stage [data-share-card="true"]')
-  await expect(share).toHaveAttribute('data-design', 'orbs')
-  await expect(page.locator('.year-player-stage .orbs-svg')).toBeVisible()
-  await expect(share).not.toContainText(title)
-  for (const design of ['Orbs', 'Crown', 'Lists', 'Mosaic', 'Type']) {
+  await expect(share).toHaveAttribute('data-design', 'crown')
+  await expect(share).toContainText(title)
+  for (const design of ['Crown', 'Picks', 'Mosaic', 'Calendar', 'Filmstrip']) {
     const tab = page.getByRole('button', { name: design, exact: true })
-    if (await tab.count() === 0) continue
+    await expect(tab).toBeVisible()
     await tab.click()
-    await expect(share).toHaveAttribute('data-design', design.toLowerCase())
+    await expect(tab).toHaveAttribute('aria-pressed', 'true')
+    const id = design.toLowerCase()
+    if (id === 'mosaic' || id === 'calendar') {
+      const canvas = page.locator(`.year-player-stage .share-design[data-design="${id}"] canvas`)
+      await expect(canvas).toBeVisible()
+      await expect(page.locator('.year-player-stage [data-share-card="true"]')).toHaveCount(0)
+      continue
+    }
+    await expect(share).toHaveAttribute('data-design', id)
     await expect(share).toContainText('movieswrapped.com')
     if (design === 'Crown') await expect(share).toContainText(title)
+    if (design === 'Picks') {
+      await expect(share).toContainText('Director')
+      await expect(share).toContainText('Actor / Actress')
+    }
+    if (design === 'Filmstrip') await expect(share.locator('.strip')).toBeVisible()
   }
 })
 
@@ -213,7 +234,7 @@ test('the wrap speaks the device language and the share card stays English', asy
   await expect(share).toContainText('films')
   await expect(share).toContainText('five stars')
   await expect(share).not.toContainText('étoiles')
-  await expect(page.getByRole('button', { name: 'Orbes', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Sacre', exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Partager l’image' })).toBeVisible()
 })
 
@@ -232,52 +253,49 @@ test('the share card exports a 1080x1920 png', async ({ page }) => {
   expect(bytes.readUInt32BE(20)).toBe(1920)
 })
 
-test('the orbs share card keeps every film clear of the header on a short phone', async ({ page }) => {
+test('the picks share card keeps both favorites inside the card on a short phone and switches them', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 569 })
   await page.goto('/dev/story-fixtures?fixture=compare&lang=en&beat=share')
+  await page.getByRole('button', { name: 'Picks', exact: true }).click()
   const card = page.locator('.year-player-stage [data-share-card="true"]')
-  await expect(card).toHaveAttribute('data-design', 'orbs')
-  await expect(page.locator('.year-player-stage .orbs-svg')).toBeVisible()
-  const audit = await page.evaluate(() => {
-    const root = document.querySelector('.year-player-stage [data-share-card="true"]') as HTMLElement | null
-    const svg = root?.querySelector('.orbs-svg') as SVGSVGElement | null
-    const head = root?.querySelector('.orbs-head') as HTMLElement | null
-    const countNode = root?.querySelector('.orbs-count b')
-    if (!root || !svg || !head || !countNode) return { ok: false, reason: 'missing share nodes' }
-    const expected = Number((countNode.textContent || '').replace(/[^0-9]/g, ''))
-    const svgBox = svg.getBoundingClientRect()
-    const headBox = head.getBoundingClientRect()
-    const sx = svgBox.width / 320
-    const sy = svgBox.height / 569
-    const painted = [...svg.querySelectorAll('g > g > circle:first-child')] as SVGCircleElement[]
-    const orbs = painted.map((circle) => {
-      const x = Number(circle.getAttribute('cx'))
-      const y = Number(circle.getAttribute('cy'))
-      const r = Number(circle.getAttribute('r'))
-      return {
-        left: svgBox.left + (x - r) * sx,
-        right: svgBox.left + (x + r) * sx,
-        top: svgBox.top + (y - r) * sy,
-        bottom: svgBox.top + (y + r) * sy,
-      }
-    })
-    if (orbs.length !== expected) return { ok: false, reason: `painted ${orbs.length} of ${expected}` }
-    const headerBottom = headBox.bottom
-    const band = {
-      left: svgBox.left + 12 * sx,
-      right: svgBox.left + 308 * sx,
-      top: svgBox.top + 162 * sy,
-      bottom: svgBox.top + 492 * sy,
+  await expect(card).toHaveAttribute('data-design', 'picks')
+  await expect(card).toContainText('Director')
+  await expect(card).toContainText('Actor / Actress')
+  const fit = await card.evaluate((root) => {
+    const column = root.querySelector('.picks') as HTMLElement | null
+    const url = root.querySelector('.url') as HTMLElement | null
+    const people = [...root.querySelectorAll('.pick')] as HTMLElement[]
+    if (!column || !url || people.length !== 2) return { ok: false, reason: 'missing picks nodes' }
+    if (column.scrollHeight > column.clientHeight + 1) return { ok: false, reason: 'picks column overflow' }
+    if (column.scrollWidth > column.clientWidth + 1) return { ok: false, reason: 'picks sideways overflow' }
+    const rootBox = root.getBoundingClientRect()
+    const urlBox = url.getBoundingClientRect()
+    for (const pick of people) {
+      const box = pick.getBoundingClientRect()
+      if (box.left < rootBox.left - 1 || box.right > rootBox.right + 1) return { ok: false, reason: 'pick outside card' }
+      if (box.bottom > urlBox.top + 1) return { ok: false, reason: 'pick overlaps url' }
+      if (!pick.querySelector('.pick-name')?.textContent?.trim()) return { ok: false, reason: 'pick has no name' }
     }
-    const tol = 0.75
-    for (const [index, orb] of orbs.entries()) {
-      if (orb.left < band.left - tol || orb.right > band.right + tol) return { ok: false, reason: `orb ${index} outside band x` }
-      if (orb.top < band.top - tol || orb.bottom > band.bottom + tol) return { ok: false, reason: `orb ${index} outside band y` }
-      if (orb.top < headerBottom - tol) return { ok: false, reason: `orb ${index} under header` }
-    }
-    return { ok: true, reason: `${orbs.length} orbs clear` }
+    return { ok: true, reason: 'picks fit' }
   })
-  expect(audit.ok, audit.reason).toBe(true)
+  expect(fit.ok, fit.reason).toBe(true)
+  await page.getByRole('button', { name: 'Favorites' }).click()
+  const drawer = page.getByTestId('year-picks-drawer')
+  const directors = drawer.getByRole('group', { name: 'Director' })
+  const actors = drawer.getByRole('group', { name: 'Actor / Actress' })
+  const nextDirector = directors.locator('button[aria-pressed="false"]').first()
+  const nextActor = actors.locator('button[aria-pressed="false"]').first()
+  const directorName = (await nextDirector.locator('.year-pick-name').textContent())!.trim()
+  const actorName = (await nextActor.locator('.year-pick-name').textContent())!.trim()
+  await nextDirector.click()
+  await expect(directors.locator('button[aria-pressed="true"]')).toContainText(directorName)
+  await expect(actors.locator('button[aria-pressed="true"]')).toHaveCount(1)
+  await nextActor.click()
+  await expect(actors.locator('button[aria-pressed="true"]')).toContainText(actorName)
+  for (const target of [card, page.locator('.year-share-export [data-share-card="true"]')]) {
+    await expect(target).toContainText(directorName)
+    await expect(target).toContainText(actorName)
+  }
 })
 
 test('a story without compare hides the crowd cards', async ({ page }) => {

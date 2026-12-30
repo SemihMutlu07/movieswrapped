@@ -8,6 +8,8 @@ import type { ShareVariant } from './types';
 
 export type ShareLabels = {
   yearInFilm: string;
+  lifetime: string;
+  lifetimeFilms: string;
   yourWrapped: string;
   shortWrapped: string;
   youWatched: string;
@@ -83,6 +85,8 @@ export function useShareLabels(): ShareLabels {
 
   return useMemo(() => ({
     yearInFilm: t('share.card.yearInFilm'),
+    lifetime: t('share.card.lifetime'),
+    lifetimeFilms: t('share.card.lifetimeFilms'),
     yourWrapped: t('share.card.yourWrapped'),
     shortWrapped: t('share.card.shortWrapped'),
     youWatched: t('share.card.youWatched'),

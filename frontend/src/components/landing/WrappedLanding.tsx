@@ -107,7 +107,7 @@ function PhoneSampleCard({ data }: { data: ShareCardData }) {
       <header className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-neutral-400">
-            {data.year} · {labels.yearInFilm}
+            {data.scope === 'lifetime' ? labels.lifetime : `${data.year} · ${labels.yearInFilm}`}
           </p>
           <p className="mt-1 text-xl font-black leading-tight">{labels.yourWrapped}</p>
         </div>
@@ -119,7 +119,7 @@ function PhoneSampleCard({ data }: { data: ShareCardData }) {
         <strong className="text-[4.25rem] font-black leading-[0.8] tabular-nums text-white">
           {data.watchedFilms}
         </strong>
-        <span className="max-w-full pb-1 text-base font-bold leading-tight text-neutral-300">{labels.filmsSoFar}</span>
+        <span className="max-w-full pb-1 text-base font-bold leading-tight text-neutral-300">{data.scope === 'lifetime' ? labels.lifetimeFilms : labels.filmsSoFar}</span>
       </div>
 
       <div className="mt-4 grid grid-cols-3 gap-2">

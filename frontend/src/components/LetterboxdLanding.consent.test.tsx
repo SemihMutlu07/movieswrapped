@@ -266,11 +266,13 @@ describe('LetterboxdLanding persistence', () => {
     render(<I18nProvider locale="en"><LetterboxdLanding /></I18nProvider>);
     expect(document.querySelector('[data-landing-variant="wrapped"]')).toBeTruthy();
     expect(screen.getByRole('heading', { level: 1, name: 'Letterboxd Wrapped 2026' })).toBeInTheDocument();
-    expect(screen.getByText(/woody allen on a loop/i)).toBeInTheDocument();
+    expect(screen.getByText(/christopher nolan on a loop/i)).toBeInTheDocument();
     expect(document.querySelector('input[name="username"]')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /wrap my year/i })).toBeInTheDocument();
     expect(screen.getByTestId('landing-sample-share-card')).toBeInTheDocument();
-    expect(screen.getByTestId('landing-sample-share-card')).toHaveTextContent('Woody Allen');
+    expect(screen.getByTestId('landing-sample-share-card')).toHaveTextContent('Christopher Nolan');
     expect(screen.getByTestId('landing-sample-share-card')).toHaveTextContent('711');
+    expect(screen.getByTestId('landing-sample-share-card')).toHaveTextContent('All-time');
+    expect(screen.getByTestId('landing-sample-share-card')).not.toHaveTextContent('2026 · Year in film');
   });
 });

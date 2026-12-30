@@ -37,7 +37,7 @@ export function IdeasPlayground({
     [stories.semih],
   )
   const sampleReview = stories.semih.quotes.hero?.text ?? 'Bazen tek bir plan bütün yılı özetler.'
-  const sampleReviewFilm = stories.semih.quotes.hero?.film.displayTitle ?? 'Midnight in Paris'
+  const sampleReviewFilm = stories.semih.quotes.hero?.film.displayTitle ?? stories.semih.fiveStars[0]?.displayTitle ?? '—'
 
   return (
     <div className="flex flex-col gap-7">
@@ -238,7 +238,7 @@ export function IdeasPlayground({
                     35mm Contact Sheet · Yeni Gösterim
                   </span>
                   <h3 className="mt-1 text-2xl font-black italic uppercase leading-tight text-white">
-                    {stories.semih.actor?.name ?? 'WOODY ALLEN'}
+                    {stories.semih.actor?.name ?? 'OYUNCU'}
                     <span className="block text-[#40bcf4]">{stories.semih.actor?.films.length ?? 17} FİLMDE KARŞINDAYDI</span>
                   </h3>
                 </div>
