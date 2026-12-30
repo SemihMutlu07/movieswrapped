@@ -104,6 +104,8 @@ export function YearStoryPlayer({
   const [actorName, setActorName] = useState<string | null>(null)
   const [directorName, setDirectorName] = useState<string | null>(null)
   const [peopleOpen, setPeopleOpen] = useState(false)
+  const peopleToggleRef = useRef<HTMLButtonElement>(null)
+  const peopleWasOpen = useRef(false)
   const people = useMemo(() => sharePeople(story), [story])
   const chosenActor = favoritePerson(people.actors, actorName)
   const chosenDirector = favoritePerson(people.directors, directorName)
@@ -142,6 +144,11 @@ export function YearStoryPlayer({
   useEffect(() => {
     if (design !== 'picks') setPeopleOpen(false)
   }, [design])
+
+  useEffect(() => {
+    if (peopleWasOpen.current && !peopleOpen) peopleToggleRef.current?.focus()
+    peopleWasOpen.current = peopleOpen
+  }, [peopleOpen])
   const [exporting, setExporting] = useState(false)
   const [exportNote, setExportNote] = useState('')
   const [readyLook, setReadyLook] = useState('')
@@ -382,6 +389,7 @@ export function YearStoryPlayer({
           <div className="year-share-primary">
             {design === 'picks' ? (
               <button
+                ref={peopleToggleRef}
                 type="button"
                 className="year-share-go ghost year-share-people-toggle"
                 aria-expanded={peopleOpen}

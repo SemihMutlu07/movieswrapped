@@ -75,15 +75,35 @@ export function PicksDrawer({
       if (event.key === 'Escape') {
         event.preventDefault()
         onClose()
+        return
+      }
+      if (event.key !== 'Tab') return
+      const panel = panelRef.current
+      if (!panel) return
+      const focusable = [...panel.querySelectorAll<HTMLElement>('button:not([disabled]), [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')]
+      if (focusable.length === 0) {
+        event.preventDefault()
+        panel.focus()
+        return
+      }
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      const active = document.activeElement
+      if (event.shiftKey) {
+        if (active === first || active === panel || !panel.contains(active)) {
+          event.preventDefault()
+          last.focus()
+        }
+      } else if (active === last || active === panel || !panel.contains(active)) {
+        event.preventDefault()
+        first.focus()
       }
     }
     document.addEventListener('keydown', onKeyDown)
     return () => document.removeEventListener('keydown', onKeyDown)
   }, [onClose])
 
-  if (actors.length === 0 && directors.length === 0) {
-    return <p className="year-picks-empty" role="note">{labels.noCredits}</p>
-  }
+  const empty = actors.length === 0 && directors.length === 0
   return (
     <div
       ref={panelRef}
@@ -95,6 +115,10 @@ export function PicksDrawer({
       data-testid="year-picks-drawer"
       className="year-picks"
     >
+      <button type="button" className="year-picks-close" aria-label="Close" onClick={() => onClose?.()}>
+        ×
+      </button>
+      {empty ? <p className="year-picks-empty" role="note">{labels.noCredits}</p> : null}
       {directors.length > 0 && (
         <fieldset className="year-picks-set">
           <legend>{labels.directors}</legend>
