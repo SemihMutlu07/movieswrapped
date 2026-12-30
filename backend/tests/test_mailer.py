@@ -392,7 +392,7 @@ def test_share_image_shows_only_when_hosted():
     empty = mailer.build_wrap("someone", "en", {"stats": {"entry_count": 0}, "share_image_url": img})
     assert img not in empty["html"]  # no card for an empty year
     plain = mailer.build_wrap("someone", "en", WRAP)
-    reason = "Your full wrap has the rest of your 120-film year."
+    reason = "Your full wrap has the rest of your 120 film-log year."
     share = "Save a card from the wrap, then share it on Instagram or anywhere else. Tag @berdan4real &amp; @semihmutsuz if you post on Instagram."
     assert reason in plain["html"]
     assert share in plain["html"]
@@ -439,7 +439,7 @@ def test_wrap_email_shows_months_and_days_from_the_diary():
     wrap = {**WRAP, "year": 2026, "entries": [{"watch_date": d} for d in days]}
     en = mailer.build_wrap("someone", "en", wrap)
     assert "MONTH BY MONTH" in en["html"]
-    assert "You watched something on 3 days. Your biggest was Mar 14, with 3 films logged." in en["text"]
+    assert "You watched something on 3 days. Your biggest was Mar 14, with 3 film logs." in en["text"]
     assert "14 Mart: 3 film" in mailer.build_wrap("someone", "tr", wrap)["html"]
     # No diary rows saved: no chart and no day line.
     assert "MONTH BY MONTH" not in mailer.build_wrap("someone", "en", WRAP)["html"]
