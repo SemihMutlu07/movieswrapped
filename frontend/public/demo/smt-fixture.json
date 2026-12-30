@@ -534,175 +534,6 @@
       },
       "top_directors": [
         {
-          "name": "Woody Allen",
-          "count": 27,
-          "profile_path": "/demo/smt-media/wcPQgZLDibuej1RwNTy1R2U2ZJw.jpg",
-          "films": [
-            {
-              "title": "Midnight in Paris",
-              "year": "2011",
-              "poster_path": "/demo/smt-media/4wBG5kbfagTQclETblPRRGihk0I.jpg",
-              "user_rating": 4.5
-            },
-            {
-              "title": "Another Woman",
-              "year": "1988",
-              "poster_path": "/demo/smt-media/ds4CcnlACh0r1r3VGa7y85dz72R.jpg",
-              "user_rating": 5
-            },
-            {
-              "title": "Small Time Crooks",
-              "year": "2000",
-              "poster_path": "/demo/smt-media/eIJRFZFDmh0xXPlKt3WwN5fiSLe.jpg",
-              "user_rating": 1.5
-            },
-            {
-              "title": "Manhattan Murder Mystery",
-              "year": "1993",
-              "poster_path": "/demo/smt-media/zrzBIlMyAP7Ac9W5qAy5ssAUdK4.jpg",
-              "user_rating": 1
-            },
-            {
-              "title": "The Purple Rose of Cairo",
-              "year": "1985",
-              "poster_path": "/demo/smt-media/ccsint43E44B7NGceEhVimD93Yt.jpg",
-              "user_rating": 2
-            },
-            {
-              "title": "Hollywood Ending",
-              "year": "2002",
-              "poster_path": "/demo/smt-media/aDRbdtNoTRoYnIpH3g1icGeHGBh.jpg",
-              "user_rating": 1.5
-            },
-            {
-              "title": "Annie Hall",
-              "year": "1977",
-              "poster_path": "/demo/smt-media/dEtjPywhDbAXYjoFfhBC4U9unU7.jpg",
-              "user_rating": 5
-            },
-            {
-              "title": "Husbands and Wives",
-              "year": "1992",
-              "poster_path": "/demo/smt-media/mb6Hmns0PP2Me9TYpLE9M3GHt7v.jpg",
-              "user_rating": 3
-            },
-            {
-              "title": "Radio Days",
-              "year": "1987",
-              "poster_path": "/demo/smt-media/ljZ3yyYznAiq1vF6nHITdJn6qXB.jpg",
-              "user_rating": 2.5
-            },
-            {
-              "title": "Everyone Says I Love You",
-              "year": "1996",
-              "poster_path": "/demo/smt-media/cFOZ4bNbWtnIIboc43M86yhwPBX.jpg",
-              "user_rating": 2.5
-            },
-            {
-              "title": "Sleeper",
-              "year": "1973",
-              "poster_path": "/demo/smt-media/YTYSziZZP5aXt5CDvdEMwKDzme.jpg",
-              "user_rating": 3
-            },
-            {
-              "title": "Bullets Over Broadway",
-              "year": "1994",
-              "poster_path": "/demo/smt-media/mY9D1oCLeDKNMdUO8EV7MoCZ3up.jpg",
-              "user_rating": 3
-            },
-            {
-              "title": "Deconstructing Harry",
-              "year": "1997",
-              "poster_path": "/demo/smt-media/i7Z5DdznqANJUjqWISEFu9bw6J7.jpg",
-              "user_rating": 3.5
-            },
-            {
-              "title": "Take the Money and Run",
-              "year": "1969",
-              "poster_path": "/demo/smt-media/dT7cKFxsuHzSnDBxKeP5acoIpWZ.jpg",
-              "user_rating": 2
-            },
-            {
-              "title": "Stardust Memories",
-              "year": "1980",
-              "poster_path": "/demo/smt-media/y1EHgpL2hMVRcr6tIOy7VGLxaPs.jpg",
-              "user_rating": 3
-            },
-            {
-              "title": "Manhattan",
-              "year": "1979",
-              "poster_path": "/demo/smt-media/k4eT3EvfxW1L9Wmt04UqJqCvCR6.jpg",
-              "user_rating": 3
-            },
-            {
-              "title": "Blue Jasmine",
-              "year": "2013",
-              "poster_path": "/demo/smt-media/nsj0RLRI10351uYMoAKPur6Derd.jpg",
-              "user_rating": 3.5
-            },
-            {
-              "title": "Vicky Cristina Barcelona",
-              "year": "2008",
-              "poster_path": "/demo/smt-media/ekAIg0GSbbHTH7y1GPgWj0brLTW.jpg",
-              "user_rating": 4
-            },
-            {
-              "title": "Match Point",
-              "year": "2005",
-              "poster_path": "/demo/smt-media/vHjEVTD8ucuwKSFOZJeyAnTZYli.jpg",
-              "user_rating": 2.5
-            },
-            {
-              "title": "Crimes and Misdemeanors",
-              "year": "1989",
-              "poster_path": "/demo/smt-media/6vC6MLYUICH57MmEVi1UaNaj2Qs.jpg",
-              "user_rating": 3
-            },
-            {
-              "title": "Hannah and Her Sisters",
-              "year": "1986",
-              "poster_path": "/demo/smt-media/gARgIRb2QFRFVrsziwWE389u1pK.jpg",
-              "user_rating": 3.5
-            },
-            {
-              "title": "Zelig",
-              "year": "1983",
-              "poster_path": "/demo/smt-media/bfs67JaV4B5xVBvtXd3O4R7nk9G.jpg",
-              "user_rating": 3.5
-            },
-            {
-              "title": "A Midsummer Night's Sex Comedy",
-              "year": "1982",
-              "poster_path": "/demo/smt-media/8ahPxayLX8STeSeCy2MRWt4YiYV.jpg",
-              "user_rating": 3.5
-            },
-            {
-              "title": "Interiors",
-              "year": "1978",
-              "poster_path": "/demo/smt-media/sTPy6Kfa1FRED1eaZdVex8b2MdB.jpg",
-              "user_rating": 0.5
-            },
-            {
-              "title": "Love and Death",
-              "year": "1975",
-              "poster_path": "/demo/smt-media/oJXFd1UHZoOQ1UtoLxbyBLGJDox.jpg",
-              "user_rating": 3.5
-            },
-            {
-              "title": "Everything You Always Wanted to Know About Sex *But Were Afraid to Ask",
-              "year": "1972",
-              "poster_path": "/demo/smt-media/A1ZNhNd8FV8kCW39OeDelokT0tv.jpg",
-              "user_rating": 2.5
-            },
-            {
-              "title": "Bananas",
-              "year": "1971",
-              "poster_path": "/demo/smt-media/gK11RUXspxqty0Wq6KoV8J0crKO.jpg",
-              "user_rating": 2.5
-            }
-          ]
-        },
-        {
           "name": "Martin Scorsese",
           "count": 12,
           "profile_path": "/demo/smt-media/52dsh3ZXDgB6HPN5VqNBj3QOnjn.jpg",
@@ -1576,19 +1407,13 @@
       ],
       "total_directors": 393,
       "most_watched_director": {
-        "name": "Woody Allen",
-        "count": 27,
-        "profile_path": "/demo/smt-media/wcPQgZLDibuej1RwNTy1R2U2ZJw.jpg"
-      },
-      "director_deep_analysis": {
-        "director_name": "Woody Allen",
-        "average_rating_given": 2.91,
-        "total_films": 27,
-        "relationship": "critical"
+        "name": "Martin Scorsese",
+        "count": 12,
+        "profile_path": "/demo/smt-media/52dsh3ZXDgB6HPN5VqNBj3QOnjn.jpg"
       },
       "my_star": {
-        "name": "Woody Allen",
-        "count": 20
+        "name": "Brad Pitt",
+        "count": 19
       },
       "popularity_info": {
         "average": 12.6,
@@ -1596,139 +1421,6 @@
         "niche_pct": 42.6
       },
       "top_actors": [
-        {
-          "name": "Woody Allen",
-          "count": 21,
-          "profile_path": "/demo/smt-media/wcPQgZLDibuej1RwNTy1R2U2ZJw.jpg",
-          "films": [
-            {
-              "title": "The Front",
-              "year": "1976",
-              "poster_path": "/demo/smt-media/dXXNbw7xeW2nuUiSSKJ59xNSf6N.jpg",
-              "user_rating": 1
-            },
-            {
-              "title": "Small Time Crooks",
-              "year": "2000",
-              "poster_path": "/demo/smt-media/eIJRFZFDmh0xXPlKt3WwN5fiSLe.jpg",
-              "user_rating": 1.5
-            },
-            {
-              "title": "Play It Again, Sam",
-              "year": "1972",
-              "poster_path": "/demo/smt-media/yZFz5rwrdVmEoHVkVU7EkZedDfz.jpg",
-              "user_rating": 4.5
-            },
-            {
-              "title": "Manhattan Murder Mystery",
-              "year": "1993",
-              "poster_path": "/demo/smt-media/zrzBIlMyAP7Ac9W5qAy5ssAUdK4.jpg",
-              "user_rating": 1
-            },
-            {
-              "title": "Hollywood Ending",
-              "year": "2002",
-              "poster_path": "/demo/smt-media/aDRbdtNoTRoYnIpH3g1icGeHGBh.jpg",
-              "user_rating": 1.5
-            },
-            {
-              "title": "Annie Hall",
-              "year": "1977",
-              "poster_path": "/demo/smt-media/dEtjPywhDbAXYjoFfhBC4U9unU7.jpg",
-              "user_rating": 5
-            },
-            {
-              "title": "Husbands and Wives",
-              "year": "1992",
-              "poster_path": "/demo/smt-media/mb6Hmns0PP2Me9TYpLE9M3GHt7v.jpg",
-              "user_rating": 3
-            },
-            {
-              "title": "Everyone Says I Love You",
-              "year": "1996",
-              "poster_path": "/demo/smt-media/cFOZ4bNbWtnIIboc43M86yhwPBX.jpg",
-              "user_rating": 2.5
-            },
-            {
-              "title": "Sleeper",
-              "year": "1973",
-              "poster_path": "/demo/smt-media/YTYSziZZP5aXt5CDvdEMwKDzme.jpg",
-              "user_rating": 3
-            },
-            {
-              "title": "Deconstructing Harry",
-              "year": "1997",
-              "poster_path": "/demo/smt-media/i7Z5DdznqANJUjqWISEFu9bw6J7.jpg",
-              "user_rating": 3.5
-            },
-            {
-              "title": "Take the Money and Run",
-              "year": "1969",
-              "poster_path": "/demo/smt-media/dT7cKFxsuHzSnDBxKeP5acoIpWZ.jpg",
-              "user_rating": 2
-            },
-            {
-              "title": "Stardust Memories",
-              "year": "1980",
-              "poster_path": "/demo/smt-media/y1EHgpL2hMVRcr6tIOy7VGLxaPs.jpg",
-              "user_rating": 3
-            },
-            {
-              "title": "Manhattan",
-              "year": "1979",
-              "poster_path": "/demo/smt-media/k4eT3EvfxW1L9Wmt04UqJqCvCR6.jpg",
-              "user_rating": 3
-            },
-            {
-              "title": "Woody Allen: A Life in Film",
-              "year": "2002",
-              "poster_path": "/demo/smt-media/fkHLQDiK31LDAkcfVJO55ZDQ9MC.jpg",
-              "user_rating": null
-            },
-            {
-              "title": "Crimes and Misdemeanors",
-              "year": "1989",
-              "poster_path": "/demo/smt-media/6vC6MLYUICH57MmEVi1UaNaj2Qs.jpg",
-              "user_rating": 3
-            },
-            {
-              "title": "Hannah and Her Sisters",
-              "year": "1986",
-              "poster_path": "/demo/smt-media/gARgIRb2QFRFVrsziwWE389u1pK.jpg",
-              "user_rating": 3.5
-            },
-            {
-              "title": "Zelig",
-              "year": "1983",
-              "poster_path": "/demo/smt-media/bfs67JaV4B5xVBvtXd3O4R7nk9G.jpg",
-              "user_rating": 3.5
-            },
-            {
-              "title": "A Midsummer Night's Sex Comedy",
-              "year": "1982",
-              "poster_path": "/demo/smt-media/8ahPxayLX8STeSeCy2MRWt4YiYV.jpg",
-              "user_rating": 3.5
-            },
-            {
-              "title": "Love and Death",
-              "year": "1975",
-              "poster_path": "/demo/smt-media/oJXFd1UHZoOQ1UtoLxbyBLGJDox.jpg",
-              "user_rating": 3.5
-            },
-            {
-              "title": "Everything You Always Wanted to Know About Sex *But Were Afraid to Ask",
-              "year": "1972",
-              "poster_path": "/demo/smt-media/A1ZNhNd8FV8kCW39OeDelokT0tv.jpg",
-              "user_rating": 2.5
-            },
-            {
-              "title": "Bananas",
-              "year": "1971",
-              "poster_path": "/demo/smt-media/gK11RUXspxqty0Wq6KoV8J0crKO.jpg",
-              "user_rating": 2.5
-            }
-          ]
-        },
         {
           "name": "Brad Pitt",
           "count": 19,
@@ -8838,7 +8530,7 @@
         {
           "title": "Midnight in Paris",
           "year": 2011,
-          "director": "Woody Allen",
+          "director": "",
           "genres": [
             "Fantasy",
             "Comedy",
@@ -10327,7 +10019,6 @@
           "decade": "1970s",
           "rating": 1,
           "cast": [
-            "Woody Allen",
             "Zero Mostel",
             "Herschel Bernardi",
             "Michael Murphy",
@@ -10573,7 +10264,7 @@
         {
           "title": "Another Woman",
           "year": 1988,
-          "director": "Woody Allen",
+          "director": "",
           "genres": [
             "Drama"
           ],
@@ -10985,7 +10676,7 @@
         {
           "title": "Small Time Crooks",
           "year": 2000,
-          "director": "Woody Allen",
+          "director": "",
           "genres": [
             "Comedy",
             "Crime"
@@ -10999,7 +10690,6 @@
           "decade": "2000s",
           "rating": 1.5,
           "cast": [
-            "Woody Allen",
             "Tracey Ullman",
             "Michael Rapaport",
             "Tony Darrow",
@@ -11278,7 +10968,6 @@
           "decade": "1970s",
           "rating": 4.5,
           "cast": [
-            "Woody Allen",
             "Diane Keaton",
             "Tony Roberts",
             "Jerry Lacy",
@@ -12023,7 +11712,7 @@
         {
           "title": "Manhattan Murder Mystery",
           "year": 1993,
-          "director": "Woody Allen",
+          "director": "",
           "genres": [
             "Comedy",
             "Mystery"
@@ -12037,7 +11726,6 @@
           "decade": "1990s",
           "rating": 1,
           "cast": [
-            "Woody Allen",
             "Diane Keaton",
             "Jerry Adler",
             "Alan Alda",
@@ -12149,7 +11837,7 @@
         {
           "title": "The Purple Rose of Cairo",
           "year": 1985,
-          "director": "Woody Allen",
+          "director": "",
           "genres": [
             "Fantasy",
             "Comedy",
@@ -12213,7 +11901,7 @@
         {
           "title": "Hollywood Ending",
           "year": 2002,
-          "director": "Woody Allen",
+          "director": "",
           "genres": [
             "Comedy",
             "Drama"
@@ -12228,7 +11916,6 @@
           "decade": "2000s",
           "rating": 1.5,
           "cast": [
-            "Woody Allen",
             "George Hamilton",
             "Téa Leoni",
             "Debra Messing",
@@ -12716,7 +12403,7 @@
         {
           "title": "Annie Hall",
           "year": 1977,
-          "director": "Woody Allen",
+          "director": "",
           "genres": [
             "Comedy",
             "Drama",
@@ -12731,7 +12418,6 @@
           "decade": "1970s",
           "rating": 5,
           "cast": [
-            "Woody Allen",
             "Diane Keaton",
             "Tony Roberts",
             "Carol Kane",
@@ -12970,7 +12656,7 @@
         {
           "title": "Husbands and Wives",
           "year": 1992,
-          "director": "Woody Allen",
+          "director": "",
           "genres": [
             "Comedy",
             "Drama",
@@ -12985,7 +12671,6 @@
           "decade": "1990s",
           "rating": 3,
           "cast": [
-            "Woody Allen",
             "Mia Farrow",
             "Judy Davis",
             "Sydney Pollack",
@@ -13202,7 +12887,7 @@
         {
           "title": "Radio Days",
           "year": 1987,
-          "director": "Woody Allen",
+          "director": "",
           "genres": [
             "Comedy",
             "Drama"
@@ -13296,7 +12981,7 @@
         {
           "title": "Everyone Says I Love You",
           "year": 1996,
-          "director": "Woody Allen",
+          "director": "",
           "genres": [
             "Comedy",
             "Romance"
@@ -13310,7 +12995,6 @@
           "decade": "1990s",
           "rating": 2.5,
           "cast": [
-            "Woody Allen",
             "Natasha Lyonne",
             "Goldie Hawn",
             "Alan Alda",
@@ -13360,7 +13044,7 @@
         {
           "title": "Sleeper",
           "year": 1973,
-          "director": "Woody Allen",
+          "director": "",
           "genres": [
             "Comedy",
             "Science Fiction"
@@ -13374,7 +13058,6 @@
           "decade": "1970s",
           "rating": 3,
           "cast": [
-            "Woody Allen",
             "Diane Keaton",
             "John Beck",
             "Mary Gregory",
@@ -13422,7 +13105,7 @@
         {
           "title": "Bullets Over Broadway",
           "year": 1994,
-          "director": "Woody Allen",
+          "director": "",
           "genres": [
             "Comedy",
             "Crime"
@@ -13453,7 +13136,7 @@
         {
           "title": "Deconstructing Harry",
           "year": 1997,
-          "director": "Woody Allen",
+          "director": "",
           "genres": [
             "Comedy",
             "Drama"
@@ -13467,7 +13150,6 @@
           "decade": "1990s",
           "rating": 3.5,
           "cast": [
-            "Woody Allen",
             "Judy Davis",
             "Kirstie Alley",
             "Elisabeth Shue",
@@ -13484,7 +13166,7 @@
         {
           "title": "Take the Money and Run",
           "year": 1969,
-          "director": "Woody Allen",
+          "director": "",
           "genres": [
             "Comedy",
             "Crime"
@@ -13498,7 +13180,6 @@
           "decade": "1960s",
           "rating": 2,
           "cast": [
-            "Woody Allen",
             "Janet Margolin",
             "Marcel Hillaire",
             "Jacquelyn Hyde",
@@ -13515,7 +13196,7 @@
         {
           "title": "Stardust Memories",
           "year": 1980,
-          "director": "Woody Allen",
+          "director": "",
           "genres": [
             "Comedy",
             "Drama",
@@ -13530,7 +13211,6 @@
           "decade": "1980s",
           "rating": 3,
           "cast": [
-            "Woody Allen",
             "Charlotte Rampling",
             "Jessica Harper",
             "Marie-Christine Barrault",
@@ -13612,7 +13292,7 @@
         {
           "title": "Manhattan",
           "year": 1979,
-          "director": "Woody Allen",
+          "director": "",
           "genres": [
             "Comedy",
             "Drama",
@@ -13627,7 +13307,6 @@
           "decade": "1970s",
           "rating": 3,
           "cast": [
-            "Woody Allen",
             "Diane Keaton",
             "Michael Murphy",
             "Mariel Hemingway",
@@ -21326,7 +21005,7 @@
         {
           "title": "Blue Jasmine",
           "year": 2013,
-          "director": "Woody Allen",
+          "director": "",
           "genres": [
             "Drama"
           ],
@@ -23664,7 +23343,7 @@
         {
           "title": "Vicky Cristina Barcelona",
           "year": 2008,
-          "director": "Woody Allen",
+          "director": "",
           "genres": [
             "Drama",
             "Romance"
@@ -24977,7 +24656,7 @@
         {
           "title": "Match Point",
           "year": 2005,
-          "director": "Woody Allen",
+          "director": "",
           "genres": [
             "Drama",
             "Romance",
@@ -26062,9 +25741,7 @@
           "poster_path": "/demo/smt-media/fkHLQDiK31LDAkcfVJO55ZDQ9MC.jpg",
           "decade": "2000s",
           "rating": null,
-          "cast": [
-            "Woody Allen"
-          ],
+          "cast": [],
           "average_rating": 2.857,
           "popularity": 0.2516
         },
@@ -27983,7 +27660,7 @@
         {
           "title": "Crimes and Misdemeanors",
           "year": 1989,
-          "director": "Woody Allen",
+          "director": "",
           "genres": [
             "Comedy",
             "Drama",
@@ -27998,7 +27675,6 @@
           "decade": "1980s",
           "rating": 3,
           "cast": [
-            "Woody Allen",
             "Martin Landau",
             "Mia Farrow",
             "Alan Alda",
@@ -28169,7 +27845,7 @@
         {
           "title": "Hannah and Her Sisters",
           "year": 1986,
-          "director": "Woody Allen",
+          "director": "",
           "genres": [
             "Comedy",
             "Drama"
@@ -28186,7 +27862,6 @@
             "Mia Farrow",
             "Barbara Hershey",
             "Dianne Wiest",
-            "Woody Allen",
             "Michael Caine",
             "Lloyd Nolan",
             "Maureen O'Sullivan",
@@ -28454,7 +28129,7 @@
         {
           "title": "Zelig",
           "year": 1983,
-          "director": "Woody Allen",
+          "director": "",
           "genres": [
             "Comedy"
           ],
@@ -28467,7 +28142,6 @@
           "decade": "1980s",
           "rating": 3.5,
           "cast": [
-            "Woody Allen",
             "Mia Farrow",
             "Patrick Horgan",
             "John Buckwalter",
@@ -28547,7 +28221,7 @@
         {
           "title": "A Midsummer Night's Sex Comedy",
           "year": 1982,
-          "director": "Woody Allen",
+          "director": "",
           "genres": [
             "Comedy",
             "Romance"
@@ -28561,7 +28235,6 @@
           "decade": "1980s",
           "rating": 3.5,
           "cast": [
-            "Woody Allen",
             "Mia Farrow",
             "José Ferrer",
             "Julie Hagerty",
@@ -28951,7 +28624,7 @@
         {
           "title": "Interiors",
           "year": 1978,
-          "director": "Woody Allen",
+          "director": "",
           "genres": [
             "Drama"
           ],
@@ -29261,7 +28934,7 @@
         {
           "title": "Love and Death",
           "year": 1975,
-          "director": "Woody Allen",
+          "director": "",
           "genres": [
             "Comedy",
             "History"
@@ -29275,7 +28948,6 @@
           "decade": "1970s",
           "rating": 3.5,
           "cast": [
-            "Woody Allen",
             "Diane Keaton",
             "Harold Gould",
             "Olga Georges-Picot",
@@ -29417,7 +29089,7 @@
         {
           "title": "Everything You Always Wanted to Know About Sex *But Were Afraid to Ask",
           "year": 1972,
-          "director": "Woody Allen",
+          "director": "",
           "genres": [
             "Comedy"
           ],
@@ -29430,7 +29102,6 @@
           "decade": "1970s",
           "rating": 2.5,
           "cast": [
-            "Woody Allen",
             "John Carradine",
             "Lou Jacobi",
             "Louise Lasser",
@@ -29478,7 +29149,7 @@
         {
           "title": "Bananas",
           "year": 1971,
-          "director": "Woody Allen",
+          "director": "",
           "genres": [
             "Comedy"
           ],
@@ -29491,7 +29162,6 @@
           "decade": "1970s",
           "rating": 2.5,
           "cast": [
-            "Woody Allen",
             "Louise Lasser",
             "Carlos Montalbán",
             "Nati Abascal",
@@ -31446,176 +31116,6 @@
               "year": "2025",
               "poster_path": "/demo/smt-media/vbeyOZm2bvBXcbgPD3v6o94epPX.jpg",
               "user_rating": 3
-            }
-          ]
-        },
-        {
-          "name": "Woody Allen",
-          "count": 27,
-          "avg_rating": 2.91,
-          "rated_count": 27,
-          "films": [
-            {
-              "title": "Midnight in Paris",
-              "year": "2011",
-              "poster_path": "/demo/smt-media/4wBG5kbfagTQclETblPRRGihk0I.jpg",
-              "user_rating": 4.5
-            },
-            {
-              "title": "Another Woman",
-              "year": "1988",
-              "poster_path": "/demo/smt-media/ds4CcnlACh0r1r3VGa7y85dz72R.jpg",
-              "user_rating": 5
-            },
-            {
-              "title": "Small Time Crooks",
-              "year": "2000",
-              "poster_path": "/demo/smt-media/eIJRFZFDmh0xXPlKt3WwN5fiSLe.jpg",
-              "user_rating": 1.5
-            },
-            {
-              "title": "Manhattan Murder Mystery",
-              "year": "1993",
-              "poster_path": "/demo/smt-media/zrzBIlMyAP7Ac9W5qAy5ssAUdK4.jpg",
-              "user_rating": 1
-            },
-            {
-              "title": "The Purple Rose of Cairo",
-              "year": "1985",
-              "poster_path": "/demo/smt-media/ccsint43E44B7NGceEhVimD93Yt.jpg",
-              "user_rating": 2
-            },
-            {
-              "title": "Hollywood Ending",
-              "year": "2002",
-              "poster_path": "/demo/smt-media/aDRbdtNoTRoYnIpH3g1icGeHGBh.jpg",
-              "user_rating": 1.5
-            },
-            {
-              "title": "Annie Hall",
-              "year": "1977",
-              "poster_path": "/demo/smt-media/dEtjPywhDbAXYjoFfhBC4U9unU7.jpg",
-              "user_rating": 5
-            },
-            {
-              "title": "Husbands and Wives",
-              "year": "1992",
-              "poster_path": "/demo/smt-media/mb6Hmns0PP2Me9TYpLE9M3GHt7v.jpg",
-              "user_rating": 3
-            },
-            {
-              "title": "Radio Days",
-              "year": "1987",
-              "poster_path": "/demo/smt-media/ljZ3yyYznAiq1vF6nHITdJn6qXB.jpg",
-              "user_rating": 2.5
-            },
-            {
-              "title": "Everyone Says I Love You",
-              "year": "1996",
-              "poster_path": "/demo/smt-media/cFOZ4bNbWtnIIboc43M86yhwPBX.jpg",
-              "user_rating": 2.5
-            },
-            {
-              "title": "Sleeper",
-              "year": "1973",
-              "poster_path": "/demo/smt-media/YTYSziZZP5aXt5CDvdEMwKDzme.jpg",
-              "user_rating": 3
-            },
-            {
-              "title": "Bullets Over Broadway",
-              "year": "1994",
-              "poster_path": "/demo/smt-media/mY9D1oCLeDKNMdUO8EV7MoCZ3up.jpg",
-              "user_rating": 3
-            },
-            {
-              "title": "Deconstructing Harry",
-              "year": "1997",
-              "poster_path": "/demo/smt-media/i7Z5DdznqANJUjqWISEFu9bw6J7.jpg",
-              "user_rating": 3.5
-            },
-            {
-              "title": "Take the Money and Run",
-              "year": "1969",
-              "poster_path": "/demo/smt-media/dT7cKFxsuHzSnDBxKeP5acoIpWZ.jpg",
-              "user_rating": 2
-            },
-            {
-              "title": "Stardust Memories",
-              "year": "1980",
-              "poster_path": "/demo/smt-media/y1EHgpL2hMVRcr6tIOy7VGLxaPs.jpg",
-              "user_rating": 3
-            },
-            {
-              "title": "Manhattan",
-              "year": "1979",
-              "poster_path": "/demo/smt-media/k4eT3EvfxW1L9Wmt04UqJqCvCR6.jpg",
-              "user_rating": 3
-            },
-            {
-              "title": "Blue Jasmine",
-              "year": "2013",
-              "poster_path": "/demo/smt-media/nsj0RLRI10351uYMoAKPur6Derd.jpg",
-              "user_rating": 3.5
-            },
-            {
-              "title": "Vicky Cristina Barcelona",
-              "year": "2008",
-              "poster_path": "/demo/smt-media/ekAIg0GSbbHTH7y1GPgWj0brLTW.jpg",
-              "user_rating": 4
-            },
-            {
-              "title": "Match Point",
-              "year": "2005",
-              "poster_path": "/demo/smt-media/vHjEVTD8ucuwKSFOZJeyAnTZYli.jpg",
-              "user_rating": 2.5
-            },
-            {
-              "title": "Crimes and Misdemeanors",
-              "year": "1989",
-              "poster_path": "/demo/smt-media/6vC6MLYUICH57MmEVi1UaNaj2Qs.jpg",
-              "user_rating": 3
-            },
-            {
-              "title": "Hannah and Her Sisters",
-              "year": "1986",
-              "poster_path": "/demo/smt-media/gARgIRb2QFRFVrsziwWE389u1pK.jpg",
-              "user_rating": 3.5
-            },
-            {
-              "title": "Zelig",
-              "year": "1983",
-              "poster_path": "/demo/smt-media/bfs67JaV4B5xVBvtXd3O4R7nk9G.jpg",
-              "user_rating": 3.5
-            },
-            {
-              "title": "A Midsummer Night's Sex Comedy",
-              "year": "1982",
-              "poster_path": "/demo/smt-media/8ahPxayLX8STeSeCy2MRWt4YiYV.jpg",
-              "user_rating": 3.5
-            },
-            {
-              "title": "Interiors",
-              "year": "1978",
-              "poster_path": "/demo/smt-media/sTPy6Kfa1FRED1eaZdVex8b2MdB.jpg",
-              "user_rating": 0.5
-            },
-            {
-              "title": "Love and Death",
-              "year": "1975",
-              "poster_path": "/demo/smt-media/oJXFd1UHZoOQ1UtoLxbyBLGJDox.jpg",
-              "user_rating": 3.5
-            },
-            {
-              "title": "Everything You Always Wanted to Know About Sex *But Were Afraid to Ask",
-              "year": "1972",
-              "poster_path": "/demo/smt-media/A1ZNhNd8FV8kCW39OeDelokT0tv.jpg",
-              "user_rating": 2.5
-            },
-            {
-              "title": "Bananas",
-              "year": "1971",
-              "poster_path": "/demo/smt-media/gK11RUXspxqty0Wq6KoV8J0crKO.jpg",
-              "user_rating": 2.5
             }
           ]
         },
@@ -39075,141 +38575,6 @@
           ]
         },
         {
-          "name": "Woody Allen",
-          "count": 21,
-          "avg_rating": 2.83,
-          "rated_count": 20,
-          "profile_path": "/demo/smt-media/wcPQgZLDibuej1RwNTy1R2U2ZJw.jpg",
-          "films": [
-            {
-              "title": "The Front",
-              "year": "1976",
-              "poster_path": "/demo/smt-media/dXXNbw7xeW2nuUiSSKJ59xNSf6N.jpg",
-              "user_rating": 1
-            },
-            {
-              "title": "Small Time Crooks",
-              "year": "2000",
-              "poster_path": "/demo/smt-media/eIJRFZFDmh0xXPlKt3WwN5fiSLe.jpg",
-              "user_rating": 1.5
-            },
-            {
-              "title": "Play It Again, Sam",
-              "year": "1972",
-              "poster_path": "/demo/smt-media/yZFz5rwrdVmEoHVkVU7EkZedDfz.jpg",
-              "user_rating": 4.5
-            },
-            {
-              "title": "Manhattan Murder Mystery",
-              "year": "1993",
-              "poster_path": "/demo/smt-media/zrzBIlMyAP7Ac9W5qAy5ssAUdK4.jpg",
-              "user_rating": 1
-            },
-            {
-              "title": "Hollywood Ending",
-              "year": "2002",
-              "poster_path": "/demo/smt-media/aDRbdtNoTRoYnIpH3g1icGeHGBh.jpg",
-              "user_rating": 1.5
-            },
-            {
-              "title": "Annie Hall",
-              "year": "1977",
-              "poster_path": "/demo/smt-media/dEtjPywhDbAXYjoFfhBC4U9unU7.jpg",
-              "user_rating": 5
-            },
-            {
-              "title": "Husbands and Wives",
-              "year": "1992",
-              "poster_path": "/demo/smt-media/mb6Hmns0PP2Me9TYpLE9M3GHt7v.jpg",
-              "user_rating": 3
-            },
-            {
-              "title": "Everyone Says I Love You",
-              "year": "1996",
-              "poster_path": "/demo/smt-media/cFOZ4bNbWtnIIboc43M86yhwPBX.jpg",
-              "user_rating": 2.5
-            },
-            {
-              "title": "Sleeper",
-              "year": "1973",
-              "poster_path": "/demo/smt-media/YTYSziZZP5aXt5CDvdEMwKDzme.jpg",
-              "user_rating": 3
-            },
-            {
-              "title": "Deconstructing Harry",
-              "year": "1997",
-              "poster_path": "/demo/smt-media/i7Z5DdznqANJUjqWISEFu9bw6J7.jpg",
-              "user_rating": 3.5
-            },
-            {
-              "title": "Take the Money and Run",
-              "year": "1969",
-              "poster_path": "/demo/smt-media/dT7cKFxsuHzSnDBxKeP5acoIpWZ.jpg",
-              "user_rating": 2
-            },
-            {
-              "title": "Stardust Memories",
-              "year": "1980",
-              "poster_path": "/demo/smt-media/y1EHgpL2hMVRcr6tIOy7VGLxaPs.jpg",
-              "user_rating": 3
-            },
-            {
-              "title": "Manhattan",
-              "year": "1979",
-              "poster_path": "/demo/smt-media/k4eT3EvfxW1L9Wmt04UqJqCvCR6.jpg",
-              "user_rating": 3
-            },
-            {
-              "title": "Woody Allen: A Life in Film",
-              "year": "2002",
-              "poster_path": "/demo/smt-media/fkHLQDiK31LDAkcfVJO55ZDQ9MC.jpg",
-              "user_rating": null
-            },
-            {
-              "title": "Crimes and Misdemeanors",
-              "year": "1989",
-              "poster_path": "/demo/smt-media/6vC6MLYUICH57MmEVi1UaNaj2Qs.jpg",
-              "user_rating": 3
-            },
-            {
-              "title": "Hannah and Her Sisters",
-              "year": "1986",
-              "poster_path": "/demo/smt-media/gARgIRb2QFRFVrsziwWE389u1pK.jpg",
-              "user_rating": 3.5
-            },
-            {
-              "title": "Zelig",
-              "year": "1983",
-              "poster_path": "/demo/smt-media/bfs67JaV4B5xVBvtXd3O4R7nk9G.jpg",
-              "user_rating": 3.5
-            },
-            {
-              "title": "A Midsummer Night's Sex Comedy",
-              "year": "1982",
-              "poster_path": "/demo/smt-media/8ahPxayLX8STeSeCy2MRWt4YiYV.jpg",
-              "user_rating": 3.5
-            },
-            {
-              "title": "Love and Death",
-              "year": "1975",
-              "poster_path": "/demo/smt-media/oJXFd1UHZoOQ1UtoLxbyBLGJDox.jpg",
-              "user_rating": 3.5
-            },
-            {
-              "title": "Everything You Always Wanted to Know About Sex *But Were Afraid to Ask",
-              "year": "1972",
-              "poster_path": "/demo/smt-media/A1ZNhNd8FV8kCW39OeDelokT0tv.jpg",
-              "user_rating": 2.5
-            },
-            {
-              "title": "Bananas",
-              "year": "1971",
-              "poster_path": "/demo/smt-media/gK11RUXspxqty0Wq6KoV8J0crKO.jpg",
-              "user_rating": 2.5
-            }
-          ]
-        },
-        {
           "name": "Seymour Cassel",
           "count": 3,
           "avg_rating": 2.83,
@@ -40601,18 +39966,14 @@
         }
       ],
       "movie_crush": {
-        "name": "Woody Allen",
-        "profile_path": "/demo/smt-media/wcPQgZLDibuej1RwNTy1R2U2ZJw.jpg",
-        "count": 21
+        "name": "Brad Pitt",
+        "count": 19,
+        "profile_path": "/demo/smt-media/cckcYc2v0yh1tc9QjRelptcOBko.jpg"
       },
       "insights": [
         {
           "title": "Time Invested",
           "description": "You've spent 56.1 days of your life watching movies!"
-        },
-        {
-          "title": "Director Obsession",
-          "description": "You're a big fan of Woody Allen - you've watched 27 of their films!"
         },
         {
           "title": "Time Traveler",
@@ -40850,10 +40211,6 @@
           }
         ],
         "bigram_frequency": [
-          {
-            "phrase": "woody allen",
-            "count": 11
-          },
           {
             "phrase": "open spotify",
             "count": 10
@@ -47414,49 +46771,6 @@
         },
         "top_directors": [
           {
-            "name": "Woody Allen",
-            "count": 6,
-            "profile_path": "/demo/smt-media/wcPQgZLDibuej1RwNTy1R2U2ZJw.jpg",
-            "films": [
-              {
-                "title": "Midnight in Paris",
-                "year": "2011",
-                "poster_path": "/demo/smt-media/4wBG5kbfagTQclETblPRRGihk0I.jpg",
-                "user_rating": 4.5
-              },
-              {
-                "title": "Another Woman",
-                "year": "1988",
-                "poster_path": "/demo/smt-media/ds4CcnlACh0r1r3VGa7y85dz72R.jpg",
-                "user_rating": 5
-              },
-              {
-                "title": "Small Time Crooks",
-                "year": "2000",
-                "poster_path": "/demo/smt-media/eIJRFZFDmh0xXPlKt3WwN5fiSLe.jpg",
-                "user_rating": 1.5
-              },
-              {
-                "title": "Manhattan Murder Mystery",
-                "year": "1993",
-                "poster_path": "/demo/smt-media/zrzBIlMyAP7Ac9W5qAy5ssAUdK4.jpg",
-                "user_rating": 1
-              },
-              {
-                "title": "The Purple Rose of Cairo",
-                "year": "1985",
-                "poster_path": "/demo/smt-media/ccsint43E44B7NGceEhVimD93Yt.jpg",
-                "user_rating": 2
-              },
-              {
-                "title": "Hollywood Ending",
-                "year": "2002",
-                "poster_path": "/demo/smt-media/aDRbdtNoTRoYnIpH3g1icGeHGBh.jpg",
-                "user_rating": 1.5
-              }
-            ]
-          },
-          {
             "name": "Louis Malle",
             "count": 5,
             "profile_path": "/demo/smt-media/8BKM2iXcr4b8pvx1OOcNsO9wADn.jpg",
@@ -47898,15 +47212,9 @@
         ],
         "total_directors": 116,
         "most_watched_director": {
-          "name": "Woody Allen",
-          "count": 6,
-          "profile_path": "/demo/smt-media/wcPQgZLDibuej1RwNTy1R2U2ZJw.jpg"
-        },
-        "director_deep_analysis": {
-          "director_name": "Woody Allen",
-          "average_rating_given": 2.58,
-          "total_films": 6,
-          "relationship": "critical"
+          "name": "Louis Malle",
+          "count": 5,
+          "profile_path": "/demo/smt-media/8BKM2iXcr4b8pvx1OOcNsO9wADn.jpg"
         },
         "my_star": {
           "name": "Robert Downey Jr.",
@@ -48081,43 +47389,6 @@
                 "year": "2025",
                 "poster_path": "/demo/smt-media/lbBWwxBht4JFP5PsuJ5onpMqugW.jpg",
                 "user_rating": 3
-              }
-            ]
-          },
-          {
-            "name": "Woody Allen",
-            "count": 5,
-            "profile_path": "/demo/smt-media/wcPQgZLDibuej1RwNTy1R2U2ZJw.jpg",
-            "films": [
-              {
-                "title": "The Front",
-                "year": "1976",
-                "poster_path": "/demo/smt-media/dXXNbw7xeW2nuUiSSKJ59xNSf6N.jpg",
-                "user_rating": 1
-              },
-              {
-                "title": "Small Time Crooks",
-                "year": "2000",
-                "poster_path": "/demo/smt-media/eIJRFZFDmh0xXPlKt3WwN5fiSLe.jpg",
-                "user_rating": 1.5
-              },
-              {
-                "title": "Play It Again, Sam",
-                "year": "1972",
-                "poster_path": "/demo/smt-media/yZFz5rwrdVmEoHVkVU7EkZedDfz.jpg",
-                "user_rating": 4.5
-              },
-              {
-                "title": "Manhattan Murder Mystery",
-                "year": "1993",
-                "poster_path": "/demo/smt-media/zrzBIlMyAP7Ac9W5qAy5ssAUdK4.jpg",
-                "user_rating": 1
-              },
-              {
-                "title": "Hollywood Ending",
-                "year": "2002",
-                "poster_path": "/demo/smt-media/aDRbdtNoTRoYnIpH3g1icGeHGBh.jpg",
-                "user_rating": 1.5
               }
             ]
           },
@@ -50632,7 +49903,7 @@
           {
             "title": "Midnight in Paris",
             "year": 2011,
-            "director": "Woody Allen",
+            "director": "",
             "genres": [
               "Fantasy",
               "Comedy",
@@ -52121,7 +51392,6 @@
             "decade": "1970s",
             "rating": 1,
             "cast": [
-              "Woody Allen",
               "Zero Mostel",
               "Herschel Bernardi",
               "Michael Murphy",
@@ -52367,7 +51637,7 @@
           {
             "title": "Another Woman",
             "year": 1988,
-            "director": "Woody Allen",
+            "director": "",
             "genres": [
               "Drama"
             ],
@@ -52779,7 +52049,7 @@
           {
             "title": "Small Time Crooks",
             "year": 2000,
-            "director": "Woody Allen",
+            "director": "",
             "genres": [
               "Comedy",
               "Crime"
@@ -52793,7 +52063,6 @@
             "decade": "2000s",
             "rating": 1.5,
             "cast": [
-              "Woody Allen",
               "Tracey Ullman",
               "Michael Rapaport",
               "Tony Darrow",
@@ -53072,7 +52341,6 @@
             "decade": "1970s",
             "rating": 4.5,
             "cast": [
-              "Woody Allen",
               "Diane Keaton",
               "Tony Roberts",
               "Jerry Lacy",
@@ -53817,7 +53085,7 @@
           {
             "title": "Manhattan Murder Mystery",
             "year": 1993,
-            "director": "Woody Allen",
+            "director": "",
             "genres": [
               "Comedy",
               "Mystery"
@@ -53831,7 +53099,6 @@
             "decade": "1990s",
             "rating": 1,
             "cast": [
-              "Woody Allen",
               "Diane Keaton",
               "Jerry Adler",
               "Alan Alda",
@@ -53943,7 +53210,7 @@
           {
             "title": "The Purple Rose of Cairo",
             "year": 1985,
-            "director": "Woody Allen",
+            "director": "",
             "genres": [
               "Fantasy",
               "Comedy",
@@ -54007,7 +53274,7 @@
           {
             "title": "Hollywood Ending",
             "year": 2002,
-            "director": "Woody Allen",
+            "director": "",
             "genres": [
               "Comedy",
               "Drama"
@@ -54022,7 +53289,6 @@
             "decade": "2000s",
             "rating": 1.5,
             "cast": [
-              "Woody Allen",
               "George Hamilton",
               "Téa Leoni",
               "Debra Messing",
@@ -54679,50 +53945,6 @@
               }
             ],
             "profile_path": "/demo/smt-media/r8DmTdOqHbDUydCOVb277rncPTK.jpg"
-          },
-          {
-            "name": "Woody Allen",
-            "count": 6,
-            "avg_rating": 2.58,
-            "rated_count": 6,
-            "films": [
-              {
-                "title": "Midnight in Paris",
-                "year": "2011",
-                "poster_path": "/demo/smt-media/4wBG5kbfagTQclETblPRRGihk0I.jpg",
-                "user_rating": 4.5
-              },
-              {
-                "title": "Another Woman",
-                "year": "1988",
-                "poster_path": "/demo/smt-media/ds4CcnlACh0r1r3VGa7y85dz72R.jpg",
-                "user_rating": 5
-              },
-              {
-                "title": "Small Time Crooks",
-                "year": "2000",
-                "poster_path": "/demo/smt-media/eIJRFZFDmh0xXPlKt3WwN5fiSLe.jpg",
-                "user_rating": 1.5
-              },
-              {
-                "title": "Manhattan Murder Mystery",
-                "year": "1993",
-                "poster_path": "/demo/smt-media/zrzBIlMyAP7Ac9W5qAy5ssAUdK4.jpg",
-                "user_rating": 1
-              },
-              {
-                "title": "The Purple Rose of Cairo",
-                "year": "1985",
-                "poster_path": "/demo/smt-media/ccsint43E44B7NGceEhVimD93Yt.jpg",
-                "user_rating": 2
-              },
-              {
-                "title": "Hollywood Ending",
-                "year": "2002",
-                "poster_path": "/demo/smt-media/aDRbdtNoTRoYnIpH3g1icGeHGBh.jpg",
-                "user_rating": 1.5
-              }
-            ]
           }
         ],
         "actors_with_ratings": [
@@ -54995,45 +54217,6 @@
                 "user_rating": 3
               }
             ]
-          },
-          {
-            "name": "Woody Allen",
-            "count": 5,
-            "avg_rating": 1.9,
-            "rated_count": 5,
-            "profile_path": "/demo/smt-media/wcPQgZLDibuej1RwNTy1R2U2ZJw.jpg",
-            "films": [
-              {
-                "title": "The Front",
-                "year": "1976",
-                "poster_path": "/demo/smt-media/dXXNbw7xeW2nuUiSSKJ59xNSf6N.jpg",
-                "user_rating": 1
-              },
-              {
-                "title": "Small Time Crooks",
-                "year": "2000",
-                "poster_path": "/demo/smt-media/eIJRFZFDmh0xXPlKt3WwN5fiSLe.jpg",
-                "user_rating": 1.5
-              },
-              {
-                "title": "Play It Again, Sam",
-                "year": "1972",
-                "poster_path": "/demo/smt-media/yZFz5rwrdVmEoHVkVU7EkZedDfz.jpg",
-                "user_rating": 4.5
-              },
-              {
-                "title": "Manhattan Murder Mystery",
-                "year": "1993",
-                "poster_path": "/demo/smt-media/zrzBIlMyAP7Ac9W5qAy5ssAUdK4.jpg",
-                "user_rating": 1
-              },
-              {
-                "title": "Hollywood Ending",
-                "year": "2002",
-                "poster_path": "/demo/smt-media/aDRbdtNoTRoYnIpH3g1icGeHGBh.jpg",
-                "user_rating": 1.5
-              }
-            ]
           }
         ],
         "countries_iso_data": [
@@ -55263,10 +54446,6 @@
           {
             "title": "Time Invested",
             "description": "You've spent 10.4 days of your life watching movies!"
-          },
-          {
-            "title": "Director Obsession",
-            "description": "You're a big fan of Woody Allen - you've watched 6 of their films!"
           },
           {
             "title": "Time Traveler",
@@ -55515,10 +54694,6 @@
             {
               "phrase": "com track",
               "count": 6
-            },
-            {
-              "phrase": "woody allen",
-              "count": 4
             },
             {
               "phrase": "edward norton",
@@ -60748,9 +59923,9 @@
           "description": "You pay money to feel feelings. That's commitment."
         },
         "most_watched_director": {
-          "name": "Woody Allen",
-          "count": 27,
-          "profile_path": "/demo/smt-media/wcPQgZLDibuej1RwNTy1R2U2ZJw.jpg"
+          "name": "Martin Scorsese",
+          "count": 12,
+          "profile_path": "/demo/smt-media/52dsh3ZXDgB6HPN5VqNBj3QOnjn.jpg"
         }
       },
       "top_genres": [
@@ -60776,175 +59951,6 @@
         }
       ],
       "top_directors": [
-        {
-          "name": "Woody Allen",
-          "count": 27,
-          "profile_path": "/demo/smt-media/wcPQgZLDibuej1RwNTy1R2U2ZJw.jpg",
-          "films": [
-            {
-              "title": "Midnight in Paris",
-              "year": "2011",
-              "poster_path": "/demo/smt-media/4wBG5kbfagTQclETblPRRGihk0I.jpg",
-              "user_rating": 4.5
-            },
-            {
-              "title": "Another Woman",
-              "year": "1988",
-              "poster_path": "/demo/smt-media/ds4CcnlACh0r1r3VGa7y85dz72R.jpg",
-              "user_rating": 5
-            },
-            {
-              "title": "Small Time Crooks",
-              "year": "2000",
-              "poster_path": "/demo/smt-media/eIJRFZFDmh0xXPlKt3WwN5fiSLe.jpg",
-              "user_rating": 1.5
-            },
-            {
-              "title": "Manhattan Murder Mystery",
-              "year": "1993",
-              "poster_path": "/demo/smt-media/zrzBIlMyAP7Ac9W5qAy5ssAUdK4.jpg",
-              "user_rating": 1
-            },
-            {
-              "title": "The Purple Rose of Cairo",
-              "year": "1985",
-              "poster_path": "/demo/smt-media/ccsint43E44B7NGceEhVimD93Yt.jpg",
-              "user_rating": 2
-            },
-            {
-              "title": "Hollywood Ending",
-              "year": "2002",
-              "poster_path": "/demo/smt-media/aDRbdtNoTRoYnIpH3g1icGeHGBh.jpg",
-              "user_rating": 1.5
-            },
-            {
-              "title": "Annie Hall",
-              "year": "1977",
-              "poster_path": "/demo/smt-media/dEtjPywhDbAXYjoFfhBC4U9unU7.jpg",
-              "user_rating": 5
-            },
-            {
-              "title": "Husbands and Wives",
-              "year": "1992",
-              "poster_path": "/demo/smt-media/mb6Hmns0PP2Me9TYpLE9M3GHt7v.jpg",
-              "user_rating": 3
-            },
-            {
-              "title": "Radio Days",
-              "year": "1987",
-              "poster_path": "/demo/smt-media/ljZ3yyYznAiq1vF6nHITdJn6qXB.jpg",
-              "user_rating": 2.5
-            },
-            {
-              "title": "Everyone Says I Love You",
-              "year": "1996",
-              "poster_path": "/demo/smt-media/cFOZ4bNbWtnIIboc43M86yhwPBX.jpg",
-              "user_rating": 2.5
-            },
-            {
-              "title": "Sleeper",
-              "year": "1973",
-              "poster_path": "/demo/smt-media/YTYSziZZP5aXt5CDvdEMwKDzme.jpg",
-              "user_rating": 3
-            },
-            {
-              "title": "Bullets Over Broadway",
-              "year": "1994",
-              "poster_path": "/demo/smt-media/mY9D1oCLeDKNMdUO8EV7MoCZ3up.jpg",
-              "user_rating": 3
-            },
-            {
-              "title": "Deconstructing Harry",
-              "year": "1997",
-              "poster_path": "/demo/smt-media/i7Z5DdznqANJUjqWISEFu9bw6J7.jpg",
-              "user_rating": 3.5
-            },
-            {
-              "title": "Take the Money and Run",
-              "year": "1969",
-              "poster_path": "/demo/smt-media/dT7cKFxsuHzSnDBxKeP5acoIpWZ.jpg",
-              "user_rating": 2
-            },
-            {
-              "title": "Stardust Memories",
-              "year": "1980",
-              "poster_path": "/demo/smt-media/y1EHgpL2hMVRcr6tIOy7VGLxaPs.jpg",
-              "user_rating": 3
-            },
-            {
-              "title": "Manhattan",
-              "year": "1979",
-              "poster_path": "/demo/smt-media/k4eT3EvfxW1L9Wmt04UqJqCvCR6.jpg",
-              "user_rating": 3
-            },
-            {
-              "title": "Blue Jasmine",
-              "year": "2013",
-              "poster_path": "/demo/smt-media/nsj0RLRI10351uYMoAKPur6Derd.jpg",
-              "user_rating": 3.5
-            },
-            {
-              "title": "Vicky Cristina Barcelona",
-              "year": "2008",
-              "poster_path": "/demo/smt-media/ekAIg0GSbbHTH7y1GPgWj0brLTW.jpg",
-              "user_rating": 4
-            },
-            {
-              "title": "Match Point",
-              "year": "2005",
-              "poster_path": "/demo/smt-media/vHjEVTD8ucuwKSFOZJeyAnTZYli.jpg",
-              "user_rating": 2.5
-            },
-            {
-              "title": "Crimes and Misdemeanors",
-              "year": "1989",
-              "poster_path": "/demo/smt-media/6vC6MLYUICH57MmEVi1UaNaj2Qs.jpg",
-              "user_rating": 3
-            },
-            {
-              "title": "Hannah and Her Sisters",
-              "year": "1986",
-              "poster_path": "/demo/smt-media/gARgIRb2QFRFVrsziwWE389u1pK.jpg",
-              "user_rating": 3.5
-            },
-            {
-              "title": "Zelig",
-              "year": "1983",
-              "poster_path": "/demo/smt-media/bfs67JaV4B5xVBvtXd3O4R7nk9G.jpg",
-              "user_rating": 3.5
-            },
-            {
-              "title": "A Midsummer Night's Sex Comedy",
-              "year": "1982",
-              "poster_path": "/demo/smt-media/8ahPxayLX8STeSeCy2MRWt4YiYV.jpg",
-              "user_rating": 3.5
-            },
-            {
-              "title": "Interiors",
-              "year": "1978",
-              "poster_path": "/demo/smt-media/sTPy6Kfa1FRED1eaZdVex8b2MdB.jpg",
-              "user_rating": 0.5
-            },
-            {
-              "title": "Love and Death",
-              "year": "1975",
-              "poster_path": "/demo/smt-media/oJXFd1UHZoOQ1UtoLxbyBLGJDox.jpg",
-              "user_rating": 3.5
-            },
-            {
-              "title": "Everything You Always Wanted to Know About Sex *But Were Afraid to Ask",
-              "year": "1972",
-              "poster_path": "/demo/smt-media/A1ZNhNd8FV8kCW39OeDelokT0tv.jpg",
-              "user_rating": 2.5
-            },
-            {
-              "title": "Bananas",
-              "year": "1971",
-              "poster_path": "/demo/smt-media/gK11RUXspxqty0Wq6KoV8J0crKO.jpg",
-              "user_rating": 2.5
-            }
-          ]
-        },
         {
           "name": "Martin Scorsese",
           "count": 12,
