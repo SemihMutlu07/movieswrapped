@@ -29,7 +29,11 @@ fails, nothing is sent. Needs RESEND_API_KEY and MAIL_FROM for --send.
 
 Addresses on Resend's suppression list (earlier hard bounce or spam complaint)
 are skipped and left as they are: Resend would drop them anyway but report the
-send as accepted, which would mark the row sent.
+send as accepted, which would mark the row sent. Reading that list needs a
+full-access RESEND_API_KEY; a sending-only key gets restricted_api_key. If the
+list cannot be read, --send stops. A dry run still prints who would get mail,
+then prints a FAIL banner on stderr and exits 1 so the run is not mistaken
+for a clean check.
 
 Signups with a final "no wrap" answer in year_wrapped (private, renamed or
 deleted profile; no dated 2026 diary logs) get a short email saying why and what
@@ -72,6 +76,22 @@ SECONDS_BETWEEN_SENDS = 0.6  # stays under Resend's default 2 requests/second
 MAX_FAILURES_IN_A_ROW = 5  # something is wrong with the setup, not with one address
 WRAP_COLUMNS = "username,status,payload"  # what this script reads from year_wrapped
 WRAP_PAGE = 200  # payloads are whole diaries; smaller pages stay clear of the statement timeout
+
+# Printed to stderr when a dry run cannot read Resend's suppression list.
+# Keep this louder than a one-line warning: operators have treated that as a clean run.
+SUPPRESSION_UNREAD_DRY_RUN_BANNER = """\
+================================================================
+FAIL: Resend suppression list could not be read.
+GET /suppressions needs a full-access RESEND_API_KEY.
+A sending-only key is rejected (restricted_api_key).
+A missing key or a network error also fails this read.
+This dry run is NOT a clean check. --send will stop.
+================================================================"""
+
+
+def warn_suppression_unread_dry_run() -> None:
+    print(SUPPRESSION_UNREAD_DRY_RUN_BANNER, file=sys.stderr)
+    print("FAIL: Resend suppression list not read; dry run continues so you can still see who would be mailed.", file=sys.stderr)
 
 
 async def load_rows(only: Optional[str] = None) -> Optional[list[dict[str, Any]]]:
@@ -198,13 +218,14 @@ async def run(
     if rows is None:
         return Counter({"waitlist_read_failed": 1})
     blocked = await mailer.suppressed_addresses()
-    if blocked is None:
+    suppression_unread = blocked is None
+    if suppression_unread:
         if send:
             # Fail closed: without the list a bounced or complained address would be mailed
             # again and its row marked sent while Resend silently drops it.
             print("Resend suppression list not read; nothing sent. Fix RESEND_API_KEY or retry later.")
             return Counter({"suppression_read_failed": 1})
-        print("Resend suppression list not read; a real send would stop here (dry run continues).")
+        warn_suppression_unread_dry_run()
     else:
         print(f"{len(blocked)} address(es) on Resend's suppression list will be skipped")
     tally: Counter = Counter()
@@ -285,7 +306,12 @@ async def run(
         print(f"{total} email(s) would go out, about {max(1, round(total * (SECONDS_BETWEEN_SENDS + 0.4) / 60))} minute(s) of sending")
         if preview:
             print(f"sample emails written to {preview}")
+    if suppression_unread:
+        tally["suppression_read_failed"] = 1
     print("done: " + (", ".join(f"{k}={v}" for k, v in sorted(tally.items())) or "nothing to do"))
+    if suppression_unread:
+        print("FAIL: suppression list was not read. This dry run is not a clean check.", file=sys.stderr)
+        print(SUPPRESSION_UNREAD_DRY_RUN_BANNER, file=sys.stderr)
     return tally
 
 

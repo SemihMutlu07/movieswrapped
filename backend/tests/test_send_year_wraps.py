@@ -283,12 +283,30 @@ async def test_real_send_stops_when_suppression_list_cannot_be_read():
 
 
 @pytest.mark.asyncio
-async def test_dry_run_continues_when_suppression_list_cannot_be_read():
+async def test_clean_dry_run_does_not_print_the_suppression_fail_banner(capsys):
+    with patch.object(supabase_ops, "select_strict", AsyncMock(return_value=ROWS)):
+        tally = await job.run(send=False, load_wrap=_load, sleep=_no_sleep)
+    assert tally == {"would_send": 2, "no_wrap": 1}
+    captured = capsys.readouterr()
+    assert "FAIL:" not in captured.err
+    assert "suppression_read_failed" not in captured.out
+
+
+@pytest.mark.asyncio
+async def test_dry_run_fails_loudly_when_suppression_list_cannot_be_read(capsys):
     with patch.object(supabase_ops, "select_strict", AsyncMock(return_value=ROWS)), \
             patch.object(supabase_ops, "update", AsyncMock(return_value=True)), \
             patch.object(mailer, "suppressed_addresses", AsyncMock(return_value=None)):
         tally = await job.run(send=False, load_wrap=_load, sleep=_no_sleep)
-    assert tally == {"would_send": 2, "no_wrap": 1}
+    assert tally == {"would_send": 2, "no_wrap": 1, "suppression_read_failed": 1}
+    captured = capsys.readouterr()
+    assert "FAIL: Resend suppression list could not be read." in captured.err
+    assert "restricted_api_key" in captured.err
+    assert "NOT a clean check" in captured.err
+    assert captured.err.count("FAIL:") >= 2
+    assert "This dry run is not a clean check." in captured.err
+    assert "suppression_read_failed=1" in captured.out
+    assert "would send" in captured.out
 
 
 def test_main_exits_nonzero_when_suppression_list_cannot_be_read(monkeypatch):
@@ -299,3 +317,4 @@ def test_main_exits_nonzero_when_suppression_list_cannot_be_read(monkeypatch):
     monkeypatch.setattr(job, "wrap_page_open", AsyncMock(return_value=True))
     monkeypatch.setattr(job, "run", AsyncMock(return_value=Counter({"suppression_read_failed": 1})))
     assert job.main(["--send"]) == 1
+    assert job.main([]) == 1

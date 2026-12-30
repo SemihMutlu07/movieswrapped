@@ -895,7 +895,8 @@ async def suppressed_addresses() -> Optional[set[str]]:
     """Every address on Resend's suppression list (hard bounces, complaints, manual), lowercased.
 
     Resend skips these itself, but then the send looks successful. None when the
-    list could not be read; the sender then refuses to send (dry runs continue).
+    list could not be read; the sender then refuses to send (dry runs continue
+    and exit 1). GET /suppressions needs a full-access key.
     """
     if not settings.resend_api_key:
         return None
