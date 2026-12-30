@@ -43,7 +43,7 @@ export function ResultsStories({ stats, username, hours, range, window: period, 
   const reduce = useReducedMotion()
   const cards = useMemo(() => resultCards(stats, username), [stats, username])
   const [pick, setPick] = useState<string | null>(null)
-  const { index, go, paused, setPaused, progress, stage, hit } = useStoryPlayer({
+  const { index, go, paused, setPaused, stopped, progress, stage, hit } = useStoryPlayer({
     count: cards.length,
     timing: (at) => {
       if (reduce || cards[at] === 'share') return null
@@ -71,19 +71,19 @@ export function ResultsStories({ stats, username, hours, range, window: period, 
     try {
       const blob = await canvasRef.current.toBlob()
       const filename = `${username || 'movieswrapped'}-${design}.png`
-      const result = kind === 'share' ? await shareImageFile(blob, `@${username} · Movies Wrapped`, filename) : (downloadBlob(blob, filename), 'downloaded')
+      const result = kind === 'share' ? await shareImageFile(blob, `@${username} · Movies Wrapped`, filename) : (downloadBlob(blob, filename), 'downloaded' as const)
+      if (result === 'cancelled') return
       setNote(result === 'shared' ? copy.shared : copy.downloaded)
       trackConsentedEvent('results_story_shared', { design, theme: themeId, result })
-    } catch (error) {
-      // Closing the phone's share sheet is a choice, not a failure.
-      if (!(error instanceof DOMException && error.name === 'AbortError')) setNote(copy.exportFailed)
+    } catch {
+      setNote(copy.exportFailed)
     } finally {
       setBusy(false)
     }
   }
 
   return (
-      <div className="year-player results-stories" data-testid="results-stories" data-beat={card} data-paused={paused ? 'true' : 'false'} lang={locale}>
+      <div className="year-player results-stories" data-testid="results-stories" data-beat={card} data-paused={stopped ? 'true' : 'false'} lang={locale}>
         <div className="year-player-stage" {...(onShare ? {} : stage)}>
           {!onShare ? (
             <div className="year-chrome" onPointerDown={(event) => event.stopPropagation()} onPointerUp={(event) => event.stopPropagation()}>
@@ -116,7 +116,7 @@ export function ResultsStories({ stats, username, hours, range, window: period, 
                   hours={Math.round(hours)}
                   days={Math.round(hours / 24)}
                   range={range}
-                  frame={{ id: `sonuc-${card}`, label: 'movieswrapped.com', step: index, steps: cards.length, motion: !paused && !reduce }}
+                  frame={{ id: `sonuc-${card}`, label: 'movieswrapped.com', step: index, steps: cards.length, motion: !stopped && !reduce }}
                   pick={pick}
                   onPick={setPick}
                   onSkip={() => go(index + 1)}

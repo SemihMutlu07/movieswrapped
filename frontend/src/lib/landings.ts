@@ -106,7 +106,7 @@ const YIR = 'https://letterboxd.com/yir/';
 function english(): LandingCopy {
   const JOIN = `${SITE_URL}${LANDING_PATHS.en}`;
   return {
-    metaTitle: 'Letterboxd Wrapped 2026 — where it is and when',
+    metaTitle: 'Letterboxd Wrapped 2026: where it is and when',
     description:
       'Letterboxd Wrapped is in the Letterboxd app (Profile → Stats → Summaries) and emails on 4 January. Movies Wrapped is the free fan-made alternative, emailed 1 January.',
     languageName: 'English',
@@ -188,7 +188,7 @@ function english(): LandingCopy {
 function turkish(): LandingCopy {
   const JOIN = `${SITE_URL}${LANDING_PATHS.tr}`;
   return {
-    metaTitle: 'Letterboxd Wrapped 2026 — nerede ve ne zaman',
+    metaTitle: 'Letterboxd Wrapped 2026: nerede ve ne zaman',
     description:
       'Letterboxd Wrapped, Letterboxd uygulamasında (Profile → Stats → Summaries) ve 4 Ocak e-postasında. Movies Wrapped ücretsiz, hayran yapımı alternatif; 1 Ocak’ta gelir.',
     languageName: 'Türkçe',
@@ -265,7 +265,7 @@ function turkish(): LandingCopy {
 function traditionalChinese(): LandingCopy {
   const JOIN = `${SITE_URL}${LANDING_PATHS['zh-TW']}`;
   return {
-    metaTitle: 'Letterboxd Wrapped 2026 — 在哪裡、什麼時候',
+    metaTitle: 'Letterboxd Wrapped 2026: 在哪裡、什麼時候',
     description:
       'Letterboxd Wrapped 在 Letterboxd App（Profile → Stats → Summaries），官方信 1 月 4 日寄出。Movies Wrapped 是免費的影迷自製版，1 月 1 日寄出。',
     languageName: '繁體中文',
@@ -341,7 +341,7 @@ function traditionalChinese(): LandingCopy {
 function spanish(): LandingCopy {
   const JOIN = `${SITE_URL}${LANDING_PATHS.es}`;
   return {
-    metaTitle: 'Letterboxd Wrapped 2026 — dónde está y cuándo sale',
+    metaTitle: 'Letterboxd Wrapped 2026: dónde está y cuándo sale',
     description:
       'Letterboxd Wrapped está en la app de Letterboxd (Perfil → Estadísticas → Resúmenes) y el correo sale el 4 de enero. Movies Wrapped es la alternativa gratis hecha por fans; llega el 1 de enero.',
     languageName: 'Español',
@@ -418,7 +418,7 @@ function spanish(): LandingCopy {
 function indonesian(): LandingCopy {
   const JOIN = `${SITE_URL}${LANDING_PATHS.id}`;
   return {
-    metaTitle: 'Letterboxd Wrapped 2026 — di mana dan kapan',
+    metaTitle: 'Letterboxd Wrapped 2026: di mana dan kapan',
     description:
       'Letterboxd Wrapped ada di aplikasi Letterboxd (Profil → Statistik → Ringkasan) dan email resminya keluar 4 Januari. Movies Wrapped alternatif gratis buatan penggemar, dikirim 1 Januari.',
     languageName: 'Bahasa Indonesia',
@@ -495,7 +495,7 @@ function indonesian(): LandingCopy {
 function portugueseBrazil(): LandingCopy {
   const JOIN = `${SITE_URL}${LANDING_PATHS['pt-BR']}`;
   return {
-    metaTitle: 'Letterboxd Wrapped 2026 — onde está e quando sai',
+    metaTitle: 'Letterboxd Wrapped 2026: onde está e quando sai',
     description:
       'O Letterboxd Wrapped fica no app do Letterboxd (Perfil → Estatísticas → Resumos) e o e-mail oficial sai em 4 de janeiro. O Movies Wrapped é a alternativa grátis feita por fãs, enviada em 1 de janeiro.',
     languageName: 'Português',

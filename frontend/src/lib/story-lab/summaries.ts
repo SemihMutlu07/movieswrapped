@@ -79,7 +79,7 @@ export function cardSummary(story: YearStory, card: CardId): CardSummary {
     case '15-kalpler':
       return {
         kicker: 'KALPLER',
-        headline: story.hearts == null ? '—' : String(story.hearts),
+        headline: story.hearts == null ? '–' : String(story.hearts),
         detail: story.hearts == null ? 'Bu günlükte kalp yok' : 'kalp',
         posters: story.hearted,
       }

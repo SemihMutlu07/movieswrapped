@@ -311,7 +311,7 @@ export default function ReviewAnalysisSection({ stats }: Props) {
                               <p className="truncate font-semibold text-slate-100">{review.title}</p>
                             )}
                             <p className="text-xs text-slate-500">
-                              {review.year || '—'}
+                              {review.year || '–'}
                               {review.rating != null ? ` · ★ ${review.rating.toFixed(1)}` : ''}
                               {review.review_date ? ` · ${review.review_date.slice(0, 10)}` : ''}
                             </p>
@@ -529,7 +529,7 @@ function FilteredReviewCard({ review, showLikes = false }: { review: ReviewItem;
           <span className="shrink-0 text-xs font-mono text-slate-400">♥ {review.likes || 0}</span>
         ) : null}
       </div>
-      <p className="text-xs text-slate-400 mb-2">{review.year || '—'}</p>
+      <p className="text-xs text-slate-400 mb-2">{review.year || '–'}</p>
       <p className={`text-xs text-slate-300 leading-relaxed [overflow-wrap:anywhere] ${expanded ? 'whitespace-pre-line' : 'line-clamp-3'}`}>
         {text}
       </p>
@@ -598,7 +598,7 @@ function FullReviewCard({ review, showLikes = false }: { review: ReviewItem; sho
                 {review.title}
               </p>
               <p className="mt-0.5 text-xs text-slate-400">
-                {review.year || '—'}
+                {review.year || '–'}
                 {review.rating != null ? ` · ★ ${review.rating.toFixed(1)}` : ''}
                 {wordLabel ? ` · ${wordLabel}` : ''}
               </p>

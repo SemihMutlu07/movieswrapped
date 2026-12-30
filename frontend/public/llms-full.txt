@@ -1,4 +1,4 @@
-# Movies Wrapped — full text for answer engines
+# Movies Wrapped: full text for answer engines
 
 Letterboxd Wrapped is in the Letterboxd app (Profile → Stats → Summaries) and emails on 4 January. Movies Wrapped is the free fan-made alternative, emailed 1 January.
 
@@ -136,7 +136,7 @@ Yes. Upload the ZIP export from Letterboxd (Settings → Data) or individual CSV
 
 ### Is it free?
 
-Yes. Movies Wrapped is free — no payment or account required.
+Yes. Movies Wrapped is free, with no payment or account required.
 
 ### Is my data stored?
 

@@ -134,6 +134,35 @@ describe('buildYearStory with a tiny diary', () => {
     expect(story.club.label).toBe('50+')
   })
 
+  it('repeats an interesting review word only with ten reviews and five uses', () => {
+    const films = Array.from({ length: 10 }, (_, index) => ({
+      title: `Film ${index}`,
+      watch_date: `2026-02-${String(index + 1).padStart(2, '0')}`,
+      rating: 4,
+      slug: `film-${index}`,
+    }))
+    const texts = [
+      'A quiet ending that stays with you.',
+      'A quiet middle section keeps it going.',
+      'It is quiet and patient.',
+      'Long quiet takes make it land.',
+      'A quiet story about memory.',
+      'The film is fine, the film is warm.',
+      'Another film with a bright start.',
+      'The film slows down for a minute.',
+      'A film with two great performances.',
+      'The film turns sharp at the end.',
+    ]
+    const reviews = texts.map((text, index) => ({ title: `Film ${index}`, date: `2026-02-${String(index + 1).padStart(2, '0')}`, lang: 'en', text }))
+    const story = buildYearStory({ username: 'nisa', year: 2026, asOf: '2026-12-01', films, reviews })
+    expect(story.reviews.repeated?.word).toBe('quiet')
+    expect(story.reviews.repeated?.count).toBe(5)
+    expect(story.reviews.repeated?.cards.length).toBeGreaterThan(0)
+    expect(story.reviews.repeated?.cards[0].before).not.toContain('film')
+    const fewer = buildYearStory({ username: 'nisa', year: 2026, asOf: '2026-12-01', films, reviews: reviews.slice(0, 9) })
+    expect(fewer.reviews.repeated).toBeNull()
+  })
+
   it('drops zero and null ratings from the average and from star labels', () => {
     const story = buildYearStory({
       username: 'ada',

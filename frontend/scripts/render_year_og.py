@@ -47,8 +47,8 @@ def card(username: str, stats: dict) -> Image.Image:
     rounded(draw, (548, 430, 1128, 560), (0, 0, 0))
     draw.text((96, 448), "AVERAGE", font=label, fill=MUTED)
     draw.text((572, 448), "BUSIEST MONTH", font=label, fill=MUTED)
-    average = "—" if stats.get("average_rating") is None else str(stats["average_rating"])
-    busiest = stats.get("busiest_month") or "—"
+    average = "–" if stats.get("average_rating") is None else str(stats["average_rating"])
+    busiest = stats.get("busiest_month") or "–"
     value = ImageFont.truetype(str(SANS), 42)
     draw.text((96, 484), average, font=value, fill=GREEN)
     draw.text((572, 484), busiest, font=value, fill=ORANGE)

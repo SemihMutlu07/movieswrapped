@@ -10,15 +10,15 @@ export const seoByLocale: Record<
   { title: string; description: string; ogAlt: string }
 > = {
   en: {
-    title: 'Movies Wrapped — Letterboxd Wrapped 2026',
+    title: 'Movies Wrapped: Letterboxd Wrapped 2026',
     description:
-      'Letterboxd Wrapped 2026: Movies Wrapped turns your Letterboxd watch history into a personal year-in-film dossier — film statistics, rating personality, favorite directors and actors, review analysis, and your cinema scale.',
-    ogAlt: 'Movies Wrapped — Letterboxd Wrapped 2026',
+      'Letterboxd Wrapped 2026: Movies Wrapped turns your Letterboxd watch history into a personal year-in-film dossier: film statistics, rating personality, favorite directors and actors, review analysis, and your cinema scale.',
+    ogAlt: 'Movies Wrapped: Letterboxd Wrapped 2026',
   },
   tr: {
-    title: 'Movies Wrapped — Letterboxd Wrapped 2026',
+    title: 'Movies Wrapped: Letterboxd Wrapped 2026',
     description:
-      'Letterboxd Wrapped 2026: Movies Wrapped, Letterboxd izleme geçmişini kişisel bir yılın-film dosyasına dönüştürür — film istatistikleri, puanlama kişiliği, favori yönetmen ve oyuncular, inceleme analizi ve sinema ölçeğiniz.',
-    ogAlt: 'Movies Wrapped — Letterboxd Wrapped 2026',
+      'Letterboxd Wrapped 2026: Movies Wrapped, Letterboxd izleme geçmişini kişisel bir yılın-film dosyasına dönüştürür: film istatistikleri, puanlama kişiliği, favori yönetmen ve oyuncular, inceleme analizi ve sinema ölçeğiniz.',
+    ogAlt: 'Movies Wrapped: Letterboxd Wrapped 2026',
   },
 };

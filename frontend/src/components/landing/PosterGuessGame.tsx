@@ -72,6 +72,8 @@ export function PosterGuessGame({
   const [justScored, setJustScored] = useState(false);
   const [earnedPoints, setEarnedPoints] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const blurTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const scoreTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { canvasRef, loaded, error } = usePixelatedImage(movie.poster_path, level, maxLevel, revealedAnswer);
   const hint = useMemo(
     () => buildHint(movie.title, wrongGuesses, maxLevel),
@@ -99,6 +101,11 @@ export function PosterGuessGame({
     return () => viewport.removeEventListener('resize', keepInputVisible);
   }, []);
 
+  useEffect(() => () => {
+    if (blurTimer.current) clearTimeout(blurTimer.current);
+    if (scoreTimer.current) clearTimeout(scoreTimer.current);
+  }, []);
+
   const suggestions = useMemo(() => {
     const query = guess.trim().toLowerCase();
     if (query.length < 1) return [];
@@ -120,7 +127,8 @@ export function PosterGuessGame({
       setSuggestionsOpen(false);
       setEarnedPoints(nextPoints);
       setJustScored(true);
-      setTimeout(() => setJustScored(false), 1100);
+      if (scoreTimer.current) clearTimeout(scoreTimer.current);
+      scoreTimer.current = setTimeout(() => setJustScored(false), 1100);
       onCorrectGuess();
     } else {
       setFeedback('wrong');
@@ -237,7 +245,10 @@ export function PosterGuessGame({
                   }
                 });
               }}
-              onBlur={() => setTimeout(() => setSuggestionsOpen(false), 100)}
+              onBlur={() => {
+                if (blurTimer.current) clearTimeout(blurTimer.current);
+                blurTimer.current = setTimeout(() => setSuggestionsOpen(false), 100);
+              }}
               onKeyDown={handleInputKeyDown}
               placeholder={t('landing.poster.placeholder')}
               autoComplete="off"

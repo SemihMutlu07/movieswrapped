@@ -118,4 +118,15 @@ describe('fetchYearWrapped', () => {
     expect(data.state).toBe('being_prepared');
     expect(urls.some((url) => url.includes('/api/tmdb') || url.includes('themoviedb.org'))).toBe(false);
   });
+
+  it('gives up after about a minute and then says the wrap did not load', async () => {
+    vi.useFakeTimers();
+    vi.spyOn(globalThis, 'fetch').mockImplementation((_input, init) => new Promise((_resolve, reject) => {
+      init?.signal?.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')));
+    }));
+    const result = expect(fetchYearWrapped('ada')).rejects.toMatchObject({ code: 'wrap_unavailable' });
+    await vi.advanceTimersByTimeAsync(70_000);
+    await result;
+    vi.useRealTimers();
+  });
 });

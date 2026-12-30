@@ -37,7 +37,7 @@ export function yearMomentStats(story: WrappedStory): MomentStats {
     rewatches: story.stats.rewatchesKnown === false ? 0 : story.stats.rewatches,
     busiestDay: story.busiestDay.count,
     streakDays: story.streak?.days ?? 0,
-    topDirector: director ? { name: director.name, count: director.count } : null,
+    topDirector: director ? { name: director.name, count: new Set(director.films.map((film) => film.slug)).size } : null,
     average: Number.isFinite(story.stats.average) ? story.stats.average : null,
     ratedCount: story.stats.ratedCount,
     reviews: story.reviews.count,

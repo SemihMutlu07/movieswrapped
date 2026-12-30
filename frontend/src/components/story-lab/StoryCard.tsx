@@ -170,7 +170,7 @@ function QuoteBlock({ quote }: { quote: StoryQuote }) {
   return (
     <blockquote className="slab-q2">
       “{quote.text}”
-      <em>— {quote.film.displayTitle}</em>
+      <em>{quote.film.displayTitle}</em>
     </blockquote>
   )
 }
@@ -384,7 +384,7 @@ export function StoryCard({
       .filter((film) => (film.rating ?? 0) > 0)
       .sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0) || a.title.localeCompare(b.title))
       .slice(0, 6)
-    const averageLabel = stats.ratedCount > 0 && Number.isFinite(stats.average) ? stats.average.toFixed(2) : '—'
+    const averageLabel = stats.ratedCount > 0 && Number.isFinite(stats.average) ? stats.average.toFixed(2) : '–'
     body = (
       <>
         <div className="slab-lead">
@@ -404,7 +404,7 @@ export function StoryCard({
       </>
     )
   } else if (card === '04-tam-puan') {
-    const averageLabel = Number.isFinite(stats.average) ? stats.average.toFixed(2) : '—'
+    const averageLabel = Number.isFinite(stats.average) ? stats.average.toFixed(2) : '–'
     body = (
       <>
         <div className="slab-lead">
@@ -454,7 +454,7 @@ export function StoryCard({
         <p className="slab-huge"><CountUp value={reviews.count} play={motionOn} /></p>
         <p className="slab-copy">{L.reviewMeta(reviews.words.toLocaleString(locale), reviews.avgChars, reviews.turkishPct)}</p>
         <p className="slab-kicker">{L.topWord}</p>
-        <p className="slab-huge hi">{top?.word ?? '—'}</p>
+        <p className="slab-huge hi">{top?.word ?? '–'}</p>
         <p className="slab-copy"><b>{top ? L.times(top.count) : L.noneYet}</b></p>
         <div className="slab-chips">
           {reviews.chips.map((chip) => <span key={chip.word}>{chip.word} {chip.count}</span>)}
@@ -484,7 +484,7 @@ export function StoryCard({
     body = (
       <>
         <p className="slab-kicker hi2">{L.actor}</p>
-        <h2 className="slab-h1">{actor?.name ?? '—'}</h2>
+        <h2 className="slab-h1">{actor?.name ?? '–'}</h2>
         {actor ? (
           <div className="slab-row">
             <p className="slab-huge hi2"><CountUp value={actor.count} play={motionOn} /></p>
@@ -500,7 +500,7 @@ export function StoryCard({
         <p className="slab-kicker hi2">{L.directors}</p>
         <div className="slab-copy">
           {story.directors.map((director) => (
-            <p key={director.name} className="slab-copy"><b>{director.shortName} {director.count}</b> — {locale === 'en' && director.films.length > 0 ? formatRange(director.films[0].date, director.films[director.films.length - 1].date, 'en') : director.spanLabel}</p>
+            <p key={director.name} className="slab-copy"><b>{director.shortName} {director.count}</b>: {locale === 'en' && director.films.length > 0 ? formatRange(director.films[0].date, director.films[director.films.length - 1].date, 'en') : director.spanLabel}</p>
           ))}
         </div>
       </>
@@ -522,7 +522,7 @@ export function StoryCard({
           ))}
         </div>
         {spot?.quote ? <blockquote className="slab-quote">“{spot.quote}”</blockquote> : null}
-        {spot?.credit ? <p className="slab-kicker">— {spot.credit}</p> : null}
+        {spot?.credit ? <p className="slab-kicker">{spot.credit}</p> : null}
       </>
     )
   } else if (card === '10-you-can-see-everything') {
@@ -544,7 +544,7 @@ export function StoryCard({
           <div><b><CountUp value={reviews.youtubeMentions} play={motionOn} /></b><span>{L.youtube}</span></div>
         </div>
         {echo?.quote ? <blockquote className="slab-quote">“{echo.quote}”</blockquote> : null}
-        {echo?.credit ? <p className="slab-kicker">— {echo.credit}</p> : null}
+        {echo?.credit ? <p className="slab-kicker">{echo.credit}</p> : null}
       </>
     )
   } else if (card === '11-kulup') {
@@ -584,7 +584,7 @@ export function StoryCard({
       </>
     )
   } else {
-    const word = reviews.topWord?.word ?? '—'
+    const word = reviews.topWord?.word ?? '–'
     body = (
       <>
         <p className="slab-kicker hi">{story.year} · @{story.username}</p>

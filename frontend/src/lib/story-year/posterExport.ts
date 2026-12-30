@@ -5,5 +5,6 @@ import type { StoryFilm } from '@/lib/story-lab/types'
 export function posterExportSrc(film: Pick<StoryFilm, 'posterPath' | 'posterUrl'>): string | null {
   const display = filmImageSrc(film, 'display')
   if (!display) return null
+  if (display.startsWith('/')) return display
   return `/api/poster-proxy?src=${encodeURIComponent(display)}`
 }

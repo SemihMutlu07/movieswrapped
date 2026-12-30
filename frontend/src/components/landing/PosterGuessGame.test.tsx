@@ -81,4 +81,18 @@ describe('PosterGuessGame accessibility and focus', () => {
     expect(screen.getByRole('button', { name: 'Tahmin et' })).toBeInTheDocument();
     expect(screen.getByPlaceholderText('Bu hangi film? Öneriler için yazmaya başla')).toBeInTheDocument();
   });
+
+  it('cancels the suggestion close timer when the game unmounts', () => {
+    vi.useFakeTimers();
+    try {
+      const { unmount } = renderGame();
+      const pending = vi.getTimerCount();
+      fireEvent.blur(screen.getByRole('combobox'));
+      expect(vi.getTimerCount()).toBe(pending + 1);
+      unmount();
+      expect(vi.getTimerCount()).toBe(pending);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });
