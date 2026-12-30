@@ -397,7 +397,8 @@ function FiveCard({ story, copy, locale, elapsed, motion }: CardProps) {
             {films.map((film) => <Poster key={film.slug} src={filmImageSrc(film)} title={film.displayTitle} />)}
           </div>
         ) : (
-          <div className="wr-grid wr-g4 wr-up" style={{ ...delay(0.45), marginTop: 'auto' }}>
+          // Three rows shrink with the stage height, so the closing line stays above the brand.
+          <div className="wr-grid wr-g4 wr-up" style={{ ...delay(0.45), width: films.length > 8 ? 'min(100%, 44cqh)' : undefined, margin: 'auto auto 0' }}>
             {films.map((film) => <Poster key={film.slug} src={filmImageSrc(film)} title={film.displayTitle} />)}
           </div>
         )}

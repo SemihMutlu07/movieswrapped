@@ -142,7 +142,7 @@ describe('year story player', () => {
     fireEvent.click(screen.getByRole('button', { name: /^picks$/i }))
     const toggle = screen.getByRole('button', { name: /^favorites$/i })
     fireEvent.click(toggle)
-    let drawer = screen.getByTestId('year-picks-drawer')
+    const drawer = screen.getByTestId('year-picks-drawer')
     expect(toggle.getAttribute('aria-controls')).toBe(drawer.id)
     const buttons = within(drawer).getAllByRole('button')
     buttons[buttons.length - 1].focus()

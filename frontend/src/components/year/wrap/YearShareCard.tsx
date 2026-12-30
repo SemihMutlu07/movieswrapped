@@ -21,7 +21,7 @@ import {
   type ShareColor,
   type SharePerson,
 } from '@/lib/wrap/share'
-import { personaFor } from '@/lib/wrap-moments/moments'
+import { nameLang, personaFor } from '@/lib/wrap-moments/moments'
 
 import { MOVIE_TYPES, MovieTypeIcon } from './MovieTypes'
 import { useGrain } from './Orbs'
@@ -74,7 +74,7 @@ function PersonPick({ role, person }: { role: PersonRole; person: SharePerson | 
       )}
       <div className="pick-copy">
         <p className="small">{role === 'director' ? 'Director' : 'Actor / Actress'}</p>
-        <p className="pick-name" style={fitName(person.name)}>{person.name}</p>
+        <p className="pick-name" lang={nameLang(person.name)} style={fitName(person.name)}>{person.name}</p>
         <p className="pick-count">{person.count} {person.count === 1 ? 'film' : 'films'}</p>
       </div>
     </div>
@@ -159,7 +159,7 @@ export function YearShareCard({
             {film ? (
               <div className="cap">
                 <p className="small">{picked ? 'Film of the year' : film.rating ? 'Best rated film' : 'Watched this year'}</p>
-                <p className="film">{film.displayTitle}</p>
+                <p className="film" lang={nameLang(film.displayTitle)}>{film.displayTitle}</p>
               </div>
             ) : null}
             {badge(true)}
@@ -180,7 +180,7 @@ export function YearShareCard({
             </div>
             <div className="picks-film-copy">
               <p className="small">{picked ? 'Film of the year' : film?.rating ? 'Best rated film' : 'Watched this year'}</p>
-              <p className="picks-title" style={film ? fitName(film.displayTitle, 24) : undefined}>{film?.displayTitle ?? 'No film in this diary'}</p>
+              <p className="picks-title" lang={film ? nameLang(film.displayTitle) : undefined} style={film ? fitName(film.displayTitle, 24) : undefined}>{film?.displayTitle ?? 'No film in this diary'}</p>
               {film?.year ? <p className="picks-meta">{film.year}</p> : null}
             </div>
           </div>
@@ -254,6 +254,7 @@ export function YearShareCard({
 
   return (
     <article
+      lang="en"
       className="wr-card wr-still wr-share"
       data-wrap-card="true"
       data-share-card="true"
