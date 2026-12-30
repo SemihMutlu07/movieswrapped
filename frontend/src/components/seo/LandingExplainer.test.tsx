@@ -19,5 +19,6 @@ describe('LandingExplainer', () => {
     expect(screen.getAllByText(copy.faqs[0].question).length).toBeGreaterThan(0);
     expect(screen.getByRole('link', { name: copy.privacyLabel })).toHaveAttribute('href', '/privacy');
     expect(screen.getByRole('link', { name: 'MoviesWrapped' })).toHaveAttribute('href', expect.stringMatching(/^\//));
+    expect(screen.getAllByRole('img')).toHaveLength(3);
   });
 });
