@@ -1,5 +1,7 @@
 'use client'
 
+import { useEffect, useRef } from 'react'
+
 import type { SharePerson } from '@/lib/wrap/share'
 
 function initials(name: string): string {
@@ -39,29 +41,60 @@ function PersonChip({
 }
 
 export function PicksDrawer({
+  id,
   actors,
   directors,
   actorName,
   directorName,
   onActorChange,
   onDirectorChange,
+  onClose,
   disabled = false,
   labels,
 }: {
+  id?: string
   actors: SharePerson[]
   directors: SharePerson[]
   actorName: string | null
   directorName: string | null
   onActorChange: (name: string) => void
   onDirectorChange: (name: string) => void
+  onClose?: () => void
   disabled?: boolean
   labels: { people: string; actors: string; directors: string; noCredits: string }
 }) {
+  const panelRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    panelRef.current?.focus()
+  }, [])
+
+  useEffect(() => {
+    if (!onClose) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        onClose()
+      }
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [onClose])
+
   if (actors.length === 0 && directors.length === 0) {
     return <p className="year-picks-empty" role="note">{labels.noCredits}</p>
   }
   return (
-    <div data-testid="year-picks-drawer" className="year-picks" aria-label={labels.people}>
+    <div
+      ref={panelRef}
+      id={id}
+      role="dialog"
+      aria-modal="true"
+      aria-label={labels.people}
+      tabIndex={-1}
+      data-testid="year-picks-drawer"
+      className="year-picks"
+    >
       {directors.length > 0 && (
         <fieldset className="year-picks-set">
           <legend>{labels.directors}</legend>

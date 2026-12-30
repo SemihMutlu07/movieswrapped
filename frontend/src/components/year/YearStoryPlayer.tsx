@@ -106,7 +106,7 @@ export function YearStoryPlayer({
   const people = useMemo(() => sharePeople(story), [story])
   const chosenActor = favoritePerson(people.actors, actorName)
   const chosenDirector = favoritePerson(people.directors, directorName)
-  const diaryKey = `${story.username}|${story.year}|${story.films.length}|${story.films[0]?.slug ?? ''}|${story.films[story.films.length - 1]?.slug ?? ''}`
+  const diaryKey = `${story.username}|${story.year}|${story.films.length}|${story.films[0]?.slug ?? ''}|${story.films[story.films.length - 1]?.slug ?? ''}|${story.films.map((film) => film.slug).join(',')}`
   const titles = wrapTitles(locale)
   const timing = (at: number) => {
     const id = beats[at]
@@ -133,6 +133,10 @@ export function YearStoryPlayer({
     setDirectorName(null)
     setPeopleOpen(false)
   }, [diaryKey])
+
+  useEffect(() => {
+    if (!designs.includes(design)) setDesign(designs[0] ?? 'crown')
+  }, [designs, design])
 
   useEffect(() => {
     if (design !== 'picks') setPeopleOpen(false)
@@ -346,14 +350,16 @@ export function YearStoryPlayer({
             <button type="button" className="year-share-swap" onClick={playAgain}>{titles.share.again}</button>
           </div>
           {design === 'picks' && peopleOpen ? (
-            <div className="year-picks-sheet" id="year-picks-panel">
+            <div className="year-picks-sheet">
               <PicksDrawer
+                id="year-picks-panel"
                 actors={people.actors}
                 directors={people.directors}
                 actorName={chosenActor?.name ?? null}
                 directorName={chosenDirector?.name ?? null}
                 onActorChange={setActorName}
                 onDirectorChange={setDirectorName}
+                onClose={() => setPeopleOpen(false)}
                 disabled={exporting}
                 labels={{
                   people: titles.share.people,

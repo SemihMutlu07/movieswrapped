@@ -102,9 +102,18 @@ export function filmstripFrames(story: WrappedStory, limit = 4): FilmstripFrame[
     : [...new Set(Array.from({ length: slots }, (_, index) => Math.round((index * (total - 1)) / (slots - 1))))]
   return indices.map((index, at) => {
     const film = logs[index]
-    const month = Number(film.date.slice(5, 7))
-    const day = Number(film.date.slice(8, 10))
-    const dateLabel = Number.isFinite(month) && Number.isFinite(day) && month >= 1 && month <= 12
+    const dateParts = film.date.split('-')
+    const month = Number(dateParts[1])
+    const day = Number(dateParts[2])
+    const dateLabel = dateParts.length >= 3
+      && dateParts[1] !== ''
+      && dateParts[2] !== ''
+      && Number.isFinite(month)
+      && Number.isFinite(day)
+      && month >= 1
+      && month <= 12
+      && day >= 1
+      && day <= 31
       ? `${months[month - 1]} ${day}`
       : film.date
     const role = at === 0 ? 'first' : at === indices.length - 1 ? 'last' : 'middle'
