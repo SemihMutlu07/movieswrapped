@@ -1,0 +1,225 @@
+/* Review insights: dark letterboxd-style surface, orange accent, no yellow. */
+.review-insights {
+  --ri-bg: #14181c;
+  --ri-surface: #1b2128;
+  --ri-border: rgba(255, 255, 255, 0.1);
+  --ri-text: #e3eaf0;
+  --ri-muted: #8fa0ae;
+  --ri-accent: #ff8000;
+  --ri-green: #00e054;
+  --ri-blue: #40bcf4;
+  display: flex;
+  flex-direction: column;
+  gap: 2.2cqw;
+  padding: 3.4cqw;
+  border: 1px solid var(--ri-border);
+  border-radius: 2.4cqw;
+  background:
+    radial-gradient(circle at 90% 0%, rgba(255, 128, 0, 0.16), transparent 46%),
+    linear-gradient(180deg, var(--ri-surface), var(--ri-bg));
+  color: var(--ri-text);
+  font-family: var(--wrap-font, Figtree, system-ui, sans-serif);
+}
+
+.review-insights .ri-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6cqw;
+}
+
+.review-insights .ri-kicker,
+.review-insights .ri-block-title,
+.review-insights .ri-tag {
+  margin: 0;
+  font-size: 2.5cqw;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ri-muted);
+}
+
+.review-insights .ri-count {
+  margin: 0;
+  font-size: 15cqw;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--ri-accent);
+}
+
+.review-insights .ri-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.6cqw;
+  margin-top: 1cqw;
+}
+
+.review-insights .ri-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3cqw;
+  padding: 1.6cqw 1.8cqw;
+  border-radius: 1.6cqw;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--ri-border);
+}
+
+.review-insights .ri-metric-value {
+  font-size: 5.6cqw;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ri-text);
+}
+
+.review-insights .ri-metric:first-child .ri-metric-value {
+  color: var(--ri-green);
+}
+
+.review-insights .ri-metric:last-child .ri-metric-value {
+  color: var(--ri-blue);
+}
+
+.review-insights .ri-metric-label {
+  font-size: 2.4cqw;
+  color: var(--ri-muted);
+}
+
+.review-insights .ri-longest {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8cqw;
+  padding: 2.2cqw;
+  border-radius: 1.8cqw;
+  border: 1px solid rgba(255, 128, 0, 0.4);
+  background: rgba(255, 128, 0, 0.07);
+}
+
+.review-insights .ri-longest-top,
+.review-insights .ri-liked-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.4cqw;
+}
+
+.review-insights .ri-tag {
+  color: var(--ri-accent);
+}
+
+.review-insights .ri-longest-words,
+.review-insights .ri-rating,
+.review-insights .ri-liked-count {
+  font-size: 2.5cqw;
+  font-weight: 700;
+  color: var(--ri-muted);
+  white-space: nowrap;
+}
+
+.review-insights .ri-rating {
+  color: var(--ri-accent);
+}
+
+.review-insights .ri-film,
+.review-insights .ri-liked-film {
+  margin: 0;
+  font-size: 4.4cqw;
+  font-weight: 800;
+  line-height: 1.12;
+  color: #fff;
+}
+
+.review-insights .ri-liked-film {
+  font-size: 3.4cqw;
+}
+
+.review-insights .ri-excerpt {
+  margin: 0;
+  font-size: 3cqw;
+  line-height: 1.45;
+  color: #d5dee6;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.review-insights .ri-excerpt-small {
+  font-size: 2.5cqw;
+  -webkit-line-clamp: 2;
+  color: var(--ri-muted);
+}
+
+.review-insights .ri-block {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2cqw;
+}
+
+.review-insights .ri-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9cqw;
+}
+
+.review-insights .ri-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5cqw;
+  padding: 0.7cqw 1.4cqw;
+  border-radius: 999px;
+  background: rgba(255, 128, 0, 0.12);
+  border: 1px solid rgba(255, 128, 0, 0.34);
+  font-size: 2.7cqw;
+  font-weight: 600;
+  color: #ffd2a8;
+}
+
+.review-insights .ri-chip b {
+  font-size: 2.2cqw;
+  font-weight: 800;
+  color: var(--ri-accent);
+}
+
+.review-insights .ri-liked {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2cqw;
+}
+
+.review-insights .ri-liked-row {
+  display: flex;
+  gap: 1.4cqw;
+  padding: 1.6cqw;
+  border-radius: 1.4cqw;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--ri-border);
+}
+
+.review-insights .ri-rank {
+  flex: none;
+  width: 4.4cqw;
+  height: 4.4cqw;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ri-accent);
+  color: #14181c;
+  font-size: 2.6cqw;
+  font-weight: 900;
+}
+
+.review-insights .ri-liked-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6cqw;
+}
+
+.review-insights .ri-liked-head {
+  flex-wrap: wrap;
+}

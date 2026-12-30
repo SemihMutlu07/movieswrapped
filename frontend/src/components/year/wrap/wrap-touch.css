@@ -1,0 +1,74 @@
+/* ---------- week card gesture hints ---------- */
+
+/* The film strip nudges sideways once when the card lands, so it reads as scrollable. */
+.wr-gesture-row {
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 7cqw), rgba(0, 0, 0, 0.2) 100%);
+  mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 7cqw), rgba(0, 0, 0, 0.2) 100%);
+  animation: wr-gesture-nudge 1.05s ease-in-out 1.65s 1 both;
+}
+
+/* The chevron sits over the fading edge and pulses gently. */
+.wr-gesture-strip {
+  position: relative;
+}
+
+.wr-gesture-swipe {
+  position: absolute;
+  top: 50%;
+  right: 0.5cqw;
+  z-index: 1;
+  font-size: 7cqw;
+  font-weight: 800;
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 0 2cqw rgba(20, 24, 28, 0.8);
+  pointer-events: none;
+  opacity: 0.55;
+  animation: wr-gesture-swipe 2.2s ease-in-out 2.6s infinite;
+}
+
+/* Day circles breathe a little, so they read as buttons. The chosen one stays steady. */
+.wr-gesture-ball:not([aria-pressed='true']) {
+  animation: wr-gesture-ball 2.8s ease-in-out 1.9s infinite;
+}
+
+.wr-gesture-ball:not([aria-pressed='true']):nth-child(2n) {
+  animation-delay: 2.25s;
+}
+
+.wr-gesture-ball:not([aria-pressed='true']):nth-child(3n) {
+  animation-delay: 2.6s;
+}
+
+.wr-gesture-ball:not([aria-pressed='true']):active {
+  scale: 0.94;
+}
+
+@keyframes wr-gesture-nudge {
+  0%, 100% { transform: translateX(0); }
+  30% { transform: translateX(-2.4cqw); }
+  62% { transform: translateX(1.4cqw); }
+  82% { transform: translateX(-0.6cqw); }
+}
+
+@keyframes wr-gesture-swipe {
+  0%, 100% { opacity: 0.35; transform: translateX(0); }
+  50% { opacity: 0.85; transform: translateX(1.1cqw); }
+}
+
+@keyframes wr-gesture-ball {
+  0%, 46%, 100% { rotate: 0deg; }
+  24% { rotate: -4deg; }
+  36% { rotate: 3deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wr-gesture-row,
+  .wr-gesture-swipe,
+  .wr-gesture-ball:not([aria-pressed='true']) {
+    animation: none;
+  }
+  .wr-gesture-swipe {
+    opacity: 0.55;
+  }
+}

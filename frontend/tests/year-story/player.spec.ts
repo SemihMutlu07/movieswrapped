@@ -64,11 +64,11 @@ for (const viewport of [
       if (beat === 'share') {
         const shareCard = page.locator('.year-player [data-share-card="true"]').first()
         await expect(shareCard).toBeVisible()
-        await expect(shareCard).toHaveAttribute('data-design', 'crown')
+        await expect(shareCard).toHaveAttribute('data-design', 'badge')
         await expect(page.locator('.year-player-stage')).toContainText('movieswrapped.com')
         const designTabs = page.locator('.year-share-tabs button')
         expect(await designTabs.count()).toBeGreaterThanOrEqual(3)
-        await expect(page.locator('.year-share-tabs button[aria-pressed="true"]')).toHaveText('Taç')
+        await expect(page.locator('.year-share-tabs button[aria-pressed="true"]')).toHaveText('Rozet')
         await expect(page.locator('.year-share-colors [role="group"] button')).toHaveCount(5)
         await expect(page.locator('.year-share-colors button[aria-pressed="true"]')).toHaveAttribute('aria-label', 'Gece')
         await expect(page.getByRole('button', { name: 'Görseli paylaş' })).toBeEnabled()

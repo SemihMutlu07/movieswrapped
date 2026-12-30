@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { storyFixture } from '@/lib/story-year/fixtures'
@@ -51,9 +51,12 @@ describe('year story player', () => {
   const onShare = () => render(<YearStoryPlayer story={story} initialBeat="share" />)
   const save = async (name: RegExp) => {
     fireEvent.click(screen.getByRole('button', { name }))
-    // FileReader answers on a real macrotask, which fake timers do not drive.
-    for (let turn = 0; turn < 200 && document.querySelector('.year-share-go:disabled'); turn += 1) {
-      await act(() => new Promise<void>((resolve) => setImmediate(resolve)))
+    // FileReader answers on a real macrotask, which fake timers do not drive; rAF waits need the fake clock.
+    for (let turn = 0; turn < 400 && document.querySelector('.year-share-go:disabled'); turn += 1) {
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(20)
+        await new Promise<void>((resolve) => setImmediate(resolve))
+      })
     }
   }
   const note = () => document.querySelector('.year-share-note')?.textContent ?? ''
@@ -72,20 +75,18 @@ describe('year story player', () => {
     expect(note()).toMatch(/poster is missing/i)
   })
 
-  it.each<[string, RegExp, boolean]>([
-    ['colour', /^orange$/i, false],
-    ['design', /^picks$/i, false],
-    ['film', /change film/i, true],
-  ])('6: changing %s clears the export note', async (_, name, crownFirst) => {
+  it.each<[string, RegExp]>([
+    ['colour', /^orange$/i],
+    ['design', /^picks$/i],
+  ])('6: changing %s clears the export note', async (_, name) => {
     onShare()
-    if (crownFirst) fireEvent.click(screen.getByRole('button', { name: /^crown$/i }))
     await save(/download png/i)
     expect(note()).toBe('Downloaded')
     fireEvent.click(screen.getByRole('button', { name }))
     expect(note()).toBe('')
   })
 
-  it('4: keeps the missing poster note on the default crown design', async () => {
+  it('4: keeps the missing poster note on the default badge design', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false })))
     onShare()
     await save(/download png/i)
@@ -103,87 +104,13 @@ describe('year story player', () => {
     expect(index()).toBe(0)
   })
 
-  it('picks favorite director and actor independently and syncs preview with the export card', () => {
+  it('shows every share design without any picks drawer or username', () => {
     onShare()
-    fireEvent.click(screen.getByRole('button', { name: /^picks$/i }))
-    expect(screen.queryByTestId('year-picks-drawer')).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: /^favorites$/i }))
-    const drawer = screen.getByTestId('year-picks-drawer')
-    const groups = within(drawer).getAllByRole('group')
-    expect(groups).toHaveLength(2)
-    const directorButtons = within(drawer).getByRole('group', { name: /director/i }).querySelectorAll('button')
-    const actorButtons = within(drawer).getByRole('group', { name: /actor/i }).querySelectorAll('button')
-    expect(directorButtons[0].getAttribute('aria-pressed')).toBe('true')
-    expect(actorButtons[0].getAttribute('aria-pressed')).toBe('true')
-    const directorButton = [...directorButtons].find((button) => button.getAttribute('aria-pressed') === 'false')!
-    const actorButton = [...actorButtons].find((button) => button.getAttribute('aria-pressed') === 'false')!
-    const directorName = directorButton.querySelector('.year-pick-name')!.textContent!
-    const actorName = actorButton.querySelector('.year-pick-name')!.textContent!
-    fireEvent.click(directorButton)
-    expect(directorButton.getAttribute('aria-pressed')).toBe('true')
-    expect(actorButtons[0].getAttribute('aria-pressed')).toBe('true')
-    fireEvent.click(actorButton)
-    expect(actorButton.getAttribute('aria-pressed')).toBe('true')
-    expect(directorButton.getAttribute('aria-pressed')).toBe('true')
-    const preview = document.querySelector('.year-player-slide [data-share-card="true"]')!
-    const exported = document.querySelector('.year-share-export [data-share-card="true"]')!
-    for (const card of [preview, exported]) {
-      expect(card.textContent).toContain('Director')
-      expect(card.textContent).toContain(directorName)
-      expect(card.textContent).toContain('Actor / Actress')
-      expect(card.textContent).toContain(actorName)
+    expect(screen.queryAllByTestId('year-picks-drawer')).toHaveLength(0)
+    for (const card of document.querySelectorAll('[data-share-card="true"]')) {
+      expect(card.textContent).not.toContain('@yeliz')
+      expect(card.textContent).not.toContain('Film of the year')
     }
-    expect(exported.querySelector('button')).toBeNull()
-    expect(drawer.querySelectorAll('button[aria-pressed="true"]')).toHaveLength(2)
-  })
-
-  it('closes the picks drawer, traps Tab, returns focus, and renders an empty target', () => {
-    render(<YearStoryPlayer story={story} initialBeat="share" />)
-    fireEvent.click(screen.getByRole('button', { name: /^picks$/i }))
-    const toggle = screen.getByRole('button', { name: /^favorites$/i })
-    fireEvent.click(toggle)
-    const drawer = screen.getByTestId('year-picks-drawer')
-    expect(toggle.getAttribute('aria-controls')).toBe(drawer.id)
-    const buttons = within(drawer).getAllByRole('button')
-    buttons[buttons.length - 1].focus()
-    fireEvent.keyDown(document, { key: 'Tab' })
-    expect(document.activeElement).toBe(buttons[0])
-    fireEvent.keyDown(document, { key: 'Tab', shiftKey: true })
-    expect(document.activeElement).toBe(buttons[buttons.length - 1])
-    fireEvent.click(screen.getByRole('button', { name: /^close$/i }))
-    expect(screen.queryByTestId('year-picks-drawer')).toBeNull()
-    expect(document.activeElement).toBe(toggle)
-    fireEvent.click(toggle)
-    fireEvent.keyDown(document, { key: 'Escape' })
-    expect(screen.queryByTestId('year-picks-drawer')).toBeNull()
-    expect(document.activeElement).toBe(toggle)
-  })
-
-  it('resets favorite people for another diary and handles a diary without credits', () => {
-    const { rerender } = render(<YearStoryPlayer story={story} initialBeat="share" />)
-    fireEvent.click(screen.getByRole('button', { name: /^picks$/i }))
-    fireEvent.click(screen.getByRole('button', { name: /^favorites$/i }))
-    const directorButtons = () => within(screen.getByTestId('year-picks-drawer')).getByRole('group', { name: /director/i }).querySelectorAll('button')
-    const second = [...directorButtons()].find((button) => button.getAttribute('aria-pressed') === 'false')!
-    const secondName = second.querySelector('.year-pick-name')!.textContent
-    fireEvent.click(second)
-    expect(document.querySelector('.year-player-slide')!.textContent).toContain(secondName!)
-    const other = structuredClone(yearStoryFromPayload(storyFixture('compare')!.payload))
-    other.username = 'baska'
-    other.films = [...other.films].reverse()
-    rerender(<YearStoryPlayer story={other} initialBeat="share" />)
-    fireEvent.click(screen.getByRole('button', { name: /^favorites$/i }))
-    const resetButtons = directorButtons()
-    expect(resetButtons[0].getAttribute('aria-pressed')).toBe('true')
-    expect(document.querySelector('.year-player-slide')!.textContent).toContain('@baska')
-    expect(document.querySelector('.year-player-slide')!.textContent).not.toContain(secondName!)
-    rerender(<YearStoryPlayer story={yearStoryFromPayload(storyFixture('no-credits')!.payload)} initialBeat="share" />)
-    fireEvent.click(screen.getByRole('button', { name: /^favorites$/i }))
-    expect(screen.getAllByText(/no credits in this diary/i).length).toBeGreaterThan(0)
-    const emptyToggle = screen.getByRole('button', { name: /^favorites$/i })
-    expect(document.getElementById(emptyToggle.getAttribute('aria-controls')!)).not.toBeNull()
-    const cards = document.querySelectorAll('[data-share-card="true"]')
-    for (const card of cards) expect(card.querySelectorAll('.pick[data-empty="true"]')).toHaveLength(2)
   })
 
   it('keeps the next control on the weekday card', () => {

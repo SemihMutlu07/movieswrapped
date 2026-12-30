@@ -1,0 +1,12 @@
+/* Person cards: real portraits of the people you watched most. */
+.wcred-list { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 2.2cqw; padding-right: 6cqw; }
+.wcred-row { display: grid; grid-template-columns: 4.6cqw 10.5cqw minmax(0, 1fr) auto; gap: 2.6cqw; align-items: center; padding-bottom: 1.8cqw; border-bottom: 0.35cqw solid rgba(255, 255, 255, 0.1); }
+.wcred-row:last-child { border-bottom: 0; }
+.wcred-rank { font-size: 4.4cqw; font-weight: 900; font-style: italic; color: var(--acc); line-height: 1; }
+.wcred-pic { position: relative; width: 10.5cqw; aspect-ratio: 2 / 3; overflow: hidden; border-radius: 2.2cqw; background: #1d252d; border: 0.35cqw solid rgba(255, 255, 255, 0.14); }
+.wcred-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.wcred-initials { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; font-size: 4.2cqw; font-weight: 900; font-style: italic; letter-spacing: 0.02em; color: #14181c; background: linear-gradient(145deg, var(--acc), #ffd28a); }
+.wcred-copy { min-width: 0; }
+.wcred-name { font-size: 3.5cqw; font-weight: 900; font-style: italic; text-transform: uppercase; line-height: 1.08; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wcred-best { font-size: 2.7cqw; font-weight: 500; line-height: 1.2; opacity: 0.78; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 0.4cqw; }
+.wcred-count { font-size: 3.1cqw; font-weight: 800; opacity: 0.85; white-space: nowrap; }

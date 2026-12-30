@@ -107,7 +107,7 @@ describe('year story fixtures', () => {
 
     const tinyThree = wrapPlan(yearStoryFromPayload(fixture('tiny-three').payload)).map((item) => item.id)
     expect(tinyThree).toContain('04-tam-puan')
-    expect(tinyThree).toContain('31-tac')
+    expect(tinyThree).not.toContain('31-tac')
     for (const crowd of ['24-tek', '27-sevdigin', '28-sevmedigin', '25-ortak']) {
       expect(tinyThree, crowd).not.toContain(crowd)
     }

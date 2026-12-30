@@ -206,14 +206,6 @@ export function drawMosaic(d: DrawContext, ready: boolean) {
   const L = designCopy(locale)
   const nf = (value: number) => value.toLocaleString(locale === 'tr' ? 'tr-TR' : 'en-US')
   begin(d)
-  const name = `@${data.username}`
-  fit(ctx, name, (s) => fonts.display(s, family), 84, 600)
-  ctx.textAlign = 'left'
-  ctx.fillStyle = theme.hi
-  ctx.fillText('@', PAD, 122)
-  const at = ctx.measureText('@').width
-  ctx.fillStyle = theme.fg
-  ctx.fillText(data.username, PAD + at, 122)
   ctx.textAlign = 'right'
   ctx.font = fonts.label(30, family)
   ctx.fillText(data.period ? L.wrapped : `${data.year} ${L.wrapped}`, W - PAD, 88)
@@ -253,7 +245,7 @@ export function drawMosaic(d: DrawContext, ready: boolean) {
     ...(fives > 0 ? [{ value: nf(fives), label: L.fives, hi: true }] : []),
   ], 1700, 84)
   rule(d, 1780)
-  foot(d, 1840, fives > 0 ? L.gold : `@${data.username}`)
+  foot(d, 1840, fives > 0 ? L.gold : `${data.year} ${L.wrapped}`)
 }
 
 const WRAP_MOSAIC_MAX = 120
@@ -292,7 +284,7 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
   ctx.closePath()
 }
 
-/** Wrap Mosaic: poster wall, username pill, film count, site mark. */
+/** Wrap Mosaic: poster wall, film count, site mark. */
 export function drawWrapMosaic(d: DrawContext) {
   const { ctx, data, theme, family } = d
   begin(d)
@@ -308,28 +300,11 @@ export function drawWrapMosaic(d: DrawContext) {
     poster(d, film, col * (cellW + gap), row * (cellH + gap), cellW, cellH)
   })
 
-  const tag = `@${data.username}`
-  const tagSize = Math.min(25, 170 / nameWidthEm(tag))
-  ctx.font = `italic 900 ${Math.round(tagSize * WRAP_S)}px ${family}`
-  const tagW = ctx.measureText(tag).width
-  const padX = 0.31 * tagSize * WRAP_S
-  const padY = 0.22 * tagSize * WRAP_S
-  const pillW = tagW + padX * 2
-  const pillH = tagSize * WRAP_S + padY * 2
   const countSize = 38 * WRAP_S
   const filmSize = 15 * WRAP_S
   const footH = countSize + 3 * WRAP_S + filmSize * 1.1
   const footBottom = H - 50 * WRAP_S
   const footTop = footBottom - footH
-  const midY = (footTop + footBottom) / 2
-  const pillY = midY - pillH / 2
-  roundRect(ctx, 18 * WRAP_S, pillY, pillW, pillH, 0.32 * tagSize * WRAP_S)
-  ctx.fillStyle = theme.tag ?? theme.hi
-  ctx.fill()
-  ctx.fillStyle = theme.tagInk ?? theme.bg
-  ctx.textAlign = 'left'
-  ctx.textBaseline = 'middle'
-  ctx.fillText(tag, 18 * WRAP_S + padX, midY)
 
   const count = String(data.films.length)
   ctx.textAlign = 'right'
@@ -450,7 +425,7 @@ export function drawLineup(d: DrawContext) {
   const upper = locale === 'tr' ? 'tr-TR' : 'en-US'
   ctx.font = fonts.label(28, family)
   ctx.fillStyle = theme.fg
-  const title = `${data.username.toUpperCase()} ${L.festival.toLocaleUpperCase(upper)}`
+  const title = L.festival.toLocaleUpperCase(upper)
   const spacing = title.length > 34 ? 2 : 6
   const width = spaced(ctx, title, W / 2, 100, spacing, 'center')
   if (width < 800) {
@@ -545,8 +520,6 @@ export function drawLineup(d: DrawContext) {
   }
   ctx.font = fonts.label(25, family)
   ctx.fillStyle = tint(theme.fg, 0.8)
-  ctx.textAlign = 'left'
-  ctx.fillText(`@${data.username}`, 70, 1864)
   ctx.textAlign = 'right'
   ctx.fillText('movieswrapped.com', W - 70, 1864)
   dots(W / 2, 1856)
@@ -566,9 +539,6 @@ export function drawSummary(d: DrawContext) {
   ctx.font = fonts.label(28, family)
   ctx.fillStyle = tint(theme.fg, 0.8)
   ctx.fillText(`${L.wrapped} · ${data.period ?? data.year}`, PAD, 100)
-  ctx.fillStyle = theme.fg
-  fit(ctx, `@${data.username}`, (s) => fonts.display(s, family), 116, W - PAD * 2)
-  ctx.fillText(`@${data.username}`, PAD, 212)
   if (data.summary) {
     ctx.fillStyle = theme.hi
     fit(ctx, data.summary.persona, (s) => fonts.display(s, family), 116, W - PAD * 2)
@@ -596,7 +566,7 @@ export function drawSummary(d: DrawContext) {
     ctx.fillText(fact.value, W - PAD, y + 50)
     y += 162
   }
-  foot(d, 1850, `@${data.username}`)
+  foot(d, 1850, '')
 }
 
 const DAY = 86_400_000
@@ -648,7 +618,7 @@ export function drawCalendar(d: DrawContext) {
   ctx.textAlign = 'left'
   ctx.font = fonts.label(27, family)
   ctx.fillStyle = tint(theme.fg, 0.72)
-  ctx.fillText(`@${data.username} · ${L.pulse(cells.length)}`, PAD, 92)
+  ctx.fillText(L.pulse(cells.length), PAD, 92)
   ctx.font = fonts.display(124, family)
   ctx.fillStyle = theme.fg
   ctx.fillText(`${data.year} `, PAD, 208)
@@ -734,5 +704,5 @@ export function drawCalendar(d: DrawContext) {
       ctx.fillText(`+${films.length - shown}`, layout.postersAt + shown * (layout.w + 6) + layout.w / 2, middle + 8)
     }
   })
-  foot(d, 1870, `@${data.username}`)
+  foot(d, 1870, '')
 }

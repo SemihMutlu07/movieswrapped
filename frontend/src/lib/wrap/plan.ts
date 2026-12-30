@@ -37,7 +37,6 @@ export type WrapCardId =
   | '09-zendaya'
   | typeof FILM_TWIN_CARD_ID
   | '21-karakter'
-  | '31-tac'
   | '12-paylas'
 
 export const WRAP_CARD_IDS: WrapCardId[] = [
@@ -69,7 +68,6 @@ export const WRAP_CARD_IDS: WrapCardId[] = [
   '09-zendaya',
   FILM_TWIN_CARD_ID,
   '21-karakter',
-  '31-tac',
   '12-paylas',
 ]
 
@@ -101,7 +99,6 @@ const ARC: WrapCardId[] = [
   '09-zendaya',
   FILM_TWIN_CARD_ID,
   '21-karakter',
-  '31-tac',
   '12-paylas',
 ]
 
@@ -194,13 +191,6 @@ export function weekOf(story: WrappedStory): { days: WeekDay[], top: number } | 
   return { days, top: ranked[0].day }
 }
 
-/** Up to six films good enough to be the film of the year, best first. */
-export function crownFilms(story: WrappedStory): StoryFilm[] {
-  const top = fiveStarFilms(story, 6)
-  const taken = new Set(top.map((film) => film.slug))
-  const rest = personFilms(story.films, story.films.length).filter((film) => (film.rating ?? 0) >= 4 && !taken.has(film.slug))
-  return [...top, ...rest].slice(0, 6)
-}
 
 /** The person's films, best rated first: the grid under an actor or director portrait. */
 export function personFilms(films: StoryFilm[], limit = 8): StoryFilm[] {
@@ -301,7 +291,6 @@ function states(story: WrappedStory): Record<WrapCardId, WrapCardState | 'hidden
         : 'hidden',
     [FILM_TWIN_CARD_ID]: story.filmTwin ? 'shown' : 'hidden',
     '21-karakter': films.length >= 8 ? 'shown' : 'hidden',
-    '31-tac': crownFilms(story).length >= 3 ? 'shown' : 'hidden',
     '12-paylas': logs > 0 ? 'shown' : 'hidden',
   }
 }
@@ -330,6 +319,5 @@ export function notice(story: WrappedStory): StoryNotice | null {
 }
 
 export const GUESS_CARD_ID: WrapCardId = '18-tahmin'
-export const CROWN_CARD_ID: WrapCardId = '31-tac'
 export const SHARE_CARD_ID: WrapCardId = '12-paylas'
 export const STATUS_CARD_ID: WrapCardId = '00-durum'

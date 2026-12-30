@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react'
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 
 import { filmHasPoster, filmImageSrc } from '@/lib/story-lab/buildYearStory'
 import type { StoryFilm } from '@/lib/story-lab/types'
@@ -8,7 +8,7 @@ import type { WrappedStory } from '@/lib/story-year/fromYearPayload'
 import { uniqueFilms, yearMomentStats } from '@/lib/wrap/cards'
 import { wrapDate, wrapInt, wrapWeekday, type WrapCopy } from '@/lib/wrap/copy'
 import type { WrapLocale } from '@/lib/wrap/locale'
-import { clubOf, clubRoad, crownFilms, streakNights, weekOf } from '@/lib/wrap/plan'
+import { clubOf, clubRoad, streakNights, weekOf } from '@/lib/wrap/plan'
 import { wrapTitles } from '@/lib/wrap/titles'
 import { PERSONA_IDS, personaFor, type PersonaId } from '@/lib/wrap-moments/moments'
 
@@ -17,6 +17,8 @@ import { MOVIE_TYPES, MovieTypeIcon } from './MovieTypes'
 import { WRAP_TAGS } from '@/lib/wrap/locale'
 
 import { Fit, Poster, Shell, Title, delay } from './WrapShell'
+
+import './wrap-touch.css'
 
 type Hold = { onHold?: () => void }
 
@@ -325,7 +327,7 @@ export function WeekCard({ story, locale, motion, onHold }: CardProps & Hold) {
               <button
                 key={item.day}
                 type="button"
-                className="wr-ball wr-pop"
+                className="wr-ball wr-pop wr-gesture-ball"
                 data-color={top ? 'orange' : WEEK_COLORS[slot]}
                 aria-pressed={item.day === day}
                 aria-label={`${wrapWeekday(locale, item.day)}, ${t.watches(wrapInt(locale, item.films.length), item.films.length)}`}
@@ -342,16 +344,19 @@ export function WeekCard({ story, locale, motion, onHold }: CardProps & Hold) {
             )
           })}
         </div>
-        <div className="wr-daybox wr-up" style={delay(1.5)}>
+        <div className="wr-daybox wr-up wr-gesture-week" style={delay(1.5)}>
           <p className="wr-line">{marked(t.weekDay(wrapWeekday(locale, day), week.days[day].films.length))}</p>
-          <div ref={row} className="wr-row" data-free onPointerDown={(event) => { onHold?.(); dragScroll(event) }}>
-            {films.map((film, index) => (
-              <figure key={`${day}-${film.slug}-${film.date}`} className="wr-in" style={delay(Math.min(index, 7) * 0.045)}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={filmImageSrc(film) ?? undefined} alt={film.displayTitle} draggable={false} />
-                <figcaption>{film.rating ? `★ ${film.rating}` : '–'}</figcaption>
-              </figure>
-            ))}
+          <div className="wr-gesture-strip">
+            <div ref={row} className="wr-row wr-gesture-row" data-free onPointerDown={(event) => { onHold?.(); dragScroll(event) }}>
+              {films.map((film, index) => (
+                <figure key={`${day}-${film.slug}-${film.date}`} className="wr-in" style={delay(Math.min(index, 7) * 0.045)}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={filmImageSrc(film) ?? undefined} alt={film.displayTitle} draggable={false} />
+                  <figcaption>{film.rating ? `★ ${film.rating}` : '–'}</figcaption>
+                </figure>
+              ))}
+            </div>
+            <span className="wr-gesture-swipe" aria-hidden="true">›</span>
           </div>
           <p className="hint">{picked == null ? t.weekHint : t.weekMore}</p>
         </div>
@@ -450,65 +455,5 @@ export function PersonaCard({ story, copy, locale, elapsed, motion }: CardProps)
         </div>
       </div>
     </Shell>
-  )
-}
-
-/* ---------- crown your film of the year ---------- */
-
-export function CrownCard({ story, copy, locale, motion, crown = null, onCrown, onSkip }: CardProps & {
-  crown?: string | null
-  onCrown?: (slug: string) => void
-  onSkip?: () => void
-}) {
-  const t = wrapTitles(locale)
-  const films = crownFilms(story)
-  const rows = Math.ceil(films.length / 3)
-  const winner = films.find((film) => film.slug === crown) ?? null
-  return (
-    <Shell id="31-tac" motion={motion}>
-      <div className="wr-p">
-        <Title text={t.crown} base={10} />
-        <div className="wr-finals" data-done={winner ? 'true' : 'false'}>
-          {films.map((film, index) => {
-            const home: CSSProperties = film === winner
-              ? { transform: `translate(calc(${1 - (index % 3)} * (100% + 2.6cqw)), calc(${(rows - 1) / 2 - Math.floor(index / 3)} * (100% + 2.6cqw))) scale(${rows > 1 ? 1.7 : 1.35})` }
-              : {}
-            return (
-              <div key={film.slug} className="wr-pop" style={delay(0.35 + index * 0.08)}>
-                <button
-                  type="button"
-                  aria-label={t.crownPick(film.displayTitle)}
-                  data-win={film === winner ? 'true' : undefined}
-                  disabled={Boolean(winner)}
-                  style={home}
-                  onClick={() => {
-                    navigator.vibrate?.([12, 40, 18])
-                    onCrown?.(film.slug)
-                  }}
-                >
-                  <Poster src={posterOf(film)} title="" />
-                </button>
-              </div>
-            )
-          })}
-          {winner ? <CrownMark /> : null}
-        </div>
-        <p className="wr-line wr-crown-cap" role="status">{winner ? winner.displayTitle : t.crownHint}</p>
-        <button type="button" className="wr-skip" style={winner ? { visibility: 'hidden' } : undefined} onClick={onSkip}>
-          {copy.skip}
-        </button>
-      </div>
-    </Shell>
-  )
-}
-
-function CrownMark() {
-  return (
-    <svg className="wr-crown" viewBox="0 0 120 80" aria-hidden="true">
-      <path d="M10 72 4 20l28 22L60 6l28 36 28-22-6 52z" fill="#ff8f1f" stroke="#14181c" strokeWidth="4" strokeLinejoin="round" />
-      <circle cx="60" cy="54" r="7" fill="#14181c" />
-      <circle cx="32" cy="58" r="5" fill="#14181c" />
-      <circle cx="88" cy="58" r="5" fill="#14181c" />
-    </svg>
   )
 }
