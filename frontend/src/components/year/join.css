@@ -233,11 +233,11 @@ select.mwj-field option { background: #1a1622; color: #fff; }
 /* ---- what's in the wrap */
 .mwj-shots { display: flex; justify-content: center; align-items: flex-end; margin: 28px 0 0; padding: 8px 0 18px; list-style: none; }
 .mwj-shots > li { flex: 0 0 auto; }
-.mwj-shots img { display: block; width: min(42vw, 168px); height: auto; border-radius: 18px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); background: #14181c; }
-.mwj-shots > li:nth-child(1) { transform: rotate(-9deg) translate(10px, 16px); z-index: 1; }
+.mwj-shots img { display: block; width: min(28vw, 168px); height: auto; border-radius: 18px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); background: #14181c; }
+.mwj-shots > li:nth-child(1) { transform: rotate(-9deg) translate(16px, 16px); z-index: 1; }
 .mwj-shots > li:nth-child(2) { z-index: 3; }
-.mwj-shots > li:nth-child(2) img { width: min(48vw, 190px); }
-.mwj-shots > li:nth-child(3) { transform: rotate(9deg) translate(-10px, 16px); z-index: 2; }
+.mwj-shots > li:nth-child(2) img { width: min(38vw, 190px); }
+.mwj-shots > li:nth-child(3) { transform: rotate(9deg) translate(-16px, 16px); z-index: 2; }
 
 @media (min-width: 900px) {
   .mwj-shots { gap: 18px; padding-bottom: 8px; }
