@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { YearStoryFonts } from '@/components/year/YearStoryFonts'
 import { YearStoryPlayer } from '@/components/year/YearStoryPlayer'
 import type { YearWrappedPayload } from '@/lib/api'
-import { yearStoryFromPayload } from '@/lib/story-year/fromYearPayload'
+import { yearStoryFromPayload, type WrappedStory } from '@/lib/story-year/fromYearPayload'
 import { registerLocalPortraits } from '@/lib/wrap/people'
 import { wrapPlan, type WrapCardId } from '@/lib/wrap/plan'
 
@@ -32,6 +32,20 @@ type ProfilesBundle = {
 
 type TopTab = 'accounts' | 'ideas' | 'sharelab'
 type BeatId = WrapCardId | 'share'
+
+/** Promo shows only: raw diary payload keeps every credit; the demo story drops these actor/director credits. */
+const EXCLUDED_PROMO_CREDITS: Record<string, true> = { 'woody allen': true }
+
+function promoStory(payload: YearWrappedPayload): WrappedStory {
+  return yearStoryFromPayload({
+    ...payload,
+    entries: payload.entries?.map((entry) => ({
+      ...entry,
+      cast: entry.cast?.filter((name) => !EXCLUDED_PROMO_CREDITS[name.trim().toLocaleLowerCase('en-US')]),
+      directors: entry.directors?.filter((name) => !EXCLUDED_PROMO_CREDITS[name.trim().toLocaleLowerCase('en-US')]),
+    })),
+  })
+}
 
 const BEAT_LABELS: Record<string, string> = {
   '01-intro': '01 · Giriş',
@@ -102,7 +116,7 @@ function LiveWrapInner() {
     if (!bundle) return null
     const find = (id: 'kisa' | 'semih' | 'makine') => {
       const match = bundle.profiles.find((p) => p.id === id) ?? bundle.profiles[0]
-      return yearStoryFromPayload(match.payload)
+      return promoStory(match.payload)
     }
     return { kisa: find('kisa'), semih: find('semih'), makine: find('makine') }
   }, [bundle])

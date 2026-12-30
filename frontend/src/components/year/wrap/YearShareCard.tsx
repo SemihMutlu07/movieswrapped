@@ -1,6 +1,6 @@
 'use client'
 
-import type { CSSProperties, ReactNode } from 'react'
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 
 import { nameWidthEm } from '@/components/year/FitUsername'
 import { filmImageSrc } from '@/lib/story-lab/buildYearStory'
@@ -9,8 +9,18 @@ import type { WrappedStory } from '@/lib/story-year/fromYearPayload'
 import { posterExportSrc } from '@/lib/story-year/posterExport'
 import { uniqueFilms, yearMomentStats } from '@/lib/wrap/cards'
 import { wrapCopy, wrapInt } from '@/lib/wrap/copy'
-import { clubOf, clubRoad, fiveStarFilms, fiveStarUniqueCount, wrapPlan } from '@/lib/wrap/plan'
-import { SHARE_COLORS, crownedFilm, type CardShareDesign, type ShareColor } from '@/lib/wrap/share'
+import { usePersonPhoto, type PersonRole } from '@/lib/wrap/people'
+import { fiveStarFilms, fiveStarUniqueCount, wrapPlan } from '@/lib/wrap/plan'
+import {
+  SHARE_COLORS,
+  crownedFilm,
+  favoritePerson,
+  filmstripFrames,
+  sharePeople,
+  type CardShareDesign,
+  type ShareColor,
+  type SharePerson,
+} from '@/lib/wrap/share'
 import { personaFor } from '@/lib/wrap-moments/moments'
 
 import { MOVIE_TYPES, MovieTypeIcon } from './MovieTypes'
@@ -27,12 +37,58 @@ function box(size: number, left: number, top: number): CSSProperties {
   return { width: px(size), height: px(size), left: px(left), top: px(top) }
 }
 
+function initials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean)
+  if (parts.length === 0) return '?'
+  if (parts.length === 1) return parts[0].slice(0, 2).toLocaleUpperCase('en')
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toLocaleUpperCase('en')
+}
+
+function fitName(name: string, max = 26) {
+  return { fontSize: px(Math.max(13, Math.min(max, 520 / Math.max(1, nameWidthEm(name))))) }
+}
+
+function PersonPick({ role, person }: { role: PersonRole; person: SharePerson | null }) {
+  const photo = usePersonPhoto(person?.name, role)
+  const [failed, setFailed] = useState(false)
+  useEffect(() => setFailed(false), [person?.name])
+  if (!person) {
+    return (
+      <div className="pick" data-empty="true">
+        <span className="mono" aria-hidden="true">?</span>
+        <div>
+          <p className="small">{role}</p>
+          <p className="pick-name none">No credits in this diary.</p>
+        </div>
+      </div>
+    )
+  }
+  const src = photo && !failed ? photo : null
+  return (
+    <div className="pick">
+      {src ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img className="pick-photo" src={src} alt={person.name} onError={() => setFailed(true)} />
+      ) : (
+        <span className="mono" aria-hidden="true">{initials(person.name)}</span>
+      )}
+      <div className="pick-copy">
+        <p className="small">{role === 'director' ? 'Director' : 'Actor / Actress'}</p>
+        <p className="pick-name" style={fitName(person.name)}>{person.name}</p>
+        <p className="pick-count">{person.count} {person.count === 1 ? 'film' : 'films'}</p>
+      </div>
+    </div>
+  )
+}
+
 export function YearShareCard({
   story,
   mode = 'display',
   design = 'crown',
   color = 'night',
   crown = null,
+  actor = null,
+  director = null,
 }: {
   story: WrappedStory
   mode?: 'display' | 'export'
@@ -40,6 +96,10 @@ export function YearShareCard({
   color?: ShareColor
   /** Slug of the film of the year. Without one, the best rated film stands in. */
   crown?: string | null
+  /** Chosen actor/actress from sharePeople(story).actors; null falls back to the top one. */
+  actor?: string | null
+  /** Chosen director from sharePeople(story).directors; null falls back to the top one. */
+  director?: string | null
 }) {
   const grain = useGrain()
   const theme = SHARE_COLORS[color]
@@ -48,10 +108,15 @@ export function YearShareCard({
   const five = fiveStarFilms(story, 5)
   const film = crownedFilm(story, crown)
   const picked = film?.slug === crown && crown != null
-  const club = clubOf(films.length)
   const hasType = wrapPlan(story).some((item) => item.id === '21-karakter')
   const type = personaFor(yearMomentStats(story))
   const persona = EN.personas[type]
+  const people = sharePeople(story)
+  const favoriteActor = favoritePerson(people.actors, actor)
+  const favoriteDirector = favoritePerson(people.directors, director)
+  const strip = filmstripFrames(story, 3)
+  const firstWatch = strip[0] ?? null
+  const lastWatch = strip[strip.length - 1] ?? null
   const n = (value: number) => wrapInt('en', value)
   const plural = (value: number, word: string) => (value === 1 ? word : `${word}s`)
 
@@ -61,6 +126,9 @@ export function YearShareCard({
     // eslint-disable-next-line @next/next/no-img-element
     return <img key={key} src={src} alt={item.displayTitle} crossOrigin={mode === 'export' ? 'anonymous' : undefined} />
   }
+  const posterBox = (item: StoryFilm | null | undefined, key?: string) => poster(item, key) ?? (
+    <span className="blank">{item?.displayTitle ?? ''}</span>
+  )
   const orb = (at: 0 | 1 | 2, size: number, left: number, top: number) => <i className="orb" data-tone={theme.orbs[at]} style={box(size, left, top)} />
   const tag = (max: number, room = 262) => <UserTag username={story.username} max={max} room={room} unit="var(--s)" />
   /** The movie type the wrap ended on, as a badge in its own colour. */
@@ -99,29 +167,26 @@ export function YearShareCard({
         </>
       )
     },
-    lists: () => (
+    picks: () => (
       <>
-        {orb(0, 250, 168, -70)}{orb(1, 110, -40, 108)}{orb(2, 70, 272, 150)}
-        <div className="round">{poster(film)}</div>
-        <div className="in">
-          <p className="huge" style={{ fontSize: px(54), marginTop: px(10) }}>{story.year}</p>
-          <div className="at" style={{ top: px(190) }}>{tag(27)}</div>
-          <div className="cols" style={{ top: px(262) }}>
-            <div>
-              <p className="small">Five-star films</p>
-              {five.map((item, index) => <p key={item.slug} className="li"><i>{index + 1}</i><span>{item.displayTitle}</span></p>)}
+        <div className="in picks">
+          <div className="picks-head">
+            {tag(25, 165)}
+            <p className="small picks-kicker">Picks · {story.year}</p>
+          </div>
+          <div className="picks-film">
+            <div className="picks-poster">
+              {posterBox(film)}
             </div>
-            <div>
-              <p className="small">Top months</p>
-              {months.map((month, index) => <p key={month.month} className="li"><i>{index + 1}</i><span>{EN.month(month.month)}</span><em>{month.count}</em></p>)}
+            <div className="picks-film-copy">
+              <p className="small">{picked ? 'Film of the year' : film?.rating ? 'Best rated film' : 'Watched this year'}</p>
+              <p className="picks-title" style={film ? fitName(film.displayTitle, 24) : undefined}>{film?.displayTitle ?? 'No film in this diary'}</p>
+              {film?.year ? <p className="picks-meta">{film.year}</p> : null}
             </div>
           </div>
-          <div className="cols low" style={{ top: px(hasType ? 448 : 460) }}>
-            <div>
-              <p className="small">Films watched</p>
-              <p className="huge" style={{ fontSize: px(Math.min(50, 120 / nameWidthEm(n(count)))), marginTop: px(8) }}>{n(count)}</p>
-            </div>
-            {badge(false)}
+          <div className="picks-people">
+            <PersonPick role="director" person={favoriteDirector} />
+            <PersonPick role="actor" person={favoriteActor} />
           </div>
         </div>
       </>
@@ -151,26 +216,40 @@ export function YearShareCard({
         </>
       )
     },
-    club: () => {
-      const road = clubRoad(films.length)
-      return (
-        <>
-          {orb(0, 280, -140, 272)}{orb(1, 170, 225, -60)}
-          <div className="in">
-            {tag(32)}
-            <p className="huge" style={{ fontSize: px(112), marginTop: px(30) }}>{club?.size}+</p>
-            <p className="huge" style={{ fontSize: px(44), marginTop: px(14) }}>Movie club</p>
-            <div className="end">
-              <div className="fan" style={{ gridTemplateColumns: `repeat(${road.length}, minmax(0, ${px(92)}))` }}>
-                {road.map((at) => <div key={at}>{poster(films[at - 1])}<b>{at}</b></div>)}
-              </div>
-              <p className="ends"><span>{n(count)} {plural(count, 'film')}</span><span>{club?.next ?? ''}</span></p>
-              <u><i style={{ width: `${club?.next ? (films.length / club.next) * 100 : 100}%` }} /></u>
-            </div>
+    filmstrip: () => (
+      <>
+        <div className="in strip-head">
+          {tag(26, 190)}
+          <p className="huge strip-year" style={{ fontSize: px(Math.min(64, 100 / nameWidthEm(n(story.year)))) }}>{story.year}</p>
+          <p className="strip-total">
+            <b className="huge" style={{ fontSize: px(Math.min(58, 112 / nameWidthEm(n(count)))) }}>{n(count)}</b>
+            <span>{plural(count, 'film')} in the diary</span>
+          </p>
+        </div>
+        <div className="strip" aria-label="Diary filmstrip">
+          <i className="sprockets top" aria-hidden="true" />
+          <div className="strip-frames" style={{ gridTemplateColumns: `repeat(${Math.max(1, strip.length)}, minmax(0, 1fr))` }}>
+            {strip.map((frame) => (
+              <figure key={`${frame.film.slug}-${frame.film.date}`} className="strip-frame" data-role={frame.role}>
+                <div className="strip-pic">{posterBox(frame.film)}</div>
+                <figcaption>
+                  <b>{frame.role === 'first' ? 'First' : frame.role === 'last' ? 'Last' : `#${frame.position}`}</b>
+                  <span>{frame.dateLabel}</span>
+                </figcaption>
+              </figure>
+            ))}
           </div>
-        </>
-      )
-    },
+          <i className="sprockets bottom" aria-hidden="true" />
+        </div>
+        {firstWatch && lastWatch ? (
+          <p className="strip-span">
+            {firstWatch.dateLabel === lastWatch.dateLabel
+              ? `${firstWatch.dateLabel} · log #${firstWatch.position}`
+              : `${firstWatch.dateLabel} to ${lastWatch.dateLabel} · log #${firstWatch.position} of #${lastWatch.position}`}
+          </p>
+        ) : null}
+      </>
+    ),
   }
 
   return (

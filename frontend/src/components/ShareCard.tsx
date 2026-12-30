@@ -29,7 +29,7 @@ const ShareCard = React.forwardRef<HTMLDivElement, Props>(function ShareCard({ d
         <header className="flex min-w-0 items-start justify-between gap-8">
           <div className="min-w-0">
             <p className="text-[13px] font-bold uppercase tracking-[0.22em] text-neutral-400">
-              {data.year} · {labels.yearInFilm}
+              {data.scope === 'lifetime' ? labels.lifetime : `${data.year} · ${labels.yearInFilm}`}
             </p>
             <h1 className="mt-1 text-[38px] font-black leading-tight [overflow-wrap:anywhere]">
               {labels.yourWrapped}
@@ -45,7 +45,7 @@ const ShareCard = React.forwardRef<HTMLDivElement, Props>(function ShareCard({ d
               <strong className="text-[118px] font-black leading-[0.8] tabular-nums text-white">
                 {data.watchedFilms}
               </strong>
-              <span className="pb-2 text-[28px] font-black text-neutral-300">{labels.filmsSoFar}</span>
+              <span className="pb-2 text-[28px] font-black text-neutral-300">{data.scope === 'lifetime' ? labels.lifetimeFilms : labels.filmsSoFar}</span>
             </div>
 
             <div className="mt-7 grid grid-cols-3 gap-3">

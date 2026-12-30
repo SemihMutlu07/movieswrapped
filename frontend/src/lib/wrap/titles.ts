@@ -60,10 +60,14 @@ export type WrapTitles = {
   share: {
     design: string
     color: string
-    designs: Record<'orbs' | 'crown' | 'lists' | 'mosaic' | 'lineup' | 'calendar' | 'club' | 'type', string>
+    designs: Record<'orbs' | 'crown' | 'picks' | 'mosaic' | 'lineup' | 'calendar' | 'filmstrip' | 'type', string>
     colors: Record<'night' | 'orange' | 'green' | 'blue' | 'paper', string>
     swap: string
     again: string
+    people: string
+    actors: string
+    directors: string
+    noCredits: string
     /** Shown after an export. es, pt, id, fr and zh need a native reader. */
     posterMissing: string
   }
@@ -123,10 +127,14 @@ const EN: WrapTitles = {
   share: {
     design: 'Design',
     color: 'Color',
-    designs: { orbs: 'Orbs', crown: 'Crown', lists: 'Lists', mosaic: 'Mosaic', lineup: 'Line-up', calendar: 'Calendar', club: 'Club', type: 'Type' },
+    designs: { orbs: 'Orbs', crown: 'Crown', picks: 'Picks', mosaic: 'Mosaic', lineup: 'Line-up', calendar: 'Calendar', filmstrip: 'Filmstrip', type: 'Type' },
     colors: { night: 'Night', orange: 'Orange', green: 'Green', blue: 'Blue', paper: 'Paper' },
     swap: 'Change film',
     again: 'Play again',
+    people: 'Favorites',
+    actors: 'Actor / Actress',
+    directors: 'Director',
+    noCredits: 'No credits in this diary.',
     posterMissing: 'A poster is missing from this image. Try again.',
   },
 }
@@ -185,10 +193,14 @@ const TR: WrapTitles = {
   share: {
     design: 'Tasarım',
     color: 'Renk',
-    designs: { orbs: 'Küre', crown: 'Taç', lists: 'Liste', mosaic: 'Mozaik', lineup: 'Festival', calendar: 'Takvim', club: 'Kulüp', type: 'Tip' },
+    designs: { orbs: 'Küre', crown: 'Taç', picks: 'Seçimler', mosaic: 'Mozaik', lineup: 'Festival', calendar: 'Takvim', filmstrip: 'Film şeridi', type: 'Tip' },
     colors: { night: 'Gece', orange: 'Turuncu', green: 'Yeşil', blue: 'Mavi', paper: 'Kâğıt' },
     swap: 'Filmi değiştir',
     again: 'Baştan izle',
+    people: 'Favoriler',
+    actors: 'Oyuncu',
+    directors: 'Yönetmen',
+    noCredits: 'Bu güncele göre kredi yok.',
     posterMissing: 'Bu görselde bir afiş eksik. Tekrar dene.',
   },
 }
@@ -247,10 +259,14 @@ const ES: WrapTitles = {
   share: {
     design: 'Diseño',
     color: 'Color',
-    designs: { orbs: 'Orbes', crown: 'Corona', lists: 'Listas', mosaic: 'Mosaico', lineup: 'Cartel', calendar: 'Calendario', club: 'Club', type: 'Tipo' },
+    designs: { orbs: 'Orbes', crown: 'Corona', picks: 'Favoritas', mosaic: 'Mosaico', lineup: 'Cartel', calendar: 'Calendario', filmstrip: 'Tira de película', type: 'Tipo' },
     colors: { night: 'Noche', orange: 'Naranja', green: 'Verde', blue: 'Azul', paper: 'Papel' },
     swap: 'Cambiar película',
     again: 'Ver otra vez',
+    people: 'Favoritos',
+    actors: 'Actor / Actriz',
+    directors: 'Dirección',
+    noCredits: 'No hay créditos en este diario.',
     posterMissing: 'Falta un póster en esta imagen. Inténtalo de nuevo.',
   },
 }
@@ -309,10 +325,14 @@ const PT: WrapTitles = {
   share: {
     design: 'Design',
     color: 'Cor',
-    designs: { orbs: 'Orbes', crown: 'Coroa', lists: 'Listas', mosaic: 'Mosaico', lineup: 'Festival', calendar: 'Calendário', club: 'Clube', type: 'Tipo' },
+    designs: { orbs: 'Orbes', crown: 'Coroa', picks: 'Favoritas', mosaic: 'Mosaico', lineup: 'Festival', calendar: 'Calendário', filmstrip: 'Tira de filme', type: 'Tipo' },
     colors: { night: 'Noite', orange: 'Laranja', green: 'Verde', blue: 'Azul', paper: 'Papel' },
     swap: 'Trocar filme',
     again: 'Ver de novo',
+    people: 'Favoritos',
+    actors: 'Ator / Atriz',
+    directors: 'Direção',
+    noCredits: 'Sem créditos neste diário.',
     posterMissing: 'Falta um pôster nesta imagem. Tente de novo.',
   },
 }
@@ -371,10 +391,14 @@ const ID: WrapTitles = {
   share: {
     design: 'Desain',
     color: 'Warna',
-    designs: { orbs: 'Bola', crown: 'Juara', lists: 'Daftar', mosaic: 'Mosaik', lineup: 'Festival', calendar: 'Kalender', club: 'Klub', type: 'Tipe' },
+    designs: { orbs: 'Bola', crown: 'Juara', picks: 'Pilihan', mosaic: 'Mosaik', lineup: 'Festival', calendar: 'Kalender', filmstrip: 'Strip film', type: 'Tipe' },
     colors: { night: 'Malam', orange: 'Oranye', green: 'Hijau', blue: 'Biru', paper: 'Kertas' },
     swap: 'Ganti film',
     again: 'Putar lagi',
+    people: 'Favorit',
+    actors: 'Aktor / Aktris',
+    directors: 'Sutradara',
+    noCredits: 'Tidak ada kredit di buku harian ini.',
     posterMissing: 'Ada poster yang hilang di gambar ini. Coba lagi.',
   },
 }
@@ -433,10 +457,14 @@ const FR: WrapTitles = {
   share: {
     design: 'Modèle',
     color: 'Couleur',
-    designs: { orbs: 'Orbes', crown: 'Sacre', lists: 'Listes', mosaic: 'Mosaïque', lineup: 'Affiche', calendar: 'Calendrier', club: 'Club', type: 'Profil' },
+    designs: { orbs: 'Orbes', crown: 'Sacre', picks: 'Choix', mosaic: 'Mosaïque', lineup: 'Affiche', calendar: 'Calendrier', filmstrip: 'Pellicule', type: 'Profil' },
     colors: { night: 'Nuit', orange: 'Orange', green: 'Vert', blue: 'Bleu', paper: 'Papier' },
     swap: 'Changer de film',
     again: 'Revoir',
+    people: 'Favoris',
+    actors: 'Acteur / Actrice',
+    directors: 'Réalisation',
+    noCredits: 'Aucun crédit dans ce journal.',
     posterMissing: 'Il manque une affiche sur cette image. Réessaie.',
   },
 }
@@ -495,10 +523,14 @@ const ZH: WrapTitles = {
   share: {
     design: '設計',
     color: '顏色',
-    designs: { orbs: '球體', crown: '皇冠', lists: '清單', mosaic: '拼貼', lineup: '片單', calendar: '日曆', club: '俱樂部', type: '類型' },
+    designs: { orbs: '球體', crown: '皇冠', picks: '精選', mosaic: '拼貼', lineup: '片單', calendar: '日曆', filmstrip: '膠卷', type: '類型' },
     colors: { night: '夜晚', orange: '橘色', green: '綠色', blue: '藍色', paper: '紙張' },
     swap: '換一部',
     again: '重新播放',
+    people: '最愛',
+    actors: '演員',
+    directors: '導演',
+    noCredits: '這份日記沒有演職員資料。',
     posterMissing: '這張圖片少了一張海報。請再試一次。',
   },
 }

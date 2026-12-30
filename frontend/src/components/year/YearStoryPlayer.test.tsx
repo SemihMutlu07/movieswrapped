@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { storyFixture } from '@/lib/story-year/fixtures'
@@ -74,7 +74,7 @@ describe('year story player', () => {
 
   it.each<[string, RegExp, boolean]>([
     ['colour', /^orange$/i, false],
-    ['design', /^lists$/i, false],
+    ['design', /^picks$/i, false],
     ['film', /change film/i, true],
   ])('6: changing %s clears the export note', async (_, name, crownFirst) => {
     onShare()
@@ -101,6 +101,65 @@ describe('year story player', () => {
     fireEvent[end](stage())
     expect(paused()).toBe(true)
     expect(index()).toBe(0)
+  })
+
+  it('picks favorite director and actor independently and syncs preview with the export card', () => {
+    onShare()
+    fireEvent.click(screen.getByRole('button', { name: /^picks$/i }))
+    expect(screen.queryByTestId('year-picks-drawer')).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: /^favorites$/i }))
+    const drawer = screen.getByTestId('year-picks-drawer')
+    const groups = within(drawer).getAllByRole('group')
+    expect(groups).toHaveLength(2)
+    const directorButtons = within(drawer).getByRole('group', { name: /director/i }).querySelectorAll('button')
+    const actorButtons = within(drawer).getByRole('group', { name: /actor/i }).querySelectorAll('button')
+    expect(directorButtons[0].getAttribute('aria-pressed')).toBe('true')
+    expect(actorButtons[0].getAttribute('aria-pressed')).toBe('true')
+    const directorButton = [...directorButtons].find((button) => button.getAttribute('aria-pressed') === 'false')!
+    const actorButton = [...actorButtons].find((button) => button.getAttribute('aria-pressed') === 'false')!
+    const directorName = directorButton.querySelector('.year-pick-name')!.textContent!
+    const actorName = actorButton.querySelector('.year-pick-name')!.textContent!
+    fireEvent.click(directorButton)
+    expect(directorButton.getAttribute('aria-pressed')).toBe('true')
+    expect(actorButtons[0].getAttribute('aria-pressed')).toBe('true')
+    fireEvent.click(actorButton)
+    expect(actorButton.getAttribute('aria-pressed')).toBe('true')
+    expect(directorButton.getAttribute('aria-pressed')).toBe('true')
+    const preview = document.querySelector('.year-player-slide [data-share-card="true"]')!
+    const exported = document.querySelector('.year-share-export [data-share-card="true"]')!
+    for (const card of [preview, exported]) {
+      expect(card.textContent).toContain('Director')
+      expect(card.textContent).toContain(directorName)
+      expect(card.textContent).toContain('Actor / Actress')
+      expect(card.textContent).toContain(actorName)
+    }
+    expect(exported.querySelector('button')).toBeNull()
+    expect(drawer.querySelectorAll('button[aria-pressed="true"]')).toHaveLength(2)
+  })
+
+  it('resets favorite people for another diary and handles a diary without credits', () => {
+    const { rerender } = render(<YearStoryPlayer story={story} initialBeat="share" />)
+    fireEvent.click(screen.getByRole('button', { name: /^picks$/i }))
+    fireEvent.click(screen.getByRole('button', { name: /^favorites$/i }))
+    const directorButtons = () => within(screen.getByTestId('year-picks-drawer')).getByRole('group', { name: /director/i }).querySelectorAll('button')
+    const second = [...directorButtons()].find((button) => button.getAttribute('aria-pressed') === 'false')!
+    const secondName = second.querySelector('.year-pick-name')!.textContent
+    fireEvent.click(second)
+    expect(document.querySelector('.year-player-slide')!.textContent).toContain(secondName!)
+    const other = structuredClone(yearStoryFromPayload(storyFixture('compare')!.payload))
+    other.username = 'baska'
+    other.films = [...other.films].reverse()
+    rerender(<YearStoryPlayer story={other} initialBeat="share" />)
+    fireEvent.click(screen.getByRole('button', { name: /^favorites$/i }))
+    const resetButtons = directorButtons()
+    expect(resetButtons[0].getAttribute('aria-pressed')).toBe('true')
+    expect(document.querySelector('.year-player-slide')!.textContent).toContain('@baska')
+    expect(document.querySelector('.year-player-slide')!.textContent).not.toContain(secondName!)
+    rerender(<YearStoryPlayer story={yearStoryFromPayload(storyFixture('no-credits')!.payload)} initialBeat="share" />)
+    fireEvent.click(screen.getByRole('button', { name: /^favorites$/i }))
+    expect(screen.getAllByText(/no credits in this diary/i).length).toBeGreaterThan(0)
+    const cards = document.querySelectorAll('[data-share-card="true"]')
+    for (const card of cards) expect(card.querySelectorAll('.pick[data-empty="true"]')).toHaveLength(2)
   })
 
   it('keeps the next control on the weekday card', () => {

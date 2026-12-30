@@ -13,7 +13,7 @@ import { parseFilmTwin } from '@/lib/story-year/filmTwin'
 import { WRAP_LOCALES, resolveWrapLocale, wrapLocaleFromQuery } from './locale'
 import { SCENES } from './orbs'
 import { WRAP_CARD_IDS, clubOf, clubRoad, crownFilms, fiveStarFilms, fiveStarUniqueCount, hoursDotHot, hoursDots, personFilms, streakNights, uniqueSlugCount, weekOf, wrapPlan } from './plan'
-import { SHARE_COLORS, SHARE_DESIGNS, isCanvasShareDesign, shareDesigns } from './share'
+import { SHARE_COLORS, SHARE_DESIGNS, favoritePerson, filmstripFrames, isCanvasShareDesign, shareDesigns, sharePeople } from './share'
 import { wrapTitles } from './titles'
 import { verdictPair } from './verdict'
 import { filmImageSrc } from '@/lib/story-lab/buildYearStory'
@@ -306,14 +306,15 @@ describe('share card', () => {
     expect(screen.getByText('movieswrapped.com')).toBeInTheDocument()
   })
 
-  it('keeps a long five-star title on the lists card', () => {
+  it('keeps a long crowned film title on the picks card', () => {
     const story = structuredClone(yearStoryFromPayload(fixture('compare').payload))
     const film = fiveStarFilms(story, 1)[0] ?? story.films[0]
     film.displayTitle = 'The Worst Person in the World'
     film.rating = 5
     story.fiveStars = [film, ...story.fiveStars.filter((item) => item.slug !== film.slug)]
-    const { container } = render(<YearShareCard story={story} design="lists" />)
+    const { container } = render(<YearShareCard story={story} design="picks" crown={film.slug} />)
     expect(container.textContent).toContain('The Worst Person in the World')
+    expect(container.textContent).toContain('Film of the year')
   })
 
   it('shows the crowned film on the crown design', () => {
@@ -323,21 +324,23 @@ describe('share card', () => {
     expect(screen.getByText(film.displayTitle)).toBeInTheDocument()
   })
 
-  it('carries the movie type badge on the crown and lists designs', () => {
+  it('carries the movie type badge on the crown design only', () => {
     const name = wrapCopy('en').personas[personaFor(yearMomentStats(story))].name
-    for (const design of ['crown', 'lists'] as const) {
-      const { container, unmount } = render(<YearShareCard story={story} design={design} />)
-      const badge = container.querySelector('.badge')
-      expect(badge, design).toHaveTextContent(name)
-      expect(badge?.querySelector('svg.wr-icon')).not.toBeNull()
-      unmount()
-    }
-    const { container } = render(<YearShareCard story={yearStoryFromPayload(fixture('tiny-three').payload)} />)
-    expect(container.querySelector('.badge')).toBeNull()
+    const { container, unmount } = render(<YearShareCard story={story} design="crown" />)
+    const badge = container.querySelector('.badge')
+    expect(badge).toHaveTextContent(name)
+    expect(badge?.querySelector('svg.wr-icon')).not.toBeNull()
+    unmount()
+    const picks = render(<YearShareCard story={story} design="picks" />)
+    expect(picks.container.querySelector('.badge')).toBeNull()
+    picks.unmount()
+    const { container: tiny } = render(<YearShareCard story={yearStoryFromPayload(fixture('tiny-three').payload)} />)
+    expect(tiny.querySelector('.badge')).toBeNull()
   })
 
-  it('fills whole rows on the mosaic and one column per stop on the club', () => {
-    let seen = 0
+  it('fills whole rows on the mosaic and shows dated diary frames on the filmstrip', () => {
+    let sawMosaic = 0
+    let sawStrip = 0
     for (const item of STORY_FIXTURES) {
       const year = yearStoryFromPayload(item.payload)
       const designs = shareDesigns(year)
@@ -347,17 +350,143 @@ describe('share card', () => {
         const cols = Number(/repeat\((\d+)/.exec(wall.style.gridTemplateColumns)?.[1])
         const rows = Number(/repeat\((\d+)/.exec(wall.style.gridTemplateRows)?.[1])
         expect(wall.children.length, item.id).toBe(cols * rows)
-        seen += 1
+        sawMosaic += 1
         unmount()
       }
-      if (designs.includes('club')) {
-        const { container, unmount } = render(<YearShareCard story={year} design="club" />)
-        const fan = container.querySelector<HTMLElement>('.fan')!
-        expect(fan.style.gridTemplateColumns).toContain(`repeat(${clubRoad(uniqueFilms(year).length).length},`)
+      if (designs.includes('filmstrip')) {
+        const frames = filmstripFrames(year, 3)
+        const { container, unmount } = render(<YearShareCard story={year} design="filmstrip" />)
+        const strip = container.querySelectorAll('.strip-frame')
+        expect(strip.length, item.id).toBe(frames.length)
+        expect(strip.length, item.id).toBeGreaterThan(0)
+        expect(container.textContent, item.id).toContain(frames[0].dateLabel)
+        expect(container.textContent, item.id).toContain(String(year.stats.uniqueFilms || year.stats.logs))
+        expect(container.textContent, item.id).not.toMatch(/movie club|100\+|club/i)
+        expect(container.querySelector('.fan, .end u'), item.id).toBeNull()
+        sawStrip += 1
         unmount()
       }
     }
-    expect(seen).toBeGreaterThan(0)
+    expect(sawMosaic).toBeGreaterThan(0)
+    expect(sawStrip).toBeGreaterThan(0)
+  })
+
+  it('lists every credited person ranked by unique films, with no minimum cutoff', () => {
+    const people = sharePeople(story)
+    expect(people.actors[0].name).toBe('Greta Lee')
+    expect(people.directors[0].name).toBe('Celine Sciamma')
+    for (const list of [people.actors, people.directors]) {
+      expect(list.length).toBeGreaterThan(1)
+      for (let index = 1; index < list.length; index += 1) {
+        expect(list[index].count).toBeLessThanOrEqual(list[index - 1].count)
+      }
+    }
+    const crafted = structuredClone(yearStoryFromPayload(fixture('no-credits').payload))
+    crafted.films[0].cast = ['Top Actor', 'Rare Actor']
+    crafted.films[0].directors = ['Top Director']
+    crafted.films[1].cast = ['Top Actor']
+    crafted.films[1].directors = ['Top Director', 'Rare Director']
+    crafted.films[2].cast = ['Top Actor', 'Second Actor']
+    crafted.films[2].directors = ['Top Director']
+    const made = sharePeople(crafted)
+    expect(made.actors.map((person) => [person.name, person.count])).toEqual([
+      ['Top Actor', 3],
+      ['Rare Actor', 1],
+      ['Second Actor', 1],
+    ])
+    expect(made.directors.map((person) => [person.name, person.count])).toEqual([
+      ['Top Director', 3],
+      ['Rare Director', 1],
+    ])
+    const rareActor = made.actors.find((person) => person.name === 'Rare Actor')!
+    const rareDirector = made.directors.find((person) => person.name === 'Rare Director')!
+    expect(favoritePerson(made.actors, rareActor.name)).toEqual(rareActor)
+    expect(favoritePerson(made.directors, rareDirector.name)).toEqual(rareDirector)
+  })
+
+  it('shows independent actor and director picks, including less frequent names', () => {
+    const crafted = structuredClone(yearStoryFromPayload(fixture('no-credits').payload))
+    crafted.films[0].cast = ['Top Actor', 'Rare Actor']
+    crafted.films[0].directors = ['Top Director']
+    crafted.films[1].cast = ['Top Actor']
+    crafted.films[1].directors = ['Top Director', 'Rare Director']
+    crafted.films[2].cast = ['Top Actor', 'Second Actor']
+    crafted.films[2].directors = ['Top Director']
+    const people = sharePeople(crafted)
+    const actor = people.actors.find((person) => person.count === 1)!
+    const director = [...people.directors].reverse()[0]
+    const { container, unmount } = render(
+      <YearShareCard story={crafted} design="picks" actor={actor.name} director={director.name} />,
+    )
+    const picks = [...container.querySelectorAll('.pick')]
+    expect(picks).toHaveLength(2)
+    expect(picks[0].textContent).toContain('Director')
+    expect(picks[0].textContent).toContain(director.name)
+    expect(picks[1].textContent).toContain('Actor / Actress')
+    expect(picks[1].textContent).toContain(actor.name)
+    expect(picks[0].textContent).not.toContain(actor.name)
+    unmount()
+    const fallback = render(<YearShareCard story={crafted} design="picks" />)
+    expect(fallback.container.textContent).toContain(people.directors[0].name)
+    expect(fallback.container.textContent).toContain(people.actors[0].name)
+  })
+
+  it('shows honest placeholders when the diary has no credits, and no fake favorite', () => {
+    const bare = yearStoryFromPayload(fixture('no-credits').payload)
+    expect(sharePeople(bare)).toEqual({ actors: [], directors: [] })
+    const { container } = render(<YearShareCard story={bare} design="picks" />)
+    const empties = container.querySelectorAll('.pick[data-empty="true"]')
+    expect(empties).toHaveLength(2)
+    expect(container.textContent).toContain('No credits in this diary.')
+    expect(container.querySelector('.pick .pick-name:not(.none)')).toBeNull()
+  })
+
+  it('keeps long favorite names readable and fits one/no choice cases', () => {
+    const copy = structuredClone(yearStoryFromPayload(fixture('compare').payload))
+    const longName = 'Maximiliana Alexandra von Habsburg-Lothringen'
+    copy.films[0].cast = [longName]
+    copy.films[0].directors = ['Ana']
+    for (const film of copy.films.slice(1)) {
+      film.cast = []
+      film.directors = []
+    }
+    const people = sharePeople(copy)
+    expect(people.actors.map((person) => person.name)).toEqual([longName])
+    expect(people.directors.map((person) => person.name)).toEqual(['Ana'])
+    const { container } = render(<YearShareCard story={copy} design="picks" actor={longName} director="Ana" />)
+    expect(container.textContent).toContain(longName)
+    expect(container.textContent).toContain('1 film')
+    const nameEl = [...container.querySelectorAll<HTMLElement>('.pick-name')].find((el) => el.textContent === longName)!
+    expect(nameEl.style.fontSize).toMatch(/^calc\(\d+(\.\d+)? \* var\(--s\)\)$/)
+    const bare = structuredClone(copy)
+    bare.films[0].cast = []
+    bare.films[0].directors = []
+    expect(sharePeople(bare)).toEqual({ actors: [], directors: [] })
+    const one = structuredClone(copy)
+    one.films[0].cast = ['Ana']
+    const lone = sharePeople(one)
+    expect(lone.actors).toHaveLength(1)
+    expect(favoritePerson(lone.actors, null)?.name).toBe('Ana')
+  })
+
+  it('picks first, middle and last real diary logs for the filmstrip', () => {
+    for (const item of STORY_FIXTURES) {
+      const year = yearStoryFromPayload(item.payload)
+      const frames = filmstripFrames(year, 3)
+      const logs = [...year.films].sort((a, b) => a.date.localeCompare(b.date))
+      if (logs.length === 0) {
+        expect(frames).toEqual([])
+        continue
+      }
+      expect(frames[0].film.date).toBe(logs[0].date)
+      expect(frames[frames.length - 1].film.date).toBe(logs[logs.length - 1].date)
+      expect(frames.length).toBe(Math.min(3, logs.length))
+      expect(frames[0].role).toBe('first')
+      if (frames.length > 1) expect(frames[frames.length - 1].role).toBe('last')
+      if (frames.length === 3) expect(frames[1].role).toBe('middle')
+      for (const frame of frames) expect(frame.dateLabel).toMatch(/^[A-Z][a-z]{2} \d+$|^\d{4}-\d{2}-\d{2}$/)
+      expect(new Set(frames.map((frame) => frame.position)).size).toBe(frames.length)
+    }
   })
 
   it('keeps text on every share colour at 4.5:1 or better', () => {

@@ -12,12 +12,13 @@ import type { WrappedStory } from '@/lib/story-year/fromYearPayload'
 import { wrapCopy } from '@/lib/wrap/copy'
 import { deviceWrapLocale, type WrapLocale } from '@/lib/wrap/locale'
 import { wrapPlan, type WrapCardId } from '@/lib/wrap/plan'
-import { SHARE_COLORS, crownedFilm, isCanvasShareDesign, shareDesigns, shareFilms, type ShareColor, type ShareDesign } from '@/lib/wrap/share'
+import { SHARE_COLORS, crownedFilm, favoritePerson, isCanvasShareDesign, shareDesigns, shareFilms, sharePeople, type ShareColor, type ShareDesign } from '@/lib/wrap/share'
 import { wrapTitles } from '@/lib/wrap/titles'
 
 import { ShareDesignCanvas, type ShareDesignHandle } from './ShareDesignCanvas'
 import { FILM_COUNT_VARIANT } from './wrap/filmCount'
 import { Orbs } from './wrap/Orbs'
+import { PicksDrawer } from './wrap/PicksDrawer'
 import { WrapCardView } from './wrap/WrapCards'
 import { YearShareCard } from './wrap/YearShareCard'
 
@@ -99,6 +100,13 @@ export function YearStoryPlayer({
   const designs = useMemo(() => shareDesigns(story), [story])
   const [design, setDesign] = useState<ShareDesign>(() => designs[0] ?? 'crown')
   const [color, setColor] = useState<ShareColor>('night')
+  const [actorName, setActorName] = useState<string | null>(null)
+  const [directorName, setDirectorName] = useState<string | null>(null)
+  const [peopleOpen, setPeopleOpen] = useState(false)
+  const people = useMemo(() => sharePeople(story), [story])
+  const chosenActor = favoritePerson(people.actors, actorName)
+  const chosenDirector = favoritePerson(people.directors, directorName)
+  const diaryKey = `${story.username}|${story.year}|${story.films.length}|${story.films[0]?.slug ?? ''}|${story.films[story.films.length - 1]?.slug ?? ''}`
   const titles = wrapTitles(locale)
   const timing = (at: number) => {
     const id = beats[at]
@@ -120,6 +128,15 @@ export function YearStoryPlayer({
     setHeld(null)
     setPaused(false)
   }, [index, setPaused])
+  useEffect(() => {
+    setActorName(null)
+    setDirectorName(null)
+    setPeopleOpen(false)
+  }, [diaryKey])
+
+  useEffect(() => {
+    if (design !== 'picks') setPeopleOpen(false)
+  }, [design])
   const [exporting, setExporting] = useState(false)
   const [exportNote, setExportNote] = useState('')
   const [readyLook, setReadyLook] = useState('')
@@ -135,7 +152,7 @@ export function YearStoryPlayer({
   const beat = beats[index] ?? 'share'
   const onShare = beat === 'share'
   /** What the share card looks like now: a note about another look is stale. */
-  const look = `${onShare}|${design}|${color}|${crown}`
+  const look = `${onShare}|${design}|${color}|${crown}|${actorName ?? ''}|${directorName ?? ''}`
   const lookRef = useRef(look)
   lookRef.current = look
   useEffect(() => setExportNote(''), [look])
@@ -258,7 +275,7 @@ export function YearStoryPlayer({
                     key={canvasLook}
                   />
                 ) : (
-                  <YearShareCard story={story} design={design} color={color} crown={crown} />
+                  <YearShareCard story={story} design={design} color={color} crown={crown} actor={actorName} director={directorName} />
                 )}
               </div>
             ) : beat === '02-toplam' && FILM_COUNT_VARIANT === 'live' ? (
@@ -323,14 +340,46 @@ export function YearStoryPlayer({
                 />
               ))}
             </div>
-            {(design === 'crown' || design === 'lists') && shareFilms(story).length > 1 ? (
+            {(design === 'crown' || design === 'picks') && shareFilms(story).length > 1 ? (
               <button type="button" className="year-share-swap" onClick={changeFilm}>{titles.share.swap}</button>
             ) : null}
             <button type="button" className="year-share-swap" onClick={playAgain}>{titles.share.again}</button>
           </div>
-          <button type="button" className="year-share-go" onClick={() => { void exportCard('image') }} disabled={exporting || !shareReady}>
-            {exporting || !shareReady ? copy.ui.shareImageBusy : copy.ui.shareImage}
-          </button>
+          {design === 'picks' && peopleOpen ? (
+            <div className="year-picks-sheet" id="year-picks-panel">
+              <PicksDrawer
+                actors={people.actors}
+                directors={people.directors}
+                actorName={chosenActor?.name ?? null}
+                directorName={chosenDirector?.name ?? null}
+                onActorChange={setActorName}
+                onDirectorChange={setDirectorName}
+                disabled={exporting}
+                labels={{
+                  people: titles.share.people,
+                  actors: titles.share.actors,
+                  directors: titles.share.directors,
+                  noCredits: titles.share.noCredits,
+                }}
+              />
+            </div>
+          ) : null}
+          <div className="year-share-primary">
+            {design === 'picks' ? (
+              <button
+                type="button"
+                className="year-share-go ghost year-share-people-toggle"
+                aria-expanded={peopleOpen}
+                aria-controls="year-picks-panel"
+                onClick={() => setPeopleOpen((open) => !open)}
+              >
+                {titles.share.people}
+              </button>
+            ) : null}
+            <button type="button" className="year-share-go" onClick={() => { void exportCard('image') }} disabled={exporting || !shareReady}>
+              {exporting || !shareReady ? copy.ui.shareImageBusy : copy.ui.shareImage}
+            </button>
+          </div>
           <div className="year-share-secondary">
             <button type="button" className="year-share-go ghost" onClick={() => { void exportCard('download') }} disabled={exporting || !shareReady}>
               {exporting || !shareReady ? copy.ui.shareImageBusy : copy.ui.downloadPng}
@@ -343,7 +392,7 @@ export function YearStoryPlayer({
         </div>
       ) : null}
       <div className="year-share-export" ref={exportRef} aria-hidden="true">
-        {onShare && !isCanvasShareDesign(design) ? <YearShareCard story={story} mode="export" design={design} color={color} crown={crown} /> : null}
+        {onShare && !isCanvasShareDesign(design) ? <YearShareCard story={story} mode="export" design={design} color={color} crown={crown} actor={actorName} director={directorName} /> : null}
       </div>
     </div>
   )

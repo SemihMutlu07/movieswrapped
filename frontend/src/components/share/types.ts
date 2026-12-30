@@ -44,6 +44,8 @@ export type ShareOutlierFilm = {
 
 export type ShareCardData = {
   year: number;
+  /** `lifetime` marks a full-history sample instead of one year. */
+  scope?: 'year' | 'lifetime';
   writtenReviews: number;
   genres: string[];
   onScreenCrush: SharePersonStat;
