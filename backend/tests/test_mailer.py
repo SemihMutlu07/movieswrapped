@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 from unittest.mock import AsyncMock, patch
 
 import httpx
@@ -253,6 +254,67 @@ def test_wrap_email_without_logs():
     assert "Your top rated" not in msg["html"] and "Average rating" not in msg["html"]
 
 
+PURPLE = ("#6d28ff", "#d8bcff", "#dcb8ff", "#c026d3", "#dcfb4d", "#0a080d")
+
+
+def test_emails_use_the_circles_look_in_light_and_dark():
+    join = mailer.build_confirmation("someone", "en", 47, position=12)
+    wrap = mailer.build_wrap("someone", "en", WRAP)
+    empty = mailer.build_wrap("someone", "en", {"stats": {"entry_count": 0}})
+    public = Path(__file__).resolve().parents[2] / "frontend" / "public" / "email"
+    for name in ("orb-orange.png", "orb-green.png", "orb-blue.png"):
+        assert (public / name).is_file()
+    for msg in (join, wrap, empty):
+        html = msg["html"]
+        assert "#f3f1ec" in html and "#00e054" in html and "#0a6b32" in html
+        assert "feTurbulence" not in html
+        assert 'content="light dark"' in html
+        assert "prefers-color-scheme:light" not in html
+        assert "prefers-color-scheme:dark" in html
+        assert "data-ogsc" in html and "data-ogsb" in html
+        assert "linear-gradient(#f3f1ec,#f3f1ec)" in html
+        assert "linear-gradient(#14181c,#14181c)" in html
+        assert "https://movieswrapped.com/email/orb-orange.png" in html
+        assert "https://movieswrapped.com/email/orb-green.png" in html
+        assert "https://movieswrapped.com/email/orb-blue.png" in html
+        assert "radial-gradient" not in html
+        assert 'alt=""' in html
+        for old in PURPLE:
+            assert old not in html
+        assert msg["text"]
+        assert "/privacy?lang=en" in html
+        assert "Reply to this email" not in html
+        assert "What was the film of your year?" not in html
+        assert "What was the film of your year?" not in msg["text"]
+    leave = "https://movieswrapped.com/api/waitlist/leave?u=someone&t=abc&lang=en"
+    join_leave = mailer.build_confirmation("someone", "en", 3, leave=leave)
+    wrap_leave = mailer.build_wrap("someone", "en", WRAP, leave=leave)
+    assert leave.replace("&", "&amp;") in join_leave["html"]
+    assert "Unsubscribe and delete my email" in join_leave["html"]
+    assert "Unsubscribe and delete my email" in wrap_leave["html"]
+    assert leave.replace("&", "&amp;") in wrap_leave["html"]
+    assert leave in wrap_leave["text"]
+    assert "How we handle your data" in wrap_leave["html"]
+
+
+def test_wrap_email_shows_letterboxd_posters_and_keeps_the_title():
+    poster = "https://a.ltrbxd.com/resized/film-poster/1/heat.jpg"
+    wrap = {
+        **WRAP,
+        "stats": {
+            **WRAP["stats"],
+            "top_rated": [
+                {"title": "Heat", "rating": 5.0, "film_url": "https://letterboxd.com/film/heat/", "poster_url": poster},
+                {"title": "No Poster", "rating": 4.5, "poster_url": "https://image.tmdb.org/t/p/w342/x.jpg"},
+            ],
+        },
+    }
+    html = mailer.build_wrap("someone", "en", wrap)["html"]
+    assert f'src="{poster}"' in html
+    assert "Heat" in html and "No Poster" in html
+    assert "image.tmdb.org" not in html
+
+
 @pytest.mark.asyncio
 async def test_wrap_send_uses_its_own_idempotency_key(mail_on):
     FakeClient, calls = _fake_client()
@@ -318,17 +380,58 @@ async def test_sends_one_click_unsubscribe_headers(mail_on, leave_on):
 
 
 def test_share_image_shows_only_when_hosted():
-    assert "<img" not in mailer.build_wrap("someone", "en", WRAP)["html"]
+    assert "cdn.example.com" not in mailer.build_wrap("someone", "en", WRAP)["html"]
     bad = mailer.build_wrap("someone", "en", {**WRAP, "share_image_url": "javascript:alert(1)"})
-    assert "<img" not in bad["html"]
+    assert "javascript:alert(1)" not in bad["html"]
     img = "https://cdn.example.com/2026/someone.png"
     msg = mailer.build_wrap("someone", "en", {**WRAP, "share_image_url": img})
-    assert f'src="{img}"' in msg["html"] and "tag us on Instagram @berdan4real &amp; @semihmutsuz" in msg["html"]
+    assert f'src="{img}"' in msg["html"] and "Share your card on Instagram or anywhere else. Tag @berdan4real &amp; @semihmutsuz on Instagram." in msg["html"]
     assert img in msg["text"]
     tr = mailer.build_wrap("someone", "tr", {**WRAP, "share_image_url": img})
     assert "@berdan4real ve @semihmutsuz hesaplarını etiketle" in tr["html"]
     empty = mailer.build_wrap("someone", "en", {"stats": {"entry_count": 0}, "share_image_url": img})
-    assert "<img" not in empty["html"]  # no card for an empty year
+    assert img not in empty["html"]  # no card for an empty year
+    plain = mailer.build_wrap("someone", "en", WRAP)
+    reason = "Your full wrap has the rest of your 120 film-log year."
+    share = "Save a card from the wrap, then share it on Instagram or anywhere else. Tag @berdan4real &amp; @semihmutsuz if you post on Instagram."
+    assert reason in plain["html"]
+    assert share in plain["html"]
+    assert reason in plain["text"]
+    assert "You logged 120 films" not in plain["html"]
+    assert "Post it on Instagram" not in plain["html"]
+    assert plain["html"].index(reason) < plain["html"].index("See your full wrap")
+    assert plain["html"].index("See your full wrap") < plain["html"].index(share)
+    bookend = mailer.build_wrap("someone", "en", {
+        **WRAP,
+        "year": 2026,
+        "entries": [
+            {"title": "Heat", "watch_date": "2026-01-03"},
+            {"title": "Fargo", "watch_date": "2026-12-02"},
+        ],
+    })
+    story = "Your full wrap has the rest of your year, from your first film, Heat, to your latest, Fargo."
+    assert story in bookend["html"] and story in bookend["text"]
+    same = mailer.build_wrap("someone", "en", {
+        **WRAP,
+        "year": 2026,
+        "entries": [
+            {"title": "Heat", "watch_date": "2026-01-03"},
+            {"title": "Heat", "watch_date": "2026-12-02"},
+        ],
+    })
+    assert reason in same["html"] and "from your first film" not in same["html"]
+    titled = {
+        **WRAP,
+        "year": 2026,
+        "entries": [
+            {"title": "Heat", "watch_date": "2026-01-03"},
+            {"title": "Fargo", "watch_date": "2026-12-02"},
+        ],
+    }
+    for lang in LANGS:
+        msg = mailer.build_wrap("someone", lang, titled)
+        expected = mailer._COPY[lang]["open_why"].format(first="Heat", last="Fargo")
+        assert expected in msg["html"] and expected in msg["text"]
 
 
 def test_wrap_email_shows_months_and_days_from_the_diary():
@@ -336,7 +439,7 @@ def test_wrap_email_shows_months_and_days_from_the_diary():
     wrap = {**WRAP, "year": 2026, "entries": [{"watch_date": d} for d in days]}
     en = mailer.build_wrap("someone", "en", wrap)
     assert "MONTH BY MONTH" in en["html"]
-    assert "You watched something on 3 days. Your biggest was Mar 14, with 3 films logged." in en["text"]
+    assert "You watched something on 3 days. Your biggest was Mar 14, with 3 film logs." in en["text"]
     assert "14 Mart: 3 film" in mailer.build_wrap("someone", "tr", wrap)["html"]
     # No diary rows saved: no chart and no day line.
     assert "MONTH BY MONTH" not in mailer.build_wrap("someone", "en", WRAP)["html"]
@@ -374,6 +477,10 @@ def test_new_languages_build_every_email():
         join = mailer.build_confirmation("someone", lang, 47)
         assert f"https://movieswrapped.com/{lang}?from=email" in join["text"]
         assert "47" in join["text"] and "/privacy?lang=en" in join["html"]
+        built = mailer.build_wrap("someone", lang, wrap)
+        reason = mailer._COPY[lang]["open_why_short"].format(count=120)
+        assert reason in built["text"] and "{" not in built["text"]
+        assert mailer._COPY[lang]["reply_line"]
         for state in ("ask", "done", "bad"):
             assert mailer._LEAVE_COPY[lang]["back"] in mailer.build_leave_page(lang, state, "someone", "/x")
     assert "3,5 ★" in mailer.build_wrap("someone", "es", wrap)["html"]
@@ -424,7 +531,7 @@ def test_confirmation_ticket_shows_the_number(locale, number):
 
 def test_confirmation_ticket_without_a_number_shows_the_date():
     msg = mailer.build_confirmation("someone", "en", 3)
-    assert "01.01.2027" in msg["html"] and "No. " not in msg["html"]
+    assert "Jan 1, 2027" in msg["html"] and "01.01.2027" not in msg["html"] and "No. " not in msg["html"]
 
 
 @pytest.mark.asyncio
@@ -436,10 +543,49 @@ async def test_quota_error_is_not_retried_and_is_reported(mail_on, monkeypatch):
     assert len(calls) == 1
     assert mailer.quota_exceeded == "daily_quota_exceeded"
 
+def test_reply_invitation_shows_only_when_reply_to_is_set(monkeypatch):
+    invite = "What was the film of your year? Just reply and tell us. We read every reply."
+    share = "Save a card from the wrap, then share it on Instagram or anywhere else."
+    monkeypatch.setattr(settings, "mail_reply_to", "")
+    hidden = mailer.build_wrap("someone", "en", WRAP)
+    assert invite not in hidden["html"] and invite not in hidden["text"]
+    monkeypatch.setattr(settings, "mail_reply_to", "wrap-replies@example.com")
+    shown = mailer.build_wrap("someone", "en", WRAP)
+    assert invite in shown["html"] and invite in shown["text"]
+    assert "wrap-replies@example.com" not in shown["html"]
+    assert shown["html"].index(share) < shown["html"].index(invite)
+    assert shown["html"].index(invite) < shown["html"].index("Unsubscribe") if "Unsubscribe" in shown["html"] else True
+    assert shown["html"].index(invite) < shown["html"].index("How we handle your data")
+    join = mailer.build_confirmation("someone", "en", 3)
+    assert invite not in join["html"]
+    empty = mailer.build_wrap("someone", "en", {"stats": {"entry_count": 0}})
+    assert invite not in empty["html"] and invite not in empty["text"]
+    for lang in LANGS:
+        msg = mailer.build_wrap("someone", lang, WRAP)
+        assert mailer._COPY[lang]["reply_line"] in msg["html"]
+        assert mailer._COPY[lang]["reply_line"] in msg["text"]
+
+
+def test_broken_leave_page_points_to_public_contact_when_reply_to_is_empty(monkeypatch):
+    contact = mailer.PUBLIC_CONTACT
+    monkeypatch.setattr(settings, "mail_reply_to", "")
+    for lang in LANGS:
+        page = mailer.build_leave_page(lang, "bad")
+        assert contact in page
+        assert mailer._e(mailer._LEAVE_COPY[lang]["bad_contact"].format(email=contact)) in page
+        assert mailer._e(mailer._LEAVE_COPY[lang]["bad"]) not in page
+    monkeypatch.setattr(settings, "mail_reply_to", "wrap-replies@example.com")
+    for lang in LANGS:
+        page = mailer.build_leave_page(lang, "bad")
+        assert mailer._e(mailer._LEAVE_COPY[lang]["bad"]) in page
+        assert contact not in page
+
+
 def test_long_heading_words_shrink_to_fit_a_phone():
     # "HAZIRLAYAMADIK." at 48px was wider than a 390px screen.
     assert mailer._hero_size("Özetini hazırlayamadık.", "tr") <= 33
-    assert "font-size:32px;line-height:1;color:#ffffff" in mailer.build_nowrap("someone", "tr", "private")["html"]
+    assert "font-size:32px;line-height:1;color:#14181c" in mailer.build_nowrap("someone", "tr", "private")["html"]
     for lang in ("en", "tr"):
         assert mailer._hero_size(mailer._COPY[lang]["wrap_heading"], lang) == 48
-    assert mailer._hero_size(mailer._COPY["zh-tw"]["nowrap_heading"], "zh-tw") == 48
+    assert mailer._hero_size(mailer._COPY["zh-tw"]["nowrap_heading"], "zh-tw") <= 32
+    assert mailer._hero_size(mailer._COPY["zh-tw"]["heading"], "zh-tw") >= 32

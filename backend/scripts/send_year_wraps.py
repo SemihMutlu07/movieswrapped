@@ -273,20 +273,20 @@ async def run(
             tally["suppressed"] += 1
             print(f"  skip  #{row_id} @{username}: address is on Resend's suppression list")
             continue
-        films = int((wrap.get("stats") or {}).get("entry_count") or 0)
+        logs = int((wrap.get("stats") or {}).get("entry_count") or 0)
         if not send:
             tally["would_send"] += 1
             locales[row.get("locale") or "en"] += 1
             if preview:
                 lang = row.get("locale") or "en"
                 write_preview(preview, f"wrap-{lang}", mailer.build_wrap(username, lang, wrap))
-            print(f"  would send  #{row_id} @{username} ({row.get('locale')}, {films} films)")
+            print(f"  would send  #{row_id} @{username} ({row.get('locale')}, {logs} film logs)")
             continue
 
         ok = await mailer.send_wrap_email(row["email"], username, row.get("locale") or "en", wrap)
         if not ok and mailer.quota_exceeded:
             break
-        await _record(row_id, username, ok, tally, "sent", f"{films} films")
+        await _record(row_id, username, ok, tally, "sent", f"{logs} film logs")
         failures = 0 if ok else failures + 1
         if failures >= MAX_FAILURES_IN_A_ROW or tally["sent_status_not_saved"]:
             break

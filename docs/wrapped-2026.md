@@ -108,7 +108,7 @@ python tools/wrapped-2026/playthrough.py tr 667
 
 ## Emails
 
-After changing `mailer.py`, rebuild the preview with `python tools/wrapped-2026/render_emails.py`. The layout uses no images. Gmail drops style blocks, flexbox and web fonts, so keep tables and inline styles.
+After changing `mailer.py`, rebuild the preview with `python tools/wrapped-2026/render_emails.py`. Circles are the hosted files in `frontend/public/email/`. Wrap emails show Letterboxd posters on the top rated films; the film name stays readable when images are off. Gmail drops style blocks, flexbox and web fonts, so keep tables and inline styles.
 
 ## Still to do on the wrapped
 
