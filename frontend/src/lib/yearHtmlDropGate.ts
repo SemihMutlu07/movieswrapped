@@ -1,5 +1,5 @@
-/** Same instant as DROP_AT in DropCountdown: midnight Istanbul on 1 Jan 2027. */
-export const YEAR_HTML_DROP_AT = Date.parse('2027-01-01T00:00:00+03:00');
+/** Same instant as DROP_AT in DropCountdown: 14:00 Istanbul on 1 Jan 2027. */
+export const YEAR_HTML_DROP_AT = Date.parse('2027-01-01T14:00:00+03:00');
 
 const PRODUCTION_YEAR_HOSTS = new Set([
   'movieswrapped.com',
