@@ -32,6 +32,29 @@ def _page(html: str, url: str = "https://letterboxd.com/ada/reviews/", status: i
     )
 
 
+def test_parse_current_production_viewing_layout():
+    reviews, last_page = parse_reviews_html(_fixture("reviews_production_viewing.html"))
+    assert last_page == 1
+    assert reviews == [
+        {
+            "title": "The Official Story",
+            "slug": "the-official-story",
+            "date": "2026-12-30",
+            "rating": 3.0,
+            "text": "A history lesson in a quiet house; it stayed with me.",
+            "likes": 2,
+        },
+        {
+            "title": "Fantastic Planet",
+            "slug": "fantastic-planet",
+            "date": "2026-12-29",
+            "rating": 2.5,
+            "text": "Strange, beautiful, and angry.",
+            "likes": 7,
+        },
+    ]
+
+
 def test_parse_page_extracts_title_rating_likes_text_and_date():
     reviews, last_page = parse_reviews_html(_fixture("reviews_page1.html"))
     assert last_page == 2

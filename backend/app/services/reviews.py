@@ -112,15 +112,32 @@ def _parse_likes(value: Any) -> int:
 
 
 def _likes_from(node) -> int:
-    for selector in (".like-count", ".likes", "a[href*='/likes/']", "[data-like-count]"):
+    for selector in (".like-link-target[data-count]", ".like-count", ".likes", "a[href*='/likes/']", "[data-like-count]"):
         like_node = node.select_one(selector)
         if like_node is None:
             continue
-        raw = like_node.get("data-like-count") or like_node.get_text(" ", strip=True)
+        raw = like_node.get("data-count") or like_node.get("data-like-count") or like_node.get_text(" ", strip=True)
         count = _parse_likes(raw)
         if count or _LIKES_RE.search(_clean_text(raw)):
             return count
     return 0
+
+
+def _review_rating(node) -> Optional[float]:
+    """Stars from a review block: legacy rated-N widgets or inline SVG stars."""
+    rating_node = node.select_one(".rating, .rating[class*='rated-'], input.rateit-field")
+    rating = _rating(rating_node)
+    if rating is not None:
+        return rating
+    glyph = node.select_one(".inline-rating svg[aria-label], svg.-rating[aria-label], .inline-rating")
+    if glyph is not None:
+        label = str(glyph.get("aria-label") or glyph.get_text(" ", strip=True))
+        full = label.count("★")
+        half = 0.5 if "½" in label else 0.0
+        stars = full + half
+        if 0 < stars <= 5:
+            return stars
+    return None
 
 
 def _review_text(node) -> str:
@@ -140,6 +157,11 @@ def _review_text(node) -> str:
 
 
 def _review_containers(soup: BeautifulSoup) -> list[Any]:
+    # Current Letterboxd pages put the film title and date in article.production-viewing
+    # and the review body in a child div.js-review; older fixtures use film-detail rows.
+    containers = soup.select("article.production-viewing")
+    if containers:
+        return containers
     containers = soup.select("li.film-detail, div.film-detail")
     if containers:
         return containers
@@ -163,7 +185,7 @@ def parse_reviews_html(html: str) -> tuple[list[dict[str, Any]], int]:
 
     reviews: list[dict[str, Any]] = []
     for node in _review_containers(soup):
-        title_link = node.select_one("h2 a, h3 a, h4 a, .headline-2 a, .headline-3 a, a.name")
+        title_link = node.select_one("h2.primaryname, .primaryname, h2 a, h3 a, h4 a, .headline-2 a, .headline-3 a, a.name")
         slug = str(node.get("data-film-slug") or node.get("data-item-slug") or "").strip()
         if not slug:
             for link in node.select("a[href]"):
@@ -184,8 +206,7 @@ def parse_reviews_html(html: str) -> tuple[list[dict[str, Any]], int]:
         if not title:
             continue
 
-        rating_node = node.select_one(".rating, .rating[class*='rated-'], input.rateit-field")
-        rating = _rating(rating_node)
+        rating = _review_rating(node)
         text = _review_text(node)
         if not text:
             continue
