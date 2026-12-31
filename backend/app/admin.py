@@ -18,13 +18,13 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, HTTPException, Request, Response
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 
 from app import supabase_ops
 from app.config import settings
-from app.services import dashboard_stats
+from app.services import admin_wraps, dashboard_stats
 from app.services.run_log import RUNS_DIR
 
 logger = logging.getLogger("letterboxd_wrapped.admin")
@@ -319,16 +319,19 @@ async def admin_analysis(request: Request, limit: int = ANALYSIS_RUNS_LIMIT):
     guard = await _admin_page_guard(request)
     if guard is not None:
         return guard
-    runs = await _load_analysis_runs(limit=limit)
+    data = await admin_wraps.load_admin_wraps()
     return templates.TemplateResponse(
         "admin_analysis.html",
         {
             "request": request,
-            "runs": runs,
-            "run_groups": _group_runs_by_username(runs),
+            "wraps": data["wraps"],
+            "wraps_summary": data["summary"],
+            "wraps_ok": data["ok"],
+            "wraps_updated": data["updated"],
             "active_page": "analysis",
             "key": "",
         },
+        headers={"Cache-Control": "no-store"},
     )
 
 
@@ -359,3 +362,8 @@ async def admin_api_runs(request: Request, limit: int = ANALYSIS_RUNS_LIMIT):
         "runs": runs,
         "run_groups": _group_runs_by_username(runs),
     }
+@router.get("/admin/api/wraps")
+async def admin_api_wraps(request: Request, response: Response):
+    _require_admin(request)
+    response.headers["Cache-Control"] = "no-store"
+    return await admin_wraps.load_admin_wraps()
