@@ -530,7 +530,7 @@ def test_confirmation_ticket_shows_the_number(locale, number):
 
 
 def test_confirmation_ticket_without_a_number_shows_the_date():
-    msg = mailer.build_confirmation("someone", "en", 3)
+    msg = mailer.build_confirmation("someone", "en", 3, now=mailer.DROP_AT - mailer.timedelta(minutes=1))
     assert "Jan 1, 2027" in msg["html"] and "01.01.2027" not in msg["html"] and "No. " not in msg["html"]
 
 
