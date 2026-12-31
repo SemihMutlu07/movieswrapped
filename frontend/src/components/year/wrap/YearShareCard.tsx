@@ -69,6 +69,55 @@ function CreditPerson({ person, role, mode }: { person: CreditRank; role: Person
   )
 }
 
+function PicksPerson({
+  heading,
+  person,
+  role,
+  mode,
+}: {
+  heading: string
+  person: CreditRank
+  role: PersonRole
+  mode: 'display' | 'export'
+}) {
+  const photo = usePersonPhoto(person.name, role)
+  const [failed, setFailed] = useState(false)
+  useEffect(() => setFailed(false), [person.name])
+  const src = photo && !failed ? photo : null
+  const best = person.best ?? person.films[0] ?? null
+  return (
+    <div className="picks-pick">
+      <div className="picks-pic">
+        {src ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={src}
+            alt={person.name}
+            loading="eager"
+            decoding="async"
+            draggable={false}
+            crossOrigin={mode === 'export' ? 'anonymous' : undefined}
+            onError={() => setFailed(true)}
+          />
+        ) : (
+          <span className="blank" aria-hidden="true">{initials(person.name)}</span>
+        )}
+      </div>
+      <div className="picks-body">
+        <p className="picks-pick-head">{heading}</p>
+        <p className="picks-pick-name" lang={nameLang(person.name)}>{person.name}</p>
+        <p className="picks-pick-count">{person.count} {person.count === 1 ? 'film' : 'films'}</p>
+        {best ? (
+          <p className="picks-pick-film">
+            <span lang={nameLang(best.displayTitle)}>{best.displayTitle}</span>
+            {best.rating ? <b>{best.rating}★</b> : null}
+          </p>
+        ) : null}
+      </div>
+    </div>
+  )
+}
+
 export function YearShareCard({
   story,
   mode = 'display',
@@ -162,21 +211,6 @@ export function YearShareCard({
       const average = averageRating(story)
       const director = topDirectors(story, 1)[0] ?? null
       const crush = topActors(story, 1)[0] ?? null
-      const pick = (heading: string, person: CreditRank) => {
-        const best = person.best ?? person.films[0] ?? null
-        return (
-          <div className="picks-pick" key={heading}>
-            <p className="picks-pick-head">{heading}</p>
-            <p className="picks-pick-name" lang={nameLang(person.name)}>{person.name}</p>
-            {best ? (
-              <p className="picks-pick-film">
-                <span lang={nameLang(best.displayTitle)}>{best.displayTitle}</span>
-                {best.rating ? <b>{best.rating}★</b> : null}
-              </p>
-            ) : null}
-          </div>
-        )
-      }
       return (
         <div className="in picks">
           <div className="picks-head">
@@ -190,8 +224,8 @@ export function YearShareCard({
           ) : null}
           {director || crush ? (
             <div className="picks-creds">
-              {director ? pick('Top director', director) : null}
-              {crush ? pick('Your on-screen crush', crush) : null}
+              {director ? <PicksPerson heading="Top director" person={director} role="director" mode={mode} /> : null}
+              {crush ? <PicksPerson heading="Your on-screen crush" person={crush} role="actor" mode={mode} /> : null}
             </div>
           ) : null}
         </div>

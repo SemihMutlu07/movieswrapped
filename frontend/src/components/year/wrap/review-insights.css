@@ -1,24 +1,30 @@
-/* Review insights: dark letterboxd-style surface, orange accent, no yellow. */
+/* Review insights: editorial dark glass card matching the orb wrap language. */
 .review-insights {
-  --ri-bg: #14181c;
-  --ri-surface: #1b2128;
-  --ri-border: rgba(255, 255, 255, 0.1);
-  --ri-text: #e3eaf0;
-  --ri-muted: #8fa0ae;
+  --ri-bg: rgba(16, 21, 27, 0.86);
+  --ri-surface: rgba(24, 31, 39, 0.9);
+  --ri-border: rgba(255, 255, 255, 0.12);
+  --ri-text: #eef3f7;
+  --ri-muted: #93a4b3;
   --ri-accent: #ff8000;
   --ri-green: #00e054;
   --ri-blue: #40bcf4;
   display: flex;
   flex-direction: column;
-  gap: 2.2cqw;
-  padding: 3.4cqw;
+  gap: 2.6cqw;
+  padding: 3.6cqw;
   border: 1px solid var(--ri-border);
-  border-radius: 2.4cqw;
+  border-radius: 3.2cqw;
   background:
-    radial-gradient(circle at 90% 0%, rgba(255, 128, 0, 0.16), transparent 46%),
+    radial-gradient(circle at 92% 4%, rgba(255, 128, 0, 0.18), transparent 44%),
     linear-gradient(180deg, var(--ri-surface), var(--ri-bg));
+  box-shadow: 0 2.4cqw 6cqw rgba(0, 0, 0, 0.36);
   color: var(--ri-text);
   font-family: var(--wrap-font, Figtree, system-ui, sans-serif);
+}
+
+.review-insights.ri-embedded {
+  gap: 2.8cqw;
+  padding: 3.4cqw;
 }
 
 .review-insights .ri-head {
@@ -33,14 +39,14 @@
   margin: 0;
   font-size: 2.5cqw;
   font-weight: 800;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
   color: var(--ri-muted);
 }
 
 .review-insights .ri-count {
   margin: 0;
-  font-size: 15cqw;
+  font-size: 14cqw;
   font-weight: 900;
   font-style: italic;
   line-height: 0.9;
@@ -52,24 +58,25 @@
 .review-insights .ri-metrics {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.6cqw;
-  margin-top: 1cqw;
+  gap: 1.8cqw;
 }
 
 .review-insights .ri-metric {
   display: flex;
   flex-direction: column;
-  gap: 0.3cqw;
-  padding: 1.6cqw 1.8cqw;
-  border-radius: 1.6cqw;
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid var(--ri-border);
+  gap: 0.5cqw;
+  padding: 2cqw 2.4cqw;
+  border-radius: 2cqw;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .review-insights .ri-metric-value {
-  font-size: 5.6cqw;
-  font-weight: 800;
+  font-size: 6.4cqw;
+  font-weight: 900;
+  font-style: italic;
   line-height: 1;
+  font-variant-numeric: tabular-nums;
   color: var(--ri-text);
 }
 
@@ -82,22 +89,64 @@
 }
 
 .review-insights .ri-metric-label {
-  font-size: 2.4cqw;
+  font-size: 2.5cqw;
+  font-weight: 600;
   color: var(--ri-muted);
+}
+
+/* Signature word hero */
+.review-insights .ri-words-block {
+  gap: 1.6cqw;
+  padding: 2.6cqw;
+  border-radius: 2.2cqw;
+  background: linear-gradient(150deg, rgba(255, 128, 0, 0.15), rgba(255, 128, 0, 0.03));
+  border: 1px solid rgba(255, 128, 0, 0.36);
+}
+
+.review-insights .ri-hero-word {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+}
+
+.review-insights .ri-signature {
+  margin: 0.7cqw 0 0;
+  font-size: 8.6cqw;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.review-insights .ri-signature-count {
+  flex: none;
+  padding: 1.1cqw 2.4cqw;
+  border-radius: 999px;
+  background: var(--ri-accent);
+  color: #140a00;
+  font-size: 4.4cqw;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1;
 }
 
 .review-insights .ri-longest {
   display: flex;
   flex-direction: column;
-  gap: 0.8cqw;
-  padding: 2.2cqw;
-  border-radius: 1.8cqw;
-  border: 1px solid rgba(255, 128, 0, 0.4);
-  background: rgba(255, 128, 0, 0.07);
+  gap: 1.1cqw;
+  padding: 2.4cqw 2.6cqw;
+  border-radius: 2.2cqw;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-left: 0.9cqw solid var(--ri-accent);
+  background: rgba(255, 255, 255, 0.04);
 }
 
 .review-insights .ri-longest-top,
-.review-insights .ri-liked-head {
+.review-insights .ri-liked-head,
+.review-insights .ri-film-row {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -111,7 +160,7 @@
 .review-insights .ri-longest-words,
 .review-insights .ri-rating,
 .review-insights .ri-liked-count {
-  font-size: 2.5cqw;
+  font-size: 2.6cqw;
   font-weight: 700;
   color: var(--ri-muted);
   white-space: nowrap;
@@ -119,6 +168,7 @@
 
 .review-insights .ri-rating {
   color: var(--ri-accent);
+  font-weight: 900;
 }
 
 .review-insights .ri-film,
@@ -126,7 +176,7 @@
   margin: 0;
   font-size: 4.4cqw;
   font-weight: 800;
-  line-height: 1.12;
+  line-height: 1.14;
   color: #fff;
 }
 
@@ -136,17 +186,19 @@
 
 .review-insights .ri-excerpt {
   margin: 0;
-  font-size: 3cqw;
-  line-height: 1.45;
-  color: #d5dee6;
+  font-size: 3.2cqw;
+  font-style: italic;
+  line-height: 1.44;
+  color: #dce5ed;
   display: -webkit-box;
-  -webkit-line-clamp: 4;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
 .review-insights .ri-excerpt-small {
-  font-size: 2.5cqw;
+  font-size: 2.6cqw;
+  font-style: normal;
   -webkit-line-clamp: 2;
   color: var(--ri-muted);
 }
@@ -160,24 +212,37 @@
 .review-insights .ri-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.9cqw;
+  gap: 1cqw;
 }
 
 .review-insights .ri-chip {
   display: inline-flex;
   align-items: baseline;
-  gap: 0.5cqw;
-  padding: 0.7cqw 1.4cqw;
+  gap: 0.6cqw;
+  padding: 0.8cqw 1.6cqw;
   border-radius: 999px;
-  background: rgba(255, 128, 0, 0.12);
-  border: 1px solid rgba(255, 128, 0, 0.34);
-  font-size: 2.7cqw;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 2.8cqw;
   font-weight: 600;
-  color: #ffd2a8;
+  color: #d5dee6;
+}
+
+.review-insights .ri-chip.ri-chip-hot {
+  background: rgba(255, 128, 0, 0.14);
+  border-color: rgba(255, 128, 0, 0.42);
+  color: #ffe0c2;
+}
+
+.review-insights .ri-chip.ri-chip-top {
+  background: rgba(255, 128, 0, 0.24);
+  border-color: var(--ri-accent);
+  color: #fff;
+  font-weight: 800;
 }
 
 .review-insights .ri-chip b {
-  font-size: 2.2cqw;
+  font-size: 2.3cqw;
   font-weight: 800;
   color: var(--ri-accent);
 }
@@ -195,7 +260,7 @@
   display: flex;
   gap: 1.4cqw;
   padding: 1.6cqw;
-  border-radius: 1.4cqw;
+  border-radius: 1.6cqw;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--ri-border);
 }

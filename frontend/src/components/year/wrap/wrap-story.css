@@ -1505,15 +1505,20 @@
 .wr-share .picks { padding: calc(20 * var(--s)) calc(20 * var(--s)) calc(48 * var(--s)); }
 .wr-share .picks-head { display: flex; align-items: center; justify-content: space-between; gap: calc(10 * var(--s)); align-self: stretch; }
 .wr-share .picks-kicker { white-space: nowrap; }
-.wr-share .picks-stats { display: flex; align-items: flex-end; gap: calc(24 * var(--s)); margin-top: calc(12 * var(--s)); }
+.wr-share .picks-stats { display: flex; align-items: flex-end; gap: calc(24 * var(--s)); margin-top: calc(10 * var(--s)); padding-bottom: calc(14 * var(--s)); border-bottom: calc(1.5 * var(--s)) solid color-mix(in srgb, var(--ci) 20%, transparent); align-self: stretch; }
 .wr-share .picks-stat { display: flex; flex-direction: column; line-height: 1; }
-.wr-share .picks-stat b { font-size: calc(48 * var(--s)); font-weight: 900; font-style: italic; letter-spacing: -0.04em; color: var(--ca); }
-.wr-share .picks-stat span { margin-top: calc(4 * var(--s)); font-size: calc(12 * var(--s)); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ci); }
-.wr-share .picks-creds { display: flex; flex-direction: column; gap: calc(24 * var(--s)); align-self: stretch; flex: 1; min-height: 0; margin-top: calc(20 * var(--s)); }
-.wr-share .picks-pick { min-width: 0; display: flex; flex-direction: column; gap: calc(6 * var(--s)); padding-top: calc(12 * var(--s)); border-top: calc(1.5 * var(--s)) solid color-mix(in srgb, var(--ci) 24%, transparent); }
-.wr-share .picks-pick-head { font-size: calc(13 * var(--s)); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ca); }
-.wr-share .picks-pick-name { font-size: calc(28 * var(--s)); font-weight: 900; font-style: italic; line-height: 1.05; letter-spacing: -0.02em; color: var(--ci); overflow-wrap: anywhere; }
-.wr-share .picks-pick-film { display: flex; align-items: baseline; gap: calc(8 * var(--s)); font-size: calc(17 * var(--s)); font-weight: 700; line-height: 1.2; color: var(--ci); overflow-wrap: anywhere; }
+.wr-share .picks-stat b { font-size: calc(46 * var(--s)); font-weight: 900; font-style: italic; letter-spacing: -0.04em; color: var(--ca); }
+.wr-share .picks-stat span { margin-top: calc(4 * var(--s)); font-size: calc(11.5 * var(--s)); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ci); }
+.wr-share .picks-creds { display: flex; flex-direction: column; justify-content: center; gap: calc(16 * var(--s)); align-self: stretch; flex: 1; min-height: 0; margin-top: calc(16 * var(--s)); }
+.wr-share .picks-pick { min-width: 0; display: grid; grid-template-columns: calc(96 * var(--s)) minmax(0, 1fr); gap: calc(14 * var(--s)); align-items: center; padding: calc(12 * var(--s)); border-radius: calc(14 * var(--s)); background: color-mix(in srgb, var(--ci) 7%, transparent); border: calc(1.5 * var(--s)) solid color-mix(in srgb, var(--ci) 18%, transparent); }
+.wr-share .picks-pic { width: calc(96 * var(--s)); aspect-ratio: 2 / 3; overflow: hidden; border-radius: calc(9 * var(--s)); border: calc(2 * var(--s)) solid color-mix(in srgb, var(--ca) 60%, transparent); background: color-mix(in srgb, var(--ci) 14%, transparent); box-shadow: 0 calc(8 * var(--s)) calc(20 * var(--s)) rgba(0, 0, 0, 0.34); }
+.wr-share .picks-pic img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+.wr-share .picks-pic .blank { font-size: calc(24 * var(--s)); font-weight: 900; }
+.wr-share .picks-body { min-width: 0; display: flex; flex-direction: column; gap: calc(5 * var(--s)); }
+.wr-share .picks-pick-head { font-size: calc(11 * var(--s)); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ca); }
+.wr-share .picks-pick-name { font-size: calc(24 * var(--s)); font-weight: 900; font-style: italic; line-height: 1.02; letter-spacing: -0.025em; color: var(--ci); overflow-wrap: anywhere; }
+.wr-share .picks-pick-count { font-size: calc(11.5 * var(--s)); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: color-mix(in srgb, var(--ci) 72%, transparent); }
+.wr-share .picks-pick-film { display: flex; align-items: baseline; gap: calc(6 * var(--s)); margin-top: calc(4 * var(--s)); padding-top: calc(6 * var(--s)); border-top: calc(1 * var(--s)) solid color-mix(in srgb, var(--ci) 16%, transparent); font-size: calc(14 * var(--s)); font-weight: 700; line-height: 1.2; color: var(--ci); overflow-wrap: anywhere; }
 .wr-share .picks-pick-film b { flex: none; font-weight: 900; color: var(--ca); }
 
 /* ---------- filmstrip: dated diary milestones, no tier badge ---------- */

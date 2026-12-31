@@ -739,7 +739,7 @@ function ReviewsCard({ story, copy, locale, elapsed, motion }: CardProps) {
         <div className="wr-p">
           <Title text={wrapTitles(locale).reviews(wrapInt(locale, shown), reviews.count)} />
           <div className="wr-up" style={{ ...delay(0.4), marginTop: '3cqw' }}>
-            <ReviewInsights reviews={story.reviewList} locale={locale} />
+            <ReviewInsights reviews={story.reviewList} locale={locale} hideCount />
           </div>
         </div>
       </Shell>

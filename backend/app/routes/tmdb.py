@@ -1,45 +1,89 @@
 from __future__ import annotations
 
 import re
+import time
+from collections import OrderedDict
 
 from fastapi import APIRouter, HTTPException, Request
-from fastapi.responses import Response
+from fastapi.responses import JSONResponse, Response
 
 from app.services.poster_proxy import allowed_poster_src
-from app.services.tmdb_client import pick_movie_result_id, tmdb_get
+from app.services.tmdb_client import pick_movie_result_id, search_person_with_fallback, tmdb_get
 from app.security import enforce_rate_limit
 
 router = APIRouter()
 
+_PERSON_CACHE: OrderedDict[tuple[str, str], tuple[float, dict]] = OrderedDict()
+_PERSON_CACHE_MAX = 4000
+_PERSON_HIT_TTL_S = 86_400.0
+_PERSON_MISS_TTL_S = 180.0
+
+
+def _cache_get(key: tuple[str, str]) -> dict | None:
+    entry = _PERSON_CACHE.get(key)
+    if not entry:
+        return None
+    expires_at, payload = entry
+    if time.monotonic() >= expires_at:
+        _PERSON_CACHE.pop(key, None)
+        return None
+    _PERSON_CACHE.move_to_end(key)
+    return payload
+
+
+def _cache_set(key: tuple[str, str], payload: dict, ttl_s: float) -> None:
+    _PERSON_CACHE[key] = (time.monotonic() + ttl_s, payload)
+    _PERSON_CACHE.move_to_end(key)
+    while len(_PERSON_CACHE) > _PERSON_CACHE_MAX:
+        _PERSON_CACHE.popitem(last=False)
+
+
+def _pick_person_with_photo(results: list[dict], role: str | None) -> dict:
+    dept_map = {"director": "Directing", "actor": "Acting"}
+    target_dept = dept_map.get((role or "").lower())
+    if target_dept:
+        for item in results:
+            if item.get("known_for_department") == target_dept and item.get("profile_path"):
+                return item
+    for item in results:
+        if item.get("profile_path"):
+            return item
+    if target_dept:
+        for item in results:
+            if item.get("known_for_department") == target_dept:
+                return item
+    return results[0]
+
 
 @router.get("/api/tmdb/person/search")
 async def search_tmdb_person(request: Request, name: str, role: str | None = None):
-    """Search TMDB for a person and return their profile image URL."""
-    enforce_rate_limit(request, "tmdb_search", limit=60, window=60)
-    if not name:
+    """Search TMDB for a person and return their profile image URL (cached + fallback)."""
+    enforce_rate_limit(request, "tmdb_search", limit=120, window=60)
+    cleaned = (name or "").strip()
+    if not cleaned:
         raise HTTPException(status_code=400, detail="Name parameter is required")
 
+    role_key = (role or "").strip().lower()
+    cache_key = (cleaned.casefold(), role_key)
+    cached = _cache_get(cache_key)
+    if cached is not None:
+        headers = {"Cache-Control": "public, max-age=86400, stale-while-revalidate=604800"} if cached.get("found") else {"Cache-Control": "public, max-age=180"}
+        return JSONResponse(content=cached, headers=headers)
+
     session = request.app.state.aiohttp_session
+    role_literal = role_key if role_key in ("director", "actor") else None
     try:
-        person_data = await tmdb_get(session, "search/person", {"query": name, "include_adult": "false"})
+        person_data = await search_person_with_fallback(session, cleaned, role=role_literal)  # type: ignore[arg-type]
+        results = (person_data or {}).get("results") or []
+        if not results:
+            miss = {"found": False, "message": "No person found"}
+            _cache_set(cache_key, miss, _PERSON_MISS_TTL_S)
+            return JSONResponse(content=miss, headers={"Cache-Control": "public, max-age=180"})
 
-        if not person_data or not person_data.get("results"):
-            return {"found": False, "message": "No person found"}
-
-        person = person_data["results"][0]
-
-        if role and len(person_data["results"]) > 1:
-            dept_map = {"director": "Directing", "actor": "Acting"}
-            target_dept = dept_map.get(role.lower())
-            if target_dept:
-                for result in person_data["results"]:
-                    if result.get("known_for_department") == target_dept:
-                        person = result
-                        break
-
+        person = _pick_person_with_photo(results, role_literal)
         profile_path = person.get("profile_path")
         if profile_path:
-            return {
+            hit = {
                 "found": True,
                 "person_id": person.get("id"),
                 "profile_path": profile_path,
@@ -47,12 +91,19 @@ async def search_tmdb_person(request: Request, name: str, role: str | None = Non
                 "known_for_department": person.get("known_for_department"),
                 "url": f"https://image.tmdb.org/t/p/w300{profile_path}",
             }
-        return {
+            _cache_set(cache_key, hit, _PERSON_HIT_TTL_S)
+            return JSONResponse(
+                content=hit,
+                headers={"Cache-Control": "public, max-age=86400, stale-while-revalidate=604800"},
+            )
+        no_img = {
             "found": False,
             "person_id": person.get("id"),
             "name": person.get("name"),
             "message": "No profile image available",
         }
+        _cache_set(cache_key, no_img, _PERSON_MISS_TTL_S)
+        return JSONResponse(content=no_img, headers={"Cache-Control": "public, max-age=180"})
 
     except Exception as exc:
         raise HTTPException(status_code=502, detail="TMDB lookup failed") from exc

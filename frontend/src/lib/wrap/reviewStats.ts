@@ -78,7 +78,7 @@ const ENGLISH_STOPWORDS = new Set([
   'been', 'before', 'being', 'below', 'between', 'both', 'but',
   'by', 'cant', 'cannot', 'could', 'couldnt', 'did', 'didnt', 'do',
   'does', 'doesnt', 'doing', 'dont', 'down', 'during', 'each',
-  'few', 'for', 'from', 'further', 'had', 'hadnt', 'has', 'hasnt',
+  'few', 'for', 'from', 'further', 'every', 'had', 'hadnt', 'has', 'hasnt',
   'have', 'havent', 'having', 'he', 'hed', 'hell', 'hes', 'her',
   'here', 'heres', 'hers', 'herself', 'him', 'himself', 'his',
   'how', 'hows', 'i', 'id', 'ill', 'im', 'ive', 'if', 'in',
@@ -164,6 +164,10 @@ export function averageWordsPerReview(reviews: ReviewRecord[]): number {
   if (written.length === 0) return 0
   const total = written.reduce((sum, review) => sum + wordCount(review), 0)
   return Math.round((total / written.length) * 10) / 10
+}
+
+export function totalWords(reviews: ReviewRecord[]): number {
+  return writtenReviews(reviews).reduce((sum, review) => sum + wordCount(review), 0)
 }
 
 export function totalLikes(reviews: ReviewRecord[]): number {
