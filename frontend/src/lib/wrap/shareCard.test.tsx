@@ -32,17 +32,27 @@ describe('share card designs', () => {
     expect(text).not.toContain('@')
   })
 
-  it('picks renders hours, average and top credits with best films, and no image', () => {
+  it('picks renders hours, average, one director and one crush with best films, and no image', () => {
     const { container } = render(<YearShareCard story={story} design="picks" />)
     const text = container.textContent ?? ''
     const hours = Math.round(hoursWatched(story))
     const average = averageRating(story)!
+    const [director] = topDirectors(story, 1)
+    const [crush] = topActors(story, 1)
     expect(text).toContain(`${hours}h`)
     expect(text).toContain(`${average.toFixed(1)}★`)
-    for (const person of [...topDirectors(story, 5), ...topActors(story, 5)]) {
-      expect(text).toContain(person.name)
-      expect(text).toContain(person.best!.displayTitle)
-    }
+    expect(text).toContain('Top director')
+    expect(text).toContain('Your on-screen crush')
+    expect(text).toContain(director.name)
+    expect(text).toContain(director.best!.displayTitle)
+    expect(text).toContain(`${director.best!.rating}★`)
+    expect(text).toContain(crush.name)
+    expect(text).toContain(crush.best!.displayTitle)
+    expect(text).toContain(`${crush.best!.rating}★`)
+    expect(container.querySelectorAll('.picks-pick')).toHaveLength(2)
+    expect(text).not.toContain('Top 5')
+    expect(text).not.toContain(topDirectors(story, 2)[1].name)
+    expect(text).not.toContain(topActors(story, 2)[1].name)
     expect(text).not.toContain('Film of the year')
     expect(text).not.toContain('Best rated film')
     expect(text).not.toContain('@')

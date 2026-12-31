@@ -180,7 +180,7 @@ function statRow(d: DrawContext, items: { value: string, label: string, hi?: boo
     ctx.fillStyle = item.hi ? theme.hi : theme.fg
     fit(ctx, item.value, (s) => fonts.display(s, family), size, room)
     ctx.fillText(item.value, x, y)
-    ctx.fillStyle = tint(theme.fg, 0.72)
+    ctx.fillStyle = tint(theme.fg, 0.86)
     fit(ctx, item.label, (s) => fonts.label(s, family), 25, room)
     ctx.fillText(item.label, x, y + 38)
   })
@@ -194,7 +194,7 @@ function rule({ ctx, theme }: DrawContext, y: number, from = PAD, to = W - PAD) 
 function foot(d: DrawContext, y: number, left: string) {
   const { ctx, theme, family } = d
   ctx.font = fonts.label(25, family)
-  ctx.fillStyle = tint(theme.fg, 0.72)
+  ctx.fillStyle = tint(theme.fg, 0.86)
   ctx.textAlign = 'left'
   ctx.fillText(left, PAD, y)
   ctx.textAlign = 'right'
@@ -210,7 +210,7 @@ export function drawMosaic(d: DrawContext, ready: boolean) {
   ctx.font = fonts.label(30, family)
   ctx.fillText(data.period ? L.wrapped : `${data.year} ${L.wrapped}`, W - PAD, 88)
   ctx.font = fonts.label(25, family)
-  ctx.fillStyle = tint(theme.fg, 0.72)
+  ctx.fillStyle = tint(theme.fg, 0.86)
   ctx.fillText(L.sorted, W - PAD, 122)
 
   const picked = mosaicFilms(data)
@@ -617,7 +617,7 @@ export function drawCalendar(d: DrawContext) {
   begin(d)
   ctx.textAlign = 'left'
   ctx.font = fonts.label(27, family)
-  ctx.fillStyle = tint(theme.fg, 0.72)
+  ctx.fillStyle = tint(theme.fg, 0.86)
   ctx.fillText(L.pulse(cells.length), PAD, 92)
   ctx.font = fonts.display(124, family)
   ctx.fillStyle = theme.fg
@@ -636,7 +636,7 @@ export function drawCalendar(d: DrawContext) {
   for (let month = 1; month <= 12; month += 1) {
     const first = cells.find((cell) => cell.date === `${data.year}-${String(month).padStart(2, '0')}-01`)
     if (!first) continue
-    ctx.fillStyle = tint(theme.fg, 0.72)
+    ctx.fillStyle = tint(theme.fg, 0.86)
     ctx.fillText(story.shortMonth(month), PAD + (first.week + (first.day > 0 ? 1 : 0)) * step, heatTop - 16)
   }
   for (const cell of cells) {
@@ -645,14 +645,14 @@ export function drawCalendar(d: DrawContext) {
   }
   const legendY = heatTop + 7 * step + 26
   ctx.textAlign = 'right'
-  ctx.fillStyle = tint(theme.fg, 0.72)
+  ctx.fillStyle = tint(theme.fg, 0.86)
   ctx.fillText(L.moreFilms, W - PAD, legendY)
   const legendRight = W - PAD - ctx.measureText(L.moreFilms).width - 12
   ;[4, 3, 2, 1, 0].forEach((count, index) => {
     ctx.fillStyle = level(count)
     ctx.fillRect(legendRight - (index + 1) * 21, legendY - 16, 17, 17)
   })
-  ctx.fillStyle = tint(theme.fg, 0.72)
+  ctx.fillStyle = tint(theme.fg, 0.86)
   ctx.fillText(L.less, legendRight - 5 * 21 - 10, legendY)
 
   const months = Array.from({ length: 12 }, (_, index) => data.logs.filter((film) => Number(film.date.slice(5, 7)) === index + 1))
@@ -691,7 +691,7 @@ export function drawCalendar(d: DrawContext) {
     ctx.fillText(String(films.length), PAD + 138, middle + 10)
     ctx.fillStyle = tint(theme.fg, 0.16)
     ctx.fillRect(PAD + 152, middle - 3, 54, 6)
-    ctx.fillStyle = peak ? theme.hi : tint(theme.fg, 0.7)
+    ctx.fillStyle = peak ? theme.hi : tint(theme.fg, 0.86)
     ctx.fillRect(PAD + 152, middle - 3, 54 * films.length / max, 6)
     const shown = films.length > layout.fits ? layout.fits - 1 : films.length
     films.slice(0, shown).forEach((film, k) => poster(d, film, layout.postersAt + k * (layout.w + 6), y, layout.w, layout.h))

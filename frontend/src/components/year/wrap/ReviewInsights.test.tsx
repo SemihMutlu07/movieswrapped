@@ -30,8 +30,8 @@ const reviews: InsightReview[] = [
 
 describe('ReviewInsights', () => {
   it('renders the written review count and stats', () => {
-    const { container } = render(<ReviewInsights reviews={reviews} />)
-    expect(screen.getByLabelText('Review insights')).toBeInTheDocument()
+    const { container } = render(<ReviewInsights reviews={reviews} locale="tr" />)
+    expect(screen.getByLabelText('İnceleme özeti')).toBeInTheDocument()
     expect(container.querySelector('.ri-count')?.textContent).toBe('2')
     expect(container.querySelectorAll('.ri-metric-value')[0]?.textContent).toBe('7.0')
     expect(container.querySelectorAll('.ri-metric-value')[1]?.textContent).toBe('119')
@@ -41,8 +41,8 @@ describe('ReviewInsights', () => {
   })
 
   it('renders most-used-word chips', () => {
-    const { container } = render(<ReviewInsights reviews={reviews} />)
-    expect(screen.getByText(/EN ÇOK KULLANILAN KELİMELER/)).toBeInTheDocument()
+    const { container } = render(<ReviewInsights reviews={reviews} locale="tr" />)
+    expect(screen.getByText(/en çok kullanılan kelimeler/i)).toBeInTheDocument()
     const chips = [...container.querySelectorAll('.ri-chip')].map((chip) => chip.textContent)
     expect(chips).toContain('midnight 2')
     expect(chips).toContain('corridor 2')

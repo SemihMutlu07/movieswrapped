@@ -107,8 +107,9 @@ async def test_normalizes_labels_rating_and_error(monkeypatch, supabase_on):
     assert wraps["amy"]["rating"] == 3.75 and wraps["amy"]["error"] == "scrape failed"
     assert wraps["amy2"]["status_key"] == "muted" and wraps["amy2"]["status_label"] == "Private"
     assert wraps["amy3"]["status_key"] == "muted" and wraps["amy3"]["status_label"] == "Empty year"
+    assert wraps["amy2"]["filter_status"] == "private" and wraps["amy3"]["filter_status"] == "empty"
     assert set(wraps["zed"]) == {
-        "username", "status", "status_key", "status_label", "source",
+        "username", "status", "filter_status", "status_key", "status_label", "source",
         "films", "rating", "generated_at", "error",
     }
     assert all("email" not in str(k).lower() and "secret" not in str(k).lower() for w in result["wraps"] for k in w)

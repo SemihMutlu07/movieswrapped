@@ -42,7 +42,7 @@ function Frame({ film, className, eager = false }: { film: StoryFilm, className?
   const src = filmImageSrc(film)
   return src ? (
     // eslint-disable-next-line @next/next/no-img-element
-    <img className={className} src={src} alt="" draggable={false} loading={eager ? 'eager' : 'lazy'} />
+    <img className={className} src={src} alt="" draggable={false} loading={eager ? 'eager' : 'lazy'} decoding="async" />
   ) : <i className={`blank${className ? ` ${className}` : ''}`}>{film.displayTitle}</i>
 }
 
@@ -187,15 +187,6 @@ export function EndsCard({ story, locale, elapsed, motion, onHold }: CardProps &
     // Runs once, when the strip arrives.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [free])
-  useEffect(() => {
-    for (const item of [first, last]) {
-      const src = item ? posterOf(item) : null
-      if (!src) continue
-      const image = new Image()
-      image.src = src
-    }
-  }, [first, last])
-
   if (!first || !last || total === 0) return null
   const film = films[Math.max(0, Math.min(total - 1, at))]
   const arrived = elapsed >= 5200
@@ -240,7 +231,6 @@ export function EndsCard({ story, locale, elapsed, motion, onHold }: CardProps &
         <div className="wr-now">
           <p className="wr-line">{film.displayTitle}</p>
           <p>{t.endsAt(wrapDate(locale, film.date), wrapInt(locale, at + 1), wrapInt(locale, total))}</p>
-          <p className="hint" style={{ opacity: free ? 1 : 0 }}>← {t.endsHint}</p>
         </div>
       </div>
     </Shell>
@@ -351,7 +341,7 @@ export function WeekCard({ story, locale, motion, onHold }: CardProps & Hold) {
               {films.map((film, index) => (
                 <figure key={`${day}-${film.slug}-${film.date}`} className="wr-in" style={delay(Math.min(index, 7) * 0.045)}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={filmImageSrc(film) ?? undefined} alt={film.displayTitle} draggable={false} />
+                  <img src={filmImageSrc(film) ?? undefined} alt={film.displayTitle} draggable={false} decoding="async" />
                   <figcaption>{film.rating ? `★ ${film.rating}` : '–'}</figcaption>
                 </figure>
               ))}
@@ -437,7 +427,7 @@ export function PersonaCard({ story, copy, locale, elapsed, motion }: CardProps)
             <div className="wr-grid wr-g4 t4">
               {posters.map((src) => (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img key={src} src={src} alt="" />
+                <img key={src} src={src} alt="" loading="lazy" decoding="async" />
               ))}
             </div>
           ) : null}

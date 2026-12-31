@@ -133,7 +133,7 @@
       </thead>
       <tbody id="wraps-body">
         {% for w in wraps %}
-        <tr data-row data-status="{{ w.status }}" data-search="{{ [w.username, w.source, w.status_label, w.error or ''] | join(' ') | lower }}">
+        <tr data-row data-status="{{ w.filter_status }}" data-search="{{ [w.username, w.source, w.status_label, w.error or ''] | join(' ') | lower }}">
           <td>
             <div class="user">
               <span class="name" dir="ltr">@{{ w.username }}</span>

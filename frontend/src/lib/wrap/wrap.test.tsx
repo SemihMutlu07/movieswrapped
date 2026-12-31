@@ -352,7 +352,7 @@ describe('share card', () => {
     expect(container.querySelectorAll('img')).toHaveLength(0)
     expect(container.textContent).not.toContain('Film of the year')
     expect(container.textContent).toContain('watched')
-    expect(container.textContent).toContain('Top 5 actors')
+    expect(container.textContent).toContain('Your on-screen crush')
   })
   it('picks first, middle and last real diary logs for the filmstrip', () => {
     for (const item of STORY_FIXTURES) {

@@ -27,6 +27,7 @@ export function isStatusOnly(status: WrapStatus): boolean {
 }
 
 export function deriveWrapStatus(payload: YearWrappedPayload): WrapStatus {
+  if (payload.fetch_status === 'private') return 'private_or_missing'
   if (yearWrapState(payload) === 'being_prepared') return 'preparing'
   if (payload.status && (WRAP_STATUSES as readonly string[]).includes(payload.status)) return payload.status
   const entries = payload.entries ?? []
@@ -56,12 +57,6 @@ export function noticeFor(status: WrapStatus, logs: number): StoryNotice | null 
         kicker: '2026',
         title: 'Bu yıl sessiz.',
         body: 'Günlükte 2026 filmi yok. Bir kayıt düştüğünde hikâye burada başlar.',
-      }
-    case 'preparing':
-      return {
-        kicker: '2026',
-        title: 'Wrapped hazırlanıyor.',
-        body: 'Bu yılın günlüğü henüz hazır değil. Hazır olunca hikâye burada açılır.',
       }
     case 'private_or_missing':
       return {

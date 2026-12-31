@@ -219,6 +219,7 @@ def fetch_reviews(
     reviews: list[dict[str, Any]] = []
     pages: list[dict[str, Any]] = []
     status = "empty"
+    failure: Optional[str] = None
     last_page = 1
     if not clean or max_pages < 1 or max_reviews < 1:
         return {"reviews": [], "status": "empty", "pages": [], "page_count": 0, "last_page": 1}
@@ -228,21 +229,25 @@ def fetch_reviews(
             if number > last_page:
                 break
             if time.perf_counter() > deadline:
-                status = "timeout"
+                failure = "timeout"
+                status = failure
                 break
             sleeper(page_delay)
         url = base if number == 1 else f"{base.rstrip('/')}/page/{number}/"
         try:
             page = fetch(url, PAGE_TIMEOUT_SECONDS)
         except DiaryYearError as exc:
-            status = "blocked" if exc.code in ("scrape_blocked", "rate_limited", "network_error") else "error"
+            failure = "blocked" if exc.code in ("scrape_blocked", "rate_limited", "network_error") else "error"
+            status = failure
             break
         except Exception:
-            status = "error"
+            failure = "error"
+            status = failure
             break
         kind = _classify(page)
         if kind != "ok":
-            status = kind
+            failure = kind
+            status = failure
             break
         page_rows, reported = parse_reviews_html(page.text)
         if number == 1:
@@ -256,7 +261,7 @@ def fetch_reviews(
         elif number == 1:
             status = "empty"
 
-    if reviews:
+    if failure is None and reviews:
         status = "ok"
     return {
         "reviews": reviews,
@@ -265,6 +270,26 @@ def fetch_reviews(
         "page_count": len(pages),
         "last_page": last_page,
     }
+
+
+def _reviews_for_payload(payload: dict[str, Any], reviews: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Keep reviews written in the wrapped year, or about a film in its diary."""
+    year = payload.get("year")
+    if not isinstance(year, int):
+        return reviews
+    entries = payload.get("entries") if isinstance(payload.get("entries"), list) else []
+    slugs = {str(row.get("slug") or "").strip().lower() for row in entries if isinstance(row, dict) and row.get("slug")}
+    titles = {str(row.get("title") or "").strip().lower() for row in entries if isinstance(row, dict) and row.get("title")}
+    kept: list[dict[str, Any]] = []
+    for review in reviews:
+        date = str(review.get("date") or "")
+        slug = str(review.get("slug") or "").strip().lower()
+        title = str(review.get("title") or "").strip().lower()
+        in_year = date[:4].isdigit() and int(date[:4]) == year
+        in_diary = bool((slug and slug in slugs) or (title and title in titles))
+        if in_year or in_diary:
+            kept.append(review)
+    return kept
 
 
 def _record_status(payload: dict[str, Any], status: str, count: int) -> None:
@@ -299,7 +324,10 @@ def attach_reviews(
         return payload
     result = fetch_reviews(username, fetch=fetch, sleeper=sleeper, **kwargs)
     status = str(result.get("status") or "error")
-    reviews = result.get("reviews") if isinstance(result.get("reviews"), list) else []
+    raw_reviews = result.get("reviews") if isinstance(result.get("reviews"), list) else []
+    reviews = _reviews_for_payload(payload, raw_reviews)
+    if status == "ok" and not reviews:
+        status = "empty"
     _record_status(payload, status, len(reviews))
     if reviews:
         payload["reviews"] = reviews

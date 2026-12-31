@@ -148,22 +148,23 @@ export function YearShareCard({
     picks: () => {
       const hours = hoursWatched(story)
       const average = averageRating(story)
-      const directors = topDirectors(story, 5)
-      const actors = topActors(story, 5)
-      const list = (title: string, ranks: CreditRank[]) => ranks.length === 0 ? null : (
-        <div className="picks-col">
-          <p className="picks-col-head">{title}</p>
-          {ranks.map((person) => {
-            const best = person.best ?? person.films[0] ?? null
-            return (
-              <p className="picks-item" key={person.name}>
-                <b lang={nameLang(person.name)}>{person.name}</b>
-                {best ? <> — <span lang={nameLang(best.displayTitle)}>{best.displayTitle}</span>{best.rating ? ` · ${best.rating}★` : ''}</> : null}
+      const director = topDirectors(story, 1)[0] ?? null
+      const crush = topActors(story, 1)[0] ?? null
+      const pick = (heading: string, person: CreditRank) => {
+        const best = person.best ?? person.films[0] ?? null
+        return (
+          <div className="picks-pick" key={heading}>
+            <p className="picks-pick-head">{heading}</p>
+            <p className="picks-pick-name" lang={nameLang(person.name)}>{person.name}</p>
+            {best ? (
+              <p className="picks-pick-film">
+                <span lang={nameLang(best.displayTitle)}>{best.displayTitle}</span>
+                {best.rating ? <b>{best.rating}★</b> : null}
               </p>
-            )
-          })}
-        </div>
-      )
+            ) : null}
+          </div>
+        )
+      }
       return (
         <div className="in picks">
           <div className="picks-head">
@@ -175,10 +176,10 @@ export function YearShareCard({
               {average != null ? <p className="picks-stat"><b>{average.toFixed(1)}★</b><span>average</span></p> : null}
             </div>
           ) : null}
-          {directors.length > 0 || actors.length > 0 ? (
+          {director || crush ? (
             <div className="picks-creds">
-              {list('Top 5 directors', directors)}
-              {list('Top 5 actors', actors)}
+              {director ? pick('Top director', director) : null}
+              {crush ? pick('Your on-screen crush', crush) : null}
             </div>
           ) : null}
         </div>

@@ -72,6 +72,7 @@ def _normalize(row: dict[str, Any]) -> dict[str, Any]:
     raw_status = row.get("status")
     status = raw_status if isinstance(raw_status, str) else ""
     key, label = STATUS_MAP.get(status, ("other", status or "Other"))
+    filter_status = "ok" if status == "ok" else "needs_rescrape" if status == "needs_rescrape" else "failed" if status == "failed" else "empty" if status in ("empty", "empty_year") else "private" if status in ("private", "private_or_missing") else "other"
     generated_at = row.get("generated_at")
     last_error = row.get("last_error")
     if isinstance(last_error, str) and len(last_error) > MAX_ERROR_CHARS:
@@ -81,6 +82,7 @@ def _normalize(row: dict[str, Any]) -> dict[str, Any]:
     return {
         "username": username if isinstance(username, str) else "",
         "status": status,
+        "filter_status": filter_status,
         "status_key": key,
         "status_label": label,
         "source": source if isinstance(source, str) else "",
