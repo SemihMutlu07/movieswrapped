@@ -1,41 +1,28 @@
 'use client'
 
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 
 import { nameWidthEm } from '@/components/year/FitUsername'
 import { filmImageSrc } from '@/lib/story-lab/buildYearStory'
 import type { StoryFilm } from '@/lib/story-lab/types'
 import type { WrappedStory } from '@/lib/story-year/fromYearPayload'
 import { posterExportSrc } from '@/lib/story-year/posterExport'
-import { uniqueFilms, yearMomentStats } from '@/lib/wrap/cards'
-import { wrapCopy, wrapInt } from '@/lib/wrap/copy'
+import { nameLang } from '@/lib/wrap-moments/moments'
+import { uniqueFilms } from '@/lib/wrap/cards'
+import { wrapInt } from '@/lib/wrap/copy'
 import { usePersonPhoto, type PersonRole } from '@/lib/wrap/people'
-import { fiveStarFilms, fiveStarUniqueCount, wrapPlan } from '@/lib/wrap/plan'
+import { fiveStarFilms } from '@/lib/wrap/plan'
+import { averageRating, hoursWatched, topActors, topDirectors, type CreditRank } from '@/lib/wrap/yearStats'
 import {
   SHARE_COLORS,
-  crownedFilm,
-  favoritePerson,
   filmstripFrames,
-  sharePeople,
   type CardShareDesign,
   type ShareColor,
-  type SharePerson,
 } from '@/lib/wrap/share'
-import { nameLang, personaFor } from '@/lib/wrap-moments/moments'
-
-import { MOVIE_TYPES, MovieTypeIcon } from './MovieTypes'
 import { useGrain } from './Orbs'
-import { Mark, UserTag } from './WrapShell'
-
-/** The share card is always English, whoever opens it. */
-const EN = wrapCopy('en')
+import { Mark } from './WrapShell'
 
 const px = (value: number) => `calc(${value} * var(--s))`
-
-/** Lengths are the 320 × 569 card the design was drawn on. */
-function box(size: number, left: number, top: number): CSSProperties {
-  return { width: px(size), height: px(size), left: px(left), top: px(top) }
-}
 
 function initials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean)
@@ -44,38 +31,37 @@ function initials(name: string): string {
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toLocaleUpperCase('en')
 }
 
-function fitName(name: string, max = 26) {
-  return { fontSize: px(Math.max(13, Math.min(max, 520 / Math.max(1, nameWidthEm(name))))) }
-}
-
-function PersonPick({ role, person }: { role: PersonRole; person: SharePerson | null }) {
-  const photo = usePersonPhoto(person?.name, role)
+function CreditPerson({ person, role, mode }: { person: CreditRank; role: PersonRole; mode: 'display' | 'export' }) {
+  const photo = usePersonPhoto(person.name, role)
   const [failed, setFailed] = useState(false)
-  useEffect(() => setFailed(false), [person?.name])
-  if (!person) {
-    return (
-      <div className="pick" data-empty="true">
-        <span className="mono" aria-hidden="true">?</span>
-        <div>
-          <p className="small">{role}</p>
-          <p className="pick-name none">No credits in this diary.</p>
-        </div>
-      </div>
-    )
-  }
+  useEffect(() => setFailed(false), [person.name])
   const src = photo && !failed ? photo : null
+  const best = person.best ?? person.films[0] ?? null
   return (
-    <div className="pick">
-      {src ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img className="pick-photo" src={src} alt={person.name} onError={() => setFailed(true)} />
-      ) : (
-        <span className="mono" aria-hidden="true">{initials(person.name)}</span>
-      )}
-      <div className="pick-copy">
-        <p className="small">{role === 'director' ? 'Director' : 'Actor / Actress'}</p>
-        <p className="pick-name" lang={nameLang(person.name)} style={fitName(person.name)}>{person.name}</p>
-        <p className="pick-count">{person.count} {person.count === 1 ? 'film' : 'films'}</p>
+    <div className="crd-row">
+      <div className="crd-pic">
+        {src ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={src}
+            alt={person.name}
+            crossOrigin={mode === 'export' ? 'anonymous' : undefined}
+            onError={() => setFailed(true)}
+          />
+        ) : (
+          <span className="blank" aria-hidden="true">{initials(person.name)}</span>
+        )}
+      </div>
+      <div className="crd-copy">
+        <p className="crd-name" lang={nameLang(person.name)}>{person.name}</p>
+        <p className="crd-best">
+          {best ? (
+            <>
+              <span lang={nameLang(best.displayTitle)}>{best.displayTitle}</span>
+              {best.rating ? ` · ${best.rating}★` : ''}
+            </>
+          ) : `${person.count} ${person.count === 1 ? 'film' : 'films'}`}
+        </p>
       </div>
     </div>
   )
@@ -84,36 +70,18 @@ function PersonPick({ role, person }: { role: PersonRole; person: SharePerson | 
 export function YearShareCard({
   story,
   mode = 'display',
-  design = 'crown',
+  design = 'badge',
   color = 'night',
-  crown = null,
-  actor = null,
-  director = null,
 }: {
   story: WrappedStory
   mode?: 'display' | 'export'
   design?: CardShareDesign
   color?: ShareColor
-  /** Slug of the film of the year. Without one, the best rated film stands in. */
-  crown?: string | null
-  /** Chosen actor/actress from sharePeople(story).actors; null falls back to the top one. */
-  actor?: string | null
-  /** Chosen director from sharePeople(story).directors; null falls back to the top one. */
-  director?: string | null
 }) {
   const grain = useGrain()
   const theme = SHARE_COLORS[color]
   const films = uniqueFilms(story)
   const count = story.stats.uniqueFilms || story.stats.logs
-  const five = fiveStarFilms(story, 5)
-  const film = crownedFilm(story, crown)
-  const picked = film?.slug === crown && crown != null
-  const hasType = wrapPlan(story).some((item) => item.id === '21-karakter')
-  const type = personaFor(yearMomentStats(story))
-  const persona = EN.personas[type]
-  const people = sharePeople(story)
-  const favoriteActor = favoritePerson(people.actors, actor)
-  const favoriteDirector = favoritePerson(people.directors, director)
   const strip = filmstripFrames(story, 3)
   const firstWatch = strip[0] ?? null
   const lastWatch = strip[strip.length - 1] ?? null
@@ -129,68 +97,94 @@ export function YearShareCard({
   const posterBox = (item: StoryFilm | null | undefined, key?: string) => poster(item, key) ?? (
     <span className="blank">{item?.displayTitle ?? ''}</span>
   )
-  const orb = (at: 0 | 1 | 2, size: number, left: number, top: number) => <i className="orb" data-tone={theme.orbs[at]} style={box(size, left, top)} />
-  const tag = (max: number, room = 262) => <UserTag username={story.username} max={max} room={room} unit="var(--s)" />
-  /** The movie type the wrap ended on, as a badge in its own colour. */
-  const badge = (fit: boolean) => hasType ? (
-    <div className="badge" data-color={MOVIE_TYPES[type].color}>
-      <MovieTypeIcon id={type} />
-      <p><span>Movie type</span><b style={{ fontSize: px(fit ? Math.min(23, 200 / (nameWidthEm(persona.name) * 1.2)) : Math.min(15, 92 / (Math.max(...persona.name.split(' ').map(nameWidthEm)) * 1.25))) }}>{persona.name}</b></p>
-    </div>
-  ) : null
-  const months = [...story.months].filter((month) => month.count > 0).sort((a, b) => b.count - a.count || a.month - b.month).slice(0, 5)
-
   const designs: Record<CardShareDesign, () => ReactNode> = {
-    crown: () => {
-      const num = (value: number) => ({ fontSize: px(Math.min(52, 96 / nameWidthEm(n(value)))) })
+    badge: () => {
+      const average = story.stats.ratedCount > 0 && Number.isFinite(story.stats.average) ? story.stats.average : null
+      const picks = fiveStarFilms(story, 4)
+      const wall = (picks.length > 0 ? picks : films.filter((item) => filmImageSrc(item))).slice(0, 4)
       return (
         <>
-          {orb(0, 150, 240, 40)}{orb(1, 230, -125, 160)}{orb(2, 64, 120, 140)}
-          <div className="in">
-            {tag(30)}
-            <p className="huge" style={{ fontSize: px(76), marginTop: px(12) }}>{story.year}</p>
-            <div className="pair" data-tall={hasType ? undefined : 'true'}>
-              <div className="pic">{poster(film)}</div>
-              <div className="nums">
-                <b className="huge" style={num(count)}>{n(count)}</b><span>{plural(count, 'film')}</span>
-                {fiveStarUniqueCount(story) > 0 ? <><b className="huge" style={num(fiveStarUniqueCount(story))}>{n(fiveStarUniqueCount(story))}</b><span>five stars</span></> : null}
+          <div className="in bdg">
+            <div>
+              <span className="bdg-pill">Badge · {story.year}</span>
+              <p className="bdg-title">Absolute<br /><span>Cinema</span></p>
+            </div>
+            <div className="bdg-photo">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/scorsese-absolute-cinema.jpg" alt="Martin Scorsese" />
+            </div>
+            <div className="bdg-foot">
+              <p className="bdg-line">
+                {story.stats.hours > 0 ? <><b>{n(story.stats.hours)}h</b> watched</> : null}
+                {story.stats.hours > 0 && average != null ? ' · ' : null}
+                {average != null ? <>average <b>{average.toFixed(1)} ★</b></> : null}
+              </p>
+              <div className="bdg-posters">
+                {wall.map((item) => <div className="bdg-poster" key={item.slug}>{posterBox(item)}</div>)}
               </div>
             </div>
-            {film ? (
-              <div className="cap">
-                <p className="small">{picked ? 'Film of the year' : film.rating ? 'Best rated film' : 'Watched this year'}</p>
-                <p className="film" lang={nameLang(film.displayTitle)}>{film.displayTitle}</p>
-              </div>
-            ) : null}
-            {badge(true)}
           </div>
         </>
       )
     },
-    picks: () => (
-      <>
+    credits: () => {
+      const actors = topActors(story, 5)
+      const directors = topDirectors(story, 5)
+      const column = (title: string, ranks: CreditRank[], role: PersonRole) => (
+        <div className="crd-col">
+          <p className="crd-head">{title} · {story.year}</p>
+          {ranks.map((person) => (
+            <CreditPerson key={`${role}-${person.name}`} person={person} role={role} mode={mode} />
+          ))}
+        </div>
+      )
+      return (
+        <div className="in crd">
+          {column('Top actors', actors, 'actor')}
+          {column('Top directors', directors, 'director')}
+        </div>
+      )
+    },
+    picks: () => {
+      const hours = hoursWatched(story)
+      const average = averageRating(story)
+      const director = topDirectors(story, 1)[0] ?? null
+      const crush = topActors(story, 1)[0] ?? null
+      const pick = (heading: string, person: CreditRank) => {
+        const best = person.best ?? person.films[0] ?? null
+        return (
+          <div className="picks-pick" key={heading}>
+            <p className="picks-pick-head">{heading}</p>
+            <p className="picks-pick-name" lang={nameLang(person.name)}>{person.name}</p>
+            {best ? (
+              <p className="picks-pick-film">
+                <span lang={nameLang(best.displayTitle)}>{best.displayTitle}</span>
+                {best.rating ? <b>{best.rating}★</b> : null}
+              </p>
+            ) : null}
+          </div>
+        )
+      }
+      return (
         <div className="in picks">
           <div className="picks-head">
-            {tag(25, 165)}
             <p className="small picks-kicker">Picks · {story.year}</p>
           </div>
-          <div className="picks-film">
-            <div className="picks-poster">
-              {posterBox(film)}
+          {hours > 0 || average != null ? (
+            <div className="picks-stats">
+              {hours > 0 ? <p className="picks-stat"><b>{n(hours)}h</b><span>watched</span></p> : null}
+              {average != null ? <p className="picks-stat"><b>{average.toFixed(1)}★</b><span>average</span></p> : null}
             </div>
-            <div className="picks-film-copy">
-              <p className="small">{picked ? 'Film of the year' : film?.rating ? 'Best rated film' : 'Watched this year'}</p>
-              <p className="picks-title" lang={film ? nameLang(film.displayTitle) : undefined} style={film ? fitName(film.displayTitle, 24) : undefined}>{film?.displayTitle ?? 'No film in this diary'}</p>
-              {film?.year ? <p className="picks-meta">{film.year}</p> : null}
+          ) : null}
+          {director || crush ? (
+            <div className="picks-creds">
+              {director ? pick('Top director', director) : null}
+              {crush ? pick('Your on-screen crush', crush) : null}
             </div>
-          </div>
-          <div className="picks-people">
-            <PersonPick role="director" person={favoriteDirector} />
-            <PersonPick role="actor" person={favoriteActor} />
-          </div>
+          ) : null}
         </div>
-      </>
-    ),
+      )
+    },
     mosaic: () => {
       const all = films.filter((item) => filmImageSrc(item)).slice(0, 266)
       // Whole rows only, in one fixed box: the grid that shows the most posters with the least crop.
@@ -210,8 +204,7 @@ export function YearShareCard({
         <>
           <div className="wall" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))` }}>{wall.map((item) => poster(item, item.slug))}</div>
           <div className="foot">
-            {tag(25, 170)}
-            <p><b className="huge">{n(count)}</b>{plural(count, 'film')} in {story.year}</p>
+            <p><b className="huge">{n(count)}</b>{plural(count, 'film')}{story.stats.hours > 0 ? ` · ${n(story.stats.hours)}h` : ''} in {story.year}</p>
           </div>
         </>
       )
@@ -219,7 +212,6 @@ export function YearShareCard({
     filmstrip: () => (
       <>
         <div className="in strip-head">
-          {tag(26, 190)}
           <p className="huge strip-year" style={{ fontSize: px(Math.min(64, 100 / nameWidthEm(n(story.year)))) }}>{story.year}</p>
           <p className="strip-total">
             <b className="huge" style={{ fontSize: px(Math.min(58, 112 / nameWidthEm(n(count)))) }}>{n(count)}</b>
@@ -266,6 +258,7 @@ export function YearShareCard({
         ['--ct' as string]: theme.tag,
         ['--cx' as string]: theme.tagInk,
         ['--ch' as string]: theme.hi,
+        ['--ca' as string]: theme.accent,
         ...grain,
       }}
     >

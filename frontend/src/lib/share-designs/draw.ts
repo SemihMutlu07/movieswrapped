@@ -180,7 +180,7 @@ function statRow(d: DrawContext, items: { value: string, label: string, hi?: boo
     ctx.fillStyle = item.hi ? theme.hi : theme.fg
     fit(ctx, item.value, (s) => fonts.display(s, family), size, room)
     ctx.fillText(item.value, x, y)
-    ctx.fillStyle = tint(theme.fg, 0.72)
+    ctx.fillStyle = tint(theme.fg, 0.86)
     fit(ctx, item.label, (s) => fonts.label(s, family), 25, room)
     ctx.fillText(item.label, x, y + 38)
   })
@@ -194,7 +194,7 @@ function rule({ ctx, theme }: DrawContext, y: number, from = PAD, to = W - PAD) 
 function foot(d: DrawContext, y: number, left: string) {
   const { ctx, theme, family } = d
   ctx.font = fonts.label(25, family)
-  ctx.fillStyle = tint(theme.fg, 0.72)
+  ctx.fillStyle = tint(theme.fg, 0.86)
   ctx.textAlign = 'left'
   ctx.fillText(left, PAD, y)
   ctx.textAlign = 'right'
@@ -206,19 +206,11 @@ export function drawMosaic(d: DrawContext, ready: boolean) {
   const L = designCopy(locale)
   const nf = (value: number) => value.toLocaleString(locale === 'tr' ? 'tr-TR' : 'en-US')
   begin(d)
-  const name = `@${data.username}`
-  fit(ctx, name, (s) => fonts.display(s, family), 84, 600)
-  ctx.textAlign = 'left'
-  ctx.fillStyle = theme.hi
-  ctx.fillText('@', PAD, 122)
-  const at = ctx.measureText('@').width
-  ctx.fillStyle = theme.fg
-  ctx.fillText(data.username, PAD + at, 122)
   ctx.textAlign = 'right'
   ctx.font = fonts.label(30, family)
   ctx.fillText(data.period ? L.wrapped : `${data.year} ${L.wrapped}`, W - PAD, 88)
   ctx.font = fonts.label(25, family)
-  ctx.fillStyle = tint(theme.fg, 0.72)
+  ctx.fillStyle = tint(theme.fg, 0.86)
   ctx.fillText(L.sorted, W - PAD, 122)
 
   const picked = mosaicFilms(data)
@@ -253,7 +245,7 @@ export function drawMosaic(d: DrawContext, ready: boolean) {
     ...(fives > 0 ? [{ value: nf(fives), label: L.fives, hi: true }] : []),
   ], 1700, 84)
   rule(d, 1780)
-  foot(d, 1840, fives > 0 ? L.gold : `@${data.username}`)
+  foot(d, 1840, fives > 0 ? L.gold : `${data.year} ${L.wrapped}`)
 }
 
 const WRAP_MOSAIC_MAX = 120
@@ -292,7 +284,7 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
   ctx.closePath()
 }
 
-/** Wrap Mosaic: poster wall, username pill, film count, site mark. */
+/** Wrap Mosaic: poster wall, film count, site mark. */
 export function drawWrapMosaic(d: DrawContext) {
   const { ctx, data, theme, family } = d
   begin(d)
@@ -308,28 +300,11 @@ export function drawWrapMosaic(d: DrawContext) {
     poster(d, film, col * (cellW + gap), row * (cellH + gap), cellW, cellH)
   })
 
-  const tag = `@${data.username}`
-  const tagSize = Math.min(25, 170 / nameWidthEm(tag))
-  ctx.font = `italic 900 ${Math.round(tagSize * WRAP_S)}px ${family}`
-  const tagW = ctx.measureText(tag).width
-  const padX = 0.31 * tagSize * WRAP_S
-  const padY = 0.22 * tagSize * WRAP_S
-  const pillW = tagW + padX * 2
-  const pillH = tagSize * WRAP_S + padY * 2
   const countSize = 38 * WRAP_S
   const filmSize = 15 * WRAP_S
   const footH = countSize + 3 * WRAP_S + filmSize * 1.1
   const footBottom = H - 50 * WRAP_S
   const footTop = footBottom - footH
-  const midY = (footTop + footBottom) / 2
-  const pillY = midY - pillH / 2
-  roundRect(ctx, 18 * WRAP_S, pillY, pillW, pillH, 0.32 * tagSize * WRAP_S)
-  ctx.fillStyle = theme.tag ?? theme.hi
-  ctx.fill()
-  ctx.fillStyle = theme.tagInk ?? theme.bg
-  ctx.textAlign = 'left'
-  ctx.textBaseline = 'middle'
-  ctx.fillText(tag, 18 * WRAP_S + padX, midY)
 
   const count = String(data.films.length)
   ctx.textAlign = 'right'
@@ -450,7 +425,7 @@ export function drawLineup(d: DrawContext) {
   const upper = locale === 'tr' ? 'tr-TR' : 'en-US'
   ctx.font = fonts.label(28, family)
   ctx.fillStyle = theme.fg
-  const title = `${data.username.toUpperCase()} ${L.festival.toLocaleUpperCase(upper)}`
+  const title = L.festival.toLocaleUpperCase(upper)
   const spacing = title.length > 34 ? 2 : 6
   const width = spaced(ctx, title, W / 2, 100, spacing, 'center')
   if (width < 800) {
@@ -545,8 +520,6 @@ export function drawLineup(d: DrawContext) {
   }
   ctx.font = fonts.label(25, family)
   ctx.fillStyle = tint(theme.fg, 0.8)
-  ctx.textAlign = 'left'
-  ctx.fillText(`@${data.username}`, 70, 1864)
   ctx.textAlign = 'right'
   ctx.fillText('movieswrapped.com', W - 70, 1864)
   dots(W / 2, 1856)
@@ -566,9 +539,6 @@ export function drawSummary(d: DrawContext) {
   ctx.font = fonts.label(28, family)
   ctx.fillStyle = tint(theme.fg, 0.8)
   ctx.fillText(`${L.wrapped} · ${data.period ?? data.year}`, PAD, 100)
-  ctx.fillStyle = theme.fg
-  fit(ctx, `@${data.username}`, (s) => fonts.display(s, family), 116, W - PAD * 2)
-  ctx.fillText(`@${data.username}`, PAD, 212)
   if (data.summary) {
     ctx.fillStyle = theme.hi
     fit(ctx, data.summary.persona, (s) => fonts.display(s, family), 116, W - PAD * 2)
@@ -596,7 +566,7 @@ export function drawSummary(d: DrawContext) {
     ctx.fillText(fact.value, W - PAD, y + 50)
     y += 162
   }
-  foot(d, 1850, `@${data.username}`)
+  foot(d, 1850, '')
 }
 
 const DAY = 86_400_000
@@ -647,8 +617,8 @@ export function drawCalendar(d: DrawContext) {
   begin(d)
   ctx.textAlign = 'left'
   ctx.font = fonts.label(27, family)
-  ctx.fillStyle = tint(theme.fg, 0.72)
-  ctx.fillText(`@${data.username} · ${L.pulse(cells.length)}`, PAD, 92)
+  ctx.fillStyle = tint(theme.fg, 0.86)
+  ctx.fillText(L.pulse(cells.length), PAD, 92)
   ctx.font = fonts.display(124, family)
   ctx.fillStyle = theme.fg
   ctx.fillText(`${data.year} `, PAD, 208)
@@ -666,7 +636,7 @@ export function drawCalendar(d: DrawContext) {
   for (let month = 1; month <= 12; month += 1) {
     const first = cells.find((cell) => cell.date === `${data.year}-${String(month).padStart(2, '0')}-01`)
     if (!first) continue
-    ctx.fillStyle = tint(theme.fg, 0.72)
+    ctx.fillStyle = tint(theme.fg, 0.86)
     ctx.fillText(story.shortMonth(month), PAD + (first.week + (first.day > 0 ? 1 : 0)) * step, heatTop - 16)
   }
   for (const cell of cells) {
@@ -675,14 +645,14 @@ export function drawCalendar(d: DrawContext) {
   }
   const legendY = heatTop + 7 * step + 26
   ctx.textAlign = 'right'
-  ctx.fillStyle = tint(theme.fg, 0.72)
+  ctx.fillStyle = tint(theme.fg, 0.86)
   ctx.fillText(L.moreFilms, W - PAD, legendY)
   const legendRight = W - PAD - ctx.measureText(L.moreFilms).width - 12
   ;[4, 3, 2, 1, 0].forEach((count, index) => {
     ctx.fillStyle = level(count)
     ctx.fillRect(legendRight - (index + 1) * 21, legendY - 16, 17, 17)
   })
-  ctx.fillStyle = tint(theme.fg, 0.72)
+  ctx.fillStyle = tint(theme.fg, 0.86)
   ctx.fillText(L.less, legendRight - 5 * 21 - 10, legendY)
 
   const months = Array.from({ length: 12 }, (_, index) => data.logs.filter((film) => Number(film.date.slice(5, 7)) === index + 1))
@@ -721,7 +691,7 @@ export function drawCalendar(d: DrawContext) {
     ctx.fillText(String(films.length), PAD + 138, middle + 10)
     ctx.fillStyle = tint(theme.fg, 0.16)
     ctx.fillRect(PAD + 152, middle - 3, 54, 6)
-    ctx.fillStyle = peak ? theme.hi : tint(theme.fg, 0.7)
+    ctx.fillStyle = peak ? theme.hi : tint(theme.fg, 0.86)
     ctx.fillRect(PAD + 152, middle - 3, 54 * films.length / max, 6)
     const shown = films.length > layout.fits ? layout.fits - 1 : films.length
     films.slice(0, shown).forEach((film, k) => poster(d, film, layout.postersAt + k * (layout.w + 6), y, layout.w, layout.h))
@@ -734,5 +704,5 @@ export function drawCalendar(d: DrawContext) {
       ctx.fillText(`+${films.length - shown}`, layout.postersAt + shown * (layout.w + 6) + layout.w / 2, middle + 8)
     }
   })
-  foot(d, 1870, `@${data.username}`)
+  foot(d, 1870, '')
 }

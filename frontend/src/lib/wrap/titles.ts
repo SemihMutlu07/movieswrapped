@@ -52,22 +52,14 @@ export type WrapTitles = {
   watches: (n: string, count: number) => string
   youAre: string
   movieType: (user: string) => string
-  crown: string
-  crownHint: string
-  crownPick: (film: string) => string
   /** The small word between two film titles; never inflects a title. */
   verdict: string
   share: {
     design: string
     color: string
-    designs: Record<'orbs' | 'crown' | 'picks' | 'mosaic' | 'lineup' | 'calendar' | 'filmstrip' | 'type', string>
+    designs: Record<'orbs' | 'badge' | 'picks' | 'mosaic' | 'lineup' | 'calendar' | 'filmstrip' | 'credits' | 'type', string>
     colors: Record<'night' | 'orange' | 'green' | 'blue' | 'paper', string>
-    swap: string
     again: string
-    people: string
-    actors: string
-    directors: string
-    noCredits: string
     /** Shown after an export. es, pt, id, fr and zh need a native reader. */
     posterMissing: string
   }
@@ -120,21 +112,13 @@ const EN: WrapTitles = {
   watches: (n, count) => `${n} ${count === 1 ? 'watch' : 'watches'}`,
   youAre: 'You are…',
   movieType: (user) => `@${user}’s movie type`,
-  crown: '*Crown* your film\nof the year',
-  crownHint: 'Tap one to crown it.',
-  crownPick: (film) => `Crown ${film}`,
   verdict: 'beats',
   share: {
     design: 'Design',
     color: 'Color',
-    designs: { orbs: 'Orbs', crown: 'Crown', picks: 'Picks', mosaic: 'Mosaic', lineup: 'Line-up', calendar: 'Calendar', filmstrip: 'Filmstrip', type: 'Type' },
+    designs: { orbs: 'Orbs', badge: 'Badge', picks: 'Picks', mosaic: 'Mosaic', lineup: 'Line-up', calendar: 'Calendar', filmstrip: 'Filmstrip', credits: 'Credits', type: 'Type' },
     colors: { night: 'Night', orange: 'Orange', green: 'Green', blue: 'Blue', paper: 'Paper' },
-    swap: 'Change film',
     again: 'Play again',
-    people: 'Favorites',
-    actors: 'Actor / Actress',
-    directors: 'Director',
-    noCredits: 'No credits in this diary.',
     posterMissing: 'A poster is missing from this image. Try again.',
   },
 }
@@ -186,21 +170,13 @@ const TR: WrapTitles = {
   watches: (n) => `${n} izleme`,
   youAre: 'Sen…',
   movieType: (user) => `@${user}, film tipin`,
-  crown: 'Yılın filmine\n*tacını* tak',
-  crownHint: 'Birine dokun, taç onun olsun.',
-  crownPick: (film) => `Tacı ver: ${film}`,
   verdict: 'kazandı',
   share: {
     design: 'Tasarım',
     color: 'Renk',
-    designs: { orbs: 'Küre', crown: 'Taç', picks: 'Seçimler', mosaic: 'Mozaik', lineup: 'Festival', calendar: 'Takvim', filmstrip: 'Film şeridi', type: 'Tip' },
+    designs: { orbs: 'Küre', badge: 'Rozet', picks: 'Seçimler', mosaic: 'Mozaik', lineup: 'Festival', calendar: 'Takvim', filmstrip: 'Film şeridi', credits: 'Kadro', type: 'Tip' },
     colors: { night: 'Gece', orange: 'Turuncu', green: 'Yeşil', blue: 'Mavi', paper: 'Kâğıt' },
-    swap: 'Filmi değiştir',
     again: 'Baştan izle',
-    people: 'Favoriler',
-    actors: 'Oyuncu',
-    directors: 'Yönetmen',
-    noCredits: 'Bu güncele göre kredi yok.',
     posterMissing: 'Bu görselde bir afiş eksik. Tekrar dene.',
   },
 }
@@ -252,21 +228,13 @@ const ES: WrapTitles = {
   watches: (n, count) => `${n} ${count === 1 ? 'visionado' : 'visionados'}`,
   youAre: 'Eres…',
   movieType: (user) => `El tipo de cine de @${user}`,
-  crown: '*Corona* tu película\ndel año',
-  crownHint: 'Toca una para coronarla.',
-  crownPick: (film) => `Coronar ${film}`,
   verdict: 'vence a',
   share: {
     design: 'Diseño',
     color: 'Color',
-    designs: { orbs: 'Orbes', crown: 'Corona', picks: 'Favoritas', mosaic: 'Mosaico', lineup: 'Cartel', calendar: 'Calendario', filmstrip: 'Tira de película', type: 'Tipo' },
+    designs: { orbs: 'Orbes', badge: 'Insignia', picks: 'Favoritas', mosaic: 'Mosaico', lineup: 'Cartel', calendar: 'Calendario', filmstrip: 'Tira de película', credits: 'Reparto', type: 'Tipo' },
     colors: { night: 'Noche', orange: 'Naranja', green: 'Verde', blue: 'Azul', paper: 'Papel' },
-    swap: 'Cambiar película',
     again: 'Ver otra vez',
-    people: 'Favoritos',
-    actors: 'Actor / Actriz',
-    directors: 'Dirección',
-    noCredits: 'No hay créditos en este diario.',
     posterMissing: 'Falta un póster en esta imagen. Inténtalo de nuevo.',
   },
 }
@@ -318,21 +286,13 @@ const PT: WrapTitles = {
   watches: (n, count) => `${n} ${count === 1 ? 'sessão' : 'sessões'}`,
   youAre: 'Você é…',
   movieType: (user) => `O tipo de filme de @${user}`,
-  crown: '*Coroe* o seu filme\ndo ano',
-  crownHint: 'Toque em um para coroar.',
-  crownPick: (film) => `Coroar ${film}`,
   verdict: 'vence',
   share: {
     design: 'Design',
     color: 'Cor',
-    designs: { orbs: 'Orbes', crown: 'Coroa', picks: 'Favoritas', mosaic: 'Mosaico', lineup: 'Festival', calendar: 'Calendário', filmstrip: 'Tira de filme', type: 'Tipo' },
+    designs: { orbs: 'Orbes', badge: 'Selo', picks: 'Favoritas', mosaic: 'Mosaico', lineup: 'Festival', calendar: 'Calendário', filmstrip: 'Tira de filme', credits: 'Elenco', type: 'Tipo' },
     colors: { night: 'Noite', orange: 'Laranja', green: 'Verde', blue: 'Azul', paper: 'Papel' },
-    swap: 'Trocar filme',
     again: 'Ver de novo',
-    people: 'Favoritos',
-    actors: 'Ator / Atriz',
-    directors: 'Direção',
-    noCredits: 'Sem créditos neste diário.',
     posterMissing: 'Falta um pôster nesta imagem. Tente de novo.',
   },
 }
@@ -384,21 +344,13 @@ const ID: WrapTitles = {
   watches: (n) => `${n} tontonan`,
   youAre: 'Kamu…',
   movieType: (user) => `Tipe film @${user}`,
-  crown: '*Mahkotai* film\nterbaikmu tahun ini',
-  crownHint: 'Ketuk satu untuk dimahkotai.',
-  crownPick: (film) => `Mahkotai ${film}`,
   verdict: 'mengalahkan',
   share: {
     design: 'Desain',
     color: 'Warna',
-    designs: { orbs: 'Bola', crown: 'Juara', picks: 'Pilihan', mosaic: 'Mosaik', lineup: 'Festival', calendar: 'Kalender', filmstrip: 'Strip film', type: 'Tipe' },
+    designs: { orbs: 'Bola', badge: 'Lencana', picks: 'Pilihan', mosaic: 'Mosaik', lineup: 'Festival', calendar: 'Kalender', filmstrip: 'Strip film', credits: 'Kru', type: 'Tipe' },
     colors: { night: 'Malam', orange: 'Oranye', green: 'Hijau', blue: 'Biru', paper: 'Kertas' },
-    swap: 'Ganti film',
     again: 'Putar lagi',
-    people: 'Favorit',
-    actors: 'Aktor / Aktris',
-    directors: 'Sutradara',
-    noCredits: 'Tidak ada kredit di buku harian ini.',
     posterMissing: 'Ada poster yang hilang di gambar ini. Coba lagi.',
   },
 }
@@ -450,21 +402,13 @@ const FR: WrapTitles = {
   watches: (n, count) => `${n} ${count === 1 ? 'visionnage' : 'visionnages'}`,
   youAre: 'Tu es…',
   movieType: (user) => `Le profil ciné de @${user}`,
-  crown: '*Couronne* ton film\nde l’année',
-  crownHint: 'Touche un film pour le couronner.',
-  crownPick: (film) => `Couronner ${film}`,
   verdict: 'bat',
   share: {
     design: 'Modèle',
     color: 'Couleur',
-    designs: { orbs: 'Orbes', crown: 'Sacre', picks: 'Choix', mosaic: 'Mosaïque', lineup: 'Affiche', calendar: 'Calendrier', filmstrip: 'Pellicule', type: 'Profil' },
+    designs: { orbs: 'Orbes', badge: 'Badge', picks: 'Choix', mosaic: 'Mosaïque', lineup: 'Affiche', calendar: 'Calendrier', filmstrip: 'Pellicule', credits: 'Générique', type: 'Profil' },
     colors: { night: 'Nuit', orange: 'Orange', green: 'Vert', blue: 'Bleu', paper: 'Papier' },
-    swap: 'Changer de film',
     again: 'Revoir',
-    people: 'Favoris',
-    actors: 'Acteur / Actrice',
-    directors: 'Réalisation',
-    noCredits: 'Aucun crédit dans ce journal.',
     posterMissing: 'Il manque une affiche sur cette image. Réessaie.',
   },
 }
@@ -516,21 +460,13 @@ const ZH: WrapTitles = {
   watches: (n) => `${n} 次觀看`,
   youAre: '你是…',
   movieType: (user) => `@${user} 的電影類型`,
-  crown: '為你的年度電影\n戴上*皇冠*',
-  crownHint: '點一部為它加冕。',
-  crownPick: (film) => `為 ${film} 加冕`,
   verdict: '勝過',
   share: {
     design: '設計',
     color: '顏色',
-    designs: { orbs: '球體', crown: '皇冠', picks: '精選', mosaic: '拼貼', lineup: '片單', calendar: '日曆', filmstrip: '膠卷', type: '類型' },
+    designs: { orbs: '球體', badge: '徽章', picks: '精選', mosaic: '拼貼', lineup: '片單', calendar: '日曆', filmstrip: '膠卷', credits: '陣容', type: '類型' },
     colors: { night: '夜晚', orange: '橘色', green: '綠色', blue: '藍色', paper: '紙張' },
-    swap: '換一部',
     again: '重新播放',
-    people: '最愛',
-    actors: '演員',
-    directors: '導演',
-    noCredits: '這份日記沒有演職員資料。',
     posterMissing: '這張圖片少了一張海報。請再試一次。',
   },
 }

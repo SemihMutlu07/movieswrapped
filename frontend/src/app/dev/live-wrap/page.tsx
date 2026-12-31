@@ -66,7 +66,6 @@ const BEAT_LABELS: Record<string, string> = {
   '06-incelemeler': '16 · İncelemeler',
   '07-cumlen': '17 · Yılın Cümlesi',
   '21-karakter': '18 · Karakterin',
-  '31-tac': '19 · Yılın Filmi (Taç)',
   share: '🎴 Share Cardlar',
 }
 

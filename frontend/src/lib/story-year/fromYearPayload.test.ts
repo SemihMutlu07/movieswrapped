@@ -51,7 +51,7 @@ describe('year story fixtures', () => {
 
     expect(yearStoryFromPayload(STORY_FIXTURES.find((fixture) => fixture.id === 'tiny-one')!.payload).status).toBe('tiny')
     expect(yearStoryFromPayload(STORY_FIXTURES.find((fixture) => fixture.id === 'empty')!.payload).status).toBe('empty_year')
-    expect(yearStoryFromPayload(STORY_FIXTURES.find((fixture) => fixture.id === 'private')!.payload).status).toBe('preparing')
+    expect(yearStoryFromPayload(STORY_FIXTURES.find((fixture) => fixture.id === 'private')!.payload).status).toBe('private_or_missing')
     expect(yearStoryFromPayload(STORY_FIXTURES.find((fixture) => fixture.id === 'diary-not-used')!.payload).status).toBe('diary_not_used')
     expect(yearStoryFromPayload(STORY_FIXTURES.find((fixture) => fixture.id === 'partial')!.payload).status).toBe('partial')
     expect(yearStoryFromPayload(STORY_FIXTURES.find((fixture) => fixture.id === 'no-ratings')!.payload).status).toBe('no_ratings')
@@ -107,7 +107,7 @@ describe('year story fixtures', () => {
 
     const tinyThree = wrapPlan(yearStoryFromPayload(fixture('tiny-three').payload)).map((item) => item.id)
     expect(tinyThree).toContain('04-tam-puan')
-    expect(tinyThree).toContain('31-tac')
+    expect(tinyThree).not.toContain('31-tac')
     for (const crowd of ['24-tek', '27-sevdigin', '28-sevmedigin', '25-ortak']) {
       expect(tinyThree, crowd).not.toContain(crowd)
     }

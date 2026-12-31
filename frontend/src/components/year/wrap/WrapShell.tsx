@@ -165,6 +165,6 @@ export function Poster({ src, title, className, eager = false }: { src: string |
   if (!src) return null
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img className={className} src={src} alt={title} loading={eager ? 'eager' : 'lazy'} />
+    <img className={className} src={src} alt={title} loading={eager ? 'eager' : 'lazy'} decoding="async" draggable={false} />
   )
 }

@@ -103,6 +103,7 @@ from app.services.follower_refresh import (
     chrome131_fetch,
     read_followers,
 )
+from app.services.reviews import attach_reviews
 from app.services.letterboxd_posters import (
     FILM_DELAY_SECONDS,
     LetterboxdBlocked,
@@ -1092,6 +1093,10 @@ def scrape_with_backoff(
                 page_delay=page_delay,
                 attach_posters=False,
             )
+            try:
+                attach_reviews(payload, fetch=fetch, sleeper=sleeper, page_delay=page_delay)
+            except Exception:
+                logger.warning("reviews listing failed for %s; keeping diary only", username)
             return payload, None
         except DiaryYearError as exc:
             error = exc

@@ -12,8 +12,9 @@ import { wrapCopy, wrapDate, wrapInt, wrapOneDecimal } from './copy'
 import { parseFilmTwin } from '@/lib/story-year/filmTwin'
 import { WRAP_LOCALES, resolveWrapLocale, wrapLocaleFromQuery } from './locale'
 import { SCENES } from './orbs'
-import { WRAP_CARD_IDS, clubOf, clubRoad, crownFilms, fiveStarFilms, fiveStarUniqueCount, hoursDotHot, hoursDots, personFilms, streakNights, uniqueSlugCount, weekOf, wrapPlan } from './plan'
-import { SHARE_COLORS, SHARE_DESIGNS, favoritePerson, filmstripFrames, isCanvasShareDesign, shareDesigns, sharePeople } from './share'
+import { WRAP_CARD_IDS, clubOf, clubRoad, fiveStarFilms, fiveStarUniqueCount, hoursDotHot, hoursDots, personFilms, streakNights, uniqueSlugCount, weekOf, wrapPlan } from './plan'
+import { SHARE_COLORS, SHARE_DESIGNS, filmstripFrames, isCanvasShareDesign, shareDesigns } from './share'
+import { topActors, topDirectors } from './yearStats'
 import { wrapTitles } from './titles'
 import { verdictPair } from './verdict'
 import { filmImageSrc } from '@/lib/story-lab/buildYearStory'
@@ -282,14 +283,10 @@ describe('the cards you can touch', () => {
     expect(week.days[week.top].films.length).toBe(Math.max(...week.days.map((day) => day.films.length)))
   })
 
-  it('needs three good films to ask for a crown', () => {
+  it('never shows the removed crown card', () => {
     for (const item of STORY_FIXTURES) {
-      const story = yearStoryFromPayload(item.payload)
-      const plan = wrapPlan(story).map((card) => card.id)
-      if (plan.includes('31-tac')) {
-        expect(crownFilms(story).length).toBeGreaterThanOrEqual(3)
-        expect(plan.at(-2)).toBe('31-tac')
-      }
+      const plan = wrapPlan(yearStoryFromPayload(item.payload)).map((card) => card.id)
+      expect(plan).not.toContain('31-tac')
     }
   })
 })
@@ -299,43 +296,22 @@ describe('share card', () => {
 
   it('stays English whatever the wrap language', () => {
     render(<YearShareCard story={story} />)
-    expect(screen.getByText('@yeliz')).toBeInTheDocument()
-    expect(screen.getByText('2026')).toBeInTheDocument()
-    expect(screen.getByText('films')).toBeInTheDocument()
-    expect(screen.getByText('five stars')).toBeInTheDocument()
+    expect(screen.queryByText('@yeliz')).not.toBeInTheDocument()
+    expect(screen.getByText('Badge · 2026')).toBeInTheDocument()
+    expect(screen.getByText('Cinema')).toBeInTheDocument()
     expect(screen.getByText('movieswrapped.com')).toBeInTheDocument()
   })
 
-  it('keeps a long crowned film title on the picks card', () => {
-    const story = structuredClone(yearStoryFromPayload(fixture('compare').payload))
-    const film = fiveStarFilms(story, 1)[0] ?? story.films[0]
-    film.displayTitle = 'The Worst Person in the World'
-    film.rating = 5
-    story.fiveStars = [film, ...story.fiveStars.filter((item) => item.slug !== film.slug)]
-    const { container } = render(<YearShareCard story={story} design="picks" crown={film.slug} />)
-    expect(container.textContent).toContain('The Worst Person in the World')
-    expect(container.textContent).toContain('Film of the year')
-  })
-
-  it('shows the crowned film on the crown design', () => {
-    const film = crownFilms(story)[1]
-    render(<YearShareCard story={story} design="crown" crown={film.slug} />)
-    expect(screen.getByText('Film of the year')).toBeInTheDocument()
-    expect(screen.getByText(film.displayTitle)).toBeInTheDocument()
-  })
-
-  it('carries the movie type badge on the crown design only', () => {
-    const name = wrapCopy('en').personas[personaFor(yearMomentStats(story))].name
-    const { container, unmount } = render(<YearShareCard story={story} design="crown" />)
-    const badge = container.querySelector('.badge')
-    expect(badge).toHaveTextContent(name)
-    expect(badge?.querySelector('svg.wr-icon')).not.toBeNull()
+  it('renders the Absolute Cinema badge with the average and no username', () => {
+    const { container, unmount } = render(<YearShareCard story={story} design="badge" />)
+    expect(container.textContent).toContain('Absolute')
+    expect(container.textContent).toContain('Cinema')
+    expect(container.textContent).toContain('Badge · 2026')
+    expect(container.querySelector('.bdg-posters')).not.toBeNull()
+    expect(container.textContent).not.toContain('@')
     unmount()
-    const picks = render(<YearShareCard story={story} design="picks" />)
-    expect(picks.container.querySelector('.badge')).toBeNull()
-    picks.unmount()
     const { container: tiny } = render(<YearShareCard story={yearStoryFromPayload(fixture('tiny-three').payload)} />)
-    expect(tiny.querySelector('.badge')).toBeNull()
+    expect(tiny.querySelector('.bdg')).not.toBeNull()
   })
 
   it('fills whole rows on the mosaic and shows dated diary frames on the filmstrip', () => {
@@ -371,104 +347,13 @@ describe('share card', () => {
     expect(sawStrip).toBeGreaterThan(0)
   })
 
-  it('lists every credited person ranked by unique films, with no minimum cutoff', () => {
-    const people = sharePeople(story)
-    expect(people.actors[0].name).toBe('Greta Lee')
-    expect(people.directors[0].name).toBe('Celine Sciamma')
-    for (const list of [people.actors, people.directors]) {
-      expect(list.length).toBeGreaterThan(1)
-      for (let index = 1; index < list.length; index += 1) {
-        expect(list[index].count).toBeLessThanOrEqual(list[index - 1].count)
-      }
-    }
-    const crafted = structuredClone(yearStoryFromPayload(fixture('no-credits').payload))
-    crafted.films[0].cast = ['Top Actor', 'Rare Actor']
-    crafted.films[0].directors = ['Top Director']
-    crafted.films[1].cast = ['Top Actor']
-    crafted.films[1].directors = ['Top Director', 'Rare Director']
-    crafted.films[2].cast = ['Top Actor', 'Second Actor']
-    crafted.films[2].directors = ['Top Director']
-    const made = sharePeople(crafted)
-    expect(made.actors.map((person) => [person.name, person.count])).toEqual([
-      ['Top Actor', 3],
-      ['Rare Actor', 1],
-      ['Second Actor', 1],
-    ])
-    expect(made.directors.map((person) => [person.name, person.count])).toEqual([
-      ['Top Director', 3],
-      ['Rare Director', 1],
-    ])
-    const rareActor = made.actors.find((person) => person.name === 'Rare Actor')!
-    const rareDirector = made.directors.find((person) => person.name === 'Rare Director')!
-    expect(favoritePerson(made.actors, rareActor.name)).toEqual(rareActor)
-    expect(favoritePerson(made.directors, rareDirector.name)).toEqual(rareDirector)
+  it('renders the stats picks card without a forced film poster', () => {
+    const { container } = render(<YearShareCard story={story} design="picks" />)
+    expect(container.querySelectorAll('img')).toHaveLength(0)
+    expect(container.textContent).not.toContain('Film of the year')
+    expect(container.textContent).toContain('watched')
+    expect(container.textContent).toContain('Your on-screen crush')
   })
-
-  it('shows independent actor and director picks, including less frequent names', () => {
-    const crafted = structuredClone(yearStoryFromPayload(fixture('no-credits').payload))
-    crafted.films[0].cast = ['Top Actor', 'Rare Actor']
-    crafted.films[0].directors = ['Top Director']
-    crafted.films[1].cast = ['Top Actor']
-    crafted.films[1].directors = ['Top Director', 'Rare Director']
-    crafted.films[2].cast = ['Top Actor', 'Second Actor']
-    crafted.films[2].directors = ['Top Director']
-    const people = sharePeople(crafted)
-    const actor = people.actors.find((person) => person.count === 1)!
-    const director = [...people.directors].reverse()[0]
-    const { container, unmount } = render(
-      <YearShareCard story={crafted} design="picks" actor={actor.name} director={director.name} />,
-    )
-    const picks = [...container.querySelectorAll('.pick')]
-    expect(picks).toHaveLength(2)
-    expect(picks[0].textContent).toContain('Director')
-    expect(picks[0].textContent).toContain(director.name)
-    expect(picks[1].textContent).toContain('Actor / Actress')
-    expect(picks[1].textContent).toContain(actor.name)
-    expect(picks[0].textContent).not.toContain(actor.name)
-    unmount()
-    const fallback = render(<YearShareCard story={crafted} design="picks" />)
-    expect(fallback.container.textContent).toContain(people.directors[0].name)
-    expect(fallback.container.textContent).toContain(people.actors[0].name)
-  })
-
-  it('shows honest placeholders when the diary has no credits, and no fake favorite', () => {
-    const bare = yearStoryFromPayload(fixture('no-credits').payload)
-    expect(sharePeople(bare)).toEqual({ actors: [], directors: [] })
-    const { container } = render(<YearShareCard story={bare} design="picks" />)
-    const empties = container.querySelectorAll('.pick[data-empty="true"]')
-    expect(empties).toHaveLength(2)
-    expect(container.textContent).toContain('No credits in this diary.')
-    expect(container.querySelector('.pick .pick-name:not(.none)')).toBeNull()
-  })
-
-  it('keeps long favorite names readable and fits one/no choice cases', () => {
-    const copy = structuredClone(yearStoryFromPayload(fixture('compare').payload))
-    const longName = 'Maximiliana Alexandra von Habsburg-Lothringen'
-    copy.films[0].cast = [longName]
-    copy.films[0].directors = ['Ana']
-    for (const film of copy.films.slice(1)) {
-      film.cast = []
-      film.directors = []
-    }
-    const people = sharePeople(copy)
-    expect(people.actors.map((person) => person.name)).toEqual([longName])
-    expect(people.directors.map((person) => person.name)).toEqual(['Ana'])
-    const { container } = render(<YearShareCard story={copy} design="picks" actor={longName} director="Ana" />)
-    expect(container.textContent).toContain(longName)
-    expect(container.textContent).toContain('1 film')
-    const nameEl = [...container.querySelectorAll<HTMLElement>('.pick-name')].find((el) => el.textContent === longName)!
-    expect(nameEl.style.fontSize).toMatch(/^calc\(\d+(\.\d+)? \* var\(--s\)\)$/)
-    const bare = structuredClone(copy)
-    bare.films[0].cast = []
-    bare.films[0].directors = []
-    expect(sharePeople(bare)).toEqual({ actors: [], directors: [] })
-    const one = structuredClone(copy)
-    one.films[0].cast = ['Ana']
-    const lone = sharePeople(one)
-    expect(lone.actors).toHaveLength(1)
-    expect(favoritePerson(lone.actors, null)?.name).toBe('Ana')
-  })
-
   it('picks first, middle and last real diary logs for the filmstrip', () => {
     for (const item of STORY_FIXTURES) {
       const year = yearStoryFromPayload(item.payload)
@@ -506,7 +391,7 @@ describe('share card', () => {
     for (const item of STORY_FIXTURES) {
       const year = yearStoryFromPayload(item.payload)
       const designs = shareDesigns(year)
-      expect(designs[0], item.id).toBe('crown')
+      expect(designs[0], item.id).toBe('badge')
       for (const design of designs) {
         expect(SHARE_DESIGNS).toContain(design)
         if (isCanvasShareDesign(design)) continue
@@ -604,33 +489,18 @@ describe('wrap card numbers', () => {
     expect(container.textContent).not.toContain('Quietest month May: 7.')
   })
 
-  it('shows every poster the actor and director titles count', () => {
-    const story = structuredClone(yearStoryFromPayload(fixture('with-credits').payload))
-    const source = story.films.find((film) => filmImageSrc(film))
-    if (!source) throw new Error('with-credits needs a poster')
-    const posters = Array.from({ length: 15 }, (_, index) => ({ ...source, slug: `poster-${index}`, title: `Poster ${index}`, displayTitle: `Poster ${index}` }))
-    if (!story.actor) throw new Error('with-credits needs an actor')
-    story.actor.films = posters.slice(0, 9)
+  it('lists the top 5 actors and directors with their highest rated film', () => {
+    const story = yearStoryFromPayload(fixture('with-credits').payload)
+    const actors = topActors(story, 5)
+    const directors = topDirectors(story, 5)
+    expect(actors.length).toBeGreaterThan(0)
+    expect(directors.length).toBeGreaterThan(0)
     const actor = render(<WrapCardView story={story} card="08-oyuncu" copy={wrapCopy('en')} locale="en" motion={false} />)
-    expect(actor.container.querySelectorAll('.wr-pg .fi')).toHaveLength(9)
+    expect(actor.container.querySelectorAll('.wcred-row')).toHaveLength(actors.length)
+    expect(actor.container.querySelector('.wcred-pic')).not.toBeNull()
     actor.unmount()
-    if (!story.directors[0]) throw new Error('with-credits needs a director')
-    story.directors[0].films = posters
     const director = render(<WrapCardView story={story} card="26-yonetmen" copy={wrapCopy('en')} locale="en" motion={false} />)
-    expect(director.container.querySelectorAll('.wr-pg .fi')).toHaveLength(15)
-    expect(director.container.querySelector('.wr-pg')?.getAttribute('data-cols')).toBe('5')
-    expect(director.container.textContent).not.toMatch(/\+\d+ more/)
-  })
-
-  it('caps a large actor grid at 15 posters and says how many more', () => {
-    const story = structuredClone(yearStoryFromPayload(fixture('with-credits').payload))
-    const source = story.films.find((film) => filmImageSrc(film))
-    if (!source) throw new Error('with-credits needs a poster')
-    if (!story.actor) throw new Error('with-credits needs an actor')
-    story.actor.films = Array.from({ length: 22 }, (_, index) => ({ ...source, slug: `many-${index}`, title: `Many ${index}`, displayTitle: `Many ${index}` }))
-    const { container } = render(<WrapCardView story={story} card="08-oyuncu" copy={wrapCopy('en')} locale="en" motion={false} />)
-    expect(container.querySelectorAll('.wr-pg .fi')).toHaveLength(15)
-    expect(container.textContent).toContain('+7 more')
+    expect(director.container.querySelectorAll('.wcred-row')).toHaveLength(directors.length)
   })
 
   it('keeps a long streak on consecutive nights and still lands on the full count', () => {
