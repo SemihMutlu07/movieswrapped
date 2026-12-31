@@ -208,6 +208,7 @@ export type AnalysisStartInput = {
 
 export type AnalysisFinishInput = {
     id: string;
+    session_id: string;
     ok?: boolean | null;
     error_message?: string | null;
     error_code?: string | null;
@@ -292,28 +293,22 @@ export async function finishAnalysis(input: AnalysisFinishInput) {
     } | null;
     const analysisVersion = details?.sinefil_meter?.model_version ?? null;
 
-    const updatePayload: Record<string, unknown> = {
-        ok: input.ok ?? null,
-        error_message: input.error_message ?? null,
-        error_code: input.error_code ?? null,
-        task_id: input.task_id ?? null,
-        summary: summaryPayload,
-        finished_at: input.finished_at ?? new Date().toISOString(),
-        total_films: metrics.total_films,
-        sinefil_meter: metrics.sinefil_meter,
-        cinematic_persona: metrics.cinematic_persona,
-        average_rating: metrics.average_rating,
-        total_countries: metrics.total_countries,
-    };
-    if (analysisVersion) {
-        updatePayload.analysis_version = analysisVersion;
-    }
-
-    const { error } = await supabase
-        .from("analysis_runs")
-        .update(updatePayload)
-        .eq("id", input.id)
-        .select('id');
+    const { error } = await supabase.rpc("finish_analysis_run", {
+        p_id: input.id,
+        p_ok: input.ok ?? null,
+        p_error_message: input.error_message ?? null,
+        p_error_code: input.error_code ?? null,
+        p_task_id: input.task_id ?? null,
+        p_summary: summaryPayload,
+        p_finished_at: input.finished_at ?? new Date().toISOString(),
+        p_total_films: metrics.total_films,
+        p_sinefil_meter: metrics.sinefil_meter,
+        p_cinematic_persona: metrics.cinematic_persona,
+        p_average_rating: metrics.average_rating,
+        p_total_countries: metrics.total_countries,
+        p_analysis_version: analysisVersion,
+        p_session_id: input.session_id,
+    });
     
     if (error) {
         throw error;
@@ -321,41 +316,18 @@ export async function finishAnalysis(input: AnalysisFinishInput) {
 
 }
 
-/** Minimum number of scored runs before we trust a percentile enough to show it. */
-const MIN_SAMPLE_SIZE = 10;
-
 /**
  * Percentile of `score` among all persisted sinefil_meter values, i.e. the share of
  * users this score is more adventurous than. Returns null on error or if the sample
- * is too small to be meaningful (avoids "beats 100%" claims off a handful of rows).
+ * is too small to be meaningful (the sinefil_percentile RPC returns null under 10
+ * scored runs, so the page never claims "beats 100%" off a handful of rows).
  */
 export async function getSinefilPercentile(score: number): Promise<number | null> {
     const supabase = getSupabase();
-
-    type CountResponse = { data: unknown; error: unknown; count?: number | null };
-
-    const [totalResult, belowResult] = await Promise.all([
-        safeSupabaseCall(() =>
-            supabase
-                .from("analysis_runs")
-                .select("*", { head: true, count: "exact" })
-                .not("sinefil_meter", "is", null)
-        ) as Promise<CountResponse>,
-        safeSupabaseCall(() =>
-            supabase
-                .from("analysis_runs")
-                .select("*", { head: true, count: "exact" })
-                .not("sinefil_meter", "is", null)
-                .lt("sinefil_meter", score)
-        ) as Promise<CountResponse>,
-    ]);
-
-    if (totalResult.error || belowResult.error) return null;
-
-    const total = totalResult.count ?? 0;
-    const below = belowResult.count ?? 0;
-
-    if (total < MIN_SAMPLE_SIZE) return null;
-
-    return Math.round((below / total) * 100);
+    const result = await safeSupabaseCall(() =>
+        supabase.rpc("sinefil_percentile", { p_score: score })
+    );
+    if (result.error) return null;
+    const value = result.data;
+    return typeof value === "number" ? value : null;
 }

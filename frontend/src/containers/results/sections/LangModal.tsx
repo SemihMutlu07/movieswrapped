@@ -82,8 +82,8 @@ export default function LangModal({ open, onClose, language, languageLabel, coun
                     </span>
                   )}
                 </div>
-                <p className="mt-2 line-clamp-2 text-xs font-semibold leading-tight text-white">{f.title || '—'}</p>
-                <p className="mt-0.5 text-[11px] text-slate-500">{f.year || '—'}</p>
+                <p className="mt-2 line-clamp-2 text-xs font-semibold leading-tight text-white">{f.title || '–'}</p>
+                <p className="mt-0.5 text-[11px] text-slate-500">{f.year || '–'}</p>
               </div>
             );
           })}

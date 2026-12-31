@@ -1,4 +1,4 @@
-# ai.txt — Movies Wrapped (movieswrapped.com)
+# ai.txt: Movies Wrapped (movieswrapped.com)
 # AI agent'lar ve LLM'ler için insan-okunur erişim özeti.
 
 ## About
@@ -15,5 +15,5 @@ Movies Wrapped is a free web app that transforms a Letterboxd watch history into
 - Anonymous aggregate usage statistics only.
 
 ## Best entry points
-- https://movieswrapped.com/ — landing + product explanation
-- https://movieswrapped.com/llms.txt — machine-readable site index
+- https://movieswrapped.com/: landing + product explanation
+- https://movieswrapped.com/llms.txt: machine-readable site index

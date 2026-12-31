@@ -734,7 +734,20 @@ def _highlight_signature(rows: list[Any]) -> list[tuple[Any, ...]]:
 
 
 def merge_top_rated_posters(previous: list[Any], fresh: list[Any]) -> list[dict[str, Any]]:
-    """Keep a poster already stored for the same film when a rebuild has none."""
+    """Keep a poster already stored for the same film when a rebuild has none.
+
+    URL and source stay a pair decided by the URL host. A stored Letterboxd
+    poster (a ltrbxd.com URL) beats a fresh TMDB one, and a TMDB URL is never
+    kept or labelled as Letterboxd.
+    """
+    from app.services.letterboxd_posters import truthful_poster_source
+
+    def honest(row: dict[str, Any]) -> tuple[Optional[str], Optional[str]]:
+        url = row.get("poster_url") if isinstance(row.get("poster_url"), str) and row.get("poster_url").strip() else None
+        if not url:
+            return None, None
+        return url, truthful_poster_source(url, row.get("poster_source"))
+
     index: dict[tuple[Any, ...], dict[str, Any]] = {}
     for row in previous:
         if isinstance(row, dict):
@@ -744,11 +757,19 @@ def merge_top_rated_posters(previous: list[Any], fresh: list[Any]) -> list[dict[
         if not isinstance(row, dict):
             continue
         item = dict(row)
+        item_url, item_source = honest(item)
         earlier = index.get((item.get("title"), item.get("watch_date"), item.get("film_url")))
         if earlier:
-            for key in ("poster_url", "poster_source"):
-                if not item.get(key) and earlier.get(key):
-                    item[key] = earlier[key]
+            earlier_url, earlier_source = honest(earlier)
+            if earlier_url and (
+                not item_url or (earlier_source == "letterboxd" and item_source != "letterboxd")
+            ):
+                item_url, item_source = earlier_url, earlier_source
+        if item_url:
+            item["poster_url"] = item_url
+            item["poster_source"] = item_source
+        elif "poster_source" in item:
+            item["poster_source"] = item_source
         merged.append(item)
     return merged
 
@@ -802,27 +823,38 @@ def repair_stored_diary(payload: dict[str, Any]) -> dict[str, Any]:
 
 
 def _tmdb_poster(title: str, year: Optional[int]) -> Optional[str]:
+    """Last-resort TMDB poster. Requires an exact release-year match.
+
+    Search hits whose ``release_date`` year differs from the film year are
+    skipped, so a same-title neighbour cannot supply the poster.
+    """
+    from app.services.letterboxd_posters import parse_release_year, tmdb_year_matches
+
     key = os.getenv("TMDB_API_KEY", "").strip()
-    if not key or not title:
+    film_year = parse_release_year(year)
+    if not key or not title or film_year is None:
         return None
-    cache_key = (title.strip().lower(), year)
+    cache_key = (title.strip().lower(), film_year)
     with _lock:
         cached = _film_cache.get(cache_key)
     if cached is not None:
         return cached.get("poster_url")
-    params = {"query": title, "api_key": key}
-    if year:
-        params["year"] = str(year)
+    params = {"query": title, "api_key": key, "year": str(film_year)}
     url = "https://api.themoviedb.org/3/search/movie?" + urlencode(params)
     poster_url = None
     try:
         request = Request(url, headers={"Accept": "application/json"})
         with urlopen(request, timeout=8) as response:  # noqa: S310 - TMDB search URL
-            import json
             payload = json.loads(response.read().decode("utf-8"))
-        results = payload.get("results") or []
-        if results and results[0].get("poster_path"):
-            poster_url = "https://image.tmdb.org/t/p/w342" + results[0]["poster_path"]
+        for result in payload.get("results") or []:
+            if not isinstance(result, dict):
+                continue
+            if not tmdb_year_matches(film_year, result.get("release_date")):
+                continue
+            path = result.get("poster_path")
+            if isinstance(path, str) and path:
+                poster_url = "https://image.tmdb.org/t/p/w342" + path
+                break
     except Exception:
         poster_url = None
     with _lock:
@@ -831,12 +863,14 @@ def _tmdb_poster(title: str, year: Optional[int]) -> Optional[str]:
 
 
 def _attach_posters(stats: dict[str, Any]) -> None:
+    """Fill blank top-rated posters from TMDB only when Letterboxd left them empty."""
     for row in stats.get("top_rated") or []:
-        if row.get("poster_url"):
+        if not isinstance(row, dict) or row.get("poster_url"):
             continue
         poster = _tmdb_poster(str(row.get("title") or ""), row.get("release_year"))
         if poster:
             row["poster_url"] = poster
+            row["poster_source"] = "tmdb"
 
 
 def scrape_diary_year(

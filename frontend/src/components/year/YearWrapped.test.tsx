@@ -53,12 +53,13 @@ describe('YearWrapped', () => {
       </I18nProvider>,
     );
 
-    expect(screen.getByRole('status')).toHaveTextContent(/reading your 2026 diary/i);
+    expect(screen.getByRole('status')).toHaveTextContent(/loading your 2026 wrap/i);
     const story = await screen.findByTestId('year-story');
     expect(story).toHaveAttribute('data-status', 'tiny');
     expect(story).toHaveAttribute('data-player', 'true');
     expect(story).toHaveTextContent('@semihmutsuz');
-    expect(story).toHaveTextContent('3');
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+    await waitFor(() => expect(story).toHaveTextContent('You watched'));
     expect(fetchYearWrapped.mock.calls[0][0]).toBe('semihmutsuz');
     expect(fetchYearWrapped.mock.calls[0][1].aborted).toBe(false);
     expect(analyticsMocks.trackEvent).toHaveBeenCalledWith('year_viewed', {
@@ -68,7 +69,7 @@ describe('YearWrapped', () => {
     expect(JSON.stringify(analyticsMocks.trackEvent.mock.calls)).not.toMatch(/semihmutsuz|Heat/);
   });
 
-  it('exposes a being-prepared state without an empty-diary upload prompt', async () => {
+  it('invites a username with no wrap to join the list or upload a ZIP', async () => {
     fetchYearWrapped.mockResolvedValue({
       ok: true,
       state: 'being_prepared',
@@ -83,10 +84,14 @@ describe('YearWrapped', () => {
         <YearWrapped initialUsername="quiet" />
       </I18nProvider>,
     );
-    expect(await screen.findByText(/your 2026 wrap is being prepared/i)).toBeInTheDocument();
+    const note = await screen.findByRole('note');
+    expect(note).toHaveTextContent(/no 2026 wrap here yet/i);
+    expect(note).toHaveTextContent(/join the list with it and we email you the wrap within a few days/i);
+    expect(note).not.toHaveTextContent(/being prepared/i);
     expect(screen.getByRole('main')).toHaveAttribute('data-year-state', 'being_prepared');
     expect(screen.queryByText(/no 2026 diary entries/i)).not.toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: /upload a zip instead/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Join the list' })).toHaveAttribute('href', '/join?u=quiet&from=year');
+    expect(screen.getByRole('link', { name: /upload a zip instead/i })).toHaveAttribute('href', '/upload');
   });
 
   it('does not show a zero or missing rating as stars', async () => {
@@ -118,10 +123,14 @@ describe('YearWrapped', () => {
       </I18nProvider>,
     );
     const story = await screen.findByTestId('year-story');
-    expect(story).toHaveTextContent('4.50');
-    expect(story.textContent).not.toMatch(/0\.0/);
-    expect(story.textContent).not.toMatch(/★/);
-    expect(story.querySelector('.slab-stars')).toBeNull();
+    const seen: string[] = [];
+    const next = screen.getByRole('button', { name: /Next card/ });
+    for (let step = 0; step < 24 && story.getAttribute('data-beat') !== 'share'; step += 1) {
+      seen.push(story.textContent ?? '');
+      fireEvent.click(next);
+    }
+    expect(seen.join(' ')).not.toMatch(/★/);
+    expect(seen.join(' ')).not.toMatch(/0\.0|NaN|undefined|Infinity/);
   });
 
   it('shows an empty diary without inventing films', async () => {
@@ -258,8 +267,13 @@ describe('YearWrapped', () => {
     );
     const story = await screen.findByTestId('year-story');
     expect(story).toHaveAttribute('data-status', 'ok');
-    expect(story).toHaveTextContent(/logs/i);
-    expect(screen.queryByText(/rewatches/i)).not.toBeInTheDocument();
+    const seen: string[] = [];
+    const next = screen.getByRole('button', { name: /Next card/ });
+    for (let step = 0; step < 24 && story.getAttribute('data-beat') !== 'share'; step += 1) {
+      seen.push(story.textContent ?? '');
+      fireEvent.click(next);
+    }
+    expect(seen.join(' ')).not.toMatch(/rewatch/i);
   });
 
   it('explains a missing diary instead of showing a scrape error', async () => {
@@ -276,8 +290,8 @@ describe('YearWrapped', () => {
         <YearWrapped initialUsername="nobody" />
       </I18nProvider>,
     );
-    expect(await screen.findByRole('note')).toHaveTextContent(/your 2026 wrap is being prepared/i);
-    expect(screen.queryByRole('link', { name: /upload a zip instead/i })).not.toBeInTheDocument();
+    expect(await screen.findByRole('note')).toHaveTextContent(/no 2026 wrap here yet/i);
+    expect(screen.getByRole('link', { name: /upload a zip instead/i })).toHaveAttribute('href', '/upload');
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 
@@ -333,7 +347,8 @@ describe('YearWrapped', () => {
     expect(JSON.stringify(analyticsMocks.trackEvent.mock.calls)).not.toMatch(/semihmutsuz|Heat/);
   });
 
-  it('keeps the share step when the language changes', async () => {
+  it('speaks Turkish from ?lang= and shows no language switch', async () => {
+    window.history.replaceState(null, '', '/year?u=ada&lang=tr');
     fetchYearWrapped.mockResolvedValue({
       ok: true,
       username: 'ada',
@@ -348,15 +363,17 @@ describe('YearWrapped', () => {
         <YearWrapped initialUsername="ada" />
       </I18nProvider>,
     );
-    const next = await screen.findByRole('button', { name: /Next card|Sonraki kart/ });
-    for (let step = 0; step < 12 && screen.getByTestId('year-story').getAttribute('data-beat') !== 'share'; step += 1) {
+    const story = await screen.findByTestId('year-story');
+    expect(story).toHaveAttribute('data-locale', 'tr');
+    expect(screen.queryByRole('button', { name: 'Turkish' })).not.toBeInTheDocument();
+    const next = screen.getByRole('button', { name: /Sonraki kart/ });
+    for (let step = 0; step < 24 && story.getAttribute('data-beat') !== 'share'; step += 1) {
       fireEvent.click(next);
     }
-    expect(screen.getByTestId('year-story')).toHaveAttribute('data-beat', 'share');
-    fireEvent.click(screen.getByRole('button', { name: 'Turkish' }));
-    expect(screen.getByTestId('year-story')).toHaveAttribute('data-beat', 'share');
+    expect(story).toHaveAttribute('data-beat', 'share');
     expect(fetchYearWrapped).toHaveBeenCalledTimes(1);
     expect(screen.getByRole('button', { name: 'Hikâyeyi paylaş' })).toBeInTheDocument();
+    window.history.replaceState(null, '', '/');
   });
 
   it('records an in-page year lookup without the username', () => {
@@ -373,5 +390,42 @@ describe('YearWrapped', () => {
       locale: 'en',
     });
     expect(JSON.stringify(analyticsMocks.trackEvent.mock.calls)).not.toContain('ada');
+  });
+});
+
+describe('YearWrapped share link', () => {
+  beforeEach(() => {
+    fetchYearWrapped.mockReset();
+    analyticsMocks.trackEvent.mockReset();
+  });
+
+  it('3: a closed share sheet copies nothing and records nothing', async () => {
+    fetchYearWrapped.mockResolvedValue({
+      ok: true,
+      username: 'ada',
+      year: 2026,
+      source: 'diary_html',
+      stored: true,
+      stats: { entry_count: 1, rewatch_known: false, average_rating: 4, top_rated: [] },
+      entries: [{ title: 'Heat', watch_date: '2026-01-02', rating: 4, rewatch: false, slug: 'heat' }],
+    });
+    const share = vi.fn().mockRejectedValue(new DOMException('closed', 'AbortError'));
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal('navigator', { languages: ['en'], share, clipboard: { writeText } });
+    render(
+      <I18nProvider locale="en">
+        <YearWrapped initialUsername="ada" />
+      </I18nProvider>,
+    );
+    const next = await screen.findByRole('button', { name: /Next card/ });
+    for (let step = 0; step < 24 && !screen.queryByRole('button', { name: /share the story/i }); step += 1) {
+      fireEvent.click(next);
+    }
+    fireEvent.click(await screen.findByRole('button', { name: /share the story/i }));
+    await waitFor(() => expect(share).toHaveBeenCalled());
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(writeText).not.toHaveBeenCalled();
+    expect(analyticsMocks.trackEvent.mock.calls.filter(([name]) => String(name).startsWith('share_link'))).toEqual([]);
+    vi.unstubAllGlobals();
   });
 });

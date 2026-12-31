@@ -65,6 +65,7 @@ def _paths(tmp_path: Path) -> dict:
 def _run(tmp_path, monkeypatch, **kwargs):
     monkeypatch.setenv("YEAR_WRAPPED_DIR", str(tmp_path / "store"))
     monkeypatch.delenv("TMDB_API_KEY", raising=False)
+    monkeypatch.setattr("app.services.batch_year.load_films_sync", lambda _slugs: {})
     paths = _paths(tmp_path)
     defaults = {
         "seeds": ["semihmutsuz"],
@@ -77,6 +78,7 @@ def _run(tmp_path, monkeypatch, **kwargs):
         "resolver": _Resolver(),
         "load_waitlist": lambda: [],
         "upsert_rows": lambda table, rows, on_conflict: True,
+        "load_wraps": lambda _year: {},
         **paths,
     }
     defaults.update(kwargs)
@@ -409,8 +411,8 @@ def test_checkpoint_resumes_without_rereading_followers(tmp_path, monkeypatch):
         "include_waitlist": False,
         "followers": {"semihmutsuz": {"usernames": ["pal"], "pages": 3, "reported_count": 1}},
         "done": {"semihmutsuz": {
-            "status": "scrape_blocked",
-            "reason": "challenged",
+            "status": "private_or_missing",
+            "reason": "private",
             "entry_count": 0,
             "finished_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         }},
@@ -428,7 +430,7 @@ def test_checkpoint_resumes_without_rereading_followers(tmp_path, monkeypatch):
     result = _run(tmp_path, monkeypatch, read_followers_fn=reader, **paths)
     assert seen == ["pal"]
     statuses = {row["username"]: row["status"] for row in result["rows"]}
-    assert statuses == {"semihmutsuz": "scrape_blocked", "pal": "ok"}
+    assert statuses == {"semihmutsuz": "private_or_missing", "pal": "ok"}
 
 
 def test_batch_upsert_keeps_null_rating_and_needs_rescrape_flag(tmp_path, monkeypatch):
@@ -707,6 +709,81 @@ def test_a_network_error_mid_run_is_retried_not_a_crash(tmp_path, monkeypatch):
     assert {row["username"]: row["status"] for row in result["rows"]} == {"alice": "ok", "bob": "ok"}
 
 
+def test_enrich_films_falls_back_to_tmdb_when_year_matches(tmp_path):
+    from app.services.batch_year import enrich_films
+
+    class _EmptyResolver:
+        stats = {"fetched": 0, "cache_hits": 0, "not_found": 0, "no_poster": 0, "failed": 0}
+
+        def resolve(self, slug: str):
+            self.stats["no_poster"] += 1
+            return None
+
+        def close(self):
+            pass
+
+    meta: dict = {}
+    meta_path = tmp_path / "film_meta.json"
+    enrich_films(
+        {"heat": {"title": "Heat", "year": 1995}},
+        meta=meta,
+        meta_path=meta_path,
+        resolver=_EmptyResolver(),
+        enrich_film=lambda *a: {
+            "tmdb_fetched": True,
+            "tmdb_id": 949,
+            "runtime": 170,
+            "directors": ["Michael Mann"],
+            "cast": ["Al Pacino"],
+            "genres": ["Crime"],
+            "tmdb_poster": "https://image.tmdb.org/t/p/w342/heat.jpg",
+            "tmdb_year": "1995-12-15",
+        },
+        force=False,
+    )
+    assert meta["heat"]["poster_url"] == "https://image.tmdb.org/t/p/w342/heat.jpg"
+    assert meta["heat"]["poster_source"] == "tmdb"
+    assert meta["heat"]["tmdb_id"] == 949
+    assert meta["heat"]["runtime"] == 170
+
+
+def test_enrich_films_skips_tmdb_fallback_when_year_mismatches(tmp_path):
+    from app.services.batch_year import enrich_films
+
+    class _EmptyResolver:
+        stats = {"fetched": 0, "cache_hits": 0, "not_found": 0, "no_poster": 0, "failed": 0}
+
+        def resolve(self, slug: str):
+            self.stats["no_poster"] += 1
+            return None
+
+        def close(self):
+            pass
+
+    meta: dict = {}
+    meta_path = tmp_path / "film_meta.json"
+    enrich_films(
+        {"the-oak-2015": {"title": "The Oak", "year": 2015}},
+        meta=meta,
+        meta_path=meta_path,
+        resolver=_EmptyResolver(),
+        enrich_film=lambda *a: {
+            "tmdb_fetched": True,
+            "tmdb_id": 1,
+            "runtime": 90,
+            "directors": [],
+            "cast": [],
+            "genres": [],
+            "tmdb_poster": "https://image.tmdb.org/t/p/w342/tree.jpg",
+            "tmdb_year": "2018-01-01",
+        },
+        force=False,
+    )
+    assert meta["the-oak-2015"]["poster_url"] is None
+    assert meta["the-oak-2015"]["poster_source"] is None
+    assert meta["the-oak-2015"]["tmdb_id"] == 1
+
+
 def test_poster_line_counts_sources_and_warns_when_blocked():
     from app.services.batch_year import _format_posters
 
@@ -720,3 +797,69 @@ def test_poster_line_counts_sources_and_warns_when_blocked():
     assert clean == "posters: letterboxd=1, tmdb=1, none=1"
     blocked = _format_posters(films, meta, {"poster_blocked": True})
     assert "WARNING: Letterboxd blocked" in blocked
+
+
+class _PosterAuditNoPoster:
+    stats = {"fetched": 0, "cache_hits": 0, "not_found": 0, "no_poster": 0, "failed": 0}
+
+    def resolve(self, slug: str):
+        self.stats["no_poster"] += 1
+        return None
+
+    def close(self):
+        pass
+
+
+class _PosterAuditBlocked(_PosterAuditNoPoster):
+    def resolve(self, slug: str):
+        from app.services.letterboxd_posters import LetterboxdBlocked
+        raise LetterboxdBlocked("blocked")
+
+
+def _tmdb_says_none(*a):
+    return {"tmdb_fetched": True, "tmdb_id": 7, "runtime": 90, "directors": [], "cast": [], "genres": [], "tmdb_poster": None, "tmdb_year": None}
+
+
+def test_enrich_films_drops_old_tmdb_poster_when_new_lookup_finds_none(tmp_path):
+    """29 Dec poster audit: a stored TMDB poster was carried forward after Letterboxd and TMDB both said no."""
+    from app.services.batch_year import enrich_films
+
+    meta = {"sodoma": {"poster_url": "https://image.tmdb.org/t/p/w342/wrong.jpg", "poster_source": "tmdb", "year": 1970}}
+    enrich_films({"sodoma": {"title": "Sodoma", "year": 1970}}, meta=meta, meta_path=tmp_path / "m.json",
+                 resolver=_PosterAuditNoPoster(), enrich_film=_tmdb_says_none, force=True)
+    assert meta["sodoma"]["poster_url"] is None
+    assert meta["sodoma"]["poster_source"] is None
+
+
+def test_enrich_films_keeps_tmdb_poster_when_letterboxd_is_blocked(tmp_path):
+    from app.services.batch_year import enrich_films
+
+    url = "https://image.tmdb.org/t/p/w342/ok.jpg"
+    meta = {"heat": {"poster_url": url, "poster_source": "tmdb", "year": 1995, "tmdb_fetched": True}}
+    enrich_films({"heat": {"title": "Heat", "year": 1995}}, meta=meta, meta_path=tmp_path / "m.json",
+                 resolver=_PosterAuditBlocked(), enrich_film=_tmdb_says_none, force=False)
+    assert meta["heat"]["poster_url"] == url
+
+
+def test_enrich_films_never_restores_cleared_tmdb_posters(tmp_path):
+    """blank-2023, nesting-2, singularity-2025, the-tree-2015 were cleared on 25 Dec and came back."""
+    from app.services.batch_year import enrich_films
+
+    meta = {"nesting-2": {"poster_url": None, "tmdb_fetched": True, "tmdb_poster": "https://image.tmdb.org/t/p/w342/n.jpg",
+                          "tmdb_year": "2024-05-01", "year": 2024}}
+    enrich_films({"nesting-2": {"title": "Nesting 2", "year": 2024}}, meta=meta, meta_path=tmp_path / "m.json",
+                 resolver=_PosterAuditNoPoster(), enrich_film=_tmdb_says_none, force=False)
+    assert meta["nesting-2"]["poster_url"] is None
+
+
+def test_enrich_films_letterboxd_poster_replaces_tmdb(tmp_path):
+    from app.services.batch_year import enrich_films
+
+    class _Found(_PosterAuditNoPoster):
+        def resolve(self, slug):
+            return "https://a.ltrbxd.com/resized/film-poster/1/2/3/sodoma-0-230-0-345-crop.jpg"
+
+    meta = {"sodoma": {"poster_url": "https://image.tmdb.org/t/p/w342/wrong.jpg", "poster_source": "tmdb", "year": 1970}}
+    enrich_films({"sodoma": {"title": "Sodoma", "year": 1970}}, meta=meta, meta_path=tmp_path / "m.json",
+                 resolver=_Found(), enrich_film=_tmdb_says_none, force=True)
+    assert meta["sodoma"]["poster_source"] == "letterboxd"

@@ -29,7 +29,7 @@
       <span>movieswrapped</span>
     </a>
     <nav class="tabs" aria-label="Admin">
-      {% for key, href, label in [("dashboard", "/admin/dashboard", "Overview"), ("analysis", "/admin/analysis", "Analysis runs")] %}
+      {% for key, href, label in [("dashboard", "/admin/dashboard", "Overview"), ("analysis", "/admin/analysis", "Wraps")] %}
       <a href="{{ href }}"{% if active_page == key %} aria-current="page"{% endif %}>{{ label }}</a>
       {% endfor %}
     </nav>

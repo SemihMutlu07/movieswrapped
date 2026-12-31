@@ -395,7 +395,7 @@ export default function CinemaScale({
                           />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center text-slate-500 text-xs">
-                            {poster === null ? '—' : ''}
+                            {poster === null ? '–' : ''}
                           </div>
                         )}
                       </div>

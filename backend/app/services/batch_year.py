@@ -1,8 +1,12 @@
 """Multi-seed year batch for the laptop. Not a server route.
 
 Letterboxd challenges datacenter IPs. Run this from the home network, one user
-at a time, with the same gaps as ``follower_refresh`` (1.5s between pages and
-users, 90s then one retry when a diary is challenged).
+at a time (4s between pages, 6s between users, 90s then one retry when a diary
+is challenged or rate limited).
+
+Three failed users in a row stop the scrape. Finished users are enriched and
+saved every 20 users, so a rerun of the same command picks up where it stopped.
+A diary with a failed or empty later page is reported as partial and not stored.
 
     cd backend
     python -m app.services.batch_year \\
@@ -49,6 +53,12 @@ Waitlist only, from the home network (reads year_requests, writes nothing)::
 Same usernames, Supabase only, resumable::
 
     python -m app.services.batch_year --include-waitlist --year 2026 --store supabase
+
+Catch-up touches only users with no year_wrapped row or a failed/needs_rescrape one.
+A refresh re-scrapes every diary older than a day. Rerun the same command to resume::
+
+    python -m app.services.batch_year --include-waitlist --year 2026 --store both --missing-only
+    python -m app.services.batch_year --include-waitlist --year 2026 --store both --fresh-days 1
 """
 
 from __future__ import annotations
@@ -56,14 +66,16 @@ from __future__ import annotations
 import argparse
 import asyncio
 import copy
+import fcntl
 import json
 import logging
 import os
 import re
 import sys
+from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Callable, Optional
+from typing import Any, Callable, Iterator, Optional
 
 from app.services.year_store import (
     apply_wrap_result,
@@ -75,10 +87,13 @@ from app.services.year_store import (
 )
 from app.services.diary_year import (
     BASE_URL,
+    MAX_PAGES,
+    PAGE_TIMEOUT_SECONDS,
     DiaryYearError,
     FetchedPage,
     _classify,
     compute_year_stats,
+    parse_diary_html,
     scrape_diary_year,
     store_root,
     stored_year_path,
@@ -87,11 +102,22 @@ from app.services.diary_year import (
 from app.services.follower_refresh import (
     PAGE_ATTEMPTS,
     PAGE_RETRY_DELAY_SECONDS,
-    USER_DEADLINE_SECONDS,
     chrome131_fetch,
     read_followers,
 )
-from app.services.letterboxd_posters import FILM_DELAY_SECONDS, LetterboxdBlocked, PosterResolver, film_slug
+from app.services.reviews import attach_reviews
+from app.services.letterboxd_posters import (
+    FILM_DELAY_SECONDS,
+    LetterboxdBlocked,
+    MAX_CONSECUTIVE_BLOCKS,
+    PosterResolver,
+    film_slug,
+    is_letterboxd_poster_url,
+    poster_source_for_url,
+    tmdb_poster_denylist,
+    tmdb_year_matches,
+    truthful_poster_source,
+)
 
 logger = logging.getLogger("letterboxd_wrapped.batch_year")
 
@@ -101,6 +127,13 @@ TINY_MAX = 4
 # Home pilot, Dec 10: 1.5s gaps tripped a short burst block; 4s pages / 6s users ran 47 users clean.
 BATCH_PAGE_DELAY_SECONDS = 4.0
 BATCH_USER_DELAY_SECONDS = 6.0
+# Stop the run after this many users in a row fail on a block, rate limit, or network error.
+MAX_FAILURES_IN_A_ROW = 3
+# Enrich and save this many users at a time.
+SAVE_EVERY = 20
+RETRYABLE = ("scrape_blocked", "rate_limited", "network_error")
+# --missing-only leaves every other stored status untouched.
+RETRY_STATUSES = ("failed", "needs_rescrape")
 FILMS_GAP = 5
 ACTIVITY_PAGE_CAP = 8
 ASSUMED_DIARY_PAGES = 2
@@ -221,6 +254,30 @@ def read_users_file(path: Path) -> list[str]:
 
 def checkpoint_path(year: int) -> Path:
     return store_root() / "_batch" / f"{year}-checkpoint.json"
+
+
+def batch_lock_path(year: int) -> Path:
+    """Shared by ``batch_year`` CLI runs and the opt-in waitlist tick."""
+    return store_root() / "_batch" / f"{year}-batch.lock"
+
+
+@contextmanager
+def exclusive_batch_lock(year: int) -> Iterator[bool]:
+    path = batch_lock_path(year)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd = os.open(path, os.O_CREAT | os.O_RDWR, 0o644)
+    try:
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            yield False
+            return
+        try:
+            yield True
+        finally:
+            fcntl.flock(fd, fcntl.LOCK_UN)
+    finally:
+        os.close(fd)
 
 
 def report_path(year: int) -> Path:
@@ -529,7 +586,7 @@ def _profile_count(
     except Exception:
         return None, "blocked"
     kind = _classify(page)
-    if kind == "blocked":
+    if kind in ("blocked", "rate_limited", "other"):
         return None, "blocked"
     if kind != "ok":
         return None, "unparsed"
@@ -563,7 +620,7 @@ def _fetch_activity(
         except Exception:
             return found, "blocked", truncated
         kind = _classify(page)
-        if kind == "blocked":
+        if kind in ("blocked", "rate_limited", "other"):
             return found, "blocked", truncated
         if kind != "ok":
             return found, "done", truncated
@@ -600,7 +657,7 @@ def widen_small_diary(
         return payload
 
     probe = coverage.get("films_probe")
-    if force or probe not in ("done", "blocked"):
+    if force or probe != "done":
         count, state = _profile_count(
             str(payload.get("username") or ""),
             fetch=fetch,
@@ -615,7 +672,8 @@ def widen_small_diary(
     activity_probe = coverage.get("activity_probe")
     skip_activity = (
         not activity_fallback
-        or (not force and activity_probe in ("done", "blocked", "skipped"))
+        or (not force and activity_probe in ("done", "skipped"))
+        or coverage.get("films_probe") == "blocked"
     )
     if skip_activity:
         return payload
@@ -632,6 +690,8 @@ def widen_small_diary(
         sleeper=sleeper,
         page_delay=page_delay,
     )
+    if state == "blocked":
+        added_rows = []  # half a feed is not a result; the next run reads it again
     added = merge_activity(list(payload.get("entries") or []), added_rows)
     if added:
         payload["entries"] = list(payload.get("entries") or []) + added
@@ -718,7 +778,7 @@ def cache_plan(slugs: list[str], meta: dict[str, Any], posters: set[str]) -> dic
     poster_hits = poster_fetches = meta_hits = tmdb_lookups = 0
     for slug in slugs:
         row = meta.get(slug) if isinstance(meta.get(slug), dict) else {}
-        if row.get("poster_checked") or slug in posters:
+        if is_letterboxd_poster_url(row.get("poster_url")) or slug in posters:
             poster_hits += 1
         else:
             poster_fetches += 1
@@ -744,12 +804,21 @@ def apply_film_meta(payload: dict[str, Any], meta_by_slug: dict[str, dict[str, A
         meta = meta_by_slug.get(slug)
         if not meta:
             return
-        if meta.get("poster_url") and (
-            row.get("poster_url") != meta.get("poster_url") or row.get("poster_source") != meta.get("poster_source")
-        ):
-            row["poster_url"] = meta["poster_url"]
-            row["poster_source"] = meta.get("poster_source")
-            changed = True
+        meta_url = meta.get("poster_url")
+        if is_letterboxd_poster_url(meta_url):
+            if row.get("poster_url") != meta_url or row.get("poster_source") != "letterboxd":
+                row["poster_url"] = meta_url
+                row["poster_source"] = "letterboxd"
+                changed = True
+        elif is_letterboxd_poster_url(row.get("poster_url")):
+            if row.get("poster_source") != "letterboxd":
+                row["poster_source"] = "letterboxd"
+                changed = True
+        elif poster_source_for_url(meta_url) == "tmdb":
+            if row.get("poster_url") != meta_url or row.get("poster_source") != "tmdb":
+                row["poster_url"] = meta_url
+                row["poster_source"] = "tmdb"
+                changed = True
         for key in ("tmdb_id", "runtime", "directors", "cast", "genres"):
             if meta.get(key) is None:
                 continue
@@ -813,6 +882,7 @@ def default_enrich_film(slug: str, title: str, year: Optional[int], poster_url: 
         "cast": (details.get("cast") or [])[:10],
         "genres": details.get("genres") or [],
         "tmdb_poster": _tmdb_poster(details.get("poster_path")),
+        "tmdb_year": details.get("release_date") or None,
     }
 
 
@@ -839,8 +909,14 @@ def enrich_films(
         for slug, info in films.items():
             existing = meta.get(slug) if isinstance(meta.get(slug), dict) else {}
             poster = existing.get("poster_url") if isinstance(existing.get("poster_url"), str) else None
-            source = existing.get("poster_source") if existing.get("poster_source") in ("letterboxd", "tmdb") else None
-            checked = bool(existing.get("poster_checked")) and not force
+            # A stored Letterboxd poster is done. TMDB fallback rows are retried
+            # so a film that later gains a Letterboxd poster can be upgraded.
+            failed_before = int(resolver.stats.get("failed") or 0)
+            checked = (
+                bool(existing.get("poster_checked"))
+                and not force
+                and is_letterboxd_poster_url(poster)
+            )
             if checked:
                 counts["poster_cache_hits"] += 1
             elif not blocked:
@@ -858,8 +934,7 @@ def enrich_films(
                         counts["poster_cache_hits"] += 1
                     elif int(resolver.stats.get("fetched") or 0) > fetched_before:
                         counts["poster_fetches"] += 1
-                    poster = found if isinstance(found, str) and found else None
-                    source = "letterboxd" if poster else None
+                    poster = found if isinstance(found, str) and is_letterboxd_poster_url(found) else None
             if not force and existing.get("tmdb_fetched"):
                 tmdb: dict[str, Any] = existing
                 counts["meta_cache_hits"] += 1
@@ -872,20 +947,39 @@ def enrich_films(
             merged["title"] = info.get("title") or merged.get("title") or slug
             merged["year"] = info.get("year") if info.get("year") is not None else merged.get("year")
             merged["updated_at"] = _now()
+            film_year = merged.get("year")
+            tmdb_poster = tmdb.get("tmdb_poster") if isinstance(tmdb.get("tmdb_poster"), str) else None
+            tmdb_year = tmdb.get("tmdb_year")
+            year_ok = tmdb_year_matches(film_year, tmdb_year)
+            denied = slug in tmdb_poster_denylist()
+            # TMDB only when this run confirmed Letterboxd has no poster, the year matches,
+            # and the film is not one whose TMDB poster was cleared as a different movie.
+            fallback = (
+                tmdb_poster
+                if tmdb_poster and year_ok and checked and not denied and poster_source_for_url(tmdb_poster) == "tmdb"
+                else None
+            )
             if checked:
                 merged["poster_checked"] = True
-                if poster and source == "letterboxd":
-                    merged["poster_url"] = poster
-                    merged["poster_source"] = "letterboxd"
-                elif poster and source == "tmdb":
-                    merged["poster_url"] = poster
-                    merged["poster_source"] = "tmdb"
-                elif tmdb.get("tmdb_poster") and not poster:
-                    merged["poster_url"] = tmdb["tmdb_poster"]
-                    merged["poster_source"] = "tmdb"
-                else:
-                    merged["poster_url"] = poster
-                    merged["poster_source"] = source
+            # A failed film page is not proof that Letterboxd has no poster.
+            if checked and not poster and int(resolver.stats.get("failed") or 0) == failed_before:
+                merged["no_letterboxd_poster_at"] = merged["updated_at"]
+            elif poster or not checked or int(resolver.stats.get("failed") or 0) > failed_before:
+                merged.pop("no_letterboxd_poster_at", None)
+            if poster and is_letterboxd_poster_url(poster):
+                merged["poster_url"] = poster
+                merged["poster_source"] = "letterboxd"
+            elif fallback:
+                merged["poster_url"] = fallback
+                merged["poster_source"] = "tmdb"
+            elif not checked and not denied and poster_source_for_url(existing.get("poster_url")) == "tmdb":
+                # Letterboxd could not be checked this run (blocked): keep what was there.
+                # Once Letterboxd is checked, an old TMDB poster is never carried forward.
+                merged["poster_url"] = existing.get("poster_url")
+                merged["poster_source"] = "tmdb"
+            else:
+                merged["poster_url"] = None
+                merged["poster_source"] = None
             if tmdb.get("tmdb_fetched"):
                 merged["tmdb_fetched"] = True
                 merged["tmdb_id"] = tmdb.get("tmdb_id")
@@ -893,14 +987,19 @@ def enrich_films(
                 merged["directors"] = tmdb.get("directors") or []
                 merged["cast"] = tmdb.get("cast") or []
                 merged["genres"] = tmdb.get("genres") or []
-                if not merged.get("poster_url") and tmdb.get("tmdb_poster"):
-                    merged["poster_url"] = tmdb["tmdb_poster"]
-                    merged["poster_source"] = "tmdb"
-                    # A challenged film page is not a finished poster check: the next run tries Letterboxd again.
-                    if checked:
-                        merged["poster_checked"] = True
+                if tmdb.get("tmdb_poster"):
+                    merged["tmdb_poster"] = tmdb.get("tmdb_poster")
+                if tmdb.get("tmdb_year"):
+                    merged["tmdb_year"] = tmdb.get("tmdb_year")
             elif not existing.get("tmdb_fetched"):
                 merged["tmdb_fetched"] = False
+            if merged.get("poster_url"):
+                merged["poster_source"] = truthful_poster_source(
+                    merged["poster_url"], merged.get("poster_source")
+                )
+                if merged["poster_source"] == "letterboxd" and not is_letterboxd_poster_url(merged["poster_url"]):
+                    merged["poster_url"] = None
+                    merged["poster_source"] = None
             meta[slug] = merged
             dirty += 1
             if dirty % 25 == 0:
@@ -912,15 +1011,18 @@ def enrich_films(
 
 
 def _film_row(meta: dict[str, Any]) -> dict[str, Any]:
-    source = meta.get("poster_source")
-    if source not in ("letterboxd", "tmdb"):
-        source = None
+    poster = meta.get("poster_url") if isinstance(meta.get("poster_url"), str) else None
+    source = truthful_poster_source(poster, meta.get("poster_source"))
+    if source == "letterboxd" and not is_letterboxd_poster_url(poster):
+        poster, source = None, None
+    elif source not in ("letterboxd", "tmdb"):
+        poster, source = None, None
     year = meta.get("year")
     return {
         "slug": meta["slug"],
         "title": meta.get("title"),
         "year": year if isinstance(year, int) else None,
-        "poster_url": meta.get("poster_url"),
+        "poster_url": poster,
         "poster_source": source,
         "tmdb_id": meta.get("tmdb_id"),
         "runtime": meta.get("runtime") if isinstance(meta.get("runtime"), int) else None,
@@ -987,21 +1089,44 @@ def scrape_with_backoff(
     for attempt in range(attempts):
         if attempt:
             sleeper(retry_delay)
+        requested: list[str] = []
+
+        def strict_fetch(url: str, timeout: int) -> FetchedPage:
+            # scrape_diary_year ends the walk on a failed page and returns what it has.
+            later_page = "/page/" in url
+            if requested and not later_page:
+                sleeper(page_delay)
+            requested.append(url)
+            page = fetch(url, timeout)
+            if any(k.lower() == "cf-mitigated" and v for k, v in (page.headers or {}).items()):
+                raise DiaryYearError("scrape_blocked", f"Letterboxd challenged {url}.")
+            kind = _classify(page)
+            if kind == "other":
+                raise DiaryYearError("network_error", f"Letterboxd answered HTTP {page.status_code} for {url}.")
+            if later_page and kind in ("ok", "not_found", "private"):
+                if kind != "ok" or not parse_diary_html(page.text)[0]:
+                    raise DiaryYearError("incomplete_diary", f"Diary page {url} was expected but had no entries (HTTP {page.status_code}).")
+            return page
+
         try:
             payload = scrape_diary_year(
                 username,
                 year,
-                fetch=fetch,
+                fetch=strict_fetch,
                 sleeper=sleeper,
                 deadline_seconds=deadline_seconds,
                 allow_rss=False,
                 page_delay=page_delay,
                 attach_posters=False,
             )
+            try:
+                attach_reviews(payload, fetch=fetch, sleeper=sleeper, page_delay=page_delay)
+            except Exception:
+                logger.warning("reviews listing failed for %s; keeping diary only", username)
             return payload, None
         except DiaryYearError as exc:
             error = exc
-            if exc.code not in ("scrape_blocked", "network_error"):
+            if exc.code not in RETRYABLE:
                 break
     return None, error
 
@@ -1014,11 +1139,89 @@ def _writes_db(store: str) -> bool:
     return store in ("supabase", "both")
 
 
-def _save_diary(payload: dict[str, Any], store: str) -> None:
+def _save_diary(payload: dict[str, Any], store: str, *, scraped: bool = False) -> None:
+    """generated_at is when the diary was scraped. Repainting posters keeps it."""
+    username, year = str(payload["username"]).strip().lower(), int(payload["year"])
+    stamp = _now() if scraped or not payload.get("generated_at") else payload["generated_at"]
+    payload["generated_at"] = stamp
     if _writes_json(store):
-        write_stored_year(payload)
+        path = write_stored_year(payload)
+        if not scraped:
+            _atomic_json(path, {**payload, "username": username, "stored": True})
         return
-    _atomic_json(work_payload_path(str(payload["username"]), int(payload["year"])), payload)
+    _atomic_json(work_payload_path(username, year), payload)
+
+
+class _BatchPosters:
+    """Poster lookups for one run: each slug once, and none from Letterboxd after a block."""
+
+    def __init__(self, resolver: PosterResolver):
+        self.resolver = resolver
+        self.stats = resolver.stats
+        self.seen: dict[str, Optional[str]] = {}
+        self.blocked = False
+        self.failures = 0
+        self.unresolved: set[str] = set()
+
+    def resolve(self, slug: str) -> Optional[str]:
+        if slug in self.seen:
+            return self.seen[slug]
+        if self.blocked:
+            cached = (getattr(self.resolver, "cache", None) or {}).get(slug)
+            if cached:
+                return cached
+            self.unresolved.add(slug)
+            raise LetterboxdBlocked("Letterboxd requests stopped for this run")
+        failed_before = int(self.stats.get("failed") or 0)
+        hits_before = int(self.stats.get("cache_hits") or 0)
+        try:
+            found = self.resolver.resolve(slug)
+        except LetterboxdBlocked:
+            self.blocked = True
+            self.unresolved.add(slug)
+            raise
+        if int(self.stats.get("failed") or 0) > failed_before:
+            self.unresolved.add(slug)
+            self.failures += 1
+            if self.failures >= MAX_CONSECUTIVE_BLOCKS:
+                self.blocked = True
+                raise LetterboxdBlocked(f"{self.failures} film pages failed in a row")
+            return found
+        if int(self.stats.get("cache_hits") or 0) == hits_before:
+            self.failures = 0
+        self.seen[slug] = found
+        return found
+
+    def close(self) -> None:
+        self.resolver.close()
+
+
+def _poster_rows(payload: Any) -> list[tuple[str, dict[str, Any]]]:
+    if not isinstance(payload, dict):
+        return []
+    stats = payload.get("stats") if isinstance(payload.get("stats"), dict) else {}
+    found = []
+    for row in [*(payload.get("entries") or []), *(stats.get("top_rated") or [])]:
+        if isinstance(row, dict):
+            slug = (str(row.get("slug") or "") or (film_slug(row.get("film_url")) or "")).lower()
+            if slug:
+                found.append((slug, row))
+    return found
+
+
+def keep_letterboxd_posters(payload: dict[str, Any], previous: Any, catalog: dict[str, dict[str, Any]]) -> bool:
+    """Give every row the Letterboxd poster already known from films or the stored wrap."""
+    known = {slug: row["poster_url"] for slug, row in _poster_rows(previous) if is_letterboxd_poster_url(row.get("poster_url"))}
+    changed = False
+    for slug, row in _poster_rows(payload):
+        if is_letterboxd_poster_url(row.get("poster_url")):
+            continue
+        url = (catalog.get(slug) or {}).get("poster_url")
+        url = url if is_letterboxd_poster_url(url) else known.get(slug)
+        if url:
+            row["poster_url"], row["poster_source"] = url, "letterboxd"
+            changed = True
+    return changed
 
 
 def _same_job(
@@ -1068,8 +1271,8 @@ def _format_posters(film_map: dict[str, Any], meta: dict[str, Any], enrich_stats
     line = f"posters: letterboxd={counts['letterboxd']}, tmdb={counts['tmdb']}, none={counts['none']}"
     if enrich_stats.get("poster_blocked"):
         line += (
-            "\nWARNING: Letterboxd blocked the poster fetch, so the rest fell back to TMDB."
-            " Re-run from a home connection to get Letterboxd posters."
+            "\nWARNING: Letterboxd blocked or kept failing the poster fetch, so remaining films"
+            " have no new Letterboxd poster. Wait, then rerun the same command from a home connection."
         )
     return line
 
@@ -1078,6 +1281,7 @@ def _format_dry_run(info: dict[str, Any]) -> str:
     est = info["estimate"]
     lines = [
         f"targets {info['target_count']} = seeds {info['seeds']} + waitlist {info['waitlist']} + listed users {info.get('listed_users', 0)} + follower names {info['follower_names']}, deduped",
+        *([f"already saved, left untouched {info['already_saved']}"] if info.get("already_saved") is not None else []),
         f"fresh skip {info['fresh_skip']}",
         f"checkpoint skip {info['checkpoint_skip']}",
         f"to scrape {est['users_to_scrape']}",
@@ -1090,7 +1294,7 @@ def _format_dry_run(info: dict[str, Any]) -> str:
         f"film meta cache hits {info['meta_cache_hits']}",
         f"tmdb lookups {est['tmdb_lookups']} ({est['tmdb_requests']} requests, search + details, disk-cached, 25 req/s)",
         f"eta {format_eta(est['eta_seconds'])} of polite gaps ({est['eta_seconds']}s)",
-        "A Cloudflare challenge adds one 90s wait and a second attempt. That is not in the ETA.",
+        "A Cloudflare challenge or rate limit adds one 90s wait and a second attempt. That is not in the ETA.",
     ]
     for err in info.get("follower_errors") or []:
         lines.append(f"FOLLOWERS FAILED for {err['seed']}: {err['code']} - {err['message']} (its followers are not in the targets)")
@@ -1191,11 +1395,11 @@ def _needs_network(existing: Optional[dict[str, Any]], *, force: bool, fresh: bo
     if _dated_count(existing) > TINY_MAX:
         return False
     coverage = existing.get("coverage") or {}
-    if coverage.get("films_probe") not in ("done", "blocked"):
+    if coverage.get("films_probe") != "done":
         return True
     if not activity_fallback:
         return False
-    return coverage.get("activity_probe") not in ("done", "blocked", "skipped")
+    return coverage.get("activity_probe") not in ("done", "skipped")
 
 
 def run_batch(
@@ -1204,6 +1408,7 @@ def run_batch(
     year: int,
     include_waitlist: bool = False,
     force: bool = False,
+    missing_only: bool = False,
     dry_run: bool = False,
     activity_fallback: bool = False,
     store: str = "both",
@@ -1214,7 +1419,7 @@ def run_batch(
     user_delay: float = BATCH_USER_DELAY_SECONDS,
     film_delay: float = FILM_DELAY_SECONDS,
     retry_delay: float = PAGE_RETRY_DELAY_SECONDS,
-    deadline_seconds: float = USER_DEADLINE_SECONDS,
+    deadline_seconds: Optional[float] = None,
     users: Optional[list[str]] = None,
     load_waitlist: Optional[Callable[[], list[str]]] = None,
     read_followers_fn: Optional[Callable[..., dict[str, Any]]] = None,
@@ -1230,7 +1435,12 @@ def run_batch(
 ) -> dict[str, Any]:
     if store not in ("json", "supabase", "both"):
         raise DiaryYearError("bad_store", "Store must be json, supabase, or both.")
+    if missing_only and (force or not _writes_db(store)):
+        raise DiaryYearError("bad_flags", "--missing-only needs --store both or supabase and cannot be combined with --force.")
     fetch = fetch or chrome131_fetch
+    if deadline_seconds is None:
+        # Long enough for the longest diary at this pace.
+        deadline_seconds = MAX_PAGES * (page_delay + PAGE_TIMEOUT_SECONDS)
     reader = read_followers_fn or read_followers
     enrich = enrich_film or default_enrich_film
     clock = now or datetime.now(timezone.utc)
@@ -1280,7 +1490,10 @@ def run_batch(
         except DiaryYearError as exc:
             follower_errors.append({"seed": seed, "code": exc.code, "message": exc.message})
             print(f"FOLLOWERS FAILED for {seed}: {exc.code} - {exc.message}", flush=True)
-            listing = {"followers": [], "pages": [], "reported_count": None}
+            followers_by_seed[seed] = []  # not checkpointed, so the next run reads it again
+            if exc.code in RETRYABLE and not dry_run:
+                raise DiaryYearError(exc.code, f"Stopped before scraping: followers of {seed} could not be read. {exc.message}")
+            continue
         names = [str(name) for name in (listing.get("followers") or [])]
         pages = listing.get("pages") or []
         followers_by_seed[seed] = names
@@ -1297,6 +1510,22 @@ def run_batch(
     if not targets:
         raise DiaryYearError("no_targets", "No usernames left after cleaning the seeds and the waitlist.")
 
+    previous_wraps: Optional[dict[str, dict[str, Any]]] = None
+    already_saved: Optional[int] = None
+    retry_saved: set[str] = set()
+    if missing_only:
+        previous_wraps = (load_wraps or load_wraps_sync)(year)
+        if previous_wraps is None:
+            raise DiaryYearError("supabase_unreadable", "Could not read year_wrapped, so nothing was scraped or written.")
+        pending = [name for name in targets if name not in previous_wraps or previous_wraps[name].get("status") in RETRY_STATUSES]
+        already_saved = len(targets) - len(pending)
+        retry_saved = {name for name in pending if name in previous_wraps}
+        targets = pending
+
+    def _fresh(name: str) -> bool:
+        # A stored row that needs a rescrape is never answered with the old local copy.
+        return (not force) and name not in retry_saved and is_fresh(existing_by_user[name], now=clock, fresh_days=fresh_days)
+
     follower_name_count = sum(len(names) for names in followers_by_seed.values())
     meta_path = film_meta or default_film_meta_path()
     poster_path = poster_cache or default_poster_cache_path()
@@ -1311,9 +1540,9 @@ def run_batch(
     activity_cap = 0
     for name in targets:
         existing = existing_by_user[name]
-        fresh = (not force) and is_fresh(existing, now=clock, fresh_days=fresh_days)
+        fresh = _fresh(name)
         done = state["done"].get(name) if resume else None
-        skipped_checkpoint = (not force) and isinstance(done, dict) and done.get("status") in ("scrape_blocked", "private_or_missing") and _stamp_fresh(done.get("finished_at"), now=clock, fresh_days=fresh_days)
+        skipped_checkpoint = (not force) and isinstance(done, dict) and done.get("status") == "private_or_missing" and _stamp_fresh(done.get("finished_at"), now=clock, fresh_days=fresh_days)
         if skipped_checkpoint and not fresh:
             checkpoint_skip.append(name)
             continue
@@ -1321,12 +1550,12 @@ def run_batch(
             fresh_skip.append(name)
             coverage = (existing or {}).get("coverage") or {}
             dated = _dated_count(existing or {})
-            if dated <= TINY_MAX and coverage.get("films_probe") not in ("done", "blocked"):
+            if dated <= TINY_MAX and coverage.get("films_probe") != "done":
                 films_probes += 1
             if (
                 activity_fallback
                 and dated <= TINY_MAX
-                and coverage.get("activity_probe") not in ("done", "blocked", "skipped")
+                and coverage.get("activity_probe") not in ("done", "skipped")
                 and (coverage.get("films_watched_count") is None or int(coverage.get("films_watched_count") or 0) > dated)
             ):
                 activity_cap += ACTIVITY_PAGE_CAP
@@ -1358,6 +1587,7 @@ def run_batch(
         "waitlist": len([clean_username(name) for name in waitlist if clean_username(name)]),
         "follower_names": follower_name_count,
         "listed_users": len(listed),
+        "already_saved": already_saved,
         "fresh_skip": len(fresh_skip),
         "checkpoint_skip": len(checkpoint_skip),
         "unique_films": plan["unique_films"],
@@ -1382,16 +1612,148 @@ def run_batch(
     rows: list[dict[str, Any]] = []
     payloads: dict[str, dict[str, Any]] = {}
     gap = False
+    if resolver is None:
+        resolver = PosterResolver(fetch=fetch, delay=film_delay, sleeper=sleeper, cache_path=poster_path)
+    poster_lookup = _BatchPosters(resolver)
+    film_map: dict[str, dict[str, Any]] = {}
+    enrich_stats: dict[str, Any] = {
+        "poster_fetches": 0, "poster_cache_hits": 0, "tmdb_lookups": 0, "meta_cache_hits": 0, "poster_blocked": False,
+    }
+    supabase_errors: list[dict[str, Any]] = []
+    films_upserted = 0
+    wraps_upserted = 0
+    if _writes_db(store) and not missing_only:
+        previous_wraps = (load_wraps or load_wraps_sync)(year)
+        if previous_wraps is None:
+            raise DiaryYearError("supabase_unreadable", "Could not read year_wrapped, so nothing was scraped or written.")
+    catalog: dict[str, dict[str, Any]] = {}
+    held_back: list[str] = []
+    saved_upto = 0
 
-    for username in targets:
+    def save_progress() -> None:
+        """Enrich, paint, and upsert the users finished since the last save."""
+        nonlocal saved_upto, films_upserted, wraps_upserted
+        chunk_rows = rows[saved_upto:]
+        saved_upto = len(rows)
+        if not chunk_rows:
+            return
+        chunk = {row["username"]: payloads[row["username"]] for row in chunk_rows if row["username"] in payloads}
+        new_films = {slug: info for slug, info in collect_films(list(chunk.values())).items() if slug not in film_map}
+        film_map.update(new_films)
+        cache = getattr(resolver, "cache", None) or {}
+        ordered = dict(sorted(new_films.items(), key=lambda item: item[0] not in cache))
+        stats = enrich_films(
+            ordered,
+            meta=meta,
+            meta_path=meta_path,
+            resolver=poster_lookup,
+            enrich_film=enrich,
+            force=force,
+        )
+        for key, value in stats.items():
+            enrich_stats[key] = (enrich_stats[key] or value) if key == "poster_blocked" else enrich_stats[key] + value
+        if poster_lookup.blocked:
+            for slug in new_films:
+                if slug not in poster_lookup.seen and not is_letterboxd_poster_url((meta.get(slug) or {}).get("poster_url")):
+                    poster_lookup.unresolved.add(slug)
+        for payload in chunk.values():
+            if (payload.get("coverage") or {}).get("partial"):
+                continue
+            if apply_film_meta(payload, meta):
+                _save_diary(payload, store)
+        if not _writes_db(store):
+            return
+
+        film_rows = [_film_row(meta[slug]) for slug in new_films if isinstance(meta.get(slug), dict)]
+        wanted = [row["slug"] for row in film_rows if row.get("slug")]
+        wanted += [slug for slug in collect_films(list(chunk.values())) if slug not in catalog and slug not in new_films]
+        existing_films = load_films_sync(wanted) if wanted else {}
+        if existing_films is None:
+            # Without films we cannot tell which posters are already stored.
+            supabase_errors.append({"table": "films", "count": len(film_rows), "skipped": "films_unreadable"})
+            held_back.extend(row["username"] for row in chunk_rows)
+            return
+        safe_films = [merge_film(existing_films.get(film["slug"]), film) for film in film_rows]
+        catalog.update(existing_films)
+        catalog.update({film["slug"]: film for film in safe_films})
+        for start in range(0, len(safe_films), 100):
+            part = safe_films[start:start + 100]
+            if writer("films", part, "slug"):
+                films_upserted += len(part)
+            else:
+                supabase_errors.append({"table": "films", "count": len(part)})
+        for row in chunk_rows:
+            username = row["username"]
+            body = payloads.get(username)
+            detail = str(row.get("status") or "failed")
+            previous = (previous_wraps or {}).get(username)
+            if isinstance(body, dict) and (body.get("coverage") or {}).get("partial"):
+                detail = "partial"
+            elif isinstance(body, dict):
+                if keep_letterboxd_posters(body, (previous or {}).get("payload"), catalog):
+                    _save_diary(body, store)
+                unfinished = [
+                    slug for slug, entry in _poster_rows(body)
+                    if slug in poster_lookup.unresolved
+                    and not is_letterboxd_poster_url(entry.get("poster_url"))
+                    and not (catalog.get(slug) or {}).get("poster_url")
+                ]
+                if unfinished:
+                    held_back.append(username)
+                    row["held_back"] = True
+                    continue
+            attempt = {
+                "username": username,
+                "year": year,
+                "detail_status": detail,
+                "payload": body,
+                "stats": body.get("stats") if isinstance(body, dict) else None,
+                "entry_count": int(row.get("entry_count") or 0),
+                "reason": row.get("reason"),
+                "source": row.get("source"),
+                "last_error": None if payload_is_good(body, detail) else (row.get("reason") or detail),
+            }
+            record = apply_wrap_result(previous, attempt)
+            record["generated_at"] = _now()
+            if writer("year_wrapped", [record], "username,year"):
+                wraps_upserted += 1
+            else:
+                supabase_errors.append({"table": "year_wrapped", "username": username})
+
+    # Users that failed last time go last, oldest failure first, so a rerun is not stuck behind them.
+    failed_before = {
+        name: str(done.get("attempted_at") or done.get("finished_at") or "")
+        for name, done in state["done"].items()
+        if isinstance(done, dict) and (done.get("status") in ("scrape_blocked", "partial") or done.get("probe_failed"))
+    }
+    targets = sorted(targets, key=lambda name: (name in failed_before, failed_before.get(name, "")))
+    failures = 0
+    reached = False  # Letterboxd answered normally at least once in this run
+    stopped: Optional[str] = None
+    not_attempted: list[str] = []
+
+    def _count_failure(name: str) -> int:
+        # A user that also failed last time, after others worked now, points at that account.
+        return failures if name in failed_before and reached else failures + 1
+
+    for position, username in enumerate(targets):
+        if failures >= MAX_FAILURES_IN_A_ROW:
+            stopped = f"{failures} users in a row were blocked or failed"
+            not_attempted = targets[position:]
+            poster_lookup.blocked = True
+            print(f"STOPPED: {stopped}. Saving finished users; {len(not_attempted)} not attempted.", flush=True)
+            break
+        if len(rows) - saved_upto >= SAVE_EVERY:
+            save_progress()
         existing = existing_by_user[username]
-        fresh = (not force) and is_fresh(existing, now=clock, fresh_days=fresh_days)
+        existing = existing_by_user[username]
+        fresh = _fresh(username)
         done = state["done"].get(username) if resume else None
         if (
             not fresh
             and not force
             and isinstance(done, dict)
-            and done.get("status") in ("scrape_blocked", "private_or_missing")
+            and done.get("status") == "private_or_missing"
             and _stamp_fresh(done.get("finished_at"), now=clock, fresh_days=fresh_days)
         ):
             rows.append({
@@ -1440,12 +1802,20 @@ def run_batch(
                 "kept_previous": existing is not None,
             }
             rows.append(row)
-            state["done"][username] = {**row, "finished_at": _now()}
+            if error is not None and error.code in RETRYABLE:
+                failures = _count_failure(username)
+            else:
+                failures, reached = 0, True
+            state["done"][username] = {**row, "error_code": error.code if error is not None else "scrape_failed", "attempted_at": _now()}
+            if classified["status"] == "private_or_missing":
+                state["done"][username]["finished_at"] = _now()
             _atomic_json(cp_file, state)
-            print(f"{username} {classified['status']}", flush=True)
+            kept = " (previous diary kept)" if existing is not None else ""
+            print(f"[{position + 1}/{len(targets)}] {username} {classified['status']}: {classified['reason']}{kept}", flush=True)
             continue
 
         partial = bool((payload.get("coverage") or {}).get("partial"))
+        probe_failed = False
         if not partial:
             before_body = (
                 copy.deepcopy(payload.get("entries")),
@@ -1462,15 +1832,23 @@ def run_batch(
                     activity_fallback=activity_fallback,
                     force=force,
                 )
+                probes = payload.get("coverage") or {}
+                if probes.get("films_probe") == "blocked" or (activity_fallback and probes.get("activity_probe") == "blocked"):
+                    probe_failed = True
+                    failures = _count_failure(username)
+                    print(f"WARNING: {username}: profile or activity request failed; the next run retries it.", flush=True)
+                else:
+                    failures, reached = 0, True
             signals = _signals(payload)
             classified = classify_account(year=year, **signals)
             payload["account_status"] = classified["status"]
             payload["account_reason"] = classified["reason"]
             after_body = (payload.get("entries"), payload.get("coverage"), payload.get("stats"))
-            if scraped_now or before_body != after_body:
-                _save_diary(payload, store)
+            if scraped_now or before_body != after_body or (_writes_json(store) and not stored_year_path(username, year).is_file()):
+                _save_diary(payload, store, scraped=scraped_now)
             payloads[username] = payload
         else:
+            failures = 0
             signals = _signals(payload)
             classified = classify_account(year=year, partial=True, error_message="The diary hit the page cap and was not stored.")
             payloads[username] = payload
@@ -1487,90 +1865,44 @@ def run_batch(
             "reviews_known": signals["reviews_known"],
         }
         rows.append(row)
-        state["done"][username] = {**{k: row[k] for k in ("username", "status", "reason", "entry_count", "source")}, "finished_at": _now()}
+        state["done"][username] = {
+            **{k: row[k] for k in ("username", "status", "reason", "entry_count", "source")},
+            ("attempted_at" if partial else "finished_at"): _now(),
+            **({"probe_failed": True} if probe_failed else {}),
+        }
         _atomic_json(cp_file, state)
-        print(f"{username} {classified['status']} entries={row['entry_count']}", flush=True)
+        print(f"[{position + 1}/{len(targets)}] {username} {classified['status']} entries={row['entry_count']}", flush=True)
 
-    film_map = collect_films(list(payloads.values()))
-    if resolver is None:
-        resolver = PosterResolver(fetch=fetch, delay=film_delay, sleeper=sleeper, cache_path=poster_path)
-    enrich_stats = enrich_films(
-        film_map,
-        meta=meta,
-        meta_path=meta_path,
-        resolver=resolver,
-        enrich_film=enrich,
-        force=force,
-    )
-    for payload in payloads.values():
-        if (payload.get("coverage") or {}).get("partial"):
-            continue
-        if apply_film_meta(payload, meta):
-            _save_diary(payload, store)
-
-    supabase_errors: list[dict[str, Any]] = []
-    films_upserted = 0
-    wraps_upserted = 0
-    if _writes_db(store):
-        film_rows = [_film_row(meta[slug]) for slug in film_map if isinstance(meta.get(slug), dict)]
-        existing_films = load_films_sync([row["slug"] for row in film_rows if row.get("slug")])
-        safe_films: list[dict[str, Any]] = []
-        for film in film_rows:
-            if existing_films is None:
-                if not film.get("poster_url"):
-                    continue
-                safe_films.append(film)
-            else:
-                safe_films.append(merge_film(existing_films.get(film["slug"]), film))
-        for start in range(0, len(safe_films), 100):
-            chunk = safe_films[start:start + 100]
-            if writer("films", chunk, "slug"):
-                films_upserted += len(chunk)
-            else:
-                supabase_errors.append({"table": "films", "count": len(chunk)})
-        previous_wraps = (load_wraps or load_wraps_sync)(year)
-        seen_upsert: set[str] = set()
-        for row in rows:
-            username = row["username"]
-            if username in seen_upsert:
-                continue
-            seen_upsert.add(username)
-            body = payloads.get(username)
-            detail = str(row.get("status") or "failed")
-            if isinstance(body, dict) and (body.get("coverage") or {}).get("partial"):
-                detail = "partial"
-            attempt = {
-                "username": username,
-                "year": year,
-                "detail_status": detail,
-                "payload": body,
-                "stats": body.get("stats") if isinstance(body, dict) else None,
-                "entry_count": int(row.get("entry_count") or 0),
-                "reason": row.get("reason"),
-                "source": row.get("source"),
-                "last_error": None if payload_is_good(body, detail) else (row.get("reason") or detail),
-            }
-            if previous_wraps is None and not payload_is_good(body, detail):
-                supabase_errors.append({
-                    "table": "year_wrapped",
-                    "username": username,
-                    "skipped": "previous_unreadable",
-                })
-                continue
-            previous = None if previous_wraps is None else previous_wraps.get(username)
-            record = apply_wrap_result(previous, attempt)
-            record["generated_at"] = _now()
-            if writer("year_wrapped", [record], "username,year"):
-                wraps_upserted += 1
-            else:
-                supabase_errors.append({"table": "year_wrapped", "username": username})
+    if not stopped and failures >= MAX_FAILURES_IN_A_ROW:
+        stopped = f"{failures} users in a row were blocked or failed"
+        poster_lookup.blocked = True
+    save_progress()
+    poster_lookup.close()
+    enrich_stats["poster_blocked"] = bool(enrich_stats["poster_blocked"] or poster_lookup.blocked)
 
     if _writes_json(store) and cleaned_seeds:
         rebuild_index(year, cleaned_seeds[0])
 
-    summary = _format_summary(rows) + "\n" + _format_posters(film_map, meta, enrich_stats)
-    print("\n" + summary, flush=True)
     report_file = report or report_path(year)
+    failed_rows = [row for row in rows if row["status"] in ("scrape_blocked", "partial")]
+    lines = [_format_summary(rows), _format_posters(film_map, meta, enrich_stats)]
+    if _writes_db(store):
+        lines.append(f"supabase: wraps saved={wraps_upserted}, films saved={films_upserted}, errors={len(supabase_errors)}")
+        for err in supabase_errors[:10]:
+            lines.append(f"  SUPABASE ERROR {json.dumps(err)}")
+    for err in follower_errors:
+        lines.append(f"FOLLOWERS FAILED for {err['seed']}: {err['code']} - {err['message']}")
+    if failed_rows:
+        lines.append(f"FAILED ({len(failed_rows)}), retried on the next run: " + ", ".join(row["username"] for row in failed_rows))
+    if already_saved is not None:
+        lines.append(f"already saved, left untouched: {already_saved}")
+    if held_back:
+        lines.append(f"HELD BACK ({len(held_back)}), posters unfinished so not written to Supabase. Rerun the same command: " + ", ".join(held_back))
+    if stopped:
+        lines.append(f"STOPPED EARLY: {stopped}. {len(not_attempted)} user(s) not attempted. Wait before rerunning the same command.")
+    lines.append(f"report: {report_file}")
+    summary = "\n".join(lines)
+    print("\n" + summary, flush=True)
     report_body = {
         "year": year,
         "seeds": cleaned_seeds,
@@ -1580,6 +1912,10 @@ def run_batch(
         "finished_at": _now(),
         "targets": targets,
         "follower_errors": follower_errors,
+        "stopped": stopped,
+        "not_attempted": not_attempted,
+        "held_back": held_back,
+        "failed": [row["username"] for row in failed_rows],
         "rows": rows,
         "enrich": enrich_stats,
         "films_upserted": films_upserted,
@@ -1596,6 +1932,10 @@ def run_batch(
         "supabase_errors": supabase_errors,
         "report": str(report_file),
         "enrich": enrich_stats,
+        "stopped": stopped,
+        "not_attempted": not_attempted,
+        "held_back": held_back,
+        "follower_errors": follower_errors,
     }
 
 
@@ -1607,6 +1947,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     parser.add_argument("--include-waitlist", action="store_true", help="Add usernames from year_requests (ops credentials).")
     parser.add_argument("--year", type=int, default=2026)
     parser.add_argument("--force", action="store_true", help="Re-scrape even if a stored diary is still fresh.")
+    parser.add_argument("--missing-only", action="store_true", help="Catch-up: only users with no year_wrapped row or a failed/needs_rescrape one.")
     parser.add_argument("--dry-run", action="store_true", help="Print target counts, cache hits, and an ETA. Writes nothing.")
     parser.add_argument("--activity-fallback", action="store_true", help="For 0–4 dated entries, add films the activity feed logged in that year.")
     parser.add_argument("--store", choices=("json", "supabase", "both"), default="both")
@@ -1615,6 +1956,15 @@ def main(argv: Optional[list[str]] = None) -> int:
     parser.add_argument("--page-delay", type=float, default=BATCH_PAGE_DELAY_SECONDS)
     parser.add_argument("--film-delay", type=float, default=FILM_DELAY_SECONDS)
     args = parser.parse_args(argv)
+    if os.getenv("RENDER", "").lower() == "true":
+        parser.error("batch_year runs on the home laptop only")
+    for flag, value, floor in (
+        ("--page-delay", args.page_delay, BATCH_PAGE_DELAY_SECONDS),
+        ("--user-delay", args.user_delay, BATCH_USER_DELAY_SECONDS),
+        ("--film-delay", args.film_delay, FILM_DELAY_SECONDS),
+    ):
+        if not value >= floor:
+            parser.error(f"{flag} must be at least {floor:g} seconds")
     users = [part.strip() for part in args.users.split(",") if part.strip()]
     if args.users_file:
         try:
@@ -1622,28 +1972,49 @@ def main(argv: Optional[list[str]] = None) -> int:
         except OSError as exc:
             print(json.dumps({"ok": False, "code": "users_file", "message": str(exc)}, ensure_ascii=False, indent=2))
             return 2
-    try:
-        result = run_batch(
-            seeds=[part.strip() for part in args.seeds.split(",") if part.strip()],
-            users=users,
-            year=args.year,
-            include_waitlist=args.include_waitlist,
-            force=args.force,
-            dry_run=args.dry_run,
-            activity_fallback=args.activity_fallback,
-            store=args.store,
-            fresh_days=args.fresh_days,
-            page_delay=args.page_delay,
-            user_delay=args.user_delay,
-            film_delay=args.film_delay,
+    with exclusive_batch_lock(args.year) as held:
+        if not held:
+            print(json.dumps({
+                "ok": False,
+                "code": "batch_running",
+                "message": "Another batch_year run or waitlist tick holds the lock. Wait, or stop the timer first.",
+            }, ensure_ascii=False, indent=2))
+            return 2
+        try:
+            result = run_batch(
+                seeds=[part.strip() for part in args.seeds.split(",") if part.strip()],
+                users=users,
+                year=args.year,
+                include_waitlist=args.include_waitlist,
+                force=args.force,
+                missing_only=args.missing_only,
+                dry_run=args.dry_run,
+                activity_fallback=args.activity_fallback,
+                store=args.store,
+                fresh_days=args.fresh_days,
+                page_delay=args.page_delay,
+                user_delay=args.user_delay,
+                film_delay=args.film_delay,
+            )
+            if not result.get("dry_run"):
+                from app.services.verify_posters import check_after_batch
+
+                if not check_after_batch(result, year=args.year, store=args.store):
+                    return 1
+        except DiaryYearError as exc:
+            print(json.dumps({"ok": False, "code": exc.code, "message": exc.message}, ensure_ascii=False, indent=2))
+            return 2
+        if result.get("dry_run"):
+            return 0
+        bad = (
+            any(row["status"] in ("scrape_blocked", "partial") for row in result["rows"])
+            or bool(result.get("supabase_errors"))
+            or bool(result.get("stopped"))
+            or bool(result.get("held_back"))
+            or bool(result.get("follower_errors"))
+            or bool((result.get("enrich") or {}).get("poster_blocked"))
         )
-    except DiaryYearError as exc:
-        print(json.dumps({"ok": False, "code": exc.code, "message": exc.message}, ensure_ascii=False, indent=2))
-        return 2
-    if result.get("dry_run"):
-        return 0
-    bad = any(row["status"] in ("scrape_blocked", "partial") for row in result["rows"]) or bool(result.get("supabase_errors"))
-    return 1 if bad else 0
+        return 1 if bad else 0
 
 
 if __name__ == "__main__":

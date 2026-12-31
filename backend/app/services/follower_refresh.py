@@ -15,16 +15,9 @@ that run also refreshes everyone already on the list. There is no webhook.
 
     10 4 * * * cd /path/to/movieswrapped/backend && python -m app.services.follower_refresh --seed semihmutsuz
 
-Poster URLs can be filled later without touching Letterboxd. That path only
-calls TMDB for each stored ``stats.top_rated`` row that is still missing a
-poster. It needs ``TMDB_API_KEY`` and never fetches diary HTML:
-
-    cd backend
-    export TMDB_API_KEY=...
-    python -m app.services.follower_refresh --enrich-posters --year 2026
-
 Letterboxd's own poster for every top-rated film comes from the film page
-(--letterboxd-posters, run from a home IP). TMDB is only the fallback, and
+(--letterboxd-posters, run from a home IP). When Letterboxd has no poster,
+TMDB is the last-resort fallback, and only when the release year matches.
 --overwrite replaces poster URLs that are already stored:
 
     python -m app.services.follower_refresh --letterboxd-posters --overwrite --year 2026
@@ -36,8 +29,7 @@ and try that request once more. A failure leaves any file already stored.
 
 Diary HTML is Cloudflare-challenged from this project's datacenter hosts. Run
 the scrape command from a home network. Commit backend/data/year_wrapped
-afterwards so the site can serve the files. ``--enrich-posters`` is safe on any
-host that can reach api.themoviedb.org.
+afterwards so the site can serve the files.
 """
 
 from __future__ import annotations
@@ -69,7 +61,13 @@ from app.services.diary_year import (
     write_stored_year,
 )
 
-from app.services.letterboxd_posters import LetterboxdBlocked, PosterResolver, film_slug
+from app.services.letterboxd_posters import (
+    LetterboxdBlocked,
+    PosterResolver,
+    film_slug,
+    is_letterboxd_poster_url,
+    poster_source_for_url,
+)
 
 PAGE_DELAY_SECONDS = 1.5
 PAGE_RETRY_DELAY_SECONDS = 90.0
@@ -553,9 +551,11 @@ def enrich_letterboxd_posters(
 ) -> dict[str, Any]:
     """Set stats.top_rated[].poster_url to Letterboxd's poster for each film.
 
-    One film-page request per unique film (cached by slug). Without overwrite,
-    rows that already have a poster are left alone. A film Letterboxd cannot
-    give a poster for keeps its stored poster, or gets TMDB's when it has none.
+    One film-page request per unique film (cached by slug). A stored
+    Letterboxd poster is left alone unless overwrite is set. A stored TMDB
+    poster is retried against Letterboxd so a film that later gains a
+    Letterboxd poster is upgraded. When Letterboxd has none, TMDB is used
+    only as a last resort and only when the release year matches.
     """
     started = time.perf_counter()
     if only is None:
@@ -601,17 +601,26 @@ def enrich_letterboxd_posters(
             for row in stats.get("top_rated") or []:
                 if not isinstance(row, dict):
                     continue
-                if row.get("poster_url") and not overwrite:
+                stored = row.get("poster_url") if isinstance(row.get("poster_url"), str) else None
+                if is_letterboxd_poster_url(stored) and not overwrite:
                     counts["kept_existing"] += 1
                     continue
                 slug = film_slug(row.get("film_url"))
                 poster = resolver.resolve(slug) if slug else None
+                if poster and not is_letterboxd_poster_url(poster):
+                    poster = None
                 source = "letterboxd"
                 if not poster:
-                    if row.get("poster_url"):
+                    if stored and poster_source_for_url(stored) == "tmdb":
                         counts["kept_existing"] += 1
+                        if row.get("poster_source") != "tmdb":
+                            row["poster_source"] = "tmdb"
+                            changed += 1
                         continue
-                    poster = _tmdb_poster(str(row.get("title") or ""), row.get("release_year")) if use_tmdb else None
+                    poster = (
+                        _tmdb_poster(str(row.get("title") or ""), row.get("release_year"))
+                        if use_tmdb else None
+                    )
                     source = "tmdb"
                 if not poster:
                     counts["missing"] += 1

@@ -97,7 +97,7 @@ export function normalizeError(err: unknown): NormalizedError {
       message:
         'No valid Letterboxd CSV files were found in the upload. This often happens on Mac when Safari auto-extracts the ZIP.',
       action:
-        'Re-download the original ZIP from Letterboxd and upload it directly — do not extract the files. (On Mac, Safari may unzip automatically; use Chrome or Firefox instead.)',
+        'Re-download the original ZIP from Letterboxd and upload it directly. Do not extract the files. (On Mac, Safari may unzip automatically; use Chrome or Firefox instead.)',
       reason: 'missing_required_files',
     };
   }
@@ -156,7 +156,7 @@ export function normalizeError(err: unknown): NormalizedError {
       message:
         'Letterboxd temporarily blocked automated profile access.',
       action:
-        'Download your Letterboxd export ZIP and upload it here — that always works.',
+        'Download your Letterboxd export ZIP and upload it here. That always works.',
       reason: 'scrape_blocked',
     };
   }

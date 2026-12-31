@@ -54,6 +54,7 @@ frontend/blob-report/
 **/letterboxd_data/
 **/runs/
 **/watchlist_runs/
+**/year_wrapped/_batch/*.lock
 NOTES.md
 .planning/
 

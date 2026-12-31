@@ -65,7 +65,7 @@ describe('guess and era', () => {
     }
   })
 
-  it('ends on who you are, right before the share card', () => {
+  it('ends on who you are, then the share card', () => {
     const story = yearStoryFromPayload(STORY_FIXTURES.find((fixture) => fixture.id === 'heavy')!.payload)
     expect(cardPresence(story)['21-karakter']).toBe('shown')
     expect(visibleCards(story).map((card) => card.id).slice(-2)).toEqual(['21-karakter', '12-paylas'])

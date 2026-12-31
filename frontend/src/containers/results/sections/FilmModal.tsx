@@ -40,18 +40,18 @@ export default function FilmModal({ open, onClose, film }: FilmModalProps) {
         <div className="space-y-2">
           <h2 className="text-xl font-bold text-white leading-tight">{film.title}</h2>
           <p className="text-sm text-slate-400">
-            {film.year || '—'} · {film.director || c.unknownDirector}
+            {film.year || '–'} · {film.director || c.unknownDirector}
           </p>
         </div>
 
         <div className="grid grid-cols-3 gap-3">
           <div className="bg-slate-800/40 rounded-lg p-3">
             <p className="text-xs text-slate-500 uppercase tracking-widest mb-1">{c.runtime}</p>
-            <p className="text-sm font-semibold text-white">{film.runtime ? c.minutes(film.runtime) : '—'}</p>
+            <p className="text-sm font-semibold text-white">{film.runtime ? c.minutes(film.runtime) : '–'}</p>
           </div>
           <div className="bg-slate-800/40 rounded-lg p-3">
             <p className="text-xs text-slate-500 uppercase tracking-widest mb-1">{c.language}</p>
-            <p className="text-sm font-semibold text-white">{film.language || '—'}</p>
+            <p className="text-sm font-semibold text-white">{film.language || '–'}</p>
           </div>
           <div className="bg-slate-800/40 rounded-lg p-3">
             <p className="text-xs text-slate-500 uppercase tracking-widest mb-1">{t('results.filmModal.yourRating')}</p>

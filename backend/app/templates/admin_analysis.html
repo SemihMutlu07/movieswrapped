@@ -1,194 +1,238 @@
 {% extends "admin_base.html" %}
-{% block title %}Analysis Runs{% endblock %}
-{% block content %}
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-        <p class="text-[10px] uppercase tracking-wider text-slate-500 font-medium mb-1">Analysis Runs</p>
-        <p id="analysis-count" class="text-2xl font-black text-white">{{ runs|length }}</p>
-      </div>
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-        <p class="text-[10px] uppercase tracking-wider text-slate-500 font-medium mb-1">Success</p>
-        <p id="analysis-success-count" class="text-2xl font-black text-emerald-400">{{ runs | selectattr("ok", "sameas", true) | list | length }}</p>
-      </div>
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-        <p class="text-[10px] uppercase tracking-wider text-slate-500 font-medium mb-1">Failed</p>
-        <p id="analysis-failed-count" class="text-2xl font-black {% if runs | selectattr("ok", "sameas", false) | list | length > 0 %}text-red-400{% else %}text-slate-600{% endif %}">{{ runs | selectattr("ok", "sameas", false) | list | length }}</p>
-      </div>
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-        <p class="text-[10px] uppercase tracking-wider text-slate-500 font-medium mb-1">Avg Films</p>
-        <p id="analysis-avg-films" class="text-2xl font-black text-white">{% set ns = namespace(total=0, count=0) %}{% for run in runs %}{% if run.total_films is not none %}{% set ns.total = ns.total + run.total_films %}{% set ns.count = ns.count + 1 %}{% endif %}{% endfor %}{% if ns.count > 0 %}{{ (ns.total / ns.count) | round(1) }}{% else %}—{% endif %}</p>
-      </div>
-    </div>
-
-    <div class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
-      <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
-        <h2 class="text-sm font-bold text-white">Recent Analysis Runs</h2>
-      </div>
-      <div class="overflow-x-auto scrollbar">
-        <table class="w-full text-xs">
-          <thead><tr class="text-slate-500 border-b border-slate-800">
-            <th class="text-left px-4 py-2 font-medium">User</th><th class="text-left px-4 py-2 font-medium">Source</th>
-            <th class="text-right px-4 py-2 font-medium">Films</th><th class="text-right px-4 py-2 font-medium">Score</th>
-            <th class="text-right px-4 py-2 font-medium">Duration</th><th class="text-right px-4 py-2 font-medium">Queue</th>
-            <th class="text-right px-4 py-2 font-medium">Scrape</th><th class="text-right px-4 py-2 font-medium">Analysis</th>
-            <th class="text-left px-4 py-2 font-medium">Bottleneck</th><th class="text-right px-4 py-2 font-medium">Sec/Film</th>
-            <th class="text-left px-4 py-2 font-medium">Error Stage</th>
-            <th class="text-left px-4 py-2 font-medium">When</th><th class="text-center px-4 py-2 font-medium">Status</th>
-          </tr></thead>
-          <tbody id="analysis-runs">
-            {% macro run_row(run, badge_count=0, group_idx=none, child=false) %}
-            <tr class="border-b border-slate-800/50 hover:bg-slate-800/40 transition-colors{% if child %} hidden{% endif %}"{% if child %} data-group-child="{{ group_idx }}"{% endif %}>
-              <td class="px-4 py-2.5">
-                <div class="flex items-center gap-2">
-                  <a href="/admin/run/{{ run._filename }}" class="text-orange-400 hover:text-orange-300 font-medium">@{{ run.username or "anon" }}</a>
-                  {% if badge_count > 1 %}<button type="button" onclick="toggleRunGroup({{ group_idx }})" data-group-toggle="{{ group_idx }}" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-700 text-slate-400 font-mono hover:bg-slate-600 cursor-pointer">×{{ badge_count }}</button>{% endif %}
-                  {% if run.username %}
-                  <a
-                    href="https://letterboxd.com/{{ run.username | urlencode }}/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex h-6 w-6 items-center justify-center rounded-md border border-slate-700 bg-slate-800/70 text-xs hover:border-orange-400/60 hover:bg-orange-500/10"
-                    title="Open Letterboxd profile"
-                    aria-label="Open @{{ run.username }} on Letterboxd"
-                  >🤠</a>
-                  {% endif %}
-                </div>
-              </td>
-              <td class="px-4 py-2.5 text-slate-400">{{ run.source }}</td>
-              <td class="px-4 py-2.5 text-right text-slate-300 tabular-nums">{{ run.total_films or "—" }}</td>
-              <td class="px-4 py-2.5 text-right text-slate-300 tabular-nums">{{ run.sinefil_meter.score if run.sinefil_meter else "—" }}</td>
-              <td class="px-4 py-2.5 text-right text-slate-300 tabular-nums">{{ run.duration_seconds if run.duration_seconds is not none else "—" }}{% if run.duration_seconds is not none %}s{% endif %}</td>
-              <td class="px-4 py-2.5 text-right text-slate-300 tabular-nums">{{ run.queue_wait_seconds if run.queue_wait_seconds is not none else "—" }}{% if run.queue_wait_seconds is not none %}s{% endif %}</td>
-              <td class="px-4 py-2.5 text-right text-slate-300 tabular-nums">{{ run.scrape_seconds if run.scrape_seconds is not none else "—" }}{% if run.scrape_seconds is not none %}s{% endif %}</td>
-              <td class="px-4 py-2.5 text-right text-slate-300 tabular-nums">{{ run.analysis_seconds if run.analysis_seconds is not none else "—" }}{% if run.analysis_seconds is not none %}s{% endif %}</td>
-              <td class="px-4 py-2.5 text-slate-300">{{ run.bottleneck_stage or "—" }}{% if run.bottleneck_seconds is not none %} <span class="text-slate-500">({{ run.bottleneck_seconds }}s)</span>{% endif %}</td>
-              <td class="px-4 py-2.5 text-right text-slate-300 tabular-nums">{{ run.duration_seconds_per_film if run.duration_seconds_per_film is defined else "—" }}</td>
-              <td class="px-4 py-2.5 text-slate-400">{{ run.error_stage or run.error_type or run.error_message or "—" }}</td>
-              <td class="px-4 py-2.5 text-slate-500">{{ run._mtime[:16].replace("T", " ") }}</td>
-              <td class="px-4 py-2.5 text-center">
-                {% if run.ok is sameas false %}<span class="whitespace-nowrap text-[10px] px-2 py-0.5 rounded-full bg-red-500/10 text-red-400 border border-red-500/20">● Fail</span>{% else %}<span class="whitespace-nowrap text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">● OK</span>{% endif %}
-              </td>
-            </tr>
-            {% endmacro %}
-            {% for group in run_groups %}
-            {% set gidx = loop.index %}
-            {{ run_row(group.latest, badge_count=group.run_count, group_idx=gidx) }}
-            {% if group.run_count > 1 %}{% for child in group.children[1:] %}{{ run_row(child, group_idx=gidx, child=true) }}{% endfor %}{% endif %}
-            {% endfor %}
-          </tbody>
-        </table>
-      </div>
-    </div>
+{% block title %}2026 wraps{% endblock %}
+{% block theme %}{% with tailwind = false %}{% include "admin_theme.html" %}{% endwith %}{% endblock %}
+{% block head %}
+<style>
+  * { box-sizing:border-box; }
+  h1,h2,h3,p,ul,dl,dd { margin:0; padding:0; } ul { list-style:none; }
+  .head { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:12px 24px; }
+  .head h1 { color:var(--text); font-size:30px; line-height:1.1; font-weight:800; letter-spacing:-.03em; text-wrap:balance; }
+  .head p { font-size:14px; color:var(--muted); }
+  .refresh { color:var(--text); font-weight:700; }
+  .card { background:var(--panel); border-radius:18px; padding:22px; }
+  .card h2 { color:var(--text); font-size:17px; font-weight:800; letter-spacing:-.01em; }
+  .note { font-size:14px; line-height:1.5; color:var(--body); margin-top:12px; } .note b { color:var(--text); }
+  .kpis { display:grid; gap:16px; grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .kpi { background:var(--panel); border-radius:18px; padding:18px 20px; }
+  .kpi dt { font-size:13px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+  .kpi dd { margin-top:6px; font-size:34px; line-height:1.05; font-weight:900; letter-spacing:-.03em; color:var(--text); font-variant-numeric:tabular-nums; }
+  .kpi.k-ready dd { color:var(--lime); }
+  .kpi.k-rescrape dd { color:var(--warn); }
+  .toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:16px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { display:inline-flex; align-items:center; gap:7px; padding:8px 14px; border-radius:99px; border:1px solid var(--line); background:var(--panel); color:var(--body); font:700 14px Figtree,"Helvetica Neue",Arial,sans-serif; cursor:pointer; }
+  .chip:hover { background:var(--raised); color:var(--text); }
+  .chip[aria-pressed="true"] { background:var(--lime); border-color:var(--lime); color:var(--ink); }
+  .chip .n { font-variant-numeric:tabular-nums; font-weight:800; opacity:.85; }
+  .search { display:flex; align-items:center; gap:8px; margin-left:auto; min-width:min(100%,260px); flex:1 1 220px; max-width:340px; }
+  .search label { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .search input { width:100%; padding:9px 14px; border-radius:99px; border:1px solid var(--line); background:var(--raised); color:var(--text); font:500 14px Figtree,"Helvetica Neue",Arial,sans-serif; }
+  .search input::placeholder { color:var(--muted); }
+  .table-wrap { margin-top:16px; overflow-x:auto; border-radius:14px; border:1px solid var(--line); }
+  table { border-collapse:collapse; width:100%; min-width:820px; font-size:14px; }
+  thead th { text-align:left; padding:10px 12px; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); border-bottom:1px solid var(--line); background:var(--panel); white-space:nowrap; }
+  tbody td { padding:10px 12px; border-bottom:1px solid var(--line); color:var(--body); vertical-align:middle; }
+  tbody tr:last-child td { border-bottom:0; }
+  tbody tr:hover td { background:var(--raised); }
+  tbody tr[hidden] { display:none; }
+  .num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .user { display:flex; align-items:center; gap:8px; white-space:nowrap; }
+  .user .name { color:var(--text); font-weight:700; }
+  .user a.lb { color:var(--muted); font-size:13px; font-weight:600; text-decoration:none; }
+  .user a.lb:hover { color:var(--lime); }
+  .badge { display:inline-block; padding:3px 9px; border-radius:99px; font-size:12px; font-weight:800; white-space:nowrap; }
+  .badge-ok { background:var(--good); color:#fff; }
+  .badge-warn { background:var(--warn); color:#0b0b0b; }
+  .badge-muted { background:#4a4258; color:var(--text); }
+  .badge-bad { background:var(--bad); color:#fff; }
+  .badge-other { background:var(--raised); color:var(--body); border:1px solid var(--line); }
+  .src { color:var(--muted); white-space:nowrap; }
+  .when { color:var(--muted); font-size:13px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .err { display:block; max-width:260px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--body); }
+  .empty { padding:22px 12px; text-align:center; color:var(--muted); }
+  .pager { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-top:14px; font-size:14px; color:var(--muted); }
+  .pager[hidden] { display:none; }
+  .pager .btns { display:flex; gap:8px; }
+  .pager button { padding:8px 14px; border-radius:99px; border:1px solid var(--line); background:var(--panel); color:var(--text); font:700 14px Figtree,"Helvetica Neue",Arial,sans-serif; cursor:pointer; }
+  .pager button:hover:not(:disabled) { background:var(--raised); }
+  .pager button:disabled { opacity:.4; cursor:default; }
+  .showing { font-variant-numeric:tabular-nums; }
+  @media (max-width:860px) {
+    .kpis { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .card { padding:18px; }
+    .head h1 { font-size:26px; }
+  }
+  @media (max-width:480px) {
+    .kpis { grid-template-columns:1fr; }
+    .search { max-width:none; margin-left:0; flex-basis:100%; }
+    .chip { padding:7px 12px; font-size:13px; }
+  }
+</style>
 {% endblock %}
-{% block scripts %}
-{% include "admin_js_common.html" %}
-<script>
-    function fmtBottleneck(run) {
-      if (!run.bottleneck_stage) return '—';
-      const seconds = run.bottleneck_seconds === null || run.bottleneck_seconds === undefined ? '' : ` <span class="text-slate-500">(${run.bottleneck_seconds}s)</span>`;
-      return `${escapeHtml(run.bottleneck_stage)}${seconds}`;
-    }
+{% block content %}
+<div class="head">
+  <h1>2026 wraps</h1>
+  <p>Live from the database, {{ wraps_updated or "–" }} Istanbul time. <a class="refresh" href="/admin/analysis">Refresh</a></p>
+</div>
 
-    function letterboxdProfileLink(username) {
-      if (!username) return '';
-      const escapedUsername = escapeHtml(username);
-      return `
-        <a
-          href="https://letterboxd.com/${encodeURIComponent(username)}/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex h-6 w-6 items-center justify-center rounded-md border border-slate-700 bg-slate-800/70 text-xs hover:border-orange-400/60 hover:bg-orange-500/10"
-          title="Open Letterboxd profile"
-          aria-label="Open @${escapedUsername} on Letterboxd"
-        >🤠</a>
-      `;
-    }
+{% if not wraps_ok %}
+<section class="card" role="alert">
+  <h2>Couldn't load the wraps</h2>
+  <p class="note">The database didn’t answer, so no wrap counts are shown. Refresh in a minute; if it stays like this, check Supabase and the Render logs.</p>
+</section>
+{% else %}
+{% set s = wraps_summary %}
+<dl class="kpis" aria-label="2026 wraps summary">
+  <div class="kpi">
+    <dt>Total wraps</dt>
+    <dd>{{ "{:,}".format(s.total) if s.total is not none else "–" }}</dd>
+  </div>
+  <div class="kpi k-ready">
+    <dt>Ready</dt>
+    <dd>{{ "{:,}".format(s.ok) if s.ok is not none else "–" }}</dd>
+  </div>
+  <div class="kpi k-rescrape">
+    <dt>Needs rescrape</dt>
+    <dd>{{ "{:,}".format(s.needs_rescrape) if s.needs_rescrape is not none else "–" }}</dd>
+  </div>
+  <div class="kpi">
+    <dt>Avg films</dt>
+    <dd>{{ "%.1f"|format(s.avg_films) if s.avg_films is not none else "–" }}</dd>
+  </div>
+</dl>
 
-    function updateAnalysisCards(runs) {
-      const success = runs.filter(run => run.ok !== false).length;
-      const failed = runs.filter(run => run.ok === false).length;
-      const filmCounts = runs.map(run => run.total_films).filter(value => typeof value === 'number');
-      const avgFilms = filmCounts.length
-        ? (filmCounts.reduce((sum, value) => sum + value, 0) / filmCounts.length).toFixed(1)
-        : '—';
-      document.getElementById('analysis-count').textContent = runs.length;
-      document.getElementById('analysis-success-count').textContent = success;
-      const failedNode = document.getElementById('analysis-failed-count');
-      failedNode.textContent = failed;
-      failedNode.className = `text-2xl font-black ${failed > 0 ? 'text-red-400' : 'text-slate-600'}`;
-      document.getElementById('analysis-avg-films').textContent = avgFilms;
-    }
+<section class="card" aria-labelledby="wraps-table-title">
+  <h2 id="wraps-table-title">All 2026 wraps</h2>
+  <div class="toolbar">
+    <div class="chips" role="group" aria-label="Filter by status">
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">All <span class="n">{{ s.total }}</span></button>
+      <button type="button" class="chip" data-filter="ok" aria-pressed="false">Ready <span class="n">{{ s.ok }}</span></button>
+      <button type="button" class="chip" data-filter="needs_rescrape" aria-pressed="false">Needs rescrape <span class="n">{{ s.needs_rescrape }}</span></button>
+      <button type="button" class="chip" data-filter="empty" aria-pressed="false">Empty <span class="n">{{ s.empty }}</span></button>
+      <button type="button" class="chip" data-filter="private" aria-pressed="false">Private <span class="n">{{ s.private }}</span></button>
+      {% if s.failed %}<button type="button" class="chip" data-filter="failed" aria-pressed="false">Failed <span class="n">{{ s.failed }}</span></button>{% endif %}
+    </div>
+    <div class="search">
+      <label for="wrap-search">Search wraps</label>
+      <input id="wrap-search" type="search" placeholder="Search user, source, status, error" autocomplete="off" spellcheck="false">
+    </div>
+  </div>
 
-    function runRowHtml(run, badgeCount, groupIdx, isChild) {
-      const status = run.ok === false
-        ? '<span class="whitespace-nowrap text-[10px] px-2 py-0.5 rounded-full bg-red-500/10 text-red-400 border border-red-500/20">● Fail</span>'
-        : '<span class="whitespace-nowrap text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">● OK</span>';
-      const score = run.sinefil_meter?.score ?? '—';
-      const error = run.error_stage || run.error_type || run.error_message || '—';
-      const filename = encodeURIComponent(run._filename || '');
-      const countBadge = badgeCount > 1
-        ? `<button type="button" onclick="toggleRunGroup(${groupIdx})" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-700 text-slate-400 font-mono hover:bg-slate-600 cursor-pointer">×${badgeCount}</button>`
-        : '';
-      return `
-        <tr class="border-b border-slate-800/50 hover:bg-slate-800/40 transition-colors${isChild ? ' hidden' : ''}"${isChild ? ` data-group-child="${groupIdx}"` : ''}>
-          <td class="px-4 py-2.5">
-            <div class="flex items-center gap-2">
-              <a href="/admin/run/${filename}" class="text-orange-400 hover:text-orange-300 font-medium">@${escapeHtml(run.username || 'anon')}</a>
-              ${countBadge}
-              ${letterboxdProfileLink(run.username)}
+  <div class="table-wrap scrollbar" role="region" aria-label="2026 wraps table" tabindex="0">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">User</th>
+          <th scope="col">Status</th>
+          <th scope="col">Source</th>
+          <th scope="col" class="num">Films</th>
+          <th scope="col" class="num">Avg rating</th>
+          <th scope="col">When</th>
+          <th scope="col">Error</th>
+        </tr>
+      </thead>
+      <tbody id="wraps-body">
+        {% for w in wraps %}
+        <tr data-row data-status="{{ w.filter_status }}" data-search="{{ [w.username, w.source, w.status_label, w.error or ''] | join(' ') | lower }}">
+          <td>
+            <div class="user">
+              <span class="name" dir="ltr">@{{ w.username }}</span>
+              <a class="lb" href="https://letterboxd.com/{{ w.username | urlencode }}/" target="_blank" rel="noopener noreferrer" title="Open Letterboxd profile" aria-label="Open @{{ w.username }} on Letterboxd">Letterboxd ↗</a>
             </div>
           </td>
-          <td class="px-4 py-2.5 text-slate-400">${escapeHtml(run.source)}</td>
-          <td class="px-4 py-2.5 text-right text-slate-300 tabular-nums">${run.total_films ?? '—'}</td>
-          <td class="px-4 py-2.5 text-right text-slate-300 tabular-nums">${escapeHtml(score)}</td>
-          <td class="px-4 py-2.5 text-right text-slate-300 tabular-nums">${fmtSeconds(run.duration_seconds)}</td>
-          <td class="px-4 py-2.5 text-right text-slate-300 tabular-nums">${fmtSeconds(run.queue_wait_seconds)}</td>
-          <td class="px-4 py-2.5 text-right text-slate-300 tabular-nums">${fmtSeconds(run.scrape_seconds)}</td>
-          <td class="px-4 py-2.5 text-right text-slate-300 tabular-nums">${fmtSeconds(run.analysis_seconds)}</td>
-          <td class="px-4 py-2.5 text-slate-300">${fmtBottleneck(run)}</td>
-          <td class="px-4 py-2.5 text-right text-slate-300 tabular-nums">${run.duration_seconds_per_film ?? '—'}</td>
-          <td class="px-4 py-2.5 text-slate-400">${escapeHtml(error)}</td>
-          <td class="px-4 py-2.5 text-slate-500">${shortTime(run._mtime)}</td>
-          <td class="px-4 py-2.5 text-center">${status}</td>
+          <td><span class="badge badge-{{ w.status_key if w.status_key in ('ok','warn','muted','bad','other') else 'other' }}">{{ w.status_label }}</span></td>
+          <td class="src">{{ w.source or "–" }}</td>
+          <td class="num">{{ "{:,}".format(w.films) if w.films is not none else "–" }}</td>
+          <td class="num">{{ "%.1f"|format(w.rating) if w.rating is not none else "–" }}</td>
+          <td class="when">{{ w.generated_at[:16].replace("T", " ") if w.generated_at else "–" }}</td>
+          <td>{% if w.error %}<span class="err" title="{{ w.error }}">{{ w.error }}</span>{% else %}–{% endif %}</td>
         </tr>
-      `;
+        {% endfor %}
+        <tr id="wraps-empty"{% if wraps %} hidden{% endif %}>
+          <td colspan="7" class="empty">No wraps for 2026 yet.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pager" id="wraps-pager" hidden>
+    <span class="showing" id="wraps-showing" aria-live="polite"></span>
+    <div class="btns">
+      <button type="button" id="wraps-prev">Previous</button>
+      <button type="button" id="wraps-next">Next</button>
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+{% if wraps_ok %}
+<script>
+  (function () {
+    var PAGE_SIZE = 50;
+    var tbody = document.getElementById('wraps-body');
+    var pager = document.getElementById('wraps-pager');
+    var showing = document.getElementById('wraps-showing');
+    var prevBtn = document.getElementById('wraps-prev');
+    var nextBtn = document.getElementById('wraps-next');
+    var emptyRow = document.getElementById('wraps-empty');
+    var search = document.getElementById('wrap-search');
+    var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-filter]'));
+    if (!tbody) return;
+    var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr[data-row]'));
+    var state = { filter: 'all', query: '', page: 1 };
+
+    function apply() {
+      var q = state.query.trim().toLowerCase();
+      var filtered = rows.filter(function (row) {
+        if (state.filter !== 'all' && row.dataset.status !== state.filter) return false;
+        if (q && row.dataset.search.indexOf(q) === -1) return false;
+        return true;
+      });
+      var total = filtered.length;
+      var pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+      if (state.page > pages) state.page = pages;
+      if (state.page < 1) state.page = 1;
+      var start = (state.page - 1) * PAGE_SIZE;
+      var end = Math.min(start + PAGE_SIZE, total);
+
+      rows.forEach(function (row) { row.hidden = true; });
+      filtered.slice(start, end).forEach(function (row) { row.hidden = false; });
+      if (emptyRow) emptyRow.hidden = total !== 0;
+
+      pager.hidden = false;
+      showing.textContent = total === 0
+        ? 'No wraps match'
+        : 'Showing ' + (start + 1) + '–' + end + ' of ' + total;
+      prevBtn.disabled = state.page <= 1;
+      nextBtn.disabled = state.page >= pages;
     }
 
-    function toggleRunGroup(idx) {
-      document.querySelectorAll(`[data-group-child="${idx}"]`).forEach(row => row.classList.toggle('hidden'));
-    }
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        state.filter = chip.dataset.filter;
+        state.page = 1;
+        chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+        apply();
+      });
+    });
 
-    function renderAnalysisRuns(runs, groups) {
-      const tbody = document.getElementById('analysis-runs');
-      if (!tbody) return;
-      updateAnalysisCards(runs || []);
-      if (!runs || runs.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="13" class="px-4 py-6 text-center text-slate-600">No analysis runs recorded yet.</td></tr>';
-        return;
-      }
-      tbody.innerHTML = (groups || []).map((group, i) => {
-        const idx = i + 1;
-        const rows = [runRowHtml(group.latest, group.run_count, idx, false)];
-        if (group.run_count > 1) {
-          for (const child of group.children.slice(1)) {
-            rows.push(runRowHtml(child, group.run_count, idx, true));
-          }
-        }
-        return rows.join('');
-      }).join('');
-    }
+    search.addEventListener('input', function () {
+      state.query = search.value;
+      state.page = 1;
+      apply();
+    });
 
-    async function refreshAnalysisRuns() {
-      try {
-        const response = await fetch(`/admin/api/runs`);
-        if (!response.ok) return;
-        const body = await response.json();
-        renderAnalysisRuns(body.runs || [], body.run_groups || []);
-      } catch (error) {
-        console.warn('Analysis runs refresh failed', error);
-      }
-    }
+    prevBtn.addEventListener('click', function () {
+      if (state.page > 1) { state.page -= 1; apply(); }
+    });
+    nextBtn.addEventListener('click', function () {
+      state.page += 1;
+      apply();
+    });
 
-    setInterval(refreshAnalysisRuns, 15000);
+    apply();
+  })();
 </script>
+{% endif %}
 {% endblock %}

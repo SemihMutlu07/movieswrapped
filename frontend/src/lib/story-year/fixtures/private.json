@@ -6,6 +6,7 @@
   "username": "ada",
   "year": 2026,
   "source": "unavailable",
+  "fetch_status": "private",
   "stored": false,
   "message": "No prepared 2026 diary.",
   "stats": {

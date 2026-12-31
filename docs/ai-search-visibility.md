@@ -64,7 +64,7 @@ The HTML already has the verification meta tag. Finishing this needs the Google 
 3. Inspect `/join`, `/tr`, `/es`, `/zh-tw`, `/id`, `/pt-br`, `/letterboxd-wrapped`, and `/letterboxd-wrapped-nedir`.
 4. Paste the first impression and position numbers for the queries above into issue #202 when they exist. Empty data the day after deploy is normal.
 
-## 31 December 2026
+## 1 January 2027
 
 `/` 302s to `/join` until the drop. `/join` is the English canonical while that redirect exists (`ENGLISH_LANDING_PATH` in `frontend/src/lib/landings.ts`).
 
@@ -73,7 +73,7 @@ When the waitlist ends:
 1. Delete the `/` → `/join` 302 in `netlify.toml`.
 2. Put the same explainer on `/` (the analyzer can sit above it).
 3. Set `ENGLISH_LANDING_PATH` to `/` and 301 `/join` to `/`.
-4. Rewrite the “31 December” sentences in `frontend/src/lib/landings.ts` and the guides so they describe the live product.
+4. Rewrite the “1 January” sentences in `frontend/src/lib/landings.ts` and the guides so they describe the live product.
 5. Rebuild. The sitemap, hreflang, and `llms.txt` follow that constant and the page copy (`frontend/src/lib/llms.ts`). The public `llms.txt` files must match the renderer; the frontend test checks that.
 
 Personal diaries (`/u/…`, `/year`), `/results`, and `/story` stay `noindex`. Their Open Graph tags stay, so a shared card still previews.

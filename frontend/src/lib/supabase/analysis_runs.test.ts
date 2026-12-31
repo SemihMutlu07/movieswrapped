@@ -1,24 +1,28 @@
-import { describe, expect, it, vi } from 'vitest';
-import { buildSummaryForPersistence, finishAnalysis } from './analysis_runs';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { buildSummaryForPersistence, finishAnalysis, getSinefilPercentile } from './analysis_runs';
 
-// Supabase client is mocked at module level; finishAnalysis uses it via getSupabase().
+// Supabase client is mocked at module level; the helpers use it via getSupabase().
 vi.mock('@/lib/supabaseClient', () => ({
   getSupabase: () => supabaseMock,
   safeSupabaseCall: async (fn: () => unknown) => fn(),
 }));
 
-let capturedPayload: Record<string, unknown> | null = null;
+let capturedRpc: { fn: string; args: Record<string, unknown> } | null = null;
+let rpcResponse: { data: unknown; error: unknown } = { data: null, error: null };
 const supabaseMock = {
-  from: () => ({
-    update: (payload: Record<string, unknown>) => {
-      capturedPayload = payload;
-      return {
-        eq: () => ({ select: () => Promise.resolve({ error: null }) }),
-      };
-    },
-    insert: () => Promise.resolve({ error: null }),
-  }),
+  rpc: (fn: string, args: Record<string, unknown>) => {
+    capturedRpc = { fn, args };
+    return Promise.resolve(rpcResponse);
+  },
+  from: () => {
+    throw new Error('table access is closed; the site must use the public RPCs');
+  },
 };
+
+beforeEach(() => {
+  capturedRpc = null;
+  rpcResponse = { data: null, error: null };
+});
 
 describe('buildSummaryForPersistence', () => {
   it('persists only allowlisted aggregate result fields', () => {
@@ -105,9 +109,7 @@ describe('buildSummaryForPersistence', () => {
 });
 
 describe('finishAnalysis', () => {
-  it('writes task_id, error_code and analysis_version alongside the summary', async () => {
-    capturedPayload = null;
-
+  it('calls finish_analysis_run with task_id, error_code and analysis_version', async () => {
     const summary = buildSummaryForPersistence({
       total_films: 5,
       sinefil_meter: { score: 60, type: 'Explorer', model_version: 'cine_v2' },
@@ -115,30 +117,55 @@ describe('finishAnalysis', () => {
 
     await finishAnalysis({
       id: 'run-1',
+      session_id: 'sess-1',
       ok: true,
       task_id: 'task-123',
       summary,
     });
 
-    expect(capturedPayload).toMatchObject({
-      ok: true,
-      task_id: 'task-123',
-      error_code: null,
-      analysis_version: 'cine_v2',
+    expect(capturedRpc?.fn).toBe('finish_analysis_run');
+    expect(capturedRpc?.args).toMatchObject({
+      p_id: 'run-1',
+      p_session_id: 'sess-1',
+      p_ok: true,
+      p_task_id: 'task-123',
+      p_error_code: null,
+      p_analysis_version: 'cine_v2',
+      p_summary: summary,
     });
   });
 
-  it('does not clobber analysis_version with null when summary lacks model_version', async () => {
-    capturedPayload = null;
-
+  it('passes a null analysis_version when the summary lacks model_version', async () => {
     await finishAnalysis({
       id: 'run-2',
+      session_id: 'sess-1',
       ok: false,
       error_message: 'boom',
       error_code: 'scrape_failed',
     });
 
-    expect(capturedPayload).toMatchObject({ ok: false, error_code: 'scrape_failed' });
-    expect(capturedPayload).not.toHaveProperty('analysis_version'); // DB default stays
+    // The RPC keeps the existing column value on null (coalesce), so the DB default stays.
+    expect(capturedRpc?.args).toMatchObject({
+      p_ok: false,
+      p_error_code: 'scrape_failed',
+      p_analysis_version: null,
+    });
+  });
+});
+
+describe('getSinefilPercentile', () => {
+  it('reads the percentile from the sinefil_percentile RPC', async () => {
+    rpcResponse = { data: 72, error: null };
+
+    await expect(getSinefilPercentile(60)).resolves.toBe(72);
+    expect(capturedRpc).toEqual({ fn: 'sinefil_percentile', args: { p_score: 60 } });
+  });
+
+  it('returns null when the RPC returns no number or fails', async () => {
+    rpcResponse = { data: null, error: null };
+    await expect(getSinefilPercentile(60)).resolves.toBeNull();
+
+    rpcResponse = { data: null, error: { message: 'denied' } };
+    await expect(getSinefilPercentile(60)).resolves.toBeNull();
   });
 });

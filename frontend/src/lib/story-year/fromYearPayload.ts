@@ -2,16 +2,24 @@ import type { YearWrappedEntry, YearWrappedPayload } from '@/lib/api'
 import { buildYearStory, isLetterboxdPoster } from '@/lib/story-lab/buildYearStory'
 import type { DiaryFilm, DiaryReview, YearStory } from '@/lib/story-lab/types'
 
+import { parseCompare, type WrapCompare } from '@/lib/wrap/compare'
+
 import { parseFilmTwin, type FilmTwin } from './filmTwin'
 import { withReviewSlots } from './reviewSlots'
 import { deriveWrapStatus, noticeFor, type StoryNotice, type WrapStatus } from './wrapStatus'
 
 export type { StoryNotice, WrapStatus }
 
+export type StoryReview = DiaryReview & { likes?: number, slug?: string, rating?: number | null }
+
 export type WrappedStory = YearStory & {
   status: WrapStatus
   notice: StoryNotice | null
   filmTwin: FilmTwin | null
+  /** The optional compare block. Null when the API did not send one. */
+  compare: WrapCompare | null
+  /** Written reviews as sent by the API (empty when none were scraped). */
+  reviewList: StoryReview[]
 }
 
 function slugOf(entry: YearWrappedEntry): string {
@@ -87,14 +95,20 @@ export function yearStoryFromPayload(payload: YearWrappedPayload, asOf?: string)
   const films = (payload.entries ?? [])
     .map((entry) => toDiaryFilm(entry, payload))
     .filter((film): film is DiaryFilm => Boolean(film))
-  const reviews: DiaryReview[] = (payload.reviews ?? []).map((review) => ({
-    title: review.title,
-    date: review.date,
-    lang: review.lang,
-    text: review.text,
-    rewatch: review.rewatch,
-    url: review.url,
-  }))
+  const reviews: StoryReview[] = (payload.reviews ?? []).map((review) => {
+    const extra = review as StoryReview
+    return {
+      title: review.title,
+      date: review.date,
+      lang: review.lang,
+      text: review.text,
+      rewatch: review.rewatch,
+      url: review.url,
+      ...(typeof extra.likes === 'number' ? { likes: extra.likes } : {}),
+      ...(typeof extra.slug === 'string' && extra.slug ? { slug: extra.slug } : {}),
+      ...(typeof extra.rating === 'number' ? { rating: extra.rating } : {}),
+    }
+  })
   const person = topCast(films)
   const built = buildYearStory({
     username,
@@ -115,5 +129,7 @@ export function yearStoryFromPayload(payload: YearWrappedPayload, asOf?: string)
     status,
     notice: noticeFor(status, logs),
     filmTwin: parseFilmTwin(payload),
+    compare: parseCompare(payload),
+    reviewList: reviews,
   }
 }

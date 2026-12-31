@@ -53,7 +53,7 @@ export function renderLlmsTxt(): string {
 export function renderLlmsFull(): string {
   const en = getLanding('en');
   const lines: string[] = [
-    '# Movies Wrapped — full text for answer engines',
+    '# Movies Wrapped: full text for answer engines',
     '',
     en.description,
     '',

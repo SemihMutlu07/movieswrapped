@@ -24,7 +24,9 @@ export function designLabel(id: ShareDesignId, locale: Locale): string {
 /** Small poster through our own proxy: neither poster host lets a page read its pixels. */
 export function designPosterSrc(film: Pick<StoryFilm, 'posterPath' | 'posterUrl'>): string | null {
   const src = filmImageSrc(film)?.replace('/t/p/w780/', '/t/p/w185/')
-  return src ? `/api/poster-proxy?src=${encodeURIComponent(src)}` : null
+  if (!src) return null
+  if (src.startsWith('/')) return src
+  return `/api/poster-proxy?src=${encodeURIComponent(src)}`
 }
 
 function toFilm(film: StoryFilm): DesignFilm {
