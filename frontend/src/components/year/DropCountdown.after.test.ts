@@ -11,6 +11,6 @@ describe('after-drop signup copy', () => {
     for (const key of Object.values(AFTER_DROP)) {
       expect(en[key!]).not.toMatch(/January 1|Jan 1|December 31|Dec 31/);
     }
-    expect(DROP_AT).toBe(Date.parse('2027-01-01T00:00:00+03:00'));
+    expect(DROP_AT).toBe(Date.parse('2027-01-01T14:00:00+03:00'));
   });
 });

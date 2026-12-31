@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 
 import { filmHasPoster, filmImageSrc } from '@/lib/story-lab/buildYearStory'
 import type { StoryFilm } from '@/lib/story-lab/types'
@@ -242,20 +242,29 @@ export function EndsCard({ story, locale, elapsed, motion, onHold }: CardProps &
 export function StreakCard({ story, locale, elapsed, motion }: CardProps) {
   const t = wrapTitles(locale)
   const streak = story.streak
+  const { watches, nights } = useMemo(() => {
+    if (!streak) return { watches: 0, nights: [] as { date: string, film: StoryFilm | null }[] }
+    const inRange = story.films.filter((film) => film.date >= streak.start && film.date <= streak.end)
+    return {
+      watches: inRange.length,
+      nights: streakNights(streak.start, streak.days).map((night) => {
+        const that = inRange.filter((film) => film.date === night.date)
+        return { ...night, film: that.find(filmHasPoster) ?? that[0] ?? null }
+      }),
+    }
+  }, [story, streak])
+  const monthFormatter = useMemo(
+    () => new Intl.DateTimeFormat(WRAP_TAGS[locale], { month: 'short', timeZone: 'UTC' }),
+    [locale],
+  )
   if (!streak) return null
-  const films = story.films.filter((film) => film.date >= streak.start && film.date <= streak.end)
-  const watches = films.length
-  const nights = streakNights(streak.start, streak.days).map((night) => {
-    const that = films.filter((film) => film.date === night.date)
-    return { ...night, film: that.find(filmHasPoster) ?? that[0] ?? null }
-  })
   const slots = nights.length
   const pace = Math.min(460, 3700 / slots)
   const lit = Math.max(0, Math.min(slots, Math.floor((elapsed - 500) / pace) + 1))
   const done = lit === slots
   const shown = lit <= 0 ? 0 : lit >= slots ? streak.days : Math.max(1, Math.round((lit / slots) * streak.days))
   const cols = slots === 6 ? 3 : slots <= 4 ? slots : 4
-  const month = (iso: string) => new Intl.DateTimeFormat(WRAP_TAGS[locale], { month: 'short', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`))
+  const month = (iso: string) => monthFormatter.format(new Date(`${iso}T12:00:00Z`))
   return (
     <Shell id="13-seri" motion={motion}>
       <div className="wr-p">
@@ -379,61 +388,77 @@ function personaFactsFor(id: PersonaId, story: WrappedStory, copy: WrapCopy, loc
   return [key, ...rest].map((item) => all[item]).filter((fact): fact is Fact => Boolean(fact)).slice(0, 3)
 }
 
-/** When each icon comes up: fast at first, slower every time, the last one is theirs. */
-const SPINS = 21
+/** Behavior clues enter first; then the icons spin, slow down, and lock on theirs. */
+export const TYPE_CLUES_MS = 2300
+const SPINS = 19
 const SPIN_AT = Array.from({ length: SPINS + 1 }, (_, spin) => {
-  let at = 700
-  for (let index = 0; index < spin; index += 1) at += 62 + Math.pow(index / SPINS, 3) * 330
+  let at = TYPE_CLUES_MS
+  for (let index = 0; index < spin; index += 1) at += 64 + Math.pow(index / SPINS, 3) * 320
   return at
 })
 export const TYPE_LANDS_MS = SPIN_AT[SPINS]
-const TYPE_OPENS_MS = TYPE_LANDS_MS + 1300
+export const TYPE_OPENS_MS = TYPE_LANDS_MS + 950
 
 export function PersonaCard({ story, copy, locale, elapsed, motion }: CardProps) {
   const t = wrapTitles(locale)
-  const id = personaFor(yearMomentStats(story))
+  const id = useMemo(() => personaFor(yearMomentStats(story)), [story])
   const persona = copy.personas[id]
   const now = motion ? elapsed : TYPE_OPENS_MS
+  const spinning = now >= TYPE_CLUES_MS
   const landed = now >= TYPE_LANDS_MS
   const open = now >= TYPE_OPENS_MS
+  const stage = open ? 'open' : landed ? 'landed' : spinning ? 'spinning' : 'clues'
   let spin = 0
   while (spin < SPINS && now >= SPIN_AT[spin + 1]) spin += 1
   const home = PERSONA_IDS.indexOf(id)
   const showing = landed ? id : PERSONA_IDS[(home + spin + 10 - (SPINS % 10)) % 10]
   const type = MOVIE_TYPES[showing]
   const mine = MOVIE_TYPES[id].color
-  const posters = [...new Set([...story.fiveStars, ...uniqueFilms(story)].map(posterOf).filter((src): src is string => Boolean(src)))].slice(0, 4)
-  const facts = personaFactsFor(id, story, copy, locale)
+  const posters = useMemo(
+    () => [...new Set([...story.fiveStars, ...uniqueFilms(story)].map(posterOf).filter((src): src is string => Boolean(src)))].slice(0, 4),
+    [story],
+  )
+  const facts = useMemo(() => personaFactsFor(id, story, copy, locale), [id, story, copy, locale])
   return (
     <Shell id="21-karakter" motion={motion} lead={mine === 'all' ? undefined : mine}>
       <div className="wr-p">
-        <div className="wr-type wr-swing" data-color={type.color} data-open={open ? 'true' : 'false'} data-landed={landed ? 'true' : 'false'}>
+        <div
+          className="wr-type wr-swing"
+          data-color={spinning ? type.color : 'wait'}
+          data-stage={stage}
+          data-open={open ? 'true' : 'false'}
+          data-landed={landed ? 'true' : 'false'}
+        >
           <p className="t1">{t.movieType(story.username)}</p>
           <div className="spot">
-            <div
-              key={landed ? 'mine' : spin}
-              className={landed ? 'wr-stop' : 'wr-spin'}
-              style={landed ? undefined : { ['--ms' as string]: `${SPIN_AT[spin + 1] - SPIN_AT[spin]}ms` }}
-            >
-              <MovieTypeIcon id={showing} live={landed && motion} />
-            </div>
+            {spinning ? (
+              <div
+                key={landed ? 'mine' : spin}
+                className={landed ? 'wr-stop' : 'wr-spin'}
+                style={landed ? undefined : { ['--ms' as string]: `${SPIN_AT[spin + 1] - SPIN_AT[spin]}ms` }}
+              >
+                <MovieTypeIcon id={showing} live={landed && motion} />
+              </div>
+            ) : (
+              <span className="wr-wait-mark" aria-hidden="true">?</span>
+            )}
           </div>
           <Fit base={14} className="name t2" watch={persona.name}>{persona.name}</Fit>
           <p className="says t3">{persona.line}</p>
           <p className="you" aria-hidden={open}>{t.youAre}</p>
         </div>
-        <div className="wr-after" data-open={open ? 'true' : 'false'}>
+        <div className="wr-after" data-open="true" data-stage={stage}>
           {posters.length > 0 ? (
-            <div className="wr-grid wr-g4 t4">
+            <div className="wr-grid wr-g4 wr-up" style={delay(0.45)}>
               {posters.map((src) => (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img key={src} src={src} alt="" loading="lazy" decoding="async" />
+                <img key={src} src={src} alt="" loading="eager" decoding="async" draggable={false} />
               ))}
             </div>
           ) : null}
-          <div>
-            <p className="wr-k t5">{copy.because}</p>
-            <div className="wr-facts t5">
+          <div className="wr-up" style={delay(0.15)}>
+            <p className="wr-k">{copy.because}</p>
+            <div className="wr-facts">
               {facts.map((fact) => (
                 <div key={fact.label}>
                   <b>{fact.value}</b>

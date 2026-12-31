@@ -21,23 +21,42 @@ export function registerLocalPortraits(entries: Record<string, string>): void {
   }
 }
 
-/** The TMDB 2:3 portrait (h632), or null when TMDB has no photo for this name. */
+async function fetchPersonPhotoOnce(name: string, role: PersonRole): Promise<{ url: string | null, retryable: boolean }> {
+  try {
+    const data: unknown = await searchPerson(name, role)
+    const obj = data && typeof data === 'object' ? (data as { url?: unknown, error?: unknown }) : null
+    const url = obj?.url
+    if (typeof url === 'string' && /^https?:\/\//i.test(url)) {
+      return { url: url.replace('/w300', '/h632'), retryable: false }
+    }
+    return { url: null, retryable: Boolean(obj?.error) }
+  } catch {
+    return { url: null, retryable: true }
+  }
+}
+
+/** The TMDB 2:3 portrait (h632), or null when TMDB has no photo for this name. Retries once on transient errors. */
 export function personPhoto(name: string, role: PersonRole): Promise<string | null> {
   const key = `${role}:${name}`
   const local = localPortraits.get(key)
   if (local) return Promise.resolve(local)
   const known = cache.get(key)
   if (known) return known
-  const loading = Promise.resolve()
-    .then(() => searchPerson(name, role))
-    .then((data: unknown) => {
-      const url = data && typeof data === 'object' ? (data as { url?: unknown }).url : null
-      if (typeof url !== 'string' || !/^https?:\/\//i.test(url)) return null
-      const hd = url.replace('/w300', '/h632')
-      resolved.set(key, hd)
-      return hd
-    })
-    .catch(() => null)
+  const loading = fetchPersonPhotoOnce(name, role).then(async (first) => {
+    if (first.url) {
+      resolved.set(key, first.url)
+      return first.url
+    }
+    if (!first.retryable) return null
+    await new Promise<void>((r) => setTimeout(r, 450))
+    const second = await fetchPersonPhotoOnce(name, role)
+    if (second.url) {
+      resolved.set(key, second.url)
+      return second.url
+    }
+    if (second.retryable) cache.delete(key)
+    return null
+  })
   cache.set(key, loading)
   return loading
 }

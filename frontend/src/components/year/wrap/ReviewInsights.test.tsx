@@ -58,4 +58,19 @@ describe('ReviewInsights', () => {
     const empty = render(<ReviewInsights reviews={[]} />)
     expect(empty.container).toBeEmptyDOMElement()
   })
+
+  it('hides duplicate count when embedded, replaces 0 likes with total words, and highlights signature word', () => {
+    const zeroLikeReviews: InsightReview[] = [
+      { title: 'Borat', text: 'Every frame stays quiet and patient until the quiet final cut.', likes: 0 },
+      { title: 'Heat', text: 'Quiet neon streets feel quiet again.', likes: 0 },
+    ]
+    const { container } = render(<ReviewInsights reviews={zeroLikeReviews} locale="en" hideCount />)
+    expect(container.querySelector('.ri-count')).toBeNull()
+    expect(screen.queryByText(/total likes/i)).toBeNull()
+    expect(screen.getByText(/total words/i)).toBeInTheDocument()
+    expect(container.querySelector('.ri-signature')?.textContent).toBe('“quiet”')
+    expect(container.querySelector('.ri-signature-count')?.textContent).toBe('×4')
+    const chips = [...container.querySelectorAll('.ri-chip')].map((c) => c.textContent ?? '')
+    expect(chips.some((c) => c.startsWith('every '))).toBe(false)
+  })
 })

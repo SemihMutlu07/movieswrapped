@@ -5,8 +5,8 @@ import { useEffect, useState } from 'react';
 import type { JoinKey } from '@/i18n/joinCatalogs';
 import { useJoinI18n } from '@/i18n/JoinI18n';
 
-/** The 2026 drop: one shared moment, midnight in Istanbul (same as the public tracker). */
-export const DROP_AT = Date.parse('2027-01-01T00:00:00+03:00');
+/** The 2026 drop: one shared moment, 14:00 Istanbul on 1 Jan 2027. */
+export const DROP_AT = Date.parse('2027-01-01T14:00:00+03:00');
 const DAY = 86_400_000;
 
 export type TimeLeft = { days: number; hours: number; minutes: number; seconds: number };

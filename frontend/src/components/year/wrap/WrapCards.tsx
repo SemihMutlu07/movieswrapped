@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { memo, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 
 import { genreName } from '@/containers/results/resultsCopy'
 import { filmHasPoster, filmImageSrc } from '@/lib/story-lab/buildYearStory'
@@ -108,7 +108,15 @@ function CoverCard({ story, copy, motion }: CardProps) {
               <div key={column} className="wr-col" style={{ ['--dur' as string]: `${22 + (column % 3) * 4}s` }}>
                 {Array.from({ length: rows }, (_, row) => (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img key={row} src={posters[(column * rows + row) % posters.length]} alt="" loading={row < 2 ? 'eager' : 'lazy'} decoding="async" />
+                  <img
+                    key={row}
+                    src={posters[(column * rows + row) % posters.length]}
+                    alt=""
+                    loading="eager"
+                    decoding="async"
+                    fetchPriority={row < 2 ? 'high' : undefined}
+                    draggable={false}
+                  />
                 ))}
               </div>
             ))}
@@ -124,7 +132,7 @@ function CoverCard({ story, copy, motion }: CardProps) {
           >
             {posters.slice(0, 6).map((src, index) => (
               // eslint-disable-next-line @next/next/no-img-element
-              <img key={`${src}-${index}`} src={src} alt="" />
+              <img key={`${src}-${index}`} src={src} alt="" loading="eager" decoding="async" draggable={false} />
             ))}
           </div>
         )}
@@ -201,10 +209,14 @@ function ParadePoster({ film, index }: { film: StoryFilm, index: number }) {
 }
 
 function ParadeCard({ story, locale, elapsed, motion }: CardProps) {
-  const films = uniqueFilms(story)
+  const films = useMemo(() => uniqueFilms(story), [story])
   const total = films.length
+  const schedule = useMemo(
+    () => films.map((_, index) => (total > 1 ? 0.35 + 4.3 * Math.pow(index / (total - 1), 1 / 3) : 0.35)),
+    [films, total],
+  )
+  const days = useMemo(() => distinctDays(story), [story])
   const seconds = elapsed / 1000
-  const schedule = films.map((_, index) => (total > 1 ? 0.35 + 4.3 * Math.pow(index / (total - 1), 1 / 3) : 0.35))
   let shown = 0
   for (const at of schedule) {
     if (at <= seconds) shown += 1
@@ -214,7 +226,6 @@ function ParadeCard({ story, locale, elapsed, motion }: CardProps) {
   const alive = useRef(true)
   const pile = paradeReadyPile(films, shown, ready)
   const done = shown >= total
-  const days = distinctDays(story)
   // Progress ticks 20 times a second. Load each poster once, in batches, instead of
   // recreating every Image on each tick.
   const bucket = Math.min(total, Math.ceil(shown / 8) * 8)
@@ -291,7 +302,7 @@ function CountCard({ story, copy, locale, elapsed, motion }: CardProps) {
           >
             {posters.map((src, index) => (
               // eslint-disable-next-line @next/next/no-img-element
-              <img key={`${src}-${index}`} src={src} alt="" />
+              <img key={`${src}-${index}`} src={src} alt="" loading="eager" decoding="async" draggable={false} />
             ))}
           </div>
         ) : null}
@@ -307,10 +318,13 @@ function HoursCard({ story, copy, locale, elapsed, motion }: CardProps) {
   const hours = story.stats.hours
   const days = hours / 24
   const short = days < 1
-  const missingRuntime = story.films.some((film) => film.runtime == null)
-  const { raw, step, count, markHours, unit } = hoursDots(hours)
+  const missingRuntime = useMemo(() => story.films.some((film) => film.runtime == null), [story])
+  const { raw, step, count, markHours, unit } = useMemo(() => hoursDots(hours), [hours])
   const [boxRef, box] = useBox<HTMLDivElement>()
-  const cols = box.w > 0 && box.h > 0 ? dotColumns(count, box.w, box.h) : count <= 8 ? count : Math.ceil(Math.sqrt(count))
+  const cols = useMemo(
+    () => (box.w > 0 && box.h > 0 ? dotColumns(count, box.w, box.h) : count <= 8 ? count : Math.ceil(Math.sqrt(count))),
+    [count, box.w, box.h],
+  )
   const rows = Math.ceil(count / cols)
   const size = box.w > 0 && box.h > 0 ? Math.max(3, Math.min(box.w / cols, box.h / rows) * 0.88) : 0
   const radius = size / 2
@@ -433,7 +447,7 @@ function CreditRow({ entry, index, role, copy, locale }: { entry: CreditRank, in
       <span className="wcred-rank">{index + 1}</span>
       <div className="wcred-pic">
         {photo
-          ? <img src={photo} alt={entry.name} loading="lazy" decoding="async" />
+          ? <img src={photo} alt={entry.name} loading="eager" decoding="async" draggable={false} />
           : <span className="wcred-initials" aria-label={entry.name}>{initialsOf(entry.name)}</span>}
       </div>
       <div className="wcred-copy">
@@ -725,7 +739,7 @@ function ReviewsCard({ story, copy, locale, elapsed, motion }: CardProps) {
         <div className="wr-p">
           <Title text={wrapTitles(locale).reviews(wrapInt(locale, shown), reviews.count)} />
           <div className="wr-up" style={{ ...delay(0.4), marginTop: '3cqw' }}>
-            <ReviewInsights reviews={story.reviewList} locale={locale} />
+            <ReviewInsights reviews={story.reviewList} locale={locale} hideCount />
           </div>
         </div>
       </Shell>
@@ -829,7 +843,7 @@ function TwinCard({ story, copy, locale, motion }: CardProps) {
   const shared = (film: { poster: string, title: string, userRating: number | null, twinRating: number | null }, label: string) => (
     <div className="fi">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={film.poster} alt={film.title} />
+      <img src={film.poster} alt={film.title} loading="eager" decoding="async" draggable={false} />
       <p className="tt">{label}</p>
       <p className="tt" style={{ fontWeight: 500, color: 'rgba(255,255,255,0.7)' }}>{film.title}</p>
       <p className="rt">
@@ -864,7 +878,7 @@ function TwinCard({ story, copy, locale, motion }: CardProps) {
         </div>
         <div className="wr-twin-gift wr-up" style={delay(0.6)}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={twin.giftFilm.poster} alt={twin.giftFilm.title} />
+          <img src={twin.giftFilm.poster} alt={twin.giftFilm.title} loading="eager" decoding="async" draggable={false} />
           <div>
             <p className="wr-k" style={{ color: 'var(--acc)' }}>{copy.twinGift}</p>
             <p className="wr-name" style={{ ['--fs' as string]: '5.2cqw', marginTop: '1cqw' }}>{twin.giftFilm.title}</p>
@@ -1006,7 +1020,7 @@ function StatusCard({ story, copy, motion, ctaLabel, ctaHref }: CardProps & { ct
 
 /* ---------- the switch ---------- */
 
-export function WrapCardView({
+export const WrapCardView = memo(function WrapCardView({
   story,
   card,
   copy,
@@ -1095,5 +1109,5 @@ export function WrapCardView({
     case '12-paylas':
       return <YearShareCard story={story} />
   }
-}
+})
 

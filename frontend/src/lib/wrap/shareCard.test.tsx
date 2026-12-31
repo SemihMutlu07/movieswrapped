@@ -32,7 +32,7 @@ describe('share card designs', () => {
     expect(text).not.toContain('@')
   })
 
-  it('picks renders hours, average, one director and one crush with best films, and no image', () => {
+  it('picks renders hours, average, one director and one crush with portraits and best films', () => {
     const { container } = render(<YearShareCard story={story} design="picks" />)
     const text = container.textContent ?? ''
     const hours = Math.round(hoursWatched(story))
@@ -56,7 +56,16 @@ describe('share card designs', () => {
     expect(text).not.toContain('Film of the year')
     expect(text).not.toContain('Best rated film')
     expect(text).not.toContain('@')
-    expect(container.querySelector('img')).toBeNull()
+    const images = [...container.querySelectorAll('.picks-pic img')]
+    expect(images).toHaveLength(2)
+    for (const img of images) {
+      expect(img.getAttribute('src')).toBe(PERSON_PHOTO)
+      expect(img.getAttribute('crossorigin')).toBeNull()
+    }
+    const exported = render(<YearShareCard story={story} design="picks" mode="export" />)
+    for (const img of exported.container.querySelectorAll('.picks-pic img')) {
+      expect(img.getAttribute('crossorigin')).toBe('anonymous')
+    }
   })
 
   it('picks hides the credits grid when the diary has no credits', () => {

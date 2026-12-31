@@ -137,11 +137,11 @@ describe('WaitlistSignup', () => {
     expect(JSON.stringify(analyticsMocks.trackEvent.mock.calls)).not.toMatch(/semihmutsuz|fan@example.com/);
   });
 
-  it('counts down to midnight on January 1 in Istanbul', () => {
-    expect(timeToDrop(Date.parse('2026-12-16T21:46:30+03:00'))).toEqual({ days: 15, hours: 2, minutes: 13, seconds: 30 });
+  it('counts down to 14:00 on January 1 in Istanbul', () => {
+    expect(timeToDrop(Date.parse('2026-12-16T21:46:30+03:00'))).toEqual({ days: 15, hours: 16, minutes: 13, seconds: 30 });
     expect(timeToDrop(DROP_AT - 1000)).toEqual({ days: 0, hours: 0, minutes: 0, seconds: 1 });
     expect(timeToDrop(DROP_AT)).toBe('out');
-    expect(timeToDrop(Date.parse('2027-01-02T00:00:00+03:00'))).toBeNull();
+    expect(timeToDrop(Date.parse('2027-01-02T14:00:00+03:00'))).toBeNull();
   });
 
   it('ticks every second on the page', () => {
