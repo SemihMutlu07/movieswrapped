@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, type CSSProperties } from 'react'
+import { memo, useEffect, useState, type CSSProperties } from 'react'
 
 import { SCENES } from '@/lib/wrap/orbs'
 import type { WrapCardId } from '@/lib/wrap/plan'
@@ -42,7 +42,7 @@ export function useGrain(): CSSProperties {
 const COLORS = ['orange', 'green', 'blue'] as const
 
 /** The three circles behind a card. With `live` they stay on screen and glide from card to card. */
-export function Orbs({ card, live = false }: { card: WrapCardId, live?: boolean }) {
+export const Orbs = memo(function Orbs({ card, live = false }: { card: WrapCardId, live?: boolean }) {
   const style = useGrain()
   const { orbs } = SCENES[card]
   return (
@@ -61,4 +61,4 @@ export function Orbs({ card, live = false }: { card: WrapCardId, live?: boolean 
       ))}
     </div>
   )
-}
+})

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 
 import { filmHasPoster, filmImageSrc } from '@/lib/story-lab/buildYearStory'
 import type { StoryFilm } from '@/lib/story-lab/types'
@@ -242,20 +242,29 @@ export function EndsCard({ story, locale, elapsed, motion, onHold }: CardProps &
 export function StreakCard({ story, locale, elapsed, motion }: CardProps) {
   const t = wrapTitles(locale)
   const streak = story.streak
+  const { watches, nights } = useMemo(() => {
+    if (!streak) return { watches: 0, nights: [] as { date: string, film: StoryFilm | null }[] }
+    const inRange = story.films.filter((film) => film.date >= streak.start && film.date <= streak.end)
+    return {
+      watches: inRange.length,
+      nights: streakNights(streak.start, streak.days).map((night) => {
+        const that = inRange.filter((film) => film.date === night.date)
+        return { ...night, film: that.find(filmHasPoster) ?? that[0] ?? null }
+      }),
+    }
+  }, [story, streak])
+  const monthFormatter = useMemo(
+    () => new Intl.DateTimeFormat(WRAP_TAGS[locale], { month: 'short', timeZone: 'UTC' }),
+    [locale],
+  )
   if (!streak) return null
-  const films = story.films.filter((film) => film.date >= streak.start && film.date <= streak.end)
-  const watches = films.length
-  const nights = streakNights(streak.start, streak.days).map((night) => {
-    const that = films.filter((film) => film.date === night.date)
-    return { ...night, film: that.find(filmHasPoster) ?? that[0] ?? null }
-  })
   const slots = nights.length
   const pace = Math.min(460, 3700 / slots)
   const lit = Math.max(0, Math.min(slots, Math.floor((elapsed - 500) / pace) + 1))
   const done = lit === slots
   const shown = lit <= 0 ? 0 : lit >= slots ? streak.days : Math.max(1, Math.round((lit / slots) * streak.days))
   const cols = slots === 6 ? 3 : slots <= 4 ? slots : 4
-  const month = (iso: string) => new Intl.DateTimeFormat(WRAP_TAGS[locale], { month: 'short', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`))
+  const month = (iso: string) => monthFormatter.format(new Date(`${iso}T12:00:00Z`))
   return (
     <Shell id="13-seri" motion={motion}>
       <div className="wr-p">
@@ -391,7 +400,7 @@ const TYPE_OPENS_MS = TYPE_LANDS_MS + 1300
 
 export function PersonaCard({ story, copy, locale, elapsed, motion }: CardProps) {
   const t = wrapTitles(locale)
-  const id = personaFor(yearMomentStats(story))
+  const id = useMemo(() => personaFor(yearMomentStats(story)), [story])
   const persona = copy.personas[id]
   const now = motion ? elapsed : TYPE_OPENS_MS
   const landed = now >= TYPE_LANDS_MS
@@ -402,8 +411,11 @@ export function PersonaCard({ story, copy, locale, elapsed, motion }: CardProps)
   const showing = landed ? id : PERSONA_IDS[(home + spin + 10 - (SPINS % 10)) % 10]
   const type = MOVIE_TYPES[showing]
   const mine = MOVIE_TYPES[id].color
-  const posters = [...new Set([...story.fiveStars, ...uniqueFilms(story)].map(posterOf).filter((src): src is string => Boolean(src)))].slice(0, 4)
-  const facts = personaFactsFor(id, story, copy, locale)
+  const posters = useMemo(
+    () => [...new Set([...story.fiveStars, ...uniqueFilms(story)].map(posterOf).filter((src): src is string => Boolean(src)))].slice(0, 4),
+    [story],
+  )
+  const facts = useMemo(() => personaFactsFor(id, story, copy, locale), [id, story, copy, locale])
   return (
     <Shell id="21-karakter" motion={motion} lead={mine === 'all' ? undefined : mine}>
       <div className="wr-p">
@@ -427,7 +439,7 @@ export function PersonaCard({ story, copy, locale, elapsed, motion }: CardProps)
             <div className="wr-grid wr-g4 t4">
               {posters.map((src) => (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img key={src} src={src} alt="" loading="lazy" decoding="async" />
+                <img key={src} src={src} alt="" loading="eager" decoding="async" draggable={false} />
               ))}
             </div>
           ) : null}

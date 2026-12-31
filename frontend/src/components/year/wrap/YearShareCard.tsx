@@ -45,6 +45,8 @@ function CreditPerson({ person, role, mode }: { person: CreditRank; role: Person
           <img
             src={src}
             alt={person.name}
+            loading="eager"
+            decoding="async"
             crossOrigin={mode === 'export' ? 'anonymous' : undefined}
             onError={() => setFailed(true)}
           />
@@ -88,11 +90,21 @@ export function YearShareCard({
   const n = (value: number) => wrapInt('en', value)
   const plural = (value: number, word: string) => (value === 1 ? word : `${word}s`)
 
-  const poster = (item: StoryFilm | null | undefined, key?: string) => {
+  const poster = (item: StoryFilm | null | undefined, key?: string, lazy = false) => {
     const src = item ? (mode === 'export' ? posterExportSrc(item) : filmImageSrc(item)) : null
     if (!item || !src) return null
     // eslint-disable-next-line @next/next/no-img-element
-    return <img key={key} src={src} alt={item.displayTitle} crossOrigin={mode === 'export' ? 'anonymous' : undefined} />
+    return (
+      <img
+        key={key}
+        src={src}
+        alt={item.displayTitle}
+        loading={mode === 'export' ? 'eager' : lazy ? 'lazy' : 'eager'}
+        decoding="async"
+        draggable={false}
+        crossOrigin={mode === 'export' ? 'anonymous' : undefined}
+      />
+    )
   }
   const posterBox = (item: StoryFilm | null | undefined, key?: string) => poster(item, key) ?? (
     <span className="blank">{item?.displayTitle ?? ''}</span>
@@ -111,7 +123,7 @@ export function YearShareCard({
             </div>
             <div className="bdg-photo">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/scorsese-absolute-cinema.jpg" alt="Martin Scorsese" />
+              <img src="/images/scorsese-absolute-cinema.jpg" alt="Martin Scorsese" loading="eager" decoding="async" draggable={false} />
             </div>
             <div className="bdg-foot">
               <p className="bdg-line">
@@ -202,7 +214,7 @@ export function YearShareCard({
       const wall = all.slice(0, rows * cols)
       return (
         <>
-          <div className="wall" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))` }}>{wall.map((item) => poster(item, item.slug))}</div>
+          <div className="wall" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))` }}>{wall.map((item) => poster(item, item.slug, true))}</div>
           <div className="foot">
             <p><b className="huge">{n(count)}</b>{plural(count, 'film')}{story.stats.hours > 0 ? ` · ${n(story.stats.hours)}h` : ''} in {story.year}</p>
           </div>

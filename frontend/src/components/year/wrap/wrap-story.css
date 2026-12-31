@@ -81,6 +81,7 @@
   font-family: var(--wrap-font);
   font-size: var(--fs, 44cqw);
   font-weight: 800;
+  font-variant-numeric: tabular-nums;
   line-height: 0.84;
   letter-spacing: -0.045em;
   color: var(--num, #fff);
@@ -1229,7 +1230,7 @@
 .wr-hl > * { white-space: nowrap; }
 .wr-hl .say > span { display: block; }
 .wr-hl .wrap { display: block; white-space: normal; text-wrap: balance; }
-.wr-hl .huge { line-height: 0.86; margin: 1.6cqw 0; }
+.wr-hl .huge { line-height: 0.86; margin: 1.6cqw 0; font-variant-numeric: tabular-nums; }
 .wr-hl em { font-style: inherit; color: var(--acc); }
 .wr-hl:lang(zh) { letter-spacing: -0.01em; }
 

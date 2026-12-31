@@ -18,16 +18,21 @@ export function useFit(base: number, watch?: unknown) {
     const el = ref.current
     if (!el) return
     let frame = 0
+    let lastSize = ''
     const apply = () => {
       frame = 0
       let size = base
-      el.style.fontSize = `${size}cqw`
+      const initial = `${size}cqw`
+      if (el.style.fontSize !== initial) el.style.fontSize = initial
       for (let step = 0; step < 8; step += 1) {
         const avail = el.clientWidth
         const need = el.scrollWidth
         if (!avail || need <= avail + 0.5) break
         size *= (avail / need) * 0.99
-        el.style.fontSize = `${size.toFixed(2)}cqw`
+        const next = `${size.toFixed(2)}cqw`
+        if (next === lastSize) break
+        lastSize = next
+        el.style.fontSize = next
       }
     }
     const schedule = () => {
@@ -89,7 +94,7 @@ export function Title({ text, base = 11.6, big = 33, wrap = false }: { text: str
       {blocks.map((block, index) => (wrap ? (
         <span key={index} className="wrap" style={{ fontSize: `${base}cqw` }}>{words(block.lines.join(' '))}</span>
       ) : (
-        <Fit key={index} base={block.huge ? big : base} className={block.huge ? 'huge' : 'say'} watch={block.lines.join('')}>
+        <Fit key={index} base={block.huge ? big : base} className={block.huge ? 'huge' : 'say'} watch={block.lines.join('').replace(/\d/g, '8')}>
           {block.lines.map((line) => <span key={line}>{words(line)}</span>)}
         </Fit>
       )))}
@@ -160,11 +165,25 @@ export function Shell({
   )
 }
 
-/** A poster: the whole 2:3 frame, never a crop. */
-export function Poster({ src, title, className, eager = false }: { src: string | null | undefined, title: string, className?: string, eager?: boolean }) {
+/** A poster: the whole 2:3 frame, never a crop. Active story posters load eagerly so transitions never flash blank. */
+export function Poster({ src, title, className, eager = true, priority }: {
+  src: string | null | undefined
+  title: string
+  className?: string
+  eager?: boolean
+  priority?: 'high' | 'low' | 'auto'
+}) {
   if (!src) return null
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img className={className} src={src} alt={title} loading={eager ? 'eager' : 'lazy'} decoding="async" draggable={false} />
+    <img
+      className={className}
+      src={src}
+      alt={title}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      fetchPriority={priority}
+      draggable={false}
+    />
   )
 }

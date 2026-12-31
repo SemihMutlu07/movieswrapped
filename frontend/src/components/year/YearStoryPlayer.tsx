@@ -12,6 +12,7 @@ import type { WrappedStory } from '@/lib/story-year/fromYearPayload'
 import { wrapCopy } from '@/lib/wrap/copy'
 import { deviceWrapLocale, type WrapLocale } from '@/lib/wrap/locale'
 import { wrapPlan, type WrapCardId } from '@/lib/wrap/plan'
+import { ELAPSED_BEATS, warmBeatAssets } from '@/lib/wrap/preload'
 import { waitForPersonPhotos } from '@/lib/wrap/people'
 import { SHARE_COLORS, isCanvasShareDesign, shareDesigns, type ShareColor, type ShareDesign } from '@/lib/wrap/share'
 import { topActors, topDirectors } from '@/lib/wrap/yearStats'
@@ -133,6 +134,10 @@ export function YearStoryPlayer({
 
   const beat = beats[index] ?? 'share'
   const onShare = beat === 'share'
+  /** Warm posters and TMDB portraits for the current and next two beats so transitions never flash blank. */
+  useEffect(() => {
+    warmBeatAssets(story, beats, index)
+  }, [story, beats, index])
   /** What the share card looks like now: a note about another look is stale. */
   const look = `${onShare}|${design}|${color}`
   const lookRef = useRef(look)
@@ -143,7 +148,10 @@ export function YearStoryPlayer({
   const shareReady = !isCanvasShareDesign(design) || readyLook === canvasLook
   const asking = beat === '18-tahmin' && pick === null
   const length = timing(index)
-  const elapsed = onShare || length == null ? 1_000_000 : progress * length
+  const rawElapsed = onShare || length == null ? 1_000_000 : progress * length
+  const elapsed = ELAPSED_BEATS.has(beat) ? rawElapsed : 0
+  const handleSkip = useCallback(() => go(index + 1), [go, index])
+  const handleHold = useCallback(() => setHeld(beat), [beat])
 
   function playAgain() {
     setPick(null)
@@ -227,11 +235,14 @@ export function YearStoryPlayer({
           </div>
         ) : null}
         <div className="year-bars" aria-hidden="true">
-          {beats.map((id, bar) => (
-            <i key={id}>
-              <b style={{ width: bar < index ? '100%' : bar === index ? `${Math.round((onShare ? 1 : progress) * 100)}%` : '0%' }} />
-            </i>
-          ))}
+          {beats.map((id, bar) => {
+            const fill = bar < index ? 1 : bar === index ? (onShare ? 1 : progress) : 0
+            return (
+              <i key={id}>
+                <b style={{ transform: `scaleX(${fill.toFixed(4)})` }} />
+              </i>
+            )
+          })}
         </div>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
@@ -281,8 +292,8 @@ export function YearStoryPlayer({
                   motion={!reduce}
                   pick={pick}
                   onPick={setPick}
-                  onSkip={() => go(index + 1)}
-                  onHold={() => setHeld(beat)}
+                  onSkip={handleSkip}
+                  onHold={handleHold}
                 />
               </div>
             )}

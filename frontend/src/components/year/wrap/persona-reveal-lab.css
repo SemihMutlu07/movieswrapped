@@ -30,8 +30,8 @@
 .prl-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(2px);
   opacity: 0.9;
+  will-change: transform;
 }
 
 .prl-orb-o {
