@@ -66,14 +66,16 @@ from __future__ import annotations
 import argparse
 import asyncio
 import copy
+import fcntl
 import json
 import logging
 import os
 import re
 import sys
+from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Callable, Optional
+from typing import Any, Callable, Iterator, Optional
 
 from app.services.year_store import (
     apply_wrap_result,
@@ -252,6 +254,30 @@ def read_users_file(path: Path) -> list[str]:
 
 def checkpoint_path(year: int) -> Path:
     return store_root() / "_batch" / f"{year}-checkpoint.json"
+
+
+def batch_lock_path(year: int) -> Path:
+    """Shared by ``batch_year`` CLI runs and the opt-in waitlist tick."""
+    return store_root() / "_batch" / f"{year}-batch.lock"
+
+
+@contextmanager
+def exclusive_batch_lock(year: int) -> Iterator[bool]:
+    path = batch_lock_path(year)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd = os.open(path, os.O_CREAT | os.O_RDWR, 0o644)
+    try:
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            yield False
+            return
+        try:
+            yield True
+        finally:
+            fcntl.flock(fd, fcntl.LOCK_UN)
+    finally:
+        os.close(fd)
 
 
 def report_path(year: int) -> Path:
@@ -1946,41 +1972,49 @@ def main(argv: Optional[list[str]] = None) -> int:
         except OSError as exc:
             print(json.dumps({"ok": False, "code": "users_file", "message": str(exc)}, ensure_ascii=False, indent=2))
             return 2
-    try:
-        result = run_batch(
-            seeds=[part.strip() for part in args.seeds.split(",") if part.strip()],
-            users=users,
-            year=args.year,
-            include_waitlist=args.include_waitlist,
-            force=args.force,
-            missing_only=args.missing_only,
-            dry_run=args.dry_run,
-            activity_fallback=args.activity_fallback,
-            store=args.store,
-            fresh_days=args.fresh_days,
-            page_delay=args.page_delay,
-            user_delay=args.user_delay,
-            film_delay=args.film_delay,
-        )
-        if not result.get("dry_run"):
-            from app.services.verify_posters import check_after_batch
+    with exclusive_batch_lock(args.year) as held:
+        if not held:
+            print(json.dumps({
+                "ok": False,
+                "code": "batch_running",
+                "message": "Another batch_year run or waitlist tick holds the lock. Wait, or stop the timer first.",
+            }, ensure_ascii=False, indent=2))
+            return 2
+        try:
+            result = run_batch(
+                seeds=[part.strip() for part in args.seeds.split(",") if part.strip()],
+                users=users,
+                year=args.year,
+                include_waitlist=args.include_waitlist,
+                force=args.force,
+                missing_only=args.missing_only,
+                dry_run=args.dry_run,
+                activity_fallback=args.activity_fallback,
+                store=args.store,
+                fresh_days=args.fresh_days,
+                page_delay=args.page_delay,
+                user_delay=args.user_delay,
+                film_delay=args.film_delay,
+            )
+            if not result.get("dry_run"):
+                from app.services.verify_posters import check_after_batch
 
-            if not check_after_batch(result, year=args.year, store=args.store):
-                return 1
-    except DiaryYearError as exc:
-        print(json.dumps({"ok": False, "code": exc.code, "message": exc.message}, ensure_ascii=False, indent=2))
-        return 2
-    if result.get("dry_run"):
-        return 0
-    bad = (
-        any(row["status"] in ("scrape_blocked", "partial") for row in result["rows"])
-        or bool(result.get("supabase_errors"))
-        or bool(result.get("stopped"))
-        or bool(result.get("held_back"))
-        or bool(result.get("follower_errors"))
-        or bool((result.get("enrich") or {}).get("poster_blocked"))
-    )
-    return 1 if bad else 0
+                if not check_after_batch(result, year=args.year, store=args.store):
+                    return 1
+        except DiaryYearError as exc:
+            print(json.dumps({"ok": False, "code": exc.code, "message": exc.message}, ensure_ascii=False, indent=2))
+            return 2
+        if result.get("dry_run"):
+            return 0
+        bad = (
+            any(row["status"] in ("scrape_blocked", "partial") for row in result["rows"])
+            or bool(result.get("supabase_errors"))
+            or bool(result.get("stopped"))
+            or bool(result.get("held_back"))
+            or bool(result.get("follower_errors"))
+            or bool((result.get("enrich") or {}).get("poster_blocked"))
+        )
+        return 1 if bad else 0
 
 
 if __name__ == "__main__":

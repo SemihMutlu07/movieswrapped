@@ -1,0 +1,26 @@
+# Sample systemd user unit. Copy by hand after editing paths.
+# Nothing in this repo installs or enables this file.
+#
+#   mkdir -p ~/.config/systemd/user
+#   cp docs/laptop/waitlist-tick.service docs/laptop/waitlist-tick.timer ~/.config/systemd/user/
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now waitlist-tick.timer
+#
+# Home laptop only. Do not copy these units to Render or any datacenter host.
+# A tick skips quietly while a manual batch_year run holds the shared lock.
+# Before a manual batch_year run, stop the timer if a tick may be active:
+#   systemctl --user stop waitlist-tick.timer
+
+[Unit]
+Description=Movies Wrapped waitlist catch-up tick (laptop only)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/dev/mw-worktrees/catchup/backend
+Environment=PYTHONPATH=%h/dev/mw-worktrees/catchup/backend
+Environment=YEAR_WRAPPED_DIR=%h/dev/mw-worktrees/poster-fix/backend/data/year_wrapped
+EnvironmentFile=%h/.config/movieswrapped/ops.env
+# Point this at the same Python used for earlier batch_year runs.
+ExecStart=/usr/bin/python3 -m scripts.waitlist_tick

@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import fcntl
 import json
+import os
 from datetime import datetime, timedelta, timezone
 
 import pytest
@@ -187,6 +189,21 @@ def test_cli_refuses_fast_rates_and_render(monkeypatch):
     monkeypatch.setenv("RENDER", "true")
     with pytest.raises(SystemExit):
         main(["--users", "ada"])
+
+
+def test_cli_exits_when_batch_lock_is_held(tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("YEAR_WRAPPED_DIR", str(tmp_path / "store"))
+    monkeypatch.setattr(batch_year, "run_batch", lambda **_k: (_ for _ in ()).throw(AssertionError("ran")))
+    lock_file = batch_year.batch_lock_path(2026)
+    lock_file.parent.mkdir(parents=True, exist_ok=True)
+    fd = os.open(lock_file, os.O_CREAT | os.O_RDWR, 0o644)
+    fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    try:
+        assert main(["--users", "ada", "--store", "json"]) == 2
+    finally:
+        fcntl.flock(fd, fcntl.LOCK_UN)
+        os.close(fd)
+    assert "batch_running" in capsys.readouterr().out
 
 
 def test_cli_fails_when_posters_were_blocked(tmp_path, monkeypatch):

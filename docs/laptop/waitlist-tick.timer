@@ -1,0 +1,14 @@
+# Sample systemd user timer. Copy by hand with waitlist-tick.service.
+# Nothing in this repo installs or enables this file.
+# 5 minutes after boot, then every 30 minutes. Persistent=true catches a missed tick.
+
+[Unit]
+Description=Movies Wrapped waitlist catch-up timer (laptop only)
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=30min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
