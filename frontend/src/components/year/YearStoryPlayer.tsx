@@ -55,7 +55,7 @@ const BEAT_MS: Partial<Record<WrapCardId, number>> = {
   '07-cumlen': 7600,
   '09-zendaya': 6600,
   '17-ikiz': 7600,
-  '21-karakter': 12500,
+  '21-karakter': 13500,
 }
 
 /** Long enough to read the verdict, short enough to run into the reveal. */

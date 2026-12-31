@@ -388,23 +388,26 @@ function personaFactsFor(id: PersonaId, story: WrappedStory, copy: WrapCopy, loc
   return [key, ...rest].map((item) => all[item]).filter((fact): fact is Fact => Boolean(fact)).slice(0, 3)
 }
 
-/** When each icon comes up: fast at first, slower every time, the last one is theirs. */
-const SPINS = 21
+/** Behavior clues enter first; then the icons spin, slow down, and lock on theirs. */
+export const TYPE_CLUES_MS = 2300
+const SPINS = 19
 const SPIN_AT = Array.from({ length: SPINS + 1 }, (_, spin) => {
-  let at = 700
-  for (let index = 0; index < spin; index += 1) at += 62 + Math.pow(index / SPINS, 3) * 330
+  let at = TYPE_CLUES_MS
+  for (let index = 0; index < spin; index += 1) at += 64 + Math.pow(index / SPINS, 3) * 320
   return at
 })
 export const TYPE_LANDS_MS = SPIN_AT[SPINS]
-const TYPE_OPENS_MS = TYPE_LANDS_MS + 1300
+export const TYPE_OPENS_MS = TYPE_LANDS_MS + 950
 
 export function PersonaCard({ story, copy, locale, elapsed, motion }: CardProps) {
   const t = wrapTitles(locale)
   const id = useMemo(() => personaFor(yearMomentStats(story)), [story])
   const persona = copy.personas[id]
   const now = motion ? elapsed : TYPE_OPENS_MS
+  const spinning = now >= TYPE_CLUES_MS
   const landed = now >= TYPE_LANDS_MS
   const open = now >= TYPE_OPENS_MS
+  const stage = open ? 'open' : landed ? 'landed' : spinning ? 'spinning' : 'clues'
   let spin = 0
   while (spin < SPINS && now >= SPIN_AT[spin + 1]) spin += 1
   const home = PERSONA_IDS.indexOf(id)
@@ -419,33 +422,43 @@ export function PersonaCard({ story, copy, locale, elapsed, motion }: CardProps)
   return (
     <Shell id="21-karakter" motion={motion} lead={mine === 'all' ? undefined : mine}>
       <div className="wr-p">
-        <div className="wr-type wr-swing" data-color={type.color} data-open={open ? 'true' : 'false'} data-landed={landed ? 'true' : 'false'}>
+        <div
+          className="wr-type wr-swing"
+          data-color={spinning ? type.color : 'wait'}
+          data-stage={stage}
+          data-open={open ? 'true' : 'false'}
+          data-landed={landed ? 'true' : 'false'}
+        >
           <p className="t1">{t.movieType(story.username)}</p>
           <div className="spot">
-            <div
-              key={landed ? 'mine' : spin}
-              className={landed ? 'wr-stop' : 'wr-spin'}
-              style={landed ? undefined : { ['--ms' as string]: `${SPIN_AT[spin + 1] - SPIN_AT[spin]}ms` }}
-            >
-              <MovieTypeIcon id={showing} live={landed && motion} />
-            </div>
+            {spinning ? (
+              <div
+                key={landed ? 'mine' : spin}
+                className={landed ? 'wr-stop' : 'wr-spin'}
+                style={landed ? undefined : { ['--ms' as string]: `${SPIN_AT[spin + 1] - SPIN_AT[spin]}ms` }}
+              >
+                <MovieTypeIcon id={showing} live={landed && motion} />
+              </div>
+            ) : (
+              <span className="wr-wait-mark" aria-hidden="true">?</span>
+            )}
           </div>
           <Fit base={14} className="name t2" watch={persona.name}>{persona.name}</Fit>
           <p className="says t3">{persona.line}</p>
           <p className="you" aria-hidden={open}>{t.youAre}</p>
         </div>
-        <div className="wr-after" data-open={open ? 'true' : 'false'}>
+        <div className="wr-after" data-open="true" data-stage={stage}>
           {posters.length > 0 ? (
-            <div className="wr-grid wr-g4 t4">
+            <div className="wr-grid wr-g4 wr-up" style={delay(0.45)}>
               {posters.map((src) => (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img key={src} src={src} alt="" loading="eager" decoding="async" draggable={false} />
               ))}
             </div>
           ) : null}
-          <div>
-            <p className="wr-k t5">{copy.because}</p>
-            <div className="wr-facts t5">
+          <div className="wr-up" style={delay(0.15)}>
+            <p className="wr-k">{copy.because}</p>
+            <div className="wr-facts">
               {facts.map((fact) => (
                 <div key={fact.label}>
                   <b>{fact.value}</b>
