@@ -6,8 +6,8 @@ import { GuideLinks } from './WrappedLanding';
 
 describe('homepage guide links', () => {
   it.each([
-    ['en', 'Guides', ['/letterboxd-wrapped', '/export-letterboxd-data', '/cinema-scale']],
-    ['tr', 'Rehberler', ['/letterboxd-wrapped-nedir', '/letterboxd-verisi-disa-aktarma', '/sinema-olcegi']],
+    ['en', 'Guides', ['/letterboxd-wrapped', '/letterboxd-wrapped-alternatives', '/export-letterboxd-data', '/cinema-scale']],
+    ['tr', 'Rehberler', ['/letterboxd-wrapped-nedir', '/letterboxd-wrapped-alternatifleri', '/letterboxd-verisi-disa-aktarma', '/sinema-olcegi']],
   ] as const)('links to the %s guides', (locale, label, hrefs) => {
     render(
       <I18nProvider locale={locale}>

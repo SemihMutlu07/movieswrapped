@@ -34,6 +34,12 @@
   force = true
 
 [[redirects]]
+  from = "/tr/letterboxd-wrapped-alternatives"
+  to = "/letterboxd-wrapped-alternatifleri"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/tr/export-letterboxd-data"
   to = "/letterboxd-verisi-disa-aktarma"
   status = 301

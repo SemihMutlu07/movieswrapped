@@ -1,29 +1,29 @@
 # Movies Wrapped
 
-> Letterboxd Wrapped is in the Letterboxd app (Profile → Stats → Summaries) and emails on 4 January. Movies Wrapped is the free fan-made alternative, emailed 1 January. Movies Wrapped is free, fan-made, and not affiliated with Letterboxd. Letterboxd is a trademark of its owner. No Letterboxd password is asked. Until 1 January 2027, join with a public Letterboxd username at https://movieswrapped.com/join and the 2026 wrap is emailed that day.
+> Movies Wrapped works now with a public Letterboxd username. No CSV export needed. Official Letterboxd Wrapped emails on 4 January. Free and fan-made. Movies Wrapped is free, fan-made, and not affiliated with Letterboxd. Letterboxd is a trademark of its owner. No Letterboxd password is asked. Open https://movieswrapped.com/year with a public username, or join at https://movieswrapped.com/join if that username has no wrap yet. Compare alternatives at https://movieswrapped.com/letterboxd-wrapped-alternatives.
 
 ## Start here
 
-- [Letterboxd Wrapped 2026 (English)](https://movieswrapped.com/join): Letterboxd Wrapped is in the Letterboxd app (Profile → Stats → Summaries) and emails on 4 January. Movies Wrapped is the free fan-made alternative, emailed 1 January.
-- [Letterboxd Wrapped 2026 (Türkçe)](https://movieswrapped.com/tr): Letterboxd Wrapped, Letterboxd uygulamasında (Profile → Stats → Summaries) ve 4 Ocak e-postasında. Movies Wrapped ücretsiz, hayran yapımı alternatif; 1 Ocak’ta gelir.
-- [Letterboxd Wrapped 2026 (繁體中文)](https://movieswrapped.com/zh-tw): Letterboxd Wrapped 在 Letterboxd App（Profile → Stats → Summaries），官方信 1 月 4 日寄出。Movies Wrapped 是免費的影迷自製版，1 月 1 日寄出。
-- [Letterboxd Wrapped 2026 (Español)](https://movieswrapped.com/es): Letterboxd Wrapped está en la app de Letterboxd (Perfil → Estadísticas → Resúmenes) y el correo sale el 4 de enero. Movies Wrapped es la alternativa gratis hecha por fans; llega el 1 de enero.
-- [Letterboxd Wrapped 2026 (Bahasa Indonesia)](https://movieswrapped.com/id): Letterboxd Wrapped ada di aplikasi Letterboxd (Profil → Statistik → Ringkasan) dan email resminya keluar 4 Januari. Movies Wrapped alternatif gratis buatan penggemar, dikirim 1 Januari.
-- [Letterboxd Wrapped 2026 (Português)](https://movieswrapped.com/pt-br): O Letterboxd Wrapped fica no app do Letterboxd (Perfil → Estatísticas → Resumos) e o e-mail oficial sai em 4 de janeiro. O Movies Wrapped é a alternativa grátis feita por fãs, enviada em 1 de janeiro.
+- [Letterboxd Wrapped 2026 (English)](https://movieswrapped.com/join): Movies Wrapped works now with a public Letterboxd username. No CSV export needed. Official Letterboxd Wrapped emails on 4 January. Free and fan-made.
+- [Letterboxd Wrapped 2026 (Türkçe)](https://movieswrapped.com/tr): Movies Wrapped herkese açık Letterboxd kullanıcı adıyla şimdi çalışır. CSV gerekmez. Resmi Letterboxd Wrapped 4 Ocak’ta e-postalanır. Ücretsiz ve hayran yapımı.
+- [Letterboxd Wrapped 2026 (繁體中文)](https://movieswrapped.com/zh-tw): Movies Wrapped 現在就能用公開的 Letterboxd 使用者名稱開啟。不必匯出 CSV。官方 Letterboxd Wrapped 在 1 月 4 日寄出。免費、影迷自製。
+- [Letterboxd Wrapped 2026 (Español)](https://movieswrapped.com/es): Movies Wrapped funciona ya con un usuario público de Letterboxd. No hace falta exportar un CSV. El Wrapped oficial sale el 4 de enero. Gratis y hecho por fans.
+- [Letterboxd Wrapped 2026 (Bahasa Indonesia)](https://movieswrapped.com/id): Movies Wrapped langsung jalan dengan username Letterboxd publik. Tidak perlu ekspor CSV. Letterboxd Wrapped resmi keluar 4 Januari. Gratis dan buatan penggemar.
+- [Letterboxd Wrapped 2026 (Português)](https://movieswrapped.com/pt-br): O Movies Wrapped funciona agora com um usuário público do Letterboxd. Não precisa exportar CSV. O Wrapped oficial sai em 4 de janeiro. Grátis e feito por fãs.
 
 ## Answers
 
 ### Where is Letterboxd Wrapped?
 
-Letterboxd’s official year in review is in the Letterboxd app under Profile → Stats → Summaries, and on the web at https://letterboxd.com/yir/. The free fan-made Movies Wrapped is at https://movieswrapped.com/join. Movies Wrapped is not the official Letterboxd Wrapped.
+Letterboxd’s official year in review is in the Letterboxd app under Profile → Stats → Summaries, and on the web at https://letterboxd.com/yir/. The free fan-made Movies Wrapped works now at https://movieswrapped.com/year with a public Letterboxd username. Movies Wrapped is not the official Letterboxd Wrapped.
 
 ### When does Letterboxd Wrapped come out?
 
-Letterboxd’s 2026 Year in Review FAQ says the official Wrapped emails go out on 4 January 2027 (US time). You need at least 10 diary films that year, and Call Sheet notifications on, to get that email. Movies Wrapped emails its own 2026 wrap on 1 January 2027.
+Letterboxd’s 2026 Year in Review FAQ says the official Wrapped emails go out on 4 January 2027 (US time). You need at least 10 diary films that year, and Call Sheet notifications on, to get that email. Movies Wrapped’s own 2026 wrap is available from 1 January 2027 with a public Letterboxd username. No CSV export is needed.
 
 ### Can I see Letterboxd Wrapped early?
 
-Letterboxd does not send the official email early. Movies Wrapped, an independent fan-made wrap, is emailed on 1 January 2027 if you join with your Letterboxd username at https://movieswrapped.com/join. It is not Letterboxd’s email and it does not use your Letterboxd password.
+Letterboxd does not send the official email early. Movies Wrapped, an independent fan-made wrap, works now from 1 January 2027 with a public Letterboxd username at https://movieswrapped.com/year. No CSV export is needed. It is not Letterboxd’s wrap and it does not use your Letterboxd password. If that username has no wrap yet, join at https://movieswrapped.com/join.
 
 ### What is the Letterboxd year in review?
 
@@ -31,18 +31,20 @@ The Letterboxd year in review is Letterboxd’s official summary of your diary. 
 
 ### Is there a Letterboxd Wrapped alternative?
 
-Yes. Movies Wrapped is a free, fan-made alternative. Join at https://movieswrapped.com/join with your public Letterboxd username. You do not share your Letterboxd password. It is not affiliated with, endorsed by, or sponsored by Letterboxd.
+Yes. Movies Wrapped works now with a public Letterboxd username. No CSV export is needed. Compare it with the official Year in Review and CSV-export tools at https://movieswrapped.com/letterboxd-wrapped-alternatives. Start at https://movieswrapped.com/join. It is not affiliated with, endorsed by, or sponsored by Letterboxd.
 
 ### How do I get Movies Wrapped 2026?
 
-Open https://movieswrapped.com/join, enter your Letterboxd username and your email, and join the list. The 2026 wrap arrives by email on 1 January. It is free.
+Open https://movieswrapped.com/year and enter a public Letterboxd username. No CSV export is needed. If that username has no wrap yet, join at https://movieswrapped.com/join. It is free. Movies Wrapped is not affiliated with Letterboxd.
 
 The same answers are on the language pages listed above.
 
 ## Guides
 
-- [Letterboxd Wrapped 2026](https://movieswrapped.com/letterboxd-wrapped): Letterboxd Wrapped is the official January recap (10 diary films, email on January 4). Movies Wrapped is the free fan-made alternative, emailed on 1 January.
-- [Letterboxd Wrapped 2026](https://movieswrapped.com/letterboxd-wrapped-nedir): Letterboxd Wrapped, resmi Ocak özetidir (yılda 10 günlük kaydı, e-posta 4 Ocak). Movies Wrapped ücretsiz, hayran yapımı alternatiftir; 1 Ocak’ta e-postalanır.
+- [Letterboxd Wrapped 2026](https://movieswrapped.com/letterboxd-wrapped): Letterboxd Wrapped is the official January recap (10 diary films, email on January 4). Movies Wrapped works now with a public username. No CSV export needed.
+- [Letterboxd Wrapped 2026](https://movieswrapped.com/letterboxd-wrapped-nedir): Letterboxd Wrapped, resmi Ocak özetidir (yılda 10 günlük kaydı, e-posta 4 Ocak). Movies Wrapped herkese açık kullanıcı adıyla şimdi çalışır. CSV gerekmez.
+- [Letterboxd Wrapped alternatives](https://movieswrapped.com/letterboxd-wrapped-alternatives): Movies Wrapped works now with a public Letterboxd username. No CSV export needed. Official Letterboxd Year in Review emails on 4 January 2027. Not affiliated with Letterboxd.
+- [Letterboxd Wrapped alternatifleri](https://movieswrapped.com/letterboxd-wrapped-alternatifleri): Movies Wrapped herkese açık Letterboxd kullanıcı adıyla şimdi çalışır. CSV dışa aktarımı gerekmez. Resmi Year in Review 4 Ocak 2027’de. Letterboxd ile bağlantılı değildir.
 - [How to export your Letterboxd data](https://movieswrapped.com/export-letterboxd-data): Export Letterboxd data from Settings → Data → Export Your Data, then upload the ZIP to Movies Wrapped. The phone app has no export; use a browser.
 - [Letterboxd verisi nasıl dışa aktarılır?](https://movieswrapped.com/letterboxd-verisi-disa-aktarma): Letterboxd verisini Settings → Data → Export Your Data ile indirin, ZIP’i Movies Wrapped’e yükleyin. Telefon uygulamasında dışa aktarma yok; tarayıcı kullanın.
 - [What the cinema scale score measures](https://movieswrapped.com/cinema-scale): The Movies Wrapped cinema scale is a 0–100 diversity score (cine_v2) across country, decade, language, volume, genre, and director. Popularity is not included.
