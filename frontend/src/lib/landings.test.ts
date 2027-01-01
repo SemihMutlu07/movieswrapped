@@ -106,4 +106,18 @@ describe('language landings', () => {
     expect(netlify).toMatch(/from = "\/tr"\s+to = "\/tr\.html"\s+status = 200/);
     expect(netlify).toMatch(/from = "\/tr\/"\s+to = "\/tr\.html"\s+status = 200/);
   });
+
+  it('leaves /lab/2026 wrap files unredirected on this preview branch', () => {
+    const netlify = readFileSync(resolve(__dirname, '../../../netlify.toml'), 'utf8');
+    expect(netlify).not.toMatch(/from = "\/lab"\s+to = "\/join"/);
+    expect(netlify).not.toMatch(/from = "\/lab\/\*"\s+to = "\/join"/);
+    expect(netlify).toMatch(/from = "\/lab\.txt"\s+to = "\/join"\s+status = 302/);
+    expect(netlify).toMatch(/from = "\/year"\s+to = "\/join"\s+status = 302/);
+    expect(netlify).toMatch(/from = "\/year\.txt"\s+to = "\/join"\s+status = 302/);
+    expect(netlify).toMatch(/from = "\/u\/\*"\s+to = "\/join"\s+status = 302/);
+    expect(netlify).toMatch(/from = "\/story"\s+to = "\/join"\s+status = 302/);
+    expect(netlify).toMatch(/from = "\/story\.txt"\s+to = "\/join"\s+status = 302/);
+    expect(netlify).toMatch(/from = "\/dev\/\*"\s+to = "\/join"\s+status = 302/);
+    expect(netlify).toMatch(/from = "\/"\s+to = "\/join"\s+status = 302/);
+  });
 });
