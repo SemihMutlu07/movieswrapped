@@ -2,7 +2,6 @@
 
 import { useEffect, useState, type ReactNode } from 'react'
 
-import { nameWidthEm } from '@/components/year/FitUsername'
 import { filmImageSrc } from '@/lib/story-lab/buildYearStory'
 import type { StoryFilm } from '@/lib/story-lab/types'
 import type { WrappedStory } from '@/lib/story-year/fromYearPayload'
@@ -15,58 +14,17 @@ import { fiveStarFilms } from '@/lib/wrap/plan'
 import { averageRating, hoursWatched, topActors, topDirectors, type CreditRank } from '@/lib/wrap/yearStats'
 import {
   SHARE_COLORS,
-  filmstripFrames,
   type CardShareDesign,
   type ShareColor,
 } from '@/lib/wrap/share'
 import { useGrain } from './Orbs'
 import { Mark } from './WrapShell'
 
-const px = (value: number) => `calc(${value} * var(--s))`
-
 function initials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean)
   if (parts.length === 0) return '?'
   if (parts.length === 1) return parts[0].slice(0, 2).toLocaleUpperCase('en')
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toLocaleUpperCase('en')
-}
-
-function CreditPerson({ person, role, mode }: { person: CreditRank; role: PersonRole; mode: 'display' | 'export' }) {
-  const photo = usePersonPhoto(person.name, role)
-  const [failed, setFailed] = useState(false)
-  useEffect(() => setFailed(false), [person.name])
-  const src = photo && !failed ? photo : null
-  const best = person.best ?? person.films[0] ?? null
-  return (
-    <div className="crd-row">
-      <div className="crd-pic">
-        {src ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={src}
-            alt={person.name}
-            loading="eager"
-            decoding="async"
-            crossOrigin={mode === 'export' ? 'anonymous' : undefined}
-            onError={() => setFailed(true)}
-          />
-        ) : (
-          <span className="blank" aria-hidden="true">{initials(person.name)}</span>
-        )}
-      </div>
-      <div className="crd-copy">
-        <p className="crd-name" lang={nameLang(person.name)}>{person.name}</p>
-        <p className="crd-best">
-          {best ? (
-            <>
-              <span lang={nameLang(best.displayTitle)}>{best.displayTitle}</span>
-              {best.rating ? ` · ${best.rating}★` : ''}
-            </>
-          ) : `${person.count} ${person.count === 1 ? 'film' : 'films'}`}
-        </p>
-      </div>
-    </div>
-  )
 }
 
 function PicksPerson({
@@ -133,9 +91,6 @@ export function YearShareCard({
   const theme = SHARE_COLORS[color]
   const films = uniqueFilms(story)
   const count = story.stats.uniqueFilms || story.stats.logs
-  const strip = filmstripFrames(story, 3)
-  const firstWatch = strip[0] ?? null
-  const lastWatch = strip[strip.length - 1] ?? null
   const n = (value: number) => wrapInt('en', value)
   const plural = (value: number, word: string) => (value === 1 ? word : `${word}s`)
 
@@ -188,24 +143,6 @@ export function YearShareCard({
         </>
       )
     },
-    credits: () => {
-      const actors = topActors(story, 5)
-      const directors = topDirectors(story, 5)
-      const column = (title: string, ranks: CreditRank[], role: PersonRole) => (
-        <div className="crd-col">
-          <p className="crd-head">{title} · {story.year}</p>
-          {ranks.map((person) => (
-            <CreditPerson key={`${role}-${person.name}`} person={person} role={role} mode={mode} />
-          ))}
-        </div>
-      )
-      return (
-        <div className="in crd">
-          {column('Top actors', actors, 'actor')}
-          {column('Top directors', directors, 'director')}
-        </div>
-      )
-    },
     picks: () => {
       const hours = hoursWatched(story)
       const average = averageRating(story)
@@ -255,39 +192,6 @@ export function YearShareCard({
         </>
       )
     },
-    filmstrip: () => (
-      <>
-        <div className="in strip-head">
-          <p className="huge strip-year" style={{ fontSize: px(Math.min(64, 100 / nameWidthEm(n(story.year)))) }}>{story.year}</p>
-          <p className="strip-total">
-            <b className="huge" style={{ fontSize: px(Math.min(58, 112 / nameWidthEm(n(count)))) }}>{n(count)}</b>
-            <span>{plural(count, 'film')} in the diary</span>
-          </p>
-        </div>
-        <div className="strip" aria-label="Diary filmstrip">
-          <i className="sprockets top" aria-hidden="true" />
-          <div className="strip-frames" style={{ gridTemplateColumns: `repeat(${Math.max(1, strip.length)}, minmax(0, 1fr))` }}>
-            {strip.map((frame) => (
-              <figure key={`${frame.film.slug}-${frame.film.date}`} className="strip-frame" data-role={frame.role}>
-                <div className="strip-pic">{posterBox(frame.film)}</div>
-                <figcaption>
-                  <b>{frame.role === 'first' ? 'First' : frame.role === 'last' ? 'Last' : `#${frame.position}`}</b>
-                  <span>{frame.dateLabel}</span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-          <i className="sprockets bottom" aria-hidden="true" />
-        </div>
-        {firstWatch && lastWatch ? (
-          <p className="strip-span">
-            {firstWatch.dateLabel === lastWatch.dateLabel
-              ? `${firstWatch.dateLabel} · log #${firstWatch.position}`
-              : `${firstWatch.dateLabel} to ${lastWatch.dateLabel} · log #${firstWatch.position} of #${lastWatch.position}`}
-          </p>
-        ) : null}
-      </>
-    ),
   }
 
   return (

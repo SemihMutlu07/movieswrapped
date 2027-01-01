@@ -139,6 +139,15 @@ NOWRAP_STATUS = {
 }
 
 
+def _is_servable_wrap(payload: Any) -> bool:
+    """True only when a wrap payload has at least one film log to show."""
+    if not isinstance(payload, dict) or payload.get("ok") is False:
+        return False
+    if "entries" in payload:
+        return year_store.servable_payload(payload)
+    return int((payload.get("stats") or {}).get("entry_count") or 0) > 0
+
+
 async def supabase_wrap_loader(year: int) -> Optional[tuple[WrapLoader, StatusLookup]]:
     """Wraps from year_wrapped (static file as a fallback), plus each row's status.
 
@@ -156,7 +165,8 @@ async def supabase_wrap_loader(year: int) -> Optional[tuple[WrapLoader, StatusLo
         # re-fetch failed. ``status`` describes that attempt, not the kept diary.
         if row and year_store.servable_payload(row.get("payload")):
             return row["payload"]
-        return load_stored_year(username, wrap_year)
+        fallback = load_stored_year(username, wrap_year)
+        return fallback if _is_servable_wrap(fallback) else None
 
     def status_of(username: str) -> Optional[str]:
         row = by_name.get(username.lower())
@@ -241,6 +251,8 @@ async def run(
             break
         username, row_id = row["username"], row["id"]
         wrap = load_wrap(username, WRAPPED_YEAR)
+        if wrap is not None and not _is_servable_wrap(wrap):
+            wrap = None
         if wrap is None:
             reason = NOWRAP_STATUS.get(wrap_status(username) or "") if wrap_status else None
             if not reason or not nowrap_emails:

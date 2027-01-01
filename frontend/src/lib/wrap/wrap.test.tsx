@@ -314,12 +314,13 @@ describe('share card', () => {
     expect(tiny.querySelector('.bdg')).not.toBeNull()
   })
 
-  it('fills whole rows on the mosaic and shows dated diary frames on the filmstrip', () => {
+  it('fills whole rows on the mosaic and excludes filmstrip and credits', () => {
     let sawMosaic = 0
-    let sawStrip = 0
     for (const item of STORY_FIXTURES) {
       const year = yearStoryFromPayload(item.payload)
       const designs = shareDesigns(year)
+      expect(designs).not.toContain('filmstrip')
+      expect(designs).not.toContain('credits')
       if (designs.includes('mosaic')) {
         const { container, unmount } = render(<YearShareCard story={year} design="mosaic" />)
         const wall = container.querySelector<HTMLElement>('.wall')!
@@ -329,22 +330,8 @@ describe('share card', () => {
         sawMosaic += 1
         unmount()
       }
-      if (designs.includes('filmstrip')) {
-        const frames = filmstripFrames(year, 3)
-        const { container, unmount } = render(<YearShareCard story={year} design="filmstrip" />)
-        const strip = container.querySelectorAll('.strip-frame')
-        expect(strip.length, item.id).toBe(frames.length)
-        expect(strip.length, item.id).toBeGreaterThan(0)
-        expect(container.textContent, item.id).toContain(frames[0].dateLabel)
-        expect(container.textContent, item.id).toContain(String(year.stats.uniqueFilms || year.stats.logs))
-        expect(container.textContent, item.id).not.toMatch(/movie club|100\+|club/i)
-        expect(container.querySelector('.fan, .end u'), item.id).toBeNull()
-        sawStrip += 1
-        unmount()
-      }
     }
     expect(sawMosaic).toBeGreaterThan(0)
-    expect(sawStrip).toBeGreaterThan(0)
   })
 
   it('renders the stats picks card without a forced film poster', () => {

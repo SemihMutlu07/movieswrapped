@@ -75,27 +75,8 @@ describe('share card designs', () => {
     expect(container.querySelector('img')).toBeNull()
   })
 
-  it('credits renders people photos, not film posters, and uses crossOrigin on export', () => {
-    const { container } = render(<YearShareCard story={story} design="credits" />)
-    const text = container.textContent ?? ''
-    expect(text).toContain('Top actors')
-    expect(text).toContain('Top directors')
-    const images = [...container.querySelectorAll('img')]
-    expect(images.length).toBe(topActors(story, 5).length + topDirectors(story, 5).length)
-    for (const image of images) {
-      expect(image.getAttribute('src')).toBe(PERSON_PHOTO)
-      expect(image.getAttribute('crossorigin')).toBeNull()
-    }
-    expect(text).not.toContain('@')
-
-    const exported = render(<YearShareCard story={story} design="credits" mode="export" />)
-    for (const image of exported.container.querySelectorAll('img')) {
-      expect(image.getAttribute('crossorigin')).toBe('anonymous')
-    }
-  })
-
   it('none of the share designs prints a username', () => {
-    const designs: CardShareDesign[] = ['badge', 'picks', 'mosaic', 'filmstrip', 'credits']
+    const designs: CardShareDesign[] = ['badge', 'picks', 'mosaic']
     for (const design of designs) {
       const { container, unmount } = render(<YearShareCard story={story} design={design} />)
       expect(container.textContent ?? '', design).not.toContain('@')

@@ -50,21 +50,23 @@ SITE = "https://movieswrapped.com"
 # Same public contact as the privacy page, FeedbackFab, and Film Twin opt-out.
 PUBLIC_CONTACT = "semihmutlu220@gmail.com"
 
-INK = "#14181c"
-PANEL = "#1e252d"
-LINE = "#2c3440"
-MUTED = "#9aa7b2"
-BODY = "#e8eef2"
+INK = "#111111"
+PANEL = "#1b1f24"
+LINE = "#2d333b"
+MUTED = "#a3adb8"
+BODY = "#f0f3f6"
 GREEN = "#00e054"
 ORANGE = "#ff8000"
 BLUE = "#40bcf4"
-LINK = "#9dffc6"
-# Light default. Off-white, not pure white, so Gmail inversion stays gentler.
-PAGE = "#f3f1ec"
-CARD = "#fffdf9"
-EDGE = "#c4bdb2"
-TEXT = "#14181c"
-MUTED_L = "#3d4a54"
+LINK = "#7dffb3"
+# Pure black/white high-contrast default. No linear-gradient background hacks:
+# Gmail Dark Mode never inverts linear-gradient fills while inverting text,
+# which caused white-on-white unreadable text. Plain background-color inverts cleanly.
+PAGE = "#f5f5f5"
+CARD = "#ffffff"
+EDGE = "#d4d4d4"
+TEXT = "#111111"
+MUTED_L = "#4a4a4a"
 GREEN_TEXT = "#0a6b32"
 LINK_L = "#0a6b32"
 
@@ -74,29 +76,32 @@ ORB_SRC = {
     "green": f"{SITE}/email/orb-green.png",
     "blue": f"{SITE}/email/orb-blue.png",
 }
-# Dark rules only. Light is the inline default, so a client that drops <style>
-# or ignores media queries still shows readable light mail. linear-gradient of
-# the same color stops some clients from inverting a solid fill twice.
+# Dark rules for clients that keep <style> (Apple Mail, iOS Mail, Outlook.com).
+# Never use background-image:linear-gradient on text containers.
 SCHEME_CSS = """
 :root{color-scheme:light dark;supported-color-schemes:light dark}
-body,.mw-page,.mw-hero,.mw-panel,.mw-btn{color-scheme:light dark}
+body,.mw-page,.mw-hero,.mw-panel,.mw-btn,.mw-tag{color-scheme:light dark}
 @media (prefers-color-scheme:dark){
-body,.mw-page,.mw-hero{background-color:#14181c!important;background-image:linear-gradient(#14181c,#14181c)!important}
-.mw-panel{background-color:#1e252d!important;background-image:linear-gradient(#1e252d,#1e252d)!important;border-color:#2c3440!important}
-.mw-ink{color:#e8eef2!important}
+body,.mw-page{background-color:#111418!important}
+.mw-hero,.mw-panel{background-color:#1b1f24!important;border-color:#2d333b!important}
+.mw-btn,.mw-tag{background-color:#ffffff!important}
+.mw-btn a,.mw-tag p{color:#111111!important}
+.mw-ink{color:#f0f3f6!important}
 .mw-head,.mw-strong{color:#ffffff!important}
-.mw-muted{color:#9aa7b2!important}
-.mw-link{color:#9dffc6!important}
+.mw-muted{color:#a3adb8!important}
+.mw-link{color:#7dffb3!important}
 .mw-green{color:#00e054!important}
-.mw-line,.mw-rule{border-color:#2c3440!important}
-.mw-bar0{background-color:#2c3440!important}
+.mw-line,.mw-rule{border-color:#2d333b!important}
+.mw-bar0{background-color:#2d333b!important}
 }
-[data-ogsb] body,[data-ogsb] .mw-page,[data-ogsb] .mw-hero{background-color:#14181c!important;background-image:linear-gradient(#14181c,#14181c)!important}
-[data-ogsb] .mw-panel{background-color:#1e252d!important;background-image:linear-gradient(#1e252d,#1e252d)!important;border-color:#2c3440!important}
-[data-ogsc] .mw-ink{color:#e8eef2!important}
+[data-ogsb] body,[data-ogsb] .mw-page{background-color:#111418!important}
+[data-ogsb] .mw-hero,[data-ogsb] .mw-panel{background-color:#1b1f24!important;border-color:#2d333b!important}
+[data-ogsb] .mw-btn,[data-ogsb] .mw-tag{background-color:#ffffff!important}
+[data-ogsc] .mw-btn a,[data-ogsc] .mw-tag p{color:#111111!important}
+[data-ogsc] .mw-ink{color:#f0f3f6!important}
 [data-ogsc] .mw-head,[data-ogsc] .mw-strong{color:#ffffff!important}
-[data-ogsc] .mw-muted{color:#9aa7b2!important}
-[data-ogsc] .mw-link{color:#9dffc6!important}
+[data-ogsc] .mw-muted{color:#a3adb8!important}
+[data-ogsc] .mw-link{color:#7dffb3!important}
 [data-ogsc] .mw-green{color:#00e054!important}
 """.strip()
 
@@ -310,8 +315,8 @@ def leave_url(username: str, email: str, locale: str) -> Optional[str]:
 
 
 def _field(base: str = PAGE) -> str:
-    """Solid fill. The matching gradient stops some clients inverting the color twice."""
-    return f"background-color:{base};background-image:linear-gradient({base},{base})"
+    """Plain solid fill so dark-mode clients invert background and text together."""
+    return f"background-color:{base}"
 
 
 def _orb(color: str, size: int) -> str:
@@ -324,11 +329,11 @@ def _orb(color: str, size: int) -> str:
 
 
 def _username_tag(username: str) -> str:
-    """Green pill with the Letterboxd handle, same as the wrap cover."""
+    """High-contrast handle pill readable in both light and dark clients."""
     return (
         '<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>'
-        f'<td bgcolor="{GREEN}" style="background:{GREEN};border-radius:12px;padding:8px 14px">'
-        f'<p style="margin:0;{SANS};font-size:20px;line-height:1.2;font-weight:800;color:{INK};'
+        f'<td class="mw-tag" bgcolor="{INK}" style="background-color:{INK};border-radius:12px;padding:8px 14px">'
+        f'<p style="margin:0;{SANS};font-size:20px;line-height:1.2;font-weight:800;color:#ffffff;'
         f'word-break:break-all">@{_e(username)}</p></td></tr></table>'
     )
 
@@ -367,9 +372,9 @@ def _ticket_date(c: dict[str, str]) -> str:
 def _button(label: str, url: str) -> str:
     return (
         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
-        f'<td class="mw-btn" align="center" bgcolor="{GREEN}" style="background-color:{GREEN};background-image:linear-gradient({GREEN},{GREEN});border-radius:99px">'
+        f'<td class="mw-btn" align="center" bgcolor="{INK}" style="background-color:{INK};border-radius:99px">'
         f'<a href="{_e(url)}" target="_blank" style="display:block;padding:17px 24px;{SANS};font-size:17px;'
-        f'line-height:22px;font-weight:800;color:{INK};text-decoration:none">{_e(label)}</a></td></tr></table>'
+        f'line-height:22px;font-weight:800;color:#ffffff;text-decoration:none">{_e(label)}</a></td></tr></table>'
     )
 
 

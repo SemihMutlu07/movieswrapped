@@ -5,7 +5,6 @@ import type { WrappedStory } from '@/lib/story-year/fromYearPayload'
 import { genreCounts, uniqueFilms } from '@/lib/wrap/cards'
 import { personPhoto } from '@/lib/wrap/people'
 import { filmBySlug, filmsBySlugs, fiveStarFilms, streakNights, weekOf, type WrapCardId } from '@/lib/wrap/plan'
-import { filmstripFrames } from '@/lib/wrap/share'
 import { topActors, topDirectors } from '@/lib/wrap/yearStats'
 
 type Beat = WrapCardId | 'share'
@@ -149,9 +148,6 @@ export function beatImageUrls(story: WrappedStory, beat: Beat): string[] {
       pushSrc(out, '/images/scorsese-absolute-cinema.jpg', 12)
       for (const film of fiveStarFilms(story, 4)) {
         pushSrc(out, filmImageSrc(film), 12)
-      }
-      for (const frame of filmstripFrames(story, 3)) {
-        pushSrc(out, filmImageSrc(frame.film), 12)
       }
       break
     }

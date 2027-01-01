@@ -3,9 +3,7 @@ import type { StoryFilm } from '@/lib/story-lab/types'
 import type { WrappedStory } from '@/lib/story-year/fromYearPayload'
 import { uniqueFilms } from '@/lib/story-year/yearMoments'
 
-import { topActors, topDirectors } from './yearStats'
-
-export const SHARE_DESIGNS = ['badge', 'picks', 'mosaic', 'calendar', 'filmstrip', 'credits'] as const
+export const SHARE_DESIGNS = ['badge', 'picks', 'mosaic', 'calendar'] as const
 export type ShareDesign = (typeof SHARE_DESIGNS)[number]
 export type CanvasShareDesign = 'calendar' | 'mosaic'
 export type CardShareDesign = Exclude<ShareDesign, 'calendar'>
@@ -79,8 +77,6 @@ export function shareDesigns(story: WrappedStory): ShareDesign[] {
     picks: true,
     mosaic: films.filter(filmHasPoster).length >= 9,
     calendar: story.films.length >= 10 && activeMonths >= 3,
-    filmstrip: story.films.length > 0,
-    credits: topActors(story, 1).length > 0 || topDirectors(story, 1).length > 0,
   }
   return SHARE_DESIGNS.filter((design) => has[design])
 }

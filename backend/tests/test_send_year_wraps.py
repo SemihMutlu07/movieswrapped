@@ -318,3 +318,21 @@ def test_main_exits_nonzero_when_suppression_list_cannot_be_read(monkeypatch):
     monkeypatch.setattr(job, "run", AsyncMock(return_value=Counter({"suppression_read_failed": 1})))
     assert job.main(["--send"]) == 1
     assert job.main([]) == 1
+
+
+@pytest.mark.asyncio
+async def test_empty_local_file_is_never_sent_as_zero_film_wrap(monkeypatch):
+    empty_file = {"ok": True, "source": "diary_html", "entries": [], "stats": {"entry_count": 0}}
+    stored = {
+        "ada": {"status": "empty", "payload": None},
+    }
+    monkeypatch.setattr(job.year_store, "load_wrap_map", AsyncMock(return_value=stored))
+    monkeypatch.setattr(job, "load_stored_year", lambda name, year: empty_file if name in ("ada", "nowrap") else None)
+    send, nowrap = AsyncMock(return_value=True), AsyncMock(return_value=True)
+    with patch.object(supabase_ops, "select_strict", AsyncMock(return_value=ROWS[:2])), \
+            patch.object(supabase_ops, "update", AsyncMock(return_value=True)), \
+            patch.object(mailer, "send_wrap_email", send), \
+            patch.object(mailer, "send_nowrap_email", nowrap):
+        tally = await job.run(send=False, sleep=_no_sleep)
+    assert tally == {"would_send_nowrap": 1, "no_wrap": 1}
+    send.assert_not_called()

@@ -266,14 +266,16 @@ def test_emails_use_the_circles_look_in_light_and_dark():
         assert (public / name).is_file()
     for msg in (join, wrap, empty):
         html = msg["html"]
-        assert "#f3f1ec" in html and "#00e054" in html and "#0a6b32" in html
+        assert "#f5f5f5" in html and "#ffffff" in html and "#111111" in html and "#0a6b32" in html
         assert "feTurbulence" not in html
         assert 'content="light dark"' in html
         assert "prefers-color-scheme:light" not in html
         assert "prefers-color-scheme:dark" in html
         assert "data-ogsc" in html and "data-ogsb" in html
-        assert "linear-gradient(#f3f1ec,#f3f1ec)" in html
-        assert "linear-gradient(#14181c,#14181c)" in html
+        # Never freeze card/page fills with linear-gradient: Gmail dark mode leaves gradients white while inverting text.
+        assert "linear-gradient(#f5f5f5" not in html
+        assert "linear-gradient(#ffffff" not in html
+        assert "linear-gradient(#111111" not in html
         assert "https://movieswrapped.com/email/orb-orange.png" in html
         assert "https://movieswrapped.com/email/orb-green.png" in html
         assert "https://movieswrapped.com/email/orb-blue.png" in html
@@ -584,7 +586,7 @@ def test_broken_leave_page_points_to_public_contact_when_reply_to_is_empty(monke
 def test_long_heading_words_shrink_to_fit_a_phone():
     # "HAZIRLAYAMADIK." at 48px was wider than a 390px screen.
     assert mailer._hero_size("Özetini hazırlayamadık.", "tr") <= 33
-    assert "font-size:32px;line-height:1;color:#14181c" in mailer.build_nowrap("someone", "tr", "private")["html"]
+    assert "font-size:32px;line-height:1;color:#111111" in mailer.build_nowrap("someone", "tr", "private")["html"]
     for lang in ("en", "tr"):
         assert mailer._hero_size(mailer._COPY[lang]["wrap_heading"], lang) == 48
     assert mailer._hero_size(mailer._COPY["zh-tw"]["nowrap_heading"], "zh-tw") <= 32

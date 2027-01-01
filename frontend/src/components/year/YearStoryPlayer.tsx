@@ -176,10 +176,10 @@ export function YearStoryPlayer({
         blob = await canvasRef.current.toBlob()
       } else {
         if (!(node instanceof HTMLElement)) throw new Error('Share card is missing')
-        if (design === 'picks' || design === 'credits') {
+        if (design === 'picks') {
           await waitForPersonPhotos([
-            ...topActors(story, 5).map((person) => ({ name: person.name, role: 'actor' as const })),
-            ...topDirectors(story, 5).map((person) => ({ name: person.name, role: 'director' as const })),
+            ...topActors(story, 1).map((person) => ({ name: person.name, role: 'actor' as const })),
+            ...topDirectors(story, 1).map((person) => ({ name: person.name, role: 'director' as const })),
           ])
           // Let React commit the resolved portraits into the hidden export card before cloning it.
           await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
