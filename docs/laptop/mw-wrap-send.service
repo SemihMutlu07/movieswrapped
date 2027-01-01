@@ -1,0 +1,27 @@
+# Opt-in sample systemd user unit for guarded 2026 wrap email sends.
+# Nothing in this repo installs or enables this file automatically.
+#
+#   mkdir -p ~/.config/systemd/user
+#   cp docs/laptop/mw-wrap-send.service docs/laptop/mw-wrap-send.timer ~/.config/systemd/user/
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now mw-wrap-send.timer
+#
+# Guards inside scripts.wrap_send_tick:
+# - laptop only (refuses RENDER=true), hard sunset after 2027-02-01 UTC
+# - separate lock (2026-send.lock) so it never collides with waitlist_tick scraping
+# - pre-send Resend health check (halts if bounces >= 4% or complaints >= 1)
+# - fails closed if /year != 200 or suppression list is unreadable
+# - caps blast radius at 250 emails per tick + permanent latch on sent_status_not_saved
+
+[Unit]
+Description=Movies Wrapped guarded 2026 wrap email tick (laptop only)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/dev/movieswrapped/backend
+Environment=PYTHONPATH=%h/dev/movieswrapped/backend
+Environment=YEAR_WRAPPED_DIR=%h/dev/movieswrapped/backend/data/year_wrapped
+EnvironmentFile=%h/.config/movieswrapped/ops.env
+ExecStart=%h/dev/movieswrapped/backend/.venv/bin/python -u -m scripts.wrap_send_tick --limit 250

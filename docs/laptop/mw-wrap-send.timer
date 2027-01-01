@@ -1,0 +1,14 @@
+# Opt-in sample systemd user timer for guarded 2026 wrap email sends.
+# Runs 10 minutes after boot, then every 2 hours while the laptop is open.
+# Nothing in this repo installs or enables this file automatically.
+
+[Unit]
+Description=Movies Wrapped guarded 2026 wrap email timer (laptop only)
+
+[Timer]
+OnBootSec=10min
+OnUnitActiveSec=2h
+Persistent=true
+
+[Install]
+WantedBy=timers.target
