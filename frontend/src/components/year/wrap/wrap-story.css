@@ -1570,9 +1570,9 @@
 .wr-share .url { position: absolute; z-index: 2; left: 0; right: 0; bottom: calc(15 * var(--s)); display: flex; align-items: center; justify-content: center; gap: calc(6 * var(--s)); font-size: calc(14 * var(--s)); font-weight: 800; }
 .wr-share .url .mk { width: calc(20 * var(--s)); height: calc(20 * var(--s)); }
 
-/* off-screen copy that becomes the PNG: its own container, so 1cqw is 10.8px */
+/* off-screen copy that becomes the PNG: fixed pixel scale so SVG foreignObject never collapses cqw on Safari */
 .year-share-export { container-type: size; }
-.year-share-export .wr-share { width: 1080px; height: 1920px; }
+.year-share-export .wr-share { width: 1080px; height: 1920px; --s: 3.375px; }
 
 /* ---------- player ---------- */
 .year-player[data-touch] .year-hit { pointer-events: none; }

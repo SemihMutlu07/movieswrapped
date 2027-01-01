@@ -65,6 +65,7 @@ describe('share card designs', () => {
     const exported = render(<YearShareCard story={story} design="picks" mode="export" />)
     for (const img of exported.container.querySelectorAll('.picks-pic img')) {
       expect(img.getAttribute('crossorigin')).toBe('anonymous')
+      expect(img.getAttribute('src')).toBe(`/api/poster-proxy?src=${encodeURIComponent(PERSON_PHOTO)}`)
     }
   })
 

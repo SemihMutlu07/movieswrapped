@@ -34,11 +34,21 @@ function imageSrcOf(el: InlinableImage): string {
 
 function setImageSrc(el: InlinableImage, value: string) {
   if (el instanceof HTMLImageElement) {
+    el.removeAttribute('crossorigin')
+    el.setAttribute('loading', 'eager')
+    el.setAttribute('decoding', 'sync')
     el.src = value
     return
   }
   el.setAttribute('href', value)
   if (el.hasAttributeNS(XLINK, 'href')) el.setAttributeNS(XLINK, 'xlink:href', value)
+}
+
+function isWebKitExport(): boolean {
+  if (typeof navigator === 'undefined') return false
+  const ua = navigator.userAgent || ''
+  if (/iPhone|iPad|iPod/i.test(ua)) return true
+  return /AppleWebKit/i.test(ua) && !/Chrome|Chromium|Edg|Android|jsdom/i.test(ua)
 }
 
 /** Returns how many images still failed after one retry. */
@@ -103,14 +113,29 @@ export async function exportSharePng(node: HTMLElement): Promise<{ blob: Blob, m
   try {
     if (document.fonts) await document.fonts.ready
     isolateSvgIds(root)
+    // Lock container-query scale to explicit pixels so SVG foreignObject never collapses cqw on Safari/iOS.
+    root.style.setProperty('--s', `${SHARE_PNG.width * 0.003125}px`)
     const missing = await inlineImages(root)
-    const blob = await toBlob(root, {
+    const options = {
       width: SHARE_PNG.width,
       height: SHARE_PNG.height,
       pixelRatio: 1,
-      cacheBust: true,
+      cacheBust: false,
       backgroundColor: getComputedStyle(root).backgroundColor || '#14110F',
-    })
+    }
+    // iOS Safari/WebKit often paints foreignObject data-URL images blank on the first pass; warm up first.
+    let blob: Blob | null = null
+    if (isWebKitExport()) {
+      const first = await toBlob(root, options).catch(() => null)
+      await new Promise<void>((resolve) => setTimeout(resolve, 120))
+      const second = await toBlob(root, options).catch(() => null)
+      await new Promise<void>((resolve) => setTimeout(resolve, 80))
+      const third = await toBlob(root, options)
+      const candidates = [first, second, third].filter((b): b is Blob => Boolean(b))
+      blob = candidates.sort((a, b) => b.size - a.size)[0] ?? null
+    } else {
+      blob = await toBlob(root, options)
+    }
     if (!blob) throw new Error('Share export produced no image')
     const size = await readPngDimensions(blob)
     if (size?.width !== SHARE_PNG.width || size.height !== SHARE_PNG.height) {

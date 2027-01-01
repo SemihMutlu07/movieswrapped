@@ -5,7 +5,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { filmImageSrc } from '@/lib/story-lab/buildYearStory'
 import type { StoryFilm } from '@/lib/story-lab/types'
 import type { WrappedStory } from '@/lib/story-year/fromYearPayload'
-import { posterExportSrc } from '@/lib/story-year/posterExport'
+import { exportProxyUrl, posterExportSrc } from '@/lib/story-year/posterExport'
 import { nameLang } from '@/lib/wrap-moments/moments'
 import { uniqueFilms } from '@/lib/wrap/cards'
 import { wrapInt } from '@/lib/wrap/copy'
@@ -40,8 +40,9 @@ function PicksPerson({
 }) {
   const photo = usePersonPhoto(person.name, role)
   const [failed, setFailed] = useState(false)
-  useEffect(() => setFailed(false), [person.name])
-  const src = photo && !failed ? photo : null
+  useEffect(() => setFailed(false), [person.name, photo])
+  const rawSrc = photo && !failed ? photo : null
+  const src = rawSrc ? (mode === 'export' ? exportProxyUrl(rawSrc) : rawSrc) : null
   const best = person.best ?? person.films[0] ?? null
   return (
     <div className="picks-pick">
