@@ -18,9 +18,9 @@ Wants=network-online.target
 
 [Service]
 Type=oneshot
-WorkingDirectory=%h/dev/mw-worktrees/catchup/backend
-Environment=PYTHONPATH=%h/dev/mw-worktrees/catchup/backend
-Environment=YEAR_WRAPPED_DIR=%h/dev/mw-worktrees/poster-fix/backend/data/year_wrapped
+WorkingDirectory=%h/dev/movieswrapped/backend
+Environment=PYTHONPATH=%h/dev/movieswrapped/backend
+Environment=YEAR_WRAPPED_DIR=%h/dev/movieswrapped/backend/data/year_wrapped
 EnvironmentFile=%h/.config/movieswrapped/ops.env
-# Point this at the same Python used for earlier batch_year runs.
-ExecStart=/usr/bin/python3 -m scripts.waitlist_tick
+# Point this at the repo venv Python used for batch_year runs.
+ExecStart=%h/dev/movieswrapped/backend/.venv/bin/python3 -m scripts.waitlist_tick

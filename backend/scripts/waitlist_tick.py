@@ -22,6 +22,7 @@ editing the paths. Nothing in this repo enables the timer.
 from __future__ import annotations
 
 import argparse
+import asyncio
 import fcntl
 import json
 import os
@@ -32,12 +33,18 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable, Iterator, Optional
 
+from app import supabase_ops
+from app.services import batch_year as batch_year_mod
 from app.services.batch_year import batch_lock_path, run_batch, store_root
 from app.services.diary_year import DiaryYearError
 
 YEAR = 2026
 COOLDOWN = timedelta(hours=6)
 BATCH_FLAGS = ("--include-waitlist", "--year", "2026", "--store", "both", "--missing-only")
+RETRY_STATUSES = frozenset(batch_year_mod.RETRY_STATUSES)
+FULL_WRAP_COLUMNS = (
+    "username,year,status,payload,stats,entry_count,source,reason,last_error,generated_at"
+)
 
 OnlineFn = Callable[[], bool]
 Runner = Callable[[bool], dict[str, Any]]
@@ -157,18 +164,80 @@ def exclusive_lock(path: Path) -> Iterator[bool]:
         os.close(fd)
 
 
+async def load_wraps_retention_safe(year: int) -> Optional[dict[str, dict[str, Any]]]:
+    """Two-stage wrap map loader for --missing-only runs.
+
+    Avoids PostgREST statement timeouts from ``select=*&limit=1000`` on 2,300+
+    full JSONB diaries: fetches lightweight ``username,year,status`` for every
+    row, then fetches full columns in chunks of 40 only for retryable statuses
+    so ``apply_wrap_result`` preserves existing good payloads.
+    """
+    found: dict[str, dict[str, Any]] = {}
+    retry_names: list[str] = []
+    offset = 0
+    while True:
+        page = await supabase_ops.select_strict("year_wrapped", {
+            "select": "username,year,status",
+            "year": f"eq.{int(year)}",
+            "order": "username.asc",
+            "limit": "1000",
+            "offset": str(offset),
+        })
+        if page is None:
+            return None
+        for row in page:
+            name = str(row.get("username") or "")
+            if not name:
+                continue
+            found[name] = row
+            if str(row.get("status") or "") in RETRY_STATUSES:
+                retry_names.append(name)
+        if len(page) < 1000:
+            break
+        offset += 1000
+
+    for start in range(0, len(retry_names), 40):
+        chunk = retry_names[start:start + 40]
+        filt = "in.(" + ",".join('"' + n.replace('"', "") + '"' for n in chunk) + ")"
+        off = 0
+        while True:
+            page = await supabase_ops.select_strict("year_wrapped", {
+                "select": FULL_WRAP_COLUMNS,
+                "year": f"eq.{int(year)}",
+                "username": filt,
+                "order": "username.asc",
+                "limit": "1000",
+                "offset": str(off),
+            })
+            if page is None:
+                return None
+            for row in page:
+                name = str(row.get("username") or "")
+                if name:
+                    found[name] = row
+            if len(page) < 1000:
+                break
+            off += 1000
+    return found
+
+
 def default_run(dry_run: bool) -> dict[str, Any]:
-    result = run_batch(
-        seeds=[],
-        users=[],
-        year=YEAR,
-        include_waitlist=True,
-        missing_only=True,
-        dry_run=dry_run,
-        store="both",
-        activity_fallback=False,
-        force=False,
-    )
+    prev_loader = batch_year_mod.load_wraps_sync
+    batch_year_mod.load_wraps_sync = lambda year: asyncio.run(load_wraps_retention_safe(year))
+    try:
+        result = run_batch(
+            seeds=[],
+            users=[],
+            year=YEAR,
+            include_waitlist=True,
+            missing_only=True,
+            dry_run=dry_run,
+            store="both",
+            activity_fallback=False,
+            force=False,
+        )
+    finally:
+        batch_year_mod.load_wraps_sync = prev_loader
     if not result.get("dry_run"):
         from app.services.verify_posters import check_after_batch
 
