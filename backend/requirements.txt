@@ -41,7 +41,7 @@ python-multipart==0.0.32
 pytz==2026.3.post1
 requests==2.33.0
 curl_cffi==0.16.3
-beautifulsoup4==4.13.4
+beautifulsoup4==4.15.0
 soupsieve
 lxml==6.1.0
 six==1.17.0
